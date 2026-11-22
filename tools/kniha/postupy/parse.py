@@ -5,6 +5,7 @@ rec={r["id"]:r for r in json.load(open(f"{S}/recepty_full.json"))}
 out={}
 def sents(t): return len([x for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÁČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ])",t.strip()) if x])
 def timer(t):
+    if re.search(r"pred začatím|pred začiatkom", t): return None
     m=re.findall(r"(\d+)(?:\s*[–-]\s*\d+)?\s*(minút|minúty|minútu|min\b|hodín|hodiny|hodinu)",t)
     if len(m)!=1: 
         if re.search(r"\bhodinu\b",t) and not m: return 60
