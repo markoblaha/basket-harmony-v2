@@ -112,6 +112,8 @@ function nounPattern(ing: Ingredient): string | null {
 }
 
 /** Slová, ktoré pred zmienkou znamenajú, že sa pridáva len časť suroviny. */
+/** Slová pred neskoršou zmienkou, ktoré znamenajú, že sa predtým použila len časť suroviny. */
+const LATER = /(zvyš|ostatn|druh[úáé]\s+(polovic|časť|tretin)|zbytok|zostávajúc|zvyšok|zvyšnú|ďalš[íiou]+\s+(polovic|časť))[^\s,]*\s+([^\s,]+\s+)?$/i;
 const PART = /(polovic|polovičk|tretin|štvrtin|časť|časti|zvyš|zvyšok|trochu|kúsok|po lyžiciach|po častiach|lyžicu|lyžičku|hrsť)[^\s,]*\s+([^\s,]+\s+)?$/i;
 
 /**
@@ -122,6 +124,22 @@ const PART = /(polovic|polovičk|tretin|štvrtin|časť|časti|zvyš|zvyšok|tro
  */
 export function stepAmounts(steps: Pick<Step, "text" | "group">[], scaled: Ingredient[], amountOf: (ing: Ingredient) => string | null): StepSeg[][] {
   const seen = new Set<Ingredient>();
+  // Surovina, ktorú postup neskôr spomína ako zvyšok či druhú časť („zvyšný cukor“, „druhú polovicu múky“): pri prvej
+  // zmienke sa nepoužije celá, preto sa množstvo ukáže ako „z 200 g“ – aby sa nepridalo všetko naraz.
+  const later = new Set<Ingredient>();
+  for (const ing of scaled) {
+    const pat = nounPattern(ing);
+    if (!pat) continue;
+    const re = new RegExp(`(^|[^${LETTER}])(${pat})`, "gi");
+    let first = -1;
+    steps.forEach((st, k) => {
+      for (const m of st.text.matchAll(re)) {
+        if (first < 0) { first = k; continue; }
+        const before = st.text.slice(Math.max(0, m.index! + m[1]!.length - 30), m.index! + m[1]!.length);
+        if (LATER.test(before)) later.add(ing);
+      }
+    });
+  }
   return steps.map((st) => {
     const text = st.text;
     type Hit = { ing: Ingredient; start: number; end: number; score: number; part: boolean };
@@ -148,6 +166,13 @@ export function stepAmounts(steps: Pick<Step, "text" | "group">[], scaled: Ingre
         // číslo + najviac 2 slová (jednotka, prívlastok) tesne pred zmienkou, bez spojky medzi („2 žĺtky a mlieko“ nie)
         const num = before.match(/(\d+(?:[,.]\d+)?)\s+((?:[^\s,.;:]+\s+){0,2})$/);
         if (num && /(^|\s)(a|aj|alebo|s|so|z|zo)\s/i.test(" " + num[2])) num.length = 0;
+        // „okrem masla“, „bez cukru“, „namiesto smotany“: surovina sa práve nepridáva – žiadne množstvo.
+        if (/(^|\s)(okrem|bez|namiesto|miesto)\s+([^\s,]+\s+)?$/i.test(before)) continue;
+        // Počet slovom („tri banány“, „dve vajcia“) je tiež množstvo zo zdroja.
+        if (/(^|\s)(jeden|jedna|jedno|dva|dve|tri|štyri|päť|šesť|pol)\s+([^\s,]+\s+)?$/i.test(before)) {
+          seen.add(ing);
+          break;
+        }
         if (num?.length) {
           if (amountOf(ing)?.startsWith(num[1]!)) seen.add(ing);
           break;
@@ -155,7 +180,7 @@ export function stepAmounts(steps: Pick<Step, "text" | "group">[], scaled: Ingre
         let score = st.group && ing.group === st.group ? 2 : 0;
         const adj = words(ing).filter((w) => ADJ.test(w)).map(stem);
         if (adj.some((a) => new RegExp(`(^|[^${LETTER}])${esc(a)}`, "i").test(text.slice(Math.max(0, start - 30), start + word.length + 20)))) score += 3;
-        hits.push({ ing, start, end, score, part: PART.test(before) });
+        hits.push({ ing, start, end, score, part: PART.test(before) || later.has(ing) });
         break;
       }
     }
