@@ -39,6 +39,8 @@ export type Step = {
   /** Podrobnosti kroku pri varení. */
   done?: string;
   tip?: string;
+  /** Kniha receptov: ktorej skupiny surovín zdroja sa krok týka (nezobrazuje sa) – aby sa v postupe ukázalo správne množstvo. */
+  ingGroup?: string;
   more?: string;
   uncertain?: string | null;
   /** Kniha receptov: stupeň ohňa alebo teplota rúry, „Pozor“ a zdroje kroku (písmená z book.sources). */

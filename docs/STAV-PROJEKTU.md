@@ -992,8 +992,20 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     **Potraviny (22. 11.):** 100 nových v `foods.ts` (USDA, alergény EÚ, gramy lyžíc, „skontroluj obal“ pri kupovaných
     výrobkoch); všetky `x_*` v receptoch prepojené – žiadna neznáma surovina, alergény bez „a možno ďalšie“. Jednotka
     `pack` = balenie (gramy z `pack.g`, zaokrúhľuje sa po polovičkách).
-    **Varianty jedla – návrh (22. 11.):** https://claude.ai/artifact/Dp2Wv4pxxdjsVQvpxzUS4b (zoznam s počtom variantov,
-    detail s prepínačom a „čím sa líši“, porovnanie vedľa seba; na príklade tiramisu). Čaká na schválenie majiteľom.
+    **Varianty jedla – návrh (22. 11.):** https://claude.ai/artifact/Dp2Wv4pxxdjsVQvpxzUS4b – majiteľ ich zamietol, nerobiť.
+    **Postupy presne podľa originálu (22. 11., pokyn majiteľa):** predchádzajúce kroky boli prerozprávané a miestami
+    dopĺňané (napr. bublanina „kým nie je povrch zlatistý a špajdľa vyjde suchá“) – všetkých 209 sladkých receptov
+    preložených nanovo veta po vete z textu stránky (1 297 krokov): žiadne doplnky, poradie a množstvá ako v origináli.
+    Vynechané len odkazy na iné články, reklama a osobné príbehy autorov; rady zo stránky („Něco navíc“, „Tip“,
+    „Najčastejšie chyby“) sú ako tip pri kroku. Nadpisy krokov len tam, kde ich má stránka (croissanty, Víkendové pečení).
+    Zdroj prekladu: `tools/kniha/postupy/*.txt` (riadok = krok, `[Skupina]` = skryté `ingGroup`, `### Nadpis`, `TIP:`),
+    `parse.py` z nich robí JSON. Kroky majú skryté `ingGroup` (skupina surovín zdroja), aby sa ukázalo správne množstvo
+    (maslo do cesta, nie do drobenky). Časovač kroku (`timerMin`) = jediný čas v kroku do 3 hodín.
+    `stepAmounts` navyše: nič pri vymastení formy („vymažte maslom“), pri „vodnom kúpeli“, pri prídavnom mene iného jedla
+    („syrovú vrstvu“, „tvarohovú plnku“, „vanilkový puding“ ≠ vanilkový cukor); „všetky suroviny“ použijú skupinu;
+    iné číslo v zdroji („15 ml likéru“ zo 105 ml) → neskôr „z 105 ml“. Pokrytie 1 575 z 2 303 surovín.
+    **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
+    `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
     stránke zdroja (porovnanie po vetách `tipy_vety.py` v scratchpade + ručná kontrola hraničných); 273 vlastných rád
     zmazaných, 5 skrátených na znenie originálu. Čas práce (`active_minutes`) zmazaný všade – žiadny zdroj ho neuvádza.

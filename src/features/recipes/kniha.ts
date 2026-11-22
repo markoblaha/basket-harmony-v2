@@ -71,7 +71,7 @@ export const SAID: Record<string, string> = {
   pliecko: "mäs", bocik: "bôčik|mäs", kurca: "kurč|mäs", kuracie_stehna: "steh|mäs|kurať|kurac", kuracie_prsia: "prs|mäs|kurať|kurac", mlete: "mäs", mast: "masť|mast[ií]", cibula: "cibu", cesnak: "cesn", rasca: "rasc",
   paprika_mleta: "papri", paprika_udena: "papri", sol: "soľ|osoľ|osol|soli", korenie: "koren|koreň|okoren|okoreň", gulas_korenie: "koren", tekute_korenie: "tekut\\S* koren",
   vyvar: "vývar", kapusta: "kapust", smotana_sladka: "smotan", smotana: "smotan", kysla_smotana: "smotan", muka: "múk", muka_polohruba: "múk", muka_hruba: "múk",
-  knedla: "knedľ", olej: "olej", voda: "vod", vajce: "vajc|vajce|vajíč|žĺt|bielk", zltok: "žĺt", maslo: "masl", zemiaky: "zemiak", sampinony: "hub", kopor: "kôpor", ocot: "oct",
+  knedla: "knedľ", olej: "olej", voda: "vod(?!n|orov)", vajce: "vajc|vajce|vajíč|žĺt|bielk", zltok: "žĺt", maslo: "masl(?!ov)", zemiaky: "zemiak", sampinony: "hub", kopor: "kôpor", ocot: "oct",
   tuk: "tuk", cukor: "cukr(?!ár)|cukor|pocukr", cukor_mly: "cukr(?!ár)|cukor|práškov", cukor_vanil: "vanilk", med: "med(om)?\\b", soda: "sód", kondenz: "kondenz\\S* mliek|karamel",
   orechy: "orech(y|mi)\\b", olivovy_olej: "olej", mrkva: "mrkv", zeler_stopkovy: "zeler", pasirovane: "paradaj", muskat: "muškát", lasagne: "lasagn",
   parmezan: "parmez|syr", pecorino: "pecorin|syr", kremovy_syr: "syr", mlieko: "mliek", hovadzie: "mäs|sviečkov", udene: "mäs|údené", klobasa: "klobás",
@@ -81,12 +81,12 @@ export const SAID: Record<string, string> = {
   majoran: "majorán", slanina: "slanin|pancett|špek", parky: "párk|párok", zeler: "zeler", petrzlen: "petržl", petrzlenova_vnat: "petržl|vňať",
   bryndza: "bryndz", spagety: "špaget|cestovin", cestoviny: "kolienk|cestovin", susienky: "sušienk", majoneza: "majonéz", tatarska: "tatársk",
   kakao: "kaka", prasok: "kypriac|prášk\\S* do peč", paradajky: "paradaj", klincek: "klinček", ryza_varena: "ryž", pazitka: "pažít", marhule: "marhu",
-  cokolada_horka: "čokolád", cokolada_biela: "čokolád", cokolada_mliecna: "čokolád", rum: "rum(?!un)", mascarpone: "mascarpon", jahody: "jahod", maliny: "malin",
-  skrob: "škrob", puding: "puding|pudink", zelatina: "želatín", zelatina_platky: "želatín", kokos: "kokos", piskoty: "piškót", banan: "banán", mak: "mak(om|u|a)?\\b",
+  cokolada_horka: "čokolád(?!ov)", cokolada_biela: "čokolád(?!ov)", cokolada_mliecna: "čokolád(?!ov)", rum: "rum(?!un|ov)", mascarpone: "mascarpon", jahody: "jahod(?!ov)", maliny: "malin",
+  skrob: "škrob", puding: "puding|pudink", zelatina: "želatín", zelatina_platky: "želatín", kokos: "kokos(?!ov\\S* (mliek|vod|smotan|olej))", piskoty: "piškót", banan: "banán(?!ov)", mak: "mak(om|u|a)?\\b",
   cmar: "cmar", jogurt_biely: "jogurt", jogurt_grecky: "jogurt", ovsene_vlocky: "vločk", krupica: "krupic", ricotta: "ricott", kefir: "kefír",
-  ceresne: "čereš", slivky: "slivk", hrusky: "hrušk", pomaranc: "pomaranč", limetka: "limetk", mango: "mang", kiwi: "kiwi", javorovy_sirup: "sirup", mandle: "mandl",
-  pistacie: "pistáci", marcipan: "marcipán", amaretto: "amarett", brandy: "brandy|koňak", tekvicove_pyre: "tekvic", instantna_kava: "káv", kava: "káv|espress",
-  listkove_cesto: "lístkov", skoricovy_cukor: "škoricov\\S* cukor|škoricov\\S* cukr", hrozienka: "hrozien", tvaroh: "tvaroh", struhanka: "strúhank", hrasok: "hrášok|hrášk", jablko: "jablk|jabĺk", kapia: "kápi",
+  ceresne: "čereš(?!ňovic)", slivky: "slivk", hrusky: "hrušk", pomaranc: "pomaranč(?!ov\\S* sirup)", limetka: "limetk", mango: "mang", kiwi: "kiwi", javorovy_sirup: "sirup", mandle: "mandl",
+  pistacie: "pistáci", marcipan: "marcipán", amaretto: "amarett", brandy: "brandy|koňak", tekvicove_pyre: "tekvic", instantna_kava: "káv(?!ov)", kava: "káv(?!ov)|espress",
+  listkove_cesto: "lístkov", skoricovy_cukor: "škoricov\\S* cukor|škoricov\\S* cukr", hrozienka: "hrozien", tvaroh: "tvaroh(?!ov)", struhanka: "strúhank", hrasok: "hrášok|hrášk", jablko: "jablk|jabĺk", kapia: "kápi",
 };
 /** Výraz, ktorý nájde surovinu v texte (na začiatku slova). */
 export const said = (food: string) => new RegExp(`(^|[^a-záäčďéíĺľňóôŕšťúýž])(${SAID[food] ?? "\\u0000"})`, "i");
@@ -96,7 +96,7 @@ export const said = (food: string) => new RegExp(`(^|[^a-záäčďéíĺľňóô
 /** Úsek textu kroku; za úsekom môže nasledovať množstvo suroviny („múku (500 g)“). part = len časť („polovicu (z 8 ks)“). */
 export type StepSeg = { text: string; amt?: string; part?: boolean };
 
-const LETTER = "a-záäčďéíĺľňóôŕšťúýž";
+const LETTER = "a-záäčďéíĺľňóôŕšťúýžàâçèêëîïûœ";
 const ADJ = /(ý|á|é|í|ej|ou|ých|ého|ú|ym|ými)$/i;
 const SKIP = new Set(["na", "do", "zo", "so", "pre", "bez", "alebo", "podľa", "chuti", "ozdobu", "potretie", "vymastenie", "posypanie"]);
 const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -114,6 +114,10 @@ function nounPattern(ing: Ingredient): string | null {
 /** Slová, ktoré pred zmienkou znamenajú, že sa pridáva len časť suroviny. */
 /** Slová pred neskoršou zmienkou, ktoré znamenajú, že sa predtým použila len časť suroviny. */
 const LATER = /(zvyš|ostatn|druh[úáé]\s+(polovic|časť|tretin)|zbytok|zostávajúc|zvyšok|zvyšnú|ďalš[íiou]+\s+(polovic|časť))[^\s,]*\s+([^\s,]+\s+)?$/i;
+/** „Všetky suroviny“, „všetky ostatné prísady“: krok použije celú skupinu surovín. */
+const ALL = /všetk\S* (\S+ )?(suroviny|surovín|prísady|prísad)/gi;
+/** Podstatné mená jedál a vrstiev: „syrová vrstva“ či „vanilkový krém“ nie je surovina syr ani vanilka. */
+const GENERIC = /^(krém|vrstv|náplň|náplne|náplni|plnk|plnok|základ|podklad|hmot|cest|zmes|polev|pen[uaoy]?$|kúpe|karamel|sneh|korpus|drobenk|sirup)/i;
 const PART = /(polovic|polovičk|tretin|štvrtin|časť|časti|zvyš|zvyšok|trochu|kúsok|po lyžiciach|po častiach|lyžicu|lyžičku|hrsť)[^\s,]*\s+([^\s,]+\s+)?$/i;
 
 /**
@@ -122,7 +126,7 @@ const PART = /(polovic|polovičk|tretin|štvrtin|časť|časti|zvyš|zvyšok|tro
  * surovín receptu. Ak už pred slovom číslo je („s 2 lyžicami mlieka“) alebo nie je jasné, ktorá z rovnakých surovín
  * to je (cukor do cesta aj do krému a krok nemá skupinu), množstvo sa nedoplní.
  */
-export function stepAmounts(steps: Pick<Step, "text" | "group">[], scaled: Ingredient[], amountOf: (ing: Ingredient) => string | null): StepSeg[][] {
+export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], scaled: Ingredient[], amountOf: (ing: Ingredient) => string | null): StepSeg[][] {
   const seen = new Set<Ingredient>();
   // Surovina, ktorú postup neskôr spomína ako zvyšok či druhú časť („zvyšný cukor“, „druhú polovicu múky“): pri prvej
   // zmienke sa nepoužije celá, preto sa množstvo ukáže ako „z 200 g“ – aby sa nepridalo všetko naraz.
@@ -140,12 +144,27 @@ export function stepAmounts(steps: Pick<Step, "text" | "group">[], scaled: Ingre
       }
     });
   }
-  return steps.map((st) => {
+  // Zdroj pri zmienke uvádza iné množstvo, než je celé („15 ml likéru“ zo 105 ml): neskoršia zmienka je len časť.
+  const partial = new Set<Ingredient>();
+  // Skupiny surovín, ktorých vlastné kroky už prebehli („Sirup“): neskoršia zmienka v inom kroku je iná voda či maslo.
+  const groupDone = new Set<string>();
+  let prevGroup: string | undefined;
+  // Prvý krok každej skupiny surovín (podľa ingGroup): voda spomenutá skôr („vodný kúpeľ“, „zrazila by sa voda“) nie je voda skupiny.
+  const firstOf = new Map<string, number>();
+  steps.forEach((st, k) => { if (st.ingGroup && !firstOf.has(st.ingGroup)) firstOf.set(st.ingGroup, k); });
+  return steps.map((st, si) => {
     const text = st.text;
-    type Hit = { ing: Ingredient; start: number; end: number; score: number; part: boolean };
+    const sg = st.ingGroup ?? st.group;
+    if (prevGroup && prevGroup !== sg) groupDone.add(prevGroup);
+    prevGroup = sg;
+    type Hit = { ing: Ingredient; start: number; end: number; score: number; part: boolean; adj: boolean };
     const hits: Hit[] = [];
     for (const ing of scaled) {
       if (seen.has(ing) || !ing.qty) continue;
+      // Krok patrí k inej skupine surovín zdroja, kde je tá istá potravina („maslo“ do cesta, nie do drobenky).
+      if (st.ingGroup && ing.group !== st.ingGroup && scaled.some((o) => o !== ing && o.food === ing.food && o.group === st.ingGroup)) continue;
+      if (ing.food === "voda" && ing.group && si < (firstOf.get(ing.group) ?? 0)) continue;
+      if (ing.group && groupDone.has(ing.group) && sg !== ing.group && scaled.some((o) => o.food === ing.food && o.group !== ing.group)) continue;
       const pat = nounPattern(ing);
       if (!pat) continue;
       for (const m of text.matchAll(new RegExp(`(^|[^${LETTER}])(${pat})`, "gi"))) {
@@ -156,7 +175,13 @@ export function stepAmounts(steps: Pick<Step, "text" | "group">[], scaled: Ingre
         const next = text.slice(end).match(new RegExp(`^ ([${LETTER}]{3,})`, "i"));
         // Ďalšie slovo patrí k tej istej surovine (je v jej názve): „vanilkového | cukru“, „pudingového | prášku“.
         // Aj keď je zhoda jasné prídavné meno („pudingový | prášok“, „vanilkového | cukru“).
-        const isAdj = /(ový|ová|ové|ového|ovej|ovú|ových|ovou|ný|ná|né|ného|nej|ských|ský|ská|ské)$/i.test(text.slice(start, end));
+        const isAdj = /(ový|ová|ové|ového|ovej|ovú|ových|ovou|ovým|ovými|ovom|ný|ná|né|ného|nej|ným|nými|nom|ných|ských|ský|ská|ské)$/i.test(text.slice(start, end));
+        // Prídavné meno od suroviny pri inom jedle („syrovú vrstvu“, „sušienkový základ“, „tvarohovú plnku“) nie je zmienka suroviny.
+        // Prídavné meno pri podstatnom mene inej suroviny („vanilkový puding“ nie je vanilkový cukor): ak sa názov
+        // suroviny („cukor“) nezhoduje so slovom ani s nasledujúcim slovom, nie je to táto surovina.
+        const noun = words(ing).find((w) => !ADJ.test(w) && w !== "pyré");
+        if (isAdj && next && noun && !text.slice(start, end).toLowerCase().startsWith(stem(noun).slice(0, 3)) && !(next && next[1]!.toLowerCase().startsWith(stem(noun).slice(0, 3)))) continue;
+        if (isAdj && next && GENERIC.test(next[1]!) && !words(ing).some((w) => w.startsWith(next[1]!.toLowerCase().slice(0, 4)))) continue;
         if (next && !/^(a|aj|alebo|na|do|so|vo|zo|pre|sa)$/i.test(next[1]!) && (isAdj || words(ing).some((w) => next[1]!.toLowerCase().startsWith(stem(w).slice(0, Math.max(3, stem(w).length - 1)))))) end += next[0].length;
         const word = text.slice(start, end);
         // Vajcia: „žĺtky“ či „bielky“ nie sú počet vajec.
@@ -168,19 +193,22 @@ export function stepAmounts(steps: Pick<Step, "text" | "group">[], scaled: Ingre
         if (num && /(^|\s)(a|aj|alebo|s|so|z|zo)\s/i.test(" " + num[2])) num.length = 0;
         // „okrem masla“, „bez cukru“, „namiesto smotany“: surovina sa práve nepridáva – žiadne množstvo.
         if (/(^|\s)(okrem|bez|namiesto|miesto)\s+([^\s,]+\s+)?$/i.test(before)) continue;
+        // „Formu vymažte maslom a vysypte múkou“: na vymastenie formy, nie surovina do cesta.
+        if (/(vymaž|vymast|vytri|vysyp)\S*\s+([^\s,]+\s+)?$/i.test(before)) continue;
         // Počet slovom („tri banány“, „dve vajcia“) je tiež množstvo zo zdroja.
-        if (/(^|\s)(jeden|jedna|jedno|dva|dve|tri|štyri|päť|šesť|pol)\s+([^\s,]+\s+)?$/i.test(before)) {
+        if (/(^|\s)(jeden|jedna|jedno|jednej|jednu|jednou|jedného|dva|dve|dvoch|dvoma|dvom|tri|troch|troma|štyri|štyroch|päť|šesť|pol)\s+([^\s,]+\s+)?$/i.test(before)) {
           seen.add(ing);
           break;
         }
         if (num?.length) {
           if (amountOf(ing)?.startsWith(num[1]!)) seen.add(ing);
+          else partial.add(ing);
           break;
         }
-        let score = st.group && ing.group === st.group ? 2 : 0;
+        let score = sg && ing.group === sg ? 2 : 0;
         const adj = words(ing).filter((w) => ADJ.test(w)).map(stem);
         if (adj.some((a) => new RegExp(`(^|[^${LETTER}])${esc(a)}`, "i").test(text.slice(Math.max(0, start - 30), start + word.length + 20)))) score += 3;
-        hits.push({ ing, start, end, score, part: PART.test(before) || later.has(ing) });
+        hits.push({ ing, start, end, score, part: PART.test(before) || later.has(ing) || partial.has(ing), adj: isAdj });
         break;
       }
     }
@@ -197,9 +225,22 @@ export function stepAmounts(steps: Pick<Step, "text" | "group">[], scaled: Ingre
       picked.push(list[0]!);
     }
     picked.sort((a, b) => a.start - b.start);
+    // „Všetky suroviny vložte do hrnca“ v kroku skupiny: jej suroviny sú použité (okrem tých za „okrem“).
+    if (st.ingGroup) {
+      for (const m of text.matchAll(ALL)) {
+        if (/teplot|odváž|odmer|spoj/i.test(text.slice(m.index!, m.index! + m[0].length + 40))) continue;
+        const but = text.slice(m.index!).match(/okrem ([^.;:)]+)/i)?.[1] ?? "";
+        for (const o of scaled) {
+          const pat = nounPattern(o);
+          if (o.group === st.ingGroup && !(pat && new RegExp(`(^|[^${LETTER}])(${pat})`, "i").test(but))) seen.add(o);
+        }
+      }
+    }
     const segs: StepSeg[] = [];
     let pos = 0;
     for (const h of picked) {
+      // Prídavné meno vnútri názvu inej suroviny („kyselinu citrónovú“) nie je ďalšia surovina – nechá sa na neskôr.
+      if (h.adj && h.start < pos && h.end <= pos) continue;
       const amt = amountOf(h.ing);
       seen.add(h.ing);
       if (!amt) continue;
