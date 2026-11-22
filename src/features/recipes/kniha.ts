@@ -81,6 +81,11 @@ export const SAID: Record<string, string> = {
   majoran: "majorán", slanina: "slanin|pancett|špek", parky: "párk|párok", zeler: "zeler", petrzlen: "petržl", petrzlenova_vnat: "petržl|vňať",
   bryndza: "bryndz", spagety: "špaget|cestovin", cestoviny: "kolienk|cestovin", susienky: "sušienk", majoneza: "majonéz", tatarska: "tatársk",
   kakao: "kaka", prasok: "kypriac|prášk\\S* do peč", paradajky: "paradaj", klincek: "klinček", ryza_varena: "ryž", pazitka: "pažít", marhule: "marhu",
+  cokolada_horka: "čokolád", cokolada_biela: "čokolád", cokolada_mliecna: "čokolád", rum: "rum(?!un)", mascarpone: "mascarpon", jahody: "jahod", maliny: "malin",
+  skrob: "škrob", puding: "puding|pudink", zelatina: "želatín", zelatina_platky: "želatín", kokos: "kokos", piskoty: "piškót", banan: "banán", mak: "mak(om|u|a)?\\b",
+  cmar: "cmar", jogurt_biely: "jogurt", jogurt_grecky: "jogurt", ovsene_vlocky: "vločk", krupica: "krupic", ricotta: "ricott", kefir: "kefír",
+  ceresne: "čereš", slivky: "slivk", hrusky: "hrušk", pomaranc: "pomaranč", limetka: "limetk", mango: "mang", kiwi: "kiwi", javorovy_sirup: "sirup", mandle: "mandl",
+  pistacie: "pistáci", marcipan: "marcipán", amaretto: "amarett", brandy: "brandy|koňak", tekvicove_pyre: "tekvic", instantna_kava: "káv", kava: "káv|espress",
   listkove_cesto: "lístkov", skoricovy_cukor: "škoricov\\S* cukor|škoricov\\S* cukr", hrozienka: "hrozien", tvaroh: "tvaroh", struhanka: "strúhank", hrasok: "hrášok|hrášk", jablko: "jablk|jabĺk", kapia: "kápi",
 };
 /** Výraz, ktorý nájde surovinu v texte (na začiatku slova). */

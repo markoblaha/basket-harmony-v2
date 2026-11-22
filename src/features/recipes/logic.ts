@@ -31,7 +31,9 @@ const SPOON_UNITS = ["lyzica", "lyzicka", "strucik", "stipka", "hrst", "hrncek",
 export const isFreeAmount = (unit: string) => unit === "podla_chuti" || unit === "podla_potreby";
 
 /** „600 g“, „2 lyžice“, „1,5 lyžice“, „1 štipka“. */
-export function formatAmount(qty: number, unit: string): string {
+export function formatAmount(qty: number, rawUnit: string): string {
+  // „pack“ (balenie v obchode) je to isté ako „bal“.
+  const unit = rawUnit === "pack" ? "bal" : rawUnit;
   if (unit === "podla_chuti") return t("rc.unit.toTaste");
   if (unit === "podla_potreby") return t("rc.unit.asNeeded");
   if (unit === "g" || unit === "ml" || unit === "kg" || unit === "l") return formatQuantity(qty, unit) ?? "";
@@ -57,7 +59,8 @@ export function toGrams(foodKey: string | null, qty: number, unit: string): numb
     // Hrsť: bylinky a koreniny (lyžica do 7 g) 10 g, ostatné 30 g; hrnček 250 ml; balenie = hmotnosť balenia.
     case "hrst": return qty * (food.lyz <= 7 ? 10 : 30);
     case "hrncek": return qty * 250 * food.dens;
-    case "bal": return food.g ? qty * food.g : food.pack?.g ? qty * food.pack.g : null;
+    case "bal":
+    case "pack": return food.g ? qty * food.g : food.pack?.g ? qty * food.pack.g : null;
     // Plátok: hmotnosť kusu potraviny (eidam 40 g), inak 15 g (saláma, slanina).
     case "platok": return qty * (food.g ?? 15);
     default: return null;
@@ -72,7 +75,8 @@ export function roundQty(q: number, unit: string) {
     return Math.round(q / 10) * 10;
   }
   if (unit === "strucik" || unit === "stipka" || unit === "bal" || unit === "platok") return Math.max(1, Math.round(q));
-  if (unit === "ks" || unit === "lyzica" || unit === "lyzicka") return Math.max(0.5, Math.round(q * 2) / 2);
+  // Balenie (prášok do pečiva, puding) aj po polovičkách – „½ balíčka“ je bežné.
+  if (unit === "ks" || unit === "lyzica" || unit === "lyzicka" || unit === "pack") return Math.max(0.5, Math.round(q * 2) / 2);
   return Math.round(q * 10) / 10;
 }
 
