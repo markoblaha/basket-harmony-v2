@@ -4,8 +4,8 @@
  */
 import { describe, expect, it } from "vitest";
 import { FOODS } from "./foods";
-import { SAID, bookCheck, recipeAllergens, said, stepFoods } from "./kniha";
-import { findRef, recipeNutrition, scaleIngredients } from "./logic";
+import { SAID, bookCheck, recipeAllergens, said, stepAmounts, stepFoods } from "./kniha";
+import { findRef, leadAmount, recipeNutrition, scaleIngredients } from "./logic";
 import fixture from "./__fixtures__/kniha.json";
 import type { Recipe } from "./types";
 
@@ -166,5 +166,21 @@ describe("kniha: celá", () => {
   it("lasagne s vínom by mali siričitany – alergény idú zo surovín", () => {
     const fake = { ingredients: [{ food: "muka", qty: 1, unit: "g" }, { food: "parmezan", qty: 1, unit: "g" }] } as Recipe;
     expect(recipeAllergens(fake).allergens.sort()).toEqual(["lepok", "mlieko"]);
+  });
+});
+
+describe("množstvá priamo v postupe", () => {
+  const ing = (food: string, qty: number, unit: string, label: string, orig: string, group?: string) => ({ food, qty, unit, label, orig, ...(group ? { group } : {}) });
+  const amountOf = (x: { orig?: string }) => leadAmount(x.orig ?? "");
+  const show = (segs: { text: string; amt?: string; part?: boolean }[]) => segs.map((x) => x.text + (x.amt ? ` (${x.part ? "z " : ""}${x.amt})` : "")).join("");
+  it("doplní množstvo pri prvej zmienke, nie keď číslo už je v texte", () => {
+    const s = [ing("vajce", 2, "ks", "vajcia", "2 vajcia"), ing("muka", 1000, "g", "hladká múka", "1 kg hladkej múky"), ing("sol", 20, "g", "soľ", "20 g soli")];
+    const out = stepAmounts([{ text: "Pridajte 1 vajce, múku a soľ." }, { text: "Potrite vajcom a poprášte múkou." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Pridajte 1 vajce, múku (1 kg) a soľ (20 g).", "Potrite vajcom (2 ks) a poprášte múkou."]);
+  });
+  it("časť suroviny a rovnaká surovina v dvoch skupinách", () => {
+    const s = [ing("cukor", 100, "g", "kryštálový cukor", "100 g cukru", "Cesto"), ing("cukor", 50, "g", "kryštálový cukor", "50 g cukru", "Krém")];
+    expect(show(stepAmounts([{ text: "Prisypte polovicu cukru.", group: "Krém" }], s as never, amountOf)[0]!)).toBe("Prisypte polovicu cukru (z 50 g).");
+    expect(show(stepAmounts([{ text: "Prisypte cukor." }], s as never, amountOf)[0]!)).toBe("Prisypte cukor.");
   });
 });

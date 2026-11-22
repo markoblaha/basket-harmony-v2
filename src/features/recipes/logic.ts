@@ -194,6 +194,19 @@ function spoonForm(n: number, tbsp: boolean): string {
     : ["čajová lyžička", "čajové lyžičky", "čajovej lyžičky", "čajových lyžičiek"])[k] ?? "";
 }
 
+/**
+ * Množstvo zo začiatku riadku suroviny („500 g“, „2 polievkové lyžice“, „1½ lyžičky“, „1 štipka“); bez jednotky
+ * („3 vajcia“) len číslo s „ks“. Riadok bez čísla („soľ podľa chuti“) → null.
+ */
+export function leadAmount(line: string): string | null {
+  const m = line.match(LEAD_AMOUNT);
+  if (!m) return null;
+  return m[2] ? m[0].trim() : `${m[1]!.trim()} ks`;
+}
+const LEAD_AMOUNT = new RegExp(
+  String.raw`^\s*([\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*(?:\s*[–-]\s*[\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*)?)\s*((?:(?:polievkov|čajov)\S*\s+)?(?:g|kg|ml|l|dl|ks|kus\S*|lyžic\S*|lyžíc|lyžič\S*|štipk\S*|štipiek|balíč\S*|bal\.?|kock\S*|kociek|plátk\S*|plátok|strúč\S*|hrst\S*|hrnč\S*|konzerv\S*|zväz\S*|vrecúšk\S*|pohár\S*|šálk\S*|kvapk\S*|tabuľk\S*|tyčink\S*))?(?=[\s,)]|$)`,
+);
+
 /** Suroviny prepočítané na počet porcií. */
 export function scaleIngredients(r: Recipe, portions: number): Ingredient[] {
   const f = portions / r.portions;

@@ -8,8 +8,8 @@ import { formatNumber, t, tn, type Key } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import type { Estimator } from "@/features/lists/estimate";
 import { FOODS } from "./foods";
-import { bookCheck, recipeAllergens, type CheckRow } from "./kniha";
-import { formatAmount, ingName, metric, renderStep, roundQty, rowKey, scaleIngredients, scaleOrig, toGrams } from "./logic";
+import { bookCheck, recipeAllergens, stepAmounts, type CheckRow, type StepSeg } from "./kniha";
+import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, rowKey, scaleIngredients, scaleOrig, toGrams } from "./logic";
 import type { IngRow } from "./mk";
 import type { Ingredient, PrepHow, Recipe, Step } from "./types";
 
@@ -182,8 +182,33 @@ export function StepChips({ st }: { st: Pick<Step, "timerMin" | "heat"> }) {
   );
 }
 
-export function BookSteps({ r, portions }: { r: Recipe; portions: number }) {
+/** Kroky receptu z knihy s množstvami surovín priamo v texte (pri prvej zmienke suroviny), pre zvolené porcie. */
+export function bookStepSegs(r: Recipe, portions: number): StepSeg[][] {
   const scaled = scaleIngredients(r, portions);
+  const f = portions / r.portions;
+  const amountOf = (ing: Ingredient) => (ing.orig ? leadAmount(scaleOrig(ing.orig, f)) : ing.qty ? formatAmount(ing.qty, ing.unit) : null);
+  return stepAmounts(r.steps.map((st) => ({ ...st, text: renderStep(st.text, scaled) })), scaled, amountOf);
+}
+
+/** Text kroku s množstvami: „Pridajte múku (500 g)“ – množstvo zvýraznené. */
+export function StepText({ segs }: { segs: StepSeg[] }) {
+  return (
+    <>
+      {segs.map((x, k) => (
+        <Fragment key={k}>
+          {x.text}
+          {x.amt && <b className="amt"> ({x.part ? t("kb.ofAmount", { a: x.amt }) : x.amt})</b>}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/** Text kroku s množstvami ako obyčajný text (zdieľanie). */
+export const stepPlain = (segs: StepSeg[]) => segs.map((x) => x.text + (x.amt ? ` (${x.part ? t("kb.ofAmount", { a: x.amt }) : x.amt})` : "")).join("");
+
+export function BookSteps({ r, portions }: { r: Recipe; portions: number }) {
+  const segs = bookStepSegs(r, portions);
   const preps = prepsOf(r);
   return (
     <>
@@ -196,7 +221,9 @@ export function BookSteps({ r, portions }: { r: Recipe; portions: number }) {
           <span className="n">{i + 1}</span>
           <div className="grow">
             {st.group && st.group !== r.steps[i - 1]?.group && <div className="bgh">{st.group}</div>}
-            <p>{renderStep(st.text, scaled)}</p>
+            <p>
+              <StepText segs={segs[i] ?? [{ text: st.text }]} />
+            </p>
             <StepChips st={st} />
             <StepBoxes st={st} />
           </div>

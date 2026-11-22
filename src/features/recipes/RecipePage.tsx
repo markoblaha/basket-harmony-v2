@@ -19,7 +19,7 @@ import { NUTRIENTS, fmtNutrient, formatAmount, recipeNutrition, renderStep, riPc
 import { RCATS, art, fullCost, recipeRows, useHave } from "./mk";
 import { recipeAllergens } from "./kniha";
 import { AddRecipeSheet, PlanSheet } from "./sheets";
-import { BookIngredients, BookInfo, BookSteps } from "./book";
+import { BookIngredients, BookInfo, BookSteps, bookStepSegs, stepPlain } from "./book";
 import { PhotoSwiper } from "./Photos";
 import { useCart } from "./cart";
 import type { Recipe } from "./types";
@@ -120,7 +120,7 @@ export function RecipePage() {
       `${r.name} (${tn("rk.portions", por)})\n\n${t("rc.ingredients")}:\n` +
       scaled.map((x) => `• ${rows.find((y) => y.food === x.food)?.name ?? x.food} – ${formatAmount(x.qty, x.unit)}`).join("\n") +
       `\n\n${t("rc.steps")}:\n` +
-      r.steps.map((st, i) => `${i + 1}. ${renderStep(st.text, scaled)}`).join("\n");
+      (r.book ? bookStepSegs(r, por).map(stepPlain) : r.steps.map((st) => renderStep(st.text, scaled))).map((x, i) => `${i + 1}. ${x}`).join("\n");
     try {
       void navigator.clipboard.writeText(txt).then(
         () => toast.show(t("rk.copied"), "success"),

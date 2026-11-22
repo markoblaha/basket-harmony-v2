@@ -598,6 +598,7 @@ export const skRecipes = {
   "kb.h": "{h} h",
   "kb.hm": "{h} h {m} min",
   "kb.free": "netreba kupovať",
+  "kb.ofAmount": "z {a}",
   "kb.pinch": "štipka",
   "kb.spoonGrams": "≈ {g} g",
   "kb.optional": "voliteľné",

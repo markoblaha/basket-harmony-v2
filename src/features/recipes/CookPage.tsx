@@ -13,7 +13,7 @@ import { HelpBtn } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
 import { useCookRecipe, useRecipes } from "./api";
-import { PrepBox, StepChips, boxLines, prepsOf } from "./book";
+import { PrepBox, StepChips, StepText, bookStepSegs, boxLines, prepsOf } from "./book";
 import type { Step } from "./types";
 import { formatAmount, ingName, metric, renderStep, scaleIngredients, stepIngredients } from "./logic";
 import { bookAmount, duration } from "./book";
@@ -150,6 +150,8 @@ export function CookPage() {
   const steps = r.steps.length ? r.steps : [{ text: t("ck.noSteps") }];
   const st = steps[Math.min(i, steps.length - 1)]!;
   const scaled = scaleIngredients(r, portions);
+  // Kniha: množstvá surovín priamo v texte kroku (pri prvej zmienke suroviny).
+  const segs = r.book && r.steps.length ? bookStepSegs(r, portions) : null;
   // Podrobnosti kroku (kniha aj vlastné recepty prečítané Gemini) sú priamo v kroku.
   const det: Pick<Step, "done" | "tip" | "more" | "warn"> = st;
   const end = timers[i];
@@ -306,7 +308,7 @@ export function CookPage() {
               {/* Pri prvom kroku: čo treba pripraviť vopred (napr. tekvicové pyré). */}
               {i === 0 && prepsOf(r).map((x) => <PrepBox key={x.how.title} how={x.how} first />)}
               {/* Dlhší, podrobne rozpísaný krok má menšie písmo, aby sa zmestil na obrazovku. */}
-              <p className={`stx${st.text.length > 260 ? " xl" : st.text.length > 170 ? " lg" : ""}`}>{renderStep(st.text, scaled)}</p>
+              <p className={`stx${st.text.length > 260 ? " xl" : st.text.length > 170 ? " lg" : ""}`}>{segs ? <StepText segs={segs[i] ?? [{ text: st.text }]} /> : renderStep(st.text, scaled)}</p>
               {st.heat && <StepChips st={{ heat: st.heat }} />}
               {stepIngs.length > 0 && (
                 <div className="ck-ing" aria-label={t("ck.forStep")}>
@@ -382,7 +384,7 @@ export function CookPage() {
               {nextStep && (
                 <button type="button" className="ck-peek" onClick={() => move(1)}>
                   <small>{t("ck.nextLabel")}</small>
-                  <span className="pk-tx">{renderStep(nextStep.text, scaled)}</span>
+                  <span className="pk-tx">{segs ? <StepText segs={segs[i + 1] ?? [{ text: nextStep.text }]} /> : renderStep(nextStep.text, scaled)}</span>
                   <I n="caret-right" w="bold" />
                 </button>
               )}
