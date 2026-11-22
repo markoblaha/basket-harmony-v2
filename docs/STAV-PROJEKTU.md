@@ -984,6 +984,16 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     kontrola 219 zdrojov: 4 skutočné chyby – tekvicové rezy (lžíce/lžička) a 3 z Vaření.cz, ktoré v dátach píše 1/3 ako 1/4
     (buchty a české tvarohové koláče: mlieko 1/3 l; ovocné knedle: 1/3 kocky tvarohu) – opravené. Ostatné nálezy sú len iný
     zápis (1/2 = 0,5) alebo zaokrúhlenie stránky (Schwarzwald: na stránke 1,3 l, v dátach autora 1,25 l – ponechané 1,25 l).
+    **Množstvá v postupe (22. 11., pokyn majiteľa):** pri prvej zmienke suroviny v kroku sa za slovo doplní jej množstvo
+    pre zvolené porcie („múku (1 kg)“, „polovicu cukru (z 200 g)“) – v detaile, vo varení krok za krokom aj pri zdieľaní.
+    Text kroku ostáva podľa zdroja, množstvo je zo zoznamu surovín (`stepAmounts` v `kniha.ts`, `leadAmount` v `logic.ts`).
+    Nedopĺňa sa, keď číslo už v texte je („s 2 lyžicami mlieka“) alebo nie je jasné, ktorá z rovnakých surovín to je.
+    Pokrytie: 1 620 z 2 062 surovín. Výrazy „v robote“ → „v kuchynskom robote“, „rendlík“ → „kastrólik“, „s hákom“ → „s hnetacím hákom“.
+    **Potraviny (22. 11.):** 100 nových v `foods.ts` (USDA, alergény EÚ, gramy lyžíc, „skontroluj obal“ pri kupovaných
+    výrobkoch); všetky `x_*` v receptoch prepojené – žiadna neznáma surovina, alergény bez „a možno ďalšie“. Jednotka
+    `pack` = balenie (gramy z `pack.g`, zaokrúhľuje sa po polovičkách).
+    **Varianty jedla – návrh (22. 11.):** https://claude.ai/artifact/Dp2Wv4pxxdjsVQvpxzUS4b (zoznam s počtom variantov,
+    detail s prepínačom a „čím sa líši“, porovnanie vedľa seba; na príklade tiramisu). Čaká na schválenie majiteľom.
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
     stránke zdroja (porovnanie po vetách `tipy_vety.py` v scratchpade + ručná kontrola hraničných); 273 vlastných rád
     zmazaných, 5 skrátených na znenie originálu. Čas práce (`active_minutes`) zmazaný všade – žiadny zdroj ho neuvádza.
