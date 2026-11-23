@@ -1,0 +1,169 @@
+"""Linka receptov v1 – recept zo súboru (preklad zo snímku stránky) → kontroly → fotky → riadky do DB.
+
+Kroky (každý recept rovnako):
+  1. snimok.cjs  – snímok stránky (viditeľný text, fotky)        → <pracovný>/snimky/<id>.json
+  2. fotky.py    – fotky z článku, originálne rozlíšenie, ostrosť → <pracovný>/fotky/<id>/
+  3. pilot/*.txt – recept po slovensky presne podľa stránky (formát nižšie, píše sa ručne / prekladom)
+  4. linka.py    – kontroly + fotky do public/kniha/v2 + riadky do DB (JSON)
+
+Formát receptu:
+  === id
+  nazov: …   pod: <podkategória>   vytazok: text | porcie: N | scale: piece|whole|free
+  stranka: cas=…; narocnost=1-3      (len ak stránka uvádza)
+  zdroj: url | web | autor | hodnotenie | počet
+  jazyk: sk                           (ak je zdroj po slovensky, inak cs)
+  [suroviny]   orig | label | food | qty | unit | skupina
+  [postup]     riadok = krok;  [Skupina] = skrytá skupina surovín;  ### Nadpis zo stránky;  TIP: rada zo stránky
+
+python3 linka.py <pracovný priečinok> <výstup.json>
+"""
+import glob, io, json, os, re, sys
+from PIL import Image
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+FOODS = set(re.findall(r"^\s*([a-z0-9_]+): f\(", open(f"{ROOT}/src/features/recipes/foods.ts").read(), re.M))
+UNITS = {"g", "ml", "ks", "lyzica", "lyzicka", "pack", "stipka", "hrncek", ""}
+CZ = re.compile(r"\b(troub|mouk|máslo|másla|vejce|smetan|lednic|těst|nechte|přidejte|mísy|míse|ořech|žloutk|bílk|šlehač|pečicí|rendlík|krupicov)", re.I)
+
+def parse(path):
+    out = []
+    for blk in open(path).read().split("=== ")[1:]:
+        lines = blk.strip().split("\n")
+        r = {"id": lines[0].strip(), "ings": [], "steps": [], "lang": "cs", "page": {}}
+        mode, grp, vg = None, "", None
+        for l in lines[1:]:
+            l = l.rstrip()
+            if not l.strip():
+                continue
+            if l == "[suroviny]": mode = "i"; continue
+            if l == "[postup]": mode = "s"; continue
+            if mode is None:
+                k, _, v = l.partition(":")
+                v = v.strip()
+                if k == "nazov": r["name"] = v
+                elif k == "pod": r["sub"] = v
+                elif k == "jazyk": r["lang"] = v
+                elif k == "vytazok":
+                    y, p, sc = [x.strip() for x in v.split("|")]
+                    r["yield"], r["portions"], r["scale"] = y, int(p.split(":")[1]), sc.split(":")[1].strip()
+                elif k == "stranka":
+                    for part in filter(None, (x.strip() for x in v.split(";"))):
+                        a, b = part.split("=")
+                        r["page"]["time" if a == "cas" else "difficulty"] = b if a == "cas" else int(b)
+                elif k == "zdroj":
+                    u, site, author, rat, vot = [x.strip() for x in v.split("|")]
+                    r["src"] = {"url": u, "site": site, "author": author, "rating": float(rat) if rat else None, "votes": int(vot) if vot else None}
+                continue
+            if mode == "i":
+                if l.startswith("## "): grp = l[3:].strip(); continue
+                p = [x.strip() for x in l.split("|")]
+                while len(p) < 6: p.append("")
+                r["ings"].append({"orig": p[0], "label": p[1], "food": p[2], "qty": float(p[3] or 0), "unit": p[4], "group": p[5] or grp})
+            else:
+                if l.startswith("### "): vg = l[4:].strip(); continue
+                if l.startswith("TIP:"):
+                    r["steps"][-1]["tip"] = l[4:].strip(); continue
+                st = {"src": "A"}
+                m = re.match(r"\[([^\]]+)\]\s*(.*)", l)
+                if m: st["ingGroup"], l = m.group(1), m.group(2)
+                st["text"] = l
+                if vg: st["group"] = vg
+                t = timer(l)
+                if t: st["timerMin"] = t
+                r["steps"].append(st)
+        out.append(r)
+    return out
+
+def timer(t):
+    if re.search(r"pred začatím|pred začiatkom", t): return None
+    m = re.findall(r"(\d+)(?:\s*[–-]\s*\d+)?\s*(minút|minúty|minútu|min\b|hodín|hodiny|hodinu)", t)
+    if len(m) != 1: return None
+    v = int(m[0][0]) * (60 if m[0][1].startswith("hod") else 1)
+    return v if v <= 180 else None
+
+def nums(s):
+    return {x.replace(",", ".") for x in re.findall(r"\d+(?:[.,]\d+)?", s)}
+
+def check(r, snap):
+    err, warn = [], []
+    src = snap["text"]
+    srcnums = nums(src)
+    if r["src"]["url"] != snap["url"]: err.append("adresa receptu ≠ snímok")
+    gs = {i["group"] for i in r["ings"]}
+    for i in r["ings"]:
+        if i["food"] not in FOODS: err.append(f"neznáma potravina {i['food']} ({i['orig']})")
+        if i["unit"] not in UNITS: err.append(f"neznáma jednotka {i['unit']} ({i['orig']})")
+        miss = {n for n in nums(i["orig"]) if n not in srcnums and n not in {"1", "2"}}
+        if miss: err.append(f"čísla {sorted(miss)} nie sú na stránke ({i['orig']})")
+        if i["qty"] == 0 and re.match(r"\d", i["orig"]): warn.append(f"množstvo 0, hoci riadok má číslo ({i['orig']})")
+    for s in r["steps"]:
+        if s.get("ingGroup") and s["ingGroup"] not in gs: err.append(f"skupina [{s['ingGroup']}] nie je v surovinách")
+        for t in (s["text"], s.get("tip", "")):
+            for n in re.findall(r"(\d+)\s*°C|(\d+)\s*stup", t):
+                n = n[0] or n[1]
+                if n not in srcnums: err.append(f"teplota {n} °C nie je na stránke")
+            if CZ.search(t): err.append(f"české slovo v texte: {CZ.search(t).group(0)}")
+    if not r["steps"]: err.append("bez postupu")
+    for k in ("name", "sub", "yield", "portions", "scale"):
+        if k not in r: err.append(f"chýba {k}")
+    return err, warn
+
+def dhash(path, n=8):
+    g = Image.open(path).convert("L").resize((n + 1, n), Image.LANCZOS)
+    px = list(g.getdata())
+    return sum(1 << i for i in range(n * n) if px[(i // n) * (n + 1) + i % n] > px[(i // n) * (n + 1) + i % n + 1])
+
+def photos(rid, fotodir, outdir):
+    cands = json.load(open(f"{fotodir}/{rid}/kandidati.json"))
+    ok = [c for c in cands if c["ok"]]
+    title = [c for c in ok if c["title"]] or ok[:1]
+    pick = []
+    for c in title + [c for c in ok if c not in title]:
+        h = dhash(c["file"])
+        # takmer rovnaká fotka (iný výrez tej istej scény) sa neberie dvakrát
+        if any(bin(h ^ dhash(p["file"])).count("1") <= 12 for p in pick):
+            continue
+        pick.append(c)
+        if len(pick) == 3:
+            break
+    for k, c in enumerate(pick, 1):
+        im = Image.open(c["file"]).convert("RGB")
+        for w, suf in ((2000, f"-{k}"), (800, f"-{k}s")):
+            if suf.endswith("s") and k > 1: continue
+            x = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            x.save(f"{outdir}/{rid}_p{suf}.webp", "WEBP", quality=88, method=6)
+    return [{"url": c["url"], "w": c["w"], "h": c["h"], "sharp": c["sharp"]} for c in pick]
+
+def row(r, ph):
+    page = r["page"]
+    minutes = int(re.findall(r"\d+", page["time"])[0]) if page.get("time") else 60
+    ver = {"kind": "copy", "pipeline": "linka v1", "lang": "sk", "source_lang": r["lang"],
+           "method": "recept presne podľa viditeľného textu stránky, preložený do slovenčiny; suroviny a množstvá ako v origináli",
+           "source": {"site": r["src"]["site"], "author": r["src"]["author"], "rating": r["src"]["rating"], "votes": r["src"]["votes"]},
+           "photos": {"status": "source", "note": "fotky zo stránky receptu – len pre testovaciu appku a ako predloha", "items": ph},
+           "time_estimated": False}
+    if page: ver["page"] = page
+    return {"id": r["id"], "name": r["name"], "sub": r["sub"], "minutes": max(1, minutes), "difficulty": page.get("difficulty"),
+            "portions": r["portions"], "scale": r["scale"], "yield": r["yield"],
+            "ingredients": [{k: v for k, v in i.items() if v not in ("", None)} | {"qty": i["qty"]} for i in r["ings"]],
+            "steps": r["steps"], "verification": ver, "image_path": f"/kniha/v2/{r['id']}_p-1.webp", "image_count": len(ph),
+            "src": r["src"]}
+
+def main(work, out):
+    rows, bad = [], 0
+    for f in sorted(glob.glob(f"{os.path.dirname(__file__)}/pilot/*.txt")):
+        for r in parse(f):
+            snap = json.load(open(f"{work}/snimky/{r['id']}.json"))
+            err, warn = check(r, snap)
+            ph = photos(r["id"], f"{work}/fotky", f"{ROOT}/public/kniha/v2") if not err else []
+            if not ph: err.append("žiadna fotka nespĺňa kontrolu (min. 1000 px, ostrá)")
+            print(f"{'OK ' if not err else 'CHYBA'} {r['id']:26s} suroviny {len(r['ings']):2d}, kroky {len(r['steps']):2d}, fotky {len(ph)}")
+            for e in err: print("   ✗", e)
+            for w in warn: print("   ·", w)
+            if err: bad += 1; continue
+            rows.append(row(r, ph))
+    json.dump(rows, open(out, "w"), ensure_ascii=False)
+    print(f"{len(rows)} receptov pripravených, {bad} s chybou")
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

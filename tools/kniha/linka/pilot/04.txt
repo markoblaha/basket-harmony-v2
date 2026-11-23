@@ -1,0 +1,154 @@
+=== tvarohove_kolace
+nazov: Tvarohové koláče s višňami
+pod: kysnute
+vytazok: 16 ks | porcie: 16 | scale: piece
+stranka:
+zdroj: https://vikendovepeceni.cz/2020/05/tvarohove-kolace-s-visnemi/ | Víkendové pečení | Míša Landová (cukrárka) | |
+[suroviny]
+## Kysnuté cesto
+320 g hladkej múky | hladká múka | muka | 320 | g | Kysnuté cesto
+štipka soli | soľ | sol | 1 | stipka | Kysnuté cesto
+50 g kryštálového cukru | kryštálový cukor | cukor | 50 | g | Kysnuté cesto
+20 g čerstvého droždia | droždie | drozdie | 20 | g | Kysnuté cesto
+130–140 ml mlieka | mlieko | mlieko | 135 | ml | Kysnuté cesto
+5 žĺtkov | žĺtky | zltok | 5 | ks | Kysnuté cesto
+60 g rastlinného oleja | rastlinný olej | olej | 60 | g | Kysnuté cesto
+citrónová kôra | citrónová kôra | citron_kora | 0 | | Kysnuté cesto
+## Tvarohová plnka
+250 g tvarohu v kocke | tvaroh | tvaroh | 250 | g | Tvarohová plnka
+50 g kyslej smotany | kyslá smotana | kysla_smotana | 50 | g | Tvarohová plnka
+1–2 lyžice práškového cukru | práškový cukor | cukor_mly | 1.5 | lyzica | Tvarohová plnka
+2 žĺtky (alebo 1 celé vajce) | žĺtky | zltok | 2 | ks | Tvarohová plnka
+citrónová kôra | citrónová kôra | citron_kora | 0 | | Tvarohová plnka
+## Drobenka
+65 g polohrubej múky | polohrubá múka | muka_polohruba | 65 | g | Drobenka
+40 g kryštálového cukru | kryštálový cukor | cukor | 40 | g | Drobenka
+40 g masla | maslo | maslo | 40 | g | Drobenka
+## Príprava koláčov
+350–400 g višní (kompótovaných, mrazených) | višne | visne | 375 | g | Príprava koláčov
+na potretie – 1 žĺtok + trochu mlieka (alebo 1 celé vajce) | žĺtok | zltok | 1 | ks | Príprava koláčov
+cca 30 g rozpusteného masla + rum na pokvapkanie horúcich koláčov | maslo | maslo | 30 | g | Príprava koláčov
+[postup]
+### Kysnuté cesto
+[Kysnuté cesto] Z vlažného mlieka, lyžičky cukru a droždia pripravte kvások. Múku preosejte do misy so štipkou soli a zvyškom cukru, premiešajte. Do vzídeného kvásku vmiešajte žĺtky s olejom, pridajte citrónovú kôru a zmes vlejte do misy s múkou. Vypracujte hladké a nelepivé cesto, ručne alebo v kuchynskom robote. Cesto dajte do misy, zakryte utierkou a nechajte na teplom mieste vykysnúť. Ak chcete kysnutie urýchliť, pretiahnite misu fóliou a dajte do rúry zapnutej na 35–40 stupňov. Vykysnuté cesto prepracujte a rozdeľte na 16 kúskov. Z každého vyvaľkajte malý bochníček a nechajte pod utierkou znova vykysnúť.
+### Tvarohová plnka
+[Tvarohová plnka] Všetky suroviny premiešajte dohladka, podľa chuti môžete prisladiť.
+### Drobenka
+[Drobenka] Múku s cukrom dajte do misy a premiešajte. Pridajte na kúsky nakrájané, zľahka zmäknuté maslo a rukou vypracujte drobenku.
+### Príprava koláčov
+Rúru predhrejte na 190 stupňov, dva plechy vyložte papierom na pečenie. Vykysnuté bochníčky roztlačte na placky a do každej dajte lyžičku tvarohovej plnky. Zabaľte, spoje dobre pritlačte a spojom nadol položte na plech. Opäť zľahka prstami roztlačte na placku a okraje potrite rozšľahaným vajíčkom (žĺtkom). Do stredu dajte višne a zasypte ich drobenkou. Dajte piecť do vyhriatej rúry na 15–20 minút, kým pekne nezozlatnú.
+[Príprava koláčov] Medzitým si v kastróliku rozpustite maslo, pridajte rum a touto zmesou ihneď po vytiahnutí z rúry koláče pokvapkajte. Nechajte vychladnúť a pustite sa do nich.
+TIP: Ak použijete mrazené višne, dajte ich do kastróla, pridajte lyžicu kryštálového cukru a zalejte malým množstvom vody. Len krátko povarte, sceďte cez sitko a nechajte vychladnúť.
+
+=== rakvicky
+nazov: Rakvičky so šľahačkou
+pod: zakusky
+vytazok: 25–35 kusov | porcie: 30 | scale: piece
+stranka: cas=< 75 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/rakvicky-se-slehackou | Apetit | Redakcia Apetit (Apetit 2010/10) | 4.5 | 310
+[suroviny]
+1 vajce | vajce | vajce | 1 | ks
+4 žĺtky | žĺtky | zltok | 4 | ks
+250 g práškového cukru | práškový cukor | cukor_mly | 250 | g
+1 balíček vanilkového cukru | vanilkový cukor | cukor_vanil | 1 | pack
+tuk na vymazanie formičiek | tuk na pečenie | tuk | 0 |
+300 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 300 | ml
+[postup]
+Rúru včas predhrejte na 180–190 °C.
+Na cesto na rakvičky vyšľahajte vajce, žĺtky a oba cukry elektrickým šľahačom do hustej bielej peny. Ak šľaháte ručne, trvá to asi 40 minút, kým nie je hmota naozaj poriadne napenená a nezväčší objem.
+Formičky vymažte tukom, naplňte lyžicou do 2/3, rozložte ich na plech a vložte do predhriatej rúry.
+Hneď ako rakvičky vybehnú, stlmte rúru na 150 °C a pomaly dopekajte ďalších zhruba 30 minút, aby boli vnútri prepečené a na povrchu svetlé.
+TIP: Pri pečení neotvárajte rúru, hrozí, že cesto „spadne“.
+Nechajte ich trochu vychladnúť vo formičkách a potom vyklopte. Pri podávaní ich nastriekajte vyšľahanou nesladenou šľahačkou cukrárskym vreckom so zrezanou trubičkou.
+TIP: Korpusy vám dobre zabalené v chlade a suchu vydržia niekoľko dní. Ak nemáte formičky na rakvičky, môžete žĺtkovou hmotou naplniť košíčky alebo iné tvary. Rakvičky môžete aj ozdobiť, napríklad sekanými pistáciami, lyofilizovanými malinami alebo plátkami jahôd s lístkami mäty. Formičky môžete navyše vysypať hrubou múkou, ale nie je to nutné.
+
+=== marokanky
+nazov: Marokánky
+pod: cukrovie
+vytazok: asi 40 kusov | porcie: 40 | scale: piece
+stranka: cas=50 min; narocnost=1
+zdroj: https://www.oetker.cz/receptare/r/marokanky | Dr. Oetker | Dr. Oetker | 4.6 | 21
+[suroviny]
+## Na cesto
+250 ml smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 250 | ml | Na cesto
+40 g cukru | cukor | cukor | 40 | g | Na cesto
+1 balíček vanilínového cukru Dr. Oetker | vanilínový cukor | cukor_vanil | 1 | pack | Na cesto
+40 g hladkej múky | hladká múka | muka | 40 | g | Na cesto
+100 g kandizovaného ovocia | kandizované ovocie | kandizovana_kora | 100 | g | Na cesto
+80 g nasekaných mandlí | mandle | mandle | 80 | g | Na cesto
+80 g nasekaných vlašských orechov | vlašské orechy | orechy | 80 | g | Na cesto
+## Na polevu
+1 balenie čokolády na pečenie 46 % Dr. Oetker | čokoláda na pečenie | cokolada_horka | 1 | pack | Na polevu
+[postup]
+### Príprava cesta a pečenie
+[Na cesto] Na prípravu cesta v hrnci za stáleho miešania povaríme smotanu s cukrom, vanilínovým cukrom a múkou asi 3 minúty. Pridáme kandizované ovocie, mandle a orechy a dôkladne zamiešame. Necháme vychladnúť a na plechy vyložené papierom na pečenie tvoríme pomocou lyžičky kôpky. Vložíme do predhriatej rúry a pečieme. Doba pečenia: 12–15 minút. Elektrická rúra: 180 °C, horúcovzdušná rúra: 160 °C.
+Marokánky necháme vychladnúť.
+### Príprava polevy
+[Na polevu] Čokoládu rozpustíme a pomocou štetca alebo mašľovačky potrieme spodnú stranu marokánok. Necháme stuhnúť.
+
+=== tvarohove_knedle_jahody
+nazov: Tvarohové knedle s jahodami zo Savoye
+pod: sladke_jedla
+vytazok: pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/tvarohove-knedliky-s-jahodami-ze-savoye | Apetit | Redakcia Apetit (Apetit 2017/7) | 3.9 | 62
+[suroviny]
+40 g zmäknutého masla | maslo | maslo | 40 | g
+250 g mäkkého tvarohu vo vaničke | mäkký tvaroh | tvaroh | 250 | g
+60 g žĺtkov | žĺtky | zltok | 60 | g
+1 vajce | vajce | vajce | 1 | ks
+50 g hrubej pšeničnej múky | hrubá múka | muka_hruba | 50 | g
+50 g kryštálového cukru | kryštálový cukor | cukor | 50 | g
+150 g strúhanky z bieleho chleba | strúhanka z bieleho chleba | struhanka | 150 | g
+500 g pekných jahôd | jahody | jahody | 500 | g
+## Na dokončenie
+strúhaný perník na posypanie | strúhaný perník | pernik | 0 | | Na dokončenie
+600 g tvrdého strúhaného tvarohu na posypanie | tvrdý tvaroh | tvaroh | 600 | g | Na dokončenie
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 | | Na dokončenie
+rozpustené maslo na poliatie | maslo | maslo | 0 | | Na dokončenie
+[postup]
+Do misy dajte maslo, mäkký tvaroh, žĺtky, vajce, múku, cukor aj strúhanku – tú zapracúvajte postupne, niekedy jej stačí menej. Vypracujte cesto, ktoré by sa nemalo trhať. Zabaľte ho do potravinovej fólie a nechajte minimálne 2 hodiny odležať.
+Potom oddeľujte kúsky cesta, tvorte z nich placky (cesto by malo byť zhruba 5 mm hrubé) a balte do nich celé jahody.
+Pripravené knedle varte vo vriacej osolenej vode 5–10 minút, čas varu závisí od veľkosti ovocia zabaleného vnútri.
+[Na dokončenie] Hotové knedle podávajte posypané nastrúhaným perníkom a tvarohom, pocukrované a poliate maslom.
+
+=== medove_rezy
+nazov: Medové rezy
+pod: kolace_rezy
+vytazok: 10–12 ks | porcie: 11 | scale: piece
+stranka:
+zdroj: https://vikendovepeceni.cz/2021/04/medove-rezy/ | Víkendové pečení | Míša Landová (cukrárka) | |
+[suroviny]
+## Medový plát
+250 g hladkej múky | hladká múka | muka | 250 | g | Medový plát
+80 g masla | maslo | maslo | 80 | g | Medový plát
+50 g kryštálového cukru | kryštálový cukor | cukor | 50 | g | Medový plát
+25 g medu | med | med | 25 | g | Medový plát
+1/2 lyžičky jedlej sódy | jedlá sóda | soda | 0.5 | lyzicka | Medový plát
+1 vajce | vajce | vajce | 1 | ks | Medový plát
+1–2 lyžice rumu | rum | rum | 1.5 | lyzica | Medový plát
+## Žĺtkový krém s medom
+250 ml mlieka (plnotučného, polotučného) | mlieko | mlieko | 250 | ml | Žĺtkový krém s medom
+2 žĺtky | žĺtky | zltok | 2 | ks | Žĺtkový krém s medom
+50 g kryštálového cukru | kryštálový cukor | cukor | 50 | g | Žĺtkový krém s medom
+20 g hladkej múky | hladká múka | muka | 20 | g | Žĺtkový krém s medom
+15 g kukuričného škrobu | kukuričný škrob | skrob | 15 | g | Žĺtkový krém s medom
+1–2 lyžice medu | med | med | 1.5 | lyzica | Žĺtkový krém s medom
+150 g masla | maslo | maslo | 150 | g | Žĺtkový krém s medom
+rum podľa chuti | rum | rum | 0 | | Žĺtkový krém s medom
+## Čokoládová poleva
+150 g horkej čokolády 55–60 % (Callebaut 811) | horká čokoláda | cokolada_horka | 150 | g | Čokoládová poleva
+150 g smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 150 | g | Čokoládová poleva
+[postup]
+### Medový plát
+[Medový plát] Zo všetkých surovín vypracujte hladké cesto, zabaľte do fólie a nechajte v chladničke odležať.
+Plech vyložte papierom na pečenie, cesto rozvaľkajte na obdĺžnik cca 36 × 26 cm a dajte piecť do rúry vyhriatej na 180 stupňov zhruba na 10 minút. Nechajte vychladnúť.
+### Žĺtkový krém s medom
+[Žĺtkový krém s medom] Mlieko dajte do kastróla a zohrejte. Žĺtky prešľahajte s cukrom, potom pridajte múku, škrob a dobre zamiešajte. Zmes zalejte za stáleho miešania horúcim mliekom, vlejte späť do kastróla a na miernom ohni cca 5 minút povarte. Ku koncu pridajte med a dobre rozmiešajte.
+[Žĺtkový krém s medom] Krém nechajte vychladnúť na teplotu cca 25–26 stupňov. Môžete buď pomalým miešaním v kuchynskom robote, alebo ho zakryte fóliou a nechajte pri izbovej teplote vychladnúť. Následne krém vyšľahajte a po častiach zašľahajte zľahka zmäknuté maslo. Podľa chuti pridajte rum.
+### Zostavenie rezu
+Medový plát pozdĺžne rozrežte na tri rovnako široké úzke pásy. Prvý pás položte na tácku, pokvapkajte rumom a rozotrite časť krému. Pritlačte druhým pásom plátu, opäť pokvapkajte rumom a potrite krémom. Zakončite tretím pásom a zľahka pritlačte. Celý rez potrite zvyškom krému (boky aj vrch) a dajte do chladničky vychladiť a uležať. Ak je na vás rum príliš silný, môžete ho zriediť prevarenou vodou.
+### Čokoládová poleva
+[Čokoládová poleva] Čokoládu zalejte horúcou smotanou, nechajte chvíľku odstáť, potom vymiešajte na hladkú emulziu. Za občasného miešania nechajte polevu vychladnúť a zľahka zhustnúť. Vychladený rez si položte na chladiacu mriežku alebo podložte dvoma pohárikmi a celý polejte vychladnutou polevou. Nožom uhlaďte do roviny a dajte do chladničky aspoň na dva dni uležať.
+Rezy krájajte ostrým hladkým nožom, ktorý si môžete nahriať v horúcej vode. Pred servírovaním nechajte chvíľku pri izbovej teplote.
+TIP: Začnite s dostatočným predstihom, uležanie je naozaj potrebné. Ak nie ste priaznivci čokolády, môžete polevu pokojne vynechať a obaliť celý rez sekanými alebo nahrubo mletými orechmi.

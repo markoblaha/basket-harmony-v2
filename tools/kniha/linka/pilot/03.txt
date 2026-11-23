@@ -1,0 +1,148 @@
+=== islske_dorticky
+nazov: Išlerské orechové tortičky
+pod: cukrovie
+vytazok: asi 30 ks | porcie: 30 | scale: piece
+stranka:
+zdroj: https://vikendovepeceni.cz/2023/12/iselske-orechove-dorticky/ | Víkendové pečení | Míša Landová (cukrárka) | |
+[suroviny]
+## Kakaové cesto
+140 g hladkej múky | hladká múka | muka | 140 | g | Kakaové cesto
+10 g prírodného či holandského kakaa | kakao | kakao | 10 | g | Kakaové cesto
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Kakaové cesto
+25 g mletých vlašských orechov | mleté vlašské orechy | orechy | 25 | g | Kakaové cesto
+100 g masla | maslo | maslo | 100 | g | Kakaové cesto
+1 žĺtok | žĺtok | zltok | 1 | ks | Kakaové cesto
+štipka škorice | škorica | skorica | 1 | stipka | Kakaové cesto
+## Orechová plnka
+50 g mletých vlašských orechov | mleté vlašské orechy | orechy | 50 | g | Orechová plnka
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Orechová plnka
+50 g masla | maslo | maslo | 50 | g | Orechová plnka
+rum | rum | rum | 0 | | Orechová plnka
+## Dokončenie
+100 g horkej čokolády 50–60 % | horká čokoláda | cokolada_horka | 100 | g | Dokončenie
+10–15 g kakaového masla | kakaové maslo | kakaove_maslo | 12 | g | Dokončenie
+polovice vlašských orechov | vlašské orechy | orechy | 0 | | Dokončenie
+[postup]
+### Kakaové cesto
+[Kakaové cesto] Múku, kakao, škoricu aj práškový cukor preosejte do misy, pridajte mleté orechy, len zľahka povolené maslo, žĺtok a pomocou plochej metly vypracujte cesto. Zabaľte ho do fólie a dajte na niekoľko hodín odležať do chladu, ideálne cez noc.
+Odležané cesto rozvaľkajte na zľahka pomúčenej ploche na hrúbku asi 4 mm a vykrojte krúžky s priemerom 4 cm. Kladte na plech vyložený papierom, ja pečiem na perforovanej podložke, a pečte v rúre vyhriatej na 180 stupňov (horúci vzduch) asi 8–10 minút. Nechajte úplne vychladnúť.
+### Orechová plnka
+[Orechová plnka] Zmäknuté maslo vymiešajte s cukrom a rumom do peny, potom prisypte mleté orechy a premiešajte. Rumu dajte podľa chuti, ja som teda rozhodne nešetrila. Pomocou vrecka naneste krém na polovicu krúžkov, druhou polovicou ich zakryte a zľahka pritlačte. Dajte do chladu stuhnúť.
+### Dokončenie
+[Dokončenie] Asi dve tretiny čokolády rozpustite, pridajte kakaové maslo a zvyšnú tretinu čokolády a miešajte do úplného rozpustenia. V čokoláde postupne namáčajte jednu polovicu zlepených krúžkov a ešte kým poleva stuhne, položte na každý krúžok polovicu orecha. Nechajte v chlade niekoľko dní po naplnení uležať.
+
+=== tiramisu
+nazov: Tiramisu
+pod: dezerty
+vytazok: cca 4–6 porcií | porcie: 5 | scale: free
+stranka:
+zdroj: https://vikendovepeceni.cz/2019/02/tiramisu/ | Víkendové pečení | Míša Landová (cukrárka) | |
+[suroviny]
+3 menšie vajcia | vajcia | vajce | 3 | ks
+100 g kryštálového cukru + 35 ml vody | kryštálový cukor | cukor | 100 | g
+250 g mascarpone | mascarpone | mascarpone | 250 | g
+1 balenie cukrárskych piškót 200 g | cukrárske piškóty | piskoty | 200 | g
+hrnček silnej čiernej kávy | silná čierna káva | kava | 1 | hrncek
+mandľový likér Amaretto | amaretto | amaretto | 0 |
+kakao na posypanie | kakao | kakao | 0 |
+[postup]
+Cukor zalejte vodou a spolu prevarte na cukrový sirup s teplotou cca 115–116 stupňov. Medzitým si vajcia vyšľahajte do peny. Hneď ako sirup dosiahne požadovanú teplotu, za stáleho šľahania ho opatrne vlejte do vajíčok. Pokračujte v šľahaní, kým nie je hmota pekne hustá a nadýchaná.
+TIP: Cukrovým sirupom sú vajcia čiastočne tepelne upravené a cukor sa dobre rozpustí. Ak sa vajec nebojíte, pokojne si vyšľahajte len žĺtky s cukrom, z bielkov pripravte sneh a všetko opatrne spojte s mascarpone.
+Mascarpone vyšľahajte a po častiach doň opatrne vmiešajte (všľahajte) vaječnú penu. Nečakajte tuhý ani pevný krém, je dosť tekutý.
+Do kávy pridajte podľa chuti mandľový likér, pripravte si misku vhodnej veľkosti. Ja som použila keramickú formu s rozmerom cca 23 × 15 cm.
+Piškóty krátko namočte z oboch strán v káve a poukladajte na dno misky. Zalejte polovicou krému. Rozložte druhú vrstvu namočených piškót a zalejte zvyškom krému. Uhlaďte do roviny a husto posypte kakaom. Piškóty nemusíte spotrebovať všetky, záleží od veľkosti misky a množstva krému.
+Tiramisu dajte do chladničky aspoň na 4 hodiny vychladiť, pokojne aj do druhého dňa.
+
+=== indianky
+nazov: Indiánky od cukrára Skálu
+pod: zakusky
+vytazok: 24 ks | porcie: 24 | scale: piece
+stranka: cas=< 75 min; narocnost=3
+zdroj: https://www.apetitonline.cz/recept/indianky-od-cukrare-skaly | Apetit | cukrár Lukáš Skála (Apetit 2023/10) | 4.2 | 6
+[suroviny]
+## Na piškóty (bufléry)
+210 g kryštálového cukru | kryštálový cukor | cukor | 210 | g | Na piškóty (bufléry)
+26 g vanilkového pudingového prášku | vanilkový pudingový prášok | puding | 26 | g | Na piškóty (bufléry)
+8 vajec, žĺtky a bielky zvlášť | vajcia | vajce | 8 | ks | Na piškóty (bufléry)
+260 g hladkej pšeničnej múky, preosiatej | hladká múka | muka | 260 | g | Na piškóty (bufléry)
+## Na bielkový krém
+300 g kryštálového cukru, rozdeleného na 3 časti (75 g, 75 g a 150 g) | kryštálový cukor | cukor | 300 | g | Na bielkový krém
+150 g čerstvých bielkov | bielky | bielok | 150 | g | Na bielkový krém
+80 ml vody | voda | voda | 80 | ml | Na bielkový krém
+## Na polevu
+1,5 kg horkej čokolády | horká čokoláda | cokolada_horka | 1500 | g | Na polevu
+450 g kakaového masla | kakaové maslo | kakaove_maslo | 450 | g | Na polevu
+[postup]
+Predhrejte rúru na 210 °C. Vyložte plechy papierom na pečenie.
+[Na piškóty (bufléry)] Na bufléry premiešajte cukor s pudingom. Pridajte bielky a vyšľahajte do krémového snehu.
+[Na piškóty (bufléry)] V čistej mise vyšľahajte žĺtky do peny, jemne vmiešajte do bielkovej zmesi.
+[Na piškóty (bufléry)] Potom pridajte preosiatu múku a krátko stierkou premiešajte.
+Preložte cesto do cukrárskeho vrecka s hladkou zdobiacou špičkou (Lukáš používa špičku číslo 12) a nastriekajte na plech piškóty s priemerom 5,5 cm.
+Vložte plech s piškótami do rúry, ihneď znížte teplotu na 190 °C a pečte cca 14 minút dozlatista.
+Upečené bufléry stiahnite aj s papierom na pečenie z plechu a nechajte vychladnúť.
+[Na bielkový krém] Pripravte bielkový krém. Cukor rozdeľte na 3 časti – 75 g, 75 g a 150 g. Začnite šľahať bielky a hneď ako zbelejú, pridajte 75 g cukru a ďalej šľahajte.
+[Na bielkový krém] Keď začne sneh tuhnúť, pridajte ďalších 75 g cukru.
+[Na bielkový krém] Medzitým pripravte cukrový sirup. Zvyšných 150 g cukru vsypte do kastróla, zalejte 80 ml vody. Nechajte cukor rozpustiť a potom varte, kým sirup nedosiahne teplotu 120 °C.
+Sneh ďalej šľahajte a začnite k nemu tenkým prúdom pri stene nádoby prilievať sirup.
+Nechajte ho úplne zapracovať. Nie je však žiaduce šľahať do vychladnutia, to by trvalo dlho a krém by mohol spadnúť.
+Keď je sirup zapracovaný a krém nadýchaný a vlažný (v kréme bez problémov udržíte prst), prestaňte šľahať.
+Vlažný krém preložte do cukrárskeho vrecka s hladkou špičkou (Lukáš používa špičku číslo 14) a nastriekajte kolmo a neprerušovane na každý buflér tvar indiánka.
+[Na polevu] Pripravte polevu. Kakaové maslo dajte do hrnca a rozpustite, pridajte čokoládu a miešajte do rozpustenia čokolády – dajte pozor, aby teplota zmesi neprekročila 31 °C.
+Prelejte čokoládu do hlbšej nádoby, do ktorej sa ponorí celý zákusok (nesmie naraziť na dno ani steny nádoby!).
+Každý indiánok vezmite za piškótu a krátko ponorte do čokolády. Nechajte odkvapkať na mriežke.
+TIP: Na jeden indiánok potrebujete cca 15 g hotovej polevy, na 24 kusov celkovo teda 340 g polevy. Na namáčanie treba mať rezervu. Zvyšnú zmes uchovajte a využite napríklad na poliatie iných zákuskov, buchty na plech, bábovky či vianočného pečiva. Poleva z čokolády a kakaového masla sa pri správnom skladovaní v suchu a stabilnej nižšej izbovej teplote nekazí a má rovnakú záručnú lehotu ako čokoláda, z ktorej je vyrobená.
+
+=== sulance_s_makom
+nazov: Zemiakové šúľance s makom
+pod: sladke_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/sulanky-s-makem | Apetit | šéfkuchár Marcel Ihnačák (Apetit 2014/10) | 4.0 | 129
+[suroviny]
+600 g zemiakov (typ C), uvarených v šupke | zemiaky | zemiaky | 600 | g
+200 g polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 200 | g
+1 vajce | vajce | vajce | 1 | ks
+soľ | soľ | sol | 0 |
+## Na dokončenie
+100 g mletého maku | mletý mak | mak | 100 | g | Na dokončenie
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Na dokončenie
+4 polievkové lyžice rozpusteného masla | maslo | maslo | 4 | lyzica | Na dokončenie
+[postup]
+Zemiaky dobre umyte a uvarte v šupke domäkka. Nechajte vychladnúť, olúpte a prelisujte alebo nastrúhajte.
+Pridajte polohrubú múku, vajce, štipku soli a rukami vypracujte cesto. Pracujte rýchlo, zemiakové cesto má tendenciu riednuť.
+Z cesta postupne vyvaľkajte šúľance a skladajte ich na pomúčenú tácku.
+[Na dokončenie] Šúľance vhoďte všetky naraz do vriacej osolenej vody a varte ich, kým nevyplávajú. Nakoniec ich posypte makom, cukrom a polejte maslom.
+TIP: „Na vylepšenie môžete na tanier pridať aj slivkový lekvár a všetko zapiť slivovicou,“ radí šéfkuchár Marcel Ihnačák, ktorý nám prezradil svoj obľúbený recept.
+
+=== bratislavske_rozky
+nazov: Bratislavské rožky
+pod: cukrovie
+vytazok: 32 rožkov | porcie: 32 | scale: piece
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bratislavske-rohlicky | Apetit | Redakcia Apetit (Apetit 2007/10) | 4.3 | 44
+[suroviny]
+## Na plnku
+200 ml mlieka | mlieko | mlieko | 200 | ml | Na plnku
+100 g práškového cukru (s vanilkou) | práškový cukor | cukor_mly | 100 | g | Na plnku
+1 vajce (žĺtok a bielok zvlášť) | vajce | vajce | 1 | ks | Na plnku
+150 g vlašských orechov (mletých) | mleté vlašské orechy | orechy | 150 | g | Na plnku
+20 g strúhanky | strúhanka | struhanka | 20 | g | Na plnku
+škorica (mletá, na dochutenie) | mletá škorica | skorica | 0 | | Na plnku
+rum (na dochutenie) | rum | rum | 0 | | Na plnku
+## Na cesto
+125 g masla | maslo | maslo | 125 | g | Na cesto
+1 žĺtok | žĺtok | zltok | 1 | ks | Na cesto
+50 g kryštálového cukru | kryštálový cukor | cukor | 50 | g | Na cesto
+42 g čerstvého droždia | droždie | drozdie | 42 | g | Na cesto
+330 g hladkej pšeničnej múky (dá sa nahradiť polohrubou) | hladká múka | muka | 330 | g | Na cesto
+1 štipka soli | soľ | sol | 1 | stipka | Na cesto
+2 polievkové lyžice rumu | rum | rum | 2 | lyzica | Na cesto
+2 vajcia (na potretie) | vajcia | vajce | 2 | ks | Na cesto
+práškový cukor (na poprášenie) | práškový cukor | cukor_mly | 0 | | Na cesto
+[postup]
+[Na plnku] V kastróliku nad vodným kúpeľom rozpustite v mlieku cukor. Pridajte žĺtok a za stáleho miešania priveďte do varu.
+[Na plnku] Prisypte orechy so strúhankou a krátko povarte do zhustnutia. Ochuťte škoricou a rumom.
+[Na plnku] Do vychladnutej plnky zľahka zamiešajte vyšľahaný bielok a vytvarujte z nej šišku.
+[Na cesto] Pripravte cesto: maslo vymiešajte so žĺtkami a s cukrom, pridajte rozdrobené droždie, múku preosiatu so soľou a rum. Cesto vypracujte, vytvarujte 2 dlhšie šišky a uložte na 2 hodiny do chladu.
+Každú šišku nakrájajte na 16 plátkov, rozvaľkajte ováliky, naplňte plnkou a stočte, prípadne vytvarujte rožky.
+[Na cesto] Až trikrát ich potrite rozšľahaným vajcom a pečte pri 180 °C dozlatista. Podávajte pocukrované.

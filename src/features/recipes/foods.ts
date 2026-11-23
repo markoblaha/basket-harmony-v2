@@ -159,6 +159,8 @@ Object.assign(FOODS, {
   tekute_korenie: f("Tekuté korenie (Maggi)", "pantry", [53, 8.1, 4.9, 0.4, 0.6, 0.1, 0.8, 13.73], { lyz: 15, lyzk: 5, pack: { ml: 160 }, al: ["lepok", "soja"], check: true }), // ako sójová omáčka fdc 174277
   // ---------------------------------------------------- šarža 2 (17. 11. 2026), USDA SR Legacy
   salama: f("Šunková saláma", "meat_fish", [164, 16.6, 3.6, 1, 8.8, 0.5, 1.3, 2.04], { pack: { g: 100 }, al: [], check: true }), // fdc 173864 (šunka)
+  veka: f("Veka", "bakery", [266, 8.9, 49, 5.7, 3.3, 0.7, 2.7, 1.2], { g: 400, pack: { ks: 1 }, al: ["lepok"], check: true }), // fdc 172686 (biely chlieb)
+  pernik: f("Perník (na strúhanie)", "bakery", [356, 5.5, 72, 38, 5.5, 1.5, 2, 0.6], { lyz: 7, pack: { g: 200 }, al: ["lepok", "vajcia", "mlieko"], check: true }), // fdc 174971 (gingerbread)
   rozok: f("Rožok", "bakery", [310, 10.9, 52, 5.5, 6.5, 1.4, 2, 1.17], { g: 40, pack: { ks: 1 }, al: ["lepok"], check: true }), // fdc 172793
   korenie_mlete_maso: f("Korenie na mleté mäso", "pantry", [282, 14.1, 54, 10.3, 12.9, 2.1, 34.9, 0.17], { lyz: 7, lyzk: 2.5, pack: { g: 30 }, al: [], check: true }), // zmes, hodnoty ako paprika (fdc 171329)
   listkove_cesto: f("Lístkové cesto", "dairy_eggs", [551, 7.3, 45.1, 0.7, 38.1, 9.6, 1.5, 0.62], { pack: { g: 500 }, al: ["lepok"], check: true }), // fdc 172790
@@ -184,6 +186,7 @@ Object.assign(FOODS, {
   paradajky_kraj: f("Krájané paradajky (konzerva)", "pantry", [16, 0.8, 3.5, 2.5, 0.2, 0, 1.9, 0.29], { pack: { g: 400 }, al: [] }), // fdc 170051
   fazula: f("Červená fazuľa (konzerva)", "pantry", [124, 8, 21.5, 3.8, 1.1, 0.2, 5.5, 0.58], { g: 240, pack: { ks: 1 }, al: [] }), // fdc 174285, scedená
   // ---------------------------------------------------- doplnené pre knihu (22. 11.) – hodnoty USDA FoodData Central, orientačne
+  kakaove_maslo: f("Kakaové maslo", "pantry", [884, 0, 0, 0, 100, 60, 0, 0], { pack: { g: 100 }, al: [], check: true }), // fdc 171025
   cokolada_horka: f("Horká čokoláda", "pantry", [546, 4.9, 61, 48, 31, 18.5, 7, 0.03], { pack: { g: 100 }, al: ["soja", "mlieko"], check: true }),
   cokolada_biela: f("Biela čokoláda", "pantry", [539, 5.9, 59, 59, 32, 19.4, 0.2, 0.2], { pack: { g: 100 }, al: ["mlieko", "soja"], check: true }),
   cokolada_mliecna: f("Mliečna čokoláda", "pantry", [535, 7.7, 59.4, 51.5, 29.7, 18.5, 3.4, 0.2], { pack: { g: 100 }, al: ["mlieko", "soja"], check: true }),
@@ -211,6 +214,7 @@ Object.assign(FOODS, {
   jahody: f("Jahody", "produce", [32, 0.7, 7.7, 4.9, 0.3, 0, 2, 0], { g: 15, pack: { g: 250 }, al: [] }),
   maliny: f("Maliny", "produce", [52, 1.2, 11.9, 4.4, 0.7, 0, 6.5, 0], { pack: { g: 125 }, al: [] }),
   ostruziny: f("Ostružiny", "produce", [43, 1.4, 9.6, 4.9, 0.5, 0, 5.3, 0], { pack: { g: 125 }, al: [] }),
+  visne: f("Višne", "produce", [50, 1, 12.2, 8.5, 0.3, 0.1, 1.6, 0], { g: 5, loose: true, al: [] }), // fdc 173954
   ceresne: f("Čerešne", "produce", [63, 1.1, 16, 12.8, 0.2, 0, 2.1, 0], { g: 8, loose: true, al: [] }),
   slivky: f("Slivky", "produce", [46, 0.7, 11.4, 9.9, 0.3, 0, 1.4, 0], { g: 30, loose: true, al: [] }),
   susene_slivky: f("Sušené slivky", "pantry", [240, 2.2, 63.9, 38.1, 0.4, 0, 7.1, 0.01], { pack: { g: 200 }, al: ["siricitany"], check: true }),

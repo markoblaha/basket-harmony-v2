@@ -184,6 +184,13 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         if (isAdj && next && GENERIC.test(next[1]!) && !words(ing).some((w) => w.startsWith(next[1]!.toLowerCase().slice(0, 4)))) continue;
         if (next && !/^(a|aj|alebo|na|do|so|vo|zo|pre|sa)$/i.test(next[1]!) && (isAdj || words(ing).some((w) => next[1]!.toLowerCase().startsWith(stem(w).slice(0, Math.max(3, stem(w).length - 1)))))) end += next[0].length;
         const word = text.slice(start, end);
+        // Prívlastok pred slovom patrí inej surovine („vanilkovom cukre“ nie je práškový cukor).
+        const prev = text.slice(0, start).match(new RegExp(`([${LETTER}]{4,})\\s+$`, "i"))?.[1]?.toLowerCase();
+        if (prev && /(ý|á|é|ej|om|ou|ým|ých|ého|ú)$/.test(prev)) {
+          const p5 = prev.slice(0, 5);
+          const mine = words(ing).some((w) => w.startsWith(p5));
+          if (!mine && scaled.some((o) => o !== ing && o.food !== ing.food && words(o).some((w) => w.startsWith(p5)))) continue;
+        }
         // Vajcia: „žĺtky“ či „bielky“ nie sú počet vajec.
         if (ing.food === "vajce" && /^(žĺt|biel)/i.test(word)) continue;
         const before = text.slice(Math.max(0, start - 30), start);

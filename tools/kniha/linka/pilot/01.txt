@@ -1,0 +1,139 @@
+=== bublanina
+nazov: Bublanina
+pod: kolace_rezy
+vytazok: 1 plech (cca 30 × 20 cm) | porcie: 1 | scale: whole
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bublanina | Apetit | Redakcia Apetit (Apetit 2023/6) | 3.7 | 10
+[suroviny]
+4 vajcia | vajcia | vajce | 4 | ks
+250 g práškového cukru + na poprášenie | práškový cukor | cukor_mly | 250 | g
+50 ml rastlinného oleja | rastlinný olej | olej | 50 | ml
+150 ml smotany na varenie | smotana na varenie | smotana | 150 | ml
+350 g hladkej pšeničnej múky | hladká múka | muka | 350 | g
+1 balíček prášku do pečiva | prášok do pečiva | prasok | 1 | pack
+citrónová kôra – jemne nastrúhaná, podľa chuti | citrónová kôra | citron_kora | 0 |
+700 g čerešní – odkôstkovaných | čerešne | ceresne | 700 | g
+[postup]
+Rúru predhrejte na 180 °C a pekáčik vyložte papierom na pečenie.
+Vajcia vyšľahajte s cukrom do svetlej peny.
+Pridajte olej, smotanu a prešľahajte. Vsypte múku, prášok do pečiva, citrónovú kôru a krátko prešľahajte. Vlejte do pekáčika, posypte čerešňami, vložte do rúry a pečte cca 20–25 minút.
+
+=== sacherova_torta
+nazov: Sacherova torta
+pod: torty
+vytazok: 1 torta (priemer 23 cm) | porcie: 1 | scale: whole
+stranka: cas=> 60 min; narocnost=3
+zdroj: https://www.apetitonline.cz/recept/sachr-dort | Apetit | Redakcia Apetit (Apetit 2008/2) | 4.2 | 251
+[suroviny]
+130 g horkej čokolády, čo najkvalitnejšej | horká čokoláda | cokolada_horka | 130 | g
+135 g masla izbovej teploty + na vymazanie formy | maslo | maslo | 135 | g
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g
+6 veľkých vajec izbovej teploty | vajcia | vajce | 6 | ks
+1 čajová lyžička vanilkového extraktu | vanilkový extrakt | vanilka | 1 | lyzicka
+110 g kryštálového cukru | kryštálový cukor | cukor | 110 | g
+125 g polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 125 | g
+hrubá pšeničná múka na vysypanie formy | hrubá múka | muka_hruba | 0 |
+300 g marhuľového alebo ríbezľového džemu | marhuľový džem | dzem | 300 | g
+2 polievkové lyžice kvalitného rumu | rum | rum | 2 | lyzica
+## Na polevu
+160 g kvalitnej čokolády (napoly horká a vysokopercentná mliečna) | čokoláda | cokolada_horka | 160 | g | Na polevu
+200 g kryštálového cukru | kryštálový cukor | cukor | 200 | g | Na polevu
+[postup]
+Čokoládu nalámte na kúsky, rozpustite ju vo vodnom kúpeli a nechajte za stáleho miešania vychladnúť.
+Medzitým ručným šľahačom alebo v kuchynskom robote vyšľahajte maslo, prisypte práškový cukor a všetko vyšľahajte do svetlej peny. Potom k maslu po jednom prišľahajte žĺtky. Nakoniec primiešajte čokoládu a vanilkový extrakt.
+Z bielkov a kryštálového cukru vyšľahajte hladký a lesklý sneh. Postupne ho zapracujte do čokoládovej zmesi. Sneh zľahka akoby len prekladajte (kúsky bielkov môžu byť vidieť). Potom k zmesi pomaly prisypávajte múku a jemne ju vmiešajte. Dávajte pozor, aby sneh nespadol!
+Formu s priemerom 23 cm vymažte tukom, vysypte hrubou múkou a nalejte do nej čokoládové cesto. Pečte na strednej mriežke pri 200 °C, v horúcovzdušnej rúre pri 180 °C 15 minút. Potom znížte teplotu o 20 °C a pečte ďalších 45 minút. Špajľou skontrolujte, či je cesto dobre prepečené – ak je špajľa po vytiahnutí čistá, máte hotovo. Počítajte s tým, že korpus sa v strede nafúkne. Nechajte ho cez noc vychladnúť vo forme, potom ho vyklopte na mriežku.
+Zarovnajte povrch korpusu a vodorovne ho rozkrojte.
+Pripravte ríbezľovú alebo marhuľovú glazúru. Marmeládu dajte spolu s rumom do kastróla a na strednom ohni ju priveďte do varu. Stále premiešavajte. Varte zhruba 3 minúty – mali by ste získať lepkavú hustejšiu zmes, ktorá ťažko odkvapne z varešky. Prepasírujte a ešte teplou glazúrou potrite spodnú časť korpusu. Priklopte horný diel a potrite glazúrou aj celý povrch a boky torty. Nechajte zaschnúť.
+[Na polevu] Polevu na Sacherovu tortu pripravíte pomerne jednoducho: čokoládu nechajte rozpustiť vo vodnom kúpeli. Medzitým prevarte cukor so 125 ml vody a zhruba 5 minút varte; odstavte. Keď trochu vychladne, primiešajte čokoládu. Takto pripravenú polevu nechajte chladnúť; vo chvíli, keď začne tuhnúť, ju ešte raz zohrejte (nepriveďte do varu) a prelejte ňou celú tortu. Vrch aj boky by mali byť dokonale pokryté.
+Tortu uložte do chladničky, aby poleva úplne stuhla. Vyberte ju až hodinu pred podávaním. Ak chcete, servírujte so sladenou šľahačkou.
+TIP: S ríbezľami nám Čechom tento dezert chutí viac – tvrdia to skúsení cukrári, ale pravá Sacherova torta je s marhuľovou marmeládou! Skúste to aspoň raz. Torta by mala byť upečená z tej najkvalitnejšej, minimálne 60 % čokolády.
+
+=== kremes
+nazov: Krémeš
+pod: zakusky
+vytazok: asi 24 porcií | porcie: 24 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/kremes | Dr. Oetker | Dr. Oetker | 4.3 | 7
+jazyk: sk
+[suroviny]
+## Na cesto
+500 g lístkového cesta | lístkové cesto | listkove_cesto | 500 | g | Na cesto
+## Na krém
+1 l polotučného mlieka | polotučné mlieko | mlieko | 1000 | ml | Na krém
+3 žĺtky | žĺtky | zltok | 3 | ks | Na krém
+2 balíčky Zlatého klasu Dr. Oetker (40 g) | Zlatý klas (pudingový prášok) | puding | 2 | pack | Na krém
+2 zarovnané čajové lyžičky hladkej múky | hladká múka | muka | 2 | lyzicka | Na krém
+250 g zmäknutého masla | maslo | maslo | 250 | g | Na krém
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Na krém
+500 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 500 | ml | Na krém
+2 balíčky Smeta-fix Dr. Oetker | stužovač šľahačky | stuzovac | 2 | pack | Na krém
+## Na ozdobenie
+1 balíček Polevy tmavej Dr. Oetker | tmavá poleva | cokolada_horka | 1 | pack | Na ozdobenie
+[postup]
+### Príprava cesta a pečenie
+[Na cesto] Na prípravu cesta rozdelíme lístkové cesto na polovice. Z každej polovice vyvaľkáme plát 30 × 40 cm. Prvý plát položíme na vymastený plech. Vložíme do predhriatej rúry a pečieme. Rovnakým spôsobom upečieme druhý plát. Doba pečenia: asi 10 minút. Elektrická rúra: 200 °C, teplovzdušná rúra: 180 °C.
+Pláty necháme vychladnúť.
+### Príprava krému
+[Na krém] Na prípravu krému zmiešame 250 ml mlieka so žĺtkami, Zlatým klasom a múkou a nalejeme do 750 ml vriaceho mlieka. Uvaríme krém a necháme ho za občasného miešania úplne vychladnúť. Maslo s cukrom vyšľaháme elektrickým ručným šľahačom na najvyššom stupni do peny. Po častiach zašľaháme vychladnutý krém. Náplň rozotrieme na plát a odložíme asi na 30 minút do chladničky.
+[Na krém] Smotanu vyšľaháme so Smeta-fixom elektrickým ručným šľahačom na najvyššom stupni dotuha. Šľahačku rovnomerne rozotrieme na náplň.
+### Dozdobenie
+[Na ozdobenie] Na ozdobenie pripravíme polevu podľa návodu na obale a druhý plát potrieme. Necháme stuhnúť a ostrým nožom nakrájame na 24 dielov. Opatrne naukladáme na povrch múčnika a odložíme do chladničky. Pred podávaním dokrájame.
+
+=== venceky
+nazov: Žĺtkové venčeky
+pod: zakusky
+vytazok: 10–12 ks | porcie: 11 | scale: piece
+stranka:
+zdroj: https://vikendovepeceni.cz/2023/08/venecky-se-zloutkovym-kremem/ | Víkendové pečení | Míša Landová (cukrárka) | |
+[suroviny]
+## Odpaľované cesto
+60 ml mlieka | mlieko | mlieko | 60 | ml | Odpaľované cesto
+65 ml vody | voda | voda | 65 | ml | Odpaľované cesto
+štipka soli | soľ | sol | 1 | stipka | Odpaľované cesto
+lyžička kryštálového cukru | kryštálový cukor | cukor | 1 | lyzicka | Odpaľované cesto
+50 g masla | maslo | maslo | 50 | g | Odpaľované cesto
+75 g hladkej múky | hladká múka | muka | 75 | g | Odpaľované cesto
+110–120 g vajec (cca 2 vajcia) | vajcia | vajce | 2 | ks | Odpaľované cesto
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 | | Odpaľované cesto
+## Žĺtkový krém
+250 ml mlieka | mlieko | mlieko | 250 | ml | Žĺtkový krém
+50 g kryštálového cukru | kryštálový cukor | cukor | 50 | g | Žĺtkový krém
+2 žĺtky | žĺtky | zltok | 2 | ks | Žĺtkový krém
+35 g kukuričného škrobu | kukuričný škrob | skrob | 35 | g | Žĺtkový krém
+30 g masla | maslo | maslo | 30 | g | Žĺtkový krém
+vanilkový extrakt/pasta | vanilkový extrakt | vanilka | 0 | | Žĺtkový krém
+citrónová kôra | citrónová kôra | citron_kora | 0 | | Žĺtkový krém
+80–100 g smotany na šľahanie 35–40 % | smotana na šľahanie | smotana_sladka | 90 | g | Žĺtkový krém
+[postup]
+### Odpaľované cesto
+[Odpaľované cesto] Vodu, mlieko, soľ, cukor a maslo dajte do kastróla a priveďte do varu. Prisypte preosiatu múku, premiešajte a odpaľujte pri nižšej teplote, kým sa cesto neodlepuje od kastróla. Preložte ho do misy, miešajte do mierneho vychladnutia, potom postupne pridajte vajcia.
+[Odpaľované cesto] Pomocou vrecka so zrezanou špičkou (Martellato BF314 alebo BF315) nastriekajte venčeky a zľahka posypte práškovým cukrom. Dajte piecť do rúry vyhriatej na 230 stupňov (horný/dolný ohrev), ale ihneď stiahnite teplotu na 180 stupňov. Pečte 25–35 minút, kým nie sú na dotyk pevné. Vychladnuté venčeky vodorovne prekrojte.
+TIP: Odpaľované cesto je najlepšie v deň upečenia. Ak mu chcete predĺžiť chrumkavosť, upečené nenaplnené kúsky môžete zamraziť; potom rozohrejte rúru na 180 stupňov (horúci vzduch), zamrazené kúsky dajte na 1–2 minúty rozpiecť a naplňte. Nebojte sa piecť do tmavšieho odtieňa, venčeky budú pekne chrumkavé.
+### Žĺtkový krém
+[Žĺtkový krém] Žĺtky prešľahajte s cukrom, vanilkou a trochou mlieka, potom primiešajte škrob a citrón. Zvyšok mlieka s maslom zohrejte a postupne nalejte na žĺtkovú zmes. Premiešajte, vráťte späť do kastróla a za stáleho miešania krátko povarte (musí bublať).
+[Žĺtkový krém] Prelejte do misky, zakryte priamo fóliou a dajte do chladničky vychladiť (pokojne aj cez noc). Riadne vychladený krém vyšľahajte a stierkou doň opatrne vmiešajte vyšľahanú smotanu. Pomocou vrecka so zrezanou špičkou (Martellato BF314 alebo BF315) venčeky naplňte a pocukrujte. Nechajte krátko odležať a podávajte.
+
+=== vanilkove_rozky
+nazov: Vanilkové rožky
+pod: cukrovie
+vytazok: cca 40 rožkov | porcie: 40 | scale: piece
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/vanilkove-rohlicky | Apetit | šéfcukrár Paneria (Apetit 2004/12) | 4.5 | 283
+[suroviny]
+340 g masla (studeného) | maslo | maslo | 340 | g
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g
+420 g hladkej pšeničnej múky | hladká múka | muka | 420 | g
+160 g vlašských orechov (mletých) | mleté vlašské orechy | orechy | 160 | g
+1 štipka soli | soľ | sol | 1 | stipka
+vanilkový cukor (na obalenie) | vanilkový cukor | cukor_vanil | 0 |
+[postup]
+Maslo nakrájajte na kocky a spracujte s ostatnými surovinami na pevné cesto. Pracujte rýchlo, aby maslo nepovolilo.
+Cesto nechajte v chlade odpočinúť niekoľko hodín, ideálne cez noc.
+Pred spracovaním ho nechajte dôjsť na izbovú teplotu. Potom z neho odkrajujte rovnako veľké kúsky. Vytvorte valčeky a tie ohnite do tvaru rožkov.
+TIP: Cesto potrebuje pred spracovaním zvláčnieť, ale nie úplne zmäknúť. Rožky sa najlepšie tvarujú (a nepraskajú) z polotuhého cesta – z príliš mäkkého by ste nevytvarovali nič.
+Rúru predhrejte na 180 °C, horúcovzdušnú na 160 °C.
+Rožky poukladajte na plech a pečte zhruba 12–15 minút, podľa výkonu rúry.
+TIP: Iné ako teflónové plechy pred pečením vyložte papierom na pečenie či špeciálnou fóliou.
+Po upečení ich nechajte krátko vychladnúť a ešte teplé obaľujte vo vanilkovom cukre.
+TIP: Profi tipy Martina Pokorného: V každom prípade sa prihováram za použitie pravej vanilky. Stačí vložiť 1 pozdĺžne rozrezaný struk do pohára s 500 g práškového cukru. Dokonale prevoňaný bude cukor za 7–10 dní. Chuť pravej vanilky ešte znásobíte, ak do cukru vyškrabete aj zrnká zo struku. Do rožkov sa používajú lieskové oriešky aj mandle, ale zo všetkých najvýraznejšiu chuť majú vlašské orechy. Olej, ktorý obsahujú, cesto navyše výrazne zvláční. Keď vám dôjde hladká múka, pokojne použite polohrubú.

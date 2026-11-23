@@ -186,7 +186,12 @@ export function StepChips({ st }: { st: Pick<Step, "timerMin" | "heat"> }) {
 export function bookStepSegs(r: Recipe, portions: number): StepSeg[][] {
   const scaled = scaleIngredients(r, portions);
   const f = portions / r.portions;
-  const amountOf = (ing: Ingredient) => (ing.orig ? leadAmount(scaleOrig(ing.orig, f)) : ing.qty ? formatAmount(ing.qty, ing.unit) : null);
+  const amountOf = (ing: Ingredient) => {
+    const lead = ing.orig ? leadAmount(scaleOrig(ing.orig, f)) : null;
+    // „1 vanilkový cukor“ nemá v riadku jednotku – vtedy jednotka zo zoznamu surovín (balíček), nie „ks“.
+    if (lead && !(/ ks$/.test(lead) && ing.unit && ing.unit !== "ks")) return lead;
+    return ing.qty ? formatAmount(ing.qty, ing.unit) : null;
+  };
   return stepAmounts(r.steps.map((st) => ({ ...st, text: renderStep(st.text, scaled) })), scaled, amountOf);
 }
 

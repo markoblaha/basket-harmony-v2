@@ -1004,6 +1004,25 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     `stepAmounts` navyše: nič pri vymastení formy („vymažte maslom“), pri „vodnom kúpeli“, pri prídavnom mene iného jedla
     („syrovú vrstvu“, „tvarohovú plnku“, „vanilkový puding“ ≠ vanilkový cukor); „všetky suroviny“ použijú skupinu;
     iné číslo v zdroji („15 ml likéru“ zo 105 ml) → neskôr „z 105 ml“. Pokrytie 1 575 z 2 303 surovín.
+    **Len profesionálne recepty (23. 11., pokyn majiteľa):** z testovacej DB vymazaných 74 receptov od používateľov
+    (Vaření.cz, TopRecepty, Recepty.cz okrem autorov „Redakce“, „F.O.O.D.“, „Recepty“; zo „Recepty“ aj 3 slabé:
+    tvarohový krém, tvarohová vianočka, plnené orechy) aj s ich jedlami; zoznam `scratchpad/vymazat.json`.
+    Ostali: Apetit (redakcia), Víkendové pečení (cukrárka), Kuchyňa Lidla, Dr. Oetker, Recepty.cz Redakce/F.O.O.D.
+    Fotky vymazaných receptov v `public/kniha/v2/*_o-*.webp` ešte ostali v repozitári (upratať).
+    **Linka receptov v1 (23. 11.) – postup, ktorý sa opakuje pre každý recept** (`tools/kniha/linka/`):
+    1. výber zdroja – len redakčný/profesionálny recept (redakcia, cukrár, testovacia kuchyňa), gramy, teplota a čas,
+       vlastná fotka jedla (nie ilustračná z fotobanky); pri viacerých verziách ten s lepším hodnotením a postupom;
+    2. `snimok.cjs` – snímok stránky (viditeľný text, fotky; na stránke sa nič neklikne);
+    3. `fotky.py` – fotky len z článku receptu, najväčšie rozlíšenie, kontrola veľkosti (≥ 1000 px) a ostrosti;
+       `linka.py` vyberie max. 3 (titulná + 2), bez takmer rovnakých záberov → `public/kniha/v2/<id>_p-N.webp`;
+       fotky sú len pre testovaciu appku a ako predloha pre budúce vlastné fotky;
+    4. `pilot/*.txt` – recept po slovensky presne podľa viditeľného textu (suroviny s množstvami ako v origináli,
+       postup veta po vete, rady zo stránky ako tip, `[Skupina]` = skupina surovín pre množstvá v postupe);
+    5. `linka.py` – automatické kontroly: potravina existuje, čísla v surovinách aj teploty v postupe sú na stránke,
+       skupiny sedia, žiadne české slová, aspoň 1 fotka; až potom riadky do DB (stav published, `verification.pipeline`).
+    Pilot: 20 dezertov (bublanina, Sacherova torta, krémeš, venčeky, vanilkové rožky, buchty, palacinky, kokosky,
+    ovocné knedle, žemľovka, išlerské tortičky, tiramisu, indiánky, šúľance s makom, bratislavské rožky, tvarohové
+    koláče, rakvičky, marokánky, tvarohové knedle s jahodami, medové rezy). Nové potraviny: veka, perník, kakaové maslo, višne.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

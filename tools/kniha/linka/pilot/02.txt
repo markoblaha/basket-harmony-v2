@@ -1,0 +1,121 @@
+=== buchty
+nazov: Mamičkine buchty s lekvárom
+pod: kysnute
+vytazok: 20 buchiet | porcie: 20 | scale: piece
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/maminciny-buchty-s-povidly | Apetit | Redakcia Apetit (Apetit 2011/10) | 4.3 | 370
+[suroviny]
+400 g hladkej pšeničnej múky | hladká múka | muka | 400 | g
+42 g čerstvého droždia | droždie | drozdie | 42 | g
+50 g kryštálového cukru | kryštálový cukor | cukor | 50 | g
+200 ml mlieka | mlieko | mlieko | 200 | ml
+1 vanilkový cukor | vanilkový cukor | cukor_vanil | 1 | pack
+1 štipka soli | soľ | sol | 1 | stipka
+2 žĺtky | žĺtky | zltok | 2 | ks
+citrónová kôra – nastrúhaná z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+100 g masla – rozpusteného | maslo | maslo | 100 | g
+masť – domáca, nesolená (alebo maslo) – do pekáča | bravčová masť | mast | 0 |
+## Na plnku
+300 g slivkového lekváru | slivkový lekvár | dzem | 300 | g | Na plnku
+50 ml rumu (tmavého) | tmavý rum | rum | 50 | ml | Na plnku
+4 polievkové lyžice strúhaného perníka | strúhaný perník | pernik | 4 | lyzica | Na plnku
+práškový cukor na poprášenie | práškový cukor | cukor_mly | 0 | | Na plnku
+[postup]
+Do misky dajte lyžicu múky, lyžicu cukru a lyžicu mlieka. Rozdrobte droždie, premiešajte a nechajte vzísť kvások.
+K vzídenému kvásku pridajte ostatné suroviny a dôkladne prepracujte. Zhruba po 10 minútach miesenia získate hladké pružné cesto. Na vypracovanie cesta použite stolný kuchynský robot.
+Cesto prikryte a nechajte odpočívať na teplom mieste. Cesto by malo kysnúť zhruba 1 hodinu, kým nezdvojnásobí objem.
+Dosku alebo pracovnú plochu zľahka poprášte múkou. Z vykysnutého cesta vyvaľkajte placku hrubú 1 cm. Nakrájajte štvorčeky 6 × 6 cm.
+[Na plnku] Lekvár rozmiešajte s rumom a perníkom. Plnku rozdeľte na pripravené štvorce cesta a zabaľte ich. Jednotlivé buchty obaľujte v rozpustenej masti a skladajte do pekáčika spojom nadol. Takto nechajte buchty v pekáčiku ešte 30 minút kysnúť.
+Predhrejte rúru na 180 °C. Vykysnuté buchty vložte do rúry a pečte asi 30 minút dozlatista. Po upečení nechajte vychladnúť a pred servírovaním poprášte cukrom.
+
+=== palacinky
+nazov: Palacinky (základný recept)
+pod: sladke_jedla
+vytazok: cca 10 palaciniek | porcie: 10 | scale: piece
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zakladni-recept-na-palacinky | Apetit | Redakcia Apetit (Apetit 2009/2) | 4.5 | 2299
+[suroviny]
+250 ml mlieka + podľa potreby navyše | mlieko | mlieko | 250 | ml
+2 vajcia | vajcia | vajce | 2 | ks
+1 vanilkový cukor (dá sa vynechať) | vanilkový cukor | cukor_vanil | 1 | pack
+1 štipka soli | soľ | sol | 1 | stipka
+140 g hladkej pšeničnej múky | hladká múka | muka | 140 | g
+olej či maslo na opekanie | olej | olej | 0 |
+[postup]
+Mlieko vlejte do misy, pridajte vajcia, vanilkový cukor aj soľ. Prešľahajte metlou dohladka. Postupne pridávajte múku a ďalej šľahajte, kým nezískate hladké cesto. Ak je cesto príliš husté, zrieďte ho ďalším mliekom.
+Hotové cesto nechajte pol hodiny odpočinúť v chladničke. Vďaka tomu už cesto nebude ďalej hustnúť.
+Na strednom ohni rozohrejte nepriľnavú panvicu (najlepšie panvicu na palacinky s nízkym okrajom) a slabo ju potrite olejom alebo maslom. Cesto vyberte z chladničky a dobre premiešajte.
+Do rozohriatej panvice vlejte asi naberačku cesta a nakláňaním panvice ho rozlejte po celej ploche. Opekajte do chvíle, keď vrchná strana úplne oschne a tenučké okraje sa skrútia a vyzerajú ako čipka. Potom palacinku obracačkou otočte a opečte ju dozlatista aj z druhej strany. Palacinku vyberte z panvice a odložte na tanier. Opakujte do spotrebovania cesta.
+
+=== kokosky
+nazov: Krehké kokosky
+pod: cukrovie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/krehke-kokosky | Apetit | Redakcia Apetit (Apetit 2021/12) | 4.0 | 33
+[suroviny]
+5 bielkov | bielky | bielok | 5 | ks
+300 g kryštálového cukru | kryštálový cukor | cukor | 300 | g
+150 g kokosu | strúhaný kokos | kokos | 150 | g
+[postup]
+Rúru zapnite na horúci vzduch a vyhrejte na 100 °C. V miske nad vodnou parou šľahajte bielky s kryštálovým cukrom, kým sa cukor v bielkoch nerozpustí. Potom ich došľahajte mimo pary do pevného lesklého snehu.
+Pomocou stierky do snehu postupne opatrne zapracujte kokos. Nemusíte ho použiť všetok, záleží od jeho savosti. Hotovým kokosovým snehom naplňte cukrárske vrecko s okrúhlou hladkou špičkou a na plech vyložený papierom na pečenie striekajte drobné kokosky. Sušte do spevnenia a zružovenia, potom nechajte úplne vychladnúť. Skladujte v suchu a chlade.
+
+=== ovocne_knedle
+nazov: Ovocné knedle z tvarohového cesta
+pod: sladke_jedla
+vytazok: 15–20 kneďlí | porcie: 17 | scale: piece
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/knedliky-z-tvarohoveho-testa | Apetit | František Ludačka (Apetit 2005/7) | 4.1 | 58
+[suroviny]
+## Na knedle
+30 g masla | maslo | maslo | 30 | g | Na knedle
+1 vajce | vajce | vajce | 1 | ks | Na knedle
+200 g tvarohu (mäkký, aj tvrdý nastrúhaný) | tvaroh | tvaroh | 200 | g | Na knedle
+250 g hrubej pšeničnej múky | hrubá múka | muka_hruba | 250 | g | Na knedle
+1 štipka soli | soľ | sol | 1 | stipka | Na knedle
+120 ml mlieka | mlieko | mlieko | 120 | ml | Na knedle
+500 g ovocia podľa chuti | ovocie | ovocie | 500 | g | Na knedle
+## Na ozdobenie
+50 g rozpusteného masla | maslo | maslo | 50 | g | Na ozdobenie
+50 g tvarohu (rozdrobeného alebo nastrúhaného) | tvaroh | tvaroh | 50 | g | Na ozdobenie
+30 g kryštálového či práškového cukru | cukor | cukor | 30 | g | Na ozdobenie
+[postup]
+[Na knedle] Do misy dajte maslo, vajce aj prelisovaný alebo nastrúhaný tvaroh a všetko vymiešajte. Potom pridajte preosiatu múku so soľou a mliekom a všetko rukami alebo varechou spojte na vláčne cesto.
+[Na knedle] Ovocie si pripravte do misky, väčšie druhy, ako sú napríklad slivky alebo marhule, rozpoľte a odkôstkujte. Do väčšieho hrnca nalejte vodu a priveďte ju do varu.
+Z cesta oddeľujte kúsky, trochu ich roztlačte v dlani (môžete ich rozvaľkať valčekom), položte na ne ovocie a dôkladne ho obaľte cestom. Knedle potom vhadzujte do vriacej vody a občas opatrne premiešajte, aby sa neprichytili ku dnu. Vo vode by ich malo byť len toľko, aby voľne plávali. Varte päť až osem minút, kým sa neobjavia na hladine.
+[Na ozdobenie] Uvarené knedle vyberte, najlepšie dierovanou naberačkou, a podávajte napríklad posypané tvarohom, cukrom a poliate rozpusteným maslom (môžete ich tiež obaliť v kokose).
+TIP: Domáce tipy: Okrem obvyklého tvarohu zbiera u Františka doma úspech nastrúhaný kokos – keď v ňom knedle vyváľate, vyzerajú efektne. Na ozdobenie môžete použiť aj nastrúhané alebo rozdrobené sušienky, napríklad tatranky. Ku knedľom môžete zužitkovať akékoľvek ovocie, ktoré vám zostalo v mrazničke – stačí ho chvíľu povariť s cukrom a vzniknutou omáčkou knedle preliať.
+
+=== zemlovka
+nazov: Žemľovka s tvarohom podľa Romana Vaňka
+pod: sladke_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 90 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zemlovka-s-tvarohem-podle-romana-vanka | Apetit | Roman Vaněk (Apetit 2012/2) | 4.0 | 273
+[suroviny]
+1 veka – celá, nakrájaná na plátky | veka | veka | 1 | ks
+500 ml mlieka | mlieko | mlieko | 500 | ml
+2 žĺtky | žĺtky | zltok | 2 | ks
+6 polievkových lyžíc kryštálového cukru | kryštálový cukor | cukor | 6 | lyzica
+2 polievkové lyžice rozpusteného masla + na vymazanie pekáča | maslo | maslo | 2 | lyzica
+4 jablká – olúpané a nastrúhané nahrubo | jablká | jablko | 4 | ks
+1 čajová lyžička mletej škorice | mletá škorica | skorica | 1 | lyzicka
+## Na plnku
+250 g mäkkého tučného tvarohu | mäkký tvaroh | tvaroh | 250 | g | Na plnku
+2 polievkové lyžice práškového cukru | práškový cukor | cukor_mly | 2 | lyzica | Na plnku
+1 polievková lyžica zmäknutého masla | maslo | maslo | 1 | lyzica | Na plnku
+30 g vanilkového cukru | vanilkový cukor | cukor_vanil | 30 | g | Na plnku
+1 žĺtok | žĺtok | zltok | 1 | ks | Na plnku
+50 g hrozienok – namočených v tuzemskom rume | hrozienka | hrozienka | 50 | g | Na plnku
+## Na bielkový sneh
+3 bielky | bielky | bielok | 3 | ks | Na bielkový sneh
+6 polievkových lyžíc kryštálového cukru (aj menej, podľa chuti) | kryštálový cukor | cukor | 6 | lyzica | Na bielkový sneh
+[postup]
+[Na plnku] Najskôr pripravte tvarohovú plnku. Tvaroh vymiešajte s maslom, cukrom a žĺtkom. Vmiešajte vanilkový cukor a scedené hrozienka (tekutinu si odložte).
+V mise prešľahajte mlieko so žĺtkami, pridajte 2 lyžice cukru a rozpustené maslo a opäť prešľahajte. Do ochuteného mlieka postupne vkladajte plátky veky a nechajte ich krátko nasiaknuť.
+Rúru predhrejte na 160 °C.
+Menší pekáčik vymažte maslom a dno pokryte prvou vrstvou plátkov veky. Na ňu rozprestrite všetky nastrúhané jablká, posypte škoricou, 4 lyžicami cukru a pokryte ďalšou vrstvou veky. Na tú rozotrite tvarohovú plnku, pokryte poslednou vrstvou navlhčenej veky a pokvapkajte rumom z hrozienok.
+Pečte asi 45 minút.
+[Na bielkový sneh] Medzitým z bielkov a 6 lyžíc cukru vyšľahajte pevný sneh na snehovú čiapku. Rozotrite ho na upečenú žemľovku a ešte 5–8 minút nechajte zapiecť v rúre.
+TIP: Poslednú vrstvu veky môžete pred pečením najskôr zľahka poprášiť práškovým cukrom a potom pokvapkať rozpusteným maslom a rumom, v ktorom ste namáčali hrozienka. Vytvorí sa tak krásne chrumkavá kôrka. Recept je prevzatý z kuchárky Roman Vaněk: Poklady klasické české kuchyně.
