@@ -5,9 +5,11 @@ python3 navrh.py <priečinok snímkov> <výstup.txt> id:podkategória [id:podkat
 """
 import json, re, sys
 
-BRANDS = r"\s+(Belbake|Pilos|Kania|Alesto( Fine)?|Fin Carr[ée]|Vita D[´'’]or|Milbona|Maribel|Sympathica|Freshona|Tastino|Mikado|Promienna|Uniferm|Gardis|Confeira|Italiamo|Lovilio|Flaggis|Bellarom|Pikok|Alliance|Primadonna|Dr\. ?Oetker(?= |$)|Alpenmark|Deluxe|Solevita|Snack Day|Crownfield|Baresa|Combino|Vitasia|Kuchyňa Lidla|Lidl|Fairglobe|Way to Go|Bellarom|Dulano|Cien|Chef Select( & You)?|Vita D‘or|Mlekovita)(?=\s|$|,)"
+BRANDS = r"\s+(Belbake|Pilos|Kania|Alesto( Fine)?|Fin Carr[ée]|Vita D[´'’]or|Milbona|Maribel|Sympathica|Freshona|Tastino|Mikado|Promienna|Uniferm|Gardis|Confeira|Italiamo|Lovilio|Flaggis|Bellarom|Pikok|Alliance|Primadonna|Dr\. ?Oetker(?= |$)|Alpenmark|Deluxe|Solevita|Snack Day|Crownfield|Baresa|Combino|Vitasia|Kuchyňa Lidla|Lidl|Fairglobe|Way to Go|Bellarom|Dulano|Cien|Confiserie Firenze|Campo Largo|Gelatelli|Vemondo|Milbonaa?|Queen Margot|Armilar|Sondey|Chef Select( & You)?|Vita D‘or|Mlekovita)(?=\s|$|,)"
 FOODS = [  # (regex v názve, potravina) – prvá zhoda vyhráva
-    (r"lístkov\S* cest", "listkove_cesto"), (r"kompót višň|višňov\S* kompót", "visne"), (r"zlat\S* stebl", "skrob"), (r"kefír", "kefir"),
+    (r"lístkov\S* cest|cesto lístkov", "listkove_cesto"), (r"mal[ií]n", "maliny"), (r"zemiak", "zemiaky"), (r"javorov", "javorovy_sirup"), (r"mät", "mata"),
+    (r"krupic", "krupica"), (r"vanilkov\S* struk|vanilkový lusk", "vanilka"), (r"klinč", "klincek"), (r"solamyl|gustin", "skrob"), (r"nektarin", "ovocie"),
+    (r"ovsen\S* vločk", "ovsene_vlocky"), (r"mango", "mango"), (r"pšen", "pseno"), (r"vianočk", "vianocka"), (r"zmrzlin", "zmrzlina"), (r"čerešn", "ceresne"), (r"kompót višň|višňov\S* kompót", "visne"), (r"zlat\S* stebl", "skrob"), (r"kefír", "kefir"),
     (r"kysl\S* smotan|smotana kysl", "kysla_smotana"), (r"poleva mliečn|mliečn\S* polev", "cokolada_mliecna"), (r"trstinov\S* cukor s rum", "cukor"),
     (r"kôr\S* z \d* ?citrón", "citron_kora"), (r"strúhank", "struhanka"),
     (r"vanil[ií]nov\S* cuk|vanilkov\S* cuk", "cukor_vanil"), (r"škoricov\S* cukor", "skoricovy_cukor"), (r"práškov\S* cuk|cukor práškov", "cukor_mly"),
@@ -92,11 +94,11 @@ def oetker(d, rid, sub):
     rating = re.search(r"Current rating (\d+(?:\.\d+)?)", d["text"]); votes = re.match(r"(\d+) HODNOTEN", L[h])
     a = next(k for k, l in enumerate(L) if l == "Prísady"); b = next(k for k, l in enumerate(L) if l.startswith("Zobrazi"))
     ings, grp, groups, k = [], "", [], a + 1
-    EQ = r"forma|plech|šľahač|váľok|valček|mixér|vrecko|misk|hrniec|kastról|panvic|košíčk|rádielko|formičk|trubičk|papier|fóli|strúhadl|teplomer|metličk|sitko|podložk|nádob"
+    EQ = r"forma|plech(?!ovk)|dóz|zmrzlinovač|dezertn\S* pohár|sklenen\S* pohár|šľahač|váľok|valček|mixér|vrecko|misk|hrniec|kastról|panvic|košíčk|rádielko|formičk|trubičk|papier|fóli|strúhadl|teplomer|metličk|sitko|podložk|nádob"
     while k < b:
         l = L[k]
         if l.isupper() and not re.search(r"\d", l): grp = l.capitalize(); groups.append(grp); k += 1; continue
-        if re.match(r"^(asi |)?(\d+(?:[,.]\d+)?|polovica|štipka|trochu)(\s*[–-]\s*\d+)?(\s+\S+){0,3}$", l) and len(l) < 30 and k + 1 < b and not re.search(EQ, L[k + 1], re.I):
+        if re.match(r"^(asi |)?(\d+(?:[,.]\d+)?|polovica|štipka|trochu)(\s*[–-]\s*\d+)?(\s+(g|kg|ml|l|ks|PL|KL|ČL|zarovnan\S*|vrchovat\S*|balíč\S*|balen\S*|plátk\S*|plátok|polievkov\S*|kávov\S*|lyžic\S*|lyžičk\S*|kusov|kusy))*$", l) and len(l) < 30 and k + 1 < b and not re.search(EQ, L[k + 1], re.I):
             ings.append((f"{l} {L[k + 1]}", grp)); k += 2; continue
         if re.search(EQ, l, re.I) or (re.match(r"^\d+$", l) and k + 1 < b and re.search(EQ, L[k + 1], re.I)):
             k += 2 if re.match(r"^\d+$", l) else 1; continue

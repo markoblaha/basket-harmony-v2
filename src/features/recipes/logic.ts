@@ -98,7 +98,7 @@ const oddFactor = (u: string): [number, "g" | "ml"] => {
   return x === "dkg" || x === "dag" ? [10, "g"] : x === "dl" ? [100, "ml"] : x === "cl" ? [10, "ml"] : [250, "ml"];
 };
 const CUP_PAREN = new RegExp(String.raw`\s*\(\s*(?:cca\.?\s*)?(?:${NUM_RE})(?:\s*[-–]\s*(?:${NUM_RE}))?\s*(?:${CUP})\s*\)`, "giu");
-const ODD_AMOUNT = new RegExp(String.raw`(?<![\d.,/])(${NUM_RE})(?:(\s*[-–]\s*)(${NUM_RE}))?\s*(${ODD})(?!\p{L})`, "giu");
+const ODD_AMOUNT = new RegExp(String.raw`(?<![\d.,/])(${NUM_RE})(?:(\s*[-–]\s*)(${NUM_RE}))?\s*(${ODD})(?!\p{L})(?!\s+(?:espress|tureck))`, "giu");
 
 /**
  * Text receptu len s gramami, kilami, mililitrami a litrami (pokyn majiteľa): „20 dkg“ → „200 g“, „3,5 dl“ → „350 ml“,
@@ -214,7 +214,7 @@ export function leadAmount(line: string): string | null {
   return m[2] ? m[0].trim() : `${m[1]!.trim()} ks`;
 }
 const LEAD_AMOUNT = new RegExp(
-  String.raw`^\s*([\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*(?:\s*[–-]\s*[\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*)?)\s*((?:(?:zarovnan|vrchovat|plochr)\S*\s+)?(?:(?:polievkov|čajov)\S*\s+)?(?:g|kg|ml|l|dl|ks|kus\S*|lyžic\S*|lyžíc|lyžič\S*|štipk\S*|štipiek|balíč\S*|balen\S*|bal\.?|kock\S*|kociek|plátk\S*|plátok|strúč\S*|hrst\S*|hrnč\S*|konzerv\S*|zväz\S*|vrecúšk\S*|pohár\S*|šálk\S*|kvapk\S*|tabuľk\S*|tyčink\S*))?(?=[\s,)]|$)`,
+  String.raw`^\s*([\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*(?:\s*[–-]\s*[\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*)?)\s*((?:(?:zarovnan|vrchovat|plochr)\S*\s+)?(?:(?:polievkov|čajov)\S*\s+)?(?:g|kg|ml|l|dl|ks|kus\S*|lyžic\S*|lyžíc|lyžič\S*|štipk\S*|štipiek|balíč\S*|balen\S*|bal\.?|kock\S*|kociek|plátk\S*|plátok|strúč\S*|hrst\S*|hrnč\S*|konzerv\S*|zväz\S*|vrecúšk\S*|pohár\S*|šálk\S*|šálok|kvapk\S*|tabuľk\S*|tyčink\S*))?(?=[\s,)]|$)`,
 );
 
 /** Suroviny prepočítané na počet porcií. */

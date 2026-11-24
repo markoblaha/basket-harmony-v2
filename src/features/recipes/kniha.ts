@@ -85,8 +85,8 @@ export const SAID: Record<string, string> = {
   skrob: "škrob", puding: "puding|pudink", zelatina: "želatín", zelatina_platky: "želatín", kokos: "kokos(?!ov\\S* (mliek|vod|smotan|olej))", piskoty: "piškót", banan: "banán(?!ov)", mak: "mak(om|u|a)?\\b",
   cmar: "cmar", jogurt_biely: "jogurt", jogurt_grecky: "jogurt", ovsene_vlocky: "vločk", krupica: "krupic", ricotta: "ricott", kefir: "kefír",
   ceresne: "čereš(?!ňovic)", slivky: "slivk", hrusky: "hrušk", pomaranc: "pomaranč(?!ov\\S* sirup)", limetka: "limetk", mango: "mang", kiwi: "kiwi", javorovy_sirup: "sirup", mandle: "mandl",
-  pistacie: "pistáci", marcipan: "marcipán", amaretto: "amarett", brandy: "brandy|koňak", tekvicove_pyre: "tekvic", instantna_kava: "káv(?!ov)", kava: "káv(?!ov)|espress",
-  slahacka_prasok: "šľahačk\\S* v prášk|zmes\\S* na šľahanie", lieskove_oriesky: "oriešk|liesk", visne: "višn", veka: "vek[uyao]\\b|veky", pernik: "perník", kakaove_maslo: "kakaov\\S* masl",
+  pistacie: "pistáci", marcipan: "marcipán", amaretto: "amarett(?!i)", brandy: "brandy|koňak", tekvicove_pyre: "tekvic", instantna_kava: "káv(?!ov)", kava: "káv(?!ov)|espress",
+  slahacka_prasok: "šľahačk\\S* v prášk|zmes\\S* na šľahanie", lieskove_oriesky: "oriešk|liesk", visne: "višn", veka: "vek[uyao]\\b|veky", pernik: "perník", pseno: "pšen", vino_biele: "vín", vianocka: "vianočk", zmrzlina: "zmrzlin", kakaove_maslo: "kakaov\\S* masl",
   listkove_cesto: "lístkov", skoricovy_cukor: "škoricov\\S* cukor|škoricov\\S* cukr", hrozienka: "hrozien", tvaroh: "tvaroh(?!ov)", struhanka: "strúhank", hrasok: "hrášok|hrášk", jablko: "jablk|jabĺk", kapia: "kápi",
 };
 /** Výraz, ktorý nájde surovinu v texte (na začiatku slova). */
@@ -179,7 +179,7 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         const next = text.slice(end).match(new RegExp(`^ ([${LETTER}]{3,})`, "i"));
         // Ďalšie slovo patrí k tej istej surovine (je v jej názve): „vanilkového | cukru“, „pudingového | prášku“.
         // Aj keď je zhoda jasné prídavné meno („pudingový | prášok“, „vanilkového | cukru“).
-        const isAdj = /(ový|ová|ové|ového|ovej|ovú|ových|ovou|ovým|ovými|ovom|ný|ná|né|ného|nej|ným|nými|nom|ných|ských|ský|ská|ské)$/i.test(text.slice(start, end));
+        const isAdj = /(ový|ová|ové|ového|ovému|ovej|ovú|ových|ovou|ovým|ovými|ovom|nému|ný|ná|né|ného|nej|ným|nými|nom|ných|ských|ský|ská|ské)$/i.test(text.slice(start, end));
         // Prídavné meno od suroviny pri inom jedle („syrovú vrstvu“, „sušienkový základ“, „tvarohovú plnku“) nie je zmienka suroviny.
         // Prídavné meno pri podstatnom mene inej suroviny („vanilkový puding“ nie je vanilkový cukor): ak sa názov
         // suroviny („cukor“) nezhoduje so slovom ani s nasledujúcim slovom, nie je to táto surovina.
@@ -196,7 +196,7 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         const word = text.slice(start, end);
         // Prívlastok pred slovom patrí inej surovine („vanilkovom cukre“ nie je práškový cukor).
         const prev = text.slice(0, start).match(new RegExp(`([${LETTER}]{4,})\\s+$`, "i"))?.[1]?.toLowerCase();
-        if (prev && /(ý|á|é|ej|om|ou|ým|ých|ého|ú)$/.test(prev)) {
+        if (prev && /(ý|á|é|ej|om|ou|ým|ými|ých|ého|ému|ú)$/.test(prev)) {
           const p5 = prev.slice(0, 5);
           const mine = words(ing).some((w) => w.startsWith(p5));
           if (!mine && scaled.some((o) => o !== ing && o.food !== ing.food && words(o).some((w) => w.startsWith(p5)))) continue;

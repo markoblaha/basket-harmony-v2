@@ -1,0 +1,311 @@
+=== semifreddo_cokoladove
+nazov: Semifreddo s čokoládou a kávovými pusinkami
+pod: dezerty
+vytazok: 15 porcií | porcie: 15 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/semifreddo-s-cokoladou-a-kavovymi-pusinkami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Kávové pusinky
+150 g bielkov | vaječný bielok | bielok | 150 | g | Kávové pusinky
+180 g práškového cukru | práškový cukor | cukor_mly | 180 | g | Kávové pusinky
+3 lyžičky mletej kávy | mletá káva | kava | 3 | lyzicka | Kávové pusinky
+## Čokoládový krém
+6 žĺtkov | vaječný žĺtok | zltok | 6 | ks | Čokoládový krém
+100 g kryštálového cukru | cukor | cukor | 100 | g | Čokoládový krém
+300 ml mlieka | mlieko polotučné | mlieko | 300 | ml | Čokoládový krém
+280 horkej čokolády (70 % kakaa) | horká čokoláda | cokolada_horka | 280 | g | Čokoládový krém
+100 ml smotanového likéru so škótskou whiskey | smotanový likér | liker | 100 | ml | Čokoládový krém
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Čokoládový krém
+## Ešte budeme potrebovať
+200 g zaváraných višní | višne | visne | 200 | g | Ešte budeme potrebovať
+100 g čerstvého ovocia | ovocie | ovocie | 100 | g | Ešte budeme potrebovať
+## Ganache
+50 g horkej čokolády (70 % kakaa) | horká čokoláda | cokolada_horka | 50 | g | Ganache
+60 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 60 | ml | Ganache
+[postup]
+Bielky začneme šľahať mixérom na strednej rýchlosti. Keď sa začne tvoriť pena, postupne pridávame 1/2 práškového cukru. Vyšľaháme lesklý a tuhý sneh. Druhú 1/2 cukru preosejeme a spolu s kávou primiešame k snehu ručne. Prenesieme do cukrárskeho vrecka s hladkou okrúhlou špičkou. Na plech vystlaný papierom na pečenie striekame malé pusinky s priemerom asi 1,5 cm. Sušíme pri 110 °C asi 45 min, kým pusinky idú pekne odlepiť z papiera.
+### Čokoládový krém
+[Čokoládový krém] V miske metličkou do hladka vymiešame žĺtky s polovicou cukru. Mlieko dáme zohriať s druhou polovicou cukru. Keď sa cukor rozpustí a mlieko takmer vrie, malé množstvo z neho nalejeme do vaječnej zmesi, aby sa vyrovnali teploty. Až potom prelejeme vaječnú zmes do mlieka. Vrátime na oheň a za stáleho miešania ohrievame na slabom plameni, kým krém zhustne.
+TIP: Keď krém pokryje drevenú varešku, na ktorej urobíme prstom čiaru a nezleje sa, je hotový - tzv. nappante.
+[Čokoládový krém] Hotový horúci krém nalejeme na nasekanú čokoládu, necháme 1 minútu postáť a potom rozmiešame dohladka. Pridáme likér. Smotanu na šľahanie vyšľaháme v mixéri s nadstavcom metlička do polotuha a opatrne stierkou spojíme s čokoládovým krémom.
+### Semifreddo
+Polovicou krému nalejeme do formy, uložíme scedené višne, rozmrvíme pusinky (niekoľko odložíme na záverečné zdobenie) a zalejeme zvyšným krémom. Dáme zamraziť do druhého dňa.
+TIP: Na prípravu môžeme použiť silikónovú formu, ľahšie z nej semifreddo uvoľníme.
+Na druhý deň semifreddo uvoľníme z formy. Dozdobíme čokoládovou polevou ganache, dozdobíme pusinkami a čerstvým ovocím.
+### Čokoládová poleva ganache
+Smotanu ohrejeme a nalejeme na čokoládu nalámanú na malé kúsky. Necháme 1 minútu postáť a potom rozmiešame na hladkú a lesklú polevu.
+
+=== vanilkova_domaca_zmrzlina
+nazov: Vanilková domáca zmrzlina
+pod: dezerty
+vytazok: asi 8 porcí | porcie: 8 | scale: piece
+stranka: cas=625 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/vanilkova-domaca-zmrzlina | Dr. Oetker | Dr. Oetker | 5.0 | 1
+jazyk: sk
+[suroviny]
+## Prísady
+600 ml smotana na šľahanie de luxe 40 % | smotana na šľahanie | smotana_sladka | 600 | ml | Prísady
+250 ml mlieko plnotučné | mlieko polotučné | mlieko | 250 | ml | Prísady
+1 KL Vanilka mletá Dr. Oetker | mletá vanilka | vanilka | 1 | lyzicka | Prísady
+5 ks žĺtok | vaječný žĺtok | zltok | 5 | ks | Prísady
+štipka soľ | soľ | sol | 1 | stipka | Prísady
+150 g cukor | cukor | cukor | 150 | g | Prísady
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Prísady
+[postup]
+### Príprava zmrzliny
+Na prípravu zmrzliny nalejeme do hrnca smotanu s mliekom. Pridáme vanilku a privedieme do varu. Odstavíme a necháme vychladnúť.
+V mise vo vodnom kúpeli vyšľaháme žĺtky so soľou a cukrom šľahačom do peny. Potom ich pridáme k smotane a metličkou vymiešame dohladka. Zmes nanesieme do zmrzlinovača a postupujeme podľa návodu.
+### Zmrazenie
+Zmrzlinu potom preložíme do nádoby, uzavrieme a odložíme aspoň na 6 hodín do mrazničky.
+TIP: Zmrzlinu môžeme pripraviť aj bez zmrzlinovača, ale je nutné ju počas mrazenia niekoľkokrát premiešať šľahačom, aby sa v zmrzline nevytvorili kryštáliky ľadu.
+
+=== domaca_cokoladova_zmrzlina
+nazov: Domáca čokoládová zmrzlina
+pod: dezerty
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=360 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/domaca-cokoladova-zmrzlina | Dr. Oetker | Dr. Oetker | 5.0 | 1
+jazyk: sk
+[suroviny]
+## Na zmrzlinu
+100 g Čokoláda na pečenie 46 % Dr. Oetker | horká čokoláda | cokolada_horka | 100 | g | Na zmrzlinu
+2 PL Prírodné kakao Dr. Oetker | kakao | kakao | 2 | lyzica | Na zmrzlinu
+štipka soľ | soľ | sol | 1 | stipka | Na zmrzlinu
+360 ml smotana na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 360 | ml | Na zmrzlinu
+200 g mlieko kondenzované sladené (1/2 plechovky) | sladené kondenzované mlieko | kondenz | 200 | g | Na zmrzlinu
+1 balíček Čokoládové kúsky Dr. Oetker | čokoládové kúsky | cokolada_horka | 1 | pack | Na zmrzlinu
+[postup]
+### Príprava zmrzliny
+Na prípravu zmrzliny čokoládu nalámeme do kastrólika a vo vodnom kúpeli ju rozpustíme. Pridáme kakao a soľ, vymiešame dohladka a odstavíme.
+V mise vyšľaháme smotanu elektrickým ručným šľahačom dotuha. Postupne zašľaháme kondenzované mlieko. Nakoniec zašľaháme čokoládu a čokoládové kúsky.
+### Zmrazenie
+Zmrzlinu dáme do dózy, uzavrieme a odložíme aspoň na 6 hodín do mrazničky.
+
+=== smotanovo_vanilkovy_krem
+nazov: Smotanovo-vanilkový krém
+pod: dezerty
+vytazok: asi 3 porcie | porcie: 3 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/smotanovo-vanilkovy-krem | Dr. Oetker | Dr. Oetker | 5.0 | 1
+jazyk: sk
+[suroviny]
+## Na krém
+250 ml mlieko plnotučné | mlieko polotučné | mlieko | 250 | ml | Na krém
+2 PL cukor | cukor | cukor | 2 | lyzica | Na krém
+1 balíček Zlatý klas bez lepku Dr. Oetker | kukuričný / zemiakový škrob | skrob | 1 | pack | Na krém
+200 ml smotana na šľahanie (33%) studená | smotana na šľahanie | smotana_sladka | 200 | ml | Na krém
+125 g tvaroh polotučný | tvaroh | tvaroh | 125 | g | Na krém
+50 g práškový cukor | práškový cukor | cukor_mly | 50 | g | Na krém
+100 g smotana kyslá | kyslá smotana | kysla_smotana | 100 | g | Na krém
+[postup]
+### Príprava krému
+Z mlieka a cukru pripravíme Zlatý klas podľa návodu na obale. Po uvarení ho prikryjeme potravinárskou fóliou a necháme ochladnúť. V druhej mise vyšľaháme smotanu dotuha. V ďalšej mise ručne zmiešame tvaroh s cukrom dohladka.
+Vychladnutý puding v mise krátko vyšľaháme mixérom na najnižšom stupni, potom ručne primiešame osladený tvaroh, kyslú smotanu a nakoniec opatrne zamiešame vyšľahanú smotanu. Krém odložíme do chladničky.
+TIP: Tento základný jemný tvarohový krém môžeme použiť ako krém do mnohých iných dezertov.
+
+=== visnovy_krem
+nazov: Višňový krém
+pod: dezerty
+vytazok: 6 pohárov | porcie: 6 | scale: piece
+stranka: cas=30 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/visnovy-krem | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na pudingový krém
+1 balíček Dr. Oetker Puding aróma Vanilka | vanilkový pudingový prášok | puding | 1 | pack | Na pudingový krém
+75 g cukor kryštálový | cukor | cukor | 75 | g | Na pudingový krém
+750 ml mlieko | mlieko polotučné | mlieko | 750 | ml | Na pudingový krém
+200 - 250 ml smotana na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 200 | ml | Na pudingový krém
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na pudingový krém
+## Na višňovú náplň
+375 g kompót višňový | višne | visne | 375 | g | Na višňovú náplň
+1 polievková lyžica Gustin Dr. Oetker | kukuričný / zemiakový škrob | skrob | 1 | lyzica | Na višňovú náplň
+čokoláda na ozdobenie | horká čokoláda | cokolada_horka | 0 |  | Na višňovú náplň
+[postup]
+### Príprava krému
+Pudingový prášok zmiešame s cukrom a 1/3 mlieka. Zbytok mlieka privedieme do varu, zložíme zo sporáku a vmiešame do neho pripravenú zmes. Puding varíme za stáleho miešania ešte asi 1 minútu. Uvarený puding zakryjeme priehľadnou fóliou a dáme vychladnúť.
+### Príprava višňovej náplne
+Višne necháme odkvapkať, šťavu zachytíme. Niekoľko višní odložíme nabok, zbytok rozdelíme do pohárov (6 porcií). Do šťavy vmiešame Gustin a za stáleho miešania varíme až do zhustnutia. Zahustenú šťavu nalejeme do pohárov na višne a necháme vychladnúť.
+### Príprava šľahačky
+Smotanu dobre vyšľaháme s vanilínovým cukrom. Asi 1/3 šľahačky ponecháme na zdobenie. Zbytok šľahačky zľahka vmiešame do dobre vychladeného pudingu. Puding nalejeme na višne so šťavou.
+### Ozdobenie pohárov
+Poháre ozdobíme zbytkom šľahačky, višňami a čokoládou.
+
+=== mascarpone_krem_amaretti
+nazov: Mascarpone krém s amaretti sušienkami
+pod: dezerty
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/mascarpone-krem-s-amaretti-susienkami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Amaretti
+330 g kryštálového cukru | cukor | cukor | 330 | g | Amaretti
+100 g blanšírovaných mletých mandlí | mandle | mandle | 100 | g | Amaretti
+100 g bielkov | vaječný bielok | bielok | 100 | g | Amaretti
+30 ml amaretta | amaretto | amaretto | 30 | ml | Amaretti
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Amaretti
+## Krém
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Krém
+30 g medu | med | med | 30 | g | Krém
+## Ešte budeme potrebovať
+6 šálok espressa | espresso | kava | 6 | ks | Ešte budeme potrebovať
+[postup]
+200 g kryštálového cukru zmiešame s mandľovou múkou. Pridáme 60 g nevyšľahaných bielkov a vymiešame stierkou na pastu. Zvyšné bielky vyšľaháme so zvyšným kryštálovým cukrom na tuhý sneh. Šľaháme, až kým sa cukor nerozpustí.
+TIP: Cukor prisypávame, keď sa začne tvoriť pena. Pridávame ho pomaly, aby sme nestratili objem.
+Zmesi jemne spojíme a prenesieme do cukrárskeho vrecka. Na plech vystlaný papierom na pečenie nanesieme kopčeky s priemerom asi 2 cm v 3 cm rozstupoch. Posypeme ich práškovým cukrom a pečieme v rúre vyhriatej na 160 °C asi 15 minút, kým nebudú zlatisté a nepopraskajú na povrchu.
+TIP: Amaretti skladujeme vo vzduchotesnej nádobe.
+### Mascarpone krém
+Všetky ingrediencie spolu vyšľaháme na tuhý krém.
+### Servírovanie
+Do pohárov striedavo vrstvíme rozdrvené amaretti a krém. Na záver dezert prelejeme čerstvým espressom.
+
+=== karamelovy_puding
+nazov: Karamelový puding s jablkami
+pod: dezerty
+vytazok: 2 porcie | porcie: 2 | scale: piece
+stranka: cas=50 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/karamelovy-puding-s-jablkami | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na puding
+1 balíček Premium Puding Extra Karamel Dr. Oetker | karamelový puding | puding | 1 | pack | Na puding
+500 ml mlieko plnotučné | mlieko polotučné | mlieko | 500 | ml | Na puding
+40 g cukor | cukor | cukor | 40 | g | Na puding
+## Na ozdobenie
+2 ks jablká | jablko | jablko | 2 | ks | Na ozdobenie
+1 PL maslo prepustené | maslo | maslo | 1 | lyzica | Na ozdobenie
+mandľové plátky | mandle | mandle | 0 |  | Na ozdobenie
+brusnice kandizované | kandizované brusnice | brusnice | 0 |  | Na ozdobenie
+[postup]
+### Príprava pudingu
+Na prípravu pudingu uvaríme puding s mliekom a cukrom podľa návodu na obale. Puding nalejeme do pohárov a necháme vychladnúť.
+### Dozdobenie
+Na ozdobenie jablká umyjeme, vykrojíme z nich jaderníky a nakrájame ich na tenké plátky. Na teflónovej panvici rozpustíme maslo a plátky jabĺk z oboch strán orestujeme. Vyberieme a necháme ich vychladnúť. Na suchej panvici opražíme mandľové plátky. Povrch vychladnutého pudingu ozdobíme plátkami jabĺk, mandlí a brusnicami.
+TIP: Pre ešte výraznejšiu jablkovú chuť vložíme na dno pohára jablko nakrájené na malé kocôčky a zalejeme ho pudingom.
+
+=== pohar_hruska_helene
+nazov: Pohár Hruška Heléne
+pod: dezerty
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=25 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/pohar-hruska-helene | Dr. Oetker | Dr. Oetker | 5.0 | 1
+jazyk: sk
+[suroviny]
+## Na puding
+1 balíček Premium Puding Horká Čokoláda Dr. Oetker | čokoládový puding | puding | 1 | pack | Na puding
+3 zarovnané PL cukor | cukor | cukor | 3 | lyzica | Na puding
+500 ml mlieko plnotučné | mlieko polotučné | mlieko | 500 | ml | Na puding
+## Na ovocnú náplň
+2 hruška z kompótu | hrušky z kompótu | hrusky_kompot | 2 | ks | Na ovocnú náplň
+200 ml biele víno | biele víno | vino_biele | 200 | ml | Na ovocnú náplň
+## Na karamel
+2 zarovnané PL cukor | cukor | cukor | 2 | lyzica | Na karamel
+1 PL maslo | maslo | maslo | 1 | lyzica | Na karamel
+trochu škorica celá | škorica celá | skorica | 0 |  | Na karamel
+1 polovica hviezdičky badián | badián | badian | 0.5 | ks | Na karamel
+citrónová kôra z polovice citróna | citrónová kôra | citron_kora | 0.5 | ks | Na karamel
+## Na ozdobenie
+250 ml smotana na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Na ozdobenie
+1 balíček Smeta-fix Dr. Oetker | stužovač šľahačky | stuzovac | 1 | pack | Na ozdobenie
+1 balenie Zdobenie tmavé Dr. Oetker | tmavé zdobenie | cukrove_zdobenie | 1 | pack | Na ozdobenie
+[postup]
+### Príprava pudingu
+Na prípravu pudingu rozmiešame obsah vrecka s cukrom v 1/3 mlieka. Zvyšné 2/3 mlieka privedieme do varu. Potom vmiešame vopred pripravenú zmes s pudingom a za stáleho miešania varíme asi 1 minútu. Hotový puding nalejeme do 4 väčších misiek a necháme vychladnúť.
+### Príprava náplne
+Na ovocnú náplň necháme hrušky na sitku odkvapkať. Hrušky vložíme do hrnca, prilejeme víno. Len čo sa víno začne variť, hrniec odstavíme a necháme 10 minút máčať hrušky vo víne. Potom hrušky z vína opatrne vyberieme a necháme vychladnúť.
+### Príprava karamelu
+Na prípravu karamelu rozohrejeme v kastróliku cukor s maslom, pridáme škoricu, badyán a citrónovú kôru a za stáleho miešania necháme skaramelizovať. Korenie vyberieme.
+Hrušky položíme na vychladnutý puding a polejeme tekutým karamelom.
+### Dozdobenie
+Na ozdobenie ušľaháme smotanu so smeta-fixom elektrickým ručným šľahačom na najvyššom stupni dotuha a puding ozdobíme. Dozdobíme tmavým zdobením a môžeme servírovať.
+TIP: Poháre môžeme ozdobiť vlastnou karamelovou ozdobou, a to tak, že v hrnci rozpustíme 30 g cukru na karamel, pridáme kúsok masla a z tekutého karamelu pomocou lyžice tvoríme na papieri na pečenie rôzne ornamenty. Necháme zatuhnúť, zlúpneme z papiera a poháre ozdobíme.
+
+=== zmrzlinovy_pohar_s_jahodami
+nazov: Zmrzlinový pohár s jahodami
+pod: dezerty
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/zmrzlinovy-pohar-s-jahodami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Vanilková zmrzlina
+5 žĺtkov | vaječný žĺtok | zltok | 5 | ks | Vanilková zmrzlina
+100 g kryštálového cukru | cukor | cukor | 100 | g | Vanilková zmrzlina
+2 vanilkové struky | vanilkový extrakt | vanilka | 2 | ks | Vanilková zmrzlina
+250 ml plnotučného mlieka | mlieko polotučné | mlieko | 250 | ml | Vanilková zmrzlina
+štipka soli | soľ | sol | 1 | stipka | Vanilková zmrzlina
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Vanilková zmrzlina
+## Shortbread
+180 g polohrubej múky | polohrubá múka | muka_polohruba | 180 | g | Shortbread
+180 g hladkej múky | hladká múka | muka | 180 | g | Shortbread
+240 masla | maslo | maslo | 240 | g | Shortbread
+120 g kryštálového cukru | cukor | cukor | 120 | g | Shortbread
+½ lyžičky soli | soľ | sol | 0.5 | lyzicka | Shortbread
+## Na ozdobenie
+500 g jahôd | jahody | jahody | 500 | g | Na ozdobenie
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Na ozdobenie
+[postup]
+Prípravu začneme deň vopred, aby zmes na zmrzlinu cez noc vychladla.
+Žĺtky ručne vyšľaháme s polovicou cukru. Vanilkový struk pozdĺžne rozrežeme a tupou stranou noža z neho vyškriabeme zrniečka. Zmiešame ich s druhou polovicu cukru a spolu s mliekom a štipkou soli dáme zohriať do hrnca na mierny oheň. Keď sa cukor roztopí, prilejeme najskôr malé množstvo horúceho mlieka do vaječnej zmesi, aby sa vyrovnali teploty a vajíčka sa nezrazili. Až potom prelejeme celú vaječnú zmes do mlieka. Za stáleho miešania ohrievame na miernom ohni do zhustnutia. Dávame pozor, aby sme neprekročili teplotu 85 °C, žĺtky by sa mohli zraziť.
+TIP: Keď krém pokryje drevenú varešku, na ktorej urobíme prstom čiaru a nezleje sa, je hotový - tzv. nappante.
+Uvarený krém ihneď stiahneme z ohňa a prilejeme smotanu na šľahanie. Precedíme ho a cez noc necháme vychladnúť v chladničke.
+Na druhý deň ho nalejeme do zmrzlinovača a zmrazíme podľa návodu na použitie. Hotovú zmrzlinu prenesieme do mrazuvzdornej nádoby a skladujeme v mrazničke.
+### Shortbread
+[Shortbread] Sušienky pripravíme vopred, aby do servírovania vychladli.
+[Shortbread] Všetky ingrediencie zmiešame v mixéri s nadstavcom lopatka na mrveničku. Vtlačíme ju do plechu vystlaného papierom na pečenie do výšky asi 5 mm. Rovnomerne popicháme vidličkou, nakrájame na rovnomerné kocky a pečieme v rúre vyhriatej na 160 °C približne 30 minút doružova.
+TIP: Ak povrch príliš zhnedne, sušienky budú tvrdé.
+### Na ozdobenie
+[Na ozdobenie] Polovicu jahôd rozmixujeme s práškovým cukrom na hladkú omáčku. Druhú polovicu nakrájame na štvrtiny.
+### Servírovanie
+Tesne pred podávaním vyberieme vanilkovú zmrzlinu z mrazničky, aby trošku povolila. Na dno zmrzlinových pohárov nasypeme shortbread, pridáme nakrájané jahody a vanilkovú zmrzlinu. Polejeme omáčkou, dozdobíme ďalšími sušienkami a jahodami.
+
+=== baileys_mousse
+nazov: Baileys mousse
+pod: dezerty
+vytazok: 3 porcií | porcie: 3 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/baileys-mousse | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+110 g horkej čokolády (52 % kakaa) | horká čokoláda | cokolada_horka | 110 | g
+25 g masla | maslo | maslo | 25 | g
+1 lyžica kryštálového cukru | cukor | cukor | 1 | lyzica
+130 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 130 | ml
+50 ml Baileys Original | likér Baileys | liker | 50 | ml
+2 vajcia | vajcia | vajce | 2 | ks
+čerstvé maliny | maliny | maliny | 0 | 
+čokoládové vajíčka | čokoládové vajíčka | cokolada_mliecna | 0 | 
+[postup]
+Nad parou roztopíme čokoládu s maslom. Pridáme cukor, 30 ml smotany, baileys a premiešame. Po jednom postupne vmiešame žĺtky a necháme pár minút vychladnúť.
+Bielky šľaháme nad parou asi 2 minúty. Odstavíme z tepelného zdroja a šľaháme ďalej do pevného snehu.
+Sneh zľahka vmiešame do čokoládovej zmesi, do ktorej nakoniec zapracujeme vyšľahanú zvyšnú smotanu na šľahanie.
+Poháre naplníme penou a necháme odležať v chladničke aspoň 6 hodín.
+### Servírovanie
+Baileys mousse servírujeme dozdobené čerstvými malinami a čokoládovými vajíčkami.
+
+=== mousse_z_vajecneho_likeru
+nazov: Mousse z vaječného likéru
+pod: dezerty
+vytazok: 15 porcií | porcie: 15 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/mousse-z-vajecneho-likeru | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Mousse
+8 plátkov želatíny | plátková želatína | zelatina_platky | 8 | ks | Mousse
+450 ml vaječného likéru | vaječný likér | vajecny_liker | 450 | ml | Mousse
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Mousse
+450 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 450 | ml | Mousse
+## Čokoládová poleva
+240 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 240 | ml | Čokoládová poleva
+200 g čokolády na varenie (52%) | čokoláda na varenie | cokolada_horka | 200 | g | Čokoládová poleva
+## Na ozdobenie
+rozpustená biela čokoláda | biela čokoláda | cokolada_biela | 0 |  | Na ozdobenie
+[postup]
+Želatínu zalejeme studenou vodou a necháme napučať. Približne 1/2 likéru zohrejeme. Prisypeme práškový cukor a miešame, kým sa cukor rozpustí. Zmes stiahneme z ohňa. V ešte teplej, nie však vriacej, zmesi rozpustíme vyžmýkanú želatínu. Potom prilejeme zvyšok likéru. Smotanu vyšľaháme do polotuha. Vychladnutý vaječný krém prilejeme k šľahačke a metličkou spojíme. Pripravenú penu prelejeme do cukrárskeho vrecka bez špičky, naplníme ňou silikónové formy a dáme zamraziť do druhého dňa.
+### Čokoládová poleva
+[Čokoládová poleva] Horúcou smotanou (nie však vriacou) zalejeme čokoládu nasekanú nadrobno a necháme chvíľu odstáť. Potom dôkladne rozmiešame na hladkú lesklú polevu. Penu vyberieme zo silikónových foriem a ešte zamrznutú ju na mriežke polejeme čokoládovou polevou. Potom ju dozdobíme rozpustenou bielou čokoládou.

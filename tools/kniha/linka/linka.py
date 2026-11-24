@@ -135,9 +135,9 @@ def dhash(path, n=8):
 
 def photos(rid, fotodir, outdir, choice=None, small=False):
     cands = json.load(open(f"{fotodir}/{rid}/kandidati.json"))
-    if small:  # menšia fotka (aspoň 600 px), stále ostrá a nie banner
+    if small:  # menšia fotka (aspoň 550 px), stále ostrá a nie banner
         for c in cands:
-            c["ok"] = c["ok"] or (max(c["w"], c["h"]) >= 600 and c["sharp"] >= 60 and max(c["w"], c["h"]) / min(c["w"], c["h"]) <= 2.2)
+            c["ok"] = c["ok"] or (max(c["w"], c["h"]) >= 550 and c["sharp"] >= 60 and max(c["w"], c["h"]) / min(c["w"], c["h"]) <= 2.2)
     ok = [c for c in cands if c["ok"]]
     title = [c for c in ok if c["title"]] or ok[:1]
     if choice:  # fotka zo stránky nezobrazuje samotné jedlo – vybrané ručne pri kontrole
@@ -160,7 +160,7 @@ def photos(rid, fotodir, outdir, choice=None, small=False):
             x.save(f"{outdir}/{rid}_p{suf}.webp", "WEBP", quality=88, method=6)
     return [{"url": c["url"], "w": c["w"], "h": c["h"], "sharp": c["sharp"]} for c in pick]
 
-EQUIP = re.compile(r"forma|plech|šľahač|šlehač|váľok|valček|mixér|robot|vrecko|sáček|misk|hrniec|kastról|panvic|košíčk|rádielko|formičk|trubičk|papier|fóli|strúhadl|teplomer|stierk|metličk|sitko|pučidl|škrabk|špajdľ|pierko|utierk|podložk|pištoľ|nádob|tvoriteľ|vykrajovačk", re.I)
+EQUIP = re.compile(r"forma|plech(?!ovk)|dóz|zmrzlinovač|dezertn\S* pohár|pohár\S* sklenen|šľahač|šlehač|váľok|valček|mixér|robot|vrecko|sáček|misk|hrniec|kastról|panvic|košíčk|rádielko|formičk|trubičk|papier|fóli|strúhadl|teplomer|stierk|metličk|sitko|pučidl|škrabk|špajdľ|pierko|utierk|podložk|pištoľ|nádob|tvoriteľ|vykrajovačk", re.I)
 
 def pomocky(snap):
     """Pomôcky presne zo stránky: Lidl – zoznam „Potrebujeme“, Dr. Oetker – pomôcky medzi prísadami."""

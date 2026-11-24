@@ -63,11 +63,11 @@ def page_parts(d):
         raw, _ = between(r"^(Prísady|Přísady)$", [r"^Zobrazi"])
         ing, k = [], 0
         while k < len(raw):  # dvojice „400 g“ + „hladká múka“, alebo samotný riadok bez množstva
-            if re.match(rf"^(asi |)?{NUM}(\s*[–-]\s*{NUM})?(\s+\S+){{0,3}}$|^(štipka|špetka|polovica|trochu)$", raw[k]) and len(raw[k]) < 30 and k + 1 < len(raw):
-                if not re.search(r"košíčk|forma|plech|papier", raw[k + 1], re.I): ing.append(raw[k] + " " + raw[k + 1])
+            if re.match(rf"^(asi |)?{NUM}(\s*[–-]\s*{NUM})?(\s+(g|kg|ml|l|ks|PL|KL|ČL|zarovnan\S*|vrchovat\S*|balíč\S*|balen\S*|plátk\S*|plátok|polievkov\S*|kávov\S*|lyžic\S*|lyžičk\S*|kusov|kusy))*$|^(štipka|špetka|polovica|trochu)$", raw[k]) and len(raw[k]) < 30 and k + 1 < len(raw):
+                if not re.search(r"košíčk|forma|plech(?!ovk)|papier|pohár|dóz|misk", raw[k + 1], re.I): ing.append(raw[k] + " " + raw[k + 1])
                 k += 2
             else:
-                if raw[k].isupper() or re.search(r"forma|plech|šľahač|šlehač|váľok|valček|mixér|vrecko|sáček|misk|hrniec|panvica|košíčk|rádielko|formičk|trubičk|papier|fóli|vykrajovač", raw[k], re.I):
+                if raw[k].isupper() or re.search(r"forma|plech(?!ovk)|dóz|zmrzlinovač|pohár|šľahač|šlehač|váľok|valček|mixér|vrecko|sáček|misk|hrniec|panvica|košíčk|rádielko|formičk|trubičk|papier|fóli|vykrajovač", raw[k], re.I):
                     k += 1; continue  # nadpis skupiny alebo pomôcka
                 ing.append(raw[k]); k += 1
         steps, _ = between(r"^(Príprava|Příprava):$", [r"^(PROSÍME|OHODNOŤTE|SÚVISIACE|SOUVISEJÍCÍ)"])
@@ -127,6 +127,7 @@ def check(r, d):
             for sent in sents:
                 sent = re.sub(r"^Tip:\s*", "", sent).strip()
                 if len(sent) < 15: continue
+                if re.search(r"nájdete\s+(tu|TU|na|v)\b|celý recept nájdete|vy[zs]kúšajte napríklad", sent, re.I): continue  # odkaz na iný článok / reklama výrobku
                 if re.sub(r"[^\w°]+", " ", sent.lower()).strip() in flat: continue
                 best = max((difflib.SequenceMatcher(None, sent.lower(), o.lower()).ratio() for o in ours_s), default=0)
                 if best < 0.8: errs.append(f"veta stránky nie je v postupe ({best:.2f}): „{sent[:90]}“")

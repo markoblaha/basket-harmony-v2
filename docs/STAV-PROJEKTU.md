@@ -1079,6 +1079,17 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     hviezdičky (chyba na stránke „10,5 bielka“, hodnotenie 2/5). Množstvá v krokoch: tuk aj za slovom („do maslom vymazanej
     formy“), vajcia po skoršom žĺtku ako časť („z 2 ks“), „všetky ingrediencie“ ako všetky suroviny skupiny (nie „suché“).
     Stav: 229 sladkých receptov.
+    **Dávka 7 (24. 11., batch 36, `davka7/`):** 33 sladkých jedál a dezertov – palacinky (3-2-1, japonské, zapekané), lievance,
+    kysnuté knedle, pirohy (lekvárové, tvarohové), churros, 2 žemľovky, tvarohové šúľance, nákyp so pšenom, tvarohový trhanec,
+    rumové šišky, flameri, crumble, makový a karamelový puding, 2 panna cotty, 3 tiramisu, semifreddo, 2 domáce zmrzliny,
+    krémy (smotanovo-vanilkový, višňový, mascarpone s amaretti), pohár Hruška Heléne, zmrzlinový pohár, 2 mousse. Vyradené
+    pre hotovú zmes Dr. Oetkera: makové palacinky, palacinková torta, palacinky s vanilkovým krémom („Palacinky Dr. Oetker“),
+    pomarančové lievance („Lievance“), malinová zmrzlina („zmes na náplň“), jahodové trifle („Jahodová náplň“), jablkové
+    lievance (instantná kaša); ďalej kakaový puding (z avokáda) a lemon curd Oetkera (bez vajec, 3/5). Nové potraviny:
+    pšeno, vianočka, smotanová zmrzlina, biele víno. Opravy: „6 šálok espressa“ sa neprepočíta na 1,5 l; „amaretti“ nie je
+    amaretto; „čokoládové vajíčka“ nie sú vajcia; „k pistáciovému krému“ nie sú pistácie; párovanie surovín Oetkera
+    rozlišuje jednotku od slova („4 misky“ nie je surovina, „plechovka“ nie je plech). Menšia fotka od 550 px.
+    Stav: 262 sladkých receptov.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

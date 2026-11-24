@@ -198,6 +198,7 @@ Object.assign(FOODS, {
   liker: f("Ovocný likér", "pantry", [300, 0, 35, 35, 0, 0, 0, 0], { lyz: 16, lyzk: 5, dens: 1.1, pack: { ml: 500 }, al: [], check: true }),
   vajecny_liker: f("Vaječný likér", "pantry", [290, 4, 30, 28, 10, 6, 0, 0.1], { lyz: 16, lyzk: 5, dens: 1.05, pack: { ml: 500 }, al: ["vajcia", "mlieko"], check: true }),
   pivo: f("Pivo svetlé", "pantry", [43, 0.5, 3.6, 0, 0, 0, 0, 0.01], { pack: { ml: 500 }, al: ["lepok"] }),
+  vino_biele: f("Biele víno", "pantry", [82, 0.1, 2.6, 1, 0, 0, 0, 0.01], { dens: 0.99, pack: { ml: 750 }, al: ["siricitany"] }), // fdc 174834
   vino_cervene: f("Červené víno", "pantry", [85, 0.1, 2.6, 0.6, 0, 0, 0, 0.01], { dens: 0.99, pack: { ml: 750 }, al: ["siricitany"] }),
   mascarpone: f("Mascarpone", "dairy_eggs", [429, 4.6, 4.8, 4, 44, 30, 0, 0.1], { lyz: 15, pack: { g: 250 }, al: ["mlieko"] }),
   ricotta: f("Ricotta", "dairy_eggs", [174, 11.3, 3, 0.3, 13, 8.3, 0, 0.21], { pack: { g: 250 }, al: ["mlieko"] }),
@@ -257,6 +258,9 @@ Object.assign(FOODS, {
   matcha: f("Matcha", "pantry", [324, 30, 39, 0, 5, 1, 38, 0.01], { lyz: 6, lyzk: 2, pack: { g: 30 }, al: [] }),
   mak: f("Mak", "pantry", [525, 18, 28, 3, 41.6, 4.5, 19.5, 0.07], { lyz: 9, lyzk: 3, pack: { g: 200 }, al: [] }),
   ovsene_vlocky: f("Ovsené vločky", "pantry", [379, 13.2, 67.7, 1, 6.5, 1.1, 10.1, 0.01], { lyz: 8, lyzk: 3, dens: 0.4, pack: { g: 500 }, al: ["lepok"] }),
+  pseno: f("Pšeno", "pantry", [378, 11, 73, 0, 4.2, 0.7, 8.5, 0.01], { lyz: 12, lyzk: 4, pack: { g: 500 }, al: [] }), // fdc 169702 (millet)
+  vianocka: f("Vianočka", "bakery", [330, 8, 55, 15, 8.5, 4.5, 2, 0.8], { g: 500, al: ["lepok", "vajcia", "mlieko"], check: true }),
+  zmrzlina: f("Smotanová zmrzlina", "frozen", [207, 3.5, 23.6, 21, 11, 6.8, 0.7, 0.2], { lyz: 15, al: ["mlieko"], check: true }), // fdc 167575 (vanilla ice cream)
   krupica: f("Detská krupica", "pantry", [360, 12.7, 72.8, 0.4, 1.1, 0.2, 3.9, 0], { lyz: 10, lyzk: 3, pack: { g: 500 }, al: ["lepok"] }),
   muka_celozrnna: f("Celozrnná múka", "pantry", [340, 13.2, 72, 0.4, 2.5, 0.4, 10.7, 0.01], { lyz: 10, lyzk: 3, pack: { g: 1000 }, al: ["lepok"] }),
   muka_spaldova: f("Špaldová múka", "pantry", [338, 14.6, 70, 6.8, 2.4, 0.4, 10.7, 0.02], { lyz: 10, lyzk: 3, pack: { g: 1000 }, al: ["lepok"] }),

@@ -1,0 +1,328 @@
+=== palacinky_321
+nazov: Palacinky 321
+pod: sladke_jedla
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/palacinky-321 | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+## Palacinky
+300 ml plnotučného mlieka | mlieko polotučné | mlieko | 300 | ml | Palacinky
+200 g hladkej múky | hladká múka | muka | 200 | g | Palacinky
+200 ml vody | voda | voda | 200 | ml | Palacinky
+2 vajcia | vajcia | vajce | 2 | ks | Palacinky
+100 ml slnečnicového oleja | olej | olej | 100 | ml | Palacinky
+štipka soli | soľ | sol | 1 | stipka | Palacinky
+## Krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Krém
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Krém
+šťava z ½ citróna | citrónová šťava | citron | 0.5 | ks | Krém
+50 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 50 | ml | Krém
+## Servírovanie
+čerstvé čerešne | čerešne | ceresne | 0 |  | Servírovanie
+100 g horkej čokolády (74 %) | horká čokoláda | cokolada_horka | 100 | g | Servírovanie
+práškový cukor | práškový cukor | cukor_mly | 0 |  | Servírovanie
+[postup]
+### Palacinky
+[Palacinky] Všetky suroviny zmiešame a pripravené hladké cesto odložíme na 15 minút do chladničky.
+### Krém
+[Krém] Suroviny spolu vyšľaháme dotuha.
+[Krém] Palacinky opekáme na rozohriatej panvici z oboch strán dozlatohneda.
+### Servírovanie
+[Servírovanie] Palacinky 123 potrieme krémom, na ktorý poukladáme čerešne zbavené kôstok. Posypeme nastrúhanou čokoládou a zložíme do trojuholníka. Podávame posypané cukrom.
+
+=== japonske_palacinky
+nazov: Japonské palacinky
+pod: sladke_jedla
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/japonske-palacinky | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Cesto
+4 žĺtky | vaječný žĺtok | zltok | 4 | ks | Cesto
+70 g hladkej múky | hladká múka | muka | 70 | g | Cesto
+50 ml mlieka | mlieko polotučné | mlieko | 50 | ml | Cesto
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Cesto
+4 bielky | vaječný bielok | bielok | 4 | ks | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Cesto
+## Ešte budeme potrebovať
+100 g jahôd | jahody | jahody | 100 | g | Ešte budeme potrebovať
+100 g malín | maliny | maliny | 100 | g | Ešte budeme potrebovať
+100 g čučoriedok | čučoriedky | cucoriedky | 100 | g | Ešte budeme potrebovať
+100 ml javorového sirupu | javorový sirup | javorovy_sirup | 100 | ml | Ešte budeme potrebovať
+[postup]
+### Cesto
+[Cesto] V miske vymiešame žĺtky, múku a mlieko. Prisypeme prášok do pečiva a opäť premiešame. V robote s nadstavcom metlička vyšľaháme z bielkov a štipky soli tuhý sneh. Počas šľahania postupne prisýpame práškový cukor. Sneh zľahka zapracujeme do cesta a naplníme ním cukrárske vrecko bez špičky. Na rozpálenú panvicu nanesieme prvú vrstvu cesta. Po upečení nanesieme druhú vrstvu cesta, na panvicu prilejeme pár kvapiek vody a zakryjeme pokrievkou. Opekáme cca 30 sekúnd. Palacinky otočíme, opäť prilejeme trochu vody, zakryjeme a dopečieme po dobu 60 sekúnd.
+### Servírovanie
+Palacinky ozdobíme jahodami, malinami, čučoriedkami a prelejeme javorovým sirupom.
+
+=== zapekane_palacinky
+nazov: Zapekané palacinky s jahodami a tvarohom
+pod: sladke_jedla
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/zapekane-palacinky-s-jahodami-a-tvarohom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Palacinky
+4 vajcia | vajcia | vajce | 4 | ks | Palacinky
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Palacinky
+400 ml mlieka (3,5 %) | mlieko polotučné | mlieko | 400 | ml | Palacinky
+180 g hladkej múky | hladká múka | muka | 180 | g | Palacinky
+20 g kryštálového cukru | cukor | cukor | 20 | g | Palacinky
+štipka soli | soľ | sol | 1 | stipka | Palacinky
+50 ml prepusteného masla | maslo | maslo | 50 | ml | Palacinky
+## Náplň
+250 g jemného hrudkovitého tvarohu | tvaroh | tvaroh | 250 | g | Náplň
+250 g tučného roztierateľného tvarohu | tvaroh | tvaroh | 250 | g | Náplň
+60 g práškového cukru | práškový cukor | cukor_mly | 60 | g | Náplň
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Náplň
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Náplň
+250 g jahôd | jahody | jahody | 250 | g | Náplň
+## Zálievka
+2 vajcia | vajcia | vajce | 2 | ks | Zálievka
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Zálievka
+50 g kryštálového cukru | cukor | cukor | 50 | g | Zálievka
+300 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 300 | ml | Zálievka
+## Servírovanie
+30 g práškového cukru | práškový cukor | cukor_mly | 30 | g | Servírovanie
+250 g jahôd | jahody | jahody | 250 | g | Servírovanie
+čerstvá mäta | mäta čerstvá | mata | 0 |  | Servírovanie
+[postup]
+Na grilovačku si vopred pripravíme palacinky. V smoothie mixéri zmiešame všetky suroviny okrem prepusteného masla. Cesto necháme 30 minút odpočinúť. Palacinky opekáme na rozohriatej panvici vymazanej prepusteným maslom z obidvoch strán dozlatista.
+TIP: Maslo klarifikujeme, aby sme ho zbavili mliečnej bielkoviny a palacinky sa pri dlhšom smažení nepripaľovali. Ako náhradu prepusteného masla môžeme použiť ghee maslo.
+### Náplň
+[Náplň] Všetky suroviny okrem jahôd zmiešame v miske. Palacinky potrieme náplňou a posypeme jahodami nakrájanými na štvrtiny. Palacinky pevne zrolujeme a ukladáme tesne vedľa seba do maslom vymazanej grilovacej tácky. Zapekáme ich na rozpálenom grile, na miernom ohni pod pokrievkou, asi 10 minút.
+### Zálievka
+[Zálievka] Kým sa palacinky opekajú, vymiešame vajcia s kryštálovým cukrom. Potom primiešame smotanu. Zálievku nalejeme na palacinky a zakryté zapekáme dozlatista približne 20 minút.
+TIP: Čas potrebný na grilovanie je len orientačný. Vždy závisí od typu grilu.
+### Servírovanie
+[Servírovanie] Ešte teplé palacinky podávame posypané práškovým cukrom a dozdobené na štvrtiny nakrájanými jahodami a lístkami mäty.
+
+=== kysnute_lievance
+nazov: Kysnuté lievance s jablkami
+pod: sladke_jedla
+vytazok: 15 porcií | porcie: 15 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kysnute-lievance-s-jablkami | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+270 g polohrubej múky | polohrubá múka | muka_polohruba | 270 | g
+štipka soli | soľ | sol | 1 | stipka
+30 g droždia | droždie | drozdie | 30 | g
+1 lyžica krupicového cukru | krupicový cukor | cukor | 1 | lyzica
+270 ml mlieka | mlieko polotučné | mlieko | 270 | ml
+1 vajce | vajcia | vajce | 1 | ks
+2 jablká | jablko | jablko | 2 | ks
+olej (na vyprážanie) | olej | olej | 0 | 
+práškový cukor (na posypanie) | práškový cukor | cukor_mly | 0 | 
+[postup]
+Múku zmiešame v miske so soľou. V strede múky urobíme jamku a dáme do nej rozmrvené droždie a cukor. Pridáme polovicu zohriateho mlieka, ktorým zalejeme droždie. Misku prikryjeme čistou tkanou utierkou a necháme odstáť asi 20 minút.
+Potom dolejeme zvyšok mlieka, pridáme 1 vajce a vypracujeme vláčne cesto. Prikryjeme ho utierkou a necháme kysnúť na teplom mieste asi 1 hodinu, aby zdvojnásobilo svoj objem.
+Jablká ošúpeme, vyrežeme jadrovník a nakrájame ich na tenké plátky, ktoré zamiešame do vykysnutého cesta.
+V kastróle zohrejeme väčšie množstvo oleja. Pomocou lyžice do rozpáleného oleja vkladáme kôpky, ktoré vyprážame dozlatista. Vypražené lievance necháme osušiť od prebytočného oleja na papierových obrúskoch.
+Vychladnuté lievance posypeme práškovým cukrom.
+
+=== kysnute_knedle_cucoriedky
+nazov: Kysnuté knedle s čučoriedkami a tvarohom
+pod: sladke_jedla
+vytazok: 20 porcií | porcie: 20 | scale: piece
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/kysnute-knedle-s-cucoriedkami-a-tvarohom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+250 ml mlieka | mlieko polotučné | mlieko | 250 | ml | Cesto
+1/2 kocky droždia | droždie | drozdie | 0.5 | ks | Cesto
+500 g hrubej múky | hrubá múka | muka_hruba | 500 | g | Cesto
+1 lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka | Cesto
+1 vajíčko | vajcia | vajce | 1 | ks | Cesto
+1/2 lyžičky soli | soľ | sol | 0.5 | lyzicka | Cesto
+## Plnka
+400 g čučoriedok | čučoriedky | cucoriedky | 400 | g | Plnka
+80 g kryštálového cukru | cukor | cukor | 80 | g | Plnka
+## Servírovanie
+100 g roztopeného masla | maslo | maslo | 100 | g | Servírovanie
+100 g kryštálového cukru | cukor | cukor | 100 | g | Servírovanie
+100 g jemného hrudkovitého tvarohu | tvaroh | tvaroh | 100 | g | Servírovanie
+100 ml kyslej smotany (18 %) | kyslá smotana | kysla_smotana | 100 | ml | Servírovanie
+[postup]
+Do vlažného mlieka nadrobíme droždie, pridáme 2 lyžice múky, 1 lyžicu cukru a na teplom mieste necháme vykysnúť kvások.
+Zvyšnú múku, vajíčko, soľ a kvások nasypeme do mixéra a vypracujeme vláčne cesto. Správne vymiesené cesto sa odliepa od stien misky. Vložíme ho do čistej misky, prikryjeme utierkou a na teplom mieste necháme kysnúť 45 minút, kým nezdvojnásobí svoj objem.
+TIP: Ak chceme kysnutie urýchliť, vyhrejeme rúru na 40 °C, vložíme do nej misku s vriacou vodou a cesto. Vlhké a teplé prostredie urýchli proces kysnutia.
+Vykysnuté cesto rozvaľkáme na pomúčenej doske na hrúbku asi 1 cm. Vykrajujeme z neho kruhy, do stredu ktorých uložíme čučoriedky a posypeme cukrom. Dôkladne zabalíme, aby plnka nevytiekla a jemne vytvarujeme guľky. Takto pripravené knedle necháme podkysnúť ešte asi 10 minút.
+Varíme ich v osolenej vriacej vode zakryté pokrievkou približne 6 – 8 minút alebo 10 – 15 minút na pare (podľa veľkosti knedlí).
+TIP: Knedle ihneď po uvarení prepichneme vidličkou, aby unikla para a nespľasli. Ešte teplé ich potrieme maslom, aby sa na nich nevytvorila kôrka.
+### Servírovanie
+[Servírovanie] Čučoriedkové knedle pred podávaním polejeme rozpusteným maslom, posypeme tvarohom, cukrom, pridáme lyžicu kyslej smotany a dozdobíme čučoriedkami.
+
+=== pirohy_lekvar
+nazov: Pirohy plnené slivkovým lekvárom
+pod: sladke_jedla
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pirohy-plnene-slivkovym-lekvarom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+10 g Zlatého klasu | kukuričný / zemiakový škrob | skrob | 10 | g
+štipka soli | soľ | sol | 1 | stipka
+2 vajíčka | vajcia | vajce | 2 | ks
+300 g polohrubej múky | polohrubá múka | muka_polohruba | 300 | g
+300 g slivkového lekváru | džem / lekvár | dzem | 300 | g
+100 g roztopeného masla | maslo | maslo | 100 | g
+50 g mletého maku | mak | mak | 50 | g
+30 g práškového cukru | práškový cukor | cukor_mly | 30 | g
+[postup]
+Prípravu cesta začneme deň vopred. Zemiaky uvaríme v šupke a necháme vychladnúť najprv pri izbovej teplote a potom v chladničke. Na druhý deň zemiaky ošúpeme a nastrúhame najemno. Pridáme Zlatý klas, štipku soli a vajíčka. Približne 200 g múky postupne zapracujeme do cesta.
+S cestom pracujeme rýchlo, keď príliš dlho stojí, zemiaky začnú púšťať vodu. Zvyšnou múkou posypeme pracovnú dosku a zapracujeme ju do cesta. Množstvo múky závisí od typu zemiakov. Cesto je lepšie, keď je v ňom menej múky. Cesto rozvaľkáme na hrúbku asi 2 mm a vykrajujeme z neho pomocou formy kolieska. Každý naplníme 1 lyžičkou lekváru. Okraje cesta navlhčíme a formu uzavrieme.
+Ak nemáme formu na pirohy, kolieska s navlhčenými okrajmi preložíme na polovicu a dôkladne uzavrieme najprv prstami a potom vidličkou. Pirohy varíme vo vriacej osolenej vode približne 8 minút.
+### Servírovanie
+Na tanier naservírujeme porciu pirohov, polejeme roztopeným maslom, posypeme mletým makom a práškovým cukrom.
+
+=== tvarohove_pirohy
+nazov: Tvarohové pirohy s malinami
+pod: sladke_jedla
+vytazok: 4 porcií | porcie: 4 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/tvarohove-pirohy-s-malinami | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+500 g zemiakov | zemiaky | zemiaky | 500 | g | Cesto
+soľ | soľ | sol | 0 |  | Cesto
+250 – 300 g polohrubej múky | polohrubá múka | muka_polohruba | 250 | g | Cesto
+1 vajce | vajcia | vajce | 1 | ks | Cesto
+1 lyžica práškového cukru | práškový cukor | cukor_mly | 1 | lyzica | Cesto
+## Plnka
+300 g polotučného hrudkovitého tvarohu | tvaroh | tvaroh | 300 | g | Plnka
+1 lyžička Zlatého klasu | kukuričný / zemiakový škrob | skrob | 1 | lyzicka | Plnka
+2 lyžice práškového cukru | práškový cukor | cukor_mly | 2 | lyzica | Plnka
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Plnka
+## Maliny
+200 g mrazených malín | maliny | maliny | 200 | g | Maliny
+1 lyžica práškového cukru | práškový cukor | cukor_mly | 1 | lyzica | Maliny
+## Servírovanie
+čerstvá mäta | mäta čerstvá | mata | 0 |  | Servírovanie
+práškový cukor | práškový cukor | cukor_mly | 0 |  | Servírovanie
+[postup]
+### Cesto
+[Cesto] Zemiaky v šupke uvaríme v osolenej vode. Vychladnuté ich ošúpeme a nastrúhame najemno. Postupne pridáme múku, vajce, polovicu lyžičky soli a cukor a vymiesime polotuhé cesto.
+TIP: Množstvo múky závisí od typu zemiakov. S cestom pracujeme rýchlo, keď príliš dlho stojí, zemiaky začnú púšťať vodu.
+### Plnka
+[Plnka] Všetky suroviny spolu zmiešame.
+[Plnka] Cesto rozvaľkáme na hrúbku asi 4 mm. Vykrajujeme z neho pomocou formy alebo pohára kolieska. Každé koliesko naplníme lyžičkou plnky, preložíme na polovicu a dôkladne pozatláčame okraje. Varíme približne 8 minút v osolenej vode.
+### Maliny
+[Maliny] V malom hrnci rozohrejeme mrazené (alebo čerstvé) maliny s cukrom.
+### Servírovanie
+[Servírovanie] Tvarohové pirohy servírujeme preliate malinovou omáčkou, ozdobené čerstvou mätou a posypané práškovým cukrom.
+
+=== churros
+nazov: Churros - španielske šišky s čokoládovým krémom
+pod: sladke_jedla
+vytazok: 4 porcií | porcie: 4 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/churros---spanielske-sisky-s-cokoladovym-kremom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 pohár vody | voda | voda | 1 | ks
+125 g masla | maslo | maslo | 125 | g
+1 pohár hladkej múky | hladká múka | muka | 1 | ks
+štipka soli | soľ | sol | 1 | stipka
+3 stredne veľké vajcia | vajcia | vajce | 3 | ks
+slnečnicový olej | olej | olej | 0 | 
+150 g horkej čokolády | horká čokoláda | cokolada_horka | 150 | g
+100 ml šľahačkovej smotany (30 %) | smotana na šľahanie | smotana_sladka | 100 | ml
+[postup]
+Do horúcej vody pridáme maslo a štipku soli a privedieme k varu. Prisypeme múku a dôkladne miešame, kým sa suroviny spoja to hladkej masy a začnú sa odliepať od okrajov hrnca. Do vychladnutej masy pridáme po jednom vajíčka.
+Cesto preložíme do vrecúška na zdobenie a vytláčame pásiky (asi 7 cm dlhé), ktoré vypražíme dozlatista v hrnci na rozohriatom oleji. Prebytočný tuk odstránime papierovým obrúskom.
+Čokoládový krém si pripravíme nad parou za stáleho šľahania z horkej čokolády a smotany.
+
+=== zemlovka_mak_slivky
+nazov: Žemľovka s makom, slivkami a snehovou čiapkou
+pod: sladke_jedla
+vytazok: asi 12 porcie | porcie: 12 | scale: piece
+stranka: cas=30 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/zemlovka-s-makom-slivkami-a-snehovou-ciapkou | Dr. Oetker | Dr. Oetker | 5.0 | 1
+jazyk: sk
+[suroviny]
+## Na žemľovku
+6 ks žltok | vaječný žĺtok | zltok | 6 | ks | Na žemľovku
+400 ml mlieko | mlieko polotučné | mlieko | 400 | ml | Na žemľovku
+500 g vianočka môžeme použiť aj žemle alebo hriankový chlieb | vianočka | vianocka | 500 | g | Na žemľovku
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na žemľovku
+1 PL maslo | maslo | maslo | 1 | lyzica | Na žemľovku
+## Na vrstvy žemľovky
+1 balíček Maková náplň Dr. Oetker | mak | mak | 1 | pack | Na vrstvy žemľovky
+50 ml mlieko | mlieko polotučné | mlieko | 50 | ml | Na vrstvy žemľovky
+500 g slivka | slivky | slivky | 500 | g | Na vrstvy žemľovky
+1 balíček Škoricový cukor Dr. Oetker | škoricový cukor | skoricovy_cukor | 1 | pack | Na vrstvy žemľovky
+## Na snehovú čiapku
+1 balíček 100 % vaječné bielky Dr. Oetker | vaječný bielok | bielok | 1 | pack | Na snehovú čiapku
+150 ml voda | voda | voda | 150 | ml | Na snehovú čiapku
+150 g cukor | cukor | cukor | 150 | g | Na snehovú čiapku
+[postup]
+### Príprava žemľovky
+[Na žemľovku] Na prípravu žemľovky vyšľaháme žĺtky s mliekom a cukrom. Vianočku nakrájame priečne na kolieska hrubé asi 1 cm. Postupne ich namáčame v žĺtkovej zmesi a ukladáme tesne vedľa seba na dno pekáča vymasteného lyžicou masla.
+### Vrstvenie žemľovky
+[Na vrstvy žemľovky] Makovú náplň pripravíme s mliekom podľa návodu na obale. Náplň rozložíme na vrstvu vianočky v pekáči a navrch dáme ďalšiu vrstvu zvlhčenej vianočky. Pokračujeme vrstvou sliviek, ktoré zľahka poprášime škoricovým cukrom. Prikryjeme poslednou vrstvou vianočky namočenej v žĺtkoch. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 25 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+### Príprava snehovej čiapky
+[Na snehovú čiapku] Bielky najskôr vyšľaháme s vodou a potom postupne pridávame cukor tak, aby vznikol tuhý sneh. Predpečenú žemľovku vyberieme z rúry a rozotrieme na ňu pripravený sneh. Vložíme späť do rúry a pečieme ešte asi 15 minút, aby sneh nadobudol jemnú zlatistú farbu.
+
+=== zemlovka_cokoladova
+nazov: Čokoládovo-višňová žemľovka
+pod: sladke_jedla
+vytazok: 4 porcií | porcie: 4 | scale: piece
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/cokoladovo-visnova-zemlovka | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+1 vianočka Confiserie Firenze | vianočka | vianocka | 1 | ks
+4 vajcia | vajcia | vajce | 4 | ks
+200 ml plnotučného mlieka | mlieko polotučné | mlieko | 200 | ml
+1 lyžica Zlatého klasu | kukuričný / zemiakový škrob | skrob | 1 | lyzica
+3 lyžice trstinového cukru | cukor | cukor | 3 | lyzica
+1 lyžica masla | maslo | maslo | 1 | lyzica
+100 g horkej čokolády | horká čokoláda | cokolada_horka | 100 | g
+300 g mrazených višní | višne | visne | 300 | g
+## Servírovanie
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Servírovanie
+[postup]
+Vianočku nakrájame na stredne hrubé plátky.
+V miske zmiešame vajcia, mlieko, Zlatý klas a 1 lyžicu trstinového cukru.
+Tortovú formu vymažeme maslom.
+Jednotlivé plátky vianočky namočíme z oboch strán vo vajíčkovej zmesi a uložíme na dno tortovej formy. Keď pokryjeme celé dno, namočené plátky vianočky ešte zľahka popritláčame.
+80 g horkej čokolády nalámeme na menšie kúsky a rovnomerne rozdelíme po vianočkovom základe. Približne 250 g višní poukladáme na čokoládu a posypeme 1 lyžicou trstinového cukru.
+Postup zopakujeme aj so zvyšnými plátkami vianočky, ktoré namočíme do vajíčkovej zmesi a poukladáme na višne. Zvyšné mlieko rovnomerne rozlejeme po druhej vrstve vianočky.
+Na vrch poukladáme cca 50 g višní a 20 g horkej čokolády, ktorú jemne vtlačíme do mokrej vianočky. Nakoniec posypeme 1 lyžicou trstinového cukru. Pečieme v rúre vyhriatej na 180 °C približne 30 minút.
+### Servírovanie
+Upečenú žemľovku podávame s vyšľahanou smotanou.
+
+=== tvarohove_sulance
+nazov: Tvarohové šúľance s makom a slivkovým kompótom
+pod: sladke_jedla
+vytazok: 4 porcií | porcie: 4 | scale: piece
+stranka: cas=38 min
+zdroj: https://kuchynalidla.sk/recepty/tvarohove-sulance-s-makom-a-slivkovym-kompotom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Cesto
+250 g hrudkovitého plnotučného tvarohu | tvaroh | tvaroh | 250 | g | Cesto
+80 g polohrubej múky | polohrubá múka | muka_polohruba | 80 | g | Cesto
+1 vajce | vajcia | vajce | 1 | ks | Cesto
+## Ešte budeme potrebovať
+soľ | soľ | sol | 0 |  | Ešte budeme potrebovať
+100 g mletého maku | mak | mak | 100 | g | Ešte budeme potrebovať
+80 g práškového cukru | práškový cukor | cukor_mly | 80 | g | Ešte budeme potrebovať
+120 g masla | maslo | maslo | 120 | g | Ešte budeme potrebovať
+slivkový kompót | slivky | slivky | 0 |  | Ešte budeme potrebovať
+[postup]
+Do misky pridáme tvaroh, múku, vajce, spojíme a vymiesime na pomúčenej doske. Z cesta tvarujeme šulce, z ktorých pripravíme menšie šúľance. Pripravené šúľance hodíme do vriacej, osolenej vody a varíme cca 7 minút.
+### Servírovanie
+Šúľance polejeme maslom, posypeme makom a práškovým cukrom, pridáme slivkový kompót a podávame.

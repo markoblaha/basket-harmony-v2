@@ -1,0 +1,348 @@
+=== vanilkove_krupicove_flameri
+nazov: Vanilkové krupicové flameri
+pod: dezerty
+vytazok: asi 6 porcií | porcie: 6 | scale: piece
+stranka: cas=40 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/vanilkove-krupicove-flameri | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Prísady
+500 ml mlieko | mlieko polotučné | mlieko | 500 | ml | Prísady
+70 g krupica pšeničná | detská krupica | krupica | 70 | g | Prísady
+štipka soľ | soľ | sol | 1 | stipka | Prísady
+2 ks bielok | vaječný bielok | bielok | 2 | ks | Prísady
+štipka soľ | soľ | sol | 1 | stipka | Prísady
+25 g cukor | cukor | cukor | 25 | g | Prísady
+100 ml smotana na šľahanie (33%) vychladená | smotana na šľahanie | smotana_sladka | 100 | ml | Prísady
+2 ks žĺtok | vaječný žĺtok | zltok | 2 | ks | Prísady
+25 g cukor | cukor | cukor | 25 | g | Prísady
+50 ml mlieko | mlieko polotučné | mlieko | 50 | ml | Prísady
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Prísady
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Prísady
+1 Vanilkový struk Bourbon Dr. Oetker | vanilkový extrakt | vanilka | 1 | ks | Prísady
+## Na ozdobenie
+300 g jahody alebo maliny čerstvé | jahody alebo maliny | jahody | 300 | g | Na ozdobenie
+100 ml voda alebo jahodový džús | voda alebo jahodový džús | voda | 100 | ml | Na ozdobenie
+3 PL cukor | cukor | cukor | 3 | lyzica | Na ozdobenie
+1 balíček Tortové želé červené Dr. Oetker | tortové želé | tortove_zele | 1 | pack | Na ozdobenie
+mäta pieporná lístky | mäta čerstvá | mata | 0 |  | Na ozdobenie
+[postup]
+### Príprava dezertu
+Na prípravu dezertu v miske premiešame mlieko s krupicou a štipkou soli, zakryjeme potravinárskou fóliou a odložíme do chladničky napučať, najlepšie cez noc.
+### Šľahanie bielkov s cukrom
+V mise vyšľaháme bielky so soľou šľahačom dotuha a postupne zašľaháme cukor.
+### Šľahanie smotany
+Smotanu vyšľaháme šľahačom dotuha.
+### Šľahanie žĺtkov s cukrom a mliekom
+V mise vyšľaháme žĺtky s cukrom a 50 ml mlieka šľahačom dohladka.
+### Varenie vanilkovej krupicovej kaše
+V hrnci zohrejeme pripravenú krupicu s kôrou, vanilkovým cukrom, dreňou z vanilkového struku a strukom a povaríme asi 5 minút, kým nevznikne hebká kaša. Celý vanilkový struk vyberieme.
+### Miešanie kaše
+Kašu postupne po lyžiciach zašľaháme šľahačom k žĺtkom. Nakoniec zľahka vmiešame sneh z bielkov a šľahačku.
+Rozdelíme do pohárov a necháme v chladničke vychladnúť.
+### Ozdobenie pohára
+Na ozdobenie jahody alebo maliny očistíme a ponorným mixérom čiastočne rozmixujeme. Vložíme do hrnca s vodou alebo džúsom, pridáme cukor a Tortové želé a asi minútu povaríme. Nanesieme do pohárov na kašu a necháme stuhnúť.
+### Dozdobenie
+Povrch môžeme ozdobiť ovocím a lístkami mäty.
+
+=== tvarohovy_nakyp_psenom
+nazov: Tvarohový nákyp so pšenom a s malinami
+pod: sladke_jedla
+vytazok: 4 porcií | porcie: 4 | scale: piece
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/tvarohovy-nakyp-so-psenom-s-malinami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Nákyp
+140 g pšena | pšeno | pseno | 140 | g | Nákyp
+300 ml mandľového nápoja | mandľový nápoj | mlieko | 300 | ml | Nákyp
+80 g trstinového cukru | cukor | cukor | 80 | g | Nákyp
+2 vajcia | vajcia | vajce | 2 | ks | Nákyp
+250 g jemného polotučného tvarohu | tvaroh | tvaroh | 250 | g | Nákyp
+200 g mrazených malín | maliny | maliny | 200 | g | Nákyp
+## Krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Krém
+100 ml smotany na šľahanie (40 %) | smotana na šľahanie | smotana_sladka | 100 | ml | Krém
+50 ml javorového sirupu | javorový sirup | javorovy_sirup | 50 | ml | Krém
+## Na ozdobu
+80 g plátkov mandlí | mandle | mandle | 80 | g | Na ozdobu
+200 g malín | maliny | maliny | 200 | g | Na ozdobu
+[postup]
+Pšeno premyjeme vo vode a varíme v mandľovom nápoji domäkka približne 15 minút. Cukor s vajcami vyšľaháme. V miske zmiešame vychladnuté pšeno s tvarohom, vyšľahanými vajcami a mrazenými malinami. Zmes prenesieme do panvičiek a pečieme v grile alebo v rúre vyhriatej na 200 °C približne 20 minút.
+### Krém
+[Krém] Mascarpone, smotanu na šľahanie a javorový sirup vymiešame v miske.
+[Krém] Mandľové lupienky opražíme na panvici.
+### Servírovanie
+Panvičku ozdobíme krémom, mandľami a malinami.
+
+=== tvarohovy_trhanec
+nazov: Tvarohový trhanec so slivkovým pyré
+pod: sladke_jedla
+vytazok: asi 6 porcií | porcie: 6 | scale: piece
+stranka: cas=45 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/tvarohovy-trhanec-so-slivkovym-pyre | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na pyré
+500 g slivka odkôstkovaná | slivky | slivky | 500 | g | Na pyré
+50 g cukor | cukor | cukor | 50 | g | Na pyré
+1 balíček Škoricový cukor Dr. Oetker | škoricový cukor | skoricovy_cukor | 1 | pack | Na pyré
+štipka klinček mletý | klinčeky | klincek | 1 | stipka | Na pyré
+125 ml voda | voda | voda | 125 | ml | Na pyré
+2 PL rum | rum | rum | 2 | lyzica | Na pyré
+1 KL Solamyl bezgluténový Dr. Oetker | kukuričný / zemiakový škrob | skrob | 1 | lyzicka | Na pyré
+## Na cesto
+500 g tvaroh polotučný | tvaroh | tvaroh | 500 | g | Na cesto
+250 g smotana kyslá | kyslá smotana | kysla_smotana | 250 | g | Na cesto
+3 ks žltok | vaječný žĺtok | zltok | 3 | ks | Na cesto
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Na cesto
+2 PL krupica pšeničná | detská krupica | krupica | 2 | lyzica | Na cesto
+2 PL hrubá múka | hrubá múka | muka_hruba | 2 | lyzica | Na cesto
+3 ks bielok | vaječný bielok | bielok | 3 | ks | Na cesto
+## Na potretie
+trochu olej | olej | olej | 0 |  | Na potretie
+## Na posypanie
+práškový cukor | práškový cukor | cukor_mly | 0 |  | Na posypanie
+[postup]
+### Príprava pyré
+Na prípravu pyré zmiešame v hrnci slivky s cukrom, škoricou, klinčekom a vodou a za stáleho miešania povaríme, kým sa mierne nerozvaria. V rume rozpustíme Solamyl a pridáme do pyré. Odstavíme a necháme vychladnúť.
+### Príprava cesta
+Na prípravu cesta v mise zmiešame tvaroh so smotanou, žĺtkami a kôrou. Pridáme krupicu zmiešanú s múkou a šľahačom vyšľaháme dohladka. Nakoniec opatrne vmiešame vyšľahaný tuhý sneh z bielkov.
+### Smaženie
+Na rozpálenú panvicu potretú olejom nanesieme ¼ cesta a z oboch strán opečieme. Pomocou dvoch vidličiek omeletu natrháme na kúsky.
+### Dokončenie
+Pocukrujeme a podávame so slivkovým pyré.
+TIP: Pre deti rum do slivkového pyré vynecháme.
+
+=== nektarinkovy_crumble
+nazov: Nektarinkový crumble s ovsenými vločkami
+pod: dezerty
+vytazok: 2 porcií | porcie: 2 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/nektarinkovy-crumble-s-ovsenymi-vlockami | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+5 nektarínok | nektarinky | ovocie | 5 | ks
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka
+2 lyžice trstinového cukru | cukor | cukor | 2 | lyzica
+1 lyžica citrónovej šťavy | citrón | citron | 1 | lyzica
+90 g masla | maslo | maslo | 90 | g
+100 g ovsených vločiek | ovsené vločky | ovsene_vlocky | 100 | g
+70 g hladkej múky | hladká múka | muka | 70 | g
+40 g trstinového cukru | cukor | cukor | 40 | g
+50 g nasekaných mandlí | mandle | mandle | 50 | g
+70 g masla | maslo | maslo | 70 | g
+ľubovoľná smotanová zmrzlina | smotanová zmrzlina | zmrzlina | 0 | 
+[postup]
+Nektarinky nakrájame na mesiačiky, prekrojíme po obvode a rukami rozdelíme na kúsky. Pridáme mletú škoricu, trstinový cukor, citrónovú šťavu a rozpustené maslo. Všetko poriadne premiešame, aby sa každý kúsok nektarínky dobre obalil a rozdelíme ich do dvoch zapekacích misiek. Na posýpku zmiešame ovsené vločky, hladkú múku, trstinový cukor, nasekané mandle a studené maslo. Rukami maslo rozdrvíme a zapracujeme s ostatnými ingredienciami na mrveničku. Nektarinky posypeme mrveničkou a pečieme v rúre vyhriatej na 190°C cca 20 – 25 minút. Podávame s ľubovoľnou smotanovou zmrzlinou.
+
+=== rumove_sisky
+nazov: Rumové šišky
+pod: kysnute
+vytazok: asi 25 ks | porcie: 25 | scale: piece
+stranka: cas=30 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/rumove-sisky | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+250 ml mlieko | mlieko polotučné | mlieko | 250 | ml | Na cesto
+50 g maslo | maslo | maslo | 50 | g | Na cesto
+500 g hladká múka | hladká múka | muka | 500 | g | Na cesto
+1 balíček Droždie Dr. Oetker | droždie | drozdie | 1 | pack | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+50 g práškový cukor | práškový cukor | cukor_mly | 50 | g | Na cesto
+2 balíčky Trstinový cukor s rumovou arómou Dr. Oetker | trstinový cukor s rumovou arómou | cukor | 2 | pack | Na cesto
+4 ks žltok | vaječný žĺtok | zltok | 4 | ks | Na cesto
+1 PL citrónová šťava | citrón | citron | 1 | lyzica | Na cesto
+## Na vyprážanie
+olej | olej | olej | 0 |  | Na vyprážanie
+[postup]
+### Príprava cesta
+Na prípravu cesta v kastróliku zohrejeme mlieko a necháme v ňom rozpustiť maslo. V mise zmiešame múku s droždím, soľou, cukrom a trstinovým cukrom. Pridáme žĺtky a šťavu a ručne vypracujeme dohladka. Poprášime múkou, prikryjeme utierkou a necháme na teplom mieste asi 45 minút kysnúť.
+Na pomúčenej pracovnej ploche z cesta pomocou váľka vyvaľkáme plát hrubý asi 2 cm. Z plátu povykrajujeme kolieska, ktoré necháme ešte asi 15 minút kysnúť.
+### Vyprážanie
+Vkladáme do rozpáleného oleja a vyprážame dozlatista.
+Vypražené šišky poukladáme na servítky, aby sme sa zbavili prebytočného oleja.
+TIP: Ešte teplé môžeme, pre intenzívnejšiu rumovu chuť, posypať trstinovým rumovým cukrom.
+
+=== makovy_puding
+nazov: Makový puding
+pod: dezerty
+vytazok: asi 4 porcie | porcie: 4 | scale: piece
+stranka: cas=10 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/makovy-puding | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Prísady
+500 ml mlieko plnotučné | mlieko polotučné | mlieko | 500 | ml | Prísady
+2 PL cukor | cukor | cukor | 2 | lyzica | Prísady
+3 PL 100 % Mak mletý Dr. Oetker | mak | mak | 3 | lyzica | Prísady
+1 Vanilkový struk Bourbon Dr. Oetker | vanilkový extrakt | vanilka | 1 | ks | Prísady
+35 g Gustin Dr. Oetker | kukuričný / zemiakový škrob | skrob | 35 | g | Prísady
+2 ks žltok | vaječný žĺtok | zltok | 2 | ks | Prísady
+1 PL maslo | maslo | maslo | 1 | lyzica | Prísady
+## Na ozdobenie
+ovocie zmes | ovocie | ovocie | 0 |  | Na ozdobenie
+[postup]
+### Príprava pudingu
+Na prípravu pudingu nalejeme do kastrólika 300 ml mlieka. Pridáme cukor, mak, dreň z vanilkového struku a takisto prekrojený vanilkový struk a privedieme do varu. Vo zvyšku mlieka rozmiešame škrob. Nalejeme do vriaceho mlieka a za stáleho miešania varíme do zhustnutia. Struk vyberieme. Kastrólik stiahneme z platničky a ihneď zašľaháme žĺtky a maslo. Puding rozdelíme do misiek a necháme vychladnúť.
+### Dozdobenie
+Dozdobíme ovocím.
+TIP: Pre veľmi rýchlu prípravu makového pudingu môžeme do vanilkového pudingu Dr. Oetker pridať 3 PL 100 % Maku mletého Dr. Oetker.
+TIP: Miesto Vanilkového struku Dr. Oetker môžeme použiť 2 KL Vanilkovej pasty Dr. Oetker.
+
+=== dvojfarebna_panna_cotta
+nazov: Dvojfarebná panna cotta s lesným ovocím
+pod: dezerty
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/dvojfarebna-panna-cotta-s-lesnym-ovocim | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Panna cotta
+6 plátkov želatíny | plátková želatína | zelatina_platky | 6 | ks | Panna cotta
+750 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 750 | ml | Panna cotta
+80 g kryštálového cukru | cukor | cukor | 80 | g | Panna cotta
+## Poleva
+700 g mrazeného bobuľovitého ovocia | ovocie | ovocie | 700 | g | Poleva
+80 g kryštálového cukru | cukor | cukor | 80 | g | Poleva
+## Ozdoba
+50 g bielej čokolády | biela čokoláda | cokolada_biela | 50 | g | Ozdoba
+[postup]
+Pripravíme si preložku na vajcia alebo nádobu tak, aby sme do nej mohli šikmo poukladať poháre. Ak takú nemáme, môžeme panna cottu chladiť aj v rovnej polohe.
+### Panna cotta
+[Panna cotta] Želatínu namočíme do studenej vody a necháme napučať podľa návodu na obale. Smotanu nalejeme do kastróla, prisypeme cukor a zohrejeme. Dávame pozor, smotana nesmie vrieť. V zohriatej smotane rozmiešame napučanú vyžmýkanú želatínu. Zmes príliš nešľaháme, aby sa nezačala tvoriť pena. Potom ju precedíme a do každého nahnutého pohára opatrne nalejeme 130 ml. Necháme najprv vychladnúť pri izbovej teplote a potom pár hodín stuhnúť v chladničke.
+### Poleva
+[Poleva] Pred podávaním ovocie zmiešame s cukrom a varíme, kým nám vznikne hustá poleva, ktorú necháme dôkladne vychladnúť.
+[Poleva] Polevu nalejeme na stuhnuté panna cotty a dozdobíme hoblinkami čokolády.
+
+=== kokosova_panna_cotta
+nazov: Kokosová panna cotta s mangovým pyré
+pod: dezerty
+vytazok: 3 porcií | porcie: 3 | scale: piece
+stranka: cas=4 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/kokosova-panna-cotta-s-mangovym-pyre | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+5 plátkov želatíny | plátková želatína | zelatina_platky | 5 | ks
+400 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 400 | ml
+200 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 200 | ml
+40 g kryštálového cukru | cukor | cukor | 40 | g
+20 g vanilínového cukru | vanilkový cukor | cukor_vanil | 20 | g
+maliny | maliny | maliny | 0 | 
+1 mango | mango | mango | 1 | ks
+1 lyžica medu | med | med | 1 | lyzica
+## Servírovanie
+maliny | maliny | maliny | 0 |  | Servírovanie
+čerstvá mäta | mäta čerstvá | mata | 0 |  | Servírovanie
+[postup]
+Želatínu namočíme do vody a necháme ju chvíľu odležať.
+Kokosové mlieko, smotanu na šľahanie, kryštálový a vanilínový cukor zmiešame a dostaneme tesne pod bod varu. Hrniec odložíme bokom, želatínu dôkladne vyžmýkame a pridáme ku kokosovému základu. Miešame, kým sa želatína úplne rozpustí. Na dno pohárov uložíme maliny, ktoré zalejeme kokosovým krémom. Panna cottu dáme stuhnúť do chladničky na minimálne 4 hodiny. Mango s medom rozmixujeme na hladké pyré, ktoré navrstvíme na stuhnutú panna cottu. Ozdobíme malinou, lístkom mäty a podávame.
+
+=== pistaciove_tiramisu
+nazov: Pistáciové tiramisu
+pod: dezerty
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/pistaciove-tiramisu | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Krém
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Krém
+1 vajce | vajcia | vajce | 1 | ks | Krém
+80 g kryštálového cukru | cukor | cukor | 80 | g | Krém
+50 ml vody | voda | voda | 50 | ml | Krém
+200 ml smotany na šľahanie (40 %) | smotana na šľahanie | smotana_sladka | 200 | ml | Krém
+500 g mascarpone | mascarpone | mascarpone | 500 | g | Krém
+380 g pistáciového krému | pistáciový krém | pistaciova_pasta | 380 | g | Krém
+## Zmes na namáčanie
+20 g rozpustnej kávy | instantná káva | instantna_kava | 20 | g | Zmes na namáčanie
+300 ml vody | voda | voda | 300 | ml | Zmes na namáčanie
+60 ml tuzemáku | tuzemák | rum | 60 | ml | Zmes na namáčanie
+## Ešte budeme potrebovať
+300 g dlhých cukrárskych piškót | cukrárske piškóty | piskoty | 300 | g | Ešte budeme potrebovať
+100 g pistácií | pistácie | pistacie | 100 | g | Ešte budeme potrebovať
+[postup]
+V robote s nadstavcom metlička vymiešame žĺtky a vajce. V menšom hrnci zohrievame cukor s vodou. Cukrový sirup by mal mať 112 °C. Postupne po stene misky ho prilievame k šľahajúcim sa vajciam. Šľaháme do vychladnutia. V druhej miske vyšľaháme smotanu na šľahanie s mascarpone dopolotuha. Pridáme pistáciový krém a došľaháme. Krém ešte ručne premiešame a vaječno-cukrovú zmes prelejeme k pistáciovému krému. Zmes preložíme do cukrárskeho vrecka bez špičky. Rozpustnú kávu zmiešame s horúcou vodou. Prilejeme tuzemák a premiešame. Keď kávová zmes vychladne, namáčame do nej piškóty a ukladáme ich na dno formy. Na piškóty uložíme krém, pokračujeme vrstvou piškót namočených v káve a následne opäť vrstvou krému. Tiramisu necháme stuhnúť v chladničke ideálne do druhého dňa. Pred podávaním ho posypeme nasekanými pistáciami.
+
+=== citronove_tiramisu
+nazov: Citrónové tiramisu
+pod: dezerty
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/citronove-tiramisu | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Citrónový krém
+100 g masla | maslo | maslo | 100 | g | Citrónový krém
+100 ml citrónovej šťavy | citrón | citron | 100 | ml | Citrónový krém
+3 žĺtky | vaječný žĺtok | zltok | 3 | ks | Citrónový krém
+1 vajce | vajcia | vajce | 1 | ks | Citrónový krém
+200 g kryštálového cukru | cukor | cukor | 200 | g | Citrónový krém
+kôra z 2 citrónov | citrónová kôra | citron_kora | 2 | ks | Citrónový krém
+## Tiramisu krém
+1 vajce | vajcia | vajce | 1 | ks | Tiramisu krém
+3 žĺtky | vaječný žĺtok | zltok | 3 | ks | Tiramisu krém
+80 g práškového cukru | práškový cukor | cukor_mly | 80 | g | Tiramisu krém
+500 g mascarpone | mascarpone | mascarpone | 500 | g | Tiramisu krém
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml | Tiramisu krém
+## Ešte budeme potrebovať
+28 dlhých cukrárskych piškót | cukrárske piškóty | piskoty | 28 | ks | Ešte budeme potrebovať
+70 g medu | med | med | 70 | g | Ešte budeme potrebovať
+130 ml citrónovej šťavy | citrón | citron | 130 | ml | Ešte budeme potrebovať
+1 citrón | citrón | citron | 1 | ks | Ešte budeme potrebovať
+[postup]
+### Citrónový krém
+[Citrónový krém] Vo vodnom kúpeli roztopíme maslo s citrónovou šťavou.
+[Citrónový krém] Žĺtky a 1 vajce vymiešame s cukrom, prilejeme k maslovo-citrónovej zmesi, pridáme kôru z citrónov a za občasného miešania pomocou varešky krém varíme, kým zhustne.
+TIP: Krém je hotový, keď po vareške prejdeme prstom a krém sa nezleje.
+[Citrónový krém] Krém precedíme cez sitko, aby sme odstránili prebytočnú kôru a časti vajíčok.
+[Citrónový krém] Citrónový krém necháme úplne vychladnúť a následne ho prelejeme do cukrárskeho vrecka.
+### Tiramisu krém
+[Tiramisu krém] 1 vajce a žĺtky vyšľaháme ručným šľahačom nad parou do hustej svetlej peny.
+[Tiramisu krém] Mascarpone so smotanou na šľahanie vyšľaháme v robote s nadstavcom metlička.
+[Tiramisu krém] Obe zmesi spojíme a zľahka premiešame.
+[Tiramisu krém] V menšej miske zmiešame med s citrónovou šťavou.
+[Tiramisu krém] Na dno formy uložíme vrstvu piškót, ktoré polejeme medovo-citrónovým sirupom.
+[Tiramisu krém] Na piškóty nanesieme vrstvu tiramisu krému, a pomocou cukrárskeho vrecka nanesieme citrónový krém, ktorý jemne vmramorujeme.
+[Tiramisu krém] Pokračujeme vrstvou piškót, tiramisu krému a citrónového krému.
+### Servírovanie
+Citrónové tiramisu necháme stuhnúť v chladničke ideálne do ďalšieho dňa a pred podávaním ešte posypeme nastrúhanou citrónovou kôrou.
+
+=== jahodove_tiramisu
+nazov: Jahodové tiramisu
+pod: dezerty
+vytazok: asi 10 - 12 porcie | porcie: 10 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/jahodove-tiramisu | Dr. Oetker | Dr. Oetker | 4.8 | 4
+jazyk: sk
+[suroviny]
+## Na jahodový nálev
+200 g jahody čerstvé | jahody | jahody | 200 | g | Na jahodový nálev
+citrónová šťava z 2 citrónov | citrónová šťava | citron | 2 | ks | Na jahodový nálev
+džem jahodový | džem / lekvár | dzem | 0 |  | Na jahodový nálev
+## Na krém
+2 ks vajce | vajcia | vajce | 2 | ks | Na krém
+2 ks žltok | vaječný žĺtok | zltok | 2 | ks | Na krém
+100 g cukor | cukor | cukor | 100 | g | Na krém
+500 g mascarpone | mascarpone | mascarpone | 500 | g | Na krém
+2 KL Vanilková pasta s mletým vanilkovým strukom Dr. Oetker | vanilkový extrakt | vanilka | 2 | lyzicka | Na krém
+150 ml smotana na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml | Na krém
+## Na dokončenie
+250 g cukrárské piškóty | cukrárske piškóty | piskoty | 250 | g | Na dokončenie
+500 g jahody čerstvé | jahody | jahody | 500 | g | Na dokončenie
+1 balíček Tortové želé červené Dr. Oetker | tortové želé | tortove_zele | 1 | pack | Na dokončenie
+250 ml voda | voda | voda | 250 | ml | Na dokončenie
+2 PL cukor | cukor | cukor | 2 | lyzica | Na dokončenie
+[postup]
+### Príprava nálevu
+Jahody očistíme a pomocou ponorného mixéra ich rozmixujeme. Pridáme citrónovú šťavu a trochu džemu a dôkladne premiešame.
+### Príprava krému
+V mise vo vodnom kúpeli vymiešame vajcia, žĺtky a cukor a zahrejeme na teplotu 65 °C. Zložíme z vodného kúpeľa a mixérom vyšľaháme do hustej peny. Po častiach pridáme mascarpone, vanilkovú pastu a nakoniec vmiešame vyšľahanú šľahačku.
+### Dokončenie
+Na dno plechu alebo misy poukladáme polovicu piškót namočených v jahodovom náleve. Nanesieme polovicu krému a uhladíme. Rozložíme zvyšné namočené piškóty v náleve a zakryjeme zvyšným krémom. Zakryjeme potravinárskou fóliou a necháme asi 2 hodiny v chladničke stuhnúť.
+Jahody očistíme a nakrájame na plátky. Jahody nanesieme na povrch krému. Tortové želé pripravíme s vodou a cukrom podľa návodu na obale. Opatrne nalejeme na jahody. Odložíme do chladničky na ďalšie 2 hodiny odležať, najlepšie cez noc.
+TIP: Ešte lepšie bude tiramisu chutiť, ak do nálevu použijete domáci džem.
