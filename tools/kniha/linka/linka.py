@@ -107,7 +107,9 @@ def check(r, snap):
             for n in re.findall(r"(\d+)\s*°C|(\d+)\s*stup", t):
                 n = n[0] or n[1]
                 if n not in srcnums: err.append(f"teplota {n} °C nie je na stránke")
-            if CZ.search(t): err.append(f"české slovo v texte: {CZ.search(t).group(0)}")
+            # „krupicový cukor“ je aj slovenské slovo – v slovenskom zdroji (Lidl) je v poriadku
+            cz = [m.group(0) for m in CZ.finditer(t) if not (r["lang"] == "sk" and m.group(0).lower().startswith("krupicov"))]
+            if cz: err.append(f"české slovo v texte: {cz[0]}")
     if not r["steps"]: err.append("bez postupu")
     # Profesionálny zdroj: žiadna ilustračná fotka, na Apetite autor z redakcie a vlastná fotka (nie fotobanka).
     if re.search(r"ilustra[čc]n", src, re.I): err.append("stránka uvádza ilustračnú fotku")

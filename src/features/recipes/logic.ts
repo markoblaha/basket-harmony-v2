@@ -129,7 +129,9 @@ export function scaleOrig(orig: string, f: number): string {
   let wholeN: number | null = null;
   const lead0 = orig.replace(re, (m: string, sp: string, a: string, dash?: string, b?: string, gap?: string, adj?: string, spoon?: string) => {
     // Pri pôvodnom počte porcií ostane riadok presne ako v origináli („3 lyžičky“, nie „1 lyžica“).
-    if (spoon && f === 1 && /^\s*\d+(\s*[-–]\s*\d+)?\s/.test(m)) return m;
+    // Zlomok sa len prepíše znakom („1/2“ → „½“), jednotka ostane.
+    if (spoon && f === 1 && /^\s*[\d/½¼¾⅓⅔]+(\s*[-–]\s*[\d/½¼¾⅓⅔]+)?\s/.test(m))
+      return m.replace(/(?<![\d/])([1-3])\/([234])(?![\d/])/g, (x: string, a: string, b: string) => ({ "1/2": "½", "1/3": "⅓", "2/3": "⅔", "1/4": "¼", "3/4": "¾" })[`${a}/${b}`] ?? x);
     if (spoon) return sp + scaleSpoon(numOf(a) * f, dash && b ? numOf(b) * f : null, spoon !== "lyžič", !!adj, dash ?? "–", gap ?? " ");
     if (f === 1 && !m.includes(".")) return m;
     // Štipka a vajcia sa nedelia: najmenej 1, inak celé čísla („0,5 štipka soli“ ani „1,5 vajca“ sa nepíše).

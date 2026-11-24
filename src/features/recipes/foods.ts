@@ -71,6 +71,7 @@ export const FOODS: Record<string, Food> = {
   cesnak: f("Cesnak", "produce", [149, 6.4, 33, 1, 0.5, 0.1, 2.1, 0.04], { g: 40, pack: { ks: 1 }, al: [] }), // fdc 169230
   zemiaky: f("Zemiaky", "produce", [77, 2, 17.5, 0.8, 0.1, 0, 2.1, 0.01], { g: 125, loose: true, al: [] }), // fdc 170026
   mrkva: f("Mrkva", "produce", [41, 0.9, 9.6, 4.7, 0.2, 0, 2.8, 0.17], { g: 80, loose: true, al: [] }), // fdc 170393
+  cuketa: f("Cuketa", "produce", [17, 1.2, 3.1, 2.5, 0.3, 0.1, 1, 0.02], { g: 200, loose: true, al: [] }), // fdc 169291
   petrzlen: f("Petržlen koreň", "produce", [55, 3, 12, 4.9, 0.6, 0.1, 4.3, 0.03], { g: 80, loose: true, al: [] }),
   zeler: f("Zeler", "produce", [42, 1.5, 9.2, 1.6, 0.3, 0.1, 1.8, 0.25], { g: 400, loose: true, al: ["zeler"] }), // fdc 170400
   sampinony: f("Šampiňóny", "produce", [22, 3.1, 3.3, 2, 0.3, 0.1, 1, 0.01], { pack: { g: 250 }, al: [] }), // fdc 169251

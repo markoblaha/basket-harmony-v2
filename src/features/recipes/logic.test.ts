@@ -99,6 +99,7 @@ describe("metric – len g, kg, ml a l", () => {
     expect(scaleOrig("2 čajové lyžičky škorice", 0.75)).toBe("1½ čajovej lyžičky škorice");
     expect(scaleOrig("0,5 lyžičky soli", 1)).toBe("½ lyžičky soli");
     expect(scaleOrig("3 lyžičky kypriaceho prášku do pečiva", 1)).toBe("3 lyžičky kypriaceho prášku do pečiva");
+    expect(scaleOrig("1/2 polievkovej lyžice prášku do pečiva", 1)).toBe("½ polievkovej lyžice prášku do pečiva");
     expect(scaleOrig("1 lyžica cukru", 0.5)).toBe("1½ lyžičky cukru");
     expect(scaleOrig("2 lyžičky škorice", 3)).toBe("2 lyžice škorice");
     expect(scaleOrig("1 čajová lyžička sódy", 4)).toBe("4 čajové lyžičky sódy");

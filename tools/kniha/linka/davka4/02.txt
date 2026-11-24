@@ -1,0 +1,250 @@
+=== marhulovy_kolac
+nazov: Marhuľový koláč s drobenkou
+pod: kysnute
+vytazok: 1 plech (30 × 40 cm) | porcie: 1 | scale: whole
+stranka: cas=< 75 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/merunkovy-kolac-s-drobenkou | Apetit | Redakcia Apetit (Apetit 2007/7) | 4.2 | 96
+[suroviny]
+1 kg marhúľ (čerstvých, rozpolených a odkôstkovaných, alebo kompótových a odkvapkaných, 700 ml pohár) | marhule | marhule | 1000 | g
+1 polievková lyžica masla (na vymazanie formy) | maslo | maslo | 1 | lyzica
+## Na cesto
+30 g droždia | droždie | drozdie | 30 | g
+200 g kryštálového cukru | kryštálový cukor | cukor | 200 | g
+500 ml mlieka (vlažného) | mlieko | mlieko | 500 | ml
+500 g hladkej pšeničnej múky | hladká múka | muka | 500 | g
+100 g masla (rozpusteného) | maslo | maslo | 100 | g
+2 žĺtky | žĺtky | zltok | 2 | ks
+1 štipka soli | soľ | sol | 1 | stipka
+## Na drobenku
+75 g masla (studeného) | maslo | maslo | 75 | g
+75 g kryštálového cukru | kryštálový cukor | cukor | 75 | g
+1 balíček vanilkového cukru | vanilkový cukor | cukor_vanil | 1 | pack
+100 g hrubej pšeničnej múky | hrubá múka | muka_hruba | 100 | g
+[postup]
+[Na cesto] Droždie rozotrite s jednou lyžičkou cukru na kašu. Pridajte lyžicu múky a 100 ml mlieka, premiešajte, zakryte utierkou a nechajte vzísť kvások do hustej peny; trvá to asi 10 minút.
+[Na cesto] Múku preosejte do väčšej misy, pridajte kvások aj zvyšné suroviny a zmiešajte na redšie cesto. Prikryte a na teplom mieste nechajte kysnúť 45 minút až hodinu, aby cesto zdvojnásobilo objem.
+TIP: Cesto je trochu tekuté, ale nebojte sa: odvďačí sa vám vláčnosťou a ľahkosťou.
+Zapnite rúru na 200 °C, teplovzdušnú na 180 °C. Plech vymažte maslom alebo vyložte papierom na pečenie.
+Cesto nalejte na plech vymazaný maslom alebo vyložený papierom na pečenie. Rozotrite do krajov a na cesto poukladajte marhule rezom nahor. Na okrajoch nechajte voľné miesto.
+[Na drobenku] Na drobenku zmiešajte oba druhy cukru s múkou, pridajte maslo nakrájané na kúsky a pomocou prstov všetko rozdrobte na jemnú drobenku. Posypte ňou koláč a vložte do rúry. Pečte štyridsať minút, dozlatista.
+TIP: Bleskovú drobenku pripravíte v kuchynskom robote. Rozmixujte suché prísady a postupne pridávajte nakrájané maslo – za pár sekúnd získate jemnú drobenku.
+TIP: V sezóne môžete marhule vymeniť za broskyne alebo slivky.
+
+=== cuketova_buchta
+nazov: Cuketová buchta s tvarohovým krémom
+pod: kolace_rezy
+vytazok: 1 buchta (forma s priemerom 20 cm) | porcie: 1 | scale: whole
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/cuketova-buchta | Apetit | Redakcia Apetit (Apetit 2017/7) | 4.3 | 274
+[suroviny]
+250 g polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 250 | g
+1/2 polievkovej lyžice prášku do pečiva | prášok do pečiva | prasok | 0.5 | lyzica
+1 štipka soli | soľ | sol | 1 | stipka
+2 vajcia | vajcia | vajce | 2 | ks
+150 g kryštálového cukru | kryštálový cukor | cukor | 150 | g
+60 ml rastlinného oleja (neutrálnej chuti – slnečnicového, repkového…) | rastlinný olej | olej | 60 | ml
+160 g cukety (neolúpanej, strednej veľkosti, nastrúhanej najemno a vytlačenej, bez prebytočnej vody) | cuketa | cuketa | 160 | g
+60 ml mlieka | mlieko | mlieko | 60 | ml
+tuk (na vymazanie formy) | tuk | tuk | 0 |
+hrubá pšeničná múka (na vysypanie formy) | hrubá múka | muka_hruba | 0 |
+## Na krém
+125 ml mlieka | mlieko | mlieko | 125 | ml
+1/2 balíčka pudingového prášku (vanilkového) | vanilkový pudingový prášok | puding | 0.5 | pack
+50 g masla (nakrájaného a zmäknutého) | maslo | maslo | 50 | g
+75 g práškového cukru | práškový cukor | cukor_mly | 75 | g
+125 g mäkkého tvarohu (polotučného, v alobale) | mäkký tvaroh | tvaroh | 125 | g
+1 polievková lyžica rumu (najlepšie bieleho) | rum | rum | 1 | lyzica
+## Na čokoládovú polevu
+75 g tmavej čokolády (kvalitnej, nalámanej) | tmavá čokoláda | cokolada_horka | 75 | g
+60 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 60 | ml
+[postup]
+Rúru predhrejte na 180 °C.
+Múku preosejte s práškom do pečiva a štipkou soli.
+Vajcia vyšľahajte do peny s kryštálovým cukrom, potom prilejte olej a znova vyšľahajte.
+Potom do vzniknutej zmesi pridajte preosiatu múku, vytlačené nastrúhané cukety a mlieko. Premiešajte, aby vzniklo cesto.
+Nalejte ho do okrúhlej formy s priemerom asi 20 cm vymazanej tukom a vysypanej hrubou múkou.
+Vložte do predhriatej rúry a pečte asi 20 minút. Upečený korpus vyklopte a nechajte vychladnúť.
+[Na krém] Na krém v troche mlieka rozmiešajte pudingový prášok. V hrnci priveďte do varu zvyšné mlieko, pridajte pudingové mlieko a 2 minúty miešajte a varte.
+[Na krém] Odstavte, prelejte do misy, nechajte skoro vychladnúť (často pritom miešajte), potom po dávkach ručným elektrickým šľahačom zašľahávajte kúsky masla, práškový cukor, tvaroh a nakoniec rum.
+Krémom potrite vychladnutý korpus a uložte ho do chladničky (aby poriadne spevnel, radšej cez noc).
+[Na čokoládovú polevu] V hrnčeku na čo najmenšom ohni pomaly zohrejte nalámanú čokoládu a smotanu na šľahanie.
+Miešajte, kým sa čokoláda nerozpustí. Stiahnite z ohňa a nechajte 10 minút stáť. Polevou ozdobne prelejte krém na buchte.
+
+=== prosivana_deka
+nazov: Prošívaná deka (kakaová buchta s tvarohom)
+pod: kolace_rezy
+vytazok: 6 porcií (1 plech) | porcie: 6 | scale: piece
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/prosivana-deka | Apetit | Redakcia Apetit (Apetit 2008/5) | 4.0 | 284
+[suroviny]
+4 vajcia – žĺtky a bielky zvlášť | vajcia | vajce | 4 | ks
+1 hrnček kryštálového cukru | kryštálový cukor | cukor | 1 | hrncek
+2 hrnčeky polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 2 | hrncek
+2 polievkové lyžice holandského kakaa | holandské kakao | kakao | 2 | lyzica
+1 balíček vanilkového cukru | vanilkový cukor | cukor_vanil | 1 | pack
+1 balíček prášku do pečiva | prášok do pečiva | prasok | 1 | pack
+1/2 hrnčeka vlažnej vody | vlažná voda | voda | 0.5 | hrncek
+1/2 hrnčeka slnečnicového oleja | slnečnicový olej | olej | 0.5 | hrncek
+maslo – na vymazanie plechu | maslo | maslo | 0 |
+hrubá pšeničná múka – na vysypanie plechu | hrubá múka | muka_hruba | 0 |
+## Na tvaroh
+2 mäkké polotučné tvarohy vo vaničke | mäkký tvaroh (vanička) | tvaroh | 2 | ks
+1 vajce | vajce | vajce | 1 | ks
+3 polievkové lyžice cukru | cukor | cukor | 3 | lyzica
+1/2 balíčka pudingového prášku | pudingový prášok | puding | 0.5 | pack
+3 polievkové lyžice mlieka alebo podľa potreby | mlieko | mlieko | 3 | lyzica
+[postup]
+Vymiešajte 4 žĺtky s cukrom.
+Múku preosejte a premiešajte s kakaom, vanilkovým cukrom a práškom do pečiva.
+Potom ju postupne spolu s vlažnou vodou a olejom zašľahávajte do žĺtkového krému.
+Nakoniec vyšľahajte z bielkov tuhý sneh a opatrne ho vmiešajte do kakaovej hmoty.
+Plech vymažte maslom, vysypte hrubou múkou a nalejte doň kakaové cesto.
+[Na tvaroh] Tvaroh rozmiešajte s vajíčkom, cukrom a pudingovým práškom. Podľa potreby zrieďte mliekom.
+[Na tvaroh] Takto ochutený tvaroh dajte do cukrárskeho vrecka a krížom-krážom ním ozdobte kakaové cesto.
+V rúre vyhriatej na 180 °C pečte zhruba 35 minút.
+TIP: Na tento recept nemusíte nič vážiť, ako odmerka vám postačí hrnček a lyžica.
+
+=== parizske_rozky
+nazov: Parížske rožky
+pod: cukrovie
+vytazok: 40–45 ks | porcie: 40 | scale: piece
+zdroj: https://vikendovepeceni.cz/2021/02/parizske-rohlicky/ | Víkendové pečení | Míša Landová | 4.17 | 6
+[suroviny]
+## Orechová hmota
+260 g kryštálového cukru | kryštálový cukor | cukor | 260 | g
+100 g vlašských orechov | vlašské orechy | orechy | 100 | g
+100 g bielkov | bielky | bielok | 100 | g
+30 – 35 g mandľovej múky | mandľová múka | mandle | 30 | g
+## Parížska šľahačka
+300 g smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 300 | g
+120 g horkej čokolády Callebaut 811 (54,5 %) | horká čokoláda | cokolada_horka | 120 | g
+## Čokoládová poleva
+200 g horkej čokolády Callebaut 811 (54,5 %) | horká čokoláda | cokolada_horka | 200 | g
+50 g rastlinného oleja | rastlinný olej | olej | 50 | g
+[postup]
+### Orechová hmota
+[Orechová hmota] Všetky suroviny dajte do mixéra alebo food procesora a spolu rozmixujte do hladkej konzistencie. Cesto dajte do misky, zakryte fóliou a nechajte do druhého dňa v chladničke odležať.
+TIP: Orechové cesto obsahuje iba orechy, cukor a bielky, je teda prirodzene bezlepkové. Treba si ho pripraviť deň vopred a nechať ho pred pečením v chladničke odležať.
+[Orechová hmota] Na druhý deň si cesto preložte do vrecka s hladkou špičkou s priemerom 9 – 10 mm a na plechy vyložené papierom na pečenie nastriekajte rožky. Počítajte s tým, že pri pečení trochu zväčšia objem. Mne z tejto dávky vyšlo asi 45, presne na dva plechy. Rožky nechajte na plechu 20 – 30 minút zaschnúť, medzitým si predhrejte rúru na 190 °C (horný a dolný ohrev).
+[Orechová hmota] Rožky pečte po jednom plechu, prvých päť minút na 190 °C, potom teplotu zvýšte na 220 °C a zhruba 5 – 8 minút dopekajte (podľa veľkosti). Starostlivo ich strážte, aby ste ich nespálili. Nechajte na plechu úplne vychladnúť, potom ich opatrne zlúpnite z papiera. Na ľahšie zlúpnutie otočte rožky aj s papierom hore nohami a papier navlhčite.
+POZOR: Po upečení sa vám rožky môžu zdať tvrdé, ale nebojte sa, zvláčnejú. Naopak, ak by ste ich nedopiekli, pôjdu zle zlúpnuť z papiera a po naplnení sa rýchlo rozmočia.
+### Parížska šľahačka
+[Parížska šľahačka] Polovicu smotany zohrejte tesne pod bod varu a nalejte na čokoládu. Nechajte chvíľu odstáť, potom premiešajte a premixujte tyčovým mixérom. Prilejte druhú polovicu studenej smotany a znova premixujte. Zakryte fóliou (priamo na tekutinu) a dajte do chladničky aspoň na 8 hodín vychladiť.
+[Parížska šľahačka] Dobre vychladený krém vyšľahajte, preložte do vrecka s rezanou špičkou a nastriekajte na upečené rožky. Dajte do chladničky poriadne vychladiť, pred namáčaním do polevy ich môžete na pár minút aj zamraziť.
+TIP: Ja som zvolila „ťažšiu“ variantu parížskej šľahačky z horkej čokolády. Vďaka nej rožky do druhého dňa zvláčnejú, ale na druhej strane sú potom určené na rýchlu spotrebu.
+TIP: Ak by ste plánovali rožky napríklad ako cukrovie, či už na Vianoce alebo do svadobných výslužiek, zvoľte radšej krém s podielom masla, aby dlhšie vydržali krehké.
+### Čokoládová poleva
+[Čokoládová poleva] Asi dve tretiny čokolády rozpustite, prisypte zvyšok čokolády a miešajte do úplného rozpustenia. Prilejte olej a dobre premiešajte. Nechajte polevu úplne vychladnúť, potom v nej postupne namáčajte rožky. Nechajte v chladničke do druhého dňa odležať.
+
+=== kakaove_orechy
+nazov: Kakaové orechy s pudingovým krémom
+pod: cukrovie
+vytazok: asi 50 orechov | porcie: 50 | scale: piece
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kakaove-orechy | Apetit | Redakcia Apetit (Apetit 2008/12) | 4.7 | 311
+[suroviny]
+180 g práškového cukru | práškový cukor | cukor_mly | 180 | g
+20 g holandského kakaa | holandské kakao | kakao | 20 | g
+280 g masla | maslo | maslo | 280 | g
+360 g hladkej pšeničnej múky | hladká múka | muka | 360 | g
+120 g mletých vlašských orechov | mleté vlašské orechy | orechy | 120 | g
+citrónová kôra (podľa chuti) | citrónová kôra | citron_kora | 0 |
+## Na náplň
+1/2 balíčka vanilkového pudingového prášku | vanilkový pudingový prášok | puding | 0.5 | pack
+250 ml mlieka | mlieko | mlieko | 250 | ml
+120 g masla | maslo | maslo | 120 | g
+120 g kryštálového cukru | kryštálový cukor | cukor | 120 | g
+[postup]
+Z cukru, kakaa, múky, masla, orechov a štipky nastrúhanej citrónovej kôry vypracujte hladké cesto. Zabaľte ho do potravinovej fólie a dajte ho aspoň na hodinu odpočívať do chladničky.
+Z odležaného cesta odkrajujte kúsky a vtláčajte ich do formičiek v tvare orechových škrupín. Cesto by malo pokryť celú formičku, ale zároveň by v každom orechu mala zostať jamka na náplň.
+Pečte pri 200 °C 8 – 10 minút tak, aby cesto len získalo farbu. Po upečení nechajte asi 3 minúty vychladnúť a potom škrupiny z formičiek vyklepnite.
+Orechy uchovávajte v krabici a až 10 dní pred Štedrým dňom ich naplňte a spojte.
+TIP: Škrupiny upečte do zásoby dostatočne včas, krémom ich potom plňte až asi týždeň pred Štedrým dňom, aby sa chute dokonale prepojili.
+[Na náplň] Na náplň uvarte puding podľa návodu a po vychladnutí ho vyšľahajte s maslom a cukrom.
+
+=== skoricove_hviezdicky
+nazov: Škoricovo-mandľové hviezdičky
+pod: cukrovie
+vytazok: asi 50 kúskov | porcie: 50 | scale: piece
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/skoricovo-mandlove-hvezdicky | Apetit | Redakcia Apetit (Apetit 2015/12) | 4.0 | 75
+[suroviny]
+350 g neolúpaných mandlí, najemno pomletých | mleté mandle | mandle | 350 | g
+400 g práškového cukru + navyše na podsypanie | práškový cukor | cukor_mly | 400 | g
+2 polievkové lyžice mletej škorice | mletá škorica | skorica | 2 | lyzica
+3 bielky | bielky | bielok | 3 | ks
+[postup]
+Z mandlí, 250 g práškového cukru, 1 – 2 lyžíc škorice a 2 bielkov vypracujte hladké cesto.
+TIP: Spotrebujete na ne bielky, ktoré vám po vianočnom pečení možno zostali.
+Rúru predhrejte na 150 °C.
+Cesto vyvaľkajte na ploche poprášenej práškovým cukrom na hrúbku asi 5 mm.
+Vykrajujte z neho hviezdičky s priemerom 3 – 5 cm a poukladajte ich na plechy vyložené papierom na pečenie. V predhriatej rúre pečte asi 10 – 12 minút.
+Zvyšný bielok prešľahávajte so zvyšným práškovým cukrom, kým nevznikne pekná, hladká, hustá poleva.
+Vychladnuté hviezdičky potrite polevou a nechajte zaschnúť.
+
+=== pudingovy_pohar
+nazov: Pudingový pohár s malinami
+pod: dezerty
+vytazok: pre 4 – 6 osôb | porcie: 4 | scale: piece
+stranka: cas=< 25 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pudinkovy-pohar-s-malinami | Apetit | Redakcia Apetit (Apetit 2024/5) | 5.0 | 3
+[suroviny]
+1 l mlieka | mlieko | mlieko | 1000 | ml
+6 polievkových lyžíc kryštálového cukru | kryštálový cukor | cukor | 6 | lyzica
+2 balíčky vanilkového pudingového prášku | vanilkový pudingový prášok | puding | 2 | pack
+100 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 100 | ml
+200 g čokoládových sušienok, napr. Koka | čokoládové sušienky | susienky | 200 | g
+450 g malín | maliny | maliny | 450 | g
+[postup]
+Z mlieka, cukru a pudingových práškov uvarte hustý krém. Za častého miešania ho nechajte vychladnúť (alebo ho dajte do misy a zakryte potravinovou fóliou, tak sa na povrchu neurobí škrupina).
+Smotanu vyšľahajte dotuha a zľahka ju vmiešajte do vychladnutého pudingu.
+Sušienky uzavrite do mikroténového vrecka a valčekom ich rozdrvte.
+Do sklenenej misy alebo do niekoľkých menších pohárov či misiek postupne vrstvite nadrvené sušienky, pudingový krém, maliny (môžete ich zľahka roztlačiť), pudingový krém, sušienky a pudingový krém. Nakoniec ozdobte malinami a drvenými sušienkami.
+Poháre dajte do chladničky a nechajte aspoň pol hodinky odležať.
+TIP: Podľa sezóny môžete ovocie obmieňať za drobné plody, napr. čučoriedky, ríbezle alebo jahody. Poháre sa dajú ozdobiť aj čokoládovými hoblinami alebo čokoládovou ryžou.
+
+=== povidlove_tasticky
+nazov: Lekvárové taštičky so strúhankou
+pod: sladke_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/povidlove-tasticky | Apetit | Redakcia Apetit (Apetit 2009/10) | 4.2 | 104
+[suroviny]
+300 g polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 300 | g
+2 vajcia | vajcia | vajce | 2 | ks
+soľ (podľa potreby) | soľ | sol | 0 |
+1 bielok | bielok | bielok | 1 | ks
+250 g slivkového lekváru | slivkový lekvár | dzem | 250 | g
+150 g masla | maslo | maslo | 150 | g
+60 g strúhanky | strúhanka | struhanka | 60 | g
+práškový cukor (na posypanie) | práškový cukor | cukor_mly | 0 |
+[postup]
+Múku nasypte na dosku, v jej strede urobte jamku, do nej vyklepnite vajcia, pridajte 60 ml vody, štipku soli a spracujte na tuhšie cesto.
+Cesto tenko vyvaľkajte a nakrájajte na štvorčeky so stranou asi 7 centimetrov.
+Doprostred každého dajte menšiu lyžičku lekváru, okraje potrite bielkom, preložte na obdĺžnik a pevne stlačte.
+Hotové taštičky varte asi sedem minút vo vriacej, mierne osolenej vode. Sceďte.
+Asi 30 g masla rozpustite na panvici a osmažte na ňom strúhanku.
+Taštičky podávajte posypané cukrom, opraženou strúhankou a preliate zvyšným rozpusteným maslom.
+TIP: Namiesto strúhanky môžete použiť aj mletý mak, strúhaný perník alebo orechy.
+
+=== slivkove_knedle
+nazov: Zemiakové knedle so slivkami
+pod: sladke_jedla
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bramborove-knedliky-se-svestkami | Apetit | Redakcia Apetit (Apetit 2008/8) | 4.3 | 46
+[suroviny]
+700 g zemiakov | zemiaky | zemiaky | 700 | g
+250 g hrubej pšeničnej múky | hrubá múka | muka_hruba | 250 | g
+1 čajová lyžička soli | soľ | sol | 1 | lyzicka
+2 vajcia (menšie) | vajcia | vajce | 2 | ks
+750 g sliviek (umytých, odkôstkovaných) | slivky | slivky | 750 | g
+kyslá smotana (na podávanie) | kyslá smotana | kysla_smotana | 0 |
+mletý mak (na podávanie) | mletý mak | mak | 0 |
+práškový cukor (na podávanie) | práškový cukor | cukor_mly | 0 |
+perník na strúhanie (na podávanie) | perník | pernik | 0 |
+[postup]
+Zemiaky dobre umyte a uvarte v šupke domäkka. Po uvarení zemiaky zlejte, nechajte vychladnúť a olúpte.
+Olúpané zemiaky pretlačte a zmiešajte s hrubou múkou, soľou a vajcami. Vypracujte tuhšie cesto.
+Zemiakové cesto ihneď vyvaľkajte, nakrájajte na štvorčeky a naplňte slivkami (asi 750 g). Dôkladne dlaňami zaoblite.
+Knedle varte v osolenej vode zhruba 5 minút. Podávajte s kyslou smotanou, posypané mletým makom s práškovým cukrom či strúhaným perníkom.

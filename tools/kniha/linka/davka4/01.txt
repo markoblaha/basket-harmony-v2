@@ -1,0 +1,221 @@
+=== tvarohovy_mrezovnik
+nazov: Tvarohový mrežovník
+pod: kolace_rezy
+vytazok: asi 24 porcií (plech 30 × 40 cm) | porcie: 24 | scale: piece
+stranka: cas=65 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/tvarohovy-mrezovnik | Dr. Oetker | Dr. Oetker | 4 | 11
+jazyk: sk
+[suroviny]
+## Na cesto
+400 g hladkej múky | hladká múka | muka | 400 | g
+0,5 balíčka kypriaceho prášku do pečiva Dr. Oetker | prášok do pečiva | prasok | 0.5 | pack
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g
+štipka mletej škorice | mletá škorica | skorica | 1 | stipka
+200 g zmäknutého masla | maslo | maslo | 200 | g
+1 vajce | vajce | vajce | 1 | ks
+2 polievkové lyžice mlieka | mlieko | mlieko | 2 | lyzica
+1 polievková lyžica rumu | rum | rum | 1 | lyzica
+1 kávová lyžička vanilkovej pasty s mletým vanilkovým strukom Dr. Oetker | vanilková pasta | vanilka | 1 | lyzicka
+## Na krém
+1 balíček Zlatého klasu Dr. Oetker (40 g) | Zlatý klas | skrob | 1 | pack
+500 ml mlieka | mlieko | mlieko | 500 | ml
+2 zarovnané polievkové lyžice cukru | cukor | cukor | 2 | lyzica
+250 g polotučného tvarohu | polotučný tvaroh | tvaroh | 250 | g
+200 g pikantného džemu (napr. ríbezľového) | pikantný džem | dzem | 200 | g
+[postup]
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise zmiešame múku s kypriacim práškom, cukrom a škoricou. Pridáme maslo, vajce, mlieko, rum a vanilkovú pastu a ručne vypracujeme na hladké cesto. Cesto rozdelíme na 3 diely a uložíme asi na hodinu do chladničky.
+### Príprava krému
+[Na krém] Na prípravu krému uvaríme Zlatý klas s mliekom a cukrom podľa návodu na obale. Odstavíme a za občasného zamiešania necháme vychladnúť. Potom do pudingu zašľaháme elektrickým ručným šľahačom na strednom stupni tvaroh dohladka.
+### Spracovanie cesta a pečenie
+[Na krém] Jeden diel cesta na pomúčenej pracovnej ploche vyváľame na plát 30 × 40 cm a nanesieme na vymastený plech. Potrieme krémom a zakryjeme druhým vyvaľkaným plátom, ktorý na povrchu na niekoľkých miestach poprepichujeme vidličkou. Potrieme džemom.
+Tretí diel vyvaľkáme na plát a pomocou radielka ho nakrájame na prúžky. Prúžky poskladáme na povrch do mriežky. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 45 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Koláč necháme vychladnúť.
+
+=== vianocne_bobalky
+nazov: Vianočné bobáľky s makom
+pod: sladke_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/vianocne-bobalky-s-makom | Kuchyňa Lidla | Adriana Poláková | |
+jazyk: sk
+[suroviny]
+200 ml mlieka | mlieko | mlieko | 200 | ml
+2 lyžice kryštálového cukru | kryštálový cukor | cukor | 2 | lyzica
+20 g droždia | droždie | drozdie | 20 | g
+300 g polohrubej múky | polohrubá múka | muka_polohruba | 300 | g
+1 žĺtok | žĺtok | zltok | 1 | ks
+80 g zmäknutého masla | maslo | maslo | 80 | g
+štipka soli | soľ | sol | 1 | stipka
+rastlinný olej na potretie cesta | rastlinný olej | olej | 0 |
+500 ml mlieka na namočenie pupákov | mlieko | mlieko | 500 | ml
+100 g rozpusteného masla | maslo | maslo | 100 | g
+100 g mletého maku | mletý mak | mak | 100 | g
+3 lyžice medu | med | med | 3 | lyzica
+[postup]
+Vo vlažnom mlieku s kryštálovým cukrom necháme z droždia vykysnúť kvások. V miske potom z múky, žĺtka, zmäknutého masla, štipky soli a kvásku vypracujeme vláčne cesto (musí sa odliepať od stien nádoby). Cesto necháme ešte kysnúť na teplom mieste približne 40 minút.
+Vykysnuté cesto ešte párkrát premiesime na pomúčenej doske a rozdelíme ho na menšie časti. Z každej časti vytvarujeme rukami valček hrubý približne 2 cm. Z valčekov nakrájame kúsky dlhé asi 2 cm. Kúsky cesta v rukách povaľkáme, aby vznikli malé guľôčky.
+Uložíme ich na plech vystlaný papierom na pečenie a potrieme olejom. Neukladáme ich tesne vedľa seba, aby mali priestor a nespojili sa pri pečení. Pečieme asi 20 minút v rúre vyhriatej na 200 °C.
+Vychladnuté bobáľky namočíme do 500 ml teplého mlieka asi na 2 minúty. Potom ich preložíme do misky, polejeme rozpusteným maslom, posypeme makom a pridáme aj med. Všetko spolu dobre premiešame.
+
+=== ovocne_zele
+nazov: Ovocné želé
+pod: dezerty
+vytazok: 4 porcie (4 misky) | porcie: 4 | scale: piece
+stranka: cas=80 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/ovocne-zele | Dr. Oetker | Dr. Oetker | 5 | 1
+jazyk: sk
+[suroviny]
+čerstvé ovocie (hrozno, čučoriedky, maliny, kivi, mandarínky, jahody…) | čerstvé ovocie | ovocie | 0 |
+2 balíčky Tortového želé číreho Dr. Oetker | tortové želé číre | tortove_zele | 2 | pack
+500 ml ovocnej šťavy | ovocná šťava | ovocie | 500 | ml
+trochu cukru | cukor | cukor | 0 |
+[postup]
+### Krájanie ovocia
+Na prípravu dezertu umyjeme a nakrájame ovocie. Ovocie poukladáme do misiek zľahka vymastených olejom.
+### Varenie želé
+Tortové želé povaríme so šťavou podľa návodu na obale (prípadne ešte dosladíme cukrom). Želé nalejeme do misiek na ovocie a necháme v chladničke asi hodinu stuhnúť.
+Potom opatrne vyklopíme z misiek a podávame.
+
+=== ryzovy_nakyp
+nazov: Šťavnatý ryžový nákyp so slivkovým kompótom
+pod: sladke_jedla
+vytazok: 6 porcií (zapekacia misa 28 × 20 cm) | porcie: 6 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/stavnaty-ryzovy-nakyp-so-slivkovym-kompotom | Kuchyňa Lidla | Roman Paulus | |
+jazyk: sk
+[suroviny]
+600 ml vody | voda | voda | 600 | ml
+300 ml plnotučného mlieka (3,5 % tuku) | plnotučné mlieko | mlieko | 300 | ml
+1 vanilínový cukor | vanilínový cukor | cukor_vanil | 1 | pack
+100 g krupicového cukru | krupicový cukor | cukor | 100 | g
+300 g ryže Arborio | ryža Arborio | ryza | 300 | g
+5 vajec | vajcia | vajce | 5 | ks
+25 g masla | maslo | maslo | 25 | g
+25 g strúhaného kokosu | strúhaný kokos | kokos | 25 | g
+sneh z bielkov na zapekanie | sneh z bielkov | bielok | 0 |
+[postup]
+Pekáč vopred vymažeme maslom a vysypeme strúhaným kokosom.
+Vodu v hrnci privedieme k varu, pridáme mlieko, polovicu cukru, vanilínový cukor a suchú ryžu. Varíme na miernom plameni domäkka a hotovú necháme pod pokrievkou ešte 10 – 15 minút odpočinúť.
+Bielky vyšľaháme na tuhý sneh a v druhej miske vyšľaháme žĺtky s polovicou krupicového cukru. Uvarenú ryžu necháme trochu vychladnúť a pridáme k nej vyšľahané žĺtky a následne aj bielky.
+Pripravenú hmotu nalejeme do pekáča a pečieme v rúre vyhriatej na 160 °C približne 1 hodinu.
+Hotový nákyp vyberieme z rúry a pripravíme sneh z bielkov na zapekanie tak, že za stáleho miešania uvaríme sirup zo 65 ml vody a 250 g krupicového cukru. Keď sa v sirupe začnú tvoriť bublinky, vtedy je hotový. Zo 120 g bielkov vyšľaháme tuhý sneh, do ktorého pridáme teplý sirup. Šľaháme ešte niekoľko minút, kým zmes opäť nevychladne. Hotovú zmes preložíme do cukrárskeho vrecka a nanášame priamo na dezert. Zapečieme pomocou flambovacej pištole.
+### Servírovanie
+Ryžový nákyp podávame so slivkovým kompótom a bielkovým snehom.
+
+=== skubanky
+nazov: Škubánky s makom a tvarohom na tradičný spôsob
+pod: sladke_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/skubanky-s-makom-tvarohom-na-tradicny-sposob | Kuchyňa Lidla | Roman Paulus | |
+jazyk: sk
+[suroviny]
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g
+morská soľ v mlynčeku | morská soľ | sol | 0 |
+asi 200 – 250 g hrubej múky | hrubá múka | muka_hruba | 200 | g
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+4 lyžice práškového cukru | práškový cukor | cukor_mly | 4 | lyzica
+4 lyžice mletého maku | mletý mak | mak | 4 | lyzica
+4 lyžice tvrdého tvarohu na strúhanie | tvrdý tvaroh | tvaroh | 4 | lyzica
+[postup]
+Zemiaky ošúpeme, nakrájame a varíme v zľahka osolenej vode domäkka.
+TIP: Na škubánky sa najviac hodia múčne zemiaky, teda varný typ C.
+Potom scedíme 2/3 vody a zasypeme múkou. Obráteným koncom varešky niekoľkokrát prepichneme a necháme na miernom ohni pariť asi 20 minút.
+Následne zemiaky s múkou popučíme a vareškou vymiešame dohladka. Takto pripravené škubánky tvarujeme lyžicou vymazanou masťou a ukladáme na tanier.
+### Servírovanie
+Škubánky prelejeme roztopenou masťou, posypeme cukrom, makom a strúhaným tvarohom.
+TIP: Škubánky môžeme pomastiť aj roztopeným maslom.
+
+=== lokse
+nazov: Domáce lokše so slivkovým lekvárom a s makom
+pod: sladke_jedla
+vytazok: 10 kusov | porcie: 10 | scale: piece
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/domace-lokse-so-slivkovym-lekvarom-s-makom | Kuchyňa Lidla | Veronika Bušová | |
+jazyk: sk
+[suroviny]
+## Lokše
+600 g zemiakov | zemiaky | zemiaky | 600 | g
+štipka soli | soľ | sol | 1 | stipka
+150 – 200 g hladkej múky | hladká múka | muka | 150 | g
+5 g zemiakového škrobu | zemiakový škrob | skrob | 5 | g
+## Náplň
+80 g roztopeného masla | maslo | maslo | 80 | g
+200 g slivkového lekváru | slivkový lekvár | dzem | 200 | g
+100 g mletého maku | mletý mak | mak | 100 | g
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g
+[postup]
+### Lokše
+[Lokše] Prípravu cesta začneme deň vopred. Zemiaky v šupke uvaríme v osolenej vode a necháme vychladnúť najprv pri izbovej teplote a potom v chladničke. Na druhý deň ich ošúpeme a nastrúhame najemno.
+TIP: Najlepšie je použiť staršie zemiaky s vysokým obsahom škrobu.
+[Lokše] K zemiakom postupne primiešavame po malých množstvách múku, podľa potreby zemiakový škrob a vypracujeme nelepivé cesto.
+TIP: Množstvo múky závisí od typu zemiakov. Ak pridáme priveľa múky, cesto bude tvrdé. S cestom pracujeme rýchlo, keď príliš dlho stojí, zemiaky začnú púšťať vodu.
+[Lokše] Z cesta vypracujeme valec a rozdelíme ho na 10 rovnakých častí. Každú z nich na pomúčenej pracovnej doske rozvaľkáme do kruhu. Panvicu zohrejeme na miernom ohni a lokšu opekáme nasucho z oboch strán.
+TIP: Správne upečená lokša sa pri pečení nafúkne.
+Po upečení ju ihneď potrieme roztopeným maslom. Panvicu po každej lokši utrieme od spálenej múky a pokračujeme v príprave.
+### Náplň
+[Náplň] Lokše potrieme lekvárom, posypeme makom, práškovým cukrom a zrolujeme.
+### Servírovanie
+Plnené lokše tesne pred servírovaním opäť potrieme roztopeným maslom, posypeme makom a dozdobíme práškovým cukrom.
+
+=== trdelnik
+nazov: Tradičný trdelník
+pod: kysnute
+vytazok: 6 ks | porcie: 6 | scale: piece
+stranka: cas=100 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/tradicny-trdelnik | Dr. Oetker | Dr. Oetker | 4 | 7
+jazyk: sk
+[suroviny]
+## Na cesto
+500 g polohrubej múky | polohrubá múka | muka_polohruba | 500 | g
+1 balíček droždia Dr. Oetker | droždie | drozdie | 1 | pack
+štipka soli | soľ | sol | 1 | stipka
+3 polievkové lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica
+250 ml vlažného mlieka | mlieko | mlieko | 250 | ml
+80 g rozpusteného masla | maslo | maslo | 80 | g
+2 vajcia | vajcia | vajce | 2 | ks
+## Na potretie a obalenie
+rozpustené maslo | maslo | maslo | 0 |
+3 balíčky Škoricového cukru Dr. Oetker | škoricový cukor | skoricovy_cukor | 3 | pack
+[postup]
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise zmiešame múku s droždím, soľou a cukrom. Pridáme mlieko, maslo a vajce a ručne vypracujeme dohladka. Cesto poprášime múkou, prikryjeme utierkou a necháme asi hodinu na teplom mieste kysnúť.
+### Spracovanie cesta
+Na pomúčenej pracovnej ploche cesto rozdelíme na 6 rovnakých dielov a vytvarujeme z nich valčeky. Valčeky namotáme na olejom potreté trubičky alebo valček.
+TIP: Potrebujete trubičky na pečenie kremrolí alebo valček obalený alobalom a plech na pečenie (30 × 40 cm).
+### Pečenie
+[Na potretie a obalenie] Povrch potrieme pomocou štetca alebo pierka polovicou masla a obalíme v polovici škoricového cukru. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 20 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+### Dokončenie trdelníkov
+[Na potretie a obalenie] Ešte teplé opäť potrieme pomocou štetca alebo pierka zvyšným maslom a obalíme v škoricovom cukre. Trdelníky necháme mierne vychladnúť a stiahneme z trubičiek. Podávame najlepšie ešte vlažné.
+
+=== tvarohove_sisky
+nazov: Tvarohové šišky s jahodovou penou
+pod: sladke_jedla
+vytazok: 20 kusov | porcie: 20 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/tvarohove-sisky | Kuchyňa Lidla | Adriana Poláková | |
+jazyk: sk
+[suroviny]
+## Cesto
+250 g jemného hrudkovitého tvarohu | hrudkovitý tvaroh | tvaroh | 250 | g
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+250 g hladkej múky | hladká múka | muka | 250 | g
+1 lyžica práškového cukru | práškový cukor | cukor_mly | 1 | lyzica
+1 lyžička kypriaceho prášku do pečiva | prášok do pečiva | prasok | 1 | lyzicka
+2 vajíčka | vajcia | vajce | 2 | ks
+štipka soli | soľ | sol | 1 | stipka
+1 lyžica tuzemáku | tuzemák | rum | 1 | lyzica
+rastlinný olej na vyprážanie | rastlinný olej | olej | 0 |
+## Jahodová pena
+2 bielky | bielky | bielok | 2 | ks
+8 lyžíc kryštálového cukru | kryštálový cukor | cukor | 8 | lyzica
+250 g čerstvých jahôd | jahody | jahody | 250 | g
+[postup]
+### Tvarohové šišky
+[Cesto] Vo väčšej miske zmiešame všetky suroviny (okrem oleja) najskôr varechou a potom rukou, aby sa dobre prepojili. Z cesta vytvarujeme rukou malé placky s hrúbkou asi 2 cm.
+[Cesto] Pomaly ich vypražíme na panvici v rozpálenom oleji dozlatista. Vypražené šišky preložíme na papierové utierky, aby sme ich zbavili prebytočného oleja.
+### Jahodová pena
+[Jahodová pena] Bielky miešame mixérom nad parou, a keď sa začnú meniť na sneh, postupne po lyžiciach zašľahávame cukor. Jahody rozmixujeme šľahacím mixérom na kašu a ručne primiešame k vyšľahaným bielkom.
+### Servírovanie
+Šišky namáčame do jahodovej peny alebo ich pred podávaním ozdobíme jahodovou penou pomocou cukrárskeho vrecka.

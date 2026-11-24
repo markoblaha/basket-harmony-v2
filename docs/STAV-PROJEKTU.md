@@ -1049,6 +1049,15 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     bannery von), LECKER fotky v 1600 px. Appka: pri pôvodnom počte porcií sa lyžice ukazujú presne ako v origináli
     („3 lyžičky“, predtým sa prepísali na „1 lyžica“); množstvá v krokoch – surovina skupiny, ktorej kroky prídu až
     neskôr, sa v skoršom kroku nepočíta (14 krokov starších receptov sa zmenilo, skontrolované – správnejšie).
+    **Dávka 4 (24. 11., batch 33, `davka4/`, `davka4.json`):** 17 receptov – tvarohový mrežovník, trdelník, ovocné
+    želé (Dr. Oetker SK), vianočné bobáľky, ryžový nákyp, škubánky, lokše, tvarohové šišky (Kuchyňa Lidla), marhuľový
+    koláč s drobenkou, cuketová buchta, prošívaná deka, kakaové orechy, škoricovo-mandľové hviezdičky, pudingový pohár,
+    lekvárové taštičky, zemiakové knedle so slivkami (Apetit redakcia), parížske rožky (Víkendové pečení). Nové jedlo
+    v `foods.ts`: cuketa. Nenašlo sa: pudingový koláč (Oetker „pudingový koláč“ je bezlepkový tvarohový, Apetit od
+    používateľa), valašské frgále (Apetit – fotka Shutterstock, Oetker len variant s whisky džemom a chybou v postupe),
+    grilážky (Lidl – fotka 653 px), orechové/kakaové guľky (len Oetker z hotových výrobkov; rumové guľky máme).
+    Lyžice pri pôvodnom počte porcií: zlomok sa len prepíše znakom („1/2 polievkovej lyžice“ → „½ polievkovej lyžice“),
+    jednotka ostane. Stav: 184 sladkých receptov.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
