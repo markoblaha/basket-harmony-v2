@@ -44,6 +44,7 @@ def parse(path):
                 elif k == "pod": r["sub"] = v
                 elif k == "jazyk": r["lang"] = v
                 elif k == "fotky": r["photos"] = [int(x) for x in v.split(",")]   # ručný výber kandidátov (poradie = titulná prvá)
+                elif k == "male_fotky": r["small"] = True   # majiteľ 24. 11.: pri kvalitnom recepte stačí aj menšia (ostrá) fotka
                 elif k == "vytazok":
                     y, p, sc = [x.strip() for x in v.split("|")]
                     r["yield"], r["portions"], r["scale"] = y, int(p.split(":")[1]), sc.split(":")[1].strip()
@@ -132,8 +133,11 @@ def dhash(path, n=8):
     px = list(g.getdata())
     return sum(1 << i for i in range(n * n) if px[(i // n) * (n + 1) + i % n] > px[(i // n) * (n + 1) + i % n + 1])
 
-def photos(rid, fotodir, outdir, choice=None):
+def photos(rid, fotodir, outdir, choice=None, small=False):
     cands = json.load(open(f"{fotodir}/{rid}/kandidati.json"))
+    if small:  # menšia fotka (aspoň 600 px), stále ostrá a nie banner
+        for c in cands:
+            c["ok"] = c["ok"] or (max(c["w"], c["h"]) >= 600 and c["sharp"] >= 60 and max(c["w"], c["h"]) / min(c["w"], c["h"]) <= 2.2)
     ok = [c for c in cands if c["ok"]]
     title = [c for c in ok if c["title"]] or ok[:1]
     if choice:  # fotka zo stránky nezobrazuje samotné jedlo – vybrané ručne pri kontrole
@@ -165,7 +169,7 @@ def row(r, ph):
     ver = {"kind": "copy", "pipeline": "linka v1", "lang": "sk", "source_lang": r["lang"],
            "method": "recept presne podľa viditeľného textu stránky, preložený do slovenčiny; suroviny a množstvá ako v origináli",
            "source": {"site": r["src"]["site"], "author": r["src"]["author"], "rating": r["src"]["rating"], "votes": r["src"]["votes"]},
-           "photos": {"status": "source", "note": "fotky zo stránky receptu – len pre testovaciu appku a ako predloha", "items": ph},
+           "photos": {"status": "source", "note": "fotky zo stránky receptu – len pre testovaciu appku a ako predloha", "items": ph, **({"small": True} if r.get("small") else {})},
            "time_estimated": False}
     if page: ver["page"] = page
     return {"id": r["id"], "name": r["name"], "sub": r["sub"], "minutes": max(1, minutes), "difficulty": page.get("difficulty"),
@@ -180,7 +184,7 @@ def main(work, out, txt="pilot"):
         for r in parse(f):
             snap = json.load(open(f"{work}/snimky/{r['id']}.json"))
             err, warn = check(r, snap)
-            ph = photos(r["id"], f"{work}/fotky", f"{ROOT}/public/kniha/v2", r.get("photos")) if not err else []
+            ph = photos(r["id"], f"{work}/fotky", f"{ROOT}/public/kniha/v2", r.get("photos"), r.get("small", False)) if not err else []
             if not ph: err.append("žiadna fotka nespĺňa kontrolu (min. 880 px a 0,5 Mpx, ostrá)")
             print(f"{'OK ' if not err else 'CHYBA'} {r['id']:26s} suroviny {len(r['ings']):2d}, kroky {len(r['steps']):2d}, fotky {len(ph)}")
             for e in err: print("   ✗", e)

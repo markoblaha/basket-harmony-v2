@@ -1,0 +1,256 @@
+=== grilazky
+nazov: Grilážky
+pod: cukrovie
+vytazok: 16 kusov (rezy cca 7 × 3 cm) | porcie: 16 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/grilazky | Kuchyňa Lidla | Veronika Bušová | |
+jazyk: sk
+male_fotky: ano
+[suroviny]
+250 g kryštálového cukru | kryštálový cukor | cukor | 250 | g
+250 g masla | maslo | maslo | 250 | g
+5 g soli | soľ | sol | 5 | g
+1 plechovka (397 g) kondenzovaného sladeného mlieka | sladené kondenzované mlieko | kondenz | 397 | g
+150 g najemno mletých vlašských orechov | mleté vlašské orechy | orechy | 150 | g
+150 g nahrubo sekaných vlašských orechov | sekané vlašské orechy | orechy | 150 | g
+3 tortové oblátky | tortové oblátky | oblatky | 3 | ks
+[postup]
+V hlbokom hrnci skaramelizujeme cukor. Keď má hnedastú farbu, postupne asi po ¼ pridávame maslo a zakaždým dobre premiešame. Dávame pozor, zmes napení. Potom vmiešame soľ a kondenzované mlieko izbovej teploty. Na miernom plameni varíme približne 5 minút. Následne dôkladne vmiešame mleté a sekané vlašské orechy a necháme asi 3 minúty vychladnúť.
+Na tortovú oblátku rovnomerne nanesieme ½ orechovej zmesi, prikryjeme oblátkou a jemne pritlačíme. Pridáme vrstvu zvyšnej zmesi, ukončíme poslednou oblátkou a opäť pritlačíme. Griláž necháme 1 hodinu stuhnúť v chladničke. Potom ju zaťažíme a vložíme späť do chladničky.
+TIP: Griláž môžeme zaťažiť plechom, na ktorý položíme 2 kg cukru alebo múky.
+Na druhý deň nožom namočeným v horúcej vode najprv zrežeme okraje a potom griláž nakrájame na úhľadné rezy (cca 7 × 3 cm).
+
+=== bananove_muffiny
+nazov: Banánové muffiny s čokoládou
+pod: muffiny
+vytazok: 12 kusov | porcie: 12 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/bananove-muffiny | Kuchyňa Lidla | Martin Pyco Rausch | |
+jazyk: sk
+[suroviny]
+3 banány (veľmi mäkké, prezreté) | banány | banan | 3 | ks
+6 lyžíc olivového oleja | olivový olej | olivovy_olej | 6 | lyzica
+3 lyžice medu | med | med | 3 | lyzica
+120 g bieleho jogurtu | biely jogurt | jogurt_biely | 120 | g
+210 g polohrubej múky | polohrubá múka | muka_polohruba | 210 | g
+1 lyžička sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzicka
+180 g čokolády | čokoláda | cokolada_horka | 180 | g
+[postup]
+Rúru predhrejeme na 180 °C. V hlbšej miske pomocou vidličky roztlačíme banány. Postupne zapracujeme olivový olej, med, jogurt a múku zmiešanú so sódou.
+Plech na muffiny potrieme servítkou namočenou v olivovom oleji, prípadne použijeme papierové košíčky na pečenie. Formy naplníme maximálne 1 cm pod okraj a následne do každej porcie vtlačíme nerovnomerne posekané kusy čokolády. Pečieme v rúre vyhriatej na 180 °C približne 20 – 25 minút.
+TIP: Čokoládu môžeme nahradiť čerstvým alebo mrazeným bobuľovým ovocím.
+### Servírovanie
+Muffiny skvele chutia so zmrzlinou a po vychladnutí ich môžeme ozdobiť krémom či polevami. Poslúžia aj ako ľahký olovrant.
+
+=== cucoriedkove_muffiny
+nazov: Čučoriedkové muffiny s posýpkou
+pod: muffiny
+vytazok: 12 ks | porcie: 12 | scale: piece
+stranka: cas=20 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/cucoriedkove-muffiny-s-posypkou | Dr. Oetker | Dr. Oetker | |
+jazyk: sk
+[suroviny]
+## Na cesto
+70 g zmäknutého masla | maslo | maslo | 70 | g
+150 g cukru | cukor | cukor | 150 | g
+1 balíček vanilínového cukru Dr. Oetker | vanilínový cukor | cukor_vanil | 1 | pack
+2 vajcia | vajcia | vajce | 2 | ks
+200 ml polotučného mlieka | polotučné mlieko | mlieko | 200 | ml
+300 g hladkej múky | hladká múka | muka | 300 | g
+1 balíček kypriaceho prášku do pečiva Dr. Oetker | prášok do pečiva | prasok | 1 | pack
+1 balíček Premium Zlatého klasu s prírodnou vanilkou Dr. Oetker | Zlatý klas s vanilkou | puding | 1 | pack
+200 g čučoriedok | čučoriedky | cucoriedky | 200 | g
+## Na posypanie
+50 g hrubej múky | hrubá múka | muka_hruba | 50 | g
+50 g cukru | cukor | cukor | 50 | g
+1 balíček škoricového cukru Dr. Oetker | škoricový cukor | skoricovy_cukor | 1 | pack
+30 g masla | maslo | maslo | 30 | g
+[postup]
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise vyšľaháme maslo s cukrom a vanilínovým cukrom elektrickým ručným šľahačom na najvyššom stupni dohladka. Pridáme vajcia, mlieko, múku zmiešanú s kypriacim práškom a Zlatým klasom a vyšľaháme na strednom stupni dohladka. Nakoniec opatrne vmiešame čučoriedky. Cesto nanesieme do košíčkov vo forme.
+### Príprava posýpky a pečenie
+[Na posypanie] Na prípravu posýpky v mise zmiešame múku s cukrom a škoricovým cukrom. Pridáme maslo a ručne vypracujeme posýpku. Posýpku nanesieme na povrch muffinov. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 25 minút. Elektrická rúra: 170 °C, teplovzdušná rúra: 150 °C.
+Muffiny necháme vychladnúť.
+
+=== mrkvove_muffiny
+nazov: Mrkvové muffiny s krémom z bielej čokolády
+pod: muffiny
+vytazok: 12 kusov | porcie: 12 | scale: piece
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/mrkvove-muffiny | Kuchyňa Lidla | Veronika Bušová | |
+jazyk: sk
+[suroviny]
+## Muffiny
+80 g hladkej múky | hladká múka | muka | 80 | g
+120 g špaldovej múky | špaldová múka | muka_spaldova | 120 | g
+1 lyžička soli | soľ | sol | 1 | lyzicka
+1 lyžička sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzicka
+1 lyžička prášku do pečiva | prášok do pečiva | prasok | 1 | lyzicka
+2 lyžičky mletej škorice | mletá škorica | skorica | 2 | lyzicka
+100 g najemno nasekaných vlašských orechov | vlašské orechy | orechy | 100 | g
+3 vajíčka | vajcia | vajce | 3 | ks
+200 g trstinového cukru | trstinový cukor | cukor | 200 | g
+120 ml olivového oleja | olivový olej | olivovy_olej | 120 | ml
+200 g očistenej a nastrúhanej mrkvy | mrkva | mrkva | 200 | g
+## Krém
+300 g bielej čokolády | biela čokoláda | cokolada_biela | 300 | g
+200 g smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 200 | g
+300 g krémového tvarohu | krémový tvaroh | tvaroh | 300 | g
+[postup]
+### Muffiny
+[Muffiny] Vo väčšej miske zmiešame všetky suché ingrediencie okrem cukru. V druhej miske vyšľaháme vajíčka s cukrom do svetlej a nadýchanej peny. Prilejeme olej a zašľaháme.
+[Muffiny] Prisypeme suché ingrediencie, nastrúhanú mrkvu a zmiešame. Hotové cesto nalejeme do pripravených košíčkov na muffiny a pečieme asi 15 – 20 minút dozlatista v rúre vyhriatej na 180 °C.
+### Krém
+[Krém] Čokoládu necháme rozpustiť nad parou. Smotanu na šľahanie vyšľaháme do polotuha a potom prišľaháme tvaroh. Prilejeme vlažnú roztopenú čokoládu a zašľaháme. Krém naplníme do cukrárskeho vrecka s ozdobnou špičkou a ozdobíme ním vychladnuté muffiny.
+Na záver môžeme dozdobiť mrkvičkami z marcipánu alebo mrkvovou vňaťou.
+
+=== visnove_muffiny
+nazov: Višňové muffiny
+pod: muffiny
+vytazok: 12 ks | porcie: 12 | scale: piece
+stranka: cas=30 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/visnove-muffiny | Dr. Oetker | Dr. Oetker | 5 | 1
+jazyk: sk
+[suroviny]
+## Na cesto
+125 g zmäknutého masla alebo Hery | maslo | maslo | 125 | g
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g
+150 g polohrubej múky | polohrubá múka | muka_polohruba | 150 | g
+1 kávová lyžička kypriaceho prášku do pečiva Dr. Oetker | prášok do pečiva | prasok | 1 | lyzicka
+1 balíček vanilínového cukru Dr. Oetker | vanilínový cukor | cukor_vanil | 1 | pack
+štipka soli | soľ | sol | 1 | stipka
+3 vajcia | vajcia | vajce | 3 | ks
+48 višní bez kôstok | višne bez kôstok | visne | 48 | ks
+## Na ozdobenie
+3 polievkové lyžice višňovej marmelády | višňová marmeláda | dzem | 3 | lyzica
+12 celých višní (na ozdobu) | celé višne | visne | 12 | ks
+[postup]
+### Príprava cesta
+[Na cesto] Maslo zmiešame s cukrom, vanilínovým cukrom a soľou a postupne pridávame vajcia. Múku premiešame s kypriacim práškom, preosejeme na maslo a spracujeme varechou.
+### Pečenie
+[Na cesto] Do vymastenej a múkou vysypanej formy na muffiny dáme do každej trochu cesta, potom 4 vykôstkované višne a nakoniec rozdelíme zvyšok cesta, ktoré dáme na višne. Dáme piecť. Doba pečenia: asi 30 minút. Elektrická rúra: 200 °C, teplovzdušná rúra: 180 °C.
+### Dozdobenie
+[Na ozdobenie] Po upečení necháme muffiny vychladnúť. Muffiny preložíme na tanier. Marmeládu rozohrejeme, dáme ju do stredu každého muffinu a vložíme do nej 1 celú višňu.
+TIP: Pokiaľ nemáte formu na muffiny, použite zdvojené papierové formičky na muffiny a pečte na plechu. Zdvojením sa papierové formičky spevnia a muffiny držia tvar.
+
+=== jablkove_muffiny
+nazov: Jablkové muffinky s orechmi
+pod: muffiny
+vytazok: 15 ks | porcie: 15 | scale: piece
+stranka: cas=50 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/jablkove-muffinky-s-orechmi | Dr. Oetker | Dr. Oetker | 4 | 3
+jazyk: sk
+[suroviny]
+## Na cesto
+180 g polohrubej múky | polohrubá múka | muka_polohruba | 180 | g
+80 g vlašských orechov | vlašské orechy | orechy | 80 | g
+1 balíček kypriaceho prášku do pečiva Dr. Oetker | prášok do pečiva | prasok | 1 | pack
+100 g cukru | cukor | cukor | 100 | g
+1 balíček vanilínového cukru Dr. Oetker | vanilínový cukor | cukor_vanil | 1 | pack
+125 g zmäknutého masla | maslo | maslo | 125 | g
+1 vajce | vajce | vajce | 1 | ks
+2 polievkové lyžice mlieka | mlieko | mlieko | 2 | lyzica
+2 menšie jablká | jablká | jablko | 2 | ks
+## Na ozdobenie
+1 balíček Polevy tmavej Dr. Oetker | tmavá poleva | cokolada_horka | 1 | pack
+polovice vlašských orechov alebo plátky jabĺk | polovice orechov alebo plátky jabĺk | orechy | 0 |
+[postup]
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise zmiešame múku s orechmi, kypriacim práškom, cukrom a vanilínovým cukrom. Pridáme maslo, vajce, mlieko a olúpané a nahrubo nastrúhané jablká a vymiešame dohladka. Cesto rozdelíme do košíčkov vo forme. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 25 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Po upečení necháme vychladnúť.
+### Ozdobenie muffinov
+[Na ozdobenie] Polevu rozpustíme podľa návodu na obale a nanesieme na povrch muffinkov. Ozdobíme polovicou orecha alebo plátkom jablka. Polevu necháme stuhnúť.
+
+=== kakaove_muffiny_maliny
+nazov: Kakaové muffiny s malinami
+pod: muffiny
+vytazok: 12 ks | porcie: 12 | scale: piece
+stranka: cas=35 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/kakaove-muffiny-s-malinami | Dr. Oetker | Dr. Oetker | 5 | 3
+jazyk: sk
+[suroviny]
+## Na cesto
+125 g zmäknutého masla | maslo | maslo | 125 | g
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g
+1 balíček vanilínového cukru Dr. Oetker | vanilínový cukor | cukor_vanil | 1 | pack
+štipka soli | soľ | sol | 1 | stipka
+3 vajcia | vajcia | vajce | 3 | ks
+150 g hladkej múky | hladká múka | muka | 150 | g
+1 zarovnaná kávová lyžička kypriaceho prášku do pečiva Dr. Oetker | prášok do pečiva | prasok | 1 | lyzicka
+2 zarovnané polievkové lyžice prírodného kakaa Dr. Oetker | prírodné kakao | kakao | 2 | lyzica
+125 g čerstvých malín | maliny | maliny | 125 | g
+## Na polevu
+1 balíček Polevy tmavej Dr. Oetker | tmavá poleva | cokolada_horka | 1 | pack
+[postup]
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise vyšľaháme maslo s cukrom, vanilínovým cukrom a soľou šľahačom na najvyššom stupni dohladka. Pridáme vajcia, múku zmiešanú s kypriacim práškom a kakaom a vyšľaháme na najnižšom stupni dohladka.
+### Plnenie košíčkov cestom a malinami
+[Na cesto] Košíčky rozložené na plechu naplníme cestom a do každého košíčka do cesta pridáme maliny. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 20 minút. Elektrická rúra: 190 °C, teplovzdušná rúra: 170 °C.
+Muffiny necháme vychladnúť.
+### Dozdobenie
+[Na polevu] Polevu pripravíme podľa návodu na obale a muffiny ozdobíme.
+TIP: Do muffinov môžeme pridať aj čerstvé ríbezle alebo kompótované broskyne alebo marhule. Môžeme tiež ozdobiť sekanými orechmi alebo kandizovaným ovocím.
+
+=== mramorovane_muffiny
+nazov: Rýchle mramorované muffiny
+pod: muffiny
+vytazok: 12 kusov | porcie: 12 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/rychle-mramorovane-muffiny | Kuchyňa Lidla | Veronika Bušová | |
+jazyk: sk
+male_fotky: ano
+[suroviny]
+240 g hladkej múky | hladká múka | muka | 240 | g
+240 g polohrubej múky | polohrubá múka | muka_polohruba | 240 | g
+200 g práškového cukru | práškový cukor | cukor_mly | 200 | g
+1 kypriaci prášok do pečiva | prášok do pečiva | prasok | 1 | pack
+240 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 240 | ml
+60 ml slnečnicového oleja | slnečnicový olej | olej | 60 | ml
+3 vajcia | vajcia | vajce | 3 | ks
+20 g kakaa | kakao | kakao | 20 | g
+30 g masla (na vymazanie formy) | maslo | maslo | 30 | g
+30 g hladkej múky (na vysypanie formy) | hladká múka | muka | 30 | g
+50 g horkej čokolády (74 % kakaa) | horká čokoláda | cokolada_horka | 50 | g
+[postup]
+V miske zmiešame obe múky, cukor a prášok do pečiva. Pridáme tekuté suroviny – smotanu, olej a vajcia. Polovicou cesta naplníme cukrárske vrecko. Do druhej polovice vmiešame kakao a nalejeme do druhého vrecka.
+Formu na muffiny vymažeme maslom a vysypeme múkou. Každý otvor naplníme do polovice bielym cestom. Potom do stredu ponoríme vrecko s kakaovým cestom a napĺňame až po okraje. Pomocou špajdle premiešame, aby sme vytvorili mramorovanie. Pripravené muffiny posypeme nadrobno nasekanou čokoládou.
+Pečieme v rúre vyhriatej na 170 °C približne 20 minút. Potom ich vyberieme z rúry a necháme vo forme vychladnúť.
+TIP: Či je cesto správne upečené, vyskúšame drevenou špajdľou. Ak sa po pichnutí cesto na ňu nenalepilo, muffiny sú hotové.
+
+=== kokosove_muffiny
+nazov: Kokosovo-ovocné muffiny
+pod: muffiny
+vytazok: 25 kusov | porcie: 25 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/kokosovo-ovocne-muffiny | Kuchyňa Lidla | Adriana Poláková | |
+jazyk: sk
+[suroviny]
+## Cesto
+3 vajíčka | vajcia | vajce | 3 | ks
+1 hrnček práškového cukru | práškový cukor | cukor_mly | 1 | hrncek
+1 hrnček roztopeného masla | maslo | maslo | 1 | hrncek
+2 hrnčeky mlieka | mlieko | mlieko | 2 | hrncek
+2 hrnčeky polohrubej múky | polohrubá múka | muka_polohruba | 2 | hrncek
+3 lyžičky kypriaceho prášku do pečiva | prášok do pečiva | prasok | 3 | lyzicka
+200 g strúhaného kokosu | strúhaný kokos | kokos | 200 | g
+200 g čučoriedok (alebo iného drobného ovocia) | čučoriedky | cucoriedky | 200 | g
+## Kokosová poleva
+1 bielok | bielok | bielok | 1 | ks
+6 lyžičiek práškového cukru | práškový cukor | cukor_mly | 6 | lyzicka
+5 – 6 lyžíc strúhaného kokosu | strúhaný kokos | kokos | 5 | lyzica
+## Citrónová poleva
+3 lyžičky práškového cukru | práškový cukor | cukor_mly | 3 | lyzicka
+šťava z citróna | citrónová šťava | citron | 0 |
+## Na ozdobenie
+50 g čučoriedok (alebo iného drobného ovocia) | čučoriedky | cucoriedky | 50 | g
+[postup]
+### Muffiny
+[Cesto] 3 žĺtky vyšľaháme s práškovým cukrom dopenista. Za stáleho šľahania pridáme postupne roztopené maslo a mlieko. Potom do zmesi po lyžiciach pridáme múku zmiešanú s kypriacim práškom. Metličkou dôkladne premiešame, aby sa nevytvorili hrudky.
+[Cesto] Keď je zmes hladká, prisypeme strúhaný kokos a tuhý sneh z 3 bielkov. Zľahka premiešame. Na záver do cesta vmiešame drobné ovocie.
+[Cesto] Do otvorov v plechu na muffiny vložíme papierové košíčky, ktoré naplníme cestom do 2/3 (cesto počas pečenia zväčší svoj objem). Pečieme vo vyhriatej rúre pri teplote 180 °C asi 25 minút.
+### Kokosová poleva
+[Kokosová poleva] Nad parou vyšľaháme bielok s práškovým cukrom (šľaháme približne 2 – 3 minúty). Pridáme strúhaný kokos a dôkladne premiešame. Necháme vychladnúť.
+### Citrónová poleva
+[Citrónová poleva] V miske zmiešame práškový cukor s niekoľkými kvapkami citrónovej šťavy. Šťavu pridávame postupne, kým nevznikne hustá kašička.
+### Servírovanie
+[Na ozdobenie] Ešte teplé muffiny vyberieme z plechu, necháme vychladnúť a potom ozdobíme kokosovou alebo citrónovou polevou. Na záver dozdobíme čerstvým drobným ovocím.

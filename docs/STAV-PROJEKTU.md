@@ -1058,6 +1058,13 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     grilážky (Lidl – fotka 653 px), orechové/kakaové guľky (len Oetker z hotových výrobkov; rumové guľky máme).
     Lyžice pri pôvodnom počte porcií: zlomok sa len prepíše znakom („1/2 polievkovej lyžice“ → „½ polievkovej lyžice“),
     jednotka ostane. Stav: 184 sladkých receptov.
+    **Dávka 5 (24. 11., batch 34, `davka5/`, `davka5.json`):** majiteľ povolil menšie fotky, ak je recept a postup
+    kvalitný (`male_fotky: ano` – aspoň 600 px, stále ostrá, nie banner ani fotobanka). Pridané parížske rezy a karamelová
+    torta (Víkendové pečení, fotky 800 px), grilážky (Lidl, 653 px) a 9 muffinov (banánové, čučoriedkové, mrkvové,
+    višňové, jablkové s orechmi, kakaové s malinami, mramorované, tekvicové, kokosovo-ovocné) – muffinov je 14.
+    Nová opačná kontrola `overit.py`: každé číslo zo surovín a postupu na stránke musí byť aj v našom recepte
+    (odhalí vynechanú surovinu, čas, teplotu); odkazy na články, obsah článku a počty komentárov preskočí.
+    Dávky 3–5 prešli bez skutočného rozdielu. Stav: 196 sladkých receptov.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
