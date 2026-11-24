@@ -1111,6 +1111,20 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     `overit.py` vynecháva pomôcky aj pri „Potrebujeme:“ a neprehliadne krok bez bodky na konci. Kroky: „zvyšok
     smotanového krému“ nie je zvyšok smotany, zmienka suroviny za „všetky suroviny“ v tom istom kroku sa už neráta,
     „jahôd“ sú jahody. Stav: 348 sladkých receptov – cieľ ~350 splnený.
+    **Vzhľad a kontrola (25. 11.):** nadpisy častí receptu (Korpus, Krém…) väčšie s farebným pruhom v surovinách aj
+    v postupe; v postupe je surovina zo zoznamu jemne podfarbená spolu s množstvom (aj keď je číslo v texte), množstvá
+    s jednotkou farebne namiesto tučného písma; pevné ikony potravín (`FOOD_EMOJI`). Hľadanie počas písania s počtom
+    výsledkov, jednotný zápis času, cena „/ recept“ pri receptoch na 1 kus, „Lacné jedlá“ len so známou cenou.
+    **Prísna kontrola 157 starších receptov** proti stránkam (Apetit, Recepty.cz, VP, Oetker, Lidl): opravených 36
+    receptov – prepočty jednotiek, ktoré na stránke nie sú (hrnčeky → g, 2 kelímky → 500 ml, 1,3 l → 1250 ml), delené
+    a zlúčené riadky s vlastnými skupinami (banánová, jahodová torta, kokosové rezy), dvakrát započítané žĺtky
+    (semifreddo) a vajcia (tatranské rezy), chýbajúce množstvá (baklava, makové buchty), suroviny navyše z postupu;
+    čas, porcie a hodnotenia podľa stránky. Zaradenie potravín: mandle a lieskové oriešky neboli vlašské orechy, rumová
+    aróma nebol rum, višne neboli čerešne, mandľový nápoj (nová potravina, alergén orechy). Redakčné rady pod receptami
+    (napr. „5 krokov k dokonalému piškótu“) sme neprevzali – kroky receptov sedia.
+    **Kalórie a alergény:** hmotnosť kusu pri droždí, tvarohu, lístkovom ceste, fondáne, sušienkach, želatíne a i.;
+    „balenie“ sa ráta podľa hmotnosti balenia (aj v ml); potraviny bez údaja o alergénoch (chlieb, džem, droždie…)
+    doplnené a appka ich inak ukáže ako neznáme. Sezamové semienka a mandľové mlieko s alergénom.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

@@ -47,7 +47,8 @@ export function recipeAllergens(r: Pick<Recipe, "ingredients">) {
   const unknown = new Set<string>();
   for (const ing of r.ingredients) {
     const food = FOODS[ing.food];
-    if (!food) unknown.add(ing.label || ing.food);
+    // Potravina bez údaja o alergénoch (al) sa ráta ako neznáma – appka nesmie mlčky tvrdiť, že alergény nemá.
+    if (!food || !food.al) unknown.add(ing.label || ing.food);
     for (const a of food?.al ?? []) al.add(a);
     if (food?.check && food.al?.length) check.add(ing.label || food.name);
   }

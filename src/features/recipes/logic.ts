@@ -70,7 +70,7 @@ export function toGrams(foodKey: string | null, qty: number, unit: string): numb
     case "hrst": return qty * (food.lyz <= 7 ? 10 : 30);
     case "hrncek": return qty * 250 * food.dens;
     case "bal":
-    case "pack": return food.g ? qty * food.g : food.pack?.g ? qty * food.pack.g : null;
+    case "pack": return food.pack?.g ? qty * food.pack.g : food.pack?.ml ? qty * food.pack.ml * food.dens : food.g ? qty * food.g : null;
     // Plátok: hmotnosť kusu potraviny (eidam 40 g), inak 15 g (saláma, slanina).
     case "platok": return qty * (food.g ?? 15);
     default: return null;

@@ -56,7 +56,7 @@ export const FOODS: Record<string, Food> = {
   // ---------------------------------------------------- mäso a ryby
   pliecko: f("Bravčové pliecko", "meat_fish", [236, 17.2, 0, 0, 18, 6.2, 0, 0.16], { loose: true, al: [] }), // fdc 167843
   krkovicka: f("Bravčová krkovička", "meat_fish", [250, 16, 0, 0, 21, 7.5, 0, 0.15], { loose: true }),
-  bravcove_stehno: f("Bravčové stehno (rezne)", "meat_fish", [140, 21, 0, 0, 6, 2, 0, 0.15], { loose: true }),
+  bravcove_stehno: f("Bravčové stehno (rezne)", "meat_fish", [140, 21, 0, 0, 6, 2, 0, 0.15], { loose: true, al: [] }),
   kuracie_prsia: f("Kuracie prsia", "meat_fish", [120, 22.5, 0, 0, 2.6, 0.6, 0, 0.11], { loose: true, al: [] }), // fdc 171077
   kuracie_stehna: f("Kuracie stehná", "meat_fish", [214, 16.4, 0.2, 0, 16, 4.4, 0, 0.21], { loose: true, g: 250, edible: 0.75, al: [] }), // fdc 172378 (stehno s kožou); jedlý podiel odhad – kosť asi štvrtina
   hovadzie: f("Hovädzie zadné", "meat_fish", [198, 20.7, 0, 0, 12.2, 4.8, 0, 0.13], { loose: true, al: [] }), // fdc 168697
@@ -82,7 +82,7 @@ export const FOODS: Record<string, Food> = {
   brokolica: f("Brokolica", "produce", [34, 2.8, 6.6, 1.7, 0.4, 0, 2.6, 0.08], { g: 400 }),
   citron: f("Citrón", "produce", [29, 1.1, 9.3, 2.5, 0.3, 0, 2.8, 0.01], { g: 100, al: [] }), // fdc 167746
   kopor: f("Kôpor čerstvý", "produce", [43, 3.5, 7, 0, 1.1, 0.1, 2.1, 0.15], { g: 25, lyz: 4, pack: { ks: 1 }, al: [] }), // fdc 172233
-  cucoriedky: f("Čučoriedky", "produce", [57, 0.7, 14, 10, 0.3, 0, 2.4, 0], { pack: { g: 125 } }),
+  cucoriedky: f("Čučoriedky", "produce", [57, 0.7, 14, 10, 0.3, 0, 2.4, 0], { pack: { g: 125 }, al: [] }),
   brusnice: f("Brusnice (kompót)", "pantry", [159, 0.9, 40.4, 31.8, 0.1, 0, 1.1, 0.01], { lyz: 20, lyzk: 7, pack: { g: 200 }, al: [] }), // fdc 173961
 
   // ---------------------------------------------------- mliečne a vajcia
@@ -95,7 +95,7 @@ export const FOODS: Record<string, Food> = {
   eidam: f("Eidam", "dairy_eggs", [357, 25, 1.4, 0, 28.6, 18.7, 0, 2.43], { g: 40, pack: { g: 100 }, al: ["mlieko"] }), // fdc 173419; g = plátok asi 1,5 cm (40 g)
   bryndza: f("Bryndza", "dairy_eggs", [260, 14, 2, 2, 21, 14, 0, 2.4], { lyz: 20, pack: { g: 125 }, al: ["mlieko"] }),
   feta: f("Feta", "dairy_eggs", [264, 14, 4, 4, 21, 15, 0, 2.8], { pack: { g: 200 } }),
-  tvaroh: f("Tvaroh", "dairy_eggs", [120, 13, 3.5, 3.5, 6, 4, 0, 0.08], { lyz: 20, pack: { g: 250 }, al: ["mlieko"] }),
+  tvaroh: f("Tvaroh", "dairy_eggs", [120, 13, 3.5, 3.5, 6, 4, 0, 0.08], { g: 250, lyz: 20, pack: { g: 250 }, al: ["mlieko"] }),
 
   // ---------------------------------------------------- trvanlivé a pečivo
   spagety: f("Špagety", "pantry", [371, 13, 74.7, 2.7, 1.5, 0.3, 3.2, 0.01], { pack: { g: 500 }, al: ["lepok"], check: true }), // fdc 169736
@@ -105,7 +105,7 @@ export const FOODS: Record<string, Food> = {
   struhanka: f("Strúhanka", "pantry", [395, 13.3, 72, 6.2, 5.3, 1.2, 4.5, 1.83], { lyz: 8, lyzk: 2.7, dens: 0.45, pack: { g: 250 }, al: ["lepok"], check: true }), // fdc 174928
   pasirovane: f("Pasírované paradajky", "pantry", [16, 0.8, 3.5, 2.6, 0.3, 0, 1.9, 0.29], { pack: { g: 500 }, al: [] }), // fdc 170051
   kapusta: f("Kyslá kapusta", "pantry", [19, 0.9, 4.3, 1.8, 0.1, 0, 2.9, 1.65], { pack: { g: 500 }, al: [] }), // fdc 169279
-  kokosove_mlieko: f("Kokosové mlieko", "pantry", [197, 2, 3, 2, 20, 18, 0, 0.05], { pack: { ml: 400 } }),
+  kokosove_mlieko: f("Kokosové mlieko", "pantry", [197, 2, 3, 2, 20, 18, 0, 0.05], { pack: { ml: 400 }, al: [] }),
   kari: f("Kari pasta", "pantry", [200, 3, 15, 6, 14, 2, 4, 6], { lyz: 15, pack: { g: 100 } }),
   horcica: f("Horčica plnotučná", "pantry", [60, 3.7, 5.8, 0.9, 3.3, 0.2, 4, 2.76], { lyz: 15, lyzk: 5, pack: { g: 200 }, al: ["horcica"] }), // fdc 172234
   olivovy_olej: f("Olivový olej", "pantry", [884, 0, 0, 0, 100, 13.8, 0, 0], { lyz: 13, dens: 0.92, pack: { ml: 500 }, al: [] }), // fdc 171413
@@ -114,11 +114,11 @@ export const FOODS: Record<string, Food> = {
   majoran: f("Majorán sušený", "pantry", [271, 12.7, 60.6, 4.1, 7, 0.5, 40.3, 0.19], { lyz: 3, lyzk: 1, pack: { g: 10 }, al: [] }), // fdc 170928
   ocot: f("Ocot", "pantry", [18, 0, 0.6, 0.6, 0, 0, 0, 0], { lyz: 15, lyzk: 5, pack: { ml: 1000 }, al: [] }),
   prasok: f("Kypriaci prášok", "pantry", [53, 0, 28, 0, 0, 0, 0, 26], { g: 12, lyzk: 4, pack: { g: 12 }, al: [], check: true }), // 1 balenie 12 g
-  drozdie: f("Droždie", "dairy_eggs", [105, 8.4, 18, 0, 1.9, 0.3, 8, 0.1], { pack: { g: 42 } }),
-  dzem: f("Džem / lekvár", "pantry", [250, 0.4, 61, 55, 0.1, 0, 1, 0], { lyz: 20, pack: { g: 340 } }),
+  drozdie: f("Droždie", "dairy_eggs", [105, 8.4, 18, 0, 1.9, 0.3, 8, 0.1], { g: 42, pack: { g: 42 }, al: [] }),
+  dzem: f("Džem / lekvár", "pantry", [250, 0.4, 61, 55, 0.1, 0, 1, 0], { lyz: 20, pack: { g: 340 }, al: [] }),
   uhorky_kysle: f("Sterilizované uhorky", "pantry", [12, 0.5, 2.4, 1.1, 0.3, 0.1, 1, 2.02], { g: 60, pack: { g: 670 }, al: [], check: true }), // fdc 168558
   knedla: f("Knedľa parená", "bakery", [230, 7, 45, 2, 2, 0.5, 2, 1], { g: 400, pack: { ks: 1 }, al: ["lepok", "vajcia", "mlieko"], check: true }),
-  chlieb: f("Chlieb", "bakery", [250, 8.5, 48, 3, 1.5, 0.3, 5, 1.2], { g: 40, pack: { g: 500 } }),
+  chlieb: f("Chlieb", "bakery", [250, 8.5, 48, 3, 1.5, 0.3, 5, 1.2], { g: 40, pack: { g: 500 }, al: ["lepok"], check: true }),
 };
 
 
@@ -141,7 +141,7 @@ Object.assign(FOODS, {
   muka_polohruba: f("Polohrubá múka", "pantry", [364, 10.3, 76.3, 0.3, 1, 0.2, 2.7, 0.01], { lyz: 10, lyzk: 3, dens: 0.6, pack: { g: 1000 }, al: ["lepok"] }), // fdc 168894
   muka_hruba: f("Hrubá múka", "pantry", [361, 12, 72.5, 0.3, 1.7, 0.2, 2.4, 0.01], { lyz: 12, lyzk: 4, dens: 0.65, pack: { g: 1000 }, al: ["lepok"] }), // fdc 168896
   kremovy_syr: f("Krémový syr (Lučina, Philadelphia)", "dairy_eggs", [350, 6.2, 5.5, 3.8, 34.4, 20.2, 0, 0.79], { pack: { g: 200 }, al: ["mlieko"] }), // fdc 173418
-  susienky: f("Maslové sušienky (BeBe)", "pantry", [467, 6.1, 68.9, 20.2, 18.8, 11.1, 0.8, 0.7], { pack: { g: 130 }, al: ["lepok", "mlieko"], check: true }), // fdc 174950
+  susienky: f("Maslové sušienky (BeBe)", "pantry", [467, 6.1, 68.9, 20.2, 18.8, 11.1, 0.8, 0.7], { g: 7, pack: { g: 130 }, al: ["lepok", "mlieko"], check: true }), // fdc 174950
   zltok: f("Vaječný žĺtok", "dairy_eggs", [322, 15.9, 3.6, 0.6, 26.5, 9.6, 0, 0.12], { g: 18, pack: { ks: 10 }, al: ["vajcia"] }), // fdc 172184 (kupujú sa vajcia)
   pecorino: f("Pecorino", "dairy_eggs", [387, 31.8, 3.6, 0.7, 26.9, 17.1, 0, 3.58], { lyz: 6, lyzk: 2, pack: { g: 100 }, al: ["mlieko"] }), // fdc 171249 (romano)
   majoneza: f("Majonéza", "pantry", [680, 1, 0.6, 0.6, 74.8, 11.7, 0, 1.59], { lyz: 14, lyzk: 5, dens: 0.95, pack: { g: 250 }, al: ["vajcia"], check: true }), // fdc 171009
@@ -149,7 +149,7 @@ Object.assign(FOODS, {
   cukor_vanil: f("Vanilkový cukor", "pantry", [387, 0, 100, 99.8, 0, 0, 0, 0], { g: 20, lyz: 12, lyzk: 4, pack: { g: 20 }, al: [] }), // fdc 169655 (ako cukor); 1 balenie 20 g
   kakao: f("Kakao", "pantry", [228, 19.6, 57.9, 1.8, 13.7, 8.1, 37, 0.05], { lyz: 7, lyzk: 2.5, dens: 0.5, pack: { g: 100 }, al: [] }), // fdc 169593
   citron_kora: f("Citrónová kôra", "produce", [47, 1.5, 16, 4.2, 0.3, 0, 10.6, 0.01], { g: 3, lyz: 6, lyzk: 2, al: [] }), // fdc 167749; kôra z 1 citróna 3 g
-  vanilka: f("Vanilkový extrakt", "pantry", [288, 0.1, 12.7, 12.7, 0.1, 0, 0, 0.02], { lyz: 13, lyzk: 4.3, pack: { ml: 50 }, al: [] }), // fdc 173471
+  vanilka: f("Vanilkový extrakt", "pantry", [288, 0.1, 12.7, 12.7, 0.1, 0, 0, 0.02], { g: 3, lyz: 13, lyzk: 4.3, pack: { ml: 50 }, al: [] }), // fdc 173471
   bocik: f("Bravčový bôčik", "meat_fish", [518, 9.3, 0, 0, 53, 19.3, 0, 0.08], { loose: true, al: [] }), // fdc 167812
   petrzlenova_vnat: f("Petržlenová vňať", "produce", [36, 3, 6.3, 0.8, 0.8, 0.1, 3.3, 0.14], { lyz: 4, lyzk: 1.3, pack: { g: 30 }, al: [] }), // fdc 170416
   kapia: f("Sterilizovaná kápia", "pantry", [18, 0.8, 3.9, 0, 0.3, 0, 1.2, 3.42], { lyz: 15, lyzk: 5, pack: { g: 300 }, al: [], check: true }), // fdc 168546
@@ -164,7 +164,7 @@ Object.assign(FOODS, {
   pernik: f("Perník (na strúhanie)", "bakery", [356, 5.5, 72, 38, 5.5, 1.5, 2, 0.6], { lyz: 7, pack: { g: 200 }, al: ["lepok", "vajcia", "mlieko"], check: true }), // fdc 174971 (gingerbread)
   rozok: f("Rožok", "bakery", [310, 10.9, 52, 5.5, 6.5, 1.4, 2, 1.17], { g: 40, pack: { ks: 1 }, al: ["lepok"], check: true }), // fdc 172793
   korenie_mlete_maso: f("Korenie na mleté mäso", "pantry", [282, 14.1, 54, 10.3, 12.9, 2.1, 34.9, 0.17], { lyz: 7, lyzk: 2.5, pack: { g: 30 }, al: [], check: true }), // zmes, hodnoty ako paprika (fdc 171329)
-  listkove_cesto: f("Lístkové cesto", "dairy_eggs", [551, 7.3, 45.1, 0.7, 38.1, 9.6, 1.5, 0.62], { pack: { g: 500 }, al: ["lepok"], check: true }), // fdc 172790
+  listkove_cesto: f("Lístkové cesto", "dairy_eggs", [551, 7.3, 45.1, 0.7, 38.1, 9.6, 1.5, 0.62], { g: 275, pack: { g: 500 }, al: ["lepok"], check: true }), // fdc 172790
   hrozienka: f("Hrozienka", "pantry", [299, 3.3, 79.3, 65.2, 0.2, 0.1, 4.5, 0.07], { lyz: 10, lyzk: 3.5, pack: { g: 100 }, al: ["siricitany"], check: true }), // fdc 168165
   skoricovy_cukor: f("Škoricový cukor", "pantry", [387, 0, 100, 99.8, 0, 0, 0, 0], { g: 20, lyz: 12, lyzk: 4, pack: { g: 20 }, al: [] }), // ako cukor; 1 balenie 20 g
   marhule: f("Marhule", "produce", [48, 1.4, 11.1, 9.2, 0.4, 0, 2, 0], { g: 40, loose: true, al: [] }), // fdc 171697
@@ -176,7 +176,7 @@ Object.assign(FOODS, {
   bobkovy_list: f("Bobkový list", "pantry", [313, 7.6, 75, 0, 8.4, 2.3, 26.3, 0.06], { g: 0.2, pack: { g: 10 }, al: [] }), // fdc 170917
   nove_korenie: f("Nové korenie", "pantry", [263, 6.1, 72.1, 0, 8.7, 2.5, 21.6, 0.19], { g: 0.1, lyzk: 2, pack: { g: 20 }, al: [] }), // fdc 171315
   korenie_cele: f("Čierne korenie celé", "pantry", [251, 10.4, 64, 0.6, 3.3, 1.4, 25.3, 0.05], { g: 0.06, lyzk: 3, pack: { g: 30 }, al: [] }), // ako mleté
-  skorica: f("Škorica mletá", "pantry", [247, 4, 80.6, 2.2, 1.2, 0.3, 53.1, 0.03], { lyz: 8, lyzk: 2.6, pack: { g: 20 }, al: [] }), // fdc 171320
+  skorica: f("Škorica mletá", "pantry", [247, 4, 80.6, 2.2, 1.2, 0.3, 53.1, 0.03], { g: 3, lyz: 8, lyzk: 2.6, pack: { g: 20 }, al: [] }), // fdc 171320
   rimska_rasca: f("Rímska rasca (kmín)", "pantry", [375, 17.8, 44.2, 2.2, 22.3, 1.5, 10.5, 0.42], { lyz: 6, lyzk: 2, pack: { g: 30 }, al: [] }), // fdc 170923
   chilli: f("Chilli mleté", "pantry", [318, 12, 56.6, 10.3, 17.3, 3.3, 27.2, 0.07], { lyz: 5.4, lyzk: 1.8, pack: { g: 30 }, al: [] }), // fdc 170932
   udene: f("Údené bravčové mäso", "meat_fish", [269, 16.5, 0, 0, 22, 7.9, 0, 3.12], { loose: true, al: [] }), // fdc 168288
@@ -212,7 +212,7 @@ Object.assign(FOODS, {
   stuzovac: f("Stužovač šľahačky", "pantry", [380, 0, 95, 30, 0, 0, 0, 0.5], { pack: { g: 10 }, al: [], check: true }),
   vanilkova_omacka: f("Vanilková omáčka", "dairy_eggs", [110, 3, 18, 15, 3, 2, 0, 0.15], { pack: { ml: 500 }, al: ["mlieko"], check: true }),
   karamelova_omacka: f("Karamelová omáčka", "pantry", [400, 2, 70, 60, 12, 8, 0, 0.6], { lyz: 20, pack: { g: 250 }, al: ["mlieko"], check: true }),
-  ovocie: f("Ovocie", "produce", [50, 0.8, 12, 9, 0.3, 0, 2, 0], { loose: true, al: [] }),
+  ovocie: f("Ovocie", "produce", [50, 0.8, 12, 9, 0.3, 0, 2, 0], { g: 150, pack: { g: 400 }, loose: true, al: [] }),
   jahody: f("Jahody", "produce", [32, 0.7, 7.7, 4.9, 0.3, 0, 2, 0], { g: 15, pack: { g: 250 }, al: [] }),
   maliny: f("Maliny", "produce", [52, 1.2, 11.9, 4.4, 0.7, 0, 6.5, 0], { pack: { g: 125 }, al: [] }),
   ostruziny: f("Ostružiny", "produce", [43, 1.4, 9.6, 4.9, 0.5, 0, 5.3, 0], { pack: { g: 125 }, al: [] }),
@@ -233,7 +233,7 @@ Object.assign(FOODS, {
   rebarbora: f("Rebarbora", "produce", [21, 0.9, 4.5, 1.1, 0.2, 0.1, 1.8, 0.01], { loose: true, al: [] }),
   tekvicove_pyre: f("Tekvicové pyré", "produce", [34, 1.1, 8.1, 3.3, 0.3, 0.1, 2.9, 0.01], { al: [] }),
   gastanove_pyre: f("Gaštanové pyré (sladené)", "pantry", [240, 1.5, 55, 40, 1, 0.2, 4, 0.05], { pack: { g: 435 }, al: [], check: true }),
-  pomarancova_kora: f("Pomarančová kôra", "produce", [97, 1.5, 25, 0, 0.2, 0, 10.6, 0.01], { lyz: 6, lyzk: 2, al: [] }),
+  pomarancova_kora: f("Pomarančová kôra", "produce", [97, 1.5, 25, 0, 0.2, 0, 10.6, 0.01], { g: 6, lyz: 6, lyzk: 2, al: [] }),
   kandizovana_kora: f("Kandizovaná kôra", "pantry", [322, 0.3, 82, 80, 0.1, 0, 1.6, 0.2], { lyz: 12, lyzk: 4, pack: { g: 100 }, al: ["siricitany"], check: true }),
   zazvor: f("Zázvor čerstvý", "produce", [80, 1.8, 17.8, 1.7, 0.8, 0.2, 2, 0.03], { lyzk: 2, al: [] }),
   zazvor_kandizovany: f("Kandizovaný zázvor", "pantry", [350, 0.1, 90, 70, 0.2, 0, 1, 0.02], { lyzk: 4, pack: { g: 100 }, al: [], check: true }),
@@ -243,18 +243,18 @@ Object.assign(FOODS, {
   jedle_kvety: f("Jedlé kvety", "produce", [20, 1, 4, 1, 0, 0, 1, 0], { al: [], check: true }),
   skrob: f("Kukuričný / zemiakový škrob", "pantry", [381, 0.3, 91, 0, 0.1, 0, 0.9, 0.02], { lyz: 10, lyzk: 3, pack: { g: 200 }, al: [] }),
   puding: f("Vanilkový pudingový prášok", "pantry", [350, 0.3, 86, 1, 0.1, 0, 0, 0.3], { lyz: 10, lyzk: 3, pack: { g: 37 }, al: [], check: true }),
-  zelatina: f("Želatína", "pantry", [335, 85.6, 0, 0, 0.1, 0, 0, 0.5], { lyz: 10, lyzk: 3, pack: { g: 20 }, al: [] }),
+  zelatina: f("Želatína", "pantry", [335, 85.6, 0, 0, 0.1, 0, 0, 0.5], { g: 2, lyz: 10, lyzk: 3, pack: { g: 20 }, al: [] }),
   zelatina_platky: f("Plátková želatína", "pantry", [335, 85.6, 0, 0, 0.1, 0, 0, 0.5], { g: 2, al: [] }),
   tortove_zele: f("Tortové želé", "pantry", [380, 0, 94, 70, 0, 0, 0, 0.3], { pack: { g: 10 }, al: [], check: true }),
   kokos: f("Strúhaný kokos", "pantry", [660, 6.9, 23.7, 7.4, 64.5, 57, 16.3, 0.09], { lyz: 6, lyzk: 2, dens: 0.35, pack: { g: 100 }, al: [] }),
   kokosovy_olej: f("Kokosový olej", "pantry", [892, 0, 0, 0, 99, 82, 0, 0], { lyz: 13, lyzk: 4.5, pack: { g: 400 }, al: [] }),
   piskoty: f("Cukrárske piškóty", "pantry", [386, 8.5, 79, 40, 3.5, 1.2, 1, 0.3], { g: 6, pack: { g: 120 }, al: ["lepok", "vajcia"], check: true }),
-  oblatky: f("Oblátky", "pantry", [480, 6, 65, 30, 22, 12, 1.5, 0.3], { pack: { g: 175 }, al: ["lepok", "mlieko", "soja"], check: true }),
+  oblatky: f("Oblátky", "pantry", [480, 6, 65, 30, 22, 12, 1.5, 0.3], { g: 20, pack: { g: 175 }, al: ["lepok", "mlieko", "soja"], check: true }),
   linecke_susienky: f("Linecké sušienky", "pantry", [500, 6, 62, 25, 25, 15, 2, 0.3], { g: 10, al: ["lepok", "mlieko"], check: true }),
   lotus_natierka: f("Nátierka Lotus", "pantry", [584, 2.7, 57, 37, 38, 9, 1, 0.6], { lyz: 18, pack: { g: 400 }, al: ["lepok", "soja"], check: true }),
   toastovy_chlieb: f("Toastový chlieb", "bakery", [265, 9, 49, 5, 3.2, 0.7, 2.7, 1.2], { g: 25, pack: { g: 500 }, al: ["lepok"], check: true }),
   instantna_kava: f("Instantná káva", "pantry", [353, 12.2, 75.4, 0, 0.5, 0.2, 0, 0.09], { lyz: 5, lyzk: 2, pack: { g: 100 }, al: [] }),
-  kava: f("Káva (espresso)", "pantry", [9, 0.1, 1.7, 0, 0.2, 0.1, 0, 0.04], { al: [] }),
+  kava: f("Káva (espresso)", "pantry", [9, 0.1, 1.7, 0, 0.2, 0.1, 0, 0.04], { g: 30, al: [] }),
   matcha: f("Matcha", "pantry", [324, 30, 39, 0, 5, 1, 38, 0.01], { lyz: 6, lyzk: 2, pack: { g: 30 }, al: [] }),
   mak: f("Mak", "pantry", [525, 18, 28, 3, 41.6, 4.5, 19.5, 0.07], { lyz: 9, lyzk: 3, pack: { g: 200 }, al: [] }),
   ovsene_vlocky: f("Ovsené vločky", "pantry", [379, 13.2, 67.7, 1, 6.5, 1.1, 10.1, 0.01], { lyz: 8, lyzk: 3, dens: 0.4, pack: { g: 500 }, al: ["lepok"] }),
@@ -278,8 +278,8 @@ Object.assign(FOODS, {
   sirup: f("Ovocný sirup", "pantry", [270, 0, 68, 65, 0, 0, 0, 0.02], { lyz: 20, lyzk: 7, dens: 1.3, pack: { ml: 500 }, al: [], check: true }),
   melasa: f("Melasa", "pantry", [290, 0, 74.7, 74.7, 0.1, 0, 0, 0.1], { lyz: 20, lyzk: 7, dens: 1.4, al: [] }),
   karamelky: f("Karamelky", "pantry", [382, 4.6, 77, 65, 8.1, 6, 0, 0.6], { g: 8, al: ["mlieko"], check: true }),
-  fondan: f("Fondán", "pantry", [380, 0, 95, 90, 0, 0, 0, 0], { pack: { g: 250 }, al: [], check: true }),
-  cukrove_zdobenie: f("Cukrové zdobenie", "pantry", [390, 0, 98, 90, 0.5, 0.3, 0, 0], { lyzk: 4, al: [], check: true }),
+  fondan: f("Fondán", "pantry", [380, 0, 95, 90, 0, 0, 0, 0], { g: 250, pack: { g: 250 }, al: [], check: true }),
+  cukrove_zdobenie: f("Cukrové zdobenie", "pantry", [390, 0, 98, 90, 0.5, 0.3, 0, 0], { pack: { g: 40 }, lyzk: 4, al: [], check: true }),
   farbivo: f("Potravinárske farbivo", "pantry", [0, 0, 0, 0, 0, 0, 0, 0], { lyzk: 5, al: [], check: true }),
   aroma: f("Aróma (rumová, punčová)", "pantry", [0, 0, 0, 0, 0, 0, 0, 0], { lyzk: 5, al: [], check: true }),
   mandlovy_extrakt: f("Mandľový extrakt", "pantry", [0, 0, 0, 0, 0, 0, 0, 0], { lyzk: 5, al: ["orechy"], check: true }),

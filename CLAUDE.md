@@ -40,6 +40,10 @@ Ak nie, povedz to otvorene s dôvodom a navrhni lepšiu cestu. Rovnako priznaj s
 - **Nič vymyslené (pokyn majiteľa 21. 11.):** suroviny, postup, tipy, čas, náročnosť a ďalšie údaje len tak, ako sú
   na stránke. Žiadne vlastné rady, odhady času práce ani náročnosti. Čas a náročnosť zo stránky sa ukladajú do
   `verification.page` ({time: „< 90 min“ | „60 min“, difficulty: 1–3}); keď ich stránka neuvádza, appka ich neukáže.
+- Riadky surovín presne ako na stránke: žiadne prepočty jednotiek („2 kelímky“ ostane, nie „500 ml“; hrnček ostane hrnček),
+  žiadne delenie či spájanie riadkov a vlastné skupiny, žiadne suroviny navyše (voda či olej len z postupu). Kontrola
+  `tools/kniha/linka/overit.py` musí prejsť; postup v appke zvýrazní suroviny a množstvá sám (nič sa nepíše do textu).
+- Každá potravina v `foods.ts` použitá v recepte musí mať `al` (alergény), inak ju appka ukáže ako neznámu.
 - Fotky len zo stránky pôvodného receptu. Lyžice podľa originálu: skratky PL/ČL celým slovom, slová lžíce/lžička
   ako „lyžica/lyžička“. Podrobnosti v `docs/STAV-PROJEKTU.md`.
 
