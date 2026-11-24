@@ -259,6 +259,8 @@ Object.assign(FOODS, {
   krupica: f("Detská krupica", "pantry", [360, 12.7, 72.8, 0.4, 1.1, 0.2, 3.9, 0], { lyz: 10, lyzk: 3, pack: { g: 500 }, al: ["lepok"] }),
   muka_celozrnna: f("Celozrnná múka", "pantry", [340, 13.2, 72, 0.4, 2.5, 0.4, 10.7, 0.01], { lyz: 10, lyzk: 3, pack: { g: 1000 }, al: ["lepok"] }),
   muka_spaldova: f("Špaldová múka", "pantry", [338, 14.6, 70, 6.8, 2.4, 0.4, 10.7, 0.02], { lyz: 10, lyzk: 3, pack: { g: 1000 }, al: ["lepok"] }),
+  lieskove_oriesky: f("Lieskové oriešky", "pantry", [628, 15, 16.7, 4.3, 60.8, 4.5, 9.7, 0], { lyz: 8, lyzk: 3, pack: { g: 100 }, al: ["orechy"] }), // fdc 170581
+  cokoladovy_topping: f("Čokoládový topping", "pantry", [279, 2.2, 63, 52, 1.1, 0.5, 2.8, 0.1], { lyz: 20, lyzk: 7, pack: { g: 200 }, al: [], check: true }), // fdc 168827 (čokoládový sirup)
   mandle: f("Mandle", "pantry", [579, 21.2, 21.6, 4.4, 49.9, 3.8, 12.5, 0], { lyz: 8, lyzk: 3, pack: { g: 100 }, al: ["orechy"] }),
   pistacie: f("Pistácie", "pantry", [560, 20.2, 27.2, 7.7, 45.3, 5.9, 10.6, 0.01], { lyz: 9, lyzk: 3, pack: { g: 100 }, al: ["orechy"] }),
   pistaciova_pasta: f("Pistáciová pasta", "pantry", [600, 20, 20, 7, 50, 6, 10, 0.01], { lyz: 16, pack: { g: 200 }, al: ["orechy"], check: true }),

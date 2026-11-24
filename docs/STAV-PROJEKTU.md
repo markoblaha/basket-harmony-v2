@@ -1023,6 +1023,17 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Pilot: 20 dezertov (bublanina, Sacherova torta, krémeš, venčeky, vanilkové rožky, buchty, palacinky, kokosky,
     ovocné knedle, žemľovka, išlerské tortičky, tiramisu, indiánky, šúľance s makom, bratislavské rožky, tvarohové
     koláče, rakvičky, marokánky, tvarohové knedle s jahodami, medové rezy). Nové potraviny: veka, perník, kakaové maslo, višne.
+    **Dávka 2 a kontrola Apetitu (24. 11.):** Apetit zverejňuje aj recepty od používateľov (autor prezývka/e-mail) a
+    fotky z fotobánk – vymazaných ďalších 25 receptov (22 od používateľov, 3 s fotkou z Unsplash/Pixabay). `linka.py`
+    to teraz kontroluje sama (kredit fotky pod dátumom, „Autor:“, „ilustrační foto“). Pridaných 16 klasík (jogurtový
+    koláč s jablkami, hrnčeková buchta, kefírová buchta, linecký koláč, snehové pusinky, panna cotta, crème brûlée,
+    rezance s makom, cisársky trhanec, ťahaná štrúdľa, orechová torta, veľkonočný baránok, rebarborový koláč, tvarohový
+    dezert, trená bábovka, jablká v župane). Nebrali sa recepty na hotové zmesi z vrecka (Krtkova torta, ryžový nákyp
+    Dr. Oetker). V profesionálnych zdrojoch sa nenašli: Pischinger, grilážová torta, Esterházy (stránka zrušená).
+    Tipy a upozornenia zo stránky: `TIP:` → políčko „Tip“, `POZOR:` → „Pozor“ (viac riadkov sa spojí). Ručný výber
+    fotiek `fotky: 2,3` (keď titulná fotka zo stránky neukazuje samotné jedlo – napr. pusinky na torte).
+    Pozor pri importe: kľúč receptu nesmie kolidovať s existujúcim (velkonocny_baranok prepísal mazanec – obnovený
+    ako `tvarohovy_mazanec`). Stav: 152 dezertov.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

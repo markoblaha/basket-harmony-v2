@@ -1,0 +1,191 @@
+=== orechova_torta
+nazov: Orechová torta
+pod: torty
+vytazok: asi 12 porcií (forma Ø 24 cm) | porcie: 12 | scale: piece
+stranka: cas=55 min; narocnost=1
+zdroj: https://www.oetker.cz/receptare/r/orechovy-dort | Dr. Oetker | Dr. Oetker | |
+[suroviny]
+## Na cesto
+4 bielky | bielky | bielok | 4 | ks | Na cesto
+4 žĺtky | žĺtky | zltok | 4 | ks | Na cesto
+90 g cukru | cukor | cukor | 90 | g | Na cesto
+60 g polohrubej múky | polohrubá múka | muka_polohruba | 60 | g | Na cesto
+0,5 balíčka prášku do pečiva s vínnym kameňom Dr. Oetker | prášok do pečiva | prasok | 0.5 | pack | Na cesto
+2 zarovnané polievkové lyžice preosiateho holandského kakaa Dr. Oetker | holandské kakao | kakao | 2 | lyzica | Na cesto
+## Na plnku
+1 balíček Zlatého klasu bez lepku Dr. Oetker | Zlatý klas (pudingový prášok) | puding | 1 | pack | Na plnku
+300 ml polotučného mlieka | polotučné mlieko | mlieko | 300 | ml | Na plnku
+30 g cukru | cukor | cukor | 30 | g | Na plnku
+1 žĺtok | žĺtok | zltok | 1 | ks | Na plnku
+50 g pražených mletých lieskových orieškov | mleté lieskové oriešky | lieskove_oriesky | 50 | g | Na plnku
+150 g zmäknutého masla | maslo | maslo | 150 | g | Na plnku
+## Na ozdobenie
+1 balíček Zmesi na šľahanie Dr. Oetker | šľahačka v prášku | slahacka_prasok | 1 | pack | Na ozdobenie
+150 ml polotučného mlieka | polotučné mlieko | mlieko | 150 | ml | Na ozdobenie
+20 g celých pražených lieskových orieškov | lieskové oriešky | lieskove_oriesky | 20 | g | Na ozdobenie
+50 g orieškov v čokoláde | oriešky v čokoláde | lieskove_oriesky | 50 | g | Na ozdobenie
+[postup]
+### Príprava cesta a pečenie
+[Na cesto] Na prípravu cesta v mise vyšľaháme z bielkov tuhý sneh. V inej mise vyšľaháme žĺtky s cukrom elektrickým ručným šľahačom nastaveným na najvyšší stupeň do peny. Do žĺtkovej zmesi striedavo metličkou vmiešavame múku zmiešanú s práškom do pečiva a sneh a vymiešame dohladka. Cesto nanesieme do vymazanej a múkou vysypanej formy a uhladíme. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 35 minút. Elektrická rúra: 170 °C, horúcovzdušná rúra: 150 °C.
+Korpus necháme vychladnúť.
+### Príprava plnky
+[Na plnku] Na prípravu plnky dáme variť 200 ml mlieka. Medzitým zmiešame 100 ml mlieka, žĺtok a cukor so Zlatým klasom. Do vriaceho mlieka vlejeme pripravenú zmes, ktorú za stáleho miešania varíme asi 1 minútu. Odstavíme, pridáme oriešky a za občasného miešania necháme vychladnúť. Potom do Zlatého klasu zašľaháme maslo.
+Korpus raz pozdĺžne prerežeme. Spodnú časť potrieme polovicou plnky a zakryjeme vrchným dielom. Zvyškom plnky potrieme povrch torty.
+### Dozdobenie
+[Na ozdobenie] Na ozdobenie vyšľaháme šľahačku s mliekom podľa návodu na obale. Šľahačkou potrieme boky a povrch torty. Dozdobíme lieskovými orieškami a orieškami v čokoláde.
+TIP: Na torte môžeme vytvoriť karamelovú pokrývku, keď ju posypeme karamelovým trstinovým cukrom.
+
+=== velkonocny_baranok
+nazov: Veľkonočný baránok
+pod: kolace_rezy
+vytazok: 1 baránok | porcie: 1 | scale: whole
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/velikonocni-beranek | Apetit | Redakcia Apetit (Apetit 2005/4) | 4.4 | 318
+[suroviny]
+300 g polohrubej pšeničnej múky + na vysypanie formy | polohrubá múka | muka_polohruba | 300 | g
+2 celé vajcia | vajcia | vajce | 2 | ks
+5 vajec, bielky oddelené od žĺtkov | vajcia | vajce | 5 | ks
+250 g kryštálového cukru | kryštálový cukor | cukor | 250 | g
+1 balíček vanilkového cukru | vanilkový cukor | cukor_vanil | 1 | pack
+citrónová kôra a šťava z 1/2 citróna | citrón | citron | 0.5 | ks
+2 hrozienka | hrozienka | hrozienka | 2 | ks
+maslo na vymazanie formy | maslo | maslo | 0 |
+hrubá pšeničná múka na vysypanie formy | hrubá múka | muka_hruba | 0 |
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 |
+čokoládová poleva (nemusí byť) | čokoládová poleva | cokolada_horka | 0 |
+[postup]
+Rúru predhrejte na 200 °C, horúcovzdušnú na 180 °C. Formu na baránka dôkladne vymažte zmäknutým maslom a vysypte hrubou múkou.
+Dve celé vajcia a 5 žĺtkov vyšľahajte v mise s oboma cukrami do peny. Pridajte citrónovú šťavu aj kôru a preosiatu polohrubú múku.
+V inej nádobe vyšľahajte zo zvyšných 5 bielkov pevný sneh (keď nadvihnete metlu, špičky snehu sa neohýbajú).
+Sneh zľahka vmiešajte do cesta.
+Cesto vlejte do „tvárovej“ polovice formy, priklopte a vložte do rúry.
+TIP: Nech už zvolíte akékoľvek cesto, plňte „tvárovú“ polovicu formy, a to asi 4 milimetre pod okraj, pretože pečením cesto vybehne.
+POZOR: Formy majú rôzny objem – recept preto možno budete musieť prispôsobiť tej svojej. Ak nemáte odmerku, zistíte objem pomocou „štandardného“ hrnčeka na čaj (vrchovatý má 250 ml) alebo pollitrovej fľaše.
+Pečte 35–45 minút, kým nie je baránok krásne zlatý. Špajľou vyskúšajte, či je baránok dobre prepečený. Špajľa by po vytiahnutí mala byť čistá a suchá.
+Formu vyberte z rúry a na 1–2 hodiny ju zabaľte do vlhkej utierky, kým úplne nevychladne.
+Opatrne baránka vyklopte, posaďte na servírovací tanier a poprášte práškovým cukrom. Na mieste očí urobte napríklad koncom varešky malé jamky a vložte do nich hrozienka. Baránka môžete namiesto cukrovania poliať čokoládovou polevou (pripravíte ju podľa návodu na obale). Nakoniec ozdobte baránka mašľou.
+TIP: Z hladkej múky bude baránok nadýchanejší, z polohrubej pevnejší.
+
+=== rebarborovy_kolac
+nazov: Rebarborový koláč
+pod: kolace_rezy
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=70 min; narocnost=1
+zdroj: https://www.oetker.cz/receptare/r/rebarborovy-kolac | Dr. Oetker | Dr. Oetker | |
+[suroviny]
+## Na cesto
+200 g hladkej múky | hladká múka | muka | 200 | g | Na cesto
+100 g cukru | cukor | cukor | 100 | g | Na cesto
+štipka soli | soľ | sol | 1 | stipka | Na cesto
+100 g zmäknutého masla | maslo | maslo | 100 | g | Na cesto
+1 vajce | vajce | vajce | 1 | ks | Na cesto
+## Na plnku
+450 g očistenej rebarbory | rebarbora | rebarbora | 450 | g | Na plnku
+1 balíček trstinového cukru s rumovou príchuťou Dr. Oetker | trstinový cukor s rumovou príchuťou | cukor | 1 | pack | Na plnku
+1 polievková lyžica najemno nastrúhaného čerstvého zázvoru | čerstvý zázvor | zazvor | 1 | lyzica | Na plnku
+250 g bieleho polotučného jogurtu | biely jogurt | jogurt_biely | 250 | g | Na plnku
+3 vajcia | vajcia | vajce | 3 | ks | Na plnku
+70 g medu | med | med | 70 | g | Na plnku
+1 zarovnaná polievková lyžica škrobu Solamyl bez lepku Dr. Oetker | škrob (Solamyl) | skrob | 1 | lyzica | Na plnku
+1 čajová lyžička vanilkovej pasty Dr. Oetker | vanilková pasta | vanilka | 1 | lyzicka | Na plnku
+[postup]
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise zmiešame múku s cukrom a soľou. Pridáme maslo a vajce a ručne vypracujeme dohladka. Cesto na pomúčenej pracovnej ploche vyvaľkáme na plát 23 × 33 cm, nanesieme ho na vymazaný a múkou vysypaný plech a pritlačíme ho na dno a okraje plechu.
+### Príprava plnky a pečenie
+[Na plnku] Na prípravu plnky rebarboru nakrájame na malé kúsky a vložíme ju do misy. Pridáme trstinový cukor a nastrúhaný zázvor a premiešame. Rebarboru rovnomerne rozložíme na cesto. V mise zmiešame biely jogurt s vajcami, medom, škrobom a vanilkovou pastou a metličkou vymiešame dohladka. Zmes rovnomerne nalejeme na rebarboru. Vložíme do predhriatej rúry a pečieme. Doba pečenia: 30 minút. Elektrická rúra: 180 °C, horúcovzdušná rúra: 160 °C.
+Koláč necháme vychladnúť.
+
+=== tvarohovy_dezert
+nazov: Vanilkový tvarohový dezert s ovocím
+pod: dezerty
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://www.oetker.cz/receptare/r/vanilkovy-tvarohovy-dezert | Dr. Oetker | Dr. Oetker | |
+[suroviny]
+## Na krém
+1 balíček vanilkového pudingu Dr. Oetker | vanilkový puding | puding | 1 | pack | Na krém
+500 ml polotučného mlieka | polotučné mlieko | mlieko | 500 | ml | Na krém
+4 polievkové lyžice cukru | cukor | cukor | 4 | lyzica | Na krém
+250 g polotučného mäkkého tvarohu | mäkký tvaroh | tvaroh | 250 | g | Na krém
+1 čajová lyžička vanilkovej pasty Dr. Oetker | vanilková pasta | vanilka | 1 | lyzicka | Na krém
+## Na ozdobenie
+10–15 okrúhlych detských piškót | detské piškóty | piskoty | 12 | ks | Na ozdobenie
+250 g bobuľového ovocia (maliny, jahody, ríbezle) | bobuľové ovocie | ovocie | 250 | g | Na ozdobenie
+1 balenie čokoládového toppingu Dr. Oetker | čokoládový topping | cokoladovy_topping | 1 | pack | Na ozdobenie
+[postup]
+### Príprava pudingu
+[Na krém] Puding pripravíme s mliekom a cukrom podľa návodu na obale.
+Prikryjeme potravinovou fóliou a necháme puding vychladnúť.
+### Vyšľahanie krému
+[Na krém] Po vychladnutí pridáme tvaroh a vanilkovú pastu a elektrickým ručným šľahačom na najnižšom stupni vyšľaháme na hladký krém.
+### Plnenie do pohárov a dozdobenie
+[Na ozdobenie] Naplníme do pohárov s ovocím, piškótami a čokoládovým toppingom.
+
+=== trena_babovka
+nazov: Trená orechová bábovka
+pod: kolace_rezy
+vytazok: 1 bábovka (forma 2,3 l) | porcie: 1 | scale: whole
+stranka:
+zdroj: https://vikendovepeceni.cz/2025/03/trena-orechova-babovka/ | Víkendové pečení | Míša Landová (cukrárka) | |
+[suroviny]
+4 vajcia „M“ | vajcia | vajce | 4 | ks
+140 g práškového cukru | práškový cukor | cukor_mly | 140 | g
+50 g kryštálového cukru | kryštálový cukor | cukor | 50 | g
+100 g mletých vlašských orechov alebo mandlí | mleté vlašské orechy | orechy | 100 | g
+200 g hladkej múky | hladká múka | muka | 200 | g
+12 g prášku do pečiva | prášok do pečiva | prasok | 12 | g
+140 g masla | maslo | maslo | 140 | g
+120 g mlieka | mlieko | mlieko | 120 | g
+2 lyžice rumu | rum | rum | 2 | lyzica
+[postup]
+Zľahka nahriate maslo vymiešame s práškovým cukrom do peny, potom postupne pridáme žĺtky. Vmiešame mleté orechy a následne striedavo múku s práškom do pečiva a mlieko zmiešané s rumom. Nakoniec stierkou opatrne pridáme sneh vyšľahaný z bielkov a kryštálového cukru.
+TIP: Tipy na trenú bábovku: maslo si vopred zľahka nahrejte (dávam ho v miske na pár minút do rúry); maslo s cukrom vymiešajte do nadýchaného krému – aj v kuchynskom robote to pár minút trvá, používam plochú/miešaciu metlu; vajcia vyberte s predstihom z chladničky alebo ich na chvíľku ponorte do teplej vody; žĺtky pridávajte po jednom a vždy nechajte zapracovať, kým pridáte ďalší; mlieko si trochu zohrejte, aby bolo vlažné; sneh šľahajte pomaly a potom už len stierkou opatrne vmiešajte do cesta.
+Cesto nalejeme do vymastenej bábovkovej formy a pečieme pomaly v rúre vyhriatej na 165 stupňov (horný/dolný ohrev) asi 45–50 minút. Necháme krátko (asi desať minút) vychladnúť vo forme, potom opatrne vyklopíme na chladiacu mriežku. Po vychladnutí pocukrujeme alebo zdobíme podľa vlastnej fantázie, napríklad čokoládovou polevou.
+TIP: Na vymazanie sa mi najviac osvedčil separačný olej, ktorým stačí formu vystriekať a netreba ju už vysypávať. Liatinová forma dobre vedie teplo, bábovka sa rovnomerne prepečie a bude mať chrumkavý povrch. Bábovku pečieme pomaly pri nižšej teplote, ideálne len na horný a dolný ohrev.
+
+=== jablka_v_zupane
+nazov: Jablká v župane s vanilkovým krémom
+pod: dezerty
+vytazok: asi 4 porcie | porcie: 4 | scale: free
+stranka: cas=205 min; narocnost=2
+zdroj: https://www.oetker.cz/receptare/r/jablka-v-zupanu | Dr. Oetker | Dr. Oetker | 4.0 | 1
+[suroviny]
+## Na tukové cesto
+75 g hladkej múky | hladká múka | muka | 75 | g | Na tukové cesto
+250 g zmäknutého masla alebo margarínu | maslo | maslo | 250 | g | Na tukové cesto
+## Na vodové cesto
+200 g hladkej múky | hladká múka | muka | 200 | g | Na vodové cesto
+50 g hrubej múky | hrubá múka | muka_hruba | 50 | g | Na vodové cesto
+štipka soli | soľ | sol | 1 | stipka | Na vodové cesto
+1 žĺtok | žĺtok | zltok | 1 | ks | Na vodové cesto
+125 ml vody | voda | voda | 125 | ml | Na vodové cesto
+1 polievková lyžica octu | ocot | ocot | 1 | lyzica | Na vodové cesto
+## Na plnku a potretie
+50 g masla | maslo | maslo | 50 | g | Na plnku a potretie
+50 g vlašských orechov | vlašské orechy | orechy | 50 | g | Na plnku a potretie
+100 g hrozienok | hrozienka | hrozienka | 100 | g | Na plnku a potretie
+1 balíček škoricového cukru Dr. Oetker | škoricový cukor | skoricovy_cukor | 1 | pack | Na plnku a potretie
+1 balíček trstinového cukru s rumovou príchuťou Dr. Oetker | trstinový cukor s rumovou príchuťou | cukor | 1 | pack | Na plnku a potretie
+4 stredne veľké jablká | jablká | jablko | 4 | ks | Na plnku a potretie
+1 vajce | vajce | vajce | 1 | ks | Na plnku a potretie
+## Na krém
+1 balíček vanilkového pudingu Dr. Oetker | vanilkový puding | puding | 1 | pack | Na krém
+2 polievkové lyžice cukru | cukor | cukor | 2 | lyzica | Na krém
+600 ml polotučného mlieka | polotučné mlieko | mlieko | 600 | ml | Na krém
+1 polievková lyžica rumu | rum | rum | 1 | lyzica | Na krém
+1 čajová lyžička vanilkovej pasty Dr. Oetker | vanilková pasta | vanilka | 1 | lyzicka | Na krém
+[postup]
+### Príprava tukového cesta
+[Na tukové cesto] Na prípravu tukového cesta zmiešame na pomúčenej pracovnej ploche múku s nakrájaným maslom alebo margarínom. Ručne vypracujeme dohladka a z cesta vytvarujeme tehličku. Cesto necháme stuhnúť v chlade.
+### Príprava vodového cesta
+[Na vodové cesto] Na prípravu vodového cesta zmiešame na pomúčenej pracovnej ploche obe múky so soľou. Pridáme žĺtok, vodu, ocot a ručne vypracujeme dohladka. (Ak je cesto riedke, prisypeme múku.) Cesto necháme asi 1 hodinu odpočívať.
+### Spojenie ciest
+Vodové cesto pomocou valčeka vyvaľkáme do štvorca s hrúbkou asi 1 cm. Do stredu štvorca položíme tehličku z tukového cesta a cez ňu preložíme konce vyvaľkaného vodového cesta.
+POZOR: Je dôležité cesto vaľkať všetkými smermi. Keby sme ho vaľkali jedným smerom, cesto by sa pri pečení zmršťovalo.
+Cesto vyvaľkáme na obdĺžnik asi 40 × 60 cm, následne ho opäť zložíme 3× cez seba, trochu valčekom stlačíme a necháme asi 15 minút odpočinúť. Postup 3–4× opakujeme, aby sa cesto pekne „lístkovalo“.
+### Príprava plnky
+[Na plnku a potretie] Na prípravu plnky na panvici rozpustíme maslo. Pridáme orechy, hrozienka, škoricový a trstinový cukor a opražíme do zlatistej farby. Odstavíme a necháme vychladnúť. Jablká olúpeme a opatrne zbavíme jadrovníkov, aby jablká zostali vcelku.
+### Pečenie
+[Na plnku a potretie] Cesto na pomúčenej pracovnej ploche vyvaľkáme na plát 40 × 40 cm a rozdelíme na 4 štvorce (20 × 20 cm). Do stredu každého štvorca vložíme jablko a otvor po jadrovníkoch naplníme vychladnutou zmesou. Okraje štvorcov zdvihneme a hore stlačíme k sebe. Jablká v ceste prenesieme na plech vyložený papierom na pečenie a pomocou štetca alebo mašľovačky potrieme rozšľahaným vajcom. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 25 minút. Elektrická rúra: 220 °C, horúcovzdušná rúra: 200 °C.
+### Príprava krému
+[Na krém] Na prípravu krému uvaríme pudingový prášok s cukrom a mliekom. Redší puding odstavíme, dochutíme rumom a pastou. Krém podávame k jablkám.

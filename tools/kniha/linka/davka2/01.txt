@@ -1,0 +1,128 @@
+=== jogurtovy_kolac_jablka
+nazov: Jogurtový koláč s jablkami a drobenkou
+pod: kolace_rezy
+vytazok: 1 plech (25 × 38 cm) | porcie: 1 | scale: whole
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/jogurtovy-kolac-s-jablky-drobenkou | Apetit | Redakcia Apetit (Apetit 2013/5) | 4.2 | 92
+[suroviny]
+550 g hladkej pšeničnej múky | hladká múka | muka | 550 | g
+450 g kryštálového cukru (alebo menej, podľa chuti) | kryštálový cukor | cukor | 450 | g
+220 g trstinového cukru (tmavého) | tmavý trstinový cukor | cukor | 220 | g
+1 štipka soli | soľ | sol | 1 | stipka
+1 čajová lyžička škorice (mletej) | mletá škorica | skorica | 1 | lyzicka
+1/2 čajovej lyžičky nového korenia (mletého) | mleté nové korenie | nove_korenie | 0.5 | lyzicka
+500 g masla (+ na vymazanie plechu) | maslo | maslo | 500 | g
+3 vajcia | vajcia | vajce | 3 | ks
+1,5 čajovej lyžičky vanilkového extraktu | vanilkový extrakt | vanilka | 1.5 | lyzicka
+1/2 čajovej lyžičky jedlej sódy | jedlá sóda | soda | 0.5 | lyzicka
+250 g jogurtu gréckeho typu (dá sa nahradiť hustým smotanovým jogurtom, izbovej teploty) | grécky jogurt | jogurt_grecky | 250 | g
+1 kg jabĺk (olúpaných, nakrájaných na kocky) | jablká | jablko | 1000 | g
+práškový cukor (na poprášenie) | práškový cukor | cukor_mly | 0 |
+[postup]
+V kuchynskom robote zmiešajte 250 g múky, 2 lyžice kryštálového cukru, trstinový cukor, štipku soli a korenie. Pridajte 250 g studeného masla nakrájaného na kocky. Rozmixujte na drobenku a dajte bokom.
+Dajte mriežku do hornej tretiny rúry a predhrejte ju na 175 °C. Vymažte maslom plech 25 × 38 cm.
+V mise ručným elektrickým šľahačom 2 minúty šľahajte 250 g zmäknutého masla. Postupne prisýpajte zvyšný kryštálový cukor a šľahajte do peny asi 5 minút.
+Potom vysokou rýchlosťou zašľahajte vajcia jedno po druhom. Zašľahajte vanilkový extrakt, jedlú sódu a štipku soli.
+Nastavte pomalšie otáčky a po častiach vmiešajte 150 g múky. Potom pridajte polovicu jogurtu, pokračujte so zvyšnými 150 g múky a potom so zvyšným jogurtom.
+Rozotrite na pripravený plech. Polovicu drobenky premiešajte s jablkami a rovnomerne posypte cesto. Potom posypte zvyšnou drobenkou. Pečte asi 40 minút, kým špajľa zapichnutá do stredu nevyjde čistá.
+Nechajte vychladnúť, poprášte práškovým cukrom a krájajte na rezy.
+
+=== hrnkova_buchta
+nazov: Hrnčeková buchta s čučoriedkami a drobenkou
+pod: kolace_rezy
+vytazok: 1 plech (25 × 30 cm) | porcie: 1 | scale: whole
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/hrnkova-buchta-s-boruvkami-drobenkou | Apetit | Redakcia Apetit (Apetit 2018/11) | 4.1 | 363
+[suroviny]
+## Na drobenku
+5 polievkových lyžíc práškového cukru | práškový cukor | cukor_mly | 5 | lyzica | Na drobenku
+6 polievkových lyžíc hrubej pšeničnej múky | hrubá múka | muka_hruba | 6 | lyzica | Na drobenku
+3 polievkové lyžice rozpusteného masla | maslo | maslo | 3 | lyzica | Na drobenku
+## Na cesto
+3 vajcia | vajcia | vajce | 3 | ks | Na cesto
+1 hrnček kryštálového cukru | kryštálový cukor | cukor | 1 | hrncek | Na cesto
+1 hrnček smotany na šľahanie | smotana na šľahanie | smotana_sladka | 1 | hrncek | Na cesto
+2 hrnčeky polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 2 | hrncek | Na cesto
+1/2 balíčka prášku do pečiva | prášok do pečiva | prasok | 0.5 | pack | Na cesto
+## Na ovocie
+2 hrnčeky čučoriedok, mrazených a zľahka povolených | čučoriedky | cucoriedky | 2 | hrncek | Na ovocie
+[postup]
+Rúru predhrejte na 180 °C. Plech s rozmermi 25 × 30 cm vyložte papierom na pečenie.
+[Na drobenku] Pripravte drobenku – prstami premnite v miske všetky prísady, kým nevznikne drobenka. Zatiaľ uložte do chladničky.
+[Na cesto] Všetky suroviny dajte do väčšej misy a varechou vymiešajte hladké cesto. Cesto nalejte na pripravený plech, stierkou rozotrite až do krajov. Povrch rovnomerne posypte čučoriedkami a drobenkou.
+Pečte asi 40 minút, aby bolo cesto prepečené a drobenka zlatistá. Prepečenie skontrolujte špajľou. Zapichnite ju do stredu cesta, ak je po vytiahnutí suchá, bez stôp surového cesta, koláč je hotový. Nechajte vychladnúť na mriežke.
+TIP: Cesto na tento koláč je univerzálne, pri výbere ovocia sa nemusíte obmedzovať len na čučoriedky. Výborné budú aj ríbezle, marhule, egreše alebo nakrájané jablká.
+TIP: V recepte odmeriavame suroviny hrnčekom s objemom 250 ml.
+
+=== kefirova_buchta
+nazov: Kefírová buchta s kokosom
+pod: kolace_rezy
+vytazok: 12 porcií (forma Ø 26 cm) | porcie: 12 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.oetker.cz/receptare/r/kefirova-buchta | Dr. Oetker | Dr. Oetker | 4.4 | 7
+[suroviny]
+## Na cesto
+300 g polohrubej múky | polohrubá múka | muka_polohruba | 300 | g | Na cesto
+2 zarovnané čajové lyžičky jedlej sódy Dr. Oetker | jedlá sóda | soda | 2 | lyzicka | Na cesto
+5 zarovnaných čajových lyžičiek holandského kakaa Dr. Oetker | holandské kakao | kakao | 5 | lyzicka | Na cesto
+200 g cukru | cukor | cukor | 200 | g | Na cesto
+200 ml slnečnicového oleja | slnečnicový olej | olej | 200 | ml | Na cesto
+500 ml kefíru | kefír | kefir | 500 | ml | Na cesto
+## Na ozdobenie
+1 balíček Polevy tmavej Dr. Oetker | tmavá poleva | cokolada_horka | 1 | pack | Na ozdobenie
+50 g strúhaného kokosu | strúhaný kokos | kokos | 50 | g | Na ozdobenie
+[postup]
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise zmiešame múku so sódou, kakaom a cukrom. Pridáme olej a kefír a metličkou vymiešame dohladka. Cesto nanesieme do vymazanej a múkou vysypanej formy a uhladíme. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 40 minút. Elektrická rúra: 180 °C, horúcovzdušná rúra: 160 °C.
+Korpus necháme vychladnúť.
+### Dokončenie a ozdobenie kefírovej buchty
+[Na ozdobenie] Na ozdobenie rozpustíme polevu podľa návodu na obale a povrch korpusu polejeme. Posypeme kokosom a necháme stuhnúť.
+
+=== linecky_kolac
+nazov: Najkrehkejší linecký koláč
+pod: kolace_rezy
+vytazok: 1 koláč (forma Ø 23 cm) | porcie: 5 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/nejkrehci-linecky-kolac | Apetit | Redakcia Apetit (Apetit 2004/4) | 4.2 | 200
+[suroviny]
+150 g studeného masla | maslo | maslo | 150 | g
+175 g hladkej pšeničnej múky | hladká múka | muka | 175 | g
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g
+100 g mletých mandlí | mleté mandle | mandle | 100 | g
+4 žĺtky, z toho 1 na potretie cesta | žĺtky | zltok | 4 | ks
+citrónová kôra najemno nastrúhaná z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+1 čajová lyžička mletej škorice | mletá škorica | skorica | 1 | lyzicka
+1/2 čajovej lyžičky mletého klinčeka | mletý klinček | klincek | 0.5 | lyzicka
+1 štipka soli | soľ | sol | 1 | stipka
+250 g ríbezľového džemu alebo višňového, malinového či zmesi kyslejších druhov ovocia | ríbezľový džem | dzem | 250 | g
+práškový cukor na poprášenie | práškový cukor | cukor_mly | 0 |
+[postup]
+Do misy preosejte múku a práškový cukor, pridajte mleté mandle, nastrúhanú citrónovú kôru, škoricu, klinček a štipku soli. Potom prilejte 3 vidličkou prešľahané žĺtky a všetko premiešajte.
+Studené maslo nakrájajte na malé kúsky a rýchlo ich rukou zapracujte do sypkých prísad. Rýchlosť je dôležitá, aby maslo príliš nezmäklo a cesto sa nezačalo lepiť a nechcelo viac múky. Sformujte cesto do gule, zabaľte do potravinovej fólie a nechajte najmenej 30 minút odpočívať v chladničke.
+Vychladené cesto vyberte, 1/4 oddeľte a zatiaľ odložte bokom. Zvyšné 3/4 vyvaľkajte na hrúbku približne 5–7 mm. Na valčeku preneste cesto do okrúhlej koláčovej formy s priemerom asi 23 cm. Prstami ho zľahka vtlačte do všetkých priehlbín a vytvarujte okraje.
+Prečnievajúce cesto odrežte ostrým nožom. Ak by sa niekde cesto potrhalo, použite na opravu odrezané kúsky. Formu s cestom uložte na 10–15 minút do mrazničky. Predhrejte rúru na 185 °C.
+Pred pečením popichajte spodok cesta vidličkou. Tak sa pri pečení nezvlní a nenarobia sa na ňom bubliny. Potrite ho zaváraninou a uhlaďte.
+TIP: Aby plnka pri pečení neprskala a nevybublala, je dobré ju pred použitím trochu zohriať, rozotrieť dohladka alebo prepasírovať cez jemné sitko. Tým odstránite prípadné semienka z bobuľovín.
+Zo zvyšného cesta vyvaľkajte placku. Radielkom krájajte pásiky a vytvorte z nich na koláči mriežku – kladte ich šikmo cez seba a cez plnku. Potrite mriežku zvyšným prešľahaným žĺtkom. Koláč vložte do predhriatej rúry a pečte 35–40 minút. Po upečení nechajte vychladnúť, kým ho začnete krájať. Poprášte práškovým cukrom.
+TIP: Medzi majstrami cukrármi sa o správnu receptúru lineckého koláča tradične vedú spory – o titul základnej prísady do cesta súperia mandle a lieskové oriešky; aj priaznivci mandlí sa nezhodnú: jedni chcú nelúpané (cesto má skvelú farbu a chuť), druhí lúpané a opražené. Ak máte štvorhrannú formu, pokojne ju použite.
+
+=== snehove_pusinky
+nazov: Snehové pusinky
+pod: cukrovie
+vytazok: cca 1 plech | porcie: 1 | scale: whole
+stranka:
+zdroj: https://vikendovepeceni.cz/2018/04/snehove-pusinky/ | Víkendové pečení | Míša Landová (cukrárka) | |
+fotky: 2,3,4
+[suroviny]
+60 g bielkov izbovej teploty (cca 2 bielky) | bielky | bielok | 60 | g
+120 g kryštálového cukru | kryštálový cukor | cukor | 120 | g
+štipka soli | soľ | sol | 1 | stipka
+[postup]
+Rúru predhrejte na 100 stupňov, plech vyložte papierom na pečenie.
+Bielky dajte do misy, pridajte štipku soli a začnite šľahať na nižšie až stredné otáčky. Keď sa vytvorí biela pena, začnite po častiach zašľahávať cukor. Kým pridáte ďalší, vždy nechajte predchádzajúci cukor dobre zašľahať. Keď je cukor celý zapracovaný, zvýšte otáčky na maximum a šľahajte niekoľko minút, kým nie je sneh pekne lesklý a cukor čo najviac rozpustený. Vždy mi zostanú trochu viditeľné kryštáliky, ale v rúre sa to vyrovná. Každopádne to chce šľahať naozaj vytrvalo, lepší je na to kuchynský robot ako len ručný šľahač.
+Sneh je vďaka veľkému množstvu cukru taký ťahavý, lepkavý. Ak chcete pusinky farebné, pridajte pred koncom šľahania trochu farby. Radšej zo začiatku menej, aby neboli pusinky príliš tmavé. V prípade potreby môžete farbu pridať.
+Sneh si preložte do vrecka so zdobiacou trubičkou a na plech vyložený papierom na pečenie nastriekajte pusinky či iné tvary. Môžete použiť rôzne druhy špičiek a získať tak pusinky rôznych tvarov. Nemusíte zostať len pri pusinkách, pekne vyzerajú krúžky, rôzne esíčka či číslice.
+Nastriekané pusinky dajte piecť do vyhriatej rúry na hodinu až hodinu a pol podľa veľkosti pusiniek. Počas pečenia rúru niekoľkokrát otvorte, aby odišla vlhkosť a pusinky nepraskali. Na konci rúru vypnite a nechajte pusinky v rúre vychladnúť.
+Pusinky skladujte v uzavretej dóze pri izbovej teplote. Na dezerty ich použite až pár hodín pred servírovaním, aby príliš nezvlhli.
+POZOR: Pusinky určite nepatria do chladničky.
+TIP: Na jeden diel bielkov potrebujete dva diely cukru – dávku si pokojne zdvojnásobte alebo prispôsobte množstvu bielkov, ktoré máte k dispozícii.

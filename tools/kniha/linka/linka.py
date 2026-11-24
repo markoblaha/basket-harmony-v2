@@ -13,7 +13,7 @@ Formát receptu:
   zdroj: url | web | autor | hodnotenie | počet
   jazyk: sk                           (ak je zdroj po slovensky, inak cs)
   [suroviny]   orig | label | food | qty | unit | skupina
-  [postup]     riadok = krok;  [Skupina] = skrytá skupina surovín;  ### Nadpis zo stránky;  TIP: rada zo stránky
+  [postup]     riadok = krok;  [Skupina] = skrytá skupina surovín;  ### Nadpis zo stránky;  TIP: rada / trik zo stránky;  POZOR: upozornenie zo stránky (na čo si dať pozor)
 
 python3 linka.py <pracovný priečinok> <výstup.json>
 """
@@ -22,7 +22,7 @@ from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 FOODS = set(re.findall(r"^\s*([a-z0-9_]+): f\(", open(f"{ROOT}/src/features/recipes/foods.ts").read(), re.M))
-UNITS = {"g", "ml", "ks", "lyzica", "lyzicka", "pack", "stipka", "hrncek", ""}
+UNITS = {"g", "ml", "ks", "lyzica", "lyzicka", "pack", "stipka", "hrncek", "hrst", ""}
 CZ = re.compile(r"\b(troub|mouk|máslo|másla|vejce|smetan|lednic|těst|nechte|přidejte|mísy|míse|ořech|žloutk|bílk|šlehač|pečicí|rendlík|krupicov)", re.I)
 
 def parse(path):
@@ -43,6 +43,7 @@ def parse(path):
                 if k == "nazov": r["name"] = v
                 elif k == "pod": r["sub"] = v
                 elif k == "jazyk": r["lang"] = v
+                elif k == "fotky": r["photos"] = [int(x) for x in v.split(",")]   # ručný výber kandidátov (poradie = titulná prvá)
                 elif k == "vytazok":
                     y, p, sc = [x.strip() for x in v.split("|")]
                     r["yield"], r["portions"], r["scale"] = y, int(p.split(":")[1]), sc.split(":")[1].strip()
@@ -61,8 +62,10 @@ def parse(path):
                 r["ings"].append({"orig": p[0], "label": p[1], "food": p[2], "qty": float(p[3] or 0), "unit": p[4], "group": p[5] or grp})
             else:
                 if l.startswith("### "): vg = l[4:].strip(); continue
-                if l.startswith("TIP:"):
-                    r["steps"][-1]["tip"] = l[4:].strip(); continue
+                if l.startswith("TIP:") or l.startswith("POZOR:"):
+                    k, v = ("tip", l[4:]) if l.startswith("TIP:") else ("warn", l[6:])
+                    st0 = r["steps"][-1]
+                    st0[k] = (st0[k] + "\n" if k in st0 else "") + v.strip(); continue
                 st = {"src": "A"}
                 m = re.match(r"\[([^\]]+)\]\s*(.*)", l)
                 if m: st["ingGroup"], l = m.group(1), m.group(2)
@@ -98,12 +101,24 @@ def check(r, snap):
         if i["qty"] == 0 and re.match(r"\d", i["orig"]): warn.append(f"množstvo 0, hoci riadok má číslo ({i['orig']})")
     for s in r["steps"]:
         if s.get("ingGroup") and s["ingGroup"] not in gs: err.append(f"skupina [{s['ingGroup']}] nie je v surovinách")
-        for t in (s["text"], s.get("tip", "")):
+        for t in (s["text"], s.get("tip", ""), s.get("warn", "")):
             for n in re.findall(r"(\d+)\s*°C|(\d+)\s*stup", t):
                 n = n[0] or n[1]
                 if n not in srcnums: err.append(f"teplota {n} °C nie je na stránke")
             if CZ.search(t): err.append(f"české slovo v texte: {CZ.search(t).group(0)}")
     if not r["steps"]: err.append("bez postupu")
+    # Profesionálny zdroj: žiadna ilustračná fotka, na Apetite autor z redakcie a vlastná fotka (nie fotobanka).
+    if re.search(r"ilustra[čc]n", src, re.I): err.append("stránka uvádza ilustračnú fotku")
+    if "apetitonline" in snap["url"]:
+        lines = [l.strip() for l in src.split("\n") if l.strip()]
+        for k, l in enumerate(lines):
+            if re.match(r"^\(\d+x\)$", l):
+                credit = lines[k + 3] if k + 3 < len(lines) and re.match(r"\d+\. \d+\. \d{4}", lines[k + 2]) else ""
+                if re.search(r"shutterstock|unsplash|getty|adobe|pexels|pixabay", credit, re.I): err.append(f"fotka z fotobanky ({credit})")
+                break
+        a = re.search(r"Autor:\s*([^\n,]+)", src)
+        if not a or not re.search(r"redakc|apetit", a.group(1), re.I):
+            warn.append(f"autor nie je redakcia: {a.group(1).strip() if a else '?'} – over, či ide o profesionála")
     for k in ("name", "sub", "yield", "portions", "scale"):
         if k not in r: err.append(f"chýba {k}")
     return err, warn
@@ -113,10 +128,13 @@ def dhash(path, n=8):
     px = list(g.getdata())
     return sum(1 << i for i in range(n * n) if px[(i // n) * (n + 1) + i % n] > px[(i // n) * (n + 1) + i % n + 1])
 
-def photos(rid, fotodir, outdir):
+def photos(rid, fotodir, outdir, choice=None):
     cands = json.load(open(f"{fotodir}/{rid}/kandidati.json"))
     ok = [c for c in cands if c["ok"]]
     title = [c for c in ok if c["title"]] or ok[:1]
+    if choice:  # fotka zo stránky nezobrazuje samotné jedlo – vybrané ručne pri kontrole
+        ok = [cands[i - 1] for i in choice if cands[i - 1]["ok"]]
+        title = ok[:1]
     pick = []
     for c in title + [c for c in ok if c not in title]:
         h = dhash(c["file"])
@@ -149,13 +167,13 @@ def row(r, ph):
             "steps": r["steps"], "verification": ver, "image_path": f"/kniha/v2/{r['id']}_p-1.webp", "image_count": len(ph),
             "src": r["src"]}
 
-def main(work, out):
+def main(work, out, txt="pilot"):
     rows, bad = [], 0
-    for f in sorted(glob.glob(f"{os.path.dirname(__file__)}/pilot/*.txt")):
+    for f in sorted(glob.glob(f"{os.path.dirname(os.path.abspath(__file__))}/{txt}/*.txt")):
         for r in parse(f):
             snap = json.load(open(f"{work}/snimky/{r['id']}.json"))
             err, warn = check(r, snap)
-            ph = photos(r["id"], f"{work}/fotky", f"{ROOT}/public/kniha/v2") if not err else []
+            ph = photos(r["id"], f"{work}/fotky", f"{ROOT}/public/kniha/v2", r.get("photos")) if not err else []
             if not ph: err.append("žiadna fotka nespĺňa kontrolu (min. 1000 px, ostrá)")
             print(f"{'OK ' if not err else 'CHYBA'} {r['id']:26s} suroviny {len(r['ings']):2d}, kroky {len(r['steps']):2d}, fotky {len(ph)}")
             for e in err: print("   ✗", e)
@@ -166,4 +184,4 @@ def main(work, out):
     print(f"{len(rows)} receptov pripravených, {bad} s chybou")
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], *(sys.argv[3:4]))

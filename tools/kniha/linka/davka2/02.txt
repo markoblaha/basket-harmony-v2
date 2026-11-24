@@ -1,0 +1,118 @@
+=== panna_cotta
+nazov: Vanilková panna cotta
+pod: dezerty
+vytazok: asi 6 porcií | porcie: 6 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://www.oetker.cz/receptare/r/vanilkova-panna-cotta | Dr. Oetker | Dr. Oetker | 5.0 | 2
+[suroviny]
+750 ml smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 750 | ml
+60 g cukru | cukor | cukor | 60 | g
+2 čajové lyžičky mletej vanilky Dr. Oetker | mletá vanilka | vanilka | 2 | lyzicka
+4 plátky želatíny Dr. Oetker | plátková želatína | zelatina_platky | 4 | ks
+## Na ozdobenie
+maliny | maliny | maliny | 0 | | Na ozdobenie
+[postup]
+### Príprava dezertu
+V kastróliku privedieme do varu smotanu s cukrom a mletou vanilkou. Odstavíme a vmiešame plátky želatíny. Miešame, kým sa želatína úplne nerozpustí. Počas chladnutia (1–2 hodiny) niekoľkokrát premiešame, aby sa vanilka neusadila na dne pohárov.
+### Rozdelenie do pohárov
+Potom rozdelíme do pohárov a necháme v chladničke asi 1 hodinu stuhnúť.
+### Dozdobenie
+[Na ozdobenie] Dozdobíme ovocím.
+TIP: Povrch dezertu môžeme ozdobiť aj rozmixovaným ovocím alebo toppingom.
+
+=== creme_brulee
+nazov: Vanilkové crème brûlée
+pod: dezerty
+vytazok: asi 4 porcie | porcie: 4 | scale: free
+stranka: cas=75 min; narocnost=1
+zdroj: https://www.oetker.cz/receptare/r/vanilkove-creme-brulee | Dr. Oetker | Dr. Oetker | 5.0 | 1
+[suroviny]
+## Na krém
+5 žĺtkov | žĺtky | zltok | 5 | ks | Na krém
+100 g cukru | cukor | cukor | 100 | g | Na krém
+500 ml smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 500 | ml | Na krém
+2 čajové lyžičky mletej vanilky Dr. Oetker | mletá vanilka | vanilka | 2 | lyzicka | Na krém
+## Na posypanie
+4 polievkové lyžice cukru | cukor | cukor | 4 | lyzica | Na posypanie
+[postup]
+### Príprava krému
+[Na krém] Na prípravu krému v mise vymiešame žĺtky s cukrom do peny. Pridáme smotanu, vanilku a dôkladne metličkou premiešame. Krém nalejeme rovnomerne do misiek.
+### Pečenie
+Misky preložíme na plech s horúcou vodou. Misky musia byť ponorené do polovice vo vode. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 45 minút. Elektrická rúra: 180 °C, horúcovzdušná rúra: 160 °C.
+Krém necháme v chladničke vychladnúť.
+### Dokončenie
+[Na posypanie] Pred podávaním posypeme cukrom a vložíme na pár minút pod gril alebo použijeme flambovaciu pištoľ.
+
+=== rezance_s_makom
+nazov: Domáce rezance s makom
+pod: sladke_jedla
+vytazok: pre 2–3 osoby | porcie: 3 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/domaci-nudle-s-makem | Apetit | Redakcia Apetit (Apetit 2021/8) | 4.2 | 20
+[suroviny]
+200 g polohrubej pšeničnej múky + na podsypanie | polohrubá múka | muka_polohruba | 200 | g
+1 štipka soli + na varenie rezancov | soľ | sol | 1 | stipka
+2 vajcia | vajcia | vajce | 2 | ks
+100 g mletého maku (najlepší je čerstvo zomletý) | mletý mak | mak | 100 | g
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g
+rozpustené maslo na poliatie | maslo | maslo | 0 |
+[postup]
+Na pracovnú plochu urobte z múky kôpku a v strede vytvorte hlbšiu jamku. Do jamky vsypte soľ a rozbite vajcia. Pomocou vidličky prešľahajte vajcia s troškou múky. Postupne zapracúvajte múku od krajov k stredu jamky. Hneď ako cesto drží trochu pohromade, začnite hmotu spracúvať a miesiť rukami: podľa potreby môžete pridať malé množstvo vody alebo múky.
+Rukami vypracujte cesto do hladkého bochníka, prikryte ho miskou a nechajte 10 minút odpočívať. Pracovnú plochu poprášte múkou a cesto vyvaľkajte na čo najtenšiu placku, hrubú zhruba 1 mm. Ak ho máte, môžete použiť aj strojček na cestoviny. Ostrým nožom nakrájajte na rovnomerné pásy a tie potom na široké rezance, ale môžete aj na fliačky.
+Vo veľkom hrnci rozohrejte vodu, mierne ju osoľte a cestoviny varte zhruba 3 minúty – domäkka, ale aby neboli rozvarené. Medzitým zmiešajte v miske mak s cukrom. Rezance sceďte, rozdeľte na taniere a horúce posypte makom s cukrom a polejte maslom.
+
+=== cisarsky_trhanec
+nazov: Cisársky trhanec
+pod: sladke_jedla
+vytazok: pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/cisarsky-trhanec | Apetit | Redakcia Apetit (Apetit 2016/3) | 4.1 | 10
+[suroviny]
+100 g hrozienok, prepláchnutých | hrozienka | hrozienka | 100 | g
+60 ml rumu (tuzemáku), možno nahradiť čerešňovicou | rum | rum | 60 | ml
+250 g hladkej pšeničnej múky | hladká múka | muka | 250 | g
+6 vajec, žĺtky a bielky oddelené | vajcia | vajce | 6 | ks
+400 ml mlieka | mlieko | mlieko | 400 | ml
+3 polievkové lyžice kryštálového cukru | kryštálový cukor | cukor | 3 | lyzica
+1 vanilkový struk, vyškrabaná dreň | vanilkový struk | vanilka | 1 | ks
+1 citrón, nastrúhaná kôra | citrónová kôra | citron_kora | 1 | ks
+50 g masla | maslo | maslo | 50 | g
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 |
+slivkový kompót na podávanie | slivkový kompót | slivky | 0 |
+[postup]
+Hrozienka nasypte do malého kastrólika, zalejte alkoholom, zohrejte a nechajte 15 minút odstáť, aby pekne nasiakli.
+Múku vsypte do misy, pridajte žĺtky rozšľahané v troške mlieka, cukor, vyškrabanú dreň z vanilkového struku a citrónovú kôru. Prilejte zvyšné mlieko a všetko prešľahajte na hladké cesto.
+Bielky vyšľahajte dotuha a zľahka ich vmiešajte do cesta.
+Rúru predhrejte na 200 °C.
+Maslo rozohrejte na väčšej panvici vhodnej do rúry. Vlejte cesto, počkajte pár minút a posypte macerovanými hrozienkami. Keď je trhanec zospodu opečený dozlatista, potrhajte ho vidličkou, načechrajte a dajte dopiecť na 5–7 minút do rúry. Podávajte so slivkovým kompótom.
+
+=== tahana_strudla
+nazov: Jablková štrúdľa z ťahaného cesta
+pod: kolace_rezy
+vytazok: 2 záviny | porcie: 2 | scale: piece
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/tazeny-jablecny-strudl | Apetit | Redakcia Apetit (Apetit 2005/9) | 4.4 | 263
+[suroviny]
+## Na cesto
+280 g hladkej pšeničnej múky | hladká múka | muka | 280 | g | Na cesto
+100 ml teplej vody | voda | voda | 100 | ml | Na cesto
+2 polievkové lyžice oleja | olej | olej | 2 | lyzica | Na cesto
+1/2 čajovej lyžičky citrónovej šťavy (dá sa nahradiť octom) | citrónová šťava | citron | 0.5 | lyzicka | Na cesto
+1 veľké vajce | vajce | vajce | 1 | ks | Na cesto
+1 štipka soli | soľ | sol | 1 | stipka | Na cesto
+100 g rozpusteného masla | maslo | maslo | 100 | g | Na cesto
+## Na plnku
+10 jabĺk (približne 1 kg po očistení) | jablká | jablko | 10 | ks | Na plnku
+4 polievkové lyžice strúhanky | strúhanka | struhanka | 4 | lyzica | Na plnku
+3 polievkové lyžice kryštálového cukru | kryštálový cukor | cukor | 3 | lyzica | Na plnku
+1 čajová lyžička mletej škorice | mletá škorica | skorica | 1 | lyzicka | Na plnku
+2 hrste hrozienok | hrozienka | hrozienka | 2 | hrst | Na plnku
+2 hrste sekaných vlašských orechov | vlašské orechy | orechy | 2 | hrst | Na plnku
+[postup]
+[Na cesto] Do misy preosejte múku a urobte v nej jamku. Rozmiešajte vajce, vodu, olej, soľ a citrónovú šťavu a vlejte do jamky. Hmotu začnite spracúvať od stredu, najskôr pomocou noža, potom už rukami. Cesto spracúvajte približne 8–10 minút, kým nebude mäkké, hladké a len zľahka lepkavé. Ak je príliš suché, pridajte trochu vody, v opačnom prípade prisypte múku.
+Cesto prepracúvajte na podložke tak dlho, kým nie je hladké, lesklé a nelepivé. Potom vytvarujte nízky bochník a nechajte ho aspoň 30 minút odpočívať pod nahriatym hrncom. Medzitým pripravte jablká – olúpte ich, zbavte jadrovníkov a nakrájajte na tenké plátky.
+Z odpočinutého cesta odkrojte polovicu, druhú nechajte prikrytú pod nahriatym hrncom, aby neoschla. Odkrojenú časť rozvaľkajte na zľahka pomúčenej podložke na čo najtenší obdĺžnik, potom preneste na čistú veľkú utierku alebo obrus a začnite plát vyťahovať chrbtami rúk. Opatrnými pohybmi vyťahujte cesto do všetkých smerov, kým cez neho nie je dobre vidieť vzor na utierke. Nakoniec odrežte prípadné hrubšie okraje.
+[Na plnku] Potrite plát na ťahanú štrúdľu rozpusteným maslom, trochu posypte strúhankou a rozprestrite naň polovicu jabĺk. Z každej strany pritom nechajte voľný asi dvojcentimetrový okraj. Pozdĺž jednej z kratších strán – pri tej, kde budete končiť so zavinovaním – môžete nechať ešte viac miesta. Takto pripravenú štrúdľu zľahka poprášte cukrom aj škoricou, a ak máte radi hrozienka alebo orechy, pridajte aj ich.
+S pomocou utierky, ktorá leží pod cestom, začnite závin postupne rolovať, a to od kratšej strany. Keď prídete na koniec, preneste ho na utierke na plech a nechajte naň závin skĺznuť tak, aby časť so spojom skončila na spodku. Potom zahnite okraje nadol a celý závin opäť potrite maslom. Ak je plech menší, môžete štrúdľu ohnúť alebo ju ešte na utierke prekrojiť na dve polovice a tie potom samostatne preniesť na plech. Rovnakým spôsobom pripravte aj druhý závin.
+Jablkovú štrúdľu pečte v rúre vyhriatej na 200 °C (v horúcovzdušnej na 180 °C), zhruba 50–60 minút dozlatista. Počas pečenia aj po finálnom vytiahnutí z rúry závin potierajte rozpusteným maslom. Pred krájaním nechajte múčnik aspoň 30 minút odpočinúť a potom ho pocukrujte.
+TIP: Tip Apetitu: Namiesto strúhanky skúste napríklad strúhaný kokos. Výborný je aj závin z odkôstkovaných višní; experimentovať môžete aj s iným ovocím, napríklad so slivkami. Alebo dajte do štrúdle klasickú tvarohovú plnku, aká sa používa do buchiet alebo koláčov – osviežiť ju môžete sušenými marhuľami: nechajte ich aspoň štvrť hodiny napučať v horúcej vode, potom ich nakrájajte na plátky a poukladajte ako ďalšiu vrstvu na plnku.

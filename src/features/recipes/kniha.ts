@@ -86,6 +86,7 @@ export const SAID: Record<string, string> = {
   cmar: "cmar", jogurt_biely: "jogurt", jogurt_grecky: "jogurt", ovsene_vlocky: "vločk", krupica: "krupic", ricotta: "ricott", kefir: "kefír",
   ceresne: "čereš(?!ňovic)", slivky: "slivk", hrusky: "hrušk", pomaranc: "pomaranč(?!ov\\S* sirup)", limetka: "limetk", mango: "mang", kiwi: "kiwi", javorovy_sirup: "sirup", mandle: "mandl",
   pistacie: "pistáci", marcipan: "marcipán", amaretto: "amarett", brandy: "brandy|koňak", tekvicove_pyre: "tekvic", instantna_kava: "káv(?!ov)", kava: "káv(?!ov)|espress",
+  slahacka_prasok: "šľahačk\\S* v prášk|zmes\\S* na šľahanie", lieskove_oriesky: "oriešk|liesk", visne: "višn", veka: "vek[uyao]\\b|veky", pernik: "perník", kakaove_maslo: "kakaov\\S* masl",
   listkove_cesto: "lístkov", skoricovy_cukor: "škoricov\\S* cukor|škoricov\\S* cukr", hrozienka: "hrozien", tvaroh: "tvaroh(?!ov)", struhanka: "strúhank", hrasok: "hrášok|hrášk", jablko: "jablk|jabĺk", kapia: "kápi",
 };
 /** Výraz, ktorý nájde surovinu v texte (na začiatku slova). */
