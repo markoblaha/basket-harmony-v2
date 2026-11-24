@@ -229,4 +229,13 @@ describe("množstvá priamo v postupe", () => {
     const out = stepAmounts([{ text: "Všetky suroviny zmiešame a varíme, kým jablká zmäknú.", ingGroup: "Náplň" }, { text: "Polovicu jahôd rozmixujeme." }], s as never, amountOf);
     expect(out.map(show)).toEqual(["Všetky suroviny zmiešame a varíme, kým jablká zmäknú.", "Polovicu jahôd (z 500 g) rozmixujeme."]);
   });
+  it("zvýraznenie suroviny v kroku: s prívlastkami z názvu, aj keď množstvo už je v texte", () => {
+    const s = [ing("kysla_smotana", 250, "g", "kyslá smotana", "250 g kyslej smotany"), ing("kremovy_syr", 500, "g", "čerstvý syr", "500 g nátierky z čerstvého syra"),
+      ing("smotana_sladka", 300, "ml", "smotana na šľahanie", "300 ml smotany na šľahanie")];
+    const out = stepAmounts([{ text: "Vmiešame nátierku z čerstvého syra a kyslú smotanu." }, { text: "Nalejeme 300 ml smotany." }], s as never, amountOf);
+    const marked = (segs: { text: string; mark?: number }[]) => segs.filter((x) => x.mark).map((x) => x.text.slice(x.text.length - x.mark!));
+    expect(marked(out[0]!)).toEqual(["nátierku z čerstvého syra", "kyslú smotanu"]);
+    expect(show(out[1]!)).toBe("Nalejeme 300 ml smotany.");
+    expect(marked(out[1]!)).toEqual(["smotany"]);
+  });
 });

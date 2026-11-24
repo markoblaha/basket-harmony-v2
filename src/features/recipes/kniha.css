@@ -157,4 +157,12 @@
 .bhm .bprep .bprep-ing { margin: 0; padding: 0 12px 6px; font-weight: 600; }
 
 /* Množstvo suroviny priamo v postupe („múku (500 g)“). */
-.bhm .bsteps .amt, .bhm .cook .amt { font-weight: 700; white-space: nowrap; }
+/* Postup: surovina zo zoznamu jemne podfarbená spolu s množstvom; množstvá s jednotkou farebne, nie tučne. */
+.bhm .ingm { background: var(--accs); border-radius: 6px; padding: 1px 4px; margin: 0 -1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.bhm .bsteps .amt, .bhm .cook .amt, .bhm .bsteps .q, .bhm .cook .q { font-weight: 600; color: var(--acc); white-space: nowrap; }
+/* Nadpis časti receptu (Korpus, Krém, Poleva…) v surovinách aj v postupe: väčší, s farebným pruhom. */
+.bhm .bgh.part { font-family: var(--serif, var(--font)); font-size: 20px; font-weight: 560; letter-spacing: -.3px; text-transform: none; color: var(--fg); display: flex; align-items: center; gap: 10px; margin: 8px 2px 8px; line-height: 1.2; }
+.bhm .bgh.part::before { content: ""; width: 4px; height: 22px; border-radius: 4px; background: var(--acc); flex: none; }
+.bhm .bgroups { gap: 22px; }
+.bhm .bsteps .bsec { margin: 8px 0 -6px; }
+.bhm .bsteps .bsec .bgh.part { margin: 0; }

@@ -3,11 +3,11 @@
  * množstvom, kroky s časom, ohňom a radami („Hotové je, keď“, „Pozor“, „Tip“),
  * alergény (odvodené zo surovín), náradie, skladovanie a zdroje, z ktorých recept vznikol. Fotky: Photos.tsx.
  */
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { formatNumber, t, tn, type Key } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import type { Estimator } from "@/features/lists/estimate";
-import { FOODS } from "./foods";
+import { FOOD_EMOJI, FOODS } from "./foods";
 import { bookCheck, recipeAllergens, stepAmounts, type CheckRow, type StepSeg } from "./kniha";
 import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, rowKey, scaleIngredients, scaleOrig, toGrams } from "./logic";
 import type { IngRow } from "./mk";
@@ -73,7 +73,7 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
     <div className="bgroups">
       {groups.map((g) => (
         <div key={g} className="bgrp">
-          {g && <div className="bgh">{g}</div>}
+          {g && <div className="bgh part">{g}</div>}
           <div className="ings">
             {scaled
               .filter((x) => (x.group ?? "") === g)
@@ -96,7 +96,7 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                     aria-pressed={row ? home : undefined}
                   >
                     <span className="th">
-                      <E k={free ? "water" : est.emoji(food?.name ?? name, food?.cat)} />
+                      <E k={free ? "water" : (FOOD_EMOJI[ing.food] ?? est.emoji(food?.name ?? name, food?.cat))} />
                     </span>
                     <div className="tx">
                       <b>
@@ -195,16 +195,46 @@ export function bookStepSegs(r: Recipe, portions: number): StepSeg[][] {
   return stepAmounts(r.steps.map((st) => ({ ...st, text: renderStep(st.text, scaled) })), scaled, amountOf);
 }
 
-/** Text kroku s množstvami: „Pridajte múku (500 g)“ – množstvo zvýraznené. */
+/** Množstvo s mernou jednotkou v texte kroku („300 ml“, „1 lyžicou“, „½ hrnčeka“) – nie teplota ani rozmer. */
+const NUM = String.raw`\d+(?:[,.]\d+)?(?:\s*\/\s*\d+)?|[½¼¾⅓⅔]`;
+const UNIT = String.raw`(?:g|kg|dkg|ml|l|dl|cl|ks|kus\p{L}*|lyžic\p{L}*|lyžíc|lyžičk\p{L}*|lyžičiek|PL|KL|ČL|hrnč\p{L}*|šálk\p{L}*|šálok|pohár\p{L}*|balíč\p{L}*|balen\p{L}*|štipk\p{L}*|štipiek|plátk\p{L}*|plátok|kock\p{L}*|kociek|strúč\p{L}*|hrst\p{L}*|hrsť|kvapk\p{L}*|zväz\p{L}*)`;
+const QTY = String.raw`(?<![\p{L}\d])(?:${NUM})(?:\s*[–-]\s*(?:${NUM}))?\s*${UNIT}(?![\p{L}])`;
+/** Množstvo v texte, za ktorým do dvoch slov nasleduje zvýraznená surovina („1 lyžicou krupicového | cukru“). */
+const QTY_TAIL = new RegExp(String.raw`${QTY}(?:\s+\p{L}+){0,2}\s+$`, "u");
+const QTY_NUM = new RegExp(String.raw`(?<![\p{L}\d,.])(?:${NUM})(?:\s*[–-]\s*(?:${NUM}))?\s+$`, "u");
+
+/** Zvýrazní množstvá s jednotkou v obyčajnom texte. */
+function qty(text: string) {
+  const out: ReactNode[] = [];
+  let pos = 0;
+  for (const m of text.matchAll(new RegExp(QTY, "gu"))) {
+    out.push(text.slice(pos, m.index), <span key={m.index} className="q">{m[0]}</span>);
+    pos = m.index! + m[0].length;
+  }
+  out.push(text.slice(pos));
+  return out;
+}
+
+/** Text kroku: surovina zo zoznamu jemne podfarbená spolu s množstvom („maslom (60 g)“, „300 ml smotany“). */
 export function StepText({ segs }: { segs: StepSeg[] }) {
   return (
     <>
-      {segs.map((x, k) => (
-        <Fragment key={k}>
-          {x.text}
-          {x.amt && <b className="amt"> ({x.part ? t("kb.ofAmount", { a: x.amt }) : x.amt})</b>}
-        </Fragment>
-      ))}
+      {segs.map((x, k) => {
+        let pre = x.mark ? x.text.slice(0, x.text.length - x.mark) : x.text;
+        let ing = x.mark ? x.text.slice(x.text.length - x.mark) : "";
+        const tail = ing && !x.amt ? pre.match(QTY_TAIL) : null;
+        if (tail) { ing = tail[0] + ing; pre = pre.slice(0, pre.length - tail[0].length); }
+        // Číslo tesne pred surovinou patrí k nej („2 vajíčka“, „2 | lyžice krupicového cukru“).
+        const num = ing && !tail ? pre.match(QTY_NUM) : null;
+        if (num) { ing = num[0] + ing; pre = pre.slice(0, pre.length - num[0].length); }
+        const amt = x.amt && <span className="amt">({x.part ? t("kb.ofAmount", { a: x.amt }) : x.amt})</span>;
+        return (
+          <Fragment key={k}>
+            {qty(pre)}
+            {ing ? <span className="ingm">{qty(ing)}{amt && " "}{amt}</span> : amt && <> {amt}</>}
+          </Fragment>
+        );
+      })}
     </>
   );
 }
@@ -222,17 +252,24 @@ export function BookSteps({ r, portions }: { r: Recipe; portions: number }) {
     ))}
     <ol className="bsteps">
       {r.steps.map((st, i) => (
-        <li key={i}>
-          <span className="n">{i + 1}</span>
-          <div className="grow">
-            {st.group && st.group !== r.steps[i - 1]?.group && <div className="bgh">{st.group}</div>}
-            <p>
-              <StepText segs={segs[i] ?? [{ text: st.text }]} />
-            </p>
-            <StepChips st={st} />
-            <StepBoxes st={st} />
-          </div>
-        </li>
+        <Fragment key={i}>
+          {/* Nadpis časti receptu („Krém“, „Poleva“) oddelí kroky, ktoré k nej patria. */}
+          {st.group && st.group !== r.steps[i - 1]?.group && (
+            <li className="bsec">
+              <div className="bgh part">{st.group}</div>
+            </li>
+          )}
+          <li>
+            <span className="n">{i + 1}</span>
+            <div className="grow">
+              <p>
+                <StepText segs={segs[i] ?? [{ text: st.text }]} />
+              </p>
+              <StepChips st={st} />
+              <StepBoxes st={st} />
+            </div>
+          </li>
+        </Fragment>
       ))}
     </ol>
     </>
