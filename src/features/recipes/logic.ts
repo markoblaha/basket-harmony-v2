@@ -131,7 +131,7 @@ export function scaleOrig(orig: string, f: number): string {
     // Pri pôvodnom počte porcií ostane riadok presne ako v origináli („3 lyžičky“, nie „1 lyžica“).
     // Zlomok sa len prepíše znakom („1/2“ → „½“), jednotka ostane.
     if (spoon && f === 1 && /^\s*[\d/½¼¾⅓⅔]+(\s*[-–]\s*[\d/½¼¾⅓⅔]+)?\s/.test(m))
-      return m.replace(/(?<![\d/])([1-3])\/([234])(?![\d/])/g, (x: string, a: string, b: string) => ({ "1/2": "½", "1/3": "⅓", "2/3": "⅔", "1/4": "¼", "3/4": "¾" })[`${a}/${b}`] ?? x);
+      return m.replace(/(?<![\d/])([1-3])\/([234])(?![\d/])/g, (x: string, a: string, b: string) => (FRAC_GLYPH[`${a}/${b}`] ?? x));
     if (spoon) return sp + scaleSpoon(numOf(a) * f, dash && b ? numOf(b) * f : null, spoon !== "lyžič", !!adj, dash ?? "–", gap ?? " ");
     if (f === 1 && !m.includes(".")) return m;
     // Štipka a vajcia sa nedelia: najmenej 1, inak celé čísla („0,5 štipka soli“ ani „1,5 vajca“ sa nepíše).
@@ -146,6 +146,8 @@ export function scaleOrig(orig: string, f: number): string {
   const lead = wholeN == null ? lead0 : lead0.replace(WHOLE_NOUN, (w: string) => wholeForm(w, wholeN!));
   return metric(lead);
 }
+
+const FRAC_GLYPH: Record<string, string> = { "1/2": "½", "1/3": "⅓", "2/3": "⅔", "1/4": "¼", "3/4": "¾" };
 
 /** Čo nasleduje za číslom, ktoré sa po prepočte zaokrúhli na celé (štipka, vajce, žĺtok, bielok). */
 const WHOLE_AFTER = /^\s*(?:\S+\s+)?(?:štip|vaj|žĺt|žlt|biel)/i;
