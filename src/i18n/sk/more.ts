@@ -218,7 +218,7 @@ export const skMore = {
   "mo.pantrySub": "{n} surovín · recepty s tým počítajú",
   "mo.pantryHelp": "Ťuknutím označíš, čo doma bežne máš. Recepty to predvolene nekúpia; v recepte to môžeš pre jeden nákup prepnúť na „nemám“.",
   "mo.credits": "Zdroje fotiek jedál",
-  "mo.creditsText": "Fotky v receptoch sú z Openverse s voľnou licenciou (CC0 alebo CC BY). Recepty označené „Recept od AI“ majú ilustračné fotky vytvorené AI v jednotnom štýle appky.",
+  "mo.creditsText": "Fotky v receptoch sú zo stránok pôvodných receptov (zdroj je uvedený pri recepte) a v testovacej verzii slúžia ako predloha. Recepty označené „Recept od AI“ majú ilustračné fotky vytvorené AI v jednotnom štýle appky.",
   "nt.live": "Nakupuje: {name} · {list}",
   "nt.liveSub": "{done} z {all} v košíku",
   "nt.added": "Pridali položky: {name}",

@@ -104,6 +104,8 @@ export type BookInfo = {
   tools: string[];
   store: string;
   sources: { k: string; site: string; name: string; url: string; rating?: number; votes?: number }[];
+  /** Fotky sú zo stránky pôvodného receptu (image_status = source), nie ilustračné. */
+  srcPhoto?: boolean;
   /** Skúšobná šarža (1, 2, …): namiesto fotky obrázok s označením šarže, kým majiteľ recepty neschváli. */
   batch?: number;
   /**

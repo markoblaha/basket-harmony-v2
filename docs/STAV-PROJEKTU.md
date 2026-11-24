@@ -1034,6 +1034,21 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     fotiek `fotky: 2,3` (keď titulná fotka zo stránky neukazuje samotné jedlo – napr. pusinky na torte).
     Pozor pri importe: kľúč receptu nesmie kolidovať s existujúcim (velkonocny_baranok prepísal mazanec – obnovený
     ako `tvarohovy_mazanec`). Stav: 152 dezertov.
+    **Cieľ sladkej kategórie (24. 11., schválil majiteľ):** ~350 receptov vo vrstvách – A) 40 chýbajúcich klasík
+    (analýza 125 bežných SK/CZ dezertov vs. katalógy zdrojov), B) obmeny obľúbených (náplne, ovocie), C) zahraničné klasiky
+    bežné u nás, D) sezónne (viac vianočného cukrovia, Veľká noc, leto), E) ďalšie cheesecaky (majiteľ chce veľa druhov –
+    nemazať ani neobmedzovať). Postup: najprv vrstva A, potom doplniť tenké podkategórie (muffiny 5) na 15–20.
+    **Dávka 3 (24. 11., batch 32, `davka3/`, `davka3.json`):** 15 cukrárenských klasík a tort – žĺtkové rezy, žerbó,
+    kávové rezy so šľahačkou, snehová kokosová torta, Esterházy rezy, tiramisu torta (Kuchyňa Lidla, slovensky, značky
+    Lidla v surovinách vynechané), orechové kocky a smotanová torta s čučoriedkami (Dr. Oetker SK), Harlekýn a Krtkova
+    torta na plechu (Apetit redakcia), čokoládové, ovocné a šľahačkové rezy a likérové špičky s Baileys (Víkendové
+    pečení), Malakov (nemecký časopis LECKER, 4,0/174 – na Apetite len užívateľský recept). Nenašiel sa profesionálny
+    recept s dobrou fotkou: parížske rezy a karamelová torta (Víkendové pečení má dobré recepty, ale fotky len 800 px),
+    Pischinger (ani v AT/DE zdrojoch), snehové rezy (Apetit – fotka z fotobanky Image Professionals). Jablkové rezy so
+    snehom = už máme `hrabenciny_rezy`. Linka: fotka platí aj na výšku (dlhšia strana ≥ 880 px a ≥ 0,5 Mpx, pomer ≤ 2,2 –
+    bannery von), LECKER fotky v 1600 px. Appka: pri pôvodnom počte porcií sa lyžice ukazujú presne ako v origináli
+    („3 lyžičky“, predtým sa prepísali na „1 lyžica“); množstvá v krokoch – surovina skupiny, ktorej kroky prídu až
+    neskôr, sa v skoršom kroku nepočíta (14 krokov starších receptov sa zmenilo, skontrolované – správnejšie).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

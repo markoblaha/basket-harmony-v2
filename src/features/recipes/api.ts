@@ -124,6 +124,7 @@ export function useBookRecipes() {
           book: {
             photos: r.image_path ? Math.max(1, r.image_count ?? 1) : 0,
             photoBase: r.image_path ? r.image_path.replace(/-1\.webp$/, "") : undefined,
+            srcPhoto: r.image_status === "source" || undefined,
             batch: r.image_status === "batch_label" ? (r.batch ?? undefined) : undefined,
             // Čas práce len ak ho uvádza zdroj (inak by bol odhad – recept musí byť presne podľa stránky).
             active: r.active_minutes ?? undefined,

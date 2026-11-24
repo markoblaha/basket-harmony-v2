@@ -167,7 +167,11 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
       )}
       {!feed && (
         <span className="gal-l">
-          {r.book?.batch ? t("kb.batchPhoto", { n: r.book.batch }) : `${names[i]} · ${t("kb.aiPhoto")}`}
+          {r.book?.batch
+            ? t("kb.batchPhoto", { n: r.book.batch })
+            : r.book?.srcPhoto
+              ? t("kb.srcPhoto", { site: r.book.sources.find((s) => s.k === "A")?.site ?? r.book.sources[0]?.site ?? "" })
+              : `${names[i]} · ${t("kb.aiPhoto")}`}
         </span>
       )}
     </div>

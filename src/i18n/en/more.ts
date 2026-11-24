@@ -219,7 +219,7 @@ export const enMore: Record<keyof typeof skMore, string> = {
   "mo.pantrySub": "{n} ingredients · recipes count on them",
   "mo.pantryHelp": "Tap what you usually have at home. Recipes won't buy it by default; in a recipe you can switch it to “don't have” for one shopping.",
   "mo.credits": "Food photo sources",
-  "mo.creditsText": "Recipe photos come from Openverse under free licences (CC0 or CC BY). Recipes marked “Recipe by AI” have illustrative AI-made photos in the app's style.",
+  "mo.creditsText": "Recipe photos come from the original recipe pages (the source is shown with each recipe) and serve as a reference in the test version. Recipes marked “Recipe by AI” have illustrative AI-made photos in the app's style.",
   "nt.live": "Shopping: {name} · {list}",
   "nt.liveSub": "{done} of {all} in the cart",
   "nt.added": "Added items: {name}",
