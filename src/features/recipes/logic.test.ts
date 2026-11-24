@@ -156,3 +156,10 @@ describe("pageTimeText", () => {
     expect(pageTimeText(undefined)).toBeUndefined();
   });
 });
+
+describe("scaleOrig – lyžice s desatinným číslom pri pôvodných porciách", () => {
+  it("jednotka ostane, polovica sa zapíše znakom", () => {
+    expect(scaleOrig("0,5 polievkovej lyžice práškového cukru", 1)).toBe("½ polievkovej lyžice práškového cukru");
+    expect(scaleOrig("4,5 čajovej lyžičky sušeného droždia", 1)).toBe("4½ čajovej lyžičky sušeného droždia");
+  });
+});

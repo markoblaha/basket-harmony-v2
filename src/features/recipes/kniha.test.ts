@@ -238,4 +238,9 @@ describe("množstvá priamo v postupe", () => {
     expect(show(out[1]!)).toBe("Nalejeme 300 ml smotany.");
     expect(marked(out[1]!)).toEqual(["smotany"]);
   });
+  it("riadok rozdelený na dve použitia („2 do cesta, 1 na potretie“) sa pri zmienke ukáže ako časť", () => {
+    const s = [ing("vajce", 3, "ks", "vajcia", "3 vajcia (2 do cesta, 1 na potretie)")];
+    const out = stepAmounts([{ text: "Záviny potrite rozšľahaným vajcom." }], s as never, amountOf);
+    expect(show(out[0]!)).toBe("Záviny potrite rozšľahaným vajcom (z 3 ks).");
+  });
 });

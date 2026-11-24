@@ -34,6 +34,17 @@ def amount(line, page=True):
         if re.match(rf"({rx})(\s|$|\)|,)", rest, re.I) if rx else False: return (n, cls)
     return (n, "ks")
 
+def ld_last_step(d):
+    """Text posledného kroku receptu v JSON-LD stránky (prázdny, ak nie je) – určí, kde na stránke recept končí."""
+    for x in d.get("ld") or []:
+        try: j = json.loads(x)
+        except Exception: continue
+        for o in (j if isinstance(j, list) else j.get("@graph", [j])):
+            if isinstance(o, dict) and o.get("@type") == "Recipe" and isinstance(o.get("recipeInstructions"), list):
+                x = o["recipeInstructions"][-1] if o["recipeInstructions"] else ""
+                return re.sub(r"\s+", " ", (x.get("text") if isinstance(x, dict) else str(x)) or "").strip()
+    return ""
+
 def page_parts(d):
     """(riadky surovín, text postupu, metaúdaje) z viditeľného textu stránky."""
     t = re.sub(r"\n\s*\n+", "\n", d["text"]); u = d["url"]
@@ -80,6 +91,23 @@ def page_parts(d):
         steps, _ = between(r"^(Príprava|Příprava):$", [r"^(PROSÍME|OHODNOŤTE|SÚVISIACE|SOUVISEJÍCÍ)"])
         steps = [l for l in steps if not re.match(r"^(CELKOVO|CELKEM|PRÍPRAVA|PŘÍPRAVA|DOBA PEČEN|ODPOČINOK|UKÁŽ|\d+$|\d+ MIN)", l)]
         return ing, steps, meta, "sk" if sk else "cs"
+    if "recepty.cz" in u:
+        # Hlavička: „autor: …“, hodnotenie, „hodnotilo: N“, „doba přípravy:“ / „obtížnost:“ s hodnotou na ďalšom riadku.
+        for k, l in enumerate(L):
+            if l.startswith("hodnotilo:"): meta["votes"] = re.sub(r"\D", "", l); meta["rating"] = L[k - 1].replace(",", ".")
+            if l == "doba přípravy:" and k + 1 < len(L): meta["time"] = L[k + 1]
+            if l == "obtížnost:" and k + 1 < len(L): meta["difficulty"] = {"snadná": 1, "střední": 2, "náročná": 3}.get(L[k + 1])
+        s = next((k for k, l in enumerate(L) if l == "Suroviny" and k + 1 < len(L) and re.search(r"porc", L[k + 1])), None)
+        e = next((k for k, l in enumerate(L) if l.startswith("Postup přípravy")), None)
+        if s is None or e is None: return [], [], meta, "cs"
+        meta["portions"] = (re.search(r"\d+", L[s + 1]) or [None])[0]
+        ing = [l for l in L[s + 2:e] if not l.endswith(":")]
+        steps = []
+        for l in L[e + 1:]:
+            if re.match(r"^(Podělte se|Podobné recepty|Komentáře)", l): break
+            if re.fullmatch(r"\d+", l) or l.startswith("RADA:"): continue  # číslo kroku, odkaz na iný článok
+            steps.append(l)
+        return ing, steps, meta, "cs"
     if "apetitonline" in u:
         for k, l in enumerate(L):
             if re.match(r"^\(\d+x\)$", l):
@@ -91,6 +119,13 @@ def page_parts(d):
         if meta.get("yield") == "Porce" and ing: meta["yield"] = "Porce " + ing[0]; ing = ing[1:]
         steps, _ = between(r"^Postup přípravy$", [r"^Autor:"])
         steps = [l for l in steps if (re.search(r"[.!:]$", l) or len(l) > 90) and not re.match(r"^\d+x ", l)]  # bez odkazov na články
+        # Pod receptom býva článok (história, rady redakcie): kroky receptu podľa počtu krokov v dátach stránky,
+        # za nimi ešte rámčeky „Něco navíc“ / „Tip“, ktoré k receptu patria.
+        last = ld_last_step(d)
+        k = next((i + 1 for i in range(len(steps) - 1, -1, -1) if last and last[-30:] in steps[i]), 0)
+        if k:
+            while k < len(steps) and re.match(r"^(NĚCO NAVÍC|TIP|RADA|POZOR|VARIANTA)", steps[k]): k += 1
+            steps = steps[:k]
         return ing, steps, meta, "cs"
     if "vikendovepeceni" in u:
         i = next((k for k, l in enumerate(L) if l == "MÍŠA LANDOVÁ"), 0)

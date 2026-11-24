@@ -120,6 +120,8 @@ const LATER = /(zvyš|ostatn|druh[úáé]\s+(polovic|časť|tretin)|zbytok|zost�
 const ALL = /všetk\S* (\S+ )?(suroviny|surovín|prísady|prísad|ingrediencie|ingrediencií)/gi;
 /** Podstatné mená jedál a vrstiev: „syrová vrstva“ či „vanilkový krém“ nie je surovina syr ani vanilka. */
 const GENERIC = /^(krém|vrstv|náplň|náplne|náplni|plnk|plnok|základ|podklad|hmot|cest|zmes|polev|pen[uaoy]?$|kúpe|karamel|sneh|korpus|drobenk|sirup)/i;
+/** Riadok rozdelený na viac použití („3 vajcia (2 do cesta + 1 na potretie)“): pri zmienke sa ukáže „z 3 ks“. */
+const SPLIT_ORIG = /\(\s*\d+[^)]*(?:\+\s*\d+|,\s+\d+\s)[^)]*\)/;
 const PART = /(polovic|polovičk|tretin|štvrtin|časť|časti|zvyš|zvyšok|trochu|kúsok|po lyžiciach|po častiach|lyžicu|lyžičku|hrsť)[^\s,]*\s+([^\s,]+\s+)?$/i;
 
 /**
@@ -245,7 +247,7 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         // Vajcia po skoršom „žĺtku“/„bielku“: časť vajec už bola použitá („potrieme rozšľahaným vajíčkom“).
         const eggsUsed = ing.food === "vajce" && !scaled.some((o) => o.food === "zltok" || o.food === "bielok" || (o !== ing && o.food === "vajce")) &&
           steps.slice(0, si).some((p) => /(^|[^\p{L}])(žĺtk|žĺtok|bielk|bielok)/iu.test(p.text));
-        hits.push({ ing, start, end, score, part: PART.test(before) || later.has(ing) || partial.has(ing) || eggsUsed, adj: isAdj });
+        hits.push({ ing, start, end, score, part: PART.test(before) || later.has(ing) || partial.has(ing) || eggsUsed || SPLIT_ORIG.test(ing.orig ?? ""), adj: isAdj });
         break;
       }
     }

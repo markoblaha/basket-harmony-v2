@@ -140,8 +140,11 @@ export function scaleOrig(orig: string, f: number): string {
   const lead0 = orig.replace(re, (m: string, sp: string, a: string, dash?: string, b?: string, gap?: string, adj?: string, spoon?: string) => {
     // Pri pôvodnom počte porcií ostane riadok presne ako v origináli („3 lyžičky“, nie „1 lyžica“).
     // Zlomok sa len prepíše znakom („1/2“ → „½“), jednotka ostane.
-    if (spoon && f === 1 && /^\s*[\d/½¼¾⅓⅔]+(\s*[-–]\s*[\d/½¼¾⅓⅔]+)?\s/.test(m))
-      return m.replace(/(?<![\d/])([1-3])\/([234])(?![\d/])/g, (x: string, a: string, b: string) => (FRAC_GLYPH[`${a}/${b}`] ?? x));
+    if (spoon && f === 1 && /^\s*[\d/½¼¾⅓⅔]+(?:[,.]\d+)?(\s*[-–]\s*[\d/½¼¾⅓⅔]+(?:[,.]\d+)?)?\s/.test(m))
+      return m
+        .replace(/(?<![\d/])([1-3])\/([234])(?![\d/])/g, (x: string, a: string, b: string) => (FRAC_GLYPH[`${a}/${b}`] ?? x))
+        // Desatinná polovica či štvrtina ako znak, jednotka ostane („0,5 polievkovej lyžice“ → „½ polievkovej lyžice“).
+        .replace(/(?<![\d,.])(\d+)[,.](5|25|75)(?!\d)/g, (x: string, a: string, b: string) => (a === "0" ? "" : a) + ({ "5": "½", "25": "¼", "75": "¾" } as Record<string, string>)[b]!);
     if (spoon) return sp + scaleSpoon(numOf(a) * f, dash && b ? numOf(b) * f : null, spoon !== "lyžič", !!adj, dash ?? "–", gap ?? " ");
     if (f === 1 && !m.includes(".")) return m;
     // Štipka a vajcia sa nedelia: najmenej 1, inak celé čísla („0,5 štipka soli“ ani „1,5 vajca“ sa nepíše).
