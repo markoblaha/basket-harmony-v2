@@ -10,6 +10,16 @@ import type { Ingredient, Recipe, RecipeCategory } from "./types";
 
 /** Čas a náročnosť; pri receptoch z knihy len to, čo ukazuje stránka zdroja (recept nesmie obsahovať odhady). */
 /** Čas receptu na kartách: pri receptoch z knihy len čas zo stránky zdroja (inak prázdne), pri vlastných minúty. */
+/** Čas zo stránky jednotne: „160 min“ → „2 h 40 min“, „2 h 0 min“ → „2 h“; pásma („< 90 min“) ostanú, ako sú. */
+export function pageTimeText(s?: string | null): string | undefined {
+  if (!s) return undefined;
+  const m = s.trim().match(/^(?:(\d+)\s*h)?\s*(?:(\d+)\s*min)?$/);
+  if (!m || (!m[1] && !m[2])) return s;
+  const min = Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0);
+  if (min < 60) return t("rk.minutes", { min });
+  const h = Math.floor(min / 60), r = min % 60;
+  return r ? t("kb.hm", { h, m: r }) : t("kb.h", { h });
+}
 export const recipeTime = (r: Recipe): string => (r.book ? (r.book.pageTime ?? "") : t("rk.minutes", { min: r.minutes }));
 export const recipeMeta = (r: Recipe) => (r.book ? [r.book.pageTime, r.book.pageDiff && t(`rc.diff.${r.book.pageDiff}` as Key)].filter(Boolean).join(" · ") : t("rc.meta", { min: r.minutes, diff: t(`rc.diff.${r.difficulty}` as Key) }));
 export const isSweet = (r: Recipe) => r.category === "sladke" || r.tags.includes("sladke");
@@ -494,6 +504,12 @@ export function matchesTerms(r: Recipe, terms: string[]) {
   if (!terms.length) return true;
   const hay = normalizeName([r.name, categoryName(r.category), ...r.tags, ...r.ingredients.map(ingName)].join(" "));
   return terms.every((w) => hay.includes(w));
+}
+
+/** Koľko hľadaných slov je priamo v názve receptu – takéto recepty idú vo výsledkoch prvé („linecké“ → Linecké koláčiky pred cheesecakom s lineckými sušienkami). */
+export function titleHits(r: Recipe, terms: string[]) {
+  const name = normalizeName(r.name);
+  return terms.filter((w) => name.includes(w)).length;
 }
 
 export function matchesFilters(r: Recipe, f: Filters) {

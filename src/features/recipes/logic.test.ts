@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buyPlan, formatAmount, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig } from "./logic";
+import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig } from "./logic";
 import { recipeArt } from "@/mockup/kit";
 import type { Ingredient, Recipe } from "./types";
 
@@ -143,5 +143,16 @@ describe("scaleOrig – pôvodný riadok suroviny zo zdroja", () => {
     expect(scaleOrig("1-2 lžičky mleté červené papriky", 2)).toBe("2-4 lžičky mleté červené papriky");
     expect(scaleOrig("1/2 lžičky mletého zázvoru", 2)).toBe("1 lžičky mletého zázvoru");
     expect(scaleOrig("175 g vlašských orechov Alesto", 0.5)).toBe("87,5 g vlašských orechov Alesto");
+  });
+});
+
+describe("pageTimeText", () => {
+  it("zjednotí zápis času zo stránky", () => {
+    expect(pageTimeText("160 min")).toBe("2 h 40 min");
+    expect(pageTimeText("2 h 0 min")).toBe("2 h");
+    expect(pageTimeText("1 h 30 min")).toBe("1 h 30 min");
+    expect(pageTimeText("45 min")).toBe("45 min");
+    expect(pageTimeText("< 90 min")).toBe("< 90 min");
+    expect(pageTimeText(undefined)).toBeUndefined();
   });
 });

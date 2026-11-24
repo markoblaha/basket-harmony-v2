@@ -40,6 +40,9 @@ export const SUBCATS: Record<string, string[]> = {
 
 /** Do koľko € na porciu je jedlo „lacné“. */
 export const CHEAP = 1.2;
+/** Cena za porciu, ak ju appka pozná (0 = neznáme ceny surovín, nie „zadarmo“). */
+export const knownCost = (fact?: { cost: number }) => (fact && fact.cost > 0 ? fact.cost : null);
+export const isCheap = (fact?: { cost: number }) => (knownCost(fact) ?? 99) <= CHEAP;
 export const RCOLS: { id: string; e: string; test: ((r: Recipe) => boolean) | null }[] = [
   { id: "rychle", e: "timer", test: (r) => r.minutes <= 30 },
   { id: "deti", e: "teddy", test: (r) => r.tags.includes("deti") },
@@ -188,7 +191,7 @@ export function useRecipeFacts(householdId: string, recipes: Recipe[], find: (id
 /** Karta receptu – rovnaká všade: obrázok, názov, čas a cena za porciu. */
 export function RCard({ r, onOpen, wide, fav, fact }: { r: Recipe; onOpen: () => void; wide?: boolean; fav?: boolean; fact?: { cost: number; have: number; all: number } }) {
   const a = art(r);
-  const meta = [recipeTime(r), fact && fact.cost > 0 ? t("rk.perPortion", { price: eur(fact.cost) }) : ""].filter(Boolean).join(" · ");
+  const meta = [recipeTime(r), fact && fact.cost > 0 ? t(r.portions > 1 ? "rk.perPortion" : "rk.perRecipe", { price: eur(fact.cost) }) : ""].filter(Boolean).join(" · ");
   return (
     <button type="button" className={`rcard${wide ? " wide" : ""}`} onClick={onOpen}>
       <span className={`rimg${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>

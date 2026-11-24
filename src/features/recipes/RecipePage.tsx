@@ -207,7 +207,7 @@ export function RecipePage() {
                 {yieldWhole ? t("kb.kcalWhole", { kcal: formatNumber(kcal) }) : `${kcal} kcal`}
               </span>
             )}
-            {perPortion > 0 && <span className="gr">{t("rk.perPortion", { price: eur(perPortion) })}</span>}
+            {perPortion > 0 && <span className="gr">{t(por > 1 ? "rk.perPortion" : "rk.perRecipe", { price: eur(perPortion) })}</span>}
             {alg && (
               <span>
                 <I n="warning" />

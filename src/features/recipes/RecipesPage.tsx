@@ -3,7 +3,7 @@
  * rýchly výber, odporúčané, zdroje), Moje (pridať vlastný, obľúbené, pridané vami, naposledy varené)
  * a Plán týždňa (7 dní; chýbajúce suroviny jedným ťuknutím do nákupu).
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -11,7 +11,7 @@ import { useProducts } from "@/features/analytics/api";
 import { useLists } from "@/features/lists/api";
 import { addDays, isoDay } from "@/features/lists/dates";
 import { errorMessage } from "@/lib/errors";
-import { formatDateTime, t, tn, type Key } from "@/i18n";
+import { formatDateTime, formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
@@ -19,12 +19,15 @@ import { Btn } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
 import { ImportSheet } from "./ImportSheet";
-import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, toListEntry } from "./logic";
-import { CHEAP, RCATS, RCOLS, RCard, art, recipeRows, useRecipeFacts } from "./mk";
+import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, toListEntry } from "./logic";
+import { RCATS, RCOLS, RCard, art, isCheap, recipeRows, useRecipeFacts } from "./mk";
 import { PlanSheet } from "./sheets";
 import type { Recipe } from "./types";
 
 type Tab = "discover" | "mine" | "plan";
+
+/** Počet výsledkov hľadania na jednu stránku (ďalšie cez „Ďalšie recepty“). */
+const PAGE = 12;
 
 export function RecipesPage() {
   const { household } = useHousehold();
@@ -58,7 +61,8 @@ export function RecipesPage() {
     if (!query.trim()) return null;
     const { terms, filters } = interpretQuery(query);
     const strong = recipes.all.filter((r) => matchesFilters(r, filters) && matchesTerms(r, terms));
-    if (strong.length) return { miss: false, list: strong.slice(0, 4 + more * 4), total: strong.length };
+    strong.sort((a, b) => titleHits(b, terms) - titleHits(a, terms));
+    if (strong.length) return { miss: false, list: strong.slice(0, PAGE + more * PAGE), total: strong.length };
     const loose = recipes.all.filter((r) => matchesFilters(r, filters) || terms.some((w) => matchesTerms(r, [w])));
     return { miss: true, list: loose.slice(0, 4), total: loose.length };
   }, [query, more, recipes.all]);
@@ -66,6 +70,12 @@ export function RecipesPage() {
     setQuery(v.trim());
     setMore(0);
   };
+  // Hľadá už počas písania (krátko po poslednom písmene), nielen po stlačení „Hľadať“.
+  useEffect(() => {
+    if (q.trim() === query) return;
+    const id = window.setTimeout(() => run(q.trim().length >= 2 ? q : ""), 350);
+    return () => window.clearTimeout(id);
+  }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Plán týždňa
   const today = new Date();
@@ -114,7 +124,7 @@ export function RecipesPage() {
     .filter((r): r is Recipe => !!r)
     .slice(0, 6);
   const sources = [...new Set(recipes.mine.map((r) => r.source || t("rk.srcMine")))];
-  const count = (test: ((r: Recipe) => boolean) | null) => (test ? recipes.catalog.filter(test).length : recipes.catalog.filter((r) => (facts.get(r.id)?.cost ?? 99) <= CHEAP).length);
+  const count = (test: ((r: Recipe) => boolean) | null) => (test ? recipes.catalog.filter(test).length : recipes.catalog.filter((r) => isCheap(facts.get(r.id))).length);
 
   return (
     <div className="stack">
@@ -164,7 +174,7 @@ export function RecipesPage() {
               {results ? (
                 <>
                   <div className="h2">
-                    {results.miss ? t("rk.similar") : t("rk.results")}
+                    {results.miss ? t("rk.similar") : t("rk.resultsN", { n: formatNumber(results.total) })}
                     <button
                       type="button"
                       className="a"

@@ -414,7 +414,7 @@ const TasteCard = memo(
                 {r.book ? r.book.pageTime : duration(r.minutes)}
               </span>
             )}
-            {fact && fact.cost > 0 && <span>{t("rk.perPortion", { price: eur(fact.cost) })}</span>}
+            {fact && fact.cost > 0 && <span>{t(r.portions > 1 ? "rk.perPortion" : "rk.perRecipe", { price: eur(fact.cost) })}</span>}
           </div>
           <div className="tst-have">
             {fact && fact.all > 0 && (

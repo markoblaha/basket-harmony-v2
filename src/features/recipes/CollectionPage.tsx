@@ -9,7 +9,7 @@ import { t, tn, type Key } from "@/i18n";
 import { E, Back, MkHeader, Seg } from "@/mockup/ui";
 import { eur } from "@/mockup/kit";
 import { useFavorites, useRecipes } from "./api";
-import { CHEAP, RCATS, RCOLS, RCard, SUBCATS, useRecipeFacts } from "./mk";
+import { CHEAP, RCATS, RCOLS, RCard, SUBCATS, isCheap, knownCost, useRecipeFacts } from "./mk";
 import type { Recipe } from "./types";
 
 type Sort = "rec" | "fast" | "cheap";
@@ -37,7 +37,7 @@ export function CollectionPage() {
   } else if (kind === "col") {
     const c = RCOLS.find((x) => x.id === id) ?? RCOLS[0]!;
     title = t(`rk.col.${c.id}` as Key);
-    list = c.test ? recipes.all.filter(c.test) : recipes.all.filter((r) => (facts.get(r.id)?.cost ?? 99) <= CHEAP);
+    list = c.test ? recipes.all.filter(c.test) : recipes.all.filter((r) => isCheap(facts.get(r.id)));
     if (c.id === "lacne") sub = t("rk.cheapSub", { price: eur(CHEAP) });
   } else {
     title = id;
@@ -49,7 +49,7 @@ export function CollectionPage() {
   const f = (r: Recipe) => facts.get(r.id);
   const ratio = (r: Recipe) => (f(r) ? f(r)!.have / Math.max(1, f(r)!.all) : 0);
   const sorted = [...list].sort(
-    sort === "fast" ? (a, b) => a.minutes - b.minutes : sort === "cheap" ? (a, b) => (f(a)?.cost ?? 99) - (f(b)?.cost ?? 99) : (a, b) => ratio(b) - ratio(a),
+    sort === "fast" ? (a, b) => a.minutes - b.minutes : sort === "cheap" ? (a, b) => (knownCost(f(a)) ?? 99) - (knownCost(f(b)) ?? 99) : (a, b) => ratio(b) - ratio(a),
   );
 
   return (

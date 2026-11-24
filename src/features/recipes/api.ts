@@ -12,6 +12,7 @@ import { currentHouseholdId } from "@/features/household/current";
 import type { Json } from "@/lib/database.types";
 import { injectBookPics } from "./kniha";
 import { FOODS } from "./foods";
+import { pageTimeText } from "./logic";
 import type { BookCheck, Ingredient, Meat, QA, Recipe, RecipeCategory, Step } from "./types";
 
 export const recipeKeys = {
@@ -129,7 +130,7 @@ export function useBookRecipes() {
             // Čas práce len ak ho uvádza zdroj (inak by bol odhad – recept musí byť presne podľa stránky).
             active: r.active_minutes ?? undefined,
             // Čas a náročnosť presne tak, ako ich ukazuje stránka zdroja (verification.page); bez nich sa neukážu.
-            pageTime: pageOf(r.verification).time,
+            pageTime: pageTimeText(pageOf(r.verification).time),
             pageDiff: pageOf(r.verification).difficulty,
             wait: r.wait ?? undefined,
             scale: (r.scale ?? undefined) as "free" | "piece" | "whole" | undefined,
