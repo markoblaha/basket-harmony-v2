@@ -79,6 +79,8 @@ def parse(path):
 
 def timer(t):
     if re.search(r"pred začatím|pred začiatkom", t): return None
+    # čas v podmienke („Ak šľaháte ručne, trvá to asi 40 minút“) nie je časovač kroku
+    if re.search(r"(^|[.!?]\s+)(Ak|Pokiaľ|Keby)\b[^.]*\d+\s*(minút|minúty|hodín|hodiny)", t): return None
     m = re.findall(r"(\d+)(?:\s*[–-]\s*\d+)?\s*(minút|minúty|minútu|min\b|hodín|hodiny|hodinu)", t)
     if len(m) != 1: return None
     v = int(m[0][0]) * (60 if m[0][1].startswith("hod") else 1)
