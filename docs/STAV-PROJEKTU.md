@@ -1099,6 +1099,18 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Opravy: „kávou“ v kréme je rozpustná káva skupiny, nie kávové zrná na ozdobu (prívlastok nájdený priamo v zmienke
     sa ráta len celý); kontrola Oetkera vynecháva osamotené číslo pred nadpisom skupiny a pomôcky (pečiatka, koliesko
     na vykrajovanie); „Doba sušenia“ sa pripája ku kroku ako „Doba pečenia“. Stav: 299 sladkých receptov.
+    **Dávka 9 (24. 11., batch 38, `davka9/`, všetko Kuchyňa Lidla):** 49 receptov – 18 tort (čokoládová s jahodami,
+    tvarohovo-čokoládová, makovo-višňová, španielska pomarančová, narodeninová, hroznová, čokoládovo-orechová,
+    smotanovo-višňová, čokoládovo-malinová, pomarančová bezé, ananásovo-kokosová, red velvet, jablková s karamelom,
+    mandľová s mascarpone, citrónová s makom, gaštanová s višňami v rume, tarta de Santiago, piškótová s mangom),
+    12 cheesecakov, mille-feuilles, 2 éclairs, jogurtový a medový krémeš, veterníky, deluxe tortičky, tartaletky, 3 tarty,
+    4 rolády, 2 brownies, citrónové cupcakes, mrkvový koláč. Vyradené: kávová roláda (stránka uvádza ilustračnú fotku),
+    čajová roláda (na fotke reklamný banner), cremeschnitt (lístkové cesto „podľa iného receptu“ – postup by bol neúplný).
+    Generátor `navrh.py`: ďalšie značky Lidla (Harvin, Green Grocer's, Goldessa, McEnnedy, Toppo…), podnadpisy „Na ozdobu“
+    ako skupina, krátky prvý krok za pomôckami sa už nestratí, krok rozdelený na dva riadky (končí čiarkou) sa spojí;
+    `overit.py` vynecháva pomôcky aj pri „Potrebujeme:“ a neprehliadne krok bez bodky na konci. Kroky: „zvyšok
+    smotanového krému“ nie je zvyšok smotany, zmienka suroviny za „všetky suroviny“ v tom istom kroku sa už neráta,
+    „jahôd“ sú jahody. Stav: 348 sladkých receptov – cieľ ~350 splnený.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

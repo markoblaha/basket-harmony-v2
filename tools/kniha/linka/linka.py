@@ -162,16 +162,16 @@ def photos(rid, fotodir, outdir, choice=None, small=False):
 
 EQUIP = re.compile(r"forma|plech(?!ovk)|dóz|zmrzlinovač|dezertn\S* pohár|pohár\S* sklenen|šľahač|šlehač|váľok|valček|mixér|robot|vrecko|sáček|misk|hrniec|kastról|panvic|košíčk|rádielko|formičk|trubičk|papier|fóli|strúhadl|teplomer|stierk|metličk|sitko|pučidl|škrabk|špajdľ|pierko|utierk|podložk|pištoľ|nádob|tvoriteľ|vykrajovačk", re.I)
 
-def pomocky(snap):
+def pomocky(snap, stop=()):
     """Pomôcky presne zo stránky: Lidl – zoznam „Potrebujeme“, Dr. Oetker – pomôcky medzi prísadami."""
-    L = [l.strip() for l in snap["text"].split("\n") if l.strip()]
+    L = [l.replace("\u00a0", " ").strip() for l in snap["text"].split("\n") if l.strip()]
     out = []
     if "kuchynalidla" in snap["url"]:
-        i = next((k for k, l in enumerate(L) if l.lower() == "potrebujeme"), None)
+        i = next((k for k, l in enumerate(L) if l.lower().rstrip(":") == "potrebujeme"), None)
         if i is not None:
             for l in L[i + 1:]:
                 if re.match(r"^(POSTUP|Postup|Čas \w+:)", l) or l.endswith(".") or (len(l) > 90 and "," not in l): break
-                if l in ("Cesto", "Muffiny", "Krém", "Korpus", "Suroviny"): break
+                if l in ("Cesto", "Muffiny", "Krém", "Korpus", "Suroviny") or l in stop: break  # nadpis prvého kroku
                 out += [x.strip() for x in re.split(r",\s+", l) if x.strip()]
     elif "oetker" in snap["url"]:
         a = next((k for k, l in enumerate(L) if l in ("Prísady", "Přísady")), None)
@@ -199,7 +199,7 @@ def row(r, ph, snap=None):
            "time_estimated": False}
     if page: ver["page"] = page
     return {"id": r["id"], "name": r["name"], "sub": r["sub"], "minutes": max(1, minutes), "difficulty": page.get("difficulty"),
-            "portions": r["portions"], "scale": r["scale"], "yield": r["yield"], "tools": pomocky(snap) if snap else [],
+            "portions": r["portions"], "scale": r["scale"], "yield": r["yield"], "tools": pomocky(snap, {i.get("group") for i in r["ings"]} | {s.get("group") for s in r["steps"]}) if snap else [],
             "ingredients": [{k: v for k, v in i.items() if v not in ("", None)} | {"qty": i["qty"]} for i in r["ings"]],
             "steps": r["steps"], "verification": ver, "image_path": f"/kniha/v2/{r['id']}_p-1.webp", "image_count": len(ph),
             "src": r["src"]}

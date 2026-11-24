@@ -5,11 +5,16 @@ python3 navrh.py <priečinok snímkov> <výstup.txt> id:podkategória [id:podkat
 """
 import json, re, sys
 
-BRANDS = r"\s+(Belbake|Pilos|Kania|Alesto( Fine)?|Fin Carr[ée]|Vita D[´'’]or|Milbona|Maribel|Sympathica|Freshona|Tastino|Mikado|Promienna|Uniferm|Gardis|Confeira|Italiamo|Lovilio|Flaggis|Bellarom|Pikok|Alliance|Primadonna|Dr\. ?Oetker(?= |$)|Alpenmark|Deluxe|Solevita|Snack Day|Crownfield|Baresa|Combino|Vitasia|Kuchyňa Lidla|Lidl|Fairglobe|Way to Go|Bellarom|Dulano|Cien|Confiserie Firenze|Campo Largo|Gelatelli|Vemondo|Milbonaa?|Queen Margot|Armilar|Sondey|Chef Select( & You)?|Vita D‘or|Mlekovita)(?=\s|$|,)"
+BRANDS = r"\s+(Belbake|Pilos|Kania|Alesto( Fine)?|Fin Carr[ée]|Vita D[´'’]or|Milbona|Maribel|Sympathica|Freshona|Tastino|Mikado|Promienna|Uniferm|Gardis|Confeira|Italiamo|Lovilio|Flaggis|Bellarom|Pikok|Alliance|Primadonna|Dr\. ?Oetker(?= |$)|Alpenmark|Deluxe|Solevita|Snack Day|Crownfield|Baresa|Combino|Vitasia|Kuchyňa Lidla|Lidl|Fairglobe|Way to Go|Bellarom|Dulano|Cien|Confiserie Firenze|Campo Largo|Gelatelli|Vemondo|Milbonaa?|Queen Margot|Armilar|Sondey|Chef Select( & You)?|Vita D‘or|Mlekovita|Harvin|Green Grocer[´'’]s|Acentino|Goldessa( [Cc]lassic)?|Vitafit|Choco Nussa|Basini|Lupilu|McEnnedy|Toppo|Casstello|Fin Car[eé]+|Crusti Croc|J\. D\. Gross|Sir Edward Tea|(?<=syra\s)Classic|(?<=kávy\s)Gold|Favorina|Bon Gelati|Cachet|Fin Carre|Ballino|Mister Choc|Rapeseed|Bio Organic)(?=\s|$|,)"
 FOODS = [  # (regex v názve, potravina) – prvá zhoda vyhráva
+    (r"sušien|keks|praclík", "susienky"), (r"džem|lekvár|marmelád", "dzem"), (r"kôr\S* z .{0,8}citrón|šťava a kôra z \d+ citr", "citron_kora"), (r"kondenz", "kondenz"), (r"mang[oa]", "mango"), (r"vloč", "ovsene_vlocky"), (r"mät|mát", "mata"), (r"zrnkov\S* káv", "kava"),
+    (r"smotanov\S* nátierk", "kremovy_syr"), (r"pralink", "cukrove_zdobenie"), (r"zemiakov\S* škrob|kukuričn\S* škrob", "skrob"), (r"hrozn|ríbez|physalis|kiwi|mandarínk|figy|figa", "ovocie"),
+    (r"cmar", "cmar"), (r"ocot|octu", "ocot"), (r"amarett", "amaretto"), (r"^(?!.*kôr).*pomaranč", "pomaranc"), (r"karamelov\S* polev", "karamelova_omacka"), (r"karamelk", "karamelky"),
+    (r"nugát", "lieskove_oriesky"), (r"nátierk\S* z čerstv\S* syr|čerstv\S* syr", "kremovy_syr"), (r"stuh|sviečk", "cukrove_zdobenie"), (r"limet", "limetka"), (r"marakuj|maracuj", "maracuja"),
+    (r"arašidov\S* masl", "arasidove_maslo"), (r"cvikl", "ovocie"), (r"mrkv", "mrkva"), (r"lístkov\S* cest", "listkove_cesto"),
     (r"perníkov\S* koreni|korenie spekulatius", "pernikove_korenie"), (r"rozpustn\S* káv|instantn\S* káv", "instantna_kava"), (r"kávov\S* zŕn|espress|mlet\S* káv", "kava"),
     (r"pomaranč\S* kôr|kôr\S* z \d* ?pomaranč", "pomarancova_kora"), (r"farbiv|farba gél", "farbivo"), (r"smeta-fix|stužovač", "stuzovac"),
-    (r"polev\S* svetl|svetl\S* polev|biel\S* polev|zdobiac\S* polev", "cokolada_biela"), (r"zdobeni|perličk|posýpk\S* farebn", "cukrove_zdobenie"),
+    (r"polev\S* svetl|svetl\S* polev|biel\S* polev|zdobiac\S* polev", "cokolada_biela"), (r"(?<!na o)(?<!na )zdobeni|perličk|posýpk\S* farebn", "cukrove_zdobenie"),
     (r"fondán", "fondan"), (r"aníz", "aniz"), (r"rozmarín", "rozmarin"), (r"masť", "mast"), (r"ananás", "ovocie"), (r"vanilkov\S* extrakt", "vanilka"),
     (r"lístkov\S* cest|cesto lístkov", "listkove_cesto"), (r"mal[ií]n", "maliny"), (r"zemiak", "zemiaky"), (r"javorov", "javorovy_sirup"), (r"mät", "mata"),
     (r"krupicov\S* cuk", "cukor"), (r"krupic", "krupica"), (r"granátov", "ovocie"), (r"vanilkov\S* struk|vanilkový lusk", "vanilka"), (r"klinč", "klincek"), (r"solamyl|gustin", "skrob"), (r"nektarin", "ovocie"),
@@ -20,7 +25,7 @@ FOODS = [  # (regex v názve, potravina) – prvá zhoda vyhráva
     (r"polohrub\S* múk|múka polohrub", "muka_polohruba"), (r"hrub\S* múk|múka hrub", "muka_hruba"), (r"špaldov\S* múk", "muka_spaldova"), (r"múk|múka", "muka"),
     (r"kypriac|prášok do pečiva|prášku do pečiva", "prasok"), (r"sód", "soda"), (r"droždi", "drozdie"), (r"žĺt|žlt", "zltok"), (r"bielk|bielok", "bielok"), (r"vaj", "vajce"),
     (r"smotan\S* na šľahanie|šľahačk", "smotana_sladka"), (r"kysl\S* smotan", "kysla_smotana"), (r"mascarpone", "mascarpone"), (r"ricott", "ricotta"),
-    (r"smotanov\S* syr|krémov\S* syr|cottage", "kremovy_syr"), (r"tvaroh", "tvaroh"), (r"jogurt", "jogurt_biely"), (r"mliek", "mlieko"), (r"masl", "maslo"),
+    (r"smotanov\S* syr|krémov\S* syr|cottage", "kremovy_syr"), (r"tvaroh", "tvaroh"), (r"gréck\S* jogurt|jogurt\S* gréck", "jogurt_grecky"), (r"jogurt", "jogurt_biely"), (r"mliek", "mlieko"), (r"masl", "maslo"),
     (r"bielej čokolád|biela čokolád", "cokolada_biela"), (r"mliečn\S* čokolád", "cokolada_mliecna"), (r"čokolád|poleva tmav|polevy tmav", "cokolada_horka"), (r"kaka", "kakao"),
     (r"pudin|zlatý klas s|creme", "puding"), (r"zlat\S* klas|škrob", "skrob"), (r"želatín", "zelatina"), (r"tortov\S* želé", "tortove_zele"),
     (r"mak", "mak"), (r"lieskov", "lieskove_oriesky"), (r"mand", "mandle"), (r"pistáci", "pistacie"), (r"orech|oriešk", "orechy"), (r"hrozien", "hrozienka"),
@@ -30,12 +35,12 @@ FOODS = [  # (regex v názve, potravina) – prvá zhoda vyhráva
     (r"vod", "voda"), (r"med", "med"), (r"piškót", "piskoty"), (r"sušienk|keks", "susienky"), (r"gaštan", "gastanove_pyre"), (r"marcipán", "marcipan"),
     (r"soľ|sol[ií]\b", "sol"), (r"cukr|cukor", "cukor"), (r"kondenz", "kondenz"), (r"ovoci|brosk", "ovocie"),
 ]
-UNITS = [(r"kg\b", "g", 1000), (r"g\b", "g", 1), (r"l\b", "ml", 1000), (r"ml\b", "ml", 1), (r"(zarovnan\S* |vrchovat\S* )?(PL|polievkov\S* lyžic\S*|lyžic\S*|lyžíc)\b", "lyzica", 1),
-         (r"(zarovnan\S* )?(KL|ČL|lyžičk\S*|lyžičiek|kávov\S* lyžičk\S*)\b", "lyzicka", 1), (r"(balíč\S*|balen\S*)\b|(?=kypriaci prášok)|(?=vanilínový cukor)", "pack", 1), (r"štipk\S*", "stipka", 1),
+UNITS = [(r"kg\b", "g", 1000), (r"g\b", "g", 1), (r"l\b", "ml", 1000), (r"ml\b", "ml", 1), (r"(zarovnan\S* |vrchovat\S* |kopcov\S* )?(PL|polievkov\S* lyžic\S*|lyžic\S*|lyžíc)\b", "lyzica", 1),
+         (r"(zarovnan\S* |kopcov\S* )?(KL|ČL|lyžičk\S*|lyžičiek|kávov\S* lyžičk\S*)\b", "lyzicka", 1), (r"(balíč\S*|balen\S*|balík\S*)\b|(?=vanil[ií]nov\S* cukr)|(?=\S+ pudin)|(?=kypriaci prášok)|(?=vanilínový cukor)", "pack", 1), (r"štipk\S*", "stipka", 1),
          (r"hrnč\S*|hrnček", "hrncek", 1), (r"hrs\S*", "hrst", 1), (r"ks\b|kus\S*", "ks", 1)]
 
 def num(s):
-    s = s.replace(",", ".").replace("½", "0.5").replace("polovica", "0.5")
+    s = s.replace(",", ".").replace("½", "0.5").replace("¼", "0.25").replace("¾", "0.75").replace("polovica", "0.5")
     m = re.match(r"(\d+(?:\.\d+)?)(?:\s*/\s*(\d+))?", s)
     if not m: return 0
     return float(m.group(1)) / float(m.group(2)) if m.group(2) else float(m.group(1))
@@ -45,9 +50,9 @@ NAMES = dict(re.findall(r'^\s*([a-z0-9_]+): f\("([^"]+)"', open(os.path.join(os.
 
 def guess(orig):
     o = re.sub(r"^(asi|cca)\s+", "", orig)
-    o = re.sub(r"^(\d+) a ½", lambda m: str(int(m.group(1))) + ".5", o)
+    o = re.sub(r"^(\d+) a (½|1/2)", lambda m: str(int(m.group(1))) + ".5", o)
     q, unit, rest = 0, "", o
-    m = re.match(r"^(\d+(?:[,.]\d+)?(?:\s*/\s*\d+)?|½|polovica)(?:\s*[–-]\s*\d+(?:[,.]\d+)?)?\s*(.*)$", o)
+    m = re.match(r"^(\d+(?:[,.]\d+)?(?:\s*/\s*\d+)?|½|¼|¾|polovica)(?:\s*[–-]\s*\d+(?:[,.]\d+)?)?\s*(.*)$", o)
     if m:
         q, rest = num(m.group(1)), m.group(2)
         unit = "ks"
@@ -55,8 +60,11 @@ def guess(orig):
             mm = re.match(rf"({rx})\s*(.*)$", rest, re.I)
             if mm: unit, q, rest = u, q * f, mm.group(mm.lastindex); break
     elif re.match(r"^štipk", o): q, unit = 1, "stipka"
+    elif re.search(r"(kôr\S*|šťav\S*) zo? (\d+) ?\S", o): q, unit = int(re.search(r"(kôr\S*|šťav\S*) zo? (\d+)", o).group(2)), "ks"
     food = next((f for rx, f in FOODS if re.search(rx, rest, re.I)), "?")
-    label = NAMES.get(food, re.sub(r"\(.*?\)|Dr\. ?Oetker", "", rest).strip(" ,"))
+    label = NAMES.get(food, "") if food not in ("ovocie", "cukrove_zdobenie", "?") else ""
+    label = label or re.sub(r"\(.*?\)|Dr\. ?Oetker", "", rest).strip(" ,")
+    if re.search(r"šťav", rest) and food in ("citron", "pomaranc", "limetka"): label = {"citron": "citrónová šťava", "pomaranc": "pomarančová šťava", "limetka": "limetková šťava"}[food]
     label = label[0].lower() + label[1:] if label else label
     q = round(q, 3)
     return label, food, (int(q) if q == int(q) else q), unit
@@ -73,17 +81,20 @@ def lidl(d, rid, sub):
     ings, grp, groups = [], "", []
     for l in L[y + 1:e]:
         if l == "Suroviny": continue
-        if not re.search(r"\d", l) and len(l) < 25 and not re.search(r"\b(na|olej|soľ|maslo|cukor|múka)\b", l, re.I) and l[0].isupper():
-            grp = l; groups.append(l); continue
-        ings.append((strip_brands(l), grp))
+        if not re.search(r"\d", l) and len(l) < 25 and not re.search(r"\b(na|olej|soľ|maslo|cukor|múka)\b", l, re.I) and l[0].isupper() or re.fullmatch(r"Na (ozdob\S*|dozdob\S*|zdob\S*|posypanie|potretie|polevu|servírovanie|dokončenie)( a \S+)?", l):
+            grp = l.rstrip(":"); groups.append(grp); continue
+        ings.append((strip_brands(l.lstrip("•· ").strip()), grp))
     end = next(k for k, l in enumerate(L) if l.startswith("Pridať do kuchárskej knihy"))
     steps, head, skip = [], None, False
     for l in L[e + 1:end]:
         if re.match(r"^(POSTUP|Postup)$", l): skip = False; continue
-        if re.match(r"^(POTREBUJEME|Potrebujeme)$", l): skip = True; continue
+        if re.match(r"^(POTREBUJEME|Potrebujeme):?$", l): skip = True; continue
         if re.match(r"^Čas \w+:", l): continue
-        if skip and not (len(l) > 60 and l.endswith(".")): continue
+        if skip and l in groups: skip = False; head = l; continue  # nadpis kroku = názov skupiny surovín hneď za pomôckami
+        if skip and not re.search(r"[.!?,]$|[.!?] [A-ZÁČĎÉÍĽŇÓŠŤÚÝŽ]", l): continue  # pomôcky nekončia bodkou ani nemajú vetu vnútri, krok áno
         skip = False
+        if steps and steps[-1][0] == "S" and steps[-1][1].endswith(",") and l[:1].islower():  # krok rozdelený na dva riadky
+            steps[-1] = ("S", steps[-1][1] + " " + l, steps[-1][2]); continue
         if l.startswith("Tip:"): steps.append(("TIP", l[4:].strip(), head)); continue
         if not re.search(r"[.!?]$", l) and len(l) < 45: head = l; continue
         steps.append(("S", l, head))

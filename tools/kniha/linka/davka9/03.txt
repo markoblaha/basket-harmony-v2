@@ -1,0 +1,429 @@
+=== kremovy_cheesecake_susienky
+nazov: Krémový cheesecake so sušienkami
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kremovy-cheesecake-so-susienkami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Korpus
+180 g Neo sušienok | kakaové sušienky Neo | susienky | 180 | g | Korpus
+100 g hladkej múky | hladká múka | muka | 100 | g | Korpus
+70 g roztopeného masla | maslo | maslo | 70 | g | Korpus
+## Náplň
+300 g nátierky z čerstvého syra | krémový syr (Lučina, Philadelphia) | kremovy_syr | 300 | g | Náplň
+300 g tučného roztierateľného tvarohu | tvaroh | tvaroh | 300 | g | Náplň
+300 g kyslej smotany (18 %) | kyslá smotana | kysla_smotana | 300 | g | Náplň
+200 g bielej čokolády | biela čokoláda | cokolada_biela | 200 | g | Náplň
+4 vajíčka | vajcia | vajce | 4 | ks | Náplň
+180 g Neo sušienok | kakaové sušienky Neo | susienky | 180 | g | Náplň
+## Poleva
+250 g kyslej smotany (18 %) | kyslá smotana | kysla_smotana | 250 | g | Poleva
+40 g práškového cukru | práškový cukor | cukor_mly | 40 | g | Poleva
+## Ozdoba
+90 g Neo sušienok | kakaové sušienky Neo | susienky | 90 | g | Ozdoba
+[postup]
+### Korpus
+[Korpus] V mixéri rozomelieme sušienky, zmiešame s hladkou múkou a roztopeným maslom. Vzniknutou zmesou vystelieme dno formy a vyrobíme aj 1 cm vysoké okraje po celom obvode formy. Pomocou lyžičky zmes rovnomerne utlačíme. Sušienkový korpus dáme zapiecť na 10 minút do rúry vyhriatej na 180 °C. Predpečený korpus necháme vychladnúť.
+### Náplň
+[Náplň] V robote zmiešame nátierku z čerstvého syra, tvaroh a smotanu. Vo vodnom kúpeli roztopíme čokoládu. K tvarohovej zmesi na najnižšej rýchlosti zašľaháme po jednom vajíčka. Potom ešte zašľaháme vlažnú roztopenú čokoládu. Na predpečený korpus rovnomerne nalejeme malú časť krému. Naň poukladáme vrstvu sušienok a pritlačíme ku dnu, aby sa počas pečenia nehýbali. Zalejeme zvyšným krémom a pečieme v rúre vyhriatej na 120 °C približne 1 hodinu. Upečený cheesecake necháme vychladnúť a následne ho dáme stuhnúť do chladničky.
+### Poleva
+[Poleva] Smotanu s cukrom vymiešame dohladka a rovnomerne nanesieme na cheesecake. Necháme ho stuhnúť v chladničke ideálne cez noc. Na druhý deň uvoľníme z formy a ozdobíme sušienkami.
+
+=== nepeceny_jogurtovy_cheesecake
+nazov: Nepečený jogurtový cheesecake s orieškami
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/nepeceny-jogurtovy-cheesecake-s-orieskami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Karamelový brittle
+200 g vlašských orechov | vlašské orechy | orechy | 200 | g | Karamelový brittle
+200 g kryštálového cukru | cukor | cukor | 200 | g | Karamelový brittle
+60 ml vody | voda | voda | 60 | ml | Karamelový brittle
+60 g masla | maslo | maslo | 60 | g | Karamelový brittle
+50 g medu | med | med | 50 | g | Karamelový brittle
+štipka sódy bikarbóny | sóda bikarbóna | soda | 1 | stipka | Karamelový brittle
+štipka soli | soľ | sol | 1 | stipka | Karamelový brittle
+## Korpus
+200 g maslových sušienok | maslové sušienky (BeBe) | susienky | 200 | g | Korpus
+100 g mletých vlašských orechov | vlašské orechy | orechy | 100 | g | Korpus
+80 g roztopeného masla | maslo | maslo | 80 | g | Korpus
+## Krém
+300 g roztopenej bielej čokolády | biela čokoláda | cokolada_biela | 300 | g | Krém
+500 g nátierky z čerstvého syra | krémový syr (Lučina, Philadelphia) | kremovy_syr | 500 | g | Krém
+500 g smotanového jogurtu gréckeho typu | grécky jogurt | jogurt_grecky | 500 | g | Krém
+## Na zdobenie
+50 g tmavého medu alebo slaného karamelu | med | med | 50 | g | Na zdobenie
+[postup]
+### Karamelový brittle
+[Karamelový brittle] Orechy opečieme na plechu vystlanom papierom na pečenie pri 180 °C asi 7 minút do zlatista. Po vychladnutí ich nasekáme na hrubo. V hlbokom hrnci zmiešame cukor, vodu, maslo a med. Zmes varíme približne 12 – 15 minút, pokým skaramelizuje. Primiešame soľ a opečené oriešky. Stiahneme z plameňa, pridáme sódu bikarbónu, zamiešame a rovnomerne nalejeme na plech vystlaný papierom na pečenie. Pracujeme rýchlo, zmes tuhne. Brittle necháme vychladnúť aspoň 30 minút a potom ho nalámeme na menšie kúsky.
+### Korpus
+[Korpus] Na jemno rozomleté sušienky zmiešame s orechmi a roztopeným maslom. Sušienkové cesto utlačíme na dno a okraje formy. Korpus necháme stuhnúť v chladničke.
+### Krém
+[Krém] Čokoládu roztopíme vo vodnom kúpeli a necháme vychladnúť. Nátierku zmiešame s jogurtom, prilejeme vlažnú roztopenú čokoládu a rýchlo ju zapracujeme do krému. Korpus naplníme krémom a necháme tuhnúť v chladničke ideálne cez noc. Na druhý deň cheesecake uvoľníme z formy a nožom namočeným do horúcej vody nakrájame.
+### Servírovanie
+Cheesecake podávame ozdobený medom alebo slaným karamelom a kúskami brittle.
+TIP: Ako pripraviť slanú karamelovú polevu nájdete tu.
+
+=== malinovy_cheesecake_mango
+nazov: Malinový cheesecake s mangom a bielou čokoládou
+pod: cheesecaky
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/malinovy-cheesecake-s-mangom-bielou-cokoladou | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+100 g maslových sušienok | maslové sušienky (BeBe) | susienky | 100 | g | Korpus
+40 g strúhaného kokosu | strúhaný kokos | kokos | 40 | g | Korpus
+40 g masla | maslo | maslo | 40 | g | Korpus
+## Krém
+180 g bielej čokolády | biela čokoláda | cokolada_biela | 180 | g | Krém
+250 g nátierky z čerstvého syra | krémový syr (Lučina, Philadelphia) | kremovy_syr | 250 | g | Krém
+250 g kyslej smotany (16 %) | kyslá smotana | kysla_smotana | 250 | g | Krém
+3 vajcia | vajcia | vajce | 3 | ks | Krém
+10 g Zlatého klasu | kukuričný / zemiakový škrob | skrob | 10 | g | Krém
+200 g manga (rozmixované na pyré) | mango | mango | 200 | g | Krém
+200 g malín (rozmixované na pyré) | maliny | maliny | 200 | g | Krém
+## Poleva
+200 g malín (rozmixované na pyré) | maliny | maliny | 200 | g | Poleva
+10 g Zlatého klasu | kukuričný / zemiakový škrob | skrob | 10 | g | Poleva
+40 g bielej čokolády | biela čokoláda | cokolada_biela | 40 | g | Poleva
+## Ozdoba
+1 mango | mango | mango | 1 | ks | Ozdoba
+125 g malín | maliny | maliny | 125 | g | Ozdoba
+[postup]
+### Korpus
+[Korpus] Sušienky rozomelieme najemno, primiešame kokos a roztopené maslo. Zmesou vystelieme dno tortovej formy, rovnomerne utlačíme a pečieme v rúre vyhriatej na 180 °C približne 10 minút.
+### Krém
+[Krém] Nasekanú čokoládu roztopíme vo vodnom kúpeli. V robote vymiešame nátierku z čerstvého syra spolu so smotanou. Postupne po jednom zašľaháme vajcia. Prisypeme Zlatý klas, prilejeme roztopenú čokoládu a zašľaháme. Krém rozdelíme na dve polovice. Do jednej polovice primiešame mangové pyré a do druhej malinové. Na vychladnutý korpus nalejeme najprv mangový krém.
+TIP: Aby sa vrstvy nezmiešali, cheesecake odložíme na 20 minút do mrazničky.
+[Krém] Potom na stuhnutú mangovú vrstvu nanesieme malinový krém a pečieme v rúre vyhriatej na 160 °C približne 25 minút. Upečený cheesecake necháme vo forme vychladnúť.
+### Poleva
+[Poleva] Malinové pyré nalejeme do hrnca a zohrejeme. Zlatý klas rozmiešame v troche vody, pridáme k pyré a uvaríme puding. Stiahneme z ohňa, pridáme nasekanú čokoládu a rozmiešame dohladka. Polevu úhľadne nanesieme na cheesecake a necháme ideálne cez noc stuhnúť v chladničke.
+### Servírovanie
+Cheesecake pred podávaním opatrne uvoľníme z formy, dozdobíme plátkami manga a čerstvými malinami.
+
+=== cucoriedkovy_cheesecake_panvicky
+nazov: Čučoriedkový cheesecake v panvičkách
+pod: cheesecaky
+vytazok: 3 porcií | porcie: 3 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/cucoriedkovy-cheesecake-v-panvickach | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+110 g hladkej múky | hladká múka | muka | 110 | g | Cesto
+40 g strúhaného kokosu | strúhaný kokos | kokos | 40 | g | Cesto
+50 g trstinového cukru | cukor | cukor | 50 | g | Cesto
+70 g jemných ovsených vločiek | ovsené vločky | ovsene_vlocky | 70 | g | Cesto
+85 g roztopeného masla | maslo | maslo | 85 | g | Cesto
+1 vajíčko | vajcia | vajce | 1 | ks | Cesto
+1 lyžička prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Cesto
+## Krém
+400 g nátierky z čerstvého syra | krémový syr (Lučina, Philadelphia) | kremovy_syr | 400 | g | Krém
+80 g práškového cukru | práškový cukor | cukor_mly | 80 | g | Krém
+20 g škrobu | kukuričný / zemiakový škrob | skrob | 20 | g | Krém
+80 g kyslej smotany | kyslá smotana | kysla_smotana | 80 | g | Krém
+1 vajíčko | vajcia | vajce | 1 | ks | Krém
+50 g plátkov mandlí | mandle | mandle | 50 | g | Krém
+200 g čučoriedok | čučoriedky | cucoriedky | 200 | g | Krém
+[postup]
+### Cesto
+[Cesto] V miske zmiešame múku, strúhaný kokos, cukor, jemné ovsené vločky a prášok do pečiva. Nakoniec prilejeme roztopené maslo a vajíčko. Miešame, kým sa cesto spojí a vytvorí mrveničku.
+### Krém
+[Krém] Nátierku z čerstvého syra zmiešame s cukrom a kyslou smotanou. Pridáme vajíčko a škrob a vymiešame dohladka.
+[Krém] Do pripravených liatinových panvičiek alebo formy na pečenie navrstvíme cesto a utlačíme ho lyžicou. Pridáme vrstvu krému a dôkladne ju rozotrieme až ku okrajom. Posypeme čerstvými čučoriedkami a na vrch namrvíme zvyšné cesto. Panvičky preložíme na plech a pečieme vo vyhriatej rúre na 180 °C približne 20 – 30 minút.
+[Krém] Asi 10 minút pred dopečením panvičky vyberieme z rúry a posypeme ich plátkami mandlí. Cheesecake dopečieme.
+TIP: Panvičky sú vhodné aj na uzatvárateľný gril a cheesecake si v nich môžete jednoducho ugrilovať.
+### Servírovanie
+Vychladnutý cheesecake podávame priamo z panvičiek.
+
+=== mille_feuilles
+nazov: Mille-feuilles
+pod: zakusky
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/mille-feuilles | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Krém
+150 ml mlieka | mlieko polotučné | mlieko | 150 | ml | Krém
+3 vajíčka | vajcia | vajce | 3 | ks | Krém
+120 g práškového cukru | práškový cukor | cukor_mly | 120 | g | Krém
+50 g hladkej múky | hladká múka | muka | 50 | g | Krém
+50 g zmäknutého masla | maslo | maslo | 50 | g | Krém
+## Cesto
+2 lyžice práškového cukru | práškový cukor | cukor_mly | 2 | lyzica | Cesto
+1 chladené lístkové cesto | lístkové cesto | listkove_cesto | 1 | ks | Cesto
+## Na ozdobenie
+čerstvé alebo mrazené jahody | jahody | jahody | 0 |  | Na ozdobenie
+[postup]
+### Krém
+[Krém] V hrnci na sporáku necháme zohriať mlieko. Medzitým v miske vymiešame dopenista 1 celé vajíčko a 2 žĺtky s práškovým cukrom. Po lyžiciach primiešame hladkú múku. Do zmesi vlejeme trochu horúceho mlieka a rýchlo zamiešame, aby sa vajíčka nezrazili. Celú zmes potom vlejeme napäť do hrnca s mliekom a za stáleho miešania varíme, kým nevznikne hustý krém. Necháme ho trochu vychladnúť. Do vlažného krému pridáme zmäknuté maslo a miešame, kým sa úplne rozpustí. Krém prelejeme do vychladenej kovovej misky, dôkladne prikryjeme potravinovou fóliou a dáme do chladničky stuhnúť.
+### Cesto
+[Cesto] Dosku poprášime 1 lyžicou práškového cukru, položíme na ňu plát lístkového cesta a zvyšným práškovým cukrom poprášime aj vrch lístkového cesta. Valčekom plát trochu prevaľkáme, aby bol ešte tenší a aby sa cukor prilepil na cesto (počas pečenia sa tak na povrchu vytvorí jemný karamel). Nožom cesto nakrájame na rovnaké obdĺžniky asi 5 x 10 cm veľké. Preložíme ich na plech vystlaný papierom na pečenie (obdĺžniky ukladáme na plech v dostatočnej vzdialenosti jeden od druhého, lebo pri pečení zväčšia svoj objem). Pečieme 10 minút vo vyhriatej rúre pri teplote 180 °C. Cesto dosť narastie, preto po 10 minútach plech z rúry vyberieme. Na obdĺžniky cesta položíme papier na pečenie a zaťažíme plechom alebo silikónovou podložkou na pečenie. Dopekáme ešte asi 3-5 minút. Potom plech z rúry vyberieme, odstránime druhý plech alebo silikónovú podložku a tiež vrchný papier na pečenie. Obdĺžniky necháme v rúre dopiecť ešte 2 minúty do zlatista.
+[Cesto] Stuhnutým krémom naplníme cukrárske vrecko s ozdobnou špičkou a krém nastriekame na vychladnutý obdĺžnik cesta. Prikryjeme druhým obdĺžnikom cesta a opäť nastriekame krém. Prikryjeme tretím obdĺžnikom, posypeme trochou práškového cukru, ozdobíme krémom a na záver aj nakrájanými čerstvými jahodami.
+
+=== eclairs_parizsky_krem
+nazov: Éclairs s parížskym krémom
+pod: zakusky
+vytazok: 35 porcií | porcie: 35 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/eclairs-s-parizskym-kremom | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Odpaľované cesto
+125 ml vody | voda | voda | 125 | ml | Odpaľované cesto
+125 ml mlieka | mlieko polotučné | mlieko | 125 | ml | Odpaľované cesto
+115 g masla | maslo | maslo | 115 | g | Odpaľované cesto
+štipka soli | soľ | sol | 1 | stipka | Odpaľované cesto
+140 g hladkej múky | hladká múka | muka | 140 | g | Odpaľované cesto
+4 väčšie alebo 5 menších vajíčok | vajcia | vajce | 4 | ks | Odpaľované cesto
+## Malinové coulis
+200 g mrazených malín | maliny | maliny | 200 | g | Malinové coulis
+100 g trstinového cukru | cukor | cukor | 100 | g | Malinové coulis
+1 lyžica zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 1 | lyzica | Malinové coulis
+## Poleva
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Poleva
+100 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 100 | ml | Poleva
+80 g zmäknutého masla | maslo | maslo | 80 | g | Poleva
+1 hrsť nasekaných vlašských orechov | vlašské orechy | orechy | 1 | hrst | Poleva
+## Parížsky krém
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Parížsky krém
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Parížsky krém
+[postup]
+### Odpaľované cesto
+[Odpaľované cesto] Do hrnca dáme variť vodu, mlieko, maslo a štipku soli. Keď začne voda s mliekom vrieť, prisypeme naraz všetku múku a stále miešame. Vzniknuté cesto chvíľu odpaľujeme v hrnci, kým sa začne odliepať od stien hrnca. Potom ho necháme úplne vychladnúť. Mixérom do vychladnutého cesta postupne zamiešavame celé vajíčka. Vznikne vláčne, lesklé cesto, ktoré naplníme do cukrárskeho vrecka. Na plech vystlaný papierom na pečenie nanesieme tenké pásiky (široké asi 1,5 cm a dlhé asi 10 cm). Éclairs dáme piecť do rúry vyhriatej na 200 °C . Po 1 minúte znížime teplotu na 180 °C a pečieme približne 20 minút. Počas pečenia rúru neotvárame.
+### Malinové coulis
+[Malinové coulis] Do kastróla dáme rozvariť maliny s hnedým cukrom. Varíme, až kým majú sirupovú konzistenciu. Potom ich cez sitko prepasírujeme do misky. Vznikne nám tak malinová omáčka – coulis. Omáčku prelejeme späť do kastróla, pridáme škrob rozmiešaný v troche vody a povaríme do zhustnutia. Necháme dôkladne vychladnúť.
+### Parížsky krém
+[Parížsky krém] Smotanu dáme do kastróla spolu s nalámanou čokoládou a privedieme k varu. Hneď, ako začne smotana vrieť, kastról odstavíme zo sporáka. Miešame, až kým sa čokoláda úplne rozpustí. Necháme dôkladne vychladnúť (najlepšie cez noc) a už vôbec nemiešame, aby sa vytvorila „kôrka“. Na druhý deň mixérom vyšľaháme parížsky krém.
+### Poleva
+[Poleva] V miske rozpustíme čokoládu na varenie, prilejeme zohriatu smotanu a pridáme maslo. Zmes dôkladne premiešame, aby vznikla hladká, lesklá poleva.
+### Éclairs
+Do každej éclair urobíme opatrne špičkou malého nožíka zo spodnej strany 3 malé dierky, cez ktoré ich budeme plniť. Pomocou cukrárskeho vrecka dáme do každej najprv trocha malinového coulis a potom ju naplníme parížskym krémom. Naplnené éclairs dáme do chladničky stuhnúť. Na záver ich ozdobíme polevou a nasekanými orechami.
+
+=== kokosove_eclairs
+nazov: Kokosové éclairs s čokoládovou polevou
+pod: zakusky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kokosove-eclairs-s-cokoladovou-polevou | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Craqueline
+75 g zmäknutého masla | maslo | maslo | 75 | g | Craqueline
+75 g kryštálového cukru | cukor | cukor | 75 | g | Craqueline
+20 g preosiateho kakaa | kakao | kakao | 20 | g | Craqueline
+70 g hladkej múky | hladká múka | muka | 70 | g | Craqueline
+## Éclairs
+70 ml plnotučného mlieka | mlieko polotučné | mlieko | 70 | ml | Éclairs
+70 ml vody | voda | voda | 70 | ml | Éclairs
+70 g zmäknutého masla | maslo | maslo | 70 | g | Éclairs
+1 lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka | Éclairs
+štipka soli | soľ | sol | 1 | stipka | Éclairs
+90 g polohrubej múky | polohrubá múka | muka_polohruba | 90 | g | Éclairs
+3 vajíčka | vajcia | vajce | 3 | ks | Éclairs
+## Krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Krém
+250 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 250 | ml | Krém
+60 g práškového cukru | práškový cukor | cukor_mly | 60 | g | Krém
+50 g strúhaného kokosu | strúhaný kokos | kokos | 50 | g | Krém
+## Na ozdobenie
+150 g mliečnej čokolády | mliečna čokoláda | cokolada_mliecna | 150 | g | Na ozdobenie
+70 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 70 | ml | Na ozdobenie
+80 g strúhaného kokosu | strúhaný kokos | kokos | 80 | g | Na ozdobenie
+[postup]
+### Craqueline
+[Craqueline] Všetky suroviny vymiešame na kompaktné cesto. Potom ho rozvaľkáme medzi dvoma papiermi na pečenie na hrúbku cca 3 mm a odložíme do mrazničky.
+### Éclairs
+[Éclairs] Do hrnca dáme variť mlieko, vodu, maslo, cukor a štipku soli. Keď sa maslo rozpustí a zmes začne vrieť, prisypeme múku a dôkladne miešame. Vzniknuté cesto za stáleho miešania odpaľujeme v hrnci 2 – 3 minúty, kým sa začne odliepať od stien hrnca. Preložíme ho do robota a miešame na najnižšej rýchlosti, kým vychladne. Následne primiešame po jednom vajíčka. Cestom naplníme cukrárskeho vrecko s hladkou špičkou.
+[Éclairs] Na plech vystlaný papierom na pečenie nanesieme pásiky (cca 1,5 x 10 cm). Z craqueline odstránime papier na pečenie a nakrájame na pásy (cca 2 x 10 cm). Tie opatrne položíme na vrch éclairs. Vložíme do rúry predhriatej na 200 °C, teplotu znížime na 180 °C a pečieme 20 – 25 minút. Počas pečenia rúru neotvárame.
+### Krém
+[Krém] Mascarpone so smotanou a cukrom vyšľaháme do tuha. Prisypeme kokos a došľaháme. Krémom naplníme cukrárske vrecko a odložíme do chladničky.
+### Na ozdobenie
+[Na ozdobenie] Nalámanú čokoládu zalejeme horúcou (nie však vriacou) smotanou a rozmiešame. Vychladnuté éclairs pozdĺžne rozrežeme. Vrchy namočíme do polevy a potom obalíme v kokose. Na spodné korpusy nanesieme krém a prikryjeme vrchmi.
+
+=== jogurtovy_kremes
+nazov: Jogurtový krémeš
+pod: zakusky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=4 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/jogurtovy-kremes | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+1 chladené lístkové cesto | lístkové cesto | listkove_cesto | 1 | ks | Cesto
+hladká múka na rozvaľkanie cesta | hladká múka | muka | 0 |  | Cesto
+## Krém
+500 ml mlieka | mlieko polotučné | mlieko | 500 | ml | Krém
+5 lyžíc kryštálového cukru | cukor | cukor | 5 | lyzica | Krém
+2 vanilkové pudingové prášky | vanilkový pudingový prášok | puding | 2 | pack | Krém
+250 g bieleho jogurtu | biely jogurt | jogurt_biely | 250 | g | Krém
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Krém
+## Čokoládová poleva
+50 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 50 | ml | Čokoládová poleva
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Čokoládová poleva
+80 g masla | maslo | maslo | 80 | g | Čokoládová poleva
+[postup]
+### Cesto
+[Cesto] Lístkové cesto rozkrojíme na 2 časti a rozvaľkáme na celú veľkosť plechu. Preložíme ho na plech vystlaný papierom na pečenie a popicháme vidličkou. Každé cesto pečieme dozlatista v predhriatej rúre pri teplote 180 °C približne 10 minút. Potom z neho opatrne vyrežeme dva kruhy s priemerom 24 cm. Jeden kruh ihneď opatrne rozrežeme na trojuholníky.
+### Krém
+[Krém] Z mlieka, cukru a pudingových práškov uvaríme hustý puding. Keď úplne vychladne, vmiešame do pudingu po častiach biely jogurt. Krém necháme trochu stuhnúť v chladničke. Medzitým smotanu vyšľaháme na tuhú šľahačku.
+### Čokoládová poleva
+[Čokoládová poleva] V horúcej smotane roztopíme čokoládu a miešame, až kým sa úplne nerozpustí. Potom pridáme maslo a ešte raz dôkladne premiešame, aby vznikla lesklá, hladká poleva. Polevou polejeme trojuholníky lístkového cesta a necháme stuhnúť.
+### Jogurtový krémeš
+Na dno tortovej formy položíme nerozkrájaný kruh upečeného lístkového cesta. Naň rovnomerne natrieme pudingovo-jogurtový krém. Na krém navrstvíme vyšľahanú šľahačku a uhladíme. Na vrch poukladáme čokoládou poliate trojuholníky lístkového cesta. Jogurtový krémeš necháme pred podávaním poriadne stuhnúť v chladničke.
+
+=== medovy_kremes
+nazov: Medový krémeš
+pod: zakusky
+vytazok: 20 porcií | porcie: 20 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/medovy-kremes | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Medové pláty
+300 g hladkej múky (00 špeciál) | hladká múka | muka | 300 | g | Medové pláty
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Medové pláty
+50 g masla | maslo | maslo | 50 | g | Medové pláty
+1 lyžička sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzicka | Medové pláty
+20 ml tuzemáku | rum | rum | 20 | ml | Medové pláty
+2 vajíčka | vajcia | vajce | 2 | ks | Medové pláty
+30 g medu | med | med | 30 | g | Medové pláty
+## Snehový pudingový krém
+1 l mlieka | mlieko polotučné | mlieko | 1000 | ml | Snehový pudingový krém
+100 g Zlatého klasu | kukuričný / zemiakový škrob | skrob | 100 | g | Snehový pudingový krém
+5 vajíčok | vajcia | vajce | 5 | ks | Snehový pudingový krém
+200 g kryštálového cukru | cukor | cukor | 200 | g | Snehový pudingový krém
+štipka soli | soľ | sol | 1 | stipka | Snehový pudingový krém
+## Ešte budeme potrebovať
+1 l smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 1000 | ml | Ešte budeme potrebovať
+30 g práškového cukru | práškový cukor | cukor_mly | 30 | g | Ešte budeme potrebovať
+práškový cukor (na ozdobenie krémeša) | práškový cukor | cukor_mly | 0 |  | Ešte budeme potrebovať
+hladkú múku (na posypanie papiera na pečenie) | hladká múka | muka | 0 |  | Ešte budeme potrebovať
+[postup]
+### Medové pláty
+[Medové pláty] Všetky ingrediencie dáme do robota s nadstavcom lopatka a vymiesime kompaktné cesto, ktoré zabalené necháme v chladničke aspoň hodinu odpočinúť. Potom ho rozdelíme na dve polovice a rozvaľkáme na pomúčenom papieri na pečenie na tenko do tvaru obdĺžnika. Vyrežeme obdĺžnik s rozmermi 30 x 20 cm. Preložíme na plech a pečieme v rozohriatej rúre na 180 °C približne 10 minút. Dávame pozor, aby sa cesto nepripieklo. Rovnakým spôsobom upečieme aj druhý plát.
+### Snehový pudingový krém
+[Snehový pudingový krém] Mlieko necháme zovrieť v hrnci. Medzitým Zlatý klas vymiešame s vaječnými žĺtkami dohladka. Primiešame polovicu cukru. Bielky šľaháme so štipkou soli a zvyšným cukrom. Do vaječnej zmesi prilejeme trochu horúceho mlieka a premiešame. Následne zmes vlejeme naspäť do hrnca so zvyšným mliekom a za stáleho miešania uvaríme hustý puding. Horúci puding prilejeme k šľahajúcim sa bielkam. Krém rovnomerne nanesieme na upečený plát a dáme stuhnúť do chladničky.
+### Medový krémeš
+Smotanu spolu s práškovým cukrom vyšľaháme dotuha. Šľahačku nanesieme na stuhnutý pudingový krém. Povrch uhladíme a prikryjeme druhým plátom cesta. Necháme v chladničke zmäknúť ideálne počas noci. Na záver krémeš vyrežeme z formy a posypeme práškovým cukrom.
+
+=== jahodovo_visnove_veterniky
+nazov: Jahodovo-višňové veterníky
+pod: zakusky
+vytazok: 48 porcií | porcie: 48 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/jahodovo-visnove-veterniky | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Odpaľované cesto
+125 ml vody | voda | voda | 125 | ml | Odpaľované cesto
+125 ml mlieka | mlieko polotučné | mlieko | 125 | ml | Odpaľované cesto
+štipka soli | soľ | sol | 1 | stipka | Odpaľované cesto
+115 g zmäknutého masla | maslo | maslo | 115 | g | Odpaľované cesto
+140 g hladkej múky | hladká múka | muka | 140 | g | Odpaľované cesto
+4 väčšie alebo 5 menších vajíčok | vajcia | vajce | 4 | ks | Odpaľované cesto
+## Plnka
+200 g mrazených jahôd | jahody | jahody | 200 | g | Plnka
+3 lyžice hnedého cukru | cukor | cukor | 3 | lyzica | Plnka
+2 lyžičky zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 2 | lyzicka | Plnka
+1 hrnček odkôstkovaných zaváraných višní | višne | visne | 1 | hrncek | Plnka
+## Šľahačka
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Šľahačka
+vanilínový cukor | vanilkový cukor | cukor_vanil | 0 |  | Šľahačka
+## Na ozdobenie
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 |  | Na ozdobenie
+[postup]
+### Odpaľované cesto
+[Odpaľované cesto] Do hrnca dáme variť vodu, mlieko, maslo a štipku soli. Keď začne voda s mliekom vrieť, prisypeme naraz všetku múku a stále miešame. Vzniknuté cesto chvíľu odpaľujeme v hrnci, kým sa začne odliepať od stien hrnca. Potom ho necháme úplne vychladnúť. Mixérom do vychladnutého cesta postupne zamiešavame rozšľahané vajíčka. Vznikne vláčne, lesklé cesto, ktoré naplníme do cukrárskeho vrecka s okrúhlou špičkou. Na plech vystlaný papierom na pečenie nastriekame malé kopčeky. Dáme ich piecť do rúry vyhriatej na 200 °C. Po 5 minútach znížime teplotu na 180 °C a pečieme približne 20 minút. Upečené veterníky necháme vychladnúť. Potom z každého zrežeme špičku.
+### Jahodovo-višňová plnka
+Do kastróla dáme rozvariť jahody s hnedým cukrom. Varíme, až kým majú sirupovú konzistenciu. Potom ich cez sitko prepasírujeme do misky. Šťavu prelejeme späť do kastróla, pridáme scedené višne, škrob rozmiešaný v troche vody a varíme do zhustnutia. Necháme dôkladne vychladnúť.
+### Šľahačka
+[Šľahačka] Smotanu spolu s vanilínovým cukrom vyšľaháme na tuhú šľahačku.
+### Jahodovo-višňové veterníky
+Na spodnú časť cesta dáme 1 lyžicu jahodovo-višňovej plnky, na ňu cukrárskym vreckom s ozdobnou špičkou nanesieme šľahačku, prelejeme trochou šťavy a prikryjeme druhou časťou cesta. Pred podávaním môžeme posypať práškovým cukrom.
+
+=== deluxe_torticky
+nazov: Deluxe tortičky
+pod: zakusky
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/deluxe-torticky | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+4 bielky | vaječný bielok | bielok | 4 | ks | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+125 g práškového cukru | práškový cukor | cukor_mly | 125 | g | Cesto
+125 g strúhaného kokosu | strúhaný kokos | kokos | 125 | g | Cesto
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Cesto
+maslo na vymastenie plechu | maslo | maslo | 0 |  | Cesto
+strúhaný kokos na vysypanie plechu | strúhaný kokos | kokos | 0 |  | Cesto
+## Krém
+5 žĺtkov | vaječný žĺtok | zltok | 5 | ks | Krém
+5 lyžíc práškového cukru | práškový cukor | cukor_mly | 5 | lyzica | Krém
+3 lyžice kakaa | kakao | kakao | 3 | lyzica | Krém
+150 g čokolády na varenie (52%) | horká čokoláda | cokolada_horka | 150 | g | Krém
+200 g zmäknutého masla | maslo | maslo | 200 | g | Krém
+## Poleva ganache
+50 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 50 | ml | Poleva ganache
+150 g čokolády na varenie (52%) | horká čokoláda | cokolada_horka | 150 | g | Poleva ganache
+50 g zmäknutého masla | maslo | maslo | 50 | g | Poleva ganache
+## Na ozdobenie
+čerstvé maliny | maliny | maliny | 0 |  | Na ozdobenie
+kryštálový cukor na karamelové ozdoby | cukor | cukor | 0 |  | Na ozdobenie
+[postup]
+### Cesto
+[Cesto] Z bielkov a štipky soli vyšľaháme sneh. Pridáme práškový cukor a šľaháme ďalej. Do pevného snehu pridáme strúhaný kokos, premiešame, prilejeme smotanu na šľahanie a krátko miešame (už pri nižších otáčkach). Cesto vylejeme na menší plech vymastený maslom a vysypaný strúhaným kokosom. Pečieme vo vyhriatej rúre pri 180°C 20 minút do zlatohneda.
+### Krém
+[Krém] Do sklenej misky dáme 5 žĺtkov, práškový cukor a metličkou vymiešame dohladka. Potom misku preložíme nad vodný kúpeľ a mixérom šľaháme asi 5 minút, kým zmes nie je svetložltá, penistá. Pridáme kakao a dôkladne premiešame metličkou. Krém stiahneme z vodného kúpeľa a do teplej zmesi dáme na menšie kúsky nasekanú čokoládu. Miešame, kým sa čokoláda úplne nerozpustí. Pridáme zmäknuté maslo a dôkladne vymiešame mixérom, aby vznikol hladký krém, ktorý dáme vychladiť do chladničky.
+### Poleva ganache
+[Poleva ganache] V menšom kastróle zohrejeme smotanu na šľahanie. Keď je horúca, stiahneme zo sporáka a pridáme na kúsky nasekanú čokoládu, ktorú miešame, až kým sa všetky kúsky dôkladne nerozpustia. Potom pridáme zmäknuté maslo a vymiešame dohladka.
+### Tortičky
+Z vychladnutého cesta vykrojíme kolieska (na 1 tortičku budeme potrebovať 3 kusy). Na spodné koliesko pomocou cukrárskeho vrecúška a ozdobnej špičky nanesieme krém, prikryjeme druhým kolieskom cesta a opäť dáme vrstvu krému. Zakryjeme tretím kolieskom, ktoré po obvode ozdobíme krémom. Do stredu nalejeme polevu ganache.
+Tortičky môžeme ozdobiť čerstvými malinami a ozdobami z karamelu.
+
+=== kakaove_tartaletky_visne
+nazov: Kakaové tartaletky s višňami
+pod: zakusky
+vytazok: 5 porcií | porcie: 5 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kakaove-tartaletky-s-visnami | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+250 g hladkej múky | hladká múka | muka | 250 | g | Cesto
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Cesto
+2 lyžice kakaa | kakao | kakao | 2 | lyzica | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+140 g zmäknutého masla | maslo | maslo | 140 | g | Cesto
+1 vajíčko | vajcia | vajce | 1 | ks | Cesto
+## Plnka
+200 g odkôstkovaných zaváraných višní | višne | visne | 200 | g | Plnka
+100 ml šťavy zo zaváraných višní | višňová šťava | visne | 100 | ml | Plnka
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica | Plnka
+1 lyžička zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 1 | lyzicka | Plnka
+## Sneh
+2 bielky | vaječný bielok | bielok | 2 | ks | Sneh
+100 g kryštálového cukru | cukor | cukor | 100 | g | Sneh
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Sneh
+kôra z limetky | limetková kôra | limetka | 0 |  | Sneh
+[postup]
+### Cesto
+[Cesto] Múku, cukor, kakao a soľ zmiešame vo väčšej miske. Pridáme zmäknuté maslo a vajíčko a vypracujeme tuhé cesto. Zabalíme ho do potravinovej fólie a necháme odstáť v chladničke. Odležané cesto vyvaľkáme medzi potravinovými fóliami na hrúbku 0,5 cm. Vystelieme ním dno aj boky formičiek. Cesto popicháme vidličkou, prikryjeme papierom na pečenie a zaťažíme ryžou. Pečieme v predhriatej rúre približne 12 minút pri teplote 180 °C. Upečené košíčky necháme vychladnúť.
+### Plnka
+[Plnka] Višne so šťavou a trstinovým cukrom dáme do kastróla a varíme asi 5 minút. Potom prilejeme škrob rozmiešaný v troche višňovej šťavy a ďalej varíme do zhustnutia. Necháme dôkladne vychladnúť.
+### Sneh
+[Sneh] Bielky s kryštálovým cukrom šľaháme mixérom nad parou. Keď sa cukor úplne rozpustí, zložíme misku z vodného kúpeľa a šľaháme ďalej asi 3 minúty. Potom pri nižších otáčkach prisypeme práškový cukor a miešame až kým, vznikne tuhý sneh.
+### Tartaletky
+Vychladnuté tartaletky naplníme višňovou plnkou. Na plnené košíčky nanesieme sneh z bielkov. Dáme asi na 2 minúty do rúry vyhriatej na 200 °C, kým sneh jemne zhnedne.
+Pred podávaním môžeme dozdobiť nastrúhanou kôrou z limetky.

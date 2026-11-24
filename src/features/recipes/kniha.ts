@@ -81,7 +81,7 @@ export const SAID: Record<string, string> = {
   majoran: "majorán", slanina: "slanin|pancett|špek", parky: "párk|párok", zeler: "zeler", petrzlen: "petržl", petrzlenova_vnat: "petržl|vňať",
   bryndza: "bryndz", spagety: "špaget|cestovin", cestoviny: "kolienk|cestovin", susienky: "sušienk", majoneza: "majonéz", tatarska: "tatársk",
   kakao: "kaka", prasok: "kypriac|prášk\\S* do peč", paradajky: "paradaj", klincek: "klinček", ryza_varena: "ryž", pazitka: "pažít", marhule: "marhu",
-  cokolada_horka: "čokolád(?!ov)", cokolada_biela: "čokolád(?!ov)", cokolada_mliecna: "čokolád(?!ov)", rum: "rum(?!un|ov)", mascarpone: "mascarpon", jahody: "jahod(?!ov)", maliny: "malin",
+  cokolada_horka: "čokolád(?!ov)", cokolada_biela: "čokolád(?!ov)", cokolada_mliecna: "čokolád(?!ov)", rum: "rum(?!un|ov)", mascarpone: "mascarpon", jahody: "jah[oô]d(?!ov)", maliny: "malin",
   skrob: "škrob", puding: "puding|pudink", zelatina: "želatín", zelatina_platky: "želatín", kokos: "kokos(?!ov\\S* (mliek|vod|smotan|olej))", piskoty: "piškót", banan: "banán(?!ov)", mak: "mak(om|u|a)?\\b",
   cmar: "cmar", jogurt_biely: "jogurt", jogurt_grecky: "jogurt", ovsene_vlocky: "vločk", krupica: "krupic", ricotta: "ricott", kefir: "kefír",
   ceresne: "čereš(?!ňovic)", slivky: "slivk", hrusky: "hrušk", pomaranc: "pomaranč(?!ov\\S* sirup)", limetka: "limetk", mango: "mang", kiwi: "kiwi", javorovy_sirup: "sirup", mandle: "mandl",
@@ -141,6 +141,9 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
       for (const m of st.text.matchAll(re)) {
         if (first < 0) { first = k; continue; }
         const before = st.text.slice(Math.max(0, m.index! + m[1]!.length - 30), m.index! + m[1]!.length);
+        // „zvyšok smotanového krému“ je zvyšok krému, nie smotany
+        const after = st.text.slice(m.index! + m[0].length).match(new RegExp(`^[${LETTER}]*\\s+([${LETTER}]+)`, "i"))?.[1];
+        if (after && GENERIC.test(after)) continue;
         if (LATER.test(before)) later.add(ing);
       }
     });
@@ -264,7 +267,11 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         const but = text.slice(m.index!).match(/okrem ([^.;:)]+)/i)?.[1] ?? "";
         for (const o of scaled) {
           const pat = nounPattern(o);
-          if (o.group === st.ingGroup && !(pat && new RegExp(`(^|[^${LETTER}])(${pat})`, "i").test(but))) seen.add(o);
+          if (o.group === st.ingGroup && !(pat && new RegExp(`(^|[^${LETTER}])(${pat})`, "i").test(but))) {
+            seen.add(o);
+            // Zmienka tej suroviny až za „všetky suroviny“ („…varíme, kým jablká zmäknú“) už nie je pridanie.
+            for (let i = picked.length - 1; i >= 0; i--) if (picked[i]!.ing === o && picked[i]!.start > m.index!) picked.splice(i, 1);
+          }
         }
       }
     }

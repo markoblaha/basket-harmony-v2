@@ -49,8 +49,14 @@ def page_parts(d):
         meta["portions"] = re.match(r"\d+", L[y]).group(0) if y is not None else None
         meta["time"] = L[y - 1] if y else None
         ing, j = between(r"^\d+ porci", [r"^Poslať nákupný zoznam"])
-        ing = [l for l in ing if l != "Suroviny"]
+        ing = [l.lstrip("•· ").strip() for l in ing if l != "Suroviny"]
         steps, _ = between(r"^Poslať nákupný zoznam", [r"^Pridať do kuchárskej knihy"])
+        out, tools = [], False  # pomôcky za „Potrebujeme(:)“ až po prvú vetu krokov
+        for l in steps:
+            if re.match(r"^(POTREBUJEME|Potrebujeme):?$", l): tools = True; continue
+            if tools and not re.search(r"[.!?,]$|[.!?] [A-ZÁČĎÉÍĽŇÓŠŤÚÝŽ]", l): continue
+            tools = False; out.append(l)
+        steps = out
         steps = [l for l in steps if not re.match(r"^(POSTUP|Postup|POTREBUJEME|Potrebujeme|Čas \w+:)", l)]
         return ing, steps, meta, "sk"
     if "oetker" in u:
@@ -128,7 +134,7 @@ def check(r, d):
             for sent in sents:
                 sent = re.sub(r"^Tip:\s*", "", sent).strip()
                 if len(sent) < 15: continue
-                if re.search(r"nájdete\s+(tu|TU|na|v)\b|celý recept nájdete|vy[zs]kúšajte napríklad", sent, re.I): continue  # odkaz na iný článok / reklama výrobku
+                if re.search(r"nájdete\s+(tu|TU|na|v)\b|celý recept nájdete|vy[zs]kúšajte napríklad|dozviete v sekcii", sent, re.I): continue  # odkaz na iný článok / reklama výrobku
                 if re.sub(r"[^\w°]+", " ", sent.lower()).strip() in flat: continue
                 best = max((difflib.SequenceMatcher(None, sent.lower(), o.lower()).ratio() for o in ours_s), default=0)
                 if best < 0.8: errs.append(f"veta stránky nie je v postupe ({best:.2f}): „{sent[:90]}“")

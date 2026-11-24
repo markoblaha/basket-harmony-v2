@@ -219,4 +219,14 @@ describe("množstvá priamo v postupe", () => {
     const out = stepAmounts([{ text: "Mlieko vymiešame s kávou. Ozdobíme kávovými zrnami.", ingGroup: "Krém" }], s as never, amountOf);
     expect(out.map(show)).toEqual(["Mlieko vymiešame s kávou (20 g). Ozdobíme kávovými zrnami."]);
   });
+  it("„zvyšok smotanového krému“ nie je zvyšok smotany", () => {
+    const s = [ing("smotana_sladka", 250, "ml", "smotana na šľahanie", "250 ml smotany na šľahanie", "Krém")];
+    const out = stepAmounts([{ text: "Vyšľaháme smotanu na šľahanie.", ingGroup: "Krém" }, { text: "Natrieme zvyšok smotanového krému." }], s as never, amountOf);
+    expect(out.map(show)[0]).toBe("Vyšľaháme smotanu (250 ml) na šľahanie.");
+  });
+  it("„všetky suroviny“ a neskoršia zmienka v tom istom kroku; „jahôd“ sú jahody", () => {
+    const s = [ing("jablko", 1000, "g", "jablko", "1 kg jabĺk", "Náplň"), ing("cukor", 50, "g", "cukor", "50 g cukru", "Náplň"), ing("jahody", 500, "g", "jahody", "500 g jahôd")];
+    const out = stepAmounts([{ text: "Všetky suroviny zmiešame a varíme, kým jablká zmäknú.", ingGroup: "Náplň" }, { text: "Polovicu jahôd rozmixujeme." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Všetky suroviny zmiešame a varíme, kým jablká zmäknú.", "Polovicu jahôd (z 500 g) rozmixujeme."]);
+  });
 });

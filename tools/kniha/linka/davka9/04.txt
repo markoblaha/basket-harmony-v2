@@ -1,0 +1,372 @@
+=== limetkovy_tart
+nazov: Limetkový tart
+pod: kolace_rezy
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/limetkovy-tart | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+200 g hladkej múky | hladká múka | muka | 200 | g | Korpus
+70 g práškového cukru | práškový cukor | cukor_mly | 70 | g | Korpus
+40 g strúhaného kokosu | strúhaný kokos | kokos | 40 | g | Korpus
+½ lyžičky soli | soľ | sol | 0.5 | lyzicka | Korpus
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Korpus
+150 g masla | maslo | maslo | 150 | g | Korpus
+## Na potretie
+50 g bielej čokolády | biela čokoláda | cokolada_biela | 50 | g | Na potretie
+30 g strúhaného kokosu | strúhaný kokos | kokos | 30 | g | Na potretie
+## Krém
+2 plátky želatíny(asi 3,3 g) | želatína | zelatina | 2 | ks | Krém
+200 g masla | maslo | maslo | 200 | g | Krém
+6 vajíčok | vajcia | vajce | 6 | ks | Krém
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Krém
+280 g kryštálového cukru | cukor | cukor | 280 | g | Krém
+190 ml limetkovej šťavy (asi z 8 limetiek) | limetková šťava | limetka | 190 | ml | Krém
+kôra zo 4 limetiek | limetková kôra | limetka | 4 | ks | Krém
+## Jogurtová šľahačka
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Jogurtová šľahačka
+100 g bieleho smotanového jogurtu (10%) | biely jogurt | jogurt_biely | 100 | g | Jogurtová šľahačka
+30 g medu | med | med | 30 | g | Jogurtová šľahačka
+[postup]
+### Korpus
+[Korpus] Všetky suché ingrediencie preosejeme a zmiešame so studeným maslom nakrájaným na kocky. V mixéri s nadstavcom lopatka vymiešame mrveničku. Pridáme žĺtky a miešame, kým sa cesto spojí.
+[Korpus] TIP: Ak je cesto príliš suché, môžeme po lyžičkách pridávať studenú vodu.
+[Korpus] Cesto zabalíme do potravinovej fólie a necháme 30 minút odležať v chladničke. Potom ho na pomúčenej doske vyvaľkáme na tenký plát do tvaru kruhu a vystelieme ním dno aj boky formy. Cesto popicháme vidličkou, prikryjeme papierom na pečenie a zaťažíme (napr. fazuľou alebo ryžou). Pečieme 10 - 15 minút v rúre vyhriatej na 180 °C. Potom cesto odkryjeme a dopekáme ešte 10 minút dozlatista.
+[Korpus] Upečený korpus necháme úplne vychladnúť, potrieme ho rozpustenou bielou čokoládou a posypeme kokosom.
+[Korpus] TIP: Tento krok zabezpečí, že cesto sa nerozmočí a zostane chrumkavé.
+### Limetkový krém
+Želatínu namočíme do studenej vody a necháme napučať. Maslo necháme rozpustiť vo vodnom kúpeli. Medzitým zmiešame vajíčka a žĺtky s cukrom. Vaječnú zmes opatrne za stáleho miešania prilejeme k rozpustenému maslu. Pridáme aj limetkovú šťavu a kôru. Varíme nad parou na miernom ohni približne 8 minút. Miešame, aby sa vajíčka nezrazili. K hotovému krému primiešame napučanú a vyžmýkanú želatínu a nalejeme na pripravený korpus. Necháme v chladničke úplne stuhnúť (min. 6 hodín).
+### Jogurtová šľahačka
+[Jogurtová šľahačka] Smotanu vyšľaháme spolu s jogurtom a medom na tuhý krém. Pomocou cukrárskeho vrecka s hladkou špičkou ho ozdobne nanesieme na stuhnutý koláč a nastrúhame naň kôru z limetky.
+
+=== cokoladovy_tart_maliny
+nazov: Čokoládový tart s malinami
+pod: kolace_rezy
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=0 min
+zdroj: https://kuchynalidla.sk/recepty/cokoladovy-tart-s-malinami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Kakaové cesto
+180 g hladkej múky | hladká múka | muka | 180 | g | Kakaové cesto
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Kakaové cesto
+štipka soli | soľ | sol | 1 | stipka | Kakaové cesto
+30 g kakaa | kakao | kakao | 30 | g | Kakaové cesto
+100 g studeného masla | maslo | maslo | 100 | g | Kakaové cesto
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Kakaové cesto
+## Náplň ganach
+240 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 240 | ml | Náplň ganach
+120 g malinového pyré (cca 200 g rozmixovaných a prepasírovaných malín) | malinové pyré | maliny | 120 | g | Náplň ganach
+300 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 300 | g | Náplň ganach
+## Na ozdobenie
+200 g malinového džemu | džem / lekvár | dzem | 200 | g | Na ozdobenie
+250 g čerstvých malín | maliny | maliny | 250 | g | Na ozdobenie
+[postup]
+### Kakaové cesto
+[Kakaové cesto] Všetky suché ingrediencie preosejeme a v robote s nadstavcom lopatka vymiešame so studeným maslom nakrájaným na kocky. Pridáme žĺtky a vypracujeme kompaktné cesto.Cesto zabalíme do fólie a necháme 30 minút odležať v chladničke. Potom ho rozvaľkáme do tvaru obdĺžnika a vystelieme ním dno aj boky formy. Dno poprepichujeme vidličkou, prikryjeme pokrčeným papierom na pečenie a zaťažíme (napr. fazuľou alebo ryžou). Pečieme 10 minút v rúre vyhriatej na 180 °C. Potom cesto odkryjeme a dopekáme ešte asi 10 minút. Upečený korpus necháme vychladnúť vo forme.
+TIP: Ak je cesto príliš suché, môžeme po lyžiciach pridávať studenú vodu.
+### Náplň ganache
+Do kastróla nalejeme smotanu s malinovým pyré a necháme zohriať (nesmie vrieť). Zohriatou smotanou zalejeme čokoládu nasekanú nadrobno a necháme chvíľu odstáť. Potom dôkladne rozmiešame. Vychladnutý tart naplníme náplňou. Necháme ho vychladnúť pri izbovej teplote a potom dáme aspoň na 1 hodinu stuhnúť do chladničky.
+### Na ozdobenie
+[Na ozdobenie] Pomocou cukrárenského vrecka naplníme maliny džemom a poukladáme ich na tart.
+
+=== jablkovy_tart_sneh
+nazov: Jablkový tart so snehom
+pod: kolace_rezy
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/jablkovy-tart-so-snehom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+1 sladené kondenzované mlieko uvarené na karamel | kondenzované mlieko sladené (uvarené na karamel) | kondenz | 1 | pack
+## Cesto
+300 g hladkej múky | hladká múka | muka | 300 | g | Cesto
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+200 g studeného masla | maslo | maslo | 200 | g | Cesto
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Cesto
+## Náplň
+1 kg ošúpaných a na kocky pokrájaných jabĺk | jablko | jablko | 1000 | g | Náplň
+šťava z 1 citróna | citrónová šťava | citron | 1 | ks | Náplň
+50 g trstinového cukru | cukor | cukor | 50 | g | Náplň
+80 ml vody | voda | voda | 80 | ml | Náplň
+50 g sušených hrozienok | hrozienka | hrozienka | 50 | g | Náplň
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka | Náplň
+## Sneh
+200 g bielkov | vaječný bielok | bielok | 200 | g | Sneh
+100 g kryštálového cukru | cukor | cukor | 100 | g | Sneh
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Sneh
+[postup]
+Ideálne deň vopred plechovku kondenzovaného mlieka vložíme do hrnca s vriacou vodou a varíme približne 2 – 2,5 hodiny. Kondenzované mlieko sa varením premení na hustú karamelovú hmotu, ktorú necháme dôkladne vychladnúť.
+### Cesto
+[Cesto] V robote s nadstavcom lopatka vypracujeme mrveničku zmiešaním sypkých surovín a na menšie kúsky nakrájaného studeného masla. Pridáme žĺtky a miešame do spojenia. Cesto zabalíme do papiera a necháme aspoň 3 hodiny odpočinúť v chladničke.
+[Cesto] Potom ho rozvaľkáme do kruhu a vložíme do formy. Okraje povtláčame a prebytočné cesto zrežeme.
+TIP: Prebytočné cesto nevyhadzujeme, môžeme si z neho upiecť sušienky.
+[Cesto] Cesto poprepichujeme vidličkou, prikryjeme pokrčeným papierom na pečenie a zaťažíme (napr. fazuľou alebo ryžou). Pečieme 12 minút v rúre vyhriatej na 180 °C. Potom cesto odkryjeme a dopekáme ešte asi 10 minút. Upečený tart necháme vychladnúť vo forme.
+### Náplň
+[Náplň] Všetky suroviny spolu zmiešame a varíme na miernom ohni, kým jablká zmäknú.
+[Náplň] Na tart rozotrieme skaramelizované mlieko a navrstvíme jablkovú náplň. Uhladíme a necháme tuhnúť v chladničke.
+### Sneh
+[Sneh] Z bielkov a cukru šľaháme vo vodnom kúpeli sneh. Miešame, kým sa cukor rozpustí a zmes je teplá na dotyk. Preložíme do mixéra a na najvyššej rýchlosti šľaháme do vychladnutia. Tart opatrne vyberieme z formy a premiestnime na servírovací podnos. Sneh navrstvíme na jablkovú náplň a opálime flambovacou pištoľou. Na záver dozdobíme nastrúhanou citrónovou kôrou.
+TIP: Ak flambovaciu pištoľ nemáte, tento krok môžete vynechať.
+
+=== citronova_rolada
+nazov: Citrónová roláda
+pod: zakusky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/citronova-rolada | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+4 bielky | vaječný bielok | bielok | 4 | ks | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+200 g kryštálového cukru | cukor | cukor | 200 | g | Cesto
+1 lyžička bieleho vínneho octu | ocot | ocot | 1 | lyzicka | Cesto
+1 lyžička zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 1 | lyzicka | Cesto
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 |  | Cesto
+## Citrónový krém
+4 žĺtky | vaječný žĺtok | zltok | 4 | ks | Citrónový krém
+1 celé vajíčko | vajcia | vajce | 1 | ks | Citrónový krém
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g | Citrónový krém
+2 lyžičky zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 2 | lyzicka | Citrónový krém
+50 ml citrónovej šťavy | citrónová šťava | citron | 50 | ml | Citrónový krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Citrónový krém
+## Coulis z lesného ovocia
+1 hrnček mrazeného lesného ovocia | mrazené lesné ovocie | ovocie | 1 | hrncek | Coulis z lesného ovocia
+1/2 hrnčeka trstinového cukru | cukor | cukor | 0.5 | hrncek | Coulis z lesného ovocia
+[postup]
+### Cesto
+[Cesto] Bielky vyšľaháme mixérom so štipkou soli dotuha. Potom k nim postupne po lyžiciach zašľaháme kryštálový cukor, až kým sa kryštáliky úplne nerozpustia. Vznikne nám lesklá hmota, do ktorej na záver vmiešame vínny ocot a zemiakový škrob. Cesto rovnomerne rozotrieme na plech vystlaný papierom na pečenie (nemusíme až úplne ku krajom, pretože cesto sa počas pečenia roztiahne). Pečieme v predhriatej rúre prvých 5 minút pri teplote 180 °C. Potom teplotu znížime na 150 °C a pečieme ďalších 20 minút.
+[Cesto] Upečené cesto vyklopíme na čistý kus papiera na pečenie, ktorý sme rovnomerne posypali práškovým cukrom. Papier na pečenie, na ktorom sa cesto pieklo, ešte za horúca opatrne stiahneme (aby to išlo jednoduchšie, môžeme papier trochu navlhčiť vodou). Cesto necháme vychladnúť.
+### Citrónový krém
+[Citrónový krém] Žĺtky, 1 celé vajíčko a práškový cukor vymiešame v miske metličkou dohladka. Prisypeme zemiakový škrob a dôkladne premiešame. Citrónovú šťavu privedieme k varu a po lyžiciach ju ručne zamiešame do žĺtkovej zmesi. Celú hmotu prelejeme do hrnca a na miernom plameni varíme za stáleho miešania do zhustnutia. Krém necháme úplne vychladnúť a potom k menu zľahka primiešame mascarpone.
+### Coulis z lesného ovocia
+[Coulis z lesného ovocia] V hrnci rozvaríme lesné ovocie s trstinovým cukrom. Keď zmes získa sirupovú konzistenciu, rozmixujeme ho tyčovým mixérom a prepasírujeme cez sitko, aby vznikla hladká omáčka.
+### Citrónová roláda
+Krém natrieme na cesto a opatrne zrolujeme, lebo cesto je veľmi krehké. Roládu necháme v chladničke asi na 1 hodinu stuhnúť. Podávame posypanú práškovým cukrom a preliatu omáčkou z lesného ovocia.
+
+=== malinova_rolada
+nazov: Malinová roláda
+pod: zakusky
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/malinova-rolada | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+3 bielky | vaječný bielok | bielok | 3 | ks | Cesto
+60 g kryštálového cukru | cukor | cukor | 60 | g | Cesto
+3 žĺtky | vaječný žĺtok | zltok | 3 | ks | Cesto
+30 ml slnečnicového oleja | olej | olej | 30 | ml | Cesto
+60 g hladkej múky | hladká múka | muka | 60 | g | Cesto
+## Krém
+500 g mascarpone | mascarpone | mascarpone | 500 | g | Krém
+250 g šľahačky (40 %) | smotana na šľahanie | smotana_sladka | 250 | g | Krém
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Krém
+## Náplň
+200 g malinového džemu | džem / lekvár | dzem | 200 | g | Náplň
+200 g čerstvých malín | maliny | maliny | 200 | g | Náplň
+## Zdobenie
+120 g čerstvých malín | maliny | maliny | 120 | g | Zdobenie
+15 g práškového cukru | práškový cukor | cukor_mly | 15 | g | Zdobenie
+mini pralinky | mini pralinky | cukrove_zdobenie | 0 |  | Zdobenie
+čerstvá mäta | mäta čerstvá | mata | 0 |  | Zdobenie
+[postup]
+### Korpus
+Bielky šľaháme a keď sa začne tvoriť pena, postupne prisypávame cukor. Do nadýchanej peny opatrne, už len ručne, zapracujeme najprv žĺtky s olejom a potom preosiatu múku. Cesto nalejeme na plech vystlaný papierom na pečenie a rovnomerne rozotrieme. Pečieme v rúre vyhriatej na 170 °C približne 15 minút.
+TIP: Pri pečení dávame pozor. Ak by sa korpus pripiekol, nemohli by sme ho rolovať.
+Ešte teplý upečený korpus opatrne preklopíme na kuchynskú utierku, stiahneme papier a spolu s utierkou opatrne zrolujeme. Dávame pozor, aby korpus nepraskol. Takto ho necháme ho úplne vychladnúť.
+### Krém
+[Krém] Všetky suroviny spolu vyšľaháme dotuha.
+[Krém] Vychladnutý korpus rozrolujeme, potrieme džemom a asi polovicou krému (spodný okraj necháme voľný). Posypeme malinami, zrolujeme a prenesieme na servírovací podnos. Povrch potrieme zvyšným krémom.
+[Krém] Roládu dozdobíme malinami obalenými v práškovom cukre, pralinkami a lístkami mäty.
+
+=== rolada_jahody_slahacka
+nazov: Roláda s jahodami a šľahačkou
+pod: zakusky
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/rolada-s-jahodami-a-slahackou | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+5 bielkov | vaječný bielok | bielok | 5 | ks | Korpus
+275 g kryštálového cukru | cukor | cukor | 275 | g | Korpus
+1 lyžička Zlatého klasu | kukuričný / zemiakový škrob | skrob | 1 | lyzicka | Korpus
+1 lyžička vínneho octu | ocot | ocot | 1 | lyzicka | Korpus
+50 g mandľových plátkov | mandle | mandle | 50 | g | Korpus
+## Krém
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Krém
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Krém
+## Ešte budeme potrebovať
+200 g jahôd | jahody | jahody | 200 | g | Ešte budeme potrebovať
+jahodový džem na potretie | džem / lekvár | dzem | 0 |  | Ešte budeme potrebovať
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 |  | Ešte budeme potrebovať
+[postup]
+Bielky začneme šľahať v mixéri na stredných otáčkach. Keď sa začne tvoriť pena, pridávame po lyžičkách cukor. Sneh miešame potom ešte asi 8 minút, aby bol tuhý a lesklý. Na záver šľahania primiešame škrob a vínny ocot.
+TIP: Škrob a vínny ocot zabezpečia vláčnosť cesta, ktoré vďaka nim zostane vo vnútri mäkké.
+Vyšľahaný sneh nanesieme na plech vystlaný papierom na pečenie a posypeme mandľovými plátkami. Pečieme v rúre vyhriatej na 180 °C 10-15 minút, potom znížime teplotu na 160 °C a dopekáme ešte približne 20 minút. Upečený korpus vyberieme z rúry, pretočíme, stiahneme papier na pečenie a necháme vychladnúť.
+TIP: Hneď ako korpus vytiahneme z rúry, môžeme ho opatrne narezať pomocou ostrého noža, aby sa roláda ľahšie rolovala.
+Kým roláda chladne, vyšľaháme smotanu na šľahanie s mascarpone a citrónovou kôrou na tuhý krém. Jahody očistíme a nakrájame na štvrtiny.
+Vychladnutý korpus potrieme džemom a krémom. Na krém uložíme nakrájané jahody a roládu opatrne zrolujeme. Necháme ju stuhnúť v chladničke.
+TIP: ¼ korpusu necháme voľnú - nepotrieme ju krémom, aby sa roláda ľahšie rolovala.
+### Servírovanie
+Pred podávaním posypeme roládu práškovým cukrom a horúcim nožom ju nakrájame na rezy.
+
+=== gastanova_rolada
+nazov: Gaštanová roláda
+pod: zakusky
+vytazok: 15 porcií | porcie: 15 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/gastanova-rolada | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+5 vajíčok | vajcia | vajce | 5 | ks | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+120 g práškového cukru | práškový cukor | cukor_mly | 120 | g | Cesto
+50 ml rastlinného oleja | olej | olej | 50 | ml | Cesto
+80 g polohrubej múky | polohrubá múka | muka_polohruba | 80 | g | Cesto
+50 g kakaa | kakao | kakao | 50 | g | Cesto
+## Plnka
+250 g gaštanového pyré | gaštanové pyré (sladené) | gastanove_pyre | 250 | g | Plnka
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Plnka
+## Poleva
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Poleva
+80 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 80 | ml | Poleva
+## Na ozdobenie
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Na ozdobenie
+10 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 10 | g | Na ozdobenie
+čerstvá máta | mäta čerstvá | mata | 0 |  | Na ozdobenie
+[postup]
+### Cesto
+[Cesto] Bielky vymiešame so štipkou soli na sneh. Postupne primiešame cukor. Vznikne pevná a lesklá hmota, do ktorej postupne pri nižších otáčkach zašľaháme žĺtky. Za stáleho šľahania do zmesi postupne prilievame olej. Na záver ručne vmiešame preosiatu múku a kakao. Cesto vylejeme na plech vystlaný papierom na pečenie. Pečieme 15 - 20 minút pri 180 °C. Upečené cesto nožom opatrne oddelíme od okrajov, stiahneme z plechu, zrolujeme a necháme vychladnúť.
+### Plnka
+[Plnka] Zmäknuté gaštanové pyré najskôr roztlačíme vidličkou. Počas miešania prilievame smotanu, kým nám nevznikne tuhý krém.
+### Roláda
+Vychladnuté cesto rozrolujeme a natrieme do 2/3 gaštanovou plnkou. Opäť zrolujeme, zabalíme
+do alobalu a dáme stuhnúť do chladničky na min. 3 hodiny.
+### Poleva
+[Poleva] Čokoládu nasekáme na menšie kúsky a zalejeme smotanou. Necháme ju rozpustiť nad parou alebo v mikrovlnke.
+### Servírovanie
+Stuhnutú roládu nakrájame na kolieska, ktoré polejeme čokoládovou polevou. Dozdobíme kopčekom vyšľahanej šľahačky, hoblinkami čokolády a lístkami mäty.
+
+=== brownies_arasidove_susienky
+nazov: Brownies so sušienkami z arašidového masla
+pod: kolace_rezy
+vytazok: 20 porcií | porcie: 20 | scale: piece
+stranka: cas=1 h 45 min
+zdroj: https://kuchynalidla.sk/recepty/brownies-so-susienkami-z-arasidoveho-masla | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Sušienky
+175 g zmäknutého masla | maslo | maslo | 175 | g | Sušienky
+150 g trstinového cukru | cukor | cukor | 150 | g | Sušienky
+150 g arašidového masla | arašidové maslo | arasidove_maslo | 150 | g | Sušienky
+2 lyžice javorového sirupu | javorový sirup | javorovy_sirup | 2 | lyzica | Sušienky
+1 vajíčko | vajcia | vajce | 1 | ks | Sušienky
+300 g hladkej múky | hladká múka | muka | 300 | g | Sušienky
+1 lyžičku prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Sušienky
+## Brownies
+300 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 300 | g | Brownies
+250 g zmäknutého masla | maslo | maslo | 250 | g | Brownies
+150 g kryštálového cukru | cukor | cukor | 150 | g | Brownies
+4 vajíčka | vajcia | vajce | 4 | ks | Brownies
+4 lyžice hladkej múky | hladká múka | muka | 4 | lyzica | Brownies
+1 lyžica kakaa | kakao | kakao | 1 | lyzica | Brownies
+[postup]
+### Sušienky
+[Sušienky] Maslo s cukrom vyšľaháme mixérom do peny. K maslovej zmesi primiešame arašidové maslo, prilejeme javorový sirup a za stáleho miešania pri nízkych otáčkach pridáme vajíčko. Na záver primiešame múku zmiešanú s práškom do pečiva a vypracujeme vláčne cesto.
+[Sušienky] Vymiešané cesto zabalíme do potravinovej fólie, vytvarujeme z neho valček a dáme ho stuhnúť do mrazničky asi na 30 minút. Potom cesto nakrájame na kolieska s hrúbkou asi 1 cm. Kolieska položíme na plech vystlaný papierom na pečenie a pečieme v predhriatej rúre pri 180 °C asi 20 minút.
+### Brownies
+[Brownies] Čokoládu s kryštálovým cukrom a maslom roztopíme v miske vo vodnom kúpeli. Do vychladnutej zmesi po jednom ručne vmiešame vajíčka (vajíčka musia mať izbovú teplotu). Na záver primiešame aj preosiatu múku s kakaom. Časť upečených sušienok nalámeme a uložíme na dno plechu vystlaného papierom na pečenie. Sušienky zalejeme pripraveným cestom. Druhú časť sušienok nalámeme na väčšie kúsky a jemne ich pozapichujeme zvrchu do cesta. Brownies pečieme v predhriatej rúre pri 170 °C asi 40 minút.
+
+=== cviklove_brownies
+nazov: Cviklové brownies
+pod: kolace_rezy
+vytazok: 15 porcií | porcie: 15 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/cviklove-brownies | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Brownies
+500 g čerstvej cvikly | cvikla | ovocie | 500 | g | Brownies
+100 g zmäknutého masla | maslo | maslo | 100 | g | Brownies
+200 g čokolády na varenie (40 % kakaa) | horká čokoláda | cokolada_horka | 200 | g | Brownies
+4 vajíčka | vajcia | vajce | 4 | ks | Brownies
+200 g trstinového cukru | cukor | cukor | 200 | g | Brownies
+50 g hladkej múky | hladká múka | muka | 50 | g | Brownies
+2 lyžice kakaa | kakao | kakao | 2 | lyzica | Brownies
+## Na ozdobenie
+50 g čokolády na varenie (40 % kakaa) | horká čokoláda | cokolada_horka | 50 | g | Na ozdobenie
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Na ozdobenie
+[postup]
+Cviklu ošúpeme, nakrájame na kocky a uvaríme domäkka. Uvarenú cviklu scedíme a rozmixujeme ponorným mixérom dohladka. Rozmixovanú cviklu dáme do kastróla zohriať. Ešte kým je horúca, nalejeme ju na zmäknuté maslo a čokoládu nasekanú na kúsky. Zmes necháme asi 1 minútu odstáť a potom dôkladne rozmiešame.
+Medzitým vyšľaháme celé vajíčka s cukrom do peny (zmes musí byť bledá a mať dvojnásobný objem).
+Cviklovo-čokoládovú zmes pomaly vlejeme do vyšľahaných vajíčok a ručne premiešame. Na záver primiešame aj preosiatu múku a preosiate kakao. Cesto vylejeme na plech vystlaný papierom na pečenie. Pečieme asi 30 minút pri teplote 180 °C. Koláč je dobre upečený, keď sú okraje tuhé, ale stred trochu trasľavý.
+### Servírovanie
+Vychladnutý koláč nakrájame na kocky. Pred podávaním dozdobíme kopčekom šľahačky a čokoládovými lístkami.
+
+=== citronove_cupcakes
+nazov: Citrónové cupcakes
+pod: muffiny
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/citronove-cupcakes | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+100 g kryštálového cukru | cukor | cukor | 100 | g | Cesto
+1 vajíčko | vajcia | vajce | 1 | ks | Cesto
+100 ml oleja | olej | olej | 100 | ml | Cesto
+150 ml mlieka | mlieko polotučné | mlieko | 150 | ml | Cesto
+300 g hladkej múky | hladká múka | muka | 300 | g | Cesto
+2 lyžičky kypriaceho prášku do pečiva | kypriaci prášok | prasok | 2 | lyzicka | Cesto
+šťava a kôra z 1 citróna | citrón (šťava a kôra) | citron | 1 | ks | Cesto
+## Krém
+2 celé vajíčka | vajcia | vajce | 2 | ks | Krém
+2 lyžice práškového cukru | práškový cukor | cukor_mly | 2 | lyzica | Krém
+šťava a kôra z 1 citróna | citrón (šťava a kôra) | citron | 1 | ks | Krém
+2 lyžice zmäknutého masla | maslo | maslo | 2 | lyzica | Krém
+## Na ozdobenie
+2 bielky | vaječný bielok | bielok | 2 | ks | Na ozdobenie
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g | Na ozdobenie
+drobné ovocie (maliny, čučoriedky, ríbezle) | drobné ovocie | ovocie | 0 |  | Na ozdobenie
+[postup]
+### Cesto
+[Cesto] Vajíčko s cukrom vymiešame pomocou šľahacieho mixéra do peny. Za stáleho miešania pri nízkych otáčkach pomaly prilievame olej a potom aj mlieko. Múku zmiešame s práškom do pečiva. Sypkú zmes metličkou postupne primiešame k žĺtkovej zmesi. Na záver vmiešame aj šťavu z citróna a nastrúhanú citrónovú kôru. Plech na cupcakes vystelieme papierovými košíčkami. Pomocou lyžice košíčky naplníme cestom do 2/3. Pečieme v predhriatej rúre pri 180 °C približne 20 minút.
+### Krém
+[Krém] Vajíčka s cukrom zmiešame v miske dohladka. Primiešame nastrúhanú citrónovou kôrou a scedenú šťavu z citróna. Zmes povaríme vo vodnom kúpeli za stáleho miešania do zhustnutia. Krém necháme vychladnúť. Do vlažného krému pridáme maslo a dôkladne premiešame.
+### Citrónové cupcakes
+Do upečených cupcakes pomocou nožíka urobíme zvrchu jamku a naplníme ich krémom. Nad parou vymiešame bielky s cukrom na tuhý sneh a ozdobíme ním cupcakes (trošičku snehu si odložíme). Cupcakes grilujeme v rúre približne 3 minúty, aby bol sneh zlatistý. Na záver na cupcakes pomocou zvyšného snehu prilepíme drobné ovocie.
+
+=== mrkvovy_kolac
+nazov: Mrkvový koláč
+pod: kolace_rezy
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/mrkvovy-kolac | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 a 1/2 pohára polohrubej múky | polohrubá múka | muka_polohruba | 1.5 | hrncek
+1 pohár slnečnicového oleja | olej | olej | 1 | hrncek
+2 mrkvy | mrkva | mrkva | 2 | ks
+3 vajcia | vajcia | vajce | 3 | ks
+1 a 1/2 pohára hnedého cukru | hnedý cukor | cukor | 1.5 | hrncek
+1 a 1/2 lyžičky kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1.5 | lyzicka
+4 lyžičky vanilínového cukru | vanilkový cukor | cukor_vanil | 4 | lyzicka
+1 a 1/2 lyžičky jedlej sódy | sóda bikarbóna | soda | 1.5 | lyzicka
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka
+1 pohár nadrobno nasekaných vlašských orechov | vlašské orechy | orechy | 1 | hrncek
+100 g smotanovej nátierky klasik | krémový syr (Lučina, Philadelphia) | kremovy_syr | 100 | g
+1/2 pohára práškového cukru | práškový cukor | cukor_mly | 0.5 | hrncek
+50 g masla | maslo | maslo | 50 | g
+1 lyžička šťavy z pomaranča | pomarančová šťava | pomaranc | 1 | lyzicka
+[postup]
+Vajcia dôkladne vymiešame s hnedým cukrom. Za stáleho miešania pridáme olej, múku zmiešanú s kypriacim práškom a jedlou sódou, 2 lyžičkami vanilínového cukru a škoricu. Na záver pridáme najemno nastrúhanú mrkvu a nasekané orechy (trochu orechov si necháme na ozdobenie koláča).
+Masu vložíme do formy, ktorú sme si vytreli maslom a pečieme v rozohriatej rúre pri teplote 180°C približne 40 minút.
+Zo smotanového syra, masla, práškového cukru, pomarančovej šťavy a 2 lyžičiek vanilínového cukru vyšľaháme hladký krém, ktorým cesto po vychladnutí potrieme. Na záver posypeme nasekanými orechmi.

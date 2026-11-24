@@ -1,0 +1,442 @@
+=== mandlova_torta_mascarpone
+nazov: Mandľová torta s mascarpone
+pod: torty
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/mandlova-torta-s-mascarpone | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+3 vajíčka | vajcia | vajce | 3 | ks | Korpus
+80 g trstinového cukru | cukor | cukor | 80 | g | Korpus
+200 g bielej čokolády | biela čokoláda | cokolada_biela | 200 | g | Korpus
+30 g masla | maslo | maslo | 30 | g | Korpus
+šťava z 1 pomaranča | pomarančová šťava | pomaranc | 1 | ks | Korpus
+100 g mletých mandlí | mandle | mandle | 100 | g | Korpus
+30 g vanilkového pudingového prášku | vanilkový pudingový prášok | puding | 30 | g | Korpus
+8 g kypriaceho prášku | kypriaci prášok | prasok | 8 | g | Korpus
+3 g soli | soľ | sol | 3 | g | Korpus
+kôra z 3 pomarančov | pomarančová kôra | pomarancova_kora | 3 | ks | Korpus
+## Krém
+150 g mascarpone | mascarpone | mascarpone | 150 | g | Krém
+200 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 200 | ml | Krém
+40 g medu | med | med | 40 | g | Krém
+## Medový plást
+42 g medu | med | med | 42 | g | Medový plást
+100 g kryštálového cukru | cukor | cukor | 100 | g | Medový plást
+5 g sódy bikarbóny | sóda bikarbóna | soda | 5 | g | Medový plást
+## Na ozdobenie
+3 pomaranče | pomaranč | pomaranc | 3 | ks | Na ozdobenie
+50 g medu | med | med | 50 | g | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Celé vajíčka spolu s cukrom vyšľaháme mixérom do peny. 100 g čokolády rozpustíme vo vodnom kúpeli spolu s maslom a pomarančovou šťavou a potom jemne primiešame k vaječnej pene.
+[Korpus] Suché ingrediencie a kôru z pomarančov najprv zmiešame v miske a naraz prisypeme k vaječnej pene. Zvyšnú bielu čokoládu nasekáme nadrobno a vmiešame do cesta. Dno tortovej formy vystelieme papierom na pečenie a nalejeme do nej cesto. Pečieme pri 175 °C približne 45 minút (po 30 minútachvyskúšame špajdľou).
+TIP: Ak je povrch už hnedý, ale cesto nie je upečené, zakryjeme povrch torty alobalom a dopekáme.
+### Krém
+[Krém] Mascarpone so smotanou a medom vyšľaháme na tuhý krém. Naplníme ho do cukrárskeho vrecka a odložíme do chladničky.
+### Medový plást
+[Medový plást] Cukor s medom necháme skaramelizovať v hlbšej panvici. Potom pridáme sódu bikarbónu, dáme rýchlo dole z ohňa a silno miešame, kým zmes napení. Penu prelejeme do misky vystlanej papierom na pečenie a necháme stuhnúť. Stuhnutý medový plást nalámeme na menšie nepravidelné kúsky.
+### Torta
+Na upečený a vychladnutý korpus nanesieme vychladnutý krém. Dozdobíme nakrájanými pomarančmi a kúskami medového plástu. Na záver celú tortu prelejeme zohriatym medom.
+
+=== citronova_torta_mak
+nazov: Citrónová torta s makom
+pod: torty
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/citronova-torta-s-makom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+4 vajíčka | vajcia | vajce | 4 | ks | Korpus
+220 g kryštálového cukru | cukor | cukor | 220 | g | Korpus
+100 g roztopeného masla | maslo | maslo | 100 | g | Korpus
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml | Korpus
+180 g hladkej múky | hladká múka | muka | 180 | g | Korpus
+40 g mletého maku | mak | mak | 40 | g | Korpus
+5 g kypriaceho prášku do pečiva | kypriaci prášok | prasok | 5 | g | Korpus
+3 citróny | citrón | citron | 3 | ks | Korpus
+## Citrónový sirup
+80 g práškového cukru | práškový cukor | cukor_mly | 80 | g | Citrónový sirup
+100 ml citrónovej šťavy | citrónová šťava | citron | 100 | ml | Citrónový sirup
+## Citrónový krém
+300 g nátierky z čerstvého syra | krémový syr (Lučina, Philadelphia) | kremovy_syr | 300 | g | Citrónový krém
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Citrónový krém
+80 g práškového cukru | práškový cukor | cukor_mly | 80 | g | Citrónový krém
+1 citrón | citrón | citron | 1 | ks | Citrónový krém
+## Na ozdobenie
+40 g mletého maku | mak | mak | 40 | g | Na ozdobenie
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Na ozdobenie
+[postup]
+Vajíčka s cukrom ručne vyšľaháme. Primiešame roztopené maslo a smotanu na šľahanie. Potom zapracujeme aj preosiate sypké ingrediencie. Ochutíme nastrúhanou kôrou z umytých citrónov (strúhame len žltú časť kôry, biela je horká). Zvyšnú kôru z citrónov odkrojíme a ostrým nožom vykrojíme segmenty - mesiačiky citrónov bez šupky a vmiešame do cesta. Pripravené cesto rovnomerne nalejeme do formy na pečenie a pečieme v rúre vyhriatej na 180 °C približne 45 – 55 minút. Upečený korpus necháme vo forme a ešte teplý polejeme citrónovým sirupom, ktorý sme pripravili zmiešaním práškového cukru a citrónovej šťavy.
+TIP: Korpus polievame ešte teplý, aby sa sirup lepšie vsiakol.
+### Citrónový krém
+[Citrónový krém] V robote s nadstavcom metlička vyšľaháme spolu nátierku z čerstvého syra, smotanu na šľahanie a práškový cukor do polotuha. Ochutíme kôrou a šťavou z citróna a šľaháme do tuha. Krémom naplníme cukrárske vrecko s ozdobnou špičkou a dáme stuhnúť do chladničky. Vychladnutý korpus uvoľníme z formy a prenesieme na servírovací podnos. Tortu ozdobíme krémom, posypeme makom a kôrou z citróna.
+
+=== gastanova_torta_visne
+nazov: Gaštanová torta s višňami v rume
+pod: torty
+vytazok: 15 porcií | porcie: 15 | scale: piece
+stranka: cas=1 h 45 min
+zdroj: https://kuchynalidla.sk/recepty/gastanova-torta-s-visnami-v-rume | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Višne v rume
+200 g kryštálového cukru | cukor | cukor | 200 | g | Višne v rume
+500 g zaváraných višní | višne | visne | 500 | g | Višne v rume
+60 ml tuzemáku | rum | rum | 60 | ml | Višne v rume
+## Korpus
+125 g masla | maslo | maslo | 125 | g | Korpus
+125 g čokoláda na varenie (52% kakaa) | horká čokoláda | cokolada_horka | 125 | g | Korpus
+2 vajíčka | vajcia | vajce | 2 | ks | Korpus
+60 g kryštálového cukru | cukor | cukor | 60 | g | Korpus
+125 g gaštanového pyré | gaštanové pyré (sladené) | gastanove_pyre | 125 | g | Korpus
+75 ml mlieka | mlieko polotučné | mlieko | 75 | ml | Korpus
+## Krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Krém
+250 g smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | g | Krém
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g | Krém
+250 g gaštanového pyré | gaštanové pyré (sladené) | gastanove_pyre | 250 | g | Krém
+30 ml tuzemáku | rum | rum | 30 | ml | Krém
+[postup]
+### Višne v rume
+[Višne v rume] V kastróle skaramelizujeme cukor. Pridáme scedené višne a varíme, kým sa karamel opäť rozpustí. Zredukujeme na hustú zmes, stiahneme z ohňa a prilejeme tuzemák. Necháme marinovať do ďalšieho dňa.
+### Korpus
+[Korpus] Maslo rozpustíme v kastróle. Keď začne peniť a hnednúť, odstavíme ho. Má intenzívnu orieškovú vôňu a chuť. Takto pripravené maslo sa nazýva beurre noisette [boeя nwazεt].
+[Korpus] Prelejeme ho do misky a ešte kým je teplé, nie horúce, pridáme nasekanú čokoládu. Necháme 1 minútu postáť, potom rozmiešame dohladka. Z vajíčok a cukru vyšľaháme hustú a svetlú penu. Gaštanové pyré dohladka rozmiešame v mlieku. Do gaštanovej zmesi pridáme čokoládu s maslom a vaječnú penu.
+[Korpus] Nalejeme do formy vystlanej papierom na pečenie a pečieme pri 170 °C približne 35 minút. Upečený korpus necháme vo forme vychladnúť.
+### Krém
+[Krém] Mascarpone šľaháme spolu so smotanou na šľahanie. Postupne pridávame cukor a vyšľaháme polotuhý krém. Potom pridáme gaštanové pyré a došľaháme. Na záver ochutíme tuzemákom a premiešame. Krém nanesieme na vychladnutý korpus a necháme stuhnúť aspoň 4 hodiny v chladničke.
+### Servírovanie
+Gaštanovú tortu pred podávaním polejeme višňami v rume.
+
+=== tarta_de_santiago
+nazov: Tarta de Santiago
+pod: torty
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/tarta-de-santiago | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+260 g mandľových plátkov | mandle | mandle | 260 | g
+5 vajíčok | vajcia | vajce | 5 | ks
+240 g kryštálového cukru | cukor | cukor | 240 | g
+¼ lyžičky mletej škorice | škorica mletá | skorica | 0.25 | lyzicka
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+štipka soli | soľ | sol | 1 | stipka
+50 g práškového cukru na posypanie | práškový cukor | cukor_mly | 50 | g
+500 g drobného ovocia | drobné ovocie | ovocie | 500 | g
+1 lyžica medu | med | med | 1 | lyzica
+1 lyžica citrónovej šťavy | citrónová šťava | citron | 1 | lyzica
+[postup]
+Mandľové plátky rozomelieme v mixéri na múčku.
+TIP: Mandľové plátky musia byť studené, aby sa z nich neuvoľňoval olej, ktorý prirodzene obsahujú.
+Žĺtky s polovicou cukru vyšľaháme do svetlej peny. Z bielkov, štipky soli a zvyšného cukru vyšľaháme pevný sneh.
+TIP: Cukor pridávame postupne, keď sa začne tvoriť pena.
+Do žĺtkovej peny ručne primiešame škoricu, citrónovú kôru a mandľovú múku. Na záver opatrne vmiešame sneh.
+Cesto vlejeme do formy, ktorej dno aj boky sme vystlali papierom na pečenie. Pečieme pri 180 °C približne 45 minút. Necháme vychladnúť vo forme a posypeme práškovým cukrom.
+### Servírovanie
+Podávame s drobným ovocím ochuteným medom a citrónovou šťavou.
+
+=== piskotova_torta_mango
+nazov: Piškótová torta s mangom
+pod: torty
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=55 min
+zdroj: https://kuchynalidla.sk/recepty/piskotova-torta-s-mangom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Piškótové cesto
+5 vajíčok | vajcia | vajce | 5 | ks | Piškótové cesto
+125 g práškového cukru | práškový cukor | cukor_mly | 125 | g | Piškótové cesto
+125 g hladkej múky | hladká múka | muka | 125 | g | Piškótové cesto
+## Mangová pena
+300 g očisteného manga | mango | mango | 300 | g | Mangová pena
+šťava z 1 citróna | citrónová šťava | citron | 1 | ks | Mangová pena
+80 g kryštálového cukru | cukor | cukor | 80 | g | Mangová pena
+4 plátky želatíny (6,4 g) | želatína | zelatina | 4 | ks | Mangová pena
+300 g smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 300 | g | Mangová pena
+## Na ozdobenie
+1 mango | mango | mango | 1 | ks | Na ozdobenie
+[postup]
+### Piškótové cesto
+[Piškótové cesto] Bielky s cukrom vyšľaháme na tuhý a lesklý sneh.
+TIP: Počkáme, kým sa z bielkov vytvorí pena, až potom začneme prisypávať cukor.
+[Piškótové cesto] Žĺtky vidličkou rozmiešame a ručne stierkou jemne primiešame do snehu. Opatrne primiešame aj preosiatu múku. Cesto naplníme do cukrárskeho vrecka s ozdobnou zúbkovanou špičkou a na plech vystlaný papierom na pečenie nastriekame súvislú vlnovku širokú asi 10 cm.
+[Piškótové cesto] Na druhý plech vystlaný papierom na pečenie nanesieme cesto do tvaru kruhu s priemerom 20 cm. Pečieme iba krátko, asi 10 minút, v rúre vyhriatej na 180 °C.
+### Mangová pena
+[Mangová pena] Mango očistíme a nakrájame na malé kúsky. Rozmixujeme ho spolu so šťavou z citróna na hladké pyré. Želatínu necháme napučať v studenej vode. Časť pyré ohrejeme v hrnci s cukrom, kým sa cukor nerozpustí.
+[Mangová pena] Do teplej, nie však vriacej, mangovej zmesi primiešame napučanú a vyžmýkanú želatínu. Primiešame zvyšné pyré a šľahačku vyšľahanú do polotuha.
+### Torta
+Vychladnutým piškótovým cestom vystelieme okraje a dno tortovej formy a vlejeme pripravenú penu. Tortu necháme v chladničke dôkladne stuhnúť (najlepšie cez noc).
+TIP: Piškótové cesto vtlačíme do formy natesno, spoje musia byť poriadne utesnené, aby plnka nevytekala.
+Mango ošúpeme, nakrájame na tenké plátky a ozdobne uložíme na vrch torty.
+
+=== cheesecake_citronovy_krem
+nazov: Cheesecake s citrónovým krémom
+pod: cheesecaky
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/cheesecake-s-citronovym-kremom | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+200 g maslových sušienok | maslové sušienky (BeBe) | susienky | 200 | g | Korpus
+100 g masla | maslo | maslo | 100 | g | Korpus
+## Plnku
+750 g mascarpone | mascarpone | mascarpone | 750 | g | Plnku
+200 g kyslej smotany (16 %) | kyslá smotana | kysla_smotana | 200 | g | Plnku
+300 g práškového cukru | práškový cukor | cukor_mly | 300 | g | Plnku
+4 vajíčka | vajcia | vajce | 4 | ks | Plnku
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Plnku
+5 kopcovitých lyžíc hladkej múky | hladká múka | muka | 5 | lyzica | Plnku
+kôra z 1 bio citróna | citrónová kôra | citron_kora | 1 | ks | Plnku
+## Citrónový krém
+3 vajíčka | vajcia | vajce | 3 | ks | Citrónový krém
+3 kopcovité lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica | Citrónový krém
+3 bio citróny | citrón | citron | 3 | ks | Citrónový krém
+1 lyžica masla | maslo | maslo | 1 | lyzica | Citrónový krém
+[postup]
+### Korpus
+[Korpus] Maslové sušienky rozmixujeme v sekacom mixéri. Rukami ich miešame so zmäknutým maslom a vypracujeme cesto. Okrúhlu tortovú formu vyložíme papierom na pečenie. Sušienkové cesto natlačíme na dno tortovej formy a vytvarujeme aj cca 2 cm okraje. Pečieme v rúre 10-12 minút pri 180°C, až kým okraje korpuse nie sú zlatohnedé.
+### Plnka
+Šľahacím mixérom pri nízkych otáčkach vyšľaháme dohladka mascarpone s kyslou smotanou a práškovým cukrom. Potom postupne po jednom za stáleho šľahania pridáme 4 celé vajíčka, 2 žĺtky a 5 kopcovitých lyžíc hladkej múky. Nakoniec pridáme kôru z 1 citróna, ktorý sme si predtým obarili horúcou vodou. dôkladne premiešame. Krém vylejeme na predpečený korpus a dáme piecť do rúry vyhriatej na 180°C na 10-15 minút. Potom teplotu znížime na 150°C a pečieme ešte 40 minút. Hotový hceesecake má byť pevný pri krajoch a v strede polotuhý. Ešte horúci cheesecake nožom oddelíme od okrajov formy, aby sa počas chladnutia nenalepil na steny formy a nepopraskal. Cheesecake vyberieme z formy až keď úplne vychladne, aby plnka nevytiekla.
+### Citrónový krém
+[Citrónový krém] V miske šľahacou metličkou vyšľaháme 3 celé vajíčka s 3 kopcovitými lyžicami práškového cukru. Pridáme kôru z 3 citrónov, ktoré sme predtým obarili horúcou vodou a scedenú šťavu z 3 citrónov (aby sme v kréme nemali jadierka). Misku preložíme do parného kúpeľa a za stáleho miešania varíme, kým krém nezhustne (krém ale nesmie vrieť). Potom misku zložíme z parného kúpeľa a do krému zamiešame 1 lyžicu masla. Miešame metličkou, kým sa maslo úplne nerozpustí. Krém necháme za občasného premiešania vychladnúť. Vychladnutý krém vylejeme na vychladnutý cheesecake.
+### Servírovanie
+Cheesecake môžeme podávať ozdobený lístkom čerstvej mäty.
+
+=== zebrovy_cheesecake
+nazov: Zebrový Cheesecake
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/zebrovy-cheesecake | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+180 g maslových sušienok | maslové sušienky (BeBe) | susienky | 180 | g | Korpus
+1 lyžica kakaa | kakao | kakao | 1 | lyzica | Korpus
+80 g zmäknutého masla | maslo | maslo | 80 | g | Korpus
+## Plnka
+150 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml | Plnka
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Plnka
+100 g bielej čokolády | biela čokoláda | cokolada_biela | 100 | g | Plnka
+500 g mascarpone | mascarpone | mascarpone | 500 | g | Plnka
+250 g kyslej smotany | kyslá smotana | kysla_smotana | 250 | g | Plnka
+4 vajíčka | vajcia | vajce | 4 | ks | Plnka
+3 lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica | Plnka
+## Poleva
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Poleva
+50 g bielej čokolády | biela čokoláda | cokolada_biela | 50 | g | Poleva
+80 g zmäknutého masla | maslo | maslo | 80 | g | Poleva
+80 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 80 | ml | Poleva
+[postup]
+### Korpus
+[Korpus] V sekacom mixéri rozomelieme sušienky a zmiešame ich s kakaom. Zomleté sušienky zmiešame so zmäknutým maslom. Vzniknutou zmesou vystelieme dno tortovej formy a vyrobíme aj 1 cm vysoké okraje po celom obvode tortovej formy. Sušienkový korpus dáme zapiecť na 10 minút do rúry vyhriatej na 180 °C. Predpečený korpus necháme vychladnúť.
+### Plnka
+[Plnka] Smotanu na šľahanie zohrejeme a rozdelíme na 2 časti. Polovicou zalejeme nalámanú tmavú čokoládu a druhou polovicou bielu čokoládu. Obe čokolády v miske miešame, až kým sa čokolády úplne nerozpustia. Potom ich necháme vychladnúť. Mascarpone, kyslú smotanu, vajíčka a práškový cukor metličkou zmiešame v miske. Plnku rozdelíme na 2 časti. Do polovice plnky pridáme za stáleho miešania vychladnutú tmavú čokoládu a do druhej bielu čokoládu. Miešame, až kým nevzniknú hladké plnky.
+### Cheesecake
+Na vychladnutý sušienkový korpus do stredu nalejeme 1 naberačku tmavej plnky. Do stredu tmavej plnky potom nalejeme 1 naberačku svetlej plnky. Takto postup opakujeme, až kým neminieme obe plnky. Formou trochu zatrasieme, aby sa plnka vyrovnala. Cheesecake pečieme pri teplote 170 °C približne 60 minút. Okraje majú byť zlatohnedé a stred trochu trasľavý. Hotový cheesecake necháme vychladnúť a následne ho dáme stuhnúť do chladničky na celú noc.
+Na druhý deň si pripravíme zmiešaním horúcej smotany, čokolády na varenie a masla čokoládovú polevu, ktorou vrch koláča polejeme. Na záver vrch dozdobíme rozpustenou bielou čokoládou.
+
+=== nepeceny_ovocny_cheesecake
+nazov: Nepečený ovocný cheesecake
+pod: cheesecaky
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/nepeceny-ovocny-cheesecake | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+50 g nesolených kešu orechov | kešu orechy | orechy | 50 | g | Korpus
+100 g maslových sušienok | maslové sušienky (BeBe) | susienky | 100 | g | Korpus
+80 g zmäknutého masla | maslo | maslo | 80 | g | Korpus
+## Plnka
+200 g ovocia (napr. maliny a ríbezle) | ovocie (maliny, ríbezle) | ovocie | 200 | g | Plnka
+2 lyžice zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 2 | lyzica | Plnka
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Plnka
+400 g mascarpone | mascarpone | mascarpone | 400 | g | Plnka
+40 g vanilínového cukru | vanilkový cukor | cukor_vanil | 40 | g | Plnka
+## Na ozdobenie
+150 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml | Na ozdobenie
+375 g drobného ovocia (maliny, čučoriedky, ríbezle, egreše) | drobné ovocie | ovocie | 375 | g | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Kešu oriešky namočíme na noc do vody a na druhý deň ich rozmixujeme. Najemno rozdrvené sušienky zmiešame s pomletými kešu orieškami a maslom. Sušienkovou zmesou rovnomerne vystelieme dno tortovej formy. Pripravený korpus dáme do chladničky stuhnúť.
+### Plnka
+[Plnka] Ovocie dáme na panvicu, prilejeme trochu vody a ovocie necháme rozvariť (môžeme jemne poroztláčať). Primiešame škrob. Keď začne ovocná zmes hustnúť, preložíme ju do misky a za občasného miešania necháme vychladnúť. Medzitým vymiešame mascarpone, smotanu a vanilínový cukor mixérom na tuhý krém. Vychladnutú ovocnú zmes ručne primiešame do krému.
+### Nepečený ovocný cheesecake
+Na stuhnutý sušienkový korpus navrstvíme plnku a necháme 1 hodinu stuhnúť v chladničke.
+Pred podávaním ozdobíme cheesecake vyšľahanou smotanou a drobným ovocím.
+
+=== mangove_minicheesecaky
+nazov: Nepečené mangové minicheesecakes
+pod: cheesecaky
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/nepecene-mangove-minicheesecakes | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Krém
+100 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 100 | ml | Krém
+100 ml sladeného kondenzovaného mlieka | kondenzované mlieko sladené | kondenz | 100 | ml | Krém
+## Sušienkový základ
+150 g maslových sušienok | maslové sušienky (BeBe) | susienky | 150 | g | Sušienkový základ
+80 g zmäknutého masla | maslo | maslo | 80 | g | Sušienkový základ
+## Mangové pyré
+1 zrelé mango | mango | mango | 1 | ks | Mangové pyré
+1 lyžica zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 1 | lyzica | Mangové pyré
+[postup]
+### Krém
+[Krém] Mascarpone, šľahačku a sladené kondenzované mlieko vymiešame mixérom na tuhý krém. Dáme ho stuhnúť do chladničky.
+### Sušienkový základ
+[Sušienkový základ] Rozdrvené maslové sušienky zmiešame so zmäknutým maslom a vypracujeme cesto. Sušienkové cesto natlačíme na dno a boky košíčkov. Takto pripravený sušienkový základ dáme stuhnúť do chladničky.
+### Mangové pyré
+[Mangové pyré] Mango nakrájame na kocky (kúsok manga si doložíme na ozdobu) a s trochou vody ho uvaríme domäkka. Potom ho rozmixujeme dohladka. Omáčku prelejeme späť do kastróla, pridáme škrob rozmiešaný v troche vody a povaríme do zhustnutia. Necháme dôkladne vychladnúť.
+### Minicheesecakes
+Do pripravených košíčkov dáme vrstvu krému, vrstvu mangového pyré a dozdobíme plátkami manga. Minicheesecakes necháme pred podávaním stuhnúť v chladničke minimálne 3 hodiny (najlepšie celú noc).
+### Trik
+Mango opatrne odrežeme od kôstky. Vezmeme si jednu polovicu do ruky a opatrne ho nakrájame do tvaru mriežky, aby sme neporušili šupku. Zo zadnej strany zatlačíme prstami do šupky, aby narezané kocky vystúpili. Potom ich už len nožíkom odrežeme.
+
+=== tvarohovy_cheesecake_jahody
+nazov: Tvarohový cheesecake s jahodami
+pod: cheesecaky
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=4 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/tvarohovy-cheesecake-s-jahodami | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+200 g maslových sušienok | maslové sušienky (BeBe) | susienky | 200 | g | Korpus
+100 g zmäknutého masla | maslo | maslo | 100 | g | Korpus
+## Plnka
+750 g odtučneného tvarohu | tvaroh | tvaroh | 750 | g | Plnka
+250 g kyslej smotany (18%) | kyslá smotana | kysla_smotana | 250 | g | Plnka
+2 vanilínové cukry | vanilkový cukor | cukor_vanil | 2 | pack | Plnka
+50 g kryštálového cukru | cukor | cukor | 50 | g | Plnka
+2 vajíčka | vajcia | vajce | 2 | ks | Plnka
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica | Plnka
+## Poleva ganache
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Poleva ganache
+80 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 80 | ml | Poleva ganache
+50 g zmäknutého masla | maslo | maslo | 50 | g | Poleva ganache
+## Na ozdobenie
+jahody | jahody | jahody | 0 |  | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Maslové sušienky zomelieme najemno a zmiešame ich so zmäknutým maslom. Sušienkový základ rovnomerne natlačíme na dno tortovej formy vystlanej papierom na pečenie. Sušienkový korpus dáme zapiecť na 10 minút do rúry vyhriatej na 180 °C. Predpečený korpus necháme vychladnúť.
+### Plnka
+[Plnka] Medzitým šľahacím mixérom pri nízkych otáčkach vymiešame dohladka tvaroh s kyslou smotanou, vanilínovým a kryštálovým cukrom. Potom za stáleho miešania pridáme postupne po jednom vajíčka a múku. Krém vylejeme na vychladnutý predpečený korpus.
+[Plnka] Cheesecake pečieme 50 minút v rúre vyhriatej na 170°C. Po dopečení vypneme rúru, otvoríme dvierka a ešte 20 - 30 minút necháme cheesecake v rúre. Potom ho dáme stuhnúť do chladničky min. na 3 hodiny (najlepšie cez noc).
+### Poleva
+Čokoládu nasekáme na malé kúsky a zalejeme horúcou smotanou. Necháme asi 2 minúty postáť, potom miešame, kým sa čokoláda úplne rozpustí. Do ešte teplej čokolády pridáme maslo a vymiešame dohladka.
+### Servírovanie
+Na stuhnutý cheesecake nalejeme polevu a dozdobíme čerstvými jahodami.
+
+=== cheesecake_marakuja
+nazov: Cheesecake s marakujou
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/cheesecake-s-marakujou | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+150 g maslových sušienok | maslové sušienky (BeBe) | susienky | 150 | g | Korpus
+80 g zmäknutého masla | maslo | maslo | 80 | g | Korpus
+## Plnka
+400 g mascarpone | mascarpone | mascarpone | 400 | g | Plnka
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Plnka
+3 vajíčka | vajcia | vajce | 3 | ks | Plnka
+150 ml sladeného kondenzovaného mlieka | kondenzované mlieko sladené | kondenz | 150 | ml | Plnka
+## Poleva
+3 marakuje | maracuja (dužina) | maracuja | 3 | ks | Poleva
+1 lyžička zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 1 | lyzicka | Poleva
+100 ml sladeného kondenzovaného mlieka | kondenzované mlieko sladené | kondenz | 100 | ml | Poleva
+## Na ozdobenie
+marakuja | maracuja (dužina) | maracuja | 0 |  | Na ozdobenie
+physalis | physalis | ovocie | 0 |  | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Maslové sušienky zomelieme najemno a zmiešame ich so zmäknutým maslom. Dno tortovej formy vystelieme papierom na pečenie. Sušienkový základ rovnomerne natlačíme na dno tortovej formy a vytvarujeme aj približne 2 cm vysoké okraje.
+### Plnka
+[Plnka] Šľahacím mixérom pri nízkych otáčkach zmiešame dohladka mascarpone so smotanou. Potom postupne primiešame vajíčka a sladené kondenzované mlieko. Plnku nalejeme na pripravený korpus a zarovnáme. Pečieme približne 45 minút pri teplote 170 °C. Po dopečení vypneme rúru, pootvoríme dvierka a cheesecake necháme ešte 15 minút v rúre. Potom ho vyberieme z rúry a necháme vychladnúť. Vychladnutý cheesecake dáme stuhnúť do chladničky aspoň na 4 hodiny (najlepšie cez noc).
+### Poleva
+[Poleva] Z marakuje vyberieme dužinu a dáme ju do kastróla. Keď sa zohreje, primiešame škrob rozmiešaný v troške vody a povaríme do zhustnutia. Odstavíme zo sporáka, necháme vychladnúť a vmiešame sladené kondenzované mlieko podľa chuti. Polevu natrieme na vychladnutý cheesecake. Pred servírovaním môžeme ešte dozdobiť čerstvou marakujou a physalisom.
+
+=== cheesecake_tvaroh_ovocie
+nazov: Cheesecake s tvarohom a ovocím
+pod: cheesecaky
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=12 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/cheesecake-s-tvarohom-a-ovocim | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+350 g maslových sušienok | maslové sušienky (BeBe) | susienky | 350 | g | Korpus
+150 g zmäknutého masla | maslo | maslo | 150 | g | Korpus
+## Citrónový krém
+65 g masla | maslo | maslo | 65 | g | Citrónový krém
+2 vajíčka | vajcia | vajce | 2 | ks | Citrónový krém
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Citrónový krém
+120 g kryštálového cukru | cukor | cukor | 120 | g | Citrónový krém
+šťava a kôra z 3 citrónov | citróny (šťava a kôra) | citron | 3 | ks | Citrónový krém
+## Tvarohový krém
+300 g bielej čokolády | biela čokoláda | cokolada_biela | 300 | g | Tvarohový krém
+600 g jemného tvarohu | tvaroh | tvaroh | 600 | g | Tvarohový krém
+350 g kyslej smotany (18%) | kyslá smotana | kysla_smotana | 350 | g | Tvarohový krém
+4 vajíčka | vajcia | vajce | 4 | ks | Tvarohový krém
+## Omáčka
+150 g bobuľového ovocia (napr. černice) | bobuľové ovocie | ovocie | 150 | g | Omáčka
+20 g práškového cukru | práškový cukor | cukor_mly | 20 | g | Omáčka
+## Na ozdobenie
+150 g bobuľového ovocia (napr. černice) | bobuľové ovocie | ovocie | 150 | g | Na ozdobenie
+120 g bielej čokolády | biela čokoláda | cokolada_biela | 120 | g | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Najemno zomleté sušienky zmiešame s maslom. Zmes nanesieme na dno plechu vystlaného papierom na pečenie a utlačíme. Korpus predpečieme v rúre vyhriatej na 180 °C približne 10 minút.
+### Citrónový krém
+[Citrónový krém] Maslo rozpustíme vo vodnom kúpeli. Vajcia s cukrom ručne metličkou vyšľaháme a primiešame k maslu. Pridáme citrónovú šťavu a kôru. Varíme pozvoľna nad parou približne 8 minút, kým zmes mierne nezhustne. Dávame pozor, aby sa vajíčka nezrazili. Krém precedíme a necháme vychladnúť na izbovú teplotu. Potom ho prenesieme do cukrárskeho vrecka a odložíme do chladničky.
+### Tvarohový krém
+[Tvarohový krém] Čokoládu nalámeme na menšie kúsky a rozpustíme nad parou. Tvaroh rozmiešame, pridáme kyslú smotanu a miešame, kým sa spoja. Potom primiešame po jednom vajíčka (nešľaháme). Pridáme vlažnú rozpustenú čokoládu a spojíme. Krém nalejeme na vychladnutý korpus. Navrch v pásoch nanesieme citrónový krém a nožom vytvoríme mramorovanie. Pečieme pri 120 °C približne 1 hodinu. Necháme ho úplne vychladnúť. Potom ho odložíme do chladničky do druhého dňa.
+### Omáčka
+[Omáčka] Ovocie rozmixujeme dohladka s trochou práškového cukru.
+### Servírovanie
+Cheesecake krájame horúcim nožom na rezy, ktoré dozdobíme bobuľovým ovocím, rozpustenou bielou čokoládou a omáčkou.
+
+=== cheesecake_arasidove_maslo
+nazov: Cheesecake s arašidovým maslom
+pod: cheesecaky
+vytazok: 16 porcií | porcie: 16 | scale: piece
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/cheesecake-s-arasidovym-maslom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Korpus
+150 g praclíkov | praclíky | susienky | 150 | g | Korpus
+100 g celozrnných sušienok | celozrnné sušienky | susienky | 100 | g | Korpus
+100 g kryštálového cukru | cukor | cukor | 100 | g | Korpus
+150 g rozpusteného masla | maslo | maslo | 150 | g | Korpus
+## Krém
+600 g nátierky z čerstvého syra | krémový syr (Lučina, Philadelphia) | kremovy_syr | 600 | g | Krém
+300 g hladkého arašidového masla | arašidové maslo | arasidove_maslo | 300 | g | Krém
+130 g práškového cukru | práškový cukor | cukor_mly | 130 | g | Krém
+400 g kyslej smotany (18%) | kyslá smotana | kysla_smotana | 400 | g | Krém
+4 vajíčka | vajcia | vajce | 4 | ks | Krém
+1 lyžica Zlatého klasu | kukuričný / zemiakový škrob | skrob | 1 | lyzica | Krém
+200 g vlažnej rozpustenej bielej čokolády | biela čokoláda | cokolada_biela | 200 | g | Krém
+## Poleva
+240 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 240 | ml | Poleva
+200 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 200 | g | Poleva
+[postup]
+### Korpus
+[Korpus] Praclíky rozomelieme spolu so sušienkami a cukrom najemno. Primiešame roztopené maslo a zmes nanesieme na dno tortovej formy. Rovnomerne utlačíme a predpečieme v rúre vyhriatej na 180 °C približne 10 minút.
+### Krém
+[Krém] Krémový syr rozmiešame spolu s arašidovým maslom dohladka. Postupne pridávame ostatné suroviny. Vymiešame hladký krém, ktorý nalejeme na predpečený korpus. Pečieme približne 60 minút pri 120 °C. Upečený cheesecake necháme najprv vychladnúť pri izbovej teplote, potom ho dáme stuhnúť do chladničky.
+### Poleva
+[Poleva] Smotanu na šľahanie ohrejeme (nesmie vrieť) a zalejeme ňou čokoládu nasekanú nadrobno. Necháme chvíľu postáť a potom rozmiešame na lesklú a hladkú ganache. Polevu nalejeme na stuhnutý cheesecake. Necháme zatuhnúť a dozdobíme praclíkmi.

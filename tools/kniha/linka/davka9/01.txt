@@ -1,0 +1,473 @@
+=== cokoladova_torta_jahody
+nazov: Čokoládová torta s jahodami
+pod: torty
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/cokoladova-torta-s-jahodami | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+200 g celozrnných maslových sušienok | celozrnné maslové sušienky | susienky | 200 | g
+3 lyžice krupicového cukru | cukor | cukor | 3 | lyzica
+5 lyžíc rozpusteného masla | maslo | maslo | 5 | lyzica
+350 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 350 | ml
+1 lyžica vanilínového cukru | vanilkový cukor | cukor_vanil | 1 | lyzica
+100 g mliečnej čokolády | mliečna čokoláda | cokolada_mliecna | 100 | g
+150 g horkej čokolády (74 % kakaa) | horká čokoláda | cokolada_horka | 150 | g
+2 vajcia | vajcia | vajce | 2 | ks
+štipka soli | soľ | sol | 1 | stipka
+400 g čerstvých jahôd | jahody | jahody | 400 | g
+[postup]
+Sušienky rozmixujeme v sekacom mixéri spolu s 1 lyžicou krupicového cukru a rozpusteným maslom (vznikne nám konzistencia podobná mokrému piesku). Zmesou vyložíme dno okrúhlej tortovej formy. Takto pripravený korpus dáme piecť do rúry vyhriatej na 180°C na 10 minút.
+Do hrnca nalejeme 300 ml smotany. Pridáme 2 lyžice krupicového cukru, 1 lyžicu vanilínového cukru a privedieme do varu. Potom odstavíme z ohňa, pridáme 100 g mliečnej a 100 g horkej čokolády (polámané na malé kúsky). Miešame, kým sa čokoláda úplne nerozpustí.
+V miske vyšľaháme 2 vajíčka so štipkou soli. Potom ich za stáleho miešanie vlejeme do vychladnutého čokoládového krému. Hotovú zmes vylejeme na predpečený korpus a vrátime späť do rúry asi na 25 minút. Upečenú tortu necháme dôkladne vychladiť.
+50 ml smotany varíme spolu s 50 g horkej čokolády vo vodnom kúpeli, kým nevznikne hladká hmota. Hotovou polevou potrieme upečenú vychladnutú tortu. Na vrch poukladáme jahody.
+Pred podávaním dáme aspoň na 1 hodinu vychladiť do chladničky.
+
+=== tvarohovo_cokoladova_torta
+nazov: Tvarohovo-čokoládová torta s ovocím
+pod: torty
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/tvarohovo-cokoladova-torta-s-ovocim | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Čokoládový korpus
+100 g krupicového cukru | cukor | cukor | 100 | g | Čokoládový korpus
+100 g masla | maslo | maslo | 100 | g | Čokoládový korpus
+200 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 200 | g | Čokoládový korpus
+4 vajíčka | vajcia | vajce | 4 | ks | Čokoládový korpus
+3 lyžice hladkej múky | hladká múka | muka | 3 | lyzica | Čokoládový korpus
+## Tvarohový krém
+250 g jemného tvarohu | tvaroh | tvaroh | 250 | g | Tvarohový krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Tvarohový krém
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Tvarohový krém
+kôra z 1 pomaranča | pomarančová kôra | pomarancova_kora | 1 | ks | Tvarohový krém
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml | Tvarohový krém
+## Krém z lesného ovocia
+1 balík mrazeného lesného ovocia | mrazené lesné ovocie | ovocie | 1 | pack | Krém z lesného ovocia
+1 vanilkový puding | vanilkový pudingový prášok | puding | 1 | pack | Krém z lesného ovocia
+100 ml vody | voda | voda | 100 | ml | Krém z lesného ovocia
+[postup]
+### Čokoládový korpus
+[Čokoládový korpus] Krupicový cukor a maslo rozpustíme v miske vo vodnom kúpeli. Pridáme čokoládu nasekanú na menšie kúsky a necháme ju za občasného miešania rozpustiť. Misu zložíme z vodného kúpeľa a čokoládovú zmes necháme vychladnúť. Do vychladnutej zmesi po jednom metličkou zašľahávame celé vajíčka, ktoré musia mať izbovú teplotu, aby sa nezrazili. Potom po lyžiciach primiešavame hladkú múku, kým nevznikne hladké cesto.
+[Čokoládový korpus] Tortovú formu vystelieme papierom na pečenie, vlejeme do nej pripravené cesto a pečieme na 180 °C asi 20 – 30 minút. Cesto by nemalo byť príliš suché, v strede má byť mäkšie ako na okrajoch a na vrchu trochu popukané. Upečený čokoládový korpus necháme vychladnúť.
+### Tvarohový krém
+[Tvarohový krém] Tvaroh, mascarpone, vanilínový cukor a kôru z pomaranča (ktorý sme predtým obarili horúcou vodou) vymiešame mixérom pri nízkych otáčkach dohladka, aby sa krém nezrazil. Zriedime asi 100 ml smotany na šľahanie. Hotový krém vložíme na pár minút stuhnúť do chladničky.
+### Krém z lesného ovocia
+[Krém z lesného ovocia] Mrazené lesné ovocie dáme do hrnca a na sporáku za občasného miešania necháme roztopiť. Potom pridáme pudingový prášok rozmiešaný vo vode a za stáleho miešania uvaríme hustý ovocný krém. Necháme ho dôkladne vychladnúť, občas premiešame, aby sa na povrchu nevytvorila kožka.
+### Torta
+Vychladnutý korpus necháme v tortovej forme, nalejeme naň tvarohový krém a uhladíme. Na krém navrstvíme vychladnutý krém z lesného ovocia. Hotovú tortu necháme v chladničke dôkladne stuhnúť.
+### Servírovanie
+Pred podávaním môžeme tortu ozdobiť vyšľahanou šľahačkou a hoblinkami čokolády.
+
+=== makovo_visnova_torta
+nazov: Makovo-višňová torta
+pod: torty
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/makovo-visnova-torta | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+1 hrnček práškového cukru | práškový cukor | cukor_mly | 1 | hrncek | Korpus
+2 vajíčka | vajcia | vajce | 2 | ks | Korpus
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Korpus
+1 lyžica oleja | olej | olej | 1 | lyzica | Korpus
+200 g bieleho jogurtu | biely jogurt | jogurt_biely | 200 | g | Korpus
+1/2 hrnčeka hladkej múky | hladká múka | muka | 0.5 | hrncek | Korpus
+1 kopcová lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Korpus
+200 g mletého maku | mak | mak | 200 | g | Korpus
+kúsok masla na vymastenie formy | maslo | maslo | 0 |  | Korpus
+hladká múka na vysypanie formy | hladká múka | muka | 0 |  | Korpus
+## Plnka
+1 kg jemného tvarohu | tvaroh | tvaroh | 1000 | g | Plnka
+5 lyžíc práškového cukru | práškový cukor | cukor_mly | 5 | lyzica | Plnka
+3 vanilínové cukry | vanilkový cukor | cukor_vanil | 3 | pack | Plnka
+2 poháre zaváraných višní (asi 750 g odkôstkovaných višní) | zavárané višne | visne | 2 | ks | Plnka
+## Na ozdobenie
+práškový cukor | práškový cukor | cukor_mly | 0 |  | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Šľahacím mixérom vymiešame práškový cukor s 2 celými vajíčkami. Po chvíli pridáme aj vanilínový cukor a postupne za stáleho šľahania pridáme tekuté ingrediencie – olej a jogurt. Pol hrnčeka múky zmiešame s kopcovou lyžičkou kypriaceho prášku a metličkou zľahka primiešame k zmesi. Na záver vmiešame mletý mak. Vnútorné boky tortovej formy potrieme maslom a vysypeme múkou. Dno tortovej formy vystelieme papierom na pečenie. Cesto vylejeme do pripravenej formy, niekoľkokrát buchneme o pracovnú dosku, aby bublinky v ceste popraskali. Pečieme vo vyhriatej rúre 30 – 40 minút pri teplote 180°C.
+### Plnka
+[Plnka] V miske vymiešame tvaroh s práškovým a vanilínovým cukrom dohladka.
+### Torta
+Vychladnutý korpus prerežeme na polovice. Na spodnú časť korpusu natrieme polovicu plnky a uhladíme. Na celú plochu poukladáme višne jednu vedľa druhej. Na vrstvu višní nastriekame cez cukrárske vrecko druhú vrstvu plnky. Na vrch položíme vrchný korpus a zľahka zatlačíme. Tortu môžeme zaujímavo ozdobiť práškovým cukrom tak, že na vrchný korpus položíme čistý kus záclony a cez sitko posypeme práškovým cukrom. Záclonu z torty opatrne zložíme.
+
+=== spanielska_pomarancova_torta
+nazov: Španielska pomarančová torta
+pod: torty
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/spanielska-pomarancova-torta | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Torta
+2 pomaranče | pomaranč | pomaranc | 2 | ks | Torta
+220 g zmes orechov (bez lieskovcov, tie použijeme na ozdobu) | zmes orechov | orechy | 220 | g | Torta
+5 vajec | vajcia | vajce | 5 | ks | Torta
+200 g práškového cukru | práškový cukor | cukor_mly | 200 | g | Torta
+kúsok masla na vymastenie formy | maslo | maslo | 0 |  | Torta
+3 lyžice marhuľového džemu | džem / lekvár | dzem | 3 | lyzica | Torta
+2 lyžice tuzemáku | rum | rum | 2 | lyzica | Torta
+## Na ozdobu
+lieskové orechy | lieskové oriešky | lieskove_oriesky | 0 |  | Na ozdobu
+smotana na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 0 |  | Na ozdobu
+[postup]
+Ostrým nožom z pomarančov odkrojíme šupku (aj bielu časť) a pomaranč vyfiletujeme. Vzniknú nám mesiačiky bez šupky, ktoré preložíme do hrnca. Zo zvyšku dužiny k nim vytlačíme šťavu (prípadne pridáme trošku vody) a za občasného miešania uvaríme domäkka. Necháme vychladnúť a rozmixujeme dohladka ponorným mixérom.
+Zo zmesi orechov povyberáme lieskovce, ktoré si odložíme na ozdobenie torty. Zvyšné orechy rozmixujeme v sekacom mixéri najemno. V miske vyšľaháme bielky s polovicou práškového cukru dotuha. V druhej miske vyšľaháme žĺtky so zvyšným práškovým cukrom dopenista. K žĺtkom zľahka metličkou primiešame rozmixované pomaranče, rozmixované orechy (trochu si odložíme na vysypanie formy) a nakoniec aj sneh z bielkov.
+Dno formy vystelieme papierom na pečenie, boky vytrieme maslom a vysypeme mletými orechmi. Cesto vylejeme do formy a pečieme vo vyhriatej rúre pri teplote 180 °C približne 30 minút.
+Lieskové orechy nasucho opražíme na panvici (občas premiešame, aby sa nezhoreli). Ešte horúce ich preložíme do čistej utierky, zabalíme a dlaňou ich niekoľkokrát pošúchame, aby sme ich zbavili šupiek. Ošúpané lieskovce nasekáme nožom na menšie kúsky.
+Vychladnutú tortu rovnomerne potrieme marhuľovým džemom.
+### Servírovanie
+Vrch torty môžeme pokropiť flambovaným tuzemákom (alkohol dôkladne zahrejeme a zapálime). Na záver môžeme ozdobiť šľahačkou a nasekanými lieskovcami.
+
+=== narodeninova_torta
+nazov: Narodeninová torta
+pod: torty
+vytazok: 30 porcií | porcie: 30 | scale: piece
+stranka: cas=1 h 50 min
+zdroj: https://kuchynalidla.sk/recepty/narodeninova-torta | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Kakaovo-orechový korpus
+300 g vlašských orechov | vlašské orechy | orechy | 300 | g | Kakaovo-orechový korpus
+10 vajec | vajcia | vajce | 10 | ks | Kakaovo-orechový korpus
+300 g práškového cukru | práškový cukor | cukor_mly | 300 | g | Kakaovo-orechový korpus
+3 lyžice holandského kakaa | kakao | kakao | 3 | lyzica | Kakaovo-orechový korpus
+kúsok masla na vytretie formy | maslo | maslo | 0 |  | Kakaovo-orechový korpus
+## Čokoládový krém
+400 g čokolády na varenie (52%) | horká čokoláda | cokolada_horka | 400 | g | Čokoládový krém
+400 g práškového cukru | práškový cukor | cukor_mly | 400 | g | Čokoládový krém
+5 vajec | vajcia | vajce | 5 | ks | Čokoládový krém
+3 lyžice orieškovo-nugátového krému | orieškovo-nugátový krém | lieskove_oriesky | 3 | lyzica | Čokoládový krém
+500 g zmäknutého masla | maslo | maslo | 500 | g | Čokoládový krém
+1 hrnček vlašských orechov | vlašské orechy | orechy | 1 | hrncek | Čokoládový krém
+## Svetlý korpus
+4 vajcia | vajcia | vajce | 4 | ks | Svetlý korpus
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g | Svetlý korpus
+v4 lyžice rastlinného oleja | olej | olej | 4 | lyzica | Svetlý korpus
+150 g hladkej múky | hladká múka | muka | 150 | g | Svetlý korpus
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Svetlý korpus
+## Smotanový krém
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Smotanový krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Smotanový krém
+3 lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica | Smotanový krém
+3 lyžičky vanilínového cukru | vanilkový cukor | cukor_vanil | 3 | lyzicka | Smotanový krém
+150 g čerstvých alebo zmrazených malín | maliny | maliny | 150 | g | Smotanový krém
+4 lyžice malinového džemu | džem / lekvár | dzem | 4 | lyzica | Smotanový krém
+## Poleva ganache
+125 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 125 | ml | Poleva ganache
+200 g čokolády na varenie (52%) | horká čokoláda | cokolada_horka | 200 | g | Poleva ganache
+4 lyžice rastlinného oleja | olej | olej | 4 | lyzica | Poleva ganache
+## Na ozdobu
+čerstvé maliny | maliny | maliny | 0 |  | Na ozdobu
+červené ríbezle | červené ríbezle | ovocie | 0 |  | Na ozdobu
+jahody | jahody | jahody | 0 |  | Na ozdobu
+čučoriedky | čučoriedky | cucoriedky | 0 |  | Na ozdobu
+čokoládové tyčinky s jahodovou náplňou | čokoládové tyčinky s jahodovou náplňou | cokolada_horka | 0 |  | Na ozdobu
+farebné stuhy | farebné stuhy (nejedia sa) | cukrove_zdobenie | 0 |  | Na ozdobu
+[postup]
+### Kakaovo-orechový korpus
+[Kakaovo-orechový korpus] Vlašské orechy rozomelieme na prášok (2-3 lyžice si odložíme nabok na vysypanie tortovej formy). Žĺtky vymiešame s cukrom do peny. Potom primiešame pomleté orechy a preosiate kakao. Z bielkov vyšľaháme tuhý sneh a po častiach zľahka vmiešame do cesta. Dno tortovej formy s priemerom 27 cm vystelieme papierom na pečenie, boky vytrieme maslom a vysypeme odloženými mletými orechmi. Hotové cesto nalejeme do tortovej formy a pečieme pri 180 °C približne 40-50 minút. Po upečení necháme korpus vychladnúť a prerežeme na polovicu.
+### Čokoládový krém
+[Čokoládový krém] Vo vodnom kúpeli necháme rozpustiť čokoládu. Vareškou primiešame cukor a miešame, kým sa nerozpustí. Počkáme, kým zmes trochu vychladne a potom pomocou šľahacieho mixéra po jednom primiešavame aj celé vajíčka (musia mať izbovú teplotu, aby sa krém nezrazil). Misku na záver opäť preložíme nad vodný kúpeľ a šľaháme, kým krém nezhustne. Pridáme 3 lyžice orieškovo-nugátového krému a necháme vychladnúť. Potom primiešame aj zmäknuté maslo (krém a maslo musia mať rovnakú teplotu, aby sa krém nezrazil). Dáme stuhnúť do chladničky.
+### Čokoládovo-nugátová torta s orechmi
+Vlašské orechy opražíme na panvici nasucho a nasekáme na malé kúsky. Spodnú časť korpusu natrieme tenkou vrstvou pripraveného čokoládového krému a posypeme nasekanými vlašskými orechmi. Na ne pomocou cukrárskeho vrecka nanesieme ďalšiu vrstvu krému a lopatkou uhladíme. Priložíme vrchnú časť korpusu a celú tortu vrátane bokov ponatierame krémom (trochu si necháme aj na druhú časť torty). Celú tortu dáme stuhnúť do chladničky minimálne na 1 hodinu.
+### Svetlý korpus
+[Svetlý korpus] Žĺtky vymiešame s cukrom do peny. Za stáleho miešania prilejeme olej. Nakoniec po častiach vmiešame múku zmiešanú s práškom do pečiva a napokon zľahka primiešame aj tuhý sneh z bielkov. Dno tortovej formy s priemerom 19 cm vystelieme papierom na pečenie a boky vytrieme maslom a vysypeme múkou. Cesto vylejeme do formy a pečieme pri 180 °C asi 35 minút. Po upečení necháme vychladnúť a prekrojíme na polovicu.
+### Smotanový krém
+[Smotanový krém] V miske pri nízkych otáčkach vyšľaháme smotanu na šľahanie, mascarpone, práškový a vanilínový cukor na tuhý, hladký krém. Dáme ho stuhnúť do chladničky.
+### Smotanovo-malinová torta
+Obe časti svetlého korpusu natrieme malinovým džemom. Na spodnú časť korpusu s džemom nanesieme vrstvu smotanového krému a naukladáme tesne vedľa seba maliny, na ne pridáme zvyšok smotanového krému a položíme vrchnú časť korpusu. Dáme stuhnúť do chladničky. Potom celú tortu natrieme zvyšným čokoládovým krémom a lopatkou uhladíme. Opäť necháme poriadne zachladiť.
+### Poleva ganache
+[Poleva ganache] Do hrnca dáme zohriať smotanu, prisypeme nalámanú čokoládu a miešame, kým sa nerozpustí. Do rozpustenej čokolády prilejeme olej a necháme trochu vychladnúť. Obe torty na mriežke zvrchu polejeme polevou ganache a necháme poriadne stuhnúť v chladničke.
+### Dekorácia torty
+Na väčšiu, čokoládovo-nugátovú tortu, opatrne položíme menšiu, smotanovo-malinovú. Po obvode vrchnej torty ponapichujeme čokoládové tyčinky. Celú tortu podľa fantázie dozdobíme čerstvým drobným ovocím tak, aby pripomínalo vodopád. Na dekoráciu môžeme použiť aj farebné stuhy.
+
+=== hroznova_torta_tvaroh
+nazov: Hroznová torta s tvarohom
+pod: torty
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/hroznova-torta-s-tvarohom | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+4 vajcia | vajcia | vajce | 4 | ks | Korpus
+4 lyžice kryštálového cukru | cukor | cukor | 4 | lyzica | Korpus
+4 lyžice rastlinného oleja | olej | olej | 4 | lyzica | Korpus
+4 lyžice polohrubej múky | polohrubá múka | muka_polohruba | 4 | lyzica | Korpus
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Korpus
+## Krém
+500 g jemného tvarohu | tvaroh | tvaroh | 500 | g | Krém
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Krém
+4 lyžice práškového cukru | práškový cukor | cukor_mly | 4 | lyzica | Krém
+6 lyžičiek vanilínového cukru | vanilkový cukor | cukor_vanil | 6 | lyzicka | Krém
+## Ešte budeme potrebovať
+asi 1 kg bieleho hrozna | biele hrozno | ovocie | 1000 | g | Ešte budeme potrebovať
+maslo na vytretie formy | maslo | maslo | 0 |  | Ešte budeme potrebovať
+polohrubú múku na vysypanie formy | polohrubá múka | muka_polohruba | 0 |  | Ešte budeme potrebovať
+čokoládu na varenie (52%) | horká čokoláda | cokolada_horka | 0 |  | Ešte budeme potrebovať
+[postup]
+### Korpus
+[Korpus] Vajíčka vyšľaháme s cukrom do peny. Po asi 5 minútach šľahania pridáme olej a ešte chvíľu premiešavame. Potom do zmesi po častiach vmiešavame múku, ktorú sme si predtým zmiešali s práškom do pečiva. Dno tortovej formy vystelieme papierom na pečenie a boky potrieme maslom. Cesto vylejeme do tortovej formy a pečieme pri 180 °C približne 30 minút. Upečený korpus necháme vychladnúť.
+### Krém
+[Krém] Pomocou elektrického šľahača poriadne vymiešame tvaroh so smotanou a kryštálovým aj vanilínovým cukrom. Takto pripravený krém dáme aspoň na 2 hodiny do chladničky, aby poriadne stuhol.
+### Torta
+Vychladnutý korpus prerežeme na polovicu. Spodnú časť korpusu natrieme tenkou vrstvou krému a po jeho obvode poukladáme v dvoch radoch hrozno. Celú tortu následne potrieme krémom tak, aby sme v jej strede zachovali priehlbinu. Potom pritlačíme vrchnú časť korpusu k torte, aby sa v strede dotýkala spodnej časti korpusu a opäť vznikla priehlbina. Vrchný korpus potrieme tenkou vrstvou krému a do vzniknutej priehlbinky poukladáme v dvoch radoch hrozno. Celú tortu, vrch aj boky, na záver ponatierame zvyšným krémom, dôkladne uhladíme a dáme aspoň na 3 hodiny do chladničky. Stuhnutú tortu na záver po obvode ozdobíme hoblinkami čokolády a kúskami hrozna.
+
+=== cokoladovo_orechova_torta
+nazov: Čokoládovo-orechová torta
+pod: torty
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/cokoladovo-orechova-torta | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus + krém
+150 g čokolády na varenie (52%) | horká čokoláda | cokolada_horka | 150 | g | Korpus + krém
+150 g masla | maslo | maslo | 150 | g | Korpus + krém
+5 vajec | vajcia | vajce | 5 | ks | Korpus + krém
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Korpus + krém
+100 g vlašských orechov | vlašské orechy | orechy | 100 | g | Korpus + krém
+100 g masla (do krému) | maslo | maslo | 100 | g | Korpus + krém
+## Na ozdobu
+80 g čokolády na varenie (52%) | horká čokoláda | cokolada_horka | 80 | g | Na ozdobu
+50 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 50 | ml | Na ozdobu
+1 lyžica zmäknutého masla | maslo | maslo | 1 | lyzica | Na ozdobu
+mandľové lupienky | mandle | mandle | 0 |  | Na ozdobu
+[postup]
+### Korpus
+Čokoládu roztopíme spolu s maslom vo vodnom kúpeli. Medzitým vymiešame celé vajíčka s cukrom do peny. Miešame aspoň 5 minút, kým zmes nezbledne a nezdvojnásobí svoj objem. Do zmesi postupne primiešame vychladnutú roztopenú čokoládu s maslom a nasekané orechy.
+Do tortovej formy, ktorú sme vystlali papierom na pečenie, vylejeme približne 1/3 pripravenej zmesi a pečieme pri 180 °C asi 25 minút. Po upečení necháme korpus poriadne vychladnúť, ale nevyberieme ho z formy.
+### Krém
+Zvyšok čokoládovej zmesi varíme vo vodnom kúpeli približne 10 minút, kým nezhustne. Potom krém necháme trochu vychladnúť a primiešame ešte 100 g masla (musí mať izbovú teplotu). Takto pripravený krém dáme zachladiť do chladničky na 1 hodinu.
+Vychladnutý krém nalejeme na korpus, uhladíme a dáme poriadne zachladiť (najlepšie cez noc).
+### Na ozdobu
+[Na ozdobu] V malom hrnci za stáleho miešania roztopíme v smotane čokoládu. Keď trochu vychladne, vmiešame lyžicu masla. Pripravenou čokoládovou polevou polejeme celú tortu, po obvode ozdobíme mandľovými lupienkami a dáme zachladiť, aby poleva dostatočne stuhla.
+### Trik
+Výhodou je, že z jednej zmesi pripravíme korpus aj krém.
+
+=== smotanovo_visnova_torta
+nazov: Smotanovo-višňová torta
+pod: torty
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/smotanovo-visnova-torta | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+4 vajíčka | vajcia | vajce | 4 | ks | Korpus
+130 g kryštálového cukru | cukor | cukor | 130 | g | Korpus
+65 g hladkej múky | hladká múka | muka | 65 | g | Korpus
+30 g kakaa | kakao | kakao | 30 | g | Korpus
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Korpus
+50 ml roztopeného masla | maslo | maslo | 50 | ml | Korpus
+## Krém
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Krém
+200 g kyslej smotany (18%) | kyslá smotana | kysla_smotana | 200 | g | Krém
+2 vanilínové cukry | vanilkový cukor | cukor_vanil | 2 | pack | Krém
+## Ešte budeme potrebovať
+4 lyžice amaretta | amaretto | amaretto | 4 | lyzica | Ešte budeme potrebovať
+1 pohár (asi 350 g) odkôstkovaných zaváraných višní | zavárané višne | visne | 1 | ks | Ešte budeme potrebovať
+nastrúhaná čokoláda na dozdobenie | nastrúhaná čokoláda | cokolada_horka | 0 |  | Ešte budeme potrebovať
+[postup]
+### Korpus
+[Korpus] Vo vodnom kúpeli vyšľaháme celé vajíčka s cukrom pomocou šľahacieho mixéra do peny. Šľaháme asi 3 minúty, kým sa zmes zohreje a je svetložltá. Potom misku odstavíme z pary a zmes šľaháme ešte asi 10 minút. Múku, prášok do pečiva a kakao preosejeme a ručne vmiešame do vajíčkovej zmesi. Nakoniec prilejeme roztopené maslo a zľahka premiešame. Dno aj boky tortovej formy vystelieme papierom na pečenie. Cesto vylejeme do pripravenej formy a pečieme približne 35 – 40 minút pri teplote 180 °C.
+### Krém
+[Krém] Smotanu na šľahanie, kyslú smotanu a vanilínový cukor vymiešame pomocou šľahacieho mixéra na krém.
+### Torta
+Vychladnutý korpus rozrežeme na 3 časti. Spodný korpus pokvapkáme amarettom, natrieme krémom a uložíme naň 1/3 višní. Prikryjeme druhým korpusom, ktorý pokvapkáme amarettom, navrstíme naň krém a višne. Položíme vrchnú časť korpusu, pokvapkáme amarettom a natrieme zvyšným krémom. Višne uložíme už len po obvode a do stredu dáme nastrúhanú čokoládu.
+
+=== cokoladovo_malinova_torta
+nazov: Čokoládovo-malinová torta
+pod: torty
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/cokoladovo-malinova-torta | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+4 vajíčka | vajcia | vajce | 4 | ks | Korpus
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g | Korpus
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Korpus
+150 g hladkej múky | hladká múka | muka | 150 | g | Korpus
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Korpus
+4 lyžice vlažnej vody | voda | voda | 4 | lyzica | Korpus
+2 lyžice rastlinného oleja | olej | olej | 2 | lyzica | Korpus
+1 lyžica kakaa | kakao | kakao | 1 | lyzica | Korpus
+## Čokoládový krém
+500 g mascarpone | mascarpone | mascarpone | 500 | g | Čokoládový krém
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Čokoládový krém
+200 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 200 | g | Čokoládový krém
+## Malinový krém
+300 g mrazených malín | maliny | maliny | 300 | g | Malinový krém
+3 lyžice trstinového cukru | cukor | cukor | 3 | lyzica | Malinový krém
+1 lyžica zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 1 | lyzica | Malinový krém
+## Poleva
+3 lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica | Poleva
+4 lyžice vody | voda | voda | 4 | lyzica | Poleva
+1 lyžica kakaa | kakao | kakao | 1 | lyzica | Poleva
+1 lyžica masla | maslo | maslo | 1 | lyzica | Poleva
+## Na ozdobenie
+physalis | physalis | ovocie | 0 |  | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Žĺtky s práškovým cukrom vymiešame mixérom do peny. Pri menších otáčkach postupne prilejeme vlažnú vodu a olej. Prisypeme vanilínový cukor a dôkladne premiešame. Múku, prášok do pečiva a preosiate kakao primiešame ručne metličkou. Na záver po častiach zľahka vmiešame tuhý sneh z bielkov. Cesto vylejeme do tortovej formy vystlanej papierom na pečenie a pečieme približne 35 minút pri teplote 180 °C.
+[Korpus] Vychladnutý korpus prerežeme vodorovne na tri časti. Zo strednej časti vyrežeme stred v tvare kruhu, pričom ponecháme asi 2 - 3 cm široké okraje.
+### Čokoládový krém
+[Čokoládový krém] Mascarpone, smotanu a vychladnutú roztopenú čokoládu spolu vymiešame na tuhý krém.
+### Malinový krém
+[Malinový krém] Do kastróla dáme rozvariť maliny s hnedým cukrom. Varíme, až kým majú sirupovú konzistenciu. Potom ich cez sitko prepasírujeme do misky. Vznikne nám tak malinová omáčka – coulis. Omáčku prelejeme späť do kastróla, pridáme škrob rozmiešaný v troche vody a povaríme do zhustnutia. Necháme dôkladne vychladnúť.
+### Poleva
+[Poleva] V kastróle necháme vo vode rozpustiť cukor, primiešame kakao a chvíľku povaríme. Do vlažnej kakaovej zmesi potom primiešame maslo.
+### Torta
+Spodnú časť korpusu potrieme čokoládovým krémom a priložíme vyrezanú časť korpusu. Pomocou cukrárskeho vrecka na ňu nanesieme čokoládový a do stredu nalejeme malinový krém. Opäť dáme vrstvu čokoládového krému a prikryjeme vrchnou časťou korpusu. Celú tortu natrieme zvyšným čokoládovým krémom a dáme zachladiť. Polevu nalejeme na tortu, necháme stiecť po okraji a dozdobíme physalisom.
+
+=== pomarancova_beze_torta
+nazov: Pomarančová bezé torta
+pod: torty
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pomarancova-beze-torta | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Snehové cesto
+5 bielkov | vaječný bielok | bielok | 5 | ks | Snehové cesto
+250 g kryštálového cukru | cukor | cukor | 250 | g | Snehové cesto
+1 lyžička zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 1 | lyzicka | Snehové cesto
+1 lyžička vínneho octu | ocot | ocot | 1 | lyzicka | Snehové cesto
+## Plnka
+3 vajíčka | vajcia | vajce | 3 | ks | Plnka
+3 lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica | Plnka
+šťava z 1 pomaranča | pomarančová šťava | pomaranc | 1 | ks | Plnka
+1 lyžička zemiakového škrobu | kukuričný / zemiakový škrob | skrob | 1 | lyzicka | Plnka
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Plnka
+## Na ozdobenie
+práškový cukor | práškový cukor | cukor_mly | 0 |  | Na ozdobenie
+[postup]
+### Snehové cesto
+[Snehové cesto] Bielky vyšľaháme na tuhý sneh. Potom k nemu po častiach prisypeme cukor a šľaháme, až kým sa kryštáliky cukru úplne nerozpustia. Vznikne lesklý, tuhý sneh, do ktorého mixérom zašľaháme zemiakový škrob a biely vínny ocot.
+[Snehové cesto] Na papier na pečenie nakreslíme 4 kruhy s priemerom 18 cm, do ktorých nanesieme sneh. Dáme piecť do rúry vyhriatej na 200 °C na 5 minút. Potom teplotu znížime na 140 °C a pečieme 1 hodinu. Po dopečení vypneme rúru, pootvoríme dvierka a korpusy necháme v rúre schnúť celú noc.
+### Plnka
+[Plnka] Vajíčka s cukrom a škrobom zmiešame v miske dohladka. Primiešame šťavu z pomaranča. Zmes varíme vo vodnom kúpeli za stáleho miešania do zhustnutia. Krém necháme vychladnúť. Do vychladnutého krému primiešame vyšľahanú šľahačku.
+### Pomarančová bezé torta
+Krémom natrieme 3 korpusy a uložíme ich na seba. Vrchný korpus nepotrieme krémom. Tortu necháme odležať, aby korpusy zmäkli. Pred podávaním môžeme tortu posypať práškovým cukrom.
+
+=== ananasovo_kokosova_torta
+nazov: Ananásovo-kokosová torta
+pod: torty
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/ananasovo-kokosova-torta | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+3 vajíčka | vajcia | vajce | 3 | ks | Korpus
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Korpus
+200 g polohrubej múky | polohrubá múka | muka_polohruba | 200 | g | Korpus
+2 lyžičky kypriaceho prášku do pečiva | kypriaci prášok | prasok | 2 | lyzicka | Korpus
+30 g roztopeného masla | maslo | maslo | 30 | g | Korpus
+ananásová šťava | ananásová šťava | ovocie | 0 |  | Korpus
+## Plnka
+250 g zmäknutého masla | maslo | maslo | 250 | g | Plnka
+200 g práškového cukru | práškový cukor | cukor_mly | 200 | g | Plnka
+100 g strúhaného kokosu | strúhaný kokos | kokos | 100 | g | Plnka
+100 g ananásu z konzervy | ananás z konzervy | ovocie | 100 | g | Plnka
+## Na ozdobenie
+kúsky ananásu | kúsky ananásu | ovocie | 0 |  | Na ozdobenie
+čerstvá mäta | mäta čerstvá | mata | 0 |  | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Celé vajíčka s cukrom šľaháme nad parou, kým zmes zbledne, zdvojnásobí svoj objem a zohreje sa. Vajíčkovú zmes prelejeme do studenej misky a šľaháme mixérom, kým vychladne. Medzitým zmiešame múku s práškom do pečiva a 3-krat ju preosejeme. Preosiatu muku s práškom do pečiva opatrne po častiach vmiešame metličkou do vajíčkovej zmesi. Na záver primiešame do cesta roztopené maslo. Dno tortovej formy vystelieme papierom na pečenie a okraje vytrieme maslom. Do takto pripravenej formy vylejeme cesto a pečieme pri teplote 180 °C asi 30 minút.
+### Plnka
+[Plnka] Maslo s cukrom vymiešame pomocou mixéra do peny. K maslovej zmesi ručne primiešame kokos.
+### Ananásovo-kokosová torta
+Upečený korpus rovnomerne prerežeme na tri časti. Spodný korpus pokvapkáme ananásovou šťavou a potrieme krémom (nanášanie krému si môžeme uľahčiť cukrárskym vreckom). Na krém poukladáme kúsky ananásu a prikryjeme ďalším korpusom. Postup opakujeme. Vrchný korpus položíme reznou stranou smerom hore. Vrch aj boky torty potrieme krémom a posypeme strúhaným kokosom. Tortu dozdobíme kúskami ananásu a lístkami čerstvej mäty.
+
+=== torta_red_velvet
+nazov: Torta red velvet
+pod: torty
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/torta-red-velvet | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+180 g zmäknutého masla | maslo | maslo | 180 | g | Cesto
+210 g kryštálového cukru | cukor | cukor | 210 | g | Cesto
+4 vajíčka | vajcia | vajce | 4 | ks | Cesto
+375 g hladkej múky | hladká múka | muka | 375 | g | Cesto
+30 g kakaa | kakao | kakao | 30 | g | Cesto
+1 a 1/2 lyžičky soli | soľ | sol | 1.5 | lyzicka | Cesto
+1 lyžička červeného potravinárskeho farbiva | potravinárske farbivo | farbivo | 1 | lyzicka | Cesto
+360 ml cmaru | cmar (podmaslie) | cmar | 360 | ml | Cesto
+2 lyžičky vínneho octu | ocot | ocot | 2 | lyzicka | Cesto
+2 lyžičky sódy bikarbóny | sóda bikarbóna | soda | 2 | lyzicka | Cesto
+## Krém
+400 g zmäknutého masla | maslo | maslo | 400 | g | Krém
+200 g práškového cukru | práškový cukor | cukor_mly | 200 | g | Krém
+1 vanilkový struk | vanilkový extrakt | vanilka | 1 | ks | Krém
+600 g nátierky z čerstvého syra | krémový syr (Lučina, Philadelphia) | kremovy_syr | 600 | g | Krém
+## Na ozdobenie
+125 g ríbezlí | ríbezle | ovocie | 125 | g | Na ozdobenie
+[postup]
+### Cesto
+[Cesto] Maslo s cukrom vyšľaháme mixérom do peny. Po jednom zašľaháme vajíčka. Múku, kakao a soľ preosejeme. V cmare rozmiešame farbivo. Postupne k maslovej zmesi striedavo pridávame preosiate suché ingrediencie a cmar s farbivom. V octe rozmiešame sódu bikarbónu. Keď zmes napení, ručne ju vmiešame do cesta. Cesto rovnomerne rozdelíme do 2 foriem vystlaných papierom na pečenie a pečieme v rúre vyhriatej na 180 °C približne 30 minút.
+### Krém
+[Krém] Maslo vyšľaháme s cukrom a zrniečkami vanilky do peny. Postupne pridávame nátierku z čerstvého syra. Šľaháme iba krátko (do spojenia), aby sa krémový syr nezrazil.
+### Torta
+Upečené a vychladnuté korpusy rozrežeme vodorovne na polovice. Každý plát korpusu natrieme pripraveným krémom. Uložíme na seba a uhladíme boky torty. Zvyšný krém prenesieme do cukrárskeho vrecka s ozdobnou špičkou a na vrch torty striekame ružičky. Na záver dozdobíme ríbezľami.
+
+=== jablkova_torta_karamel
+nazov: Jablková torta s karamelovým krémom
+pod: torty
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/jablkova-torta-s-karamelovym-kremom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+150 g masla | maslo | maslo | 150 | g | Korpus
+360 g kryštálového cukru | cukor | cukor | 360 | g | Korpus
+2 vajíčka | vajcia | vajce | 2 | ks | Korpus
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Korpus
+230 g hladkej múky | hladká múka | muka | 230 | g | Korpus
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka | Korpus
+1 lyžička prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Korpus
+1 lyžička soli | soľ | sol | 1 | lyzicka | Korpus
+150 ml mlieka | mlieko polotučné | mlieko | 150 | ml | Korpus
+## Plnka
+500 g očistených jabĺk (asi 4 ks) | jablko | jablko | 500 | g | Plnka
+šťava z 1citróna | citrónová šťava | citron | 1 | ks | Plnka
+500 ml jablkovej šťavy (100%) | jablková šťava | jablko | 500 | ml | Plnka
+80 g sušených hrozienok | hrozienka | hrozienka | 80 | g | Plnka
+50 g vanilkového pudingového prášku | vanilkový pudingový prášok | puding | 50 | g | Plnka
+50 g kryštálového cukru | cukor | cukor | 50 | g | Plnka
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka | Plnka
+## Karamelová poleva
+300 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 300 | ml | Karamelová poleva
+300 g kryštálového cukru | cukor | cukor | 300 | g | Karamelová poleva
+1 lyžička soli (alebo podľa chuti) | soľ | sol | 1 | lyzicka | Karamelová poleva
+## Karamelový krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Karamelový krém
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Karamelový krém
+½ karamelovej polevy | karamelová poleva (polovica z pripravenej) | karamelova_omacka | 0 |  | Karamelový krém
+## Na ozdobenie
+karamelky a vafle | karamelky a vafle | karamelky | 0 |  | Na ozdobenie
+[postup]
+### Korpus
+[Korpus] Maslo s cukrom vyšľaháme mixérom do peny. Potom po jednom zašľaháme celé vajíčka a žĺtok. Suché ingrediencie - múku, škoricu, prášok do pečiva a soľ premiešame a pridávame do cesta striedavo s mliekom.
+TIP: Aby sa cesto nezrazilo, musia mať všetky ingrediencie izbovú teplotu.
+[Korpus] Pripravené cesto nalejeme do formy vystlanej papierom na pečenie a pečieme pri 170 °C približne 45 minút.
+TIP: Cesto počas pečenia môžeme kontrolovať špajdľou. Ak je cesto zvrchu už príliš tmavé, ale vnútri stále nedopečené, zakryjeme ho alobalom a ešte dopekáme.
+### Plnka
+[Plnka] Jablká ošúpeme, zbavíme jadierok a nakrájame na malé kocky. Nasypeme ich do hrnca a zalejeme šťavou z citróna, aby nezhnedli. Asi 5 minút ich podusíme na miernom ohni, kým nezmäknú. Prilejeme polovicu jablkového džúsu a pridáme hrozienka. Vo zvyšnom jablkovom džúse rozmiešame pudingový prášok, pridáme cukor podľa chuti a škoricu.
+[Plnka] Prilejeme k jablkám a za stáleho miešania uvaríme hustý krém.
+### Karamelová poleva
+[Karamelová poleva] Smotanu ohrejeme a medzitým v hlbšom hrnci skaramelizujeme cukor. Horúcou smotanou zalejeme karamel a miešame, kým sa karamel rozpustí. Pridáme soľ podľa chuti. Polovicu zmesi odložíme na polevu, druhú polovicu pridáme do karamelového krému.
+### Karamelový krém
+[Karamelový krém] Mascarpone spolu so šľahačkou vyšľaháme naraz mixérom do polotuha. Pridáme vychladnutú polovicu polevy a vyšľaháme na tuhý krém.
+### Jablková torta
+Upečený a vychladnutý korpus rozrežeme na 3 rovnomerné časti. Časť korpusu uložíme do formy, pridáme polovicu plnky, uhladíme a prikryjeme druhým korpusom. Naplníme druhou polovicou plnky, prikryjeme posledným korpusom a dáme zachladiť do chladničky na 12 hodín. Stuhnutú tortu vyberieme z formy a zvrchu a po bokoch potrieme karamelovým krémom. Takto pripravenú tortu ešte zachladíme. Na vychladnutú tortu ozdobne nalejeme mierne nahriatu karamelovú polevu a dozdobíme karamelkami a vafľami.
