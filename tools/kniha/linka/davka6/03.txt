@@ -1,0 +1,263 @@
+=== makovy_cheesecake
+nazov: Makový cheesecake
+pod: cheesecaky
+vytazok: asi 12 porcií | porcie: 12 | scale: piece
+stranka: cas=105 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/makovy-cheesecake | Dr. Oetker | Dr. Oetker | 5.0 | 8
+jazyk: sk
+[suroviny]
+## Na cesto
+80 g hladká múka | hladká múka | muka | 80 | g | Na cesto
+1 KL Kypriaci prášok do pečiva s vínnym kameňom Dr. Oetker | kypriaci prášok | prasok | 1 | lyzicka | Na cesto
+30 g 100 % Mak mletý Dr. Oetker | mak | mak | 30 | g | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+75 g cukor | cukor | cukor | 75 | g | Na cesto
+40 ml olej | olej | olej | 40 | ml | Na cesto
+80 ml mlieko | mlieko polotučné | mlieko | 80 | ml | Na cesto
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Na cesto
+## Na náplň
+600 g čerstvý syr (smotanový syr) | krémový syr (Lučina, Philadelphia) | kremovy_syr | 600 | g | Na náplň
+120 g cukor | cukor | cukor | 120 | g | Na náplň
+3 ks vajce | vajcia | vajce | 3 | ks | Na náplň
+2 PL 100 % Mak mletý Dr. Oetker | mak | mak | 2 | lyzica | Na náplň
+50 ml smotana na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 50 | ml | Na náplň
+## Na potretie
+250 g smotana kyslá (18 %) | kyslá smotana | kysla_smotana | 250 | g | Na potretie
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na potretie
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s kypriacim práškom a makom. V inej mise vyšľaháme vajce s cukrom, pridáme olej, kôru, pripravenú múku a mlieko. Cesto nanesieme do vymastenej formy vyloženej papierom na pečenie a uhladíme. Vložíme do predhriatej rúry a predpečieme. Doba pečenia: asi 15 minút. Elektrická rúra: 170 °C, teplovzdušná rúra: 150 °C.
+### Príprava náplne
+Na náplň v mise vyšľaháme syr s cukrom, vajcami, makom a smotanou dohladka. Náplň nanesieme na predpečený korpus a uhladíme.
+### Pečenie
+Vložíme do rúry a pečieme. Doba pečenia: asi 60 minút. Elektrická rúra: 150 °C, teplovzdušná rúra: 130 °C.
+Na potretie v mise zmiešame smotanu s vanilkovým cukrom. Potrieme horúci cheesecake a vložíme ešte na 15 minút do rúry dopiecť.
+### Dokončenie
+Po upečení necháme chvíľku chladnúť, potom ostrým nožom oddelíme cheesecake od formy, aby pri chladnutí nepraskal. Vo forme potom odložíme aspoň na 2 hodiny do chladničky. Potom vyberieme z formy a podávame.
+
+=== makovy_cheesecake_slivky
+nazov: Makový cheesecake so slivkami
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/makovy-cheesecake-so-slivkami | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+260 g maslových sušienok | maslové sušienky | susienky | 260 | g
+120 g masla | maslo | maslo | 120 | g
+500 g tučného tvarohu | tvaroh | tvaroh | 500 | g
+200 g kyslej smotany | kyslá smotana | kysla_smotana | 200 | g
+100 g bielej čokolády | biela čokoláda | cokolada_biela | 100 | g
+2 vajcia | vajcia | vajce | 2 | ks
+80 g mletého maku | mak | mak | 80 | g
+kôra z citróna | citrónová kôra | citron_kora | 1 | ks
+šťava z ¼ citróna | citrónová šťava | citron | 0.25 | ks
+20 sliviek | slivky | slivky | 20 | ks
+40 g škoricového cukru | škoricový cukor | skoricovy_cukor | 40 | g
+šťava z ½ citróna | citrónová šťava | citron | 0.5 | ks
+1 lyžica masla | maslo | maslo | 1 | lyzica
+[postup]
+Rozdrvené maslové sušienky zmiešame s rozpusteným maslom a zmes vysypeme do tortovej formy. Pohárom utlačíme dno a pečieme v rúre vyhriatej na 170 °C cca 10 minút. Na krém zmiešame tvaroh, kyslú smotanu a roztopenú bielu čokoládu. Pridáme vajíčka, mletý mak, kôru z citróna a citrónovú šťavu. Krém vylejeme na sušienkový základ, zarovnáme a pečieme v rúre vyhriatej na 170 °C cca 45 minút. Slivky zbavíme kôstky, nakrájame na štvrtiny a prihodíme do hlbšej panvice. Prisypeme škoricový cukor, pridáme šťavu z citróna, maslo a pomaly varíme cca 10 minút na strednom ohni. Na upečený cheesecake poukladáme rozvarené slivky a necháme úplne vychladnúť.
+
+=== malinovy_nepeceny_cheesecake
+nazov: Malinový nepečený cheesecake
+pod: cheesecaky
+vytazok: asi 12 porcií | porcie: 12 | scale: piece
+stranka: cas=160 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/malinovy-nepeceny-cheesecake | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na korpus
+150 g orechy kešu mleté nesolené | kešu orechy | orechy | 150 | g | Na korpus
+2 KL škorica mletá | škorica mletá | skorica | 2 | lyzicka | Na korpus
+20 g maslo zmäknuté | maslo | maslo | 20 | g | Na korpus
+## Na náplň
+500 g maliny mrazené | maliny | maliny | 500 | g | Na náplň
+1 balíček Želatína na stuženie krémov Dr. Oetker | želatína | zelatina | 1 | pack | Na náplň
+1 PL citrónová šťava | citrón | citron | 1 | lyzica | Na náplň
+1 PL med tekutý | med | med | 1 | lyzica | Na náplň
+400 g smotanový syr | krémový syr (Lučina, Philadelphia) | kremovy_syr | 400 | g | Na náplň
+190 g smotana kyslá | kyslá smotana | kysla_smotana | 190 | g | Na náplň
+150 ml smotana na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml | Na náplň
+1 ks banán veľmi zrelý | banán | banan | 1 | ks | Na náplň
+2 PL citrónová šťava | citrón | citron | 2 | lyzica | Na náplň
+1 PL med tekutý | med | med | 1 | lyzica | Na náplň
+## Na ozdobenie
+50 g maliny čerstvé | maliny | maliny | 50 | g | Na ozdobenie
+čokoládové dekorácie | čokoládové dekorácie | cokolada_horka | 0 |  | Na ozdobenie
+lístky mäty | lístky mäty | mata | 0 |  | Na ozdobenie
+[postup]
+### Príprava korpusu
+Na prípravu korpusu v mise zmiešame orechy so škoricou a s maslom a dôkladne prepracujeme. Hmotu nanesieme na dno formy vyloženej papierom na pečenie a pomocou lyžice pritlačíme k dnu. Odložíme asi na 10 minút do chladničky.
+### Príprava malín
+Maliny pomaly zahrievame v hrnci, ale nesmú sa variť, potom ich odstavíme a roztlačíme vidličkou alebo pučidlom na zemiaky. Želatínu pripravíme podľa návodu na obale. Primiešame citrónovú šťavu a med.
+### Príprava náplne
+Na prípravu náplne v mise vyšľaháme syr s kyslou smotanou, smotanou a roztlačeným banánom šľahačom dohladka. Pridáme polovicu malinového lekváru, citrónovú šťavu, prípadne dosladíme medom. Náplň nalejeme na korpus a uhladíme. Odložíme do chladničky asi na 1 a ½ hodiny stuhnúť.
+### Stuhnutie krému
+Na stuhnutý krém nanesieme zvyšok malinového lekváru a odložíme do chladničky stuhnúť na 4 – 5 hodín, ideálne cez noc.
+### Dozdobenie
+Ozdobíme malinami, dekoráciami a lístkami mäty podľa vlastnej fantázie.
+
+=== nepeceny_jahodovy_cheesecake
+nazov: Nepečený jahodový cheesecake
+pod: cheesecaky
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/nepeceny-jahodovy-cheesecake | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Korpus
+200 g maslových sušienok | maslové sušienky | susienky | 200 | g | Korpus
+100 g masla | maslo | maslo | 100 | g | Korpus
+## Krém
+400 g čerstvého syra | čerstvý syr (nátierka) | kremovy_syr | 400 | g | Krém
+500 g mascarpone | mascarpone | mascarpone | 500 | g | Krém
+450 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 450 | ml | Krém
+150 g bielej čokolády | biela čokoláda | cokolada_biela | 150 | g | Krém
+## Ešte budeme potrebovať
+200 g jahodového džemu | džem / lekvár | dzem | 200 | g | Ešte budeme potrebovať
+## Na ozdobu
+150 g jahodového džemu | džem / lekvár | dzem | 150 | g | Na ozdobu
+500 g jahôd | jahody | jahody | 500 | g | Na ozdobu
+[postup]
+### Korpus
+[Korpus] Pomleté maslové sušienky nasypeme do misky, pridáme roztopené maslo a zmiešame. Zmes utlačíme na dno tortovej formy a odložíme do mrazničky stuhnúť, kým pripravíme krém.
+### Krém
+[Krém] Do misky pridáme nátierku z čerstvého syra, mascarpone, 300 ml smotany na šľahanie a vyšľaháme ručným mixérom do polotuha. Zvyšných 150 ml smotany na šľahanie spolu s bielou čokoládou roztopíme v mikrovlnke a pridáme do krému. Vyšľaháme do tuha. Na stuhnutý sušienkový základ nanesieme polovicu krému, rozotrieme až ku okrajom. Pridáme v kôpkach jahodový džem, ktorý mramorovaním zľahka zapracujeme do krému. Pokračujeme zvyšným krémom, ktorý rozotrieme až ku okrajom a následne okraje očistíme a zarovnáme. Cheesecake odložíme do chladničky, ideálne cez noc.
+### Zdobenie
+Vychladnutý cheesecake potrieme džemom a ozdobne uložíme rozpolené jahody do kruhu po celej ploche.
+TIP: „Cheesecake krájajte nožom namočeným v horúcej vode.“
+
+=== marhulovy_cheesecake
+nazov: Marhuľový cheesecake s posýpkou
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/marhulovy-cheesecake-s-posypkou | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Korpus
+200 g maslových sušienok | maslové sušienky | susienky | 200 | g | Korpus
+100 g zmäknutého masla | maslo | maslo | 100 | g | Korpus
+## Plnka
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Plnka
+250 g jemného tvarohu | tvaroh | tvaroh | 250 | g | Plnka
+2 vajíčka | vajcia | vajce | 2 | ks | Plnka
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Plnka
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica | Plnka
+3 lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica | Plnka
+marhule | marhule | marhule | 0 |  | Plnka
+## Posýpka
+80 g hrubej múky | hrubá múka | muka_hruba | 80 | g | Posýpka
+100 g trstinového cukru | cukor | cukor | 100 | g | Posýpka
+80 g roztopeného masla | maslo | maslo | 80 | g | Posýpka
+[postup]
+Maslové sušienky zomelieme najemno a zmiešame ich so zmäknutým maslom. Dno tortovej formy vystelieme papierom na pečenie. Sušienkový základ rovnomerne natlačíme na dno tortovej formy a vytvarujeme aj približne 2 cm vysoké okraje.
+### Plnka
+[Plnka] Medzitým šľahacím mixérom pri nízkych otáčkach vymiešame dohladka mascarpone a tvaroh s vajíčkami, smotanou, múkou a práškovým cukrom.
+### Posýpka
+[Posýpka] V miske najprv zmiešame múku s cukrom. Potom prilejeme roztopené maslo a opäť premiešame.
+### Marhuľový cheesecake
+Na pripravený korpus nalejeme plnku a zarovnáme.  Marhule prekrojíme na polovice, vykôstkujeme, sparíme, ošúpeme, nakrájame menšie kúsky a poukladáme na plnku. Bohato posypeme posýpkou a pečieme v rúre predhriatej na 170 °C približne 50 minút. Po dopečení necháme cheesecake vychladnúť. Potom ho dáme stuhnúť do chladničky aspoň na 4 hodiny (najlepšie cez noc).
+
+=== pistaciovy_cheesecake
+nazov: Pistáciový cheesecake s malinami
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pistaciovy-cheesecake-s-malinami | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+## Základ
+150 g mletých sušienok | sušienky | susienky | 150 | g | Základ
+50 g mletých nesolených pistácií | pistácie | pistacie | 50 | g | Základ
+100 g masla | maslo | maslo | 100 | g | Základ
+100 g mrazených malín | mrazené maliny | maliny | 100 | g | Základ
+## Krém
+500 g tučného tvarohu | tvaroh | tvaroh | 500 | g | Krém
+300 g nátierky z čerstvého syra | čerstvý syr (nátierka) | kremovy_syr | 300 | g | Krém
+3 vajcia | vajcia | vajce | 3 | ks | Krém
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Krém
+šťava z 1 limetky | limetková šťava | limetka | 1 | ks | Krém
+## Poleva
+170 g mletých nesolených pistácií | pistácie | pistacie | 170 | g | Poleva
+30 g masla | maslo | maslo | 30 | g | Poleva
+40 g bielej čokolády | biela čokoláda | cokolada_biela | 40 | g | Poleva
+200 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 200 | ml | Poleva
+## Ozdoba
+mrazené maliny | maliny | maliny | 0 |  | Ozdoba
+pistácie | pistácie | pistacie | 0 |  | Ozdoba
+[postup]
+### Základ
+[Základ] V mise zmiešame mleté sušienky, mleté pistácie a roztopené maslo do „pieskovej“ konzistencie. Základ rozložíme na dno formy a posypeme rozdrvenými malinami.
+### Krém
+[Krém] V mise zmiešame tvaroh, nátierku z čerstvého syra, vajcia, práškový cukor a šťavu z limetky na hladký krém. Krém nalejeme na pripravený základ a vložíme do rúry vyhriatej na 165 °C približne 45 – 50 minút. Po dopečení necháme cheesecake úplne vychladnúť.
+### Poleva
+[Poleva] V menšom hrnci zmiešame mleté pistácie, maslo, bielu čokoládu a smotanu na šľahanie. Miešame, kým vznikne hustý krém. Pistáciový krém rozotrieme na upečený cheesecake a dozdobíme malinami a zvyšnými pistáciami.
+
+=== kokosovy_cheesecake
+nazov: Kokosový cheesecake s malinami
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/kokosovy-cheesecake-s-malinami | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+## Základ
+200 g maslových sušienok | maslové sušienky | susienky | 200 | g | Základ
+130 g masla | maslo | maslo | 130 | g | Základ
+## Náplň
+250 g roztierateľného tučného tvarohu | tvaroh | tvaroh | 250 | g | Náplň
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Náplň
+150 bielej čokolády | biela čokoláda | cokolada_biela | 150 | g | Náplň
+200 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 200 | ml | Náplň
+3 vajcia | vajcia | vajce | 3 | ks | Náplň
+50 g strúhaného kokosu | strúhaný kokos | kokos | 50 | g | Náplň
+170 g mrazených malín | mrazené maliny | maliny | 170 | g | Náplň
+## Servírovanie
+biela čokoláda | biela čokoláda | cokolada_biela | 0 |  | Servírovanie
+1 hrsť malín | maliny | maliny | 1 | hrst | Servírovanie
+[postup]
+Maslové sušienky vysypeme do uzatvárateľného vrecka a valčekom rozmrvíme na strúhanku. Rozmrvené sušienky zmiešame s roztopeným maslom a lyžicou zarovnáme na dno tortovej formy.
+V mise zmiešame tvaroh, mascarpone, roztopenú čokoládu, kokosové mlieko a vajcia. Na koniec pridáme strúhaný kokos a mrazené maliny.  Zmes vylejeme na sušienkový základ a vložíme do rozohriatej rúry. Pečieme v rúre vyhriatej na 165 °C asi 50 - 55 minút. Necháme úplne vychladnúť.
+### Servírovanie
+[Servírovanie] Cheesecake posypeme čokoládovými hoblinkami a malinami.
+
+=== gastanovy_cheesecake
+nazov: Gaštanový cheesecake s višňami
+pod: cheesecaky
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/gastanovy-cheesecake-s-visnami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Korpus
+300 g kakaových venčekov | kakaové venčeky (sušienky) | susienky | 300 | g | Korpus
+60 g masla | maslo | maslo | 60 | g | Korpus
+## Krém
+500 g gaštanového pyré | gaštanové pyré (sladené) | gastanove_pyre | 500 | g | Krém
+30 ml tuzemáku | rum | rum | 30 | ml | Krém
+500 g nátierky z čerstvého syra | čerstvý syr (nátierka) | kremovy_syr | 500 | g | Krém
+250 g kyslej smotany (14 %) | kyslá smotana | kysla_smotana | 250 | g | Krém
+10 g Zlatého klasu | kukuričný / zemiakový škrob | skrob | 10 | g | Krém
+3 vajíčka | vajcia | vajce | 3 | ks | Krém
+200 g bielej čokolády | biela čokoláda | cokolada_biela | 200 | g | Krém
+## Poleva
+120 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 120 | ml | Poleva
+100 g horkej čokolády (74 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Poleva
+## Zdobenie
+150 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 150 | ml | Zdobenie
+30 g práškového cukru | práškový cukor | cukor_mly | 30 | g | Zdobenie
+12 višní v sladkom náleve | višne | visne | 12 | ks | Zdobenie
+[postup]
+Rozomleté kakaové sušienky zmiešame s roztopeným maslom. Zmes presypeme do formy, utlačíme na dno a odložíme stuhnúť do chladničky.
+### Krém
+[Krém] Rozmrazené pyré rozmiešame s tuzemákom do hladka. Postupne po jednom vmiešame nátierku z čerstvého syra, kyslú smotanu a Zlatý klas. Potom na nízkych otáčkach zapracujeme po jednom vajíčka. Nakoniec ešte primiešame vlažnú roztopenú čokoládu.
+TIP: Suroviny zapracujeme po jednom. Ak by sme ich pridali naraz, krém by sa zrazil.
+[Krém] Krém rovnomerne nanesieme na korpus a pečieme v rúre vyhriatej na 160 °C asi 30 minút.
+TIP: Cheesecake je najlepšie piecť večer a nechať vychladnúť vo vypnutej rúre s pootvorenými dvierkami do ďalšieho dňa.
+### Poleva
+[Poleva] Horúcou smotanou (nie však vriacou) zalejeme nasekanú čokoládu a necháme chvíľu odstáť. Potom  rozmiešame do hladka, úhľadne nalejeme na cheesecake a necháme aspoň 2 hodiny stuhnúť v chladničke.
+[Poleva] Stuhnutý cheesecake vyberieme z formy, ozdobíme smotanou vyšľahanou s práškovým cukrom a višňami.

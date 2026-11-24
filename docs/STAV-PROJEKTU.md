@@ -1065,6 +1065,20 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Nová opačná kontrola `overit.py`: každé číslo zo surovín a postupu na stránke musí byť aj v našom recepte
     (odhalí vynechanú surovinu, čas, teplotu); odkazy na články, obsah článku a počty komentárov preskočí.
     Dávky 3–5 prešli bez skutočného rozdielu. Stav: 196 sladkých receptov.
+    **Dávka 6 a prepracovaná kontrola (24. 11., batch 35, `davka6/`, `davka6.json`):** majiteľ chce väčšie dávky a dôkladnú
+    kontrolu zhody s originálom. Postup linky teraz: `navrh.py` (návrh zo slovenskej stránky Lidl/Oetker SK – suroviny a postup
+    doslova, potravina/množstvo/jednotka odhadom, značky Lidla preč) → ručná kontrola každého receptu → `linka.py` → `overit.py`
+    → náhľad množstiev pri krokoch → import. `overit.py` hlási: (1) suroviny po riadkoch – každý riadok stránky s číslom
+    a jednotkou má pár u nás a naopak, počet surovín; (2) slovenský zdroj – každá veta postupu stránky je u nás takmer doslova
+    (vynechaná/zmenená veta), preložený – všetky čísla a dĺžka postupu; (3) porcie, čas, náročnosť, hodnotenie, hlasy.
+    Pomôcky („Potrebujeme“ na Lidli, pomôcky medzi prísadami Oetkera) linka preberá doslova do `tools` (v appke „Potrebujete“);
+    doplnené aj 24 receptom z dávok 3–5. Pridaných 33 receptov: štrúdle a záviny (tvarohová, orechová, makovo-višňová,
+    kakaový, makový so slivkami), bublaniny (ovocná, kakaová s višňami, s broskyňami a tvarohom, mramorová), buchty (tvarohové,
+    marhuľové, trhané), 7 bábovok, 8 cheesecakov, 5 druhov cukrovia. Vyradené: slivkové buchty a trhané buchty Oetkera
+    na hotovej zmesi „Buchty“ (trhané nakoniec z vlastného cesta – ponechané), makové srdiečka (nezvyčajné múky), mandľové
+    hviezdičky (chyba na stránke „10,5 bielka“, hodnotenie 2/5). Množstvá v krokoch: tuk aj za slovom („do maslom vymazanej
+    formy“), vajcia po skoršom žĺtku ako časť („z 2 ks“), „všetky ingrediencie“ ako všetky suroviny skupiny (nie „suché“).
+    Stav: 229 sladkých receptov.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

@@ -1,0 +1,261 @@
+=== tvarohova_strudla
+nazov: Tvarohová štrúdľa zo smotany
+pod: kolace_rezy
+vytazok: 24 porcií | porcie: 24 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/tvarohova-strudla-zo-smotany | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+450 g polohrubej múky | polohrubá múka | muka_polohruba | 450 | g | Cesto
+3 lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica | Cesto
+250 ml kyslej smotany | kyslá smotana | kysla_smotana | 250 | ml | Cesto
+2 vajíčka | vajcia | vajce | 2 | ks | Cesto
+2 lyžice roztopeného masla | maslo | maslo | 2 | lyzica | Cesto
+1 vajíčko na potretie | vajcia | vajce | 1 | ks | Cesto
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 |  | Cesto
+## Plnka
+600 g ochuteného tvarohu | tvaroh | tvaroh | 600 | g | Plnka
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Plnka
+[postup]
+Vo väčšej miske zmiešame múku s práškovým cukrom. Pridáme kyslú smotanu a vajíčka. Rukou vypracujeme vláčne cesto. Správne vymiesené cesto sa odliepa od stien misky. Vymiesené cesto necháme odpočívať približne 20 minút.
+### Plnka
+[Plnka] Plnku pripravíme zmiešaním ochuteného tvarohu a žĺtkov.
+### Tvarohová štrúdľa zo smotany
+Cesto na pomúčenej doske krátko prehnietime rukami. Rozvaľkáme ho na hrúbku asi 1 cm, pokvapkáme roztopeným maslom a prekladáme, aby sa vytvorili vrstvy ako pri lístkovom ceste. Poprekladané cesto rozdelíme na 4 rovnaké časti. Každú časť natenko rozvaľkáme, pokvapkáme maslom a natrieme tenkou vrstvou plnky. Okraje cesta zahneme, aby plnka nevytiekla, a cesto zrolujeme. Štrúdľu preložíme na plech vystlaný papierom na pečenie a potrieme rozšľahaným vajíčkom. Na jeden plech dáme dve štrúdle. Pečieme ich v predhriatej rúre asi 30 minút pri teplote 180 °C dozlatista.
+### Servírovanie
+Štrúdľu pred podávaním posypeme práškovým cukrom.
+
+=== orechovy_zavin
+nazov: Orechový závin s hrozienkami a vanilkovou omáčkou
+pod: kolace_rezy
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/orechovy-zavin-s-hrozienkami-a-vanilkovou-omackou | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Náplň
+200 g mletých vlašských orechov | vlašské orechy | orechy | 200 | g | Náplň
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Náplň
+100 g hrozienok | hrozienka | hrozienka | 100 | g | Náplň
+20 g Zlatého stebla | kukuričný / zemiakový škrob | skrob | 20 | g | Náplň
+100 ml mlieka | mlieko polotučné | mlieko | 100 | ml | Náplň
+40 g masla | maslo | maslo | 40 | g | Náplň
+100 g jablkového pyré | jablkové pyré | jablko | 100 | g | Náplň
+## Ešte budeme potrebovať
+1 lístkové cesto | lístkové cesto | listkove_cesto | 1 | ks | Ešte budeme potrebovať
+1 vajce | vajcia | vajce | 1 | ks | Ešte budeme potrebovať
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Ešte budeme potrebovať
+štipka soli | soľ | sol | 1 | stipka | Ešte budeme potrebovať
+## Omáčka
+10 g Zlatého stebla | kukuričný / zemiakový škrob | skrob | 10 | g | Omáčka
+50 g kryštálového cukru | cukor | cukor | 50 | g | Omáčka
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Omáčka
+300 ml mlieka | mlieko polotučné | mlieko | 300 | ml | Omáčka
+150 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 150 | ml | Omáčka
+[postup]
+### Náplň
+[Náplň] Orechy, práškový cukor, hrozienka, Zlaté steblo, mlieko a maslo zmiešame v hrnci. Zmes prevaríme na miernom ohni. Pridáme jablkové pyré. Premiešame a necháme ešte chvíľu variť. Náplň preložíme do misky a necháme ju úplne vychladnúť. Lístkové cesto rozrolujeme a po bokoch narežeme pásy. Do stredu nanesieme náplň a cesto zabalíme. Potrieme ho zmesou vajca, žĺtka a štipky soli a pečieme v rúre vyhriatej na 180 °C približne 30 minút.
+### Omáčka
+[Omáčka] Zlaté steblo zmiešame s cukrom, žĺtkami a trochou mlieka. Rozmiešame dohladka a prilejeme zvyšné mlieko. Za stáleho miešania varíme dozhustnutia. Omáčku odstavíme a prilejeme smotanu na šľahanie. Premiešame a prelejeme do džbánu. Vychladnutý závin nakrájame na kúsky a podávame preliaty omáčkou.
+
+=== makovo_visnova_strudla
+nazov: Makovo-višňová štrúdľa
+pod: kolace_rezy
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/makovo-visnova-strud | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+300 ml mandľového mlieka (môžeme použiť aj kravské) | mandľové mlieko | mlieko | 300 | ml
+70 g kryštálového cukru | cukor | cukor | 70 | g
+2 lyžice medu | med | med | 2 | lyzica
+250 g mletého maku | mak | mak | 250 | g
+3 lyžice citrónovej šťavy | citrón | citron | 3 | lyzica
+1 lístkové cesto | lístkové cesto | listkove_cesto | 1 | ks
+3 hrste zaváraných višní | višne | visne | 3 | hrst
+1 vajce | vajcia | vajce | 1 | ks
+½ lyžice kryštálového cukru | cukor | cukor | 0.5 | lyzica
+práškový cukor | práškový cukor | cukor_mly | 0 | 
+[postup]
+Mlieko spolu s cukrom a medom zohrievame v hrnci, kým sa cukor rozpustí. Odstavíme, pridáme mak, citrónovú šťavu a premiešame.
+Lístkové cesto rozbalíme, potrieme ho makovou zmesou tak, aby okraje zostali voľné. Na vrch rovnomerne poukladáme zavárané višne. Okraje uzavrieme a štrúdľu zrolujeme. Potrieme ju rozšľahaným vajíčkom a posypeme polovicou lyžice kryštálového cukru. Pečieme v rúre vyhriatej na 180 °C približne 25 – 30 minút.
+### Servírovanie
+Podávame posypané práškovým cukrom.
+
+=== kakaovy_zavin
+nazov: Kakaový závin
+pod: kysnute
+vytazok: 7 porcií | porcie: 7 | scale: piece
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kakaovy-zavin | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+150 ml mlieka | mlieko polotučné | mlieko | 150 | ml | Cesto
+40 g kryštálového cukru | cukor | cukor | 40 | g | Cesto
+12 g čerstvého droždia | droždie | drozdie | 12 | g | Cesto
+350 g polohrubej múky | polohrubá múka | muka_polohruba | 350 | g | Cesto
+40 g masla | maslo | maslo | 40 | g | Cesto
+2 vajcia | vajcia | vajce | 2 | ks | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+## Plnka
+1 lyžica masla | maslo | maslo | 1 | lyzica | Plnka
+1 lyžica kakaa | kakao | kakao | 1 | lyzica | Plnka
+3 lyžice práškového cukru | práškový cukor | cukor_mly | 3 | lyzica | Plnka
+1 lyžica slnečnicového oleja | olej | olej | 1 | lyzica | Plnka
+[postup]
+### Cesto
+[Cesto] V teplom mlieku rozmiešame cukor a rozdrobené droždie. Necháme asi 10 minút napučať.
+[Cesto] Z múky, masla izbovej teploty, jedného žĺtka, soli a kvásku vypracujeme hladké cesto. Prikryjeme ho utierkou a necháme cca hodinu kysnúť.
+[Cesto] Vykysnuté cesto vyvaľkáme do obdĺžnika na hrúbku necelého centimetra.
+### Plnka
+[Plnka] Maslo, kakao, cukor a olej rozmixujeme na kašovitú hmotu. Plnkou potrieme rozvaľkané cesto a zavinieme. Spojom dole preložíme na plech vystlaný papierom na pečenie. Povrch každé dva centimetre narežeme. Utierkou ho prikryjeme a necháme ešte hodinu podkysnúť.
+[Plnka] Potom ho potrieme rozšľahaným vajíčkom. Pečieme v rúre vyhriatej na 180 °C približne 30 minút.
+
+=== makovy_zavin_slivky
+nazov: Makový závin so slivkami
+pod: kysnute
+vytazok: 1 závin | porcie: 1 | scale: whole
+stranka: cas=80 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/makovy-zavin-so-slivkami | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+300 g polohrubá múka | polohrubá múka | muka_polohruba | 300 | g | Na cesto
+1 balíček Droždie Dr. Oetker sušené | droždie | drozdie | 1 | pack | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+2 zarovnané PL cukor | cukor | cukor | 2 | lyzica | Na cesto
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+100 g maslo rozpustené a vychladnuté | maslo | maslo | 100 | g | Na cesto
+125 ml mlieko vlažné | mlieko polotučné | mlieko | 125 | ml | Na cesto
+1 ks žltok | vaječný žĺtok | zltok | 1 | ks | Na cesto
+## Na náplň
+200 g slivka | slivky | slivky | 200 | g | Na náplň
+70 g cukor | cukor | cukor | 70 | g | Na náplň
+2 zarovnané PL strúhanka | strúhanka | struhanka | 2 | lyzica | Na náplň
+1 balíček Maková náplň Dr. Oetker | maková náplň | mak | 1 | pack | Na náplň
+## Na potretie
+1 ks vajce | vajcia | vajce | 1 | ks | Na potretie
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s droždím, soľou, cukrom a vanilínovým cukrom. Pridáme maslo, mlieko a žĺtok a ručne vypracujeme dohladka. Cesto poprášime múkou, prikryjeme utierkou a necháme asi 30 minút na teplom mieste kysnúť.
+### Príprava náplne
+Na prípravu náplne zmiešame slivky s cukrom.
+### Spracovanie cesta a pečenie
+Vykysnuté cesto na pomúčenej pracovnej ploche vyvaľkáme pomocou váľka na plát s rozmermi 30 x 40 cm. Plát posypeme strúhankou, nanesieme slivky a potrieme makovou náplňou. Kratšie kraje plátu prehneme dovnútra asi o 2 cm, aby nám nevyliezla náplň a plát zrolujeme od dlhšieho kraja. Závin prenesieme na plech vyložený papierom na pečenie a necháme ešte asi 10 minút kysnúť. Povrch závinu potrieme pomocou štetca alebo pierka rozšľahaným vajcom. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 35 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Závin necháme vychladnúť a pred podávaním môžeme pocukrovať.
+TIP: Pred pečením môžeme závin posypať nasekanými orechami.
+
+=== ovocna_bublanina
+nazov: Ovocná bublanina
+pod: kolace_rezy
+vytazok: 15 porcií | porcie: 15 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/ovocna-bublanina | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+2 vajcia | vajcia | vajce | 2 | ks
+225 ml kefírového mlieka | kefír | kefir | 225 | ml
+80 ml repkového oleja | olej | olej | 80 | ml
+100 ml smotany na šľahanie (40 %) | smotana na šľahanie | smotana_sladka | 100 | ml
+250 g hladkej múky | hladká múka | muka | 250 | g
+125 g kryštálového cukru | cukor | cukor | 125 | g
+1 a ½ lyžičky kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1.5 | lyzicka
+½ lyžičky sódy bikarbóny | sóda bikarbóna | soda | 0.5 | lyzicka
+1 lyžica masla | maslo | maslo | 1 | lyzica
+2 lyžice hrubej múky | hrubá múka | muka_hruba | 2 | lyzica
+100 g jahôd | jahody | jahody | 100 | g
+100 g čučoriedok | čučoriedky | cucoriedky | 100 | g
+## Servírovanie
+práškový cukor | práškový cukor | cukor_mly | 0 |  | Servírovanie
+[postup]
+V mise zmiešame vajcia, kefírové mlieko, repkový olej a smotanu na šľahanie. Pridáme múku, cukor,  prášok do pečiva a sódu bikarbónu. Všetko spolu spracujeme na jednotné cesto. Plech vymažeme maslom a vysypeme múkou. Cesto rozotrieme rovnomerne po plechu, na ktorý poukladáme ovocie. Plech vložíme do rúry vyhriatej na 180 °C a pečieme cca 20 – 25 minút.
+### Servírovanie
+[Servírovanie] Upečenú bublaninu posypeme práškovým cukrom, nakrájame na rezy a podávame.
+
+=== kakaova_bublanina_visne
+nazov: Kakaová bublanina s višňami
+pod: kolace_rezy
+vytazok: 24 porcií | porcie: 24 | scale: piece
+stranka: cas=50 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/kakaova-bublanina-s-visnami | Dr. Oetker | Dr. Oetker | 5.0 | 4
+jazyk: sk
+[suroviny]
+## Na cesto
+340 g kompót višňový (hmotnosť po odkvapkaní) | višňový kompót | visne | 340 | g | Na cesto
+350 g polohrubá múka | polohrubá múka | muka_polohruba | 350 | g | Na cesto
+1 balíček Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 1 | pack | Na cesto
+2 zarovnaná PL Holandské kakao Dr. Oetker | kakao | kakao | 2 | lyzica | Na cesto
+200 g cukor | cukor | cukor | 200 | g | Na cesto
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+2 balíčky Trstinový cukor s rumovou arómou Dr. Oetker | trstinový cukor s rumovou arómou | cukor | 2 | pack | Na cesto
+4 ks vajce | vajcia | vajce | 4 | ks | Na cesto
+125 ml olej | olej | olej | 125 | ml | Na cesto
+125 ml voda | voda | voda | 125 | ml | Na cesto
+[postup]
+### Príprava kompótu
+Na prípravu bublaniny necháme kompót dôkladne odkvapkať na sitku.
+### Príprava cesta a pečenie
+Na prípravu cesta v mise zmiešame múku s kypriacim práškom, kakaom, cukrom, vanilínovým cukrom a trstinovým cukrom. Pridáme vajcia, olej a vodu a vymiešame dohladka. Cesto nalejeme na vymastený a múkou vysypaný plech a uhladíme. Na cesto rovnomerne rozložíme odkvapkané višne. Vložíme do predhriatej rúry a pečieme. Doba pečenia: 30 minút. Elektrická rúra: 190 °C, teplovzdušná rúra: 170 °C.
+Bublaninu necháme vychladnúť. Potom ju môžeme pocukrovať práškovým cukrom.
+
+=== bublanina_broskyne
+nazov: Bublanina s broskyňami a tvarohom
+pod: kolace_rezy
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/bublanina-s-broskynami-a-tvarohom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Bublanina s broskyňami
+5 vajíčok | vajcia | vajce | 5 | ks | Bublanina s broskyňami
+200 g kryštálového cukru | cukor | cukor | 200 | g | Bublanina s broskyňami
+120 ml slnečnicového oleja | olej | olej | 120 | ml | Bublanina s broskyňami
+120 ml vlažnej vody | voda | voda | 120 | ml | Bublanina s broskyňami
+320 g polohrubej múky | polohrubá múka | muka_polohruba | 320 | g | Bublanina s broskyňami
+1 kypriaci prášok do pečiva | kypriaci prášok | prasok | 1 | pack | Bublanina s broskyňami
+štipka soli | soľ | sol | 1 | stipka | Bublanina s broskyňami
+1 kg čerstvých broskýň | ovocie | ovocie | 1000 | g | Bublanina s broskyňami
+## Tvarohový krém
+250 g hrudkovitého tvarohu | tvaroh | tvaroh | 250 | g | Tvarohový krém
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Tvarohový krém
+40 g práškového cukru | práškový cukor | cukor_mly | 40 | g | Tvarohový krém
+10 g Zlatého klasu | kukuričný / zemiakový škrob | skrob | 10 | g | Tvarohový krém
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Tvarohový krém
+[postup]
+[Bublanina s broskyňami] Žĺtky vyšľaháme s cukrom do peny. Prilejeme olej s vlažnou vodou a premiešame. Potom prisypeme preosiatu múku s práškom do pečiva a na nízkych otáčkach krátko miešame do spojenia. V druhej miske vyšľaháme z bielkov a štipky soli tuhý sneh, ktorý ručne primiešame k žĺtkovej zmesi.
+TIP: Sneh primiešavame opatrne, aby zostalo cesto nadýchané.
+[Tvarohový krém] Cesto rovnomerne nalejeme na plech vystlaný papierom na pečenie. Na vrch úhľadne ukladáme na osminy nakrájané broskyne. Medzi ne lyžičkou navrstvíme tvarohový krém, ktorý sme pripravili zmiešaním všetkých ingrediencií. Bublaninu pečieme v rúre vyhriatej na 170 °C približne 30 – 40 minút.
+### Servírovanie
+Vychladnutú bublaninu podávame posypanú práškovým cukrom.
+
+=== mramorova_bublanina
+nazov: Jemná mramorová bublanina
+pod: kolace_rezy
+vytazok: asi 12 porcií | porcie: 12 | scale: piece
+stranka: cas=50 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/jemna-mramorova-bublanina | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+7 ks vajce | vajcia | vajce | 7 | ks | Na cesto
+100 g cukor | cukor | cukor | 100 | g | Na cesto
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+4 PL olej | olej | olej | 4 | lyzica | Na cesto
+110 g hladká múka | hladká múka | muka | 110 | g | Na cesto
+1 balíček Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 1 | pack | Na cesto
+1 balíček Dr. Oetker Puding aróma Čokoláda | čokoládový puding | puding | 1 | pack | Na cesto
+500 ml mlieko | mlieko polotučné | mlieko | 500 | ml | Na cesto
+40 g cukor | cukor | cukor | 40 | g | Na cesto
+## Na poliatie
+400 g smotana kyslá | kyslá smotana | kysla_smotana | 400 | g | Na poliatie
+2 balíčky Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 2 | pack | Na poliatie
+1 balíček Poleva mliečna Dr. Oetker | mliečna poleva | cokolada_mliecna | 1 | pack | Na poliatie
+[postup]
+### Príprava cesta a pečenie
+Na prípravu cesta vyšľaháme elektrickým ručným šľahačom na strednom stupni vajcia, cukor, vanilínový cukor a olej do peny. Vmiešame múku zmiešanú s práškom do pečiva. Cesto nalejeme na vymastený plech. Podľa návodu na obale uvaríme puding a vychladnutý ho pomocou PL dávkujeme na piškótu. Vložíme do rúry a pečieme. Doba pečenia: asi 25 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Po upečení na ešte horúci múčnik nalejeme dve smotany zmiešané s vanilkovým cukrom.
+### Príprava polevy
+Polevu pripravíme podľa návodu na obale, odstrihneme rožtek na balíčku a bublaninu dozdobíme.

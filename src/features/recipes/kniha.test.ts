@@ -205,4 +205,13 @@ describe("množstvá priamo v postupe", () => {
     expect(out.map(show)).toEqual(["Bielok vyšľahajte, vmiešajte žĺtok. Plech vymazať rastlinným olejom.", "Pridajte vodu (1 lyžica).",
       "Kakaovú smotanu vyšľahajte. Tvaroh zbavte prebytočnej vody.", "Žĺtky (3 ks) a olej (30 g) zmiešajte."]);
   });
+  it("maslo za slovom „vymazanej formy“, vajcia po žĺtku, „všetky ingrediencie“", () => {
+    const s = [ing("maslo", 30, "g", "maslo", "30 g masla", "Na potretie"), ing("vajce", 2, "ks", "vajcia", "2 vajcia", "Cesto"), ing("cukor_mly", 40, "g", "práškový cukor", "40 g práškového cukru", "Krém")];
+    const out = stepAmounts([
+      { text: "Z múky a jedného žĺtka vypracujeme cesto.", ingGroup: "Cesto" },
+      { text: "Krém pripravíme zmiešaním všetkých ingrediencií.", ingGroup: "Krém" },
+      { text: "Buchty poukladáme do maslom vymazanej formy a potrieme rozšľahaným vajíčkom. Posypeme práškovým cukrom." },
+    ], s as never, amountOf);
+    expect(out.map(show)[2]).toBe("Buchty poukladáme do maslom vymazanej formy a potrieme rozšľahaným vajíčkom (z 2 ks). Posypeme práškovým cukrom.");
+  });
 });

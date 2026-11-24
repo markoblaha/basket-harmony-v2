@@ -604,7 +604,7 @@ export const skRecipes = {
   "kb.pinch": "štipka",
   "kb.spoonGrams": "≈ {g} g",
   "kb.optional": "voliteľné",
-  "kb.tools": "Náradie",
+  "kb.tools": "Potrebujete",
   "kb.allergens": "Alergény",
   "kb.noAllergens": "Žiadny zo 14 hlavných alergénov.",
   "kb.checkPack": "Pri kupovaných výrobkoch skontroluj obal: {names}.",

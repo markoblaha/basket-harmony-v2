@@ -160,7 +160,33 @@ def photos(rid, fotodir, outdir, choice=None, small=False):
             x.save(f"{outdir}/{rid}_p{suf}.webp", "WEBP", quality=88, method=6)
     return [{"url": c["url"], "w": c["w"], "h": c["h"], "sharp": c["sharp"]} for c in pick]
 
-def row(r, ph):
+EQUIP = re.compile(r"forma|plech|šľahač|šlehač|váľok|valček|mixér|robot|vrecko|sáček|misk|hrniec|kastról|panvic|košíčk|rádielko|formičk|trubičk|papier|fóli|strúhadl|teplomer|stierk|metličk|sitko|pučidl|škrabk|špajdľ|pierko|utierk|podložk|pištoľ|nádob|tvoriteľ|vykrajovačk", re.I)
+
+def pomocky(snap):
+    """Pomôcky presne zo stránky: Lidl – zoznam „Potrebujeme“, Dr. Oetker – pomôcky medzi prísadami."""
+    L = [l.strip() for l in snap["text"].split("\n") if l.strip()]
+    out = []
+    if "kuchynalidla" in snap["url"]:
+        i = next((k for k, l in enumerate(L) if l.lower() == "potrebujeme"), None)
+        if i is not None:
+            for l in L[i + 1:]:
+                if re.match(r"^(POSTUP|Postup|Čas \w+:)", l) or l.endswith(".") or (len(l) > 90 and "," not in l): break
+                if l in ("Cesto", "Muffiny", "Krém", "Korpus", "Suroviny"): break
+                out += [x.strip() for x in re.split(r",\s+", l) if x.strip()]
+    elif "oetker" in snap["url"]:
+        a = next((k for k, l in enumerate(L) if l in ("Prísady", "Přísady")), None)
+        b = next((k for k, l in enumerate(L) if l.startswith("Zobrazi")), None)
+        if a is not None and b is not None:
+            for k in range(a + 1, b):
+                l = L[k]
+                prev_amount = k > a + 1 and re.match(r"^(asi )?\d|^(štipka|polovica|trochu)", L[k - 1]) and not EQUIP.search(L[k - 1])
+                if EQUIP.search(l) and not l.isupper() and not prev_amount:
+                    out.append(l)
+                elif re.match(r"^\d+$", l) and k + 1 < b and EQUIP.search(L[k + 1]):
+                    out.append(f"{l} {L[k + 1]}"); L[k + 1] = ""
+    return [x for x in out if x]
+
+def row(r, ph, snap=None):
     page = r["page"]
     t = page.get("time", "")
     h = re.search(r"(\d+)\s*h", t)
@@ -173,7 +199,7 @@ def row(r, ph):
            "time_estimated": False}
     if page: ver["page"] = page
     return {"id": r["id"], "name": r["name"], "sub": r["sub"], "minutes": max(1, minutes), "difficulty": page.get("difficulty"),
-            "portions": r["portions"], "scale": r["scale"], "yield": r["yield"],
+            "portions": r["portions"], "scale": r["scale"], "yield": r["yield"], "tools": pomocky(snap) if snap else [],
             "ingredients": [{k: v for k, v in i.items() if v not in ("", None)} | {"qty": i["qty"]} for i in r["ings"]],
             "steps": r["steps"], "verification": ver, "image_path": f"/kniha/v2/{r['id']}_p-1.webp", "image_count": len(ph),
             "src": r["src"]}
@@ -190,7 +216,7 @@ def main(work, out, txt="pilot"):
             for e in err: print("   ✗", e)
             for w in warn: print("   ·", w)
             if err: bad += 1; continue
-            rows.append(row(r, ph))
+            rows.append(row(r, ph, snap))
     json.dump(rows, open(out, "w"), ensure_ascii=False)
     print(f"{len(rows)} receptov pripravených, {bad} s chybou")
 

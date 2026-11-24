@@ -1,77 +1,173 @@
-"""Opačná kontrola receptu voči stránke: každé číslo zo surovín a z postupu na stránke musí byť aj v našom recepte
-(odhalí vynechanú surovinu, čas, teplotu či rozmer). Čísla v našom recepte, ktoré na stránke nie sú, kontroluje linka.py.
+"""Kontrola receptu voči pôvodnej stránke (po linka.py, pred importom). Hlási všetko, čo nesedí s originálom:
+
+  1. suroviny po riadkoch – každý riadok stránky (číslo + jednotka) má svoj riadok u nás a naopak; rovnaký počet surovín
+  2. postup – slovenský zdroj: každá veta stránky je u nás takmer doslovne (vynechaná / zmenená veta);
+     preložený zdroj: všetky čísla (časy, teploty, rozmery) a primeraná dĺžka (vynechaná časť postupu)
+  3. údaje – porcie/kusy, čas a náročnosť zo stránky, hodnotenie a počet hlasov
 
 python3 overit.py <pracovný priečinok so snimky/> <rows.json>
 """
-import json, re, sys
+import difflib, json, re, sys
 
-def blocks(d):
-    """(suroviny, postup) – viditeľný text stránky rozdelený podľa webu."""
-    t = re.sub(r"\n\s*\n+", "\n", d["text"])
-    u = d["url"]
-    def cut(a, bs, start=0):
-        i = t.find(a, start)
-        if i < 0: return "", -1
-        js = [j for j in (t.find(b, i + len(a)) for b in bs) if j > 0]
-        return t[i:min(js) if js else len(t)], i
+UNIT = [  # (trieda, regex jednotky na stránke CZ/SK/DE, regex v našom riadku)
+    ("g", r"g|gramov|gramů", r"g"), ("kg", r"kg", r"kg"), ("ml", r"ml", r"ml"), ("l", r"l", r"l"), ("dl", r"dl", r"dl"),
+    ("pl", r"PL|lžíc\S*|lžíce|polievkov\S* lyžic\S*|lyžic\S*|lyžíc|EL", r"(polievkov\S* )?lyžic\S*|(polievkov\S* )?lyžíc"),
+    ("cl", r"ČL|KL|lžičk\S*|lžičky|lyžičk\S*|lyžičiek|kávov\S* lyžičk\S*|čajov\S* lyžičk\S*|TL", r"(čajov\S* |kávov\S* )?lyžič\S*"),
+    ("bal", r"bal\.?|balíč\S*|balen\S*|Pck\.?|kypriaci prášok|vanilínový cukor", r"balíč\S*|balen\S*|kypriaci prášok|vanilínový cukor"),
+    ("hrn", r"hrn\S*", r"hrnč\S*|hrnček\S*"), ("stip", r"špetk\S*|štipk\S*|Prise", r"štipk\S*"),
+    ("hrst", r"hrst\S*|hrsť", r"hrs\S*"), ("plat", r"plát\S*|plátek", r"plát\S*"), ("ks", r"ks|kus\S*|Stück", r""),
+]
+NUM = r"(\d+(?:[,.]\d+)?(?:\s*[/]\s*\d+)?|½|¼|¾|⅓)"
+
+def norm_num(x):
+    x = x.replace(" ", "").replace(",", ".")
+    return {"½": "0.5", "¼": "0.25", "¾": "0.75", "⅓": "0.33", "1/2": "0.5", "1/4": "0.25", "3/4": "0.75", "1/3": "0.33"}.get(x, x.rstrip("0").rstrip(".") if "." in x else x)
+
+def amount(line, page=True):
+    """(číslo, trieda jednotky) zo začiatku riadku suroviny, alebo None."""
+    m = re.match(rf"^\s*(?:asi |cca |ca\. |zhruba |\+ ?)?{NUM}(?:\s*[–-]\s*{NUM})?\s*(.*)$", line)
+    if not m: return None
+    n, rest = norm_num(m.group(1)), m.group(3)
+    for cls, pg, ours in UNIT:
+        rx = pg if page else (ours or r"$^")
+        if cls == "ks": continue
+        if re.match(rf"({rx})(\s|$|\)|,)", rest, re.I) if rx else False: return (n, cls)
+    return (n, "ks")
+
+def page_parts(d):
+    """(riadky surovín, text postupu, metaúdaje) z viditeľného textu stránky."""
+    t = re.sub(r"\n\s*\n+", "\n", d["text"]); u = d["url"]
+    L = [l.strip() for l in t.split("\n") if l.strip()]
+    meta = {}
+    def between(a, bs, start=0):
+        i = next((k for k in range(start, len(L)) if re.match(a, L[k])), None)
+        if i is None: return [], None
+        j = next((k for k in range(i + 1, len(L)) if any(re.match(b, L[k]) for b in bs)), len(L))
+        return L[i + 1:j], j
     if "kuchynalidla" in u:
-        ing, i = cut("porci", ["Poslať nákupný zoznam"])
-        steps, _ = cut("Poslať nákupný zoznam", ["Pridať do kuchárskej knihy"])
-        steps = re.sub(r"Čas \w+: [^\n]*", "", steps)
-    elif "oetker" in u:
-        ing, _ = cut("Prísady" if "oetker.sk" in u else "Přísady", ["Zobraziť výrobky", "Zobrazit výrobky"])
-        steps, _ = cut("Príprava:" if "oetker.sk" in u else "Příprava:", ["PROSÍME VÁS", "OHODNOŤTE", "SÚVISIACE", "SOUVISEJÍCÍ"])
-        steps = re.sub(r"(CELKOVO|CELKEM|PRÍPRAVA|PŘÍPRAVA|DOBA PEČENIA|DOBA PEČENÍ|ODPOČINOK)\s*:?\s*\n?\d+\s*MIN", "", steps)
-        steps = re.sub(r"^\d+\n", "", steps, flags=re.M)  # čísla krokov
-    elif "apetit" in u:
-        ing, _ = cut("Suroviny", ["Zkopírovat neoznačené"])
-        steps, _ = cut("Postup přípravy", ["Autor:"])
-    elif "vikendovepeceni" in u:
-        i = t.find("MÍŠA LANDOVÁ")
-        ps = [m.start() for m in re.finditer("Podobné recepty", t) if m.start() > i + 1500]
-        body = t[i:ps[0] if ps else len(t)]
-        return body, ""  # suroviny a postup sú premiešané – celé telo receptu ako suroviny
-    elif "lecker" in u:
-        ing, _ = cut("Zutaten", ["Utensilien", "Zubereitung"])
-        steps, _ = cut("Zubereitung", ["Nährwerte"])
-    else:
-        return "", ""
-    return ing, steps
+        y = next((k for k, l in enumerate(L) if re.match(r"^\d+ porci", l)), None)
+        meta["portions"] = re.match(r"\d+", L[y]).group(0) if y is not None else None
+        meta["time"] = L[y - 1] if y else None
+        ing, j = between(r"^\d+ porci", [r"^Poslať nákupný zoznam"])
+        ing = [l for l in ing if l != "Suroviny"]
+        steps, _ = between(r"^Poslať nákupný zoznam", [r"^Pridať do kuchárskej knihy"])
+        steps = [l for l in steps if not re.match(r"^(POSTUP|Postup|POTREBUJEME|Potrebujeme|Čas \w+:)", l)]
+        return ing, steps, meta, "sk"
+    if "oetker" in u:
+        sk = "oetker.sk" in u
+        h = next((k for k, l in enumerate(L) if re.match(r"^\d+ HODNOTEN", l) or "HODNOTEN" in l), None)
+        if h is not None:
+            meta["portions"] = (re.search(r"\d+", L[h + 2]) or [None])[0] if h + 2 < len(L) else None
+            meta["difficulty"] = {"JEDNODUCHÉ": 1, "STREDNE NÁROČNÉ": 2, "NÁROČNÉ": 3, "SNADNÉ": 1, "STŘEDNĚ NÁROČNÉ": 2}.get(L[h + 3]) if h + 3 < len(L) else None
+            meta["time"] = L[h + 4] if h + 4 < len(L) else None
+        raw, _ = between(r"^(Prísady|Přísady)$", [r"^Zobrazi"])
+        ing, k = [], 0
+        while k < len(raw):  # dvojice „400 g“ + „hladká múka“, alebo samotný riadok bez množstva
+            if re.match(rf"^(asi |)?{NUM}(\s*[–-]\s*{NUM})?(\s+\S+){{0,3}}$|^(štipka|špetka|polovica|trochu)$", raw[k]) and len(raw[k]) < 30 and k + 1 < len(raw):
+                if not re.search(r"košíčk|forma|plech|papier", raw[k + 1], re.I): ing.append(raw[k] + " " + raw[k + 1])
+                k += 2
+            else:
+                if raw[k].isupper() or re.search(r"forma|plech|šľahač|šlehač|váľok|valček|mixér|vrecko|sáček|misk|hrniec|panvica|košíčk|rádielko|formičk|trubičk|papier|fóli|vykrajovač", raw[k], re.I):
+                    k += 1; continue  # nadpis skupiny alebo pomôcka
+                ing.append(raw[k]); k += 1
+        steps, _ = between(r"^(Príprava|Příprava):$", [r"^(PROSÍME|OHODNOŤTE|SÚVISIACE|SOUVISEJÍCÍ)"])
+        steps = [l for l in steps if not re.match(r"^(CELKOVO|CELKEM|PRÍPRAVA|PŘÍPRAVA|DOBA PEČEN|ODPOČINOK|UKÁŽ|\d+$|\d+ MIN)", l)]
+        return ing, steps, meta, "sk" if sk else "cs"
+    if "apetitonline" in u:
+        for k, l in enumerate(L):
+            if re.match(r"^\(\d+x\)$", l):
+                meta["votes"] = l.strip("()x"); meta["rating"] = L[k - 1].replace(",", ".")
+                meta["time"] = L[k - 2]; meta["difficulty"] = {"Velmi snadné": 1, "Snadné": 1, "Středně náročné": 2, "Pro zkušené": 3}.get(L[k - 3])
+                break
+        ing, _ = between(r"^Suroviny$", [r"^Zkopírovat neoznačené"])
+        if ing: meta["yield"] = ing[0]; ing = ing[1:]
+        if meta.get("yield") == "Porce" and ing: meta["yield"] = "Porce " + ing[0]; ing = ing[1:]
+        steps, _ = between(r"^Postup přípravy$", [r"^Autor:"])
+        steps = [l for l in steps if (re.search(r"[.!:]$", l) or len(l) > 90) and not re.match(r"^\d+x ", l)]  # bez odkazov na články
+        return ing, steps, meta, "cs"
+    if "vikendovepeceni" in u:
+        i = next((k for k, l in enumerate(L) if l == "MÍŠA LANDOVÁ"), 0)
+        j = next((k for k in range(i + 4, len(L)) if L[k].startswith(("Podobné recepty", "Teď chci péct", "Recept k vytištění", "RECEPT K TISKU")) or re.match(r"^\d+ KOMENTÁŘ", L[k])), len(L))
+        body = [l for l in L[i + 2:j] if not re.match(r"^\d+(\.\d+)* ", l)]  # bez počtu komentárov a obsahu článku
+        return body, [], meta, "cs-vp"
+    if "lecker" in u:
+        return [], [], meta, "de"
+    return [], [], meta, "?"
 
-def clean(s):
-    """Bez riadkov, ktoré nie sú receptom: odkazy na články („5 tipů…“), obsah článku („2.1 Kakaový plát“), počty komentárov."""
-    out = []
-    for l in s.split("\n"):
-        l = l.strip()
-        if re.fullmatch(r"\d+", l) or re.match(r"^\d+(\.\d+)+ ", l) or re.match(r"^\d+ (Dezert|Recept|RECEPT|TISK|Likérová|Návrat)", l):
-            continue
-        if re.search(r"\d+\+? ?x? ?(receptů|recepty|tipů|rad|důvodů|ověřených|švestkových|čokoládových|nebeských|báječné|povidla|oblíbených|lahodných)", l):
-            continue
-        if re.match(r"^(Zubereitungszeit|Čas \w+:)", l):
-            continue
-        out.append(l)
-    return "\n".join(out)
+def is_heading(l, groups):
+    return l.rstrip(":").lower() in groups or (len(l) < 40 and not re.search(r"\d", l) and re.match(r"^(Na |Pro |Für |Zum )", l))
 
-def nums(s):
-    s = s.replace("½", " 1/2").replace("¼", " 1/4").replace("¾", " 3/4")
-    return {x.replace(",", ".") for x in re.findall(r"\d+(?:[.,]\d+)?", s)}
+def check(r, d):
+    errs, notes = [], []
+    ing, steps, meta, kind = page_parts(d)
+    groups = {(i.get("group") or "").lower() for i in r["ingredients"]}
+    ours = [i.get("orig", "") for i in r["ingredients"]]
+    if kind in ("sk", "cs"):
+        page_lines = [l for l in ing if not is_heading(l, groups) and not re.match(r"^(Poleva|Kokosová|Citrónová)$", l)]
+        # 1. suroviny po riadkoch
+        pa = [amount(l) for l in page_lines]; oa = [amount(o, page=False) for o in ours]
+        free = list(range(len(ours)))
+        for l, a in zip(page_lines, pa):
+            if not a: continue
+            hit = next((k for k in free if oa[k] and oa[k][0] == a[0] and (oa[k][1] == a[1] or a[1] == "ks" or oa[k][1] == "ks")), None)
+            if hit is None: errs.append(f"surovina zo stránky bez páru u nás: „{l}“")
+            else: free.remove(hit)
+        for k in free:
+            if oa[k] and not any(p and p[0] == oa[k][0] for p in pa): errs.append(f"naša surovina bez páru na stránke: „{ours[k]}“")
+        if len(page_lines) != len(ours): notes.append(f"počet surovín: stránka {len(page_lines)}, my {len(ours)}")
+        # 2. postup
+        our_text = " ".join(s["text"] + " " + s.get("tip", "") + " " + s.get("warn", "") for s in r["steps"]) + " " + (r.get("yield") or "") + " " + " ".join(r.get("tools", []))
+        page_text = " ".join(steps)
+        if kind == "sk":
+            ours_s = re.split(r"(?<=[.!?])\s+", our_text)
+            flat = re.sub(r"[^\w°]+", " ", our_text.lower())
+            tools = {t.lower() for t in r.get("tools", [])}
+            sents = [x for line in steps if (re.search(r"[.!?:]$", line) or len(line) > 45) and line.lower() not in tools and not all(p.strip().lower() in tools for p in re.split(r",\s+", line))
+                     for x in re.split(r"(?<=[.!?])\s+", line)]
+            for sent in sents:
+                sent = re.sub(r"^Tip:\s*", "", sent).strip()
+                if len(sent) < 15: continue
+                if re.sub(r"[^\w°]+", " ", sent.lower()).strip() in flat: continue
+                best = max((difflib.SequenceMatcher(None, sent.lower(), o.lower()).ratio() for o in ours_s), default=0)
+                if best < 0.8: errs.append(f"veta stránky nie je v postupe ({best:.2f}): „{sent[:90]}“")
+        else:
+            ratio = len(our_text) / max(1, len(page_text))
+            if not 0.8 <= ratio <= 1.35: errs.append(f"dĺžka postupu {ratio:.2f}× stránky – niečo chýba alebo pribudlo")
+        pn = {norm_num(x) for x in re.findall(r"\d+(?:[,.]\d+)?", page_text)}
+        on = {norm_num(x) for x in re.findall(r"\d+(?:[,.]\d+)?", our_text + " " + " ".join(ours))}
+        miss = sorted(pn - on - {"1", "2"})
+        if miss: errs.append(f"čísla z postupu stránky chýbajú: {miss}")
+    elif kind == "cs-vp":
+        body = " ".join(ing)
+        pn = {norm_num(x) for x in re.findall(r"\d+(?:[,.]\d+)?", body)}
+        on = {norm_num(x) for x in re.findall(r"\d+(?:[,.]\d+)?", " ".join(ours) + " " + (r.get("yield") or "") + " " + " ".join(s["text"] + " " + s.get("tip", "") + " " + s.get("warn", "") for s in r["steps"]))}
+        miss = sorted(x for x in pn - on - {"1", "2"} if not re.fullmatch(r"20\d\d|\d+\.\d+", x))
+        if miss: notes.append(f"čísla z článku, ktoré u nás nie sú (úvod/obsah/komentáre?): {miss}")
+    # 3. údaje
+    page = r["verification"].get("page", {})
+    if meta.get("portions") and meta["portions"] not in (r.get("yield") or "") and str(r["portions"]) != meta["portions"]:
+        errs.append(f"porcie: stránka {meta['portions']}, my {r['portions']} / „{r.get('yield')}“")
+    if meta.get("time") and page.get("time"):
+        a = re.sub(r"\D", "", meta["time"].replace(" m", "")); b = re.sub(r"\D", "", page["time"])
+        if a != b: errs.append(f"čas: stránka „{meta['time']}“, my „{page['time']}“")
+    if meta.get("difficulty") and page.get("difficulty") and meta["difficulty"] != page["difficulty"]:
+        errs.append(f"náročnosť: stránka {meta['difficulty']}, my {page['difficulty']}")
+    src = r["verification"]["source"]
+    if meta.get("votes") and str(src.get("votes")) != meta["votes"]: errs.append(f"počet hlasov: stránka {meta['votes']}, my {src.get('votes')}")
+    if meta.get("rating") and src.get("rating") is not None and abs(float(meta["rating"]) - float(src["rating"])) > 0.051:
+        errs.append(f"hodnotenie: stránka {meta['rating']}, my {src.get('rating')}")
+    return errs, notes, kind
 
 def main(work, rows_path):
     bad = 0
     for r in json.load(open(rows_path)):
         d = json.load(open(f"{work}/snimky/{r['id']}.json"))
-        ing, steps = (clean(x) for x in blocks(d))
-        ours_ing = " ".join(i.get("orig", "") for i in r["ingredients"]) + " " + (r.get("yield") or "")
-        ours_all = ours_ing + " " + " ".join(s["text"] + " " + s.get("tip", "") + " " + s.get("warn", "") for s in r["steps"])
-        if "vikendovepeceni" in d["url"]:
-            miss_i, miss_s = sorted(nums(ing) - nums(ours_all) - {"1", "2"}), []
-        else:
-            miss_i = sorted(nums(ing) - nums(ours_ing) - {"1", "2"})
-            miss_s = sorted(nums(steps) - nums(ours_all) - {"1", "2"})
-        flag = "OK " if not miss_i and not miss_s else "?? "
-        if flag != "OK ": bad += 1
-        print(f"{flag}{r['id']:28s} suroviny: {miss_i or '-'}   postup: {miss_s or '-'}")
-    print(f"{bad} receptov s číslom zo stránky, ktoré u nás chýba (over ručne)")
+        errs, notes, kind = check(r, d)
+        bad += bool(errs)
+        print(f"{'OK ' if not errs else 'CHYBA'} {r['id']:28s} [{kind}]")
+        for e in errs: print("   ✗", e)
+        for n in notes: print("   ·", n)
+    print(f"{bad} receptov nesedí s pôvodnou stránkou")
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])

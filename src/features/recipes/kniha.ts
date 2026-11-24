@@ -116,7 +116,7 @@ function nounPattern(ing: Ingredient): string | null {
 /** Slová pred neskoršou zmienkou, ktoré znamenajú, že sa predtým použila len časť suroviny. */
 const LATER = /(zvyš|ostatn|druh[úáé]\s+(polovic|časť|tretin)|zbytok|zostávajúc|zvyšok|zvyšnú|ďalš[íiou]+\s+(polovic|časť))[^\s,]*\s+([^\s,]+\s+)?$/i;
 /** „Všetky suroviny“, „všetky ostatné prísady“: krok použije celú skupinu surovín. */
-const ALL = /všetk\S* (\S+ )?(suroviny|surovín|prísady|prísad)/gi;
+const ALL = /všetk\S* (\S+ )?(suroviny|surovín|prísady|prísad|ingrediencie|ingrediencií)/gi;
 /** Podstatné mená jedál a vrstiev: „syrová vrstva“ či „vanilkový krém“ nie je surovina syr ani vanilka. */
 const GENERIC = /^(krém|vrstv|náplň|náplne|náplni|plnk|plnok|základ|podklad|hmot|cest|zmes|polev|pen[uaoy]?$|kúpe|karamel|sneh|korpus|drobenk|sirup)/i;
 const PART = /(polovic|polovičk|tretin|štvrtin|časť|časti|zvyš|zvyšok|trochu|kúsok|po lyžiciach|po častiach|lyžicu|lyžičku|hrsť)[^\s,]*\s+([^\s,]+\s+)?$/i;
@@ -212,6 +212,8 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         if (/(^|\s)(okrem|bez|namiesto|miesto)\s+([^\s,]+\s+)?$/i.test(before)) continue;
         // „Formu vymažte maslom a vysypte múkou“: na vymastenie formy, nie surovina do cesta.
         if (/(vymaž|vymaz|vymast|vytri|vytret|vysyp)\S*\s+([^\s,]+\s+)?$/i.test(before)) continue;
+        // „do maslom vymazanej formy“: tuk na formu je aj za slovom.
+        if (/^\s+(vymaz|vymaž|vymast|vytret)/i.test(text.slice(start + word.length))) continue;
         // „prebytočnej vody“: voda, ktorá z cesta či tvarohu odchádza, nie surovina.
         if (/prebyto\S*\s+$/i.test(before)) continue;
         // Počet slovom („tri banány“, „dve vajcia“) je tiež množstvo zo zdroja.
@@ -226,8 +228,11 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         }
         let score = sg && ing.group === sg ? 2 : 0;
         const adj = words(ing).filter((w) => ADJ.test(w)).map(stem);
-        if (adj.some((a) => new RegExp(`(^|[^${LETTER}])${esc(a)}`, "i").test(text.slice(Math.max(0, start - 30), start + word.length + 20)))) score += 3;
-        hits.push({ ing, start, end, score, part: PART.test(before) || later.has(ing) || partial.has(ing), adj: isAdj });
+        if (adj.some((a) => new RegExp(`(^|[^${LETTER}])${esc(a)}`, "i").test(text.slice(Math.max(0, start - 30), start + word.length)))) score += 3;
+        // Vajcia po skoršom „žĺtku“/„bielku“: časť vajec už bola použitá („potrieme rozšľahaným vajíčkom“).
+        const eggsUsed = ing.food === "vajce" && !scaled.some((o) => o.food === "zltok" || o.food === "bielok" || (o !== ing && o.food === "vajce")) &&
+          steps.slice(0, si).some((p) => /(^|[^\p{L}])(žĺtk|žĺtok|bielk|bielok)/iu.test(p.text));
+        hits.push({ ing, start, end, score, part: PART.test(before) || later.has(ing) || partial.has(ing) || eggsUsed, adj: isAdj });
         break;
       }
     }
@@ -248,6 +253,8 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
     if (st.ingGroup) {
       for (const m of text.matchAll(ALL)) {
         if (/teplot|odváž|odmer|spoj/i.test(text.slice(m.index!, m.index! + m[0].length + 40))) continue;
+        // „všetky suché ingrediencie“: len časť surovín skupiny, nie všetky
+        if (/^(such|teku|sypk)/i.test(m[1] ?? "")) continue;
         const but = text.slice(m.index!).match(/okrem ([^.;:)]+)/i)?.[1] ?? "";
         for (const o of scaled) {
           const pat = nounPattern(o);

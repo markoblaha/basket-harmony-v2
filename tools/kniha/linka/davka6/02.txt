@@ -1,0 +1,326 @@
+=== tvarohove_buchty
+nazov: Buchty s tvarohom a hrozienkami
+pod: kysnute
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=2 h 55 min
+zdroj: https://kuchynalidla.sk/recepty/buchty-s-tvarohom-a-hrozienkami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Cesto
+1 kocka droždia | droždie | drozdie | 1 | ks | Cesto
+225 ml teplého mlieka | mlieko polotučné | mlieko | 225 | ml | Cesto
+380 g polohrubej múky | polohrubá múka | muka_polohruba | 380 | g | Cesto
+40 g kryštálového cukru | cukor | cukor | 40 | g | Cesto
+1 vajce | vajcia | vajce | 1 | ks | Cesto
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Cesto
+40 g masla | maslo | maslo | 40 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+## Náplň
+400 g hrudkovitého tvarohu | tvaroh | tvaroh | 400 | g | Náplň
+60 g práškového cukru | práškový cukor | cukor_mly | 60 | g | Náplň
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Náplň
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Náplň
+100 g hrozienok | hrozienka | hrozienka | 100 | g | Náplň
+80 ml tuzemáku | rum | rum | 80 | ml | Náplň
+## Ešte budeme potrebovať
+30 g roztopeného masla | maslo | maslo | 30 | g | Ešte budeme potrebovať
+30 g medu | med | med | 30 | g | Ešte budeme potrebovať
+30 g práškového cukru | práškový cukor | cukor_mly | 30 | g | Ešte budeme potrebovať
+[postup]
+### Cesto
+[Cesto] Ako prvé pripravíme kvások. Rozmiešame čerstvé droždie, teplé mlieko, lyžicu múky, lyžicu cukru a necháme na teplom mieste vykvasiť cca 10 minút. V kuchynskom robote s nadstavcom hák zmiešame múku, vajce, žĺtok a kvások. Po približne 5 minútach pridáme maslo, cukor, štipku soli a miesime ďalších 5 minút. Hotové cesto rukami premiesime na doske a našponujeme. Cesto vložíme do misy, prikryjeme utierkou, odložíme na teple miesto a necháme kysnúť približne 60 minút.
+### Náplň
+[Náplň] V miske zmiešame tvaroh, práškový cukor, žĺtok, kôru z citróna a poriadne premiešame. Následne pridáme hrozienka namočené v tuzemáku. Vykysnuté cesto vyvaľkáme na pomúčenej doske, rozdelíme na 12 rovnakých častí, do stredu každej pridáme náplň, zabalíme a vytvarujeme buchty. Pripravené buchty poukladáme do maslom vymazanej formy, necháme ďalších 30 minút podkysnúť na teplom mieste. Následne pečieme v rúre vyhriatej na 175 °C cca 25 – 30 minút. Po upečení potrieme zmesou masla a medu. Po vychladnutí posypeme práškovým cukrom a podávame.
+
+=== marhulove_buchty
+nazov: Kysnuté buchty plnené marhuľami
+pod: kysnute
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=3 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kysnute-buchty-plnene-marhulami | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Kvások
+225 ml mlieka | mlieko polotučné | mlieko | 225 | ml | Kvások
+10 g hladkej múky | hladká múka | muka | 10 | g | Kvások
+10 g kryštálového cukru | cukor | cukor | 10 | g | Kvások
+42 g čerstvého droždia | droždie | drozdie | 42 | g | Kvások
+## Cesto
+390 g hladkej múky + na posypanie | hladká múka | muka | 390 | g | Cesto
+3 žĺtky | vaječný žĺtok | zltok | 3 | ks | Cesto
+30 g kryštálového cukru | cukor | cukor | 30 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Cesto
+40 g masla | maslo | maslo | 40 | g | Cesto
+## Náplň
+14 marhúľ | marhule | marhule | 14 | ks | Náplň
+## Na potieranie
+30 ml tuzemáku | tuzemák | rum | 30 | ml | Na potieranie
+30 g masla | maslo | maslo | 30 | g | Na potieranie
+## Na posypanie
+30 g práškového cukru | práškový cukor | cukor_mly | 30 | g | Na posypanie
+[postup]
+### Kvások
+[Kvások] Z teplého mlieka, 1 lyžice múky, 1 lyžice cukru a droždia pripravíme kvások, ktorý necháme 10 minút aktivovať.
+### Cesto
+[Cesto] Do kvásku pridáme múku, žĺtky a cukor a ručne alebo v robote s nadstavcom hák miesime kompaktné cesto. Po približne 5 minútach miesenia do cesta zapracujeme soľ, kôru z citróna a maslo.
+[Cesto] Cesto počas miesenia podsýpame múkou, aby sa nelepilo. Ručne ho miesime približne 20 minút, v robote 10 minút.
+[Cesto] Cesto napneme, vložíme ho do misky, pomúčime, prikryjeme utierkou a na teplom miesto ho necháme kysnúť približne 60 minút.
+Kým cesto kysne, pripravíme marhule.
+Marhule umyjeme a odkôstkujeme.
+Na pomúčenej doske cesto rozvaľkáme na plát hrubý približne 0,5 cm a nožom ho nakrájame na približne 12 štvorcov.
+Do stredu každého štvorca vložíme marhuľu a vytvarujeme guľôčku. Buchty ukladáme do maslom vymazanej bábovkovej formy. Necháme ich podkysnúť ešte 20 minút a pečieme ich v rúre vyhriatej na 180 °C približne 20 – 30 minút.
+[Na potieranie] Necháme ich mierne vychladnúť a vlažné ich potrieme zmesou masla a tuzemáku.
+[Na posypanie] Podľa chuti ich na záver posypeme práškovým cukrom.
+
+=== trhane_buchty
+nazov: Trhané buchty
+pod: kysnute
+vytazok: 9 porcí | porcie: 9 | scale: piece
+stranka: cas=120 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/trhane-buchty | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+500 g hladká múka | hladká múka | muka | 500 | g | Na cesto
+1 balíček Droždie Dr. Oetker | droždie | drozdie | 1 | pack | Na cesto
+0,5 KL soľ | soľ | sol | 0.5 | lyzicka | Na cesto
+1 KL škorica mletá | škorica mletá | skorica | 1 | lyzicka | Na cesto
+50 g trstinový cukor | cukor | cukor | 50 | g | Na cesto
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Na cesto
+250 ml mlieko vlažné | mlieko polotučné | mlieko | 250 | ml | Na cesto
+50 g maslo mäkké | maslo | maslo | 50 | g | Na cesto
+2 ks vajce | vajcia | vajce | 2 | ks | Na cesto
+1 balíček Čokoládové kúsky Dr. Oetker | čokoládové kúsky | cokolada_horka | 1 | pack | Na cesto
+## Na potretie
+30 ml mlieko plnotučné | mlieko polotučné | mlieko | 30 | ml | Na potretie
+40 g práškový cukor | práškový cukor | cukor_mly | 40 | g | Na potretie
+[postup]
+### Príprava cesta
+Na prípravu cesta zmiešame v mise múku s droždím, soľou, škoricou, cukrom, vanilkovým cukrom a kôrou. Pridáme mlieko, maslo a vajcia a ručne vypracujeme dohladka. Nakoniec vmiešame čokoládové kúsky. Cesto zaprášime múkou, prikryjeme utierkou a necháme asi 50 minút na teplom mieste kysnúť.
+### Tvarovanie a pečenie cesta
+Vykysnuté cesto rozvaľkáme na pomúčenej pracovnej ploche na plát (asi 30 × 40 cm) a nakrájame na 9 rovnakých častí. Z každej časti vypracujeme guľu a dáme ich do vymastenej formy. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 30 minút. Elektrická rúra: 200 °C, teplovzdušná rúra: 180 °C.
+### Potieranie sirupom a stuhnutie
+V kastróliku zahrievame mlieko s cukrom za stáleho miešania, dokiaľ nezíska sirupový nádych. Povrch buchiet potrieme pomocou štetca alebo pierka a necháme zatuhnúť.
+TIP: Buchty chutia najlepšie ešte teplé, rozpolené a natreté maslom.
+
+=== kakaova_babovka
+nazov: Kakaová bábovka
+pod: kolace_rezy
+vytazok: 16 porcií | porcie: 16 | scale: piece
+stranka: cas=80 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/kakaova-babovka | Dr. Oetker | Dr. Oetker | 4.2 | 6
+jazyk: sk
+[suroviny]
+## Na cesto
+5 ks žltok | vaječný žĺtok | zltok | 5 | ks | Na cesto
+200 g práškový cukor | práškový cukor | cukor_mly | 200 | g | Na cesto
+1 balíček Trstinový cukor s rumovou arómou Dr. Oetker | trstinový cukor s rumovou arómou | cukor | 1 | pack | Na cesto
+2 PL voda | voda | voda | 2 | lyzica | Na cesto
+150 ml olej | olej | olej | 150 | ml | Na cesto
+5 ks bielok | vaječný bielok | bielok | 5 | ks | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+300 g polohrubá múka | polohrubá múka | muka_polohruba | 300 | g | Na cesto
+2 zarovnaných PL Holandské kakao Dr. Oetker preosiate | kakao | kakao | 2 | lyzica | Na cesto
+1 balíček Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 1 | pack | Na cesto
+[postup]
+### Príprava a pečenie bábovky
+Na prípravu cesta v mise vyšľaháme žĺtky s cukrom, trstinovým cukrom, vodou a olejom elektrickým ručným šľahačom na najvyššom stupni do peny. Z bielkov a soli vyšľaháme tuhý sneh a zľahka vmiešame do žĺtkovej peny. Pridáme múku zmiešanú s kakaom a kypriacim práškom a zľahka ručne vymiešame dohladka. Cesto nanesieme do vymastenej formy, vložíme do predhriatej rúry a pečieme. Doba pečenia: 50 minút. Elektrická rúra: 170 °C, teplovzdušná rúra: 150 °C.
+Bábovku necháme asi 10 minút vo forme ochladnúť. Potom ju opatrne vyklopíme.
+TIP: Povrch bábovky môžeme pocukrovať alebo poliať polevou Dr. Oetker.
+
+=== makova_babovka
+nazov: Jemná maková bábovka
+pod: kolace_rezy
+vytazok: asi 16 porcií | porcie: 16 | scale: piece
+stranka: cas=90 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/jemna-makova-babovka | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+250 g maslo zmäknuté | maslo | maslo | 250 | g | Na cesto
+70 g práškový cukor | práškový cukor | cukor_mly | 70 | g | Na cesto
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+6 ks žltok | vaječný žĺtok | zltok | 6 | ks | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+6 ks bielok | vaječný bielok | bielok | 6 | ks | Na cesto
+60 g cukor | cukor | cukor | 60 | g | Na cesto
+300 g 100 % Mak mletý Dr. Oetker | mak | mak | 300 | g | Na cesto
+100 g orechy lieskové pražený nastrúhaný | lieskové oriešky | lieskove_oriesky | 100 | g | Na cesto
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise vyšľaháme maslo s cukrom, vanilínovým cukrom, žĺtkami a soľou šľahačom do peny. Pridáme vyšľahaný tuhý sneh z bielkov a cukru a mak zmiešaný s orechami a vymiešame dohladka. Cesto nanesieme do vymastenej a múkou vysypanej formy a uhladíme. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 60 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Bábovku necháme asi 10 minút vo forme ochladnúť. Potom ju opatrne vyklopíme.
+### Dokončenie
+Pred podávaním môžeme bábovku pocukrovať alebo poliať Polevou Dr. Oetker.
+TIP: Pred podávaním môžeme bábovku poliať Polevou Dr. Oetker.
+
+=== tvarohovo_citronova_babovka
+nazov: Tvarohovo-citrónová bábovka
+pod: kolace_rezy
+vytazok: asi 16 porcií | porcie: 16 | scale: piece
+stranka: cas=50 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/tvarohovo-citronova-babovka | Dr. Oetker | Dr. Oetker | 5.0 | 6
+jazyk: sk
+[suroviny]
+## Na cesto
+4 ks žltok | vaječný žĺtok | zltok | 4 | ks | Na cesto
+250 g cukor | cukor | cukor | 250 | g | Na cesto
+250 g maslo zmäknuté | maslo | maslo | 250 | g | Na cesto
+2 balíčky Trstinový cukor citrónový Dr. Oetker | citrónový trstinový cukor | cukor | 2 | pack | Na cesto
+4 ks bielok | vaječný bielok | bielok | 4 | ks | Na cesto
+250 g polohrubá múka | polohrubá múka | muka_polohruba | 250 | g | Na cesto
+1 balíček Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 1 | pack | Na cesto
+250 g tvaroh polotučný | tvaroh | tvaroh | 250 | g | Na cesto
+[postup]
+### Príprava a pečenie bábovky
+Na prípravu cesta v mise vyšľaháme žĺtky s cukrom, maslom a trstinovým cukrom elektrickým ručným šľahačom na najvyššom stupni do peny. Z bielkov vyšľaháme tuhý sneh a zľahka vmiešame do žĺtkovej peny. Pridáme múku zmiešanú s kypriacim práškom, tvaroh a zľahka vymiešame dohladka. Cesto nanesieme do vymastenej formy. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 50 minút. Elektrická rúra: 170 °C, teplovzdušná rúra: 150 °C.
+Bábovku necháme asi 10 minút vo forme ochladnúť. Potom ju opatrne vyklopíme.
+
+=== kysnuta_babovka
+nazov: Kysnutá bábovka
+pod: kysnute
+vytazok: asi 12 porcií | porcie: 12 | scale: piece
+stranka: cas=30 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/kysnuta-babovka | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+450 g hladká múka | hladká múka | muka | 450 | g | Na cesto
+1 balíček Droždie Dr. Oetker sušené | droždie | drozdie | 1 | pack | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+50 g práškový cukor | práškový cukor | cukor_mly | 50 | g | Na cesto
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+30 g maslo rozpustené | maslo | maslo | 30 | g | Na cesto
+250 ml mlieko vlažné | mlieko polotučné | mlieko | 250 | ml | Na cesto
+## Na náplň
+200 g slivkový lekvár | džem / lekvár | dzem | 200 | g | Na náplň
+50 g hrozienka namočené v rume | hrozienka | hrozienka | 50 | g | Na náplň
+škorica | škorica mletá | skorica | 0 |  | Na náplň
+## Na potretie
+med | med | med | 0 |  | Na potretie
+[postup]
+### Príprava cesta
+Do misy preosejeme múku a pridáme droždie, soľ, múčkový cukor, vanilínový cukor, kôru, vajce, rozpustené maslo a vlažné mlieko. Všetko dôkladne premiešame a prepracujeme do hladkého cesta tak, aby sa nelepilo na steny nádoby (ak je cesto príliš tuhé, pridáme trošku vlažného mlieka). Posypeme múkou a prikryté necháme na teplom mieste vykysnúť podľa potreby 60-90 minút.
+### Príprava náplne
+Slivkový lekvár, hrozienka s rumom a škoricou premiešame tak, aby sa dala náplň roztierať (ak je lekvár príliš hustý, pridáme 1-2 PL vody).
+### Vyvaľkanie cesta
+Cesto po vykysnutí ešte raz premiešame a položíme na pomúkovaný kuchynský vál: vyvaľkáme z neho 1,5 cm silný obdĺžníkový plát (cca 30 x 40 cm).
+### Príprava venca
+Náplň natrieme na cesto tak, aby nám po obvode zostal malý okraj cesta. Obdĺžník zrolujeme a spojíme tak, aby vznikol veniec. Veniec vložíme do predom vymazanej a vysypanej bábovkovej formy.
+### Pečenie
+Ponecháme ju ešte 1/2 hodiny na teplom mieste a potom dáme piecť do spodnej polovice predohriatej rúry. Doba pečenia: asi 40 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Po upečení vyklopíme bábovku z formy a ešte teplú ju potrieme medom.
+
+=== farska_babovka
+nazov: Farská bábovka
+pod: kolace_rezy
+vytazok: asi 16 porcií | porcie: 16 | scale: piece
+stranka: cas=90 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/farska-babovka | Dr. Oetker | Dr. Oetker | 5.0 | 2
+jazyk: sk
+[suroviny]
+## Na cesto
+5 ks žltok | vaječný žĺtok | zltok | 5 | ks | Na cesto
+250 g práškový cukor | práškový cukor | cukor_mly | 250 | g | Na cesto
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Na cesto
+100 ml olej | olej | olej | 100 | ml | Na cesto
+100 ml voda vlažná | voda | voda | 100 | ml | Na cesto
+250 g polohrubá múka | polohrubá múka | muka_polohruba | 250 | g | Na cesto
+polovica balíčka Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 0.5 | pack | Na cesto
+5 ks bielok | vaječný bielok | bielok | 5 | ks | Na cesto
+## Na náplň
+šťava z ½ citróna | citrónová šťava | citron | 0.5 | ks | Na náplň
+70 g orechy vlašské mleté | vlašské orechy | orechy | 70 | g | Na náplň
+1 PL Holandské kakao Dr. Oetker | kakao | kakao | 1 | lyzica | Na náplň
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise vyšľaháme žĺtky s cukrom, vanilkovým cukrom a kôrou šľahačom do peny.  Pridáme olej, vodu a múku zmiešanú s kypriacim práškom striedavo s dotuha vyšľahanými bielkami a vymiešame dohladka.
+### Rozdelenie cesta
+Cesto rozdelíme na 3 rovnaké diely. Do jedného vmiešame citrónovú šťavu, do druhého orechy a do tretieho kakao. Cesto postupne nanesieme do vymastenej a múkou vysypanej formy. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 60 minút. Elektrická rúra: 160 °C, teplovzdušná rúra: 140 °C.
+Bábovku necháme asi 10 minút vo forme ochladnúť. Potom ju opatrne vyklopíme.
+### Ozdobenie bábovky
+Pred podávaním bábovku pocukrujeme.
+TIP: Bábovku môžete poliať akoukoľvek polevou Dr. Oetker.
+
+=== citronova_babovka
+nazov: Citrónová bábovka s jahodovou polevou
+pod: kolace_rezy
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/citronova-babovka-s-jahodovou-polevou | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+## Bábovka
+4 vajcia | vajcia | vajce | 4 | ks | Bábovka
+190 g práškového cukru | práškový cukor | cukor_mly | 190 | g | Bábovka
+100 ml repkového oleja | olej | olej | 100 | ml | Bábovka
+45 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 45 | ml | Bábovka
+45 ml plnotučného mlieka | mlieko polotučné | mlieko | 45 | ml | Bábovka
+šťava z ½ citróna | citrónová šťava | citron | 0.5 | ks | Bábovka
+290 g polohrubej múky | polohrubá múka | muka_polohruba | 290 | g | Bábovka
+1,5 lyžice kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1.5 | lyzica | Bábovka
+2 lyžice vanilínového cukru | vanilínový cukor | cukor_vanil | 2 | lyzica | Bábovka
+olej v spreji | olej | olej | 0 |  | Bábovka
+## Jahodová poleva
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Jahodová poleva
+šťava z ½ citróna | citrónová šťava | citron | 0.5 | ks | Jahodová poleva
+2 lyžice jahodového džemu | džem / lekvár | dzem | 2 | lyzica | Jahodová poleva
+## Posýpka
+jahody sušené mrazom | jahody sušené mrazom | jahody | 0 |  | Posýpka
+[postup]
+### Bábovka
+[Bábovka] Žĺtky vymiešame s práškovým cukrom do peny. Prilejeme olej, smotanu, mlieko, citrónovú šťavu a opäť premiešame. Následne zapracujeme múku, kypriaci prášok a vanilínový cukor.
+[Bábovka] Bielky vyšľaháme do pevného snehu, ktorý stierkou zľahka vmiešame do cesta.
+[Bábovka] Formu vymažeme olejom, naplníme cestom a vložíme do rúry vyhriatej na 180 °C. Pečieme asi 30 minút.
+### Jahodová poleva
+[Jahodová poleva] Všetky suroviny zmiešame.
+### Servírovanie
+Upečenú citrónovú bábovku polejeme polevou a posypeme rozdrvenými jahodami sušenými mrazom.
+TIP: Môžeme podávať aj s kopčekom šľahačky.
+
+=== jablkova_babovka
+nazov: Jablková bábovka
+pod: kolace_rezy
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/jablkova-babovka | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Bábovka
+450 g nastrúhaného jablka (cca 4 kusy) | jablko | jablko | 450 | g | Bábovka
+šťava z 1 citróna | citrónová šťava | citron | 1 | ks | Bábovka
+330 g polohrubej múky | polohrubá múka | muka_polohruba | 330 | g | Bábovka
+160 g trstinového cukru | cukor | cukor | 160 | g | Bábovka
+1 lyžička sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzicka | Bábovka
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka | Bábovka
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Bábovka
+150 ml slnečnicového oleja | olej | olej | 150 | ml | Bábovka
+150 g kyslej smotany | kyslá smotana | kysla_smotana | 150 | g | Bábovka
+3 vajcia | vajcia | vajce | 3 | ks | Bábovka
+140 g vlašských orechov | vlašské orechy | orechy | 140 | g | Bábovka
+## Na vymazanie a vysypanie
+20 g masla | maslo | maslo | 20 | g | Na vymazanie a vysypanie
+30 g polohrubej múky | polohrubá múka | muka_polohruba | 30 | g | Na vymazanie a vysypanie
+## Poleva
+200 g nátierky z čerstvého syra | čerstvý syr (nátierka) | kremovy_syr | 200 | g | Poleva
+50 g zmäknutého masla | maslo | maslo | 50 | g | Poleva
+80 g práškového cukru | práškový cukor | cukor_mly | 80 | g | Poleva
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Poleva
+## Ozdoba
+30 g mrazom sušeného manga | mrazom sušené mango | mango | 30 | g | Ozdoba
+[postup]
+### Bábovka
+[Bábovka] Ošúpané jablká nastrúhame nahrubo a zajeme citrónovou šťavou, aby nezhnedli.
+[Bábovka] V druhej miske zmiešame sypké prísady. Metličkou premiešame, aby sa suroviny nakyprili. Potom primiešame tekuté ingrediencie. Na záver polovicu orechov nasekáme nahrubo a polovicu najemno a spolu s jablkami ich pridáme do cesta.
+[Bábovka] Formu vymažeme maslom, vysypeme múkou a naplníme cestom. Pečieme v rúre vyhriatej na 170 °C približne 1 hodinu.
+[Bábovka] Upečenú vychladnutú bábovku vyklopíme z formy.
+### Poleva
+[Poleva] Všetky suroviny spolu zmiešame a pripravenou polevou potrieme bábovku.
+[Poleva] Dozdobíme rozmrveným mrazom sušeným mangom.
