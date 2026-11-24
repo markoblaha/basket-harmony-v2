@@ -1,0 +1,504 @@
+=== bratislavske_makove_rozteky
+nazov: Bratislavské makové rožteky
+pod: cukrovie
+vytazok: asi 8 ks | porcie: 8 | scale: piece
+stranka: cas=55 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/bratislavske-makove-rozteky | Dr. Oetker | Dr. Oetker | 5.0 | 1
+jazyk: sk
+[suroviny]
+## Na cesto
+160 g hladká múka | hladká múka | muka | 160 | g | Na cesto
+1 KL Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 1 | lyzicka | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+120 g maslo zmäknuté | maslo | maslo | 120 | g | Na cesto
+2 ks žltok | vaječný žĺtok | zltok | 2 | ks | Na cesto
+3 PL mlieko | mlieko polotučné | mlieko | 3 | lyzica | Na cesto
+## Na náplň
+1 balíček Maková náplň Dr. Oetker | mak | mak | 1 | pack | Na náplň
+50 ml voda alebo mlieko | mlieko polotučné | mlieko | 50 | ml | Na náplň
+## Na potretie a posypanie
+1 ks vajce | vajcia | vajce | 1 | ks | Na potretie a posypanie
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na potretie a posypanie
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s kypriacim práškom a soľou. Pridáme maslo, žĺtky a mlieko a ručne vypracujeme na hladké cesto.
+### Rozkrajovanie
+Z cesta vyvaľkáme okrúhly plát s Ø 30 cm, ktorý rozdelíme na 8 rovnakých trojuholníčkov. Na širšiu stranu nanesieme makovú náplň rozmiešanú s vodou alebo mliekom a zavinieme tak, aby bol rožtek uprostred.
+### Dokončenie
+Rožteky poukladáme na plech vyložený papierom na pečenie. Potrieme pomocou štetca alebo pierka rozšľahaným vajcom a posypeme vanilínovým cukrom. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 30 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Rožteky necháme vychladnúť.
+
+=== linecke_snehovy_vencek
+nazov: Linecké kolieska so snehovým venčekom
+pod: cukrovie
+vytazok: 35 ks | porcie: 35 | scale: piece
+stranka: cas=120 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/linecke-kolieska-so-snehovym-vencekom | Dr. Oetker | Dr. Oetker | 5.0 | 3
+jazyk: sk
+[suroviny]
+## Na cesto
+400 g hladká múka | hladká múka | muka | 400 | g | Na cesto
+100 g práškový cukor | práškový cukor | cukor_mly | 100 | g | Na cesto
+200 g maslo zmäknuté alebo margarín | maslo | maslo | 200 | g | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+## Na bezé
+4 ks bielok | vaječný bielok | bielok | 4 | ks | Na bezé
+320 g cukor | cukor | cukor | 320 | g | Na bezé
+1 polievková lyžica citrónová šťava | citrón | citron | 1 | lyzica | Na bezé
+## Na ozdobenie
+340 g kompót ananásový (hmotnosť po odkvapkaní) | ananásový kompót | ovocie | 340 | g | Na ozdobenie
+1 balíček Tortové želé číre Dr. Oetker | tortové želé | tortove_zele | 1 | pack | Na ozdobenie
+250 ml šťava z kompótu (prípadne doplnená vodou) | šťava z kompótu | ovocie | 250 | ml | Na ozdobenie
+1 zarovnaná PL cukor | cukor | cukor | 1 | lyzica | Na ozdobenie
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Na ozdobenie
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s cukrom. Pridáme maslo alebo margarín, vajcia a ručne vypracujeme dohladka. Cesto na pomúčenej pracovnej ploche vyvaľkáme pomocou váľka na plát s hrúbkou asi 5 mm. Formičkou povykrajujeme kolieska a poukladáme ich na plech vyložený papierom na pečenie. Vložíme do predhriatej rúry a pečieme. Doba pečenia: 12 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Kolieska necháme vychladnúť.
+### Príprava bezé
+Na prípravu bezé v mise vyšľaháme z bielkov, cukru a citrónovej šťavy elektrickým ručným šľahačom na najvyššom stupni tuhý sneh. Snehom naplníme cukrárske vrecko a na plechu vyloženom papierom na pečenie tvarujeme venčeky vo veľkosti koliesok. Vložíme do predhriatej rúry a sušíme. Doba sušenia: 60 minút. Elektrická rúra: 90 °C, teplovzdušná rúra: 70 °C.
+### Doba sušenia: 60 minút
+Venčeky necháme vychladnúť.
+### Ozdobenie koliesok
+Na ozdobenie necháme kompót na sitku odkvapkať a šťavu zachytíme. Tortové želé pripravíme so šťavou a cukrom podľa návodu na obale a ku koncu varenia pridáme kôru. Na kolieska poukladáme venčeky, do stredu vložíme ananás, na ktorý pomocou lyžice nanesieme želé a necháme stuhnúť.
+TIP: Kolieska môžeme zlepiť krémom, ktorý pripravíme zo Zlatého klasu Dr.Oetker. Na jednoduchšie vytvorenie veľkosti venčekov použijeme papier na pečenie z pečenia koliesok, na ktorom nám zostali obrysy.
+
+=== linecke_smotanove_kolieska
+nazov: Linecké vanilkovo-smetanové kolieska
+pod: cukrovie
+vytazok: asi 50 ks | porcie: 50 | scale: piece
+stranka: cas=70 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/linecke-vanilkovo-smetanove-kolieska | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+600 g hladká múka | hladká múka | muka | 600 | g | Na cesto
+200 g práškový cukor | práškový cukor | cukor_mly | 200 | g | Na cesto
+400 g maslo zmäknuté | maslo | maslo | 400 | g | Na cesto
+2 ks žltok | vaječný žĺtok | zltok | 2 | ks | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+## Na krém
+2 balíčky Premium Puding Pravá Vanilka smotanová Dr. Oetker | vanilkový pudingový prášok | puding | 2 | pack | Na krém
+600 ml mlieko plnotučné | mlieko polotučné | mlieko | 600 | ml | Na krém
+4 zarovnané PL cukor | cukor | cukor | 4 | lyzica | Na krém
+250 g maslo zmäknuté | maslo | maslo | 250 | g | Na krém
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s cukrom. Pridáme maslo, žĺtky a vajce a ručne vypracujeme hladké cesto. Cesto zabalíme do potravinárskej fólie a uložíme asi na hodinu do chladničky.
+### Príprava krému
+Na prípravu krému uvaríme Premium Puding s mliekom a cukrom podľa návodu na obale, ale so 600 ml mlieka a 4 PL cukru. Odstavíme a za občasného premiešania necháme pri izbovej teplote úplne vychladnúť.
+### Spracovanie cesta a pečenie
+Na pomúčenej pracovnej ploche vyvaľkáme z cesta plát o hrúbke asi 0,5 cm a pomocou vykrajovačky vykrojíme kolieska. Do 25 koliesok vykrojíme menšou vykrajovačkou stred.  Kolieska prenesieme na plechy vyložené papierom na pečenie. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 10 minút. Elektrická rúra: 190 °C, teplovzdušná rúra: 170 °C.
+Kolieska necháme vychladnúť.
+### Dokončenie
+V mise vyšľaháme zmäknuté maslo elektrickým ručným šľahačom a postupne do neho zašľaháme vychladnutý puding. Krémom naplníme cukrárske vrecko a  nanesieme ho na celé kolieska. Priklopíme kolieskami s vykrojenými stredmi a uložíme do chladničky stuhnúť.
+
+=== makovo_medove_kocky
+nazov: Makovo-medové kocky
+pod: cukrovie
+vytazok: asi 15 ks | porcie: 15 | scale: piece
+stranka: cas=100 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/makovo-medove-kocky | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na medové pláty
+250 g hladká múka | hladká múka | muka | 250 | g | Na medové pláty
+1 zarovnaná KL Sóda bikarbóna Dr. Oetker | sóda bikarbóna | soda | 1 | lyzicka | Na medové pláty
+100 g práškový cukor | práškový cukor | cukor_mly | 100 | g | Na medové pláty
+1 ks vajce | vajcia | vajce | 1 | ks | Na medové pláty
+100 g maslo zmäknuté | maslo | maslo | 100 | g | Na medové pláty
+1 PL med tekutý | med | med | 1 | lyzica | Na medové pláty
+## Na makové cesto
+4 ks vajce | vajcia | vajce | 4 | ks | Na makové cesto
+100 g cukor | cukor | cukor | 100 | g | Na makové cesto
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na makové cesto
+40 g maslo zmäknuté | maslo | maslo | 40 | g | Na makové cesto
+2 PL mlieko | mlieko polotučné | mlieko | 2 | lyzica | Na makové cesto
+1 KL citrónová šťava | citrón | citron | 1 | lyzicka | Na makové cesto
+90 g polohrubá múka | polohrubá múka | muka_polohruba | 90 | g | Na makové cesto
+1 zarovnaná KL Sóda bikarbóna Dr. Oetker | sóda bikarbóna | soda | 1 | lyzicka | Na makové cesto
+1 KL Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | lyzicka | Na makové cesto
+80 g 100 % Mak mletý Dr. Oetker | mak | mak | 80 | g | Na makové cesto
+## Na krém
+500 ml mlieko polotučné | mlieko | mlieko | 500 | ml | Na krém
+1,5 balenia Zlatý klas Dr. Oetker (40 g) | Zlatý klas | skrob | 1.5 | pack | Na krém
+4 zarovnané PL práškový cukor | práškový cukor | cukor_mly | 4 | lyzica | Na krém
+170 g maslo zmäknuté | maslo | maslo | 170 | g | Na krém
+2 KL Vanilková pasta s mletým vanilkovým strukom Dr. Oetker | vanilková pasta | vanilka | 2 | lyzicka | Na krém
+1 KL rum | rum | rum | 1 | lyzicka | Na krém
+## Na potretie a pokvapkanie
+4 PL džem marhuľový | džem / lekvár | dzem | 4 | lyzica | Na potretie a pokvapkanie
+3 PL rum | rum | rum | 3 | lyzica | Na potretie a pokvapkanie
+3 PL citrónová šťava | citrón | citron | 3 | lyzica | Na potretie a pokvapkanie
+## Na polevu a posypanie
+2 balenia Poleva svetlá Dr. Oetker | svetlá poleva | cokolada_biela | 2 | pack | Na polevu a posypanie
+2 KL kokosový olej | kokosový olej | kokosovy_olej | 2 | lyzicka | Na polevu a posypanie
+1 KL maslo | maslo | maslo | 1 | lyzicka | Na polevu a posypanie
+mak celý | mak | mak | 0 |  | Na polevu a posypanie
+[postup]
+### Príprava medového cesta
+Na prípravu medového cesta v mise zmiešame múku so sódou a cukrom. Pridáme vajce, maslo a med a ručne vypracujeme na hladké cesto. Cesto zakryjeme a necháme asi 30 minút odpočívať.
+### Príprava makového cesta a pečenie
+Na prípravu makového cesta v mise vyšľaháme vajce s cukrom a vanilkovým cukrom elektrickým ručným šľahačom na najvyššom stupni do peny. Pridáme maslo, mlieko, šťavu, múku zmiešanú so sódou, kôrou a makom a vymiešame dohladka. Cesto nanesieme na plech vyložený papierom na pečenie a uhladíme. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 15 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Necháme vychladnúť.
+### Spracovanie medového cesta
+Medové cesto rozdelíme na polovicu. Každú polovicu vyvaľkáme na plát 20 x 30 cm. Pláty prenesieme na papiere na pečenie a na dnách plechu postupne upečieme pri rovnakej teplote 15 minút. Necháme vychladnúť.
+### Príprava krému
+Na prípravu krému uvaríme Zlatý klas z mlieka a cukru podľa návodu na obale. Odstavíme a za občasného zamiešania necháme úplne vychladnúť. V mise vyšľaháme maslo s vanilkovou pastou a rumom dohladka a postupne zašľahávame vychladnutý Zlatý klas.
+### Na potretie
+Na potretie zmiešame v miske džem s rumom a zahrejeme ho v mikrovlnke. Medový plát potrieme polovicou džemu a nanesieme polovicu krému a uhladíme. Zakryjeme makovým plátom, ktorý potrieme zvyšným džemom a nanesieme zvyšný krém a uhladíme. Zakryjeme druhým medovým plátom, povrch plátu pokvapkáme citrónovou šťavou a vložíme do chladničky stuhnúť. Potom koláč zaťažíme a necháme najlepšie cez noc v chladničke.
+### Dokončenie koláča
+Polevu rozpustíme podľa návodu na obale. Vmiešame do nej kokosový olej a maslo a dôkladne premiešame. Povrch koláča potrieme polevou a posypeme makom.
+
+=== nugatove_hviezdy
+nazov: Nugátové hviezdy
+pod: cukrovie
+vytazok: asi 25 ks | porcie: 25 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/nugatove-hviezdy | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+150 g špaldová múka hladká | špaldová múka | muka_spaldova | 150 | g | Na cesto
+polovica KL Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 0.5 | lyzicka | Na cesto
+30 g mandle mleté | mandle | mandle | 30 | g | Na cesto
+80 g práškový cukor | práškový cukor | cukor_mly | 80 | g | Na cesto
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+40 g maslo zmäknuté | maslo | maslo | 40 | g | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+40 g lieskovo-orieškový krém | lieskovo-orieškový krém | lieskove_oriesky | 40 | g | Na cesto
+## Na dokončenie a posypanie
+60 g lieskovo-orieškový krém | lieskovo-orieškový krém | lieskove_oriesky | 60 | g | Na dokončenie a posypanie
+2 PL práškový cukor | práškový cukor | cukor_mly | 2 | lyzica | Na dokončenie a posypanie
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s kypriacim práškom, mandľami, cukrom a vanilkovým cukrom. Pridáme maslo, vajce, krém z lieskových orieškov a ručne vypracujeme hladké cesto. Cesto zabalíme do potravinovej fólie a odložíme asi na 30 minút do chladničky.
+### Spracovanie a pečenie
+Na pomúčenej pracovnej ploche cesto pomocou váľka vyvaľkáme na plát hrubý asi 5 mm a pomocou formičiek na vykrajovanie vykrajujeme hviezdy. Poukladáme ich na plechy vyložené papierom na pečenie. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 10 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Hviezdy necháme vychladnúť.
+### Zlepenie hviezd
+Cukrárske vrecko naplníme krémom z lieskových orieškov a vždy k sebe zlepujeme hviezdy po troch rôznych veľkostiach. Na povrch natrieme trochu krému z lieskových orieškov a poprášime cukrom.
+
+=== orechove_kopky
+nazov: Orechové kôpky
+pod: cukrovie
+vytazok: asi 25 ks | porcie: 25 | scale: piece
+stranka: cas=65 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/orechove-kopky | Dr. Oetker | Dr. Oetker | 4.0 | 5
+jazyk: sk
+[suroviny]
+## Na cesto
+2 ks bielok | vaječný bielok | bielok | 2 | ks | Na cesto
+60 g brezový cukor | brezový cukor | cukor | 60 | g | Na cesto
+1 Vanilkový struk Bourbon Dr. Oetker | vanilkový extrakt | vanilka | 1 | ks | Na cesto
+100 g orechy lieskové mleté | lieskové oriešky | lieskove_oriesky | 100 | g | Na cesto
+20 g ovsené vločky mleté | ovsené vločky | ovsene_vlocky | 20 | g | Na cesto
+[postup]
+### Príprava a sušenie cesta
+Na prípravu cesta v mise vyšľaháme bielky elektrickým ručným šľahačom na najvyššom stupni dotuha a postupne pridávame cukor zmiešaný s dreňou zo struku. Nakoniec opatrne vmiešame orechy zmiešané s vločkami.  Pomocou 2 kávových lyžičiek tvoríme kôpky vo veľkosti vlašského orecha na plech vyložený papierom na pečenie. Vložíme do predhriatej rúry a sušíme. Doba sušenia: asi 45 minút. Elektrická rúra: 110 °C, teplovzdušná rúra: 90 °C.
+### Doba sušenia: asi 45 minút
+Pečivo necháme vychladnúť.
+
+=== orechove_musle
+nazov: Orechové mušle
+pod: cukrovie
+vytazok: asi 50 k | porcie: 50 | scale: piece
+stranka: cas=20 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/orechove-musle | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+250 g hladká múka (môžeme použiť aj špaldovú hladkú múku) | hladká múka | muka | 250 | g | Na cesto
+20 g práškový cukor | práškový cukor | cukor_mly | 20 | g | Na cesto
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Na cesto
+1 KL citrónová šťava | citrón | citron | 1 | lyzicka | Na cesto
+1 PL voda studená | voda | voda | 1 | lyzica | Na cesto
+200 g maslo zmäknuté | maslo | maslo | 200 | g | Na cesto
+## Na náplň
+100 g orechy vlašské mleté | vlašské orechy | orechy | 100 | g | Na náplň
+50 g práškový cukor | práškový cukor | cukor_mly | 50 | g | Na náplň
+1 ks vajce | vajcia | vajce | 1 | ks | Na náplň
+0,5 KL Aróma rumová Dr. Oetker | rum | rum | 0.5 | lyzicka | Na náplň
+## Na obalení
+práškový cukor | práškový cukor | cukor_mly | 0 |  | Na obalení
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na obalení
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s cukrom, vanilkovým cukrom a kôrou. Pridáme šťavu, vodu a maslo a ručne vypracujeme hladké cesto. Cesto zabalíme do potravinárskej fólie a odložíme asi na hodinu do chladničky.
+Cesto vyvaľkáme na pomúčenej pracovnej ploche na plát hrubý asi 2 – 3 mm. Z cesta formičkou povykrajujeme kolieska a poukladáme ich na plech vyložený papierom na pečenie.
+### Príprava náplne
+V mise vymiešame orechy s cukrom, vajcom a arómou vareškou dohladka. Do stredu koliesok lyžičkou nanesieme trochu náplne a koliesko prehneme a zľahka pritlačíme. Plech vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 10 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Po upečení necháme vychladnúť.
+### Pred podávaním
+Obalíme v práškovom cukre zmiešanom s vanilkovým cukrom.
+
+=== orechove_slimaky
+nazov: Orechové slimáky
+pod: cukrovie
+vytazok: asi 16 ks | porcie: 16 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/orechove-slimaky | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+300 g hladká múka | hladká múka | muka | 300 | g | Na cesto
+2 KL Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 2 | lyzicka | Na cesto
+100 g práškový cukor | práškový cukor | cukor_mly | 100 | g | Na cesto
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+120 g maslo zmäknuté | maslo | maslo | 120 | g | Na cesto
+3 PL smotana kyslá | kyslá smotana | kysla_smotana | 3 | lyzica | Na cesto
+120 ml mlieko | mlieko polotučné | mlieko | 120 | ml | Na cesto
+## Na náplň
+60 g maslo rozpustené vychladnuté | maslo | maslo | 60 | g | Na náplň
+100 g orechy vlašské alebo lieskové mleté | vlašské alebo lieskové orechy | orechy | 100 | g | Na náplň
+80 g trstinový cukor | cukor | cukor | 80 | g | Na náplň
+## Na glazúru
+45 g maslo | maslo | maslo | 45 | g | Na glazúru
+55 g trstinový cukor | cukor | cukor | 55 | g | Na glazúru
+50 ml mlieko | mlieko polotučné | mlieko | 50 | ml | Na glazúru
+85 g práškový cukor | práškový cukor | cukor_mly | 85 | g | Na glazúru
+1 balíček Poleva tmavá Dr. Oetker | horká čokoláda | cokolada_horka | 1 | pack | Na glazúru
+## Na posypanie
+100 g orechy vlašské alebo lieskové nasekané | vlašské alebo lieskové orechy | orechy | 100 | g | Na posypanie
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s kypriacim práškom, cukrom, vanilínovým cukrom a soľou. Pridáme maslo, smotanu a mlieko a ručne vypracujeme dohladka.
+### Pečenie
+Cesto na pomúčenej pracovnej ploche vyvaľkáme pomocou váľka na plát s rozmermi 30 × 40 cm. Potrieme pomocou štetca alebo pierka maslom a posypeme orechmi zmiešanými s cukrom. Zrolujeme a nakrájame na 16 kusov. Poukladáme ich na plechy vyložené papierom na pečenie. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 20 minút. Elektrická rúra: 200 °C, teplovzdušná rúra: 180 °C.
+Slimáky necháme vychladnúť.
+### Príprava glazúry
+Na prípravu glazúry v kastróliku rozpustíme maslo s trstinovým cukrom a mliekom a za stáleho miešania povaríme. Pridáme práškový cukor a povaríme do zhustnutia. Časť vlažných slimákov potrieme glazúrou a posypeme nasekanými orechmi. Zvyšné slimáky potrieme rozpustenou polevou podľa návodu na obale a posypeme orechmi. Glazúru a polevu necháme stuhnúť.
+
+=== orechove_trojhranky
+nazov: Orechové trojhranky
+pod: cukrovie
+vytazok: asi 48 ks | porcie: 48 | scale: piece
+stranka: cas=65 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/orechove-trojhranky | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+230 g hladká múka | hladká múka | muka | 230 | g | Na cesto
+1 KL Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 1 | lyzicka | Na cesto
+100 g práškový cukor | práškový cukor | cukor_mly | 100 | g | Na cesto
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+1 PL voda | voda | voda | 1 | lyzica | Na cesto
+100 g maslo zmäknuté | maslo | maslo | 100 | g | Na cesto
+## Na orechovú vrstvu
+150 g maslo | maslo | maslo | 150 | g | Na orechovú vrstvu
+150 g cukor | cukor | cukor | 150 | g | Na orechovú vrstvu
+2 balíčky Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 2 | pack | Na orechovú vrstvu
+3 PL voda | voda | voda | 3 | lyzica | Na orechovú vrstvu
+100 g orechy lieskové mleté | lieskové oriešky | lieskove_oriesky | 100 | g | Na orechovú vrstvu
+200 g orechy lieskové nasekané | lieskové oriešky | lieskove_oriesky | 200 | g | Na orechovú vrstvu
+## Na potretie
+3 PL džem marhuľový | džem / lekvár | dzem | 3 | lyzica | Na potretie
+## Na ozdobenie
+2 balíčky Poleva tmavá Dr. Oetker | horká čokoláda | cokolada_horka | 2 | pack | Na ozdobenie
+[postup]
+### Príprava cesta
+Na prípravu cesta zmiešame v mise múku s kypriacim práškom, cukrom a vanilkovým cukrom. Pridáme vajce, vodu a maslo a ručne vypracujeme dohladka. Cesto zabalíme do potravinárskej fólie a uložíme asi na 30 minút do chladničky.
+### Orechová náplň
+Na orechovú vrstvu rozpustíme v panvici maslo. Pridáme cukor, vanilkový cukor, vodu a orechy. Za stáleho miešania krátko opražíme. Odstavíme a necháme asi 10 minút vychladnúť.
+### Spracovanie cesta
+Cesto rozvaľkáme na pomúčenej pracovnej ploche na plát 30 × 40 cm a pomocou valčeka ho nanesieme na vymastený a múkou vysypaný plech.
+### Pečenie
+Povrch cesta potrieme džemom. Potom rovnomerne nanesieme orechovú vrstvu. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 25 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Korpus necháme vychladnúť. Potom ostrým nožom nakrájame na trojuholníky.
+### Dokončenie
+Polevu rozpustíme podľa návodu na obale a namáčame do nej rohy na dlhej strane. Trojhranky necháme stuhnúť.
+TIP: Niektoré trojhranky môžeme polevou len postriekať.
+
+=== orechove_obluciky
+nazov: Orechovo-vanilkové oblúčiky
+pod: cukrovie
+vytazok: asi 30 ks | porcie: 30 | scale: piece
+stranka: cas=60 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/orechovo-vanilkove-obluciky | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+280 g hladká múka | hladká múka | muka | 280 | g | Na cesto
+0,5 balenia Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 0.5 | pack | Na cesto
+100 g práškový cukor | práškový cukor | cukor_mly | 100 | g | Na cesto
+160 g maslo zmäknuté | maslo | maslo | 160 | g | Na cesto
+2 ks žltok | vaječný žĺtok | zltok | 2 | ks | Na cesto
+## Na potretie a posypanie
+2 ks bielok | vaječný bielok | bielok | 2 | ks | Na potretie a posypanie
+100 g orechy vlašské strúhané | vlašské orechy | orechy | 100 | g | Na potretie a posypanie
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na potretie a posypanie
+[postup]
+### Príprava cesta a pečenie
+Na prípravu cesta v mise zmiešame múku s kypriacim práškom a práškovým cukrom. Pridáme maslo a žĺtky a ručne vypracujeme na hladké cesto. Cesto odložíme asi na 30 minút do chladničky stuhnúť. Cesto na pomúčenej pracovnej doske vyvaľkáme pomocou váľka na plát hrubý asi 3 mm. Pomocou ostrôžky z cesta nakrájame pásiky s rozmermi 2,5 × 8 cm. Z bielkov vyšľaháme elektrickým ručným šľahačom tuhý sneh. Pásiky prenesieme na obrátený srnčí chrbát alebo plechovku (vnútri zaťažíme, aby sa nepreklopila), potrieme snehom a povrch posypeme orechami zmiešanými s vanilkovým cukrom. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 10 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Opatrne vyberieme z rúry a necháme vychladnúť.
+TIP: Ak nemáme formu na srnčí chrbát, môžeme použiť váľok alebo fľašu. Namiesto Vanilkového cukru môžeme použiť aj Škoricový cukor Dr. Oetker.
+
+=== pernicky_oetker
+nazov: Perníčky
+pod: cukrovie
+vytazok: asi 50 ks | porcie: 50 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/pernicky | Dr. Oetker | Dr. Oetker | 4.4 | 31
+jazyk: sk
+[suroviny]
+## Na cesto
+2 ks vajce | vajcia | vajce | 2 | ks | Na cesto
+140 g práškový cukor | práškový cukor | cukor_mly | 140 | g | Na cesto
+100 g maslo zmäknuté alebo margarín | maslo | maslo | 100 | g | Na cesto
+2 PL med tekutý | med | med | 2 | lyzica | Na cesto
+3 - 4 KL Perníkové korenie Dr. Oetker | perníkové korenie | pernikove_korenie | 3 | lyzicka | Na cesto
+400 g hladká múka | hladká múka | muka | 400 | g | Na cesto
+1 zarovnaná KL Sóda bikarbóna Dr. Oetker | sóda bikarbóna | soda | 1 | lyzicka | Na cesto
+## Na ozdobenie
+1 balenie Zdobiaca poleva biela Dr. Oetker | biela zdobiaca poleva | cokolada_biela | 1 | pack | Na ozdobenie
+1 balenie Zdobiaca poleva tmavá kakaová Dr. Oetker | tmavá zdobiaca poleva | cokolada_horka | 1 | pack | Na ozdobenie
+[postup]
+### Vypracovanie cesta
+Na prípravu cesta v mise vymiešame vajcia s práškovým cukrom a maslom alebo margarínom. Pridáme med a korenie a krátko zamiešame. Potom pridáme múku a sódu bikarbónu a ručne vypracujeme hladké cesto. Necháme asi 30 minút v chladničke odpočívať.
+### Vykrajovanie tvarov
+Na pomúčenej pracovnej ploche cesto vyvaľkáme na hrubší plát (asi 5 mm). Formičkami vykrajujeme rôzne tvary, ktoré ukladáme na plechy vyložené papierom na pečenie v dostatočnej vzdialenosti od seba. Vložíme do predhriatej rúry a pečieme. Doba pečenia: 8 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+### Dokončenie
+Perníčky necháme vychladnúť a ozdobíme podľa vlastnej fantázie.
+
+=== vytlacane_pernicky
+nazov: Vytláčané perníčky
+pod: cukrovie
+vytazok: asi 40 ks | porcie: 40 | scale: piece
+stranka: cas=55 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/vytlacane-pernicky | Dr. Oetker | Dr. Oetker | 3.0 | 2
+jazyk: sk
+[suroviny]
+## Na cesto
+300 g hladká múka | hladká múka | muka | 300 | g | Na cesto
+1 zarovnaná KL Sóda bikarbóna Dr. Oetker | sóda bikarbóna | soda | 1 | lyzicka | Na cesto
+100 g práškový cukor | práškový cukor | cukor_mly | 100 | g | Na cesto
+2 zarovnané PL Perníkové korenie Dr. Oetker | perníkové korenie | pernikove_korenie | 2 | lyzica | Na cesto
+1 PL Vanilková pasta s mletým vanilkovým strukom Dr. Oetker | vanilkový extrakt | vanilka | 1 | lyzica | Na cesto
+200 g med tekutý | med | med | 200 | g | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+70 g maslo zmäknuté | maslo | maslo | 70 | g | Na cesto
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku so sódou, cukrom a perníkovým korením. Pridáme pastu, med, vajce a maslo a ručne vypracujeme dohladka. Zabalíme do potravinárskej fólie a odložíme asi na 20 minút do chladničky.
+### Spracovanie a pečenie
+Na pomúčenej pracovnej ploche z cesta pomocou váľka vyvaľkáme plát hrubý asi 0,5 cm. Formičkou povykrajujeme kolieska a poukladáme ich na plech vyložený papierom na pečenie. Formičkou opatrne vytlačíme do perníčkov motívy. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 10 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Upečené perníčky necháme vychladnúť.
+
+=== rafaelo_gulocky
+nazov: Kokosové guľôčky à la Rafaelo
+pod: cukrovie
+vytazok: asi 70 - 80 k | porcie: 70 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/kokosove-gulocky-a-la-rafaelo | Dr. Oetker | Dr. Oetker | 5.0 | 16
+jazyk: sk
+[suroviny]
+## Na cesto
+4 ks vajce | vajcia | vajce | 4 | ks | Na cesto
+150 g cukor | cukor | cukor | 150 | g | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+150 g hladká múka | hladká múka | muka | 150 | g | Na cesto
+50 g Gustin Dr. Oetker | kukuričný / zemiakový škrob | skrob | 50 | g | Na cesto
+1 balíček Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 1 | pack | Na cesto
+## Na krém
+500 ml smotana na šľahanie (33%) vychladená | smotana na šľahanie | smotana_sladka | 500 | ml | Na krém
+2 balíčky Smeta-fix Dr. Oetker | stužovač šľahačky | stuzovac | 2 | pack | Na krém
+4 KL Vanilková pasta s mletým vanilkovým strukom Dr. Oetker | vanilkový extrakt | vanilka | 4 | lyzicka | Na krém
+250 g tvaroh nízkotučný | tvaroh | tvaroh | 250 | g | Na krém
+50 g práškový cukor | práškový cukor | cukor_mly | 50 | g | Na krém
+1,5 KL Aróma rumová Dr. Oetker | rum | rum | 1.5 | lyzicka | Na krém
+## Na obalenie
+150 g kokos strúhaný | strúhaný kokos | kokos | 150 | g | Na obalenie
+[postup]
+### Príprava cesta
+V mise šľaháme vajcia 1 minútu na najvyššom stupni do peny. Pridáme cukor zmiešaný so soľou a šľaháme 2 minúty na najvyššom stupni. Potom do zmesi na najnižšom stupni dohladka zašľaháme múku zmiešanú so škrobom a kypriacim práškom.
+Cesto nanesieme do tortovej formy vyloženej papierom na pečenie, vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 25 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Korpus necháme úplne vychladnúť.
+### Tvarovanie kokosových guľôčok
+Smotanu vyšľaháme so Smeta-fixom a vanilkovou pastou dotuha. Vychladnutý korpus rozdrobíme do misy, pridáme vyšľahanú smotanu, tvaroh, cukor a arómu a dobre premiešame.
+Z cesta robíme guľôčky s priemerom asi 2 cm, ktoré obalíme v kokose. Hotové guľôčky necháme v chladničke stuhnúť, ideálne cez noc.
+TIP: Domáce kokosové pečivo možno tiež pripraviť s 5 lyžicami amaretta, v takom prípade znížte množstvo smotany na šľahanie na 300 ml.
+TIP: Kokosové guľôčky sa obzvlášť ľahko tvarujú pomocou naberačky na zmrzlinu.
+TIP: Domáce kokosové guľôčky chutia obzvlášť dobre, ak ich necháte cez noc odležať v chladničke.
+TIP: Guľôčky à la Rafaelo vydržia v chladničke približne 1 týždeň.
+
+=== susienky_spekulatius
+nazov: Sušienky Spekulatius
+pod: cukrovie
+vytazok: asi 100 - 150 k | porcie: 100 | scale: piece
+stranka: cas=50 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/susienky-spekulatius | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+500 g hladká múka | hladká múka | muka | 500 | g | Na cesto
+2 KL Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 2 | lyzicka | Na cesto
+250 g cukor | cukor | cukor | 250 | g | Na cesto
+40 g Vanilínový cukor MAXI Dr. Oetker | vanilkový cukor | cukor_vanil | 40 | g | Na cesto
+10 g Perníkové korenie Dr. Oetker alebo korenie Spekulatius | perníkové korenie | pernikove_korenie | 10 | g | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+2 ks vajce | vajcia | vajce | 2 | ks | Na cesto
+250 g maslo zmäknuté alebo margarín | maslo | maslo | 250 | g | Na cesto
+100 g mandle mleté | mandle | mandle | 100 | g | Na cesto
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s kypriacim práškom. Pridáme cukor, vanilínový cukor, korenie, soľ, vajcia, tuk a mandle a všetko dôkladne premiesime ručne alebo mixérom s hákom na cesto tak, aby vzniklo hladké cesto. Cesto necháme asi 30 minút odpočívať v chladničke.
+Cesto vyvaľkáme na pomúčenej pracovnej ploche na tenký plát. Z cesta vykrajujeme jednotlivé tvary sušienok. Môžeme použiť aj pečiatku na sušienky na vytlačenie rôznych motívov. Sušienky prenesieme na plech vyložený papierom na pečenie, vložíme do rúry a pečieme. Doba pečenia: asi 10 - 15 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+### Dokončenie
+Sušienky necháme vychladnúť. V uzavretej nádobe môžeme sušienky skladovať 3 týždne.
+TIP: Pred pečením môžeme potrieť spodnú stranu cesta vodou a vtlačiť do nej plátky mandlí.
+TIP: Na pečenie môžeme tiež použiť formu na sušienky, do ktorej cesto vtlačíme, prebytočné cesto odrežeme a po vybratí pečieme na plechu vyloženom papierom na pečenie.
+
+=== anizove_susienky
+nazov: Anízové sušienky
+pod: cukrovie
+vytazok: asi 50 ks | porcie: 50 | scale: piece
+stranka: cas=50 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/anizove-susienky | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+2 ks vajce | vajcia | vajce | 2 | ks | Na cesto
+1 balíček Vanilkový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+80 g práškový cukor | práškový cukor | cukor_mly | 80 | g | Na cesto
+60 g hladká múka | hladká múka | muka | 60 | g | Na cesto
+## Na ozdobenie
+1 PL aníz sušený | aníz mletý | aniz | 1 | lyzica | Na ozdobenie
+[postup]
+### Príprava cesta
+Na prípravu cesta vyšľaháme šľahačom v mise vajcia s vanilkovým cukrom a cukrom do peny. Postupne primiešavame múku dohladka. Z cesta pomocou dvoch lyžičiek nanášame kôpky na vymastený a múkou vysypaný plech dostatočne ďaleko od seba.
+### Dozdobenie
+Povrch dozdobíme anízom a necháme ešte asi 20 minút odležať. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 8 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+### Dokončenie
+Horúce sušienky ihneď prehneme cez rukoväť varešky a necháme vychladnúť.
+TIP: Sušienky pečieme v menšom počte, aby sme ich stačili ohýbať. Vychladnuté sušienky by sa lámali.
+
+=== citronove_srdiecka
+nazov: Citrónové srdiečka
+pod: cukrovie
+vytazok: asi 40 ks | porcie: 40 | scale: piece
+stranka: cas=20 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/citronove-srdiecka | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+250 g hladká múka | hladká múka | muka | 250 | g | Na cesto
+2 zarovnané KL Kypriaci prášok do pečiva Dr. Oetker | kypriaci prášok | prasok | 2 | lyzicka | Na cesto
+125 g cukor | cukor | cukor | 125 | g | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+3 zarovnané PL citrónová kôra z 1 chemicky neošetreného citróna | citrónová kôra | citron_kora | 3 | lyzica | Na cesto
+125 g maslo zmäknuté alebo margarín | maslo | maslo | 125 | g | Na cesto
+## Na ozdobenie
+20 ml citrónová šťava | citrón | citron | 20 | ml | Na ozdobenie
+300 g práškový cukor | práškový cukor | cukor_mly | 300 | g | Na ozdobenie
+1 balenie Perličky strieborné Dr. Oetker | cukrové zdobenie | cukrove_zdobenie | 1 | pack | Na ozdobenie
+[postup]
+### Príprava cesta
+Na prípravu cesta zmiešame v mise múku, kypriaci prášok, cukor, vajce, kôru a maslo alebo margarín. Ručne vypracujeme hladké cesto. Cesto vyvaľkáme na zľahka pomúčenej pracovnej ploche na plát s hrúbkou asi ½ cm.
+### Vykrajovanie a pečenie srdiečok
+Formičkou vykrajujeme srdiečka, ktoré naukladáme na plech vyložený papierom na pečenie. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 10 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Upečené srdiečka stiahneme aj s papierom z plechu a necháme vychladnúť na kuchynskej mriežke.
+### Dozdobenie
+Na ozdobenie zmiešame citrónovú šťavu s práškovým cukrom a vymiešame dohladka. Srdiečka potrieme polevou a prikrášlime striebornými perličkami.

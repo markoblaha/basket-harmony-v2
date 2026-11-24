@@ -1,0 +1,231 @@
+=== linecke_vajicka
+nazov: Linecké vajíčka
+pod: cukrovie
+vytazok: 24 porcií | porcie: 24 | scale: piece
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/linecke-vajicka | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Linecké cesto
+260 g hladkej múky | hladká múka | muka | 260 | g | Linecké cesto
+90 g práškového cukru | práškový cukor | cukor_mly | 90 | g | Linecké cesto
+štipka soli | soľ | sol | 1 | stipka | Linecké cesto
+150 g masla | maslo | maslo | 150 | g | Linecké cesto
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Linecké cesto
+1 červený fondán | fondán | fondan | 1 | ks | Linecké cesto
+1 biely fondán | fondán | fondan | 1 | ks | Linecké cesto
+1 zelený fondán | fondán | fondan | 1 | ks | Linecké cesto
+450 g marhuľového džemu | džem / lekvár | dzem | 450 | g | Linecké cesto
+[postup]
+V robote s nadstavcom lopatka vymiešame múku, práškový cukor, soľ a maslo na mrveničku. Na záver do cesta na spojenie pridáme žĺtky a opäť premiešame. Vymiesené cesto rukou premiešame, zabalíme ho do fólie a necháme ho odležať v chladničke ideálne do druhého dňa. Na pomúčenej pracovnej ploche cesto rozvaľkáme na hrúbku približne 2 – 3 mm. Pomocou vykrajovačky vykrajujeme vajíčka a ukladáme ich na plech vystlaný papierom na pečenie. Pečieme v rúre vyhriatej na 170 °C približne 10 minút. Fondány rozvaľkáme na približne rovnakú hrúbku ako cesto a opäť vykrojíme vykrajovačkou. Fondán potrieme vodou a prilepíme na vrch vajíčka. Marhuľový džem prenesieme do cukrárskeho vrecka bez špičky a naplníme nim vajíčka, na ktorých ešte nemáme nalepený fondán a prikryjeme vajíčkami s fondánom. Na záver ozdobíme malými kolieskami vykrojenými zo zvyšných častí fondánu a podávame.
+
+=== velkonocny_mazanec
+nazov: Veľkonočný mazanec
+pod: kysnute
+vytazok: 20 porcií | porcie: 20 | scale: piece
+stranka: cas=2 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/velkonocny-mazanec | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+200 ml vlažného mlieka | mlieko polotučné | mlieko | 200 | ml | Cesto
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Cesto
+1 kocka droždia | droždie | drozdie | 1 | ks | Cesto
+1 vajíčko | vajcia | vajce | 1 | ks | Cesto
+380 g hladkej múky | hladká múka | muka | 380 | g | Cesto
+80 g kryštálového cukru | cukor | cukor | 80 | g | Cesto
+nastrúhaná kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Cesto
+1 lyžica rastlinného oleja | olej | olej | 1 | lyzica | Cesto
+60 g zmäknutého masla | maslo | maslo | 60 | g | Cesto
+1 vajíčko na potretie | vajcia | vajce | 1 | ks | Cesto
+## Na ozdobenie
+100 g hladkej múky | hladká múka | muka | 100 | g | Na ozdobenie
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Na ozdobenie
+50 ml mlieka | mlieko polotučné | mlieko | 50 | ml | Na ozdobenie
+[postup]
+### Cesto
+[Cesto] Vo vlažnom mlieku necháme rozpustiť vanilínový cukor. Zalejeme ním rozdrobené droždie a pripravíme si kvások. Medzitým vyšľaháme bielok na tuhý sneh. Mixérom so špirálovými metličkami zmiešame múku, kryštálový cukor, citrónovú kôru, žĺtok, olej, zmäknuté maslo a pripravený kvások. Počas miešania postupne po častiach pridávame vyšľahaný sneh. Ak je cesto príliš husté, prilejeme trochu mlieka. Cesto prikryjeme čistou utierkou a na teplom mieste necháme kysnúť približne 30 minút.
+### Ozdoby
+[Na ozdobenie] Počas kysnutia si pripravíme druhé cesto na ozdobenie mazanca. V miske zmiešame múku s vanilínovým cukrom a mliekom. Počas miešania postupne prilievame mlieko podľa potreby. Cesto preložíme na pomúčenú dosku a prehnietime, kým sa neprestane lepiť na prsty. Vymiesené cesto natenko rozvaľkáme a vytvoríme z neho ozdoby na mazanec podľa fantázie.
+### Mazanec
+Vykysnuté cesto na pomúčenej doske krátko prehnietime rukami a vytvarujeme z neho bochník, ktorý preložíme na plech vystlaný papierom na pečenie.
+Mazanec potrieme rozšľahaným vajíčkom a poukladáme naň ozdoby (ozdoby už vajíčkom nepotierame). Necháme ho ešte asi 20 minút podkysnúť na teplom mieste. Pečieme v predhriatej rúre približne 40 minút pri teplote 170 °C.
+
+=== velkonocny_veniec
+nazov: Veľkonočný veniec
+pod: kysnute
+vytazok: 24 porcií | porcie: 24 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/velkonocny-veniec | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+200 ml vlažného mlieka | mlieko polotučné | mlieko | 200 | ml | Cesto
+1/2 kocky droždia | droždie | drozdie | 0.5 | ks | Cesto
+400 g polohrubej múky | polohrubá múka | muka_polohruba | 400 | g | Cesto
+80 g krupicového cukru | cukor | cukor | 80 | g | Cesto
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Cesto
+80 g rozpusteného masla | maslo | maslo | 80 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+nastrúhaná kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Cesto
+## Ešte budeme potrebovať
+maslo na vymastenie formy | maslo | maslo | 0 |  | Ešte budeme potrebovať
+1 vajíčko na potretie | vajcia | vajce | 1 | ks | Ešte budeme potrebovať
+1 hrsť nasekaných vlašských orechov alebo mandľových plátkov | mandle | mandle | 1 | hrst | Ešte budeme potrebovať
+3 lyžice rozpusteného masla na potretie | maslo | maslo | 3 | lyzica | Ešte budeme potrebovať
+[postup]
+Vo vlažnom mlieku s 1 lyžicou cukru rozdrobíme droždie. Chvíľu necháme odstáť, aby vznikol kvások. V miske zmiešame múku, cukor, žĺtok, rozpustené maslo, štipku soli a citrónovú kôru. Prilejeme pripravený kvások a rukou vypracujeme hladké cesto. Správne vymiesené cesto sa oddeľuje od stien nádoby. Cesto prikryjeme čistou utierkou a necháme kysnúť na teplom mieste asi 30 minút.
+Vykysnuté cesto rozdelíme na 2 časti, ktoré rukou vyšúľame na asi 40 cm dlhé šúľky. Tie na jednom konci spojíme a prepletieme. Vzniknutý vrkoč vytvarujeme do tvaru venca a vložíme do tortovej formy vytrenej maslom. Do stredu venca položíme zaváraninový pohár, aby si veniec počas pečenia zachoval svoj tvar. Celý veniec potrieme rozšľahaným vajíčkom, posypeme orechmi alebo mandľovými plátkami. Pečieme v predhriatej rúre pri teplote 180 °C asi 40 minút.
+Ešte horúci veniec potrieme rozpusteným maslom. Veniec môžeme ozdobiť veľkonočnými kraslicami. Najlepšie chutí s čerstvým maslom a džemom.
+
+=== velkonocne_judase
+nazov: Veľkonočné judáše
+pod: kysnute
+vytazok: 16 porcií | porcie: 16 | scale: piece
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/velkonocne-judase | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+300 ml mlieka | mlieko polotučné | mlieko | 300 | ml
+3/4 kocky droždia | droždie | drozdie | 0.75 | ks
+120 g zmäknutého masla | maslo | maslo | 120 | g
+80 g medu | med | med | 80 | g
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks
+500 g hladkej múky | hladká múka | muka | 500 | g
+nastrúhaná kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+štipka soli | soľ | sol | 1 | stipka
+med na potretie | med | med | 0 | 
+[postup]
+Z 200 ml vlažného mlieka a rozmrveného droždia si pripravíme kvások.
+Maslo, med a žĺtky vyšľaháme mixérom dohladka. Po častiach k maslovej zmesi primiešame múku. Prilejeme kvások a zvyšné mlieko, pridáme citrónovú kôru a štipku soli. Vypracujeme cesto, ktoré necháme na teplom mieste kysnúť približne 30 minút.
+Vykysnuté cesto rozdelíme na 16 častí. Z každej časti vyšúľame valček, ktorého oba konce zvinieme do tvaru ulity. Vzniknú nám tak judáše, ktoré poukladáme na plech vystlaný papierom na pečenie. Pečieme asi 25 minút v predhriatej rúre pri 180 °C. Po upečení ešte horúce judáše potrieme teplým medom.
+
+=== velkonocny_vrkoc
+nazov: Kysnutý veľkonočný vrkoč
+pod: kysnute
+vytazok: asi 10 porcií | porcie: 10 | scale: piece
+stranka: cas=140 min; narocnost=2
+zdroj: https://www.oetker.sk/recipes/r/kysnuty-velkonocny-vrkoc | Dr. Oetker | Dr. Oetker | 5.0 | 7
+jazyk: sk
+[suroviny]
+## Na náplne
+100 g mandle mleté | mandle | mandle | 100 | g | Na náplne
+100 g cukor | cukor | cukor | 100 | g | Na náplne
+5 PL strúhanka | strúhanka | struhanka | 5 | lyzica | Na náplne
+2 ks jablká olúpané a nahrubo nastrúhané | jablko | jablko | 2 | ks | Na náplne
+1 balíček Maková náplň Dr. Oetker | mak | mak | 1 | pack | Na náplne
+## Na cesto
+550 g hladká múka | hladká múka | muka | 550 | g | Na cesto
+1 balíček Droždie Dr. Oetker | droždie | drozdie | 1 | pack | Na cesto
+štipka soľ | soľ | sol | 1 | stipka | Na cesto
+1 balíček Vanilínový cukor Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+2 balíčky Trstinový cukor s rumovou arómou Dr. Oetker | trstinový cukor s rumovou arómou | cukor | 2 | pack | Na cesto
+80 g cukor | cukor | cukor | 80 | g | Na cesto
+2 balíčky Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 2 | pack | Na cesto
+30 g med tekutý | med | med | 30 | g | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+250 ml mlieko vlažné | mlieko polotučné | mlieko | 250 | ml | Na cesto
+70 g maslo zmäknuté | maslo | maslo | 70 | g | Na cesto
+## Na potretie a posypanie
+1 ks vajce | vajcia | vajce | 1 | ks | Na potretie a posypanie
+mak celý | mak | mak | 0 |  | Na potretie a posypanie
+mandle sekané | mandle | mandle | 0 |  | Na potretie a posypanie
+1 balíček Škoricový cukor Dr. Oetker | škoricový cukor | skoricovy_cukor | 1 | pack | Na potretie a posypanie
+[postup]
+### Príprava náplne
+[Na náplne] Na prípravu náplne v mise zmiešame mandle s cukrom a strúhankou. Pridáme jablká a dôkladne premiešame.
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise zmiešame múku s droždím, soľou, vanilínovým cukrom, trstinovým cukrom, cukrom a kôrou. Pridáme med, vajce, mlieko a maslo a ručne vypracujeme dohladka. Cesto poprášime múkou, prikryjeme utierkou a necháme asi 45 minút na teplom mieste kysnúť.
+### Spracovanie cesta a zapletenie do vrkoča
+Cesto na pomúčenej pracovnej ploche rozdelíme na 3 rovnaké diely. Každý diel vyvaľkáme na valček dlhý cca 40 cm, ktorý potom valčekom vyvaľkáme naplocho. Do stredu dvoch vyvaľkaných valčekov rozdelíme mandľovo-jablkovú náplň. Makovú náplň nanesieme na zvyšný, tretí valček a všetky tri pevne zrolujeme. Vzniknuté valčeky prenesieme na plech vyložený papierom na pečenie, na ktorom ich zapletieme do vrkoča.
+### Pečenie
+[Na potretie a posypanie] Povrch potrieme pomocou pierka vajcom a posypeme makom, mandľami a škoricovým cukrom. Necháme ešte asi 15 minút kysnúť. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 40 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Pletenec necháme vychladnúť.
+
+=== tvarohove_zajaciky
+nazov: Tvarohové kysnuté zajačiky
+pod: kysnute
+vytazok: 12 ks | porcie: 12 | scale: piece
+stranka: cas=105 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/tvarohove-kysnute-zajaciky | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+500 g hladká múka | hladká múka | muka | 500 | g | Na cesto
+1 balíček Droždie Dr. Oetker | droždie | drozdie | 1 | pack | Na cesto
+1 PL práškový cukor | práškový cukor | cukor_mly | 1 | lyzica | Na cesto
+1 balíček Premium Vanilkový cukor trstinový Dr. Oetker | vanilkový cukor | cukor_vanil | 1 | pack | Na cesto
+1 balíček Finesse Citrónová Kôra strúhaná Dr. Oetker | citrónová kôra | citron_kora | 1 | pack | Na cesto
+1 KL soľ | soľ | sol | 1 | lyzicka | Na cesto
+250 ml mlieko vlažné | mlieko polotučné | mlieko | 250 | ml | Na cesto
+50 g maslo rozohriate | maslo | maslo | 50 | g | Na cesto
+1 ks vajce | vajcia | vajce | 1 | ks | Na cesto
+100 g tvaroh polotučný | tvaroh | tvaroh | 100 | g | Na cesto
+## Na potretie a posypanie
+1 ks vajce | vajcia | vajce | 1 | ks | Na potretie a posypanie
+semienka sezamové alebo makové | sezamové alebo makové semienka | mak | 0 |  | Na potretie a posypanie
+klinček alebo hrozienka na oči | klinčeky | klincek | 0 |  | Na potretie a posypanie
+[postup]
+### Príprava cesta
+Na prípravu cesta v mise zmiešame múku s droždím, cukrom, trstinovým cukrom, kôrou a soľou. Pridáme mlieko, maslo, vajce a tvaroh a ručne vypracujeme dohladka. Cesto prikryjeme utierkou a necháme asi hodinu na teplom mieste kysnúť.
+Vykysnuté cesto na pomúčenej pracovnej doske rozdelíme na 12 rovnakých dielov. Vytvarujeme zajačiky podľa vlastnej fantázie.
+### Pečenie
+Poukladáme ich na plech vyložený papierom na pečenie a potrieme pomocou štetca alebo pierka rozšľahaným vajcom. Posypeme sezamom alebo makom a vytvoríme im oči. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 25 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Zajačiky necháme vychladnúť.
+TIP: Zajačiky môžeme pred pečením posypať makovými alebo sezamovými semienkami.
+
+=== vianocny_veniec
+nazov: Vianočný veniec
+pod: dezerty
+vytazok: 1 ks | porcie: 1 | scale: piece
+stranka: cas=115 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/vianocny-veniec | Dr. Oetker | Dr. Oetker |  | 
+jazyk: sk
+[suroviny]
+## Na cesto
+1 balíček 100 % vaječné bielky Dr. Oetker | vaječný bielok | bielok | 1 | pack | Na cesto
+150 ml voda | voda | voda | 150 | ml | Na cesto
+250 g cukor | cukor | cukor | 250 | g | Na cesto
+## Na ozdobenie
+granátové jablko | ovocie | ovocie | 0 |  | Na ozdobenie
+višne mrazené | višne | visne | 0 |  | Na ozdobenie
+práškový cukor | práškový cukor | cukor_mly | 0 |  | Na ozdobenie
+rozmarín (vetvičky) | rozmarín čerstvý | rozmarin | 0 |  | Na ozdobenie
+[postup]
+### Príprava cesta
+V mise aspoň 5 minút šľahačom dôkladne vyšľaháme bielok s vodou. Potom za stáleho šľahania postupne pridávame cukor a šľaháme, kým sa nezačnú tvoriť ostré špičky. Cukrárske vrecko naplníme cestom a na plech vyložený papierom na pečenie vytvoríme veniec. Vložíme do predhriatej rúry a sušíme. Doba sušenia: asi 90 - 120 minút. Elektrická rúra: 110 °C, teplovzdušná rúra: 90 °C.
+Rúru vypneme a veniec necháme v uzavretej rúre vychladnúť.
+### Dozdobenie
+Na ozdobenie vyberieme z granátového jablka jadierka. Višne obalíme v práškovom cukre a povrch venca ozdobíme. Pridáme vetvičky rozmarínu.
+
+=== visnovo_tvarohove_kocky
+nazov: Višňovo-tvarohové kocky
+pod: kolace_rezy
+vytazok: 16 porcií | porcie: 16 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/visnovo-tvarohove-kocky | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+6 vajíčok | vajcia | vajce | 6 | ks | Cesto
+180 g kryštálového cukru | cukor | cukor | 180 | g | Cesto
+6 lyžíc rastlinného oleja | olej | olej | 6 | lyzica | Cesto
+140 g hladkej múky | hladká múka | muka | 140 | g | Cesto
+40 g kakaa | kakao | kakao | 40 | g | Cesto
+višňový džem | džem / lekvár | dzem | 0 |  | Cesto
+## Tvarohová plnka
+500 g jemného tvarohu | tvaroh | tvaroh | 500 | g | Tvarohová plnka
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml | Tvarohová plnka
+2 vanilínové cukry | vanilkový cukor | cukor_vanil | 2 | pack | Tvarohová plnka
+## Višňový krém
+1 pohár (asi 350 g) odkôstkovaných zaváraných višní | višne | visne | 1 | ks | Višňový krém
+1 vanilkový pudingový prášok | vanilkový pudingový prášok | puding | 1 | pack | Višňový krém
+[postup]
+### Cesto
+[Cesto] Z bielkov vyšľaháme tuhý sneh. Potom k nim po častiach mixérom primiešame cukor a šľaháme, kým sa kryštáliky cukru úplne nerozpustia. Vznikne pevná, lesklá hmota, do ktorej po jednom pri nižších otáčkach zašľaháme žĺtky. Za stáleho šľahania do zmesi po lyžiciach prilejeme olej. Na záver do zmesi po častiach zľahka metličkou vmiešame preosiatu múku s kakaom. Cesto vylejeme na plech vystlaný papierom na pečenie. Plechom niekoľkokrát buchneme o pracovnú dosku, aby bublinky v ceste popraskali. Pečieme v predhriatej rúre pri 180 °C asi 20 minút. Hotové cesto nožom opatrne oddelíme od okrajov a v plechu necháme trochu vychladnúť.
+### Tvarohová plnka
+[Tvarohová plnka] V miske zmiešame smotanu na šľahanie s jemným tvarohom a vanilínovým cukrom. Mixérom vyšľaháme suroviny na hladký krém.
+### Višňový krém
+[Višňový krém] Višne aj so šťavou zmiešame v hrnci s pudingovým práškom. Za stáleho miešame uvaríme redší krém. Hotový višňový krém necháme trochu vychladnúť.
+### Višňovo-tvarohové kocky
+Na trochu vychladnuté cesto rovnomerne natrieme hrubšiu vrstvu višňového džemu a tvarohovú plnku. Na ňu navrstvíme vychladnutý višňový krém. Koláč necháme v chladničke stuhnúť. Pred podávaním ho nakrájame na kocky.

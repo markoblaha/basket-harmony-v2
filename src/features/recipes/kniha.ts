@@ -227,8 +227,14 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
           break;
         }
         let score = sg && ing.group === sg ? 2 : 0;
-        const adj = words(ing).filter((w) => ADJ.test(w)).map(stem);
-        if (adj.some((a) => new RegExp(`(^|[^${LETTER}])${esc(a)}`, "i").test(text.slice(Math.max(0, start - 30), start + word.length)))) score += 3;
+        const adjW = words(ing).filter((w) => ADJ.test(w));
+        // Prívlastok nájdený priamo v zmienke sa ráta, len ak tam je celý („kávou“ nie je „kávové“ zrná).
+        const full = (w: string) => w.replace(/(ý|á|é|í|ej|ou|ých|ého|ú|ym|ými)$/i, "");
+        const win = text.slice(Math.max(0, start - 30), start + word.length), off = start - Math.max(0, start - 30);
+        if (adjW.some((w) => [...win.matchAll(new RegExp(`(^|[^${LETTER}])${esc(stem(w))}`, "gi"))].some((m) => {
+          const at = m.index! + m[1]!.length;
+          return at !== off || win.slice(at).toLowerCase().startsWith(full(w));
+        }))) score += 3;
         // Vajcia po skoršom „žĺtku“/„bielku“: časť vajec už bola použitá („potrieme rozšľahaným vajíčkom“).
         const eggsUsed = ing.food === "vajce" && !scaled.some((o) => o.food === "zltok" || o.food === "bielok" || (o !== ing && o.food === "vajce")) &&
           steps.slice(0, si).some((p) => /(^|[^\p{L}])(žĺtk|žĺtok|bielk|bielok)/iu.test(p.text));

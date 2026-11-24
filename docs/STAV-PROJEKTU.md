@@ -1090,6 +1090,15 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     amaretto; „čokoládové vajíčka“ nie sú vajcia; „k pistáciovému krému“ nie sú pistácie; párovanie surovín Oetkera
     rozlišuje jednotku od slova („4 misky“ nie je surovina, „plechovka“ nie je plech). Menšia fotka od 550 px.
     Stav: 262 sladkých receptov.
+    **Dávka 8 (24. 11., batch 37, `davka8/`):** 37 receptov vianočného a veľkonočného pečiva – medvedie labky, orechové rožky,
+    košíčky, mušle, slimáky, trojhránky, obláčiky, kôpky, štangličky, mozartove košíčky, makrónky, cantuccini, 3 druhy perníčkov,
+    americké cookies, kokosové a medovo-orechové guľôčky, rafaelo, bratislavské makové rožteky, 5 lineckých (snehový venček,
+    smotanové a kávové kolieska, orechové tyčinky, vajíčka), makovo-medové kocky, nugátové hviezdy, špekulatius, anízové
+    sušienky, citrónové srdiečka, veľkonočný mazanec, veniec, judáše, vrkoč, tvarohové zajačiky, vianočný veniec z bezé,
+    višňovo-tvarohové kocky. Vyradené pre hotovú zmes: škoricové srdiečka („Buchty“) a vianočný perník („Perník“).
+    Opravy: „kávou“ v kréme je rozpustná káva skupiny, nie kávové zrná na ozdobu (prívlastok nájdený priamo v zmienke
+    sa ráta len celý); kontrola Oetkera vynecháva osamotené číslo pred nadpisom skupiny a pomôcky (pečiatka, koliesko
+    na vykrajovanie); „Doba sušenia“ sa pripája ku kroku ako „Doba pečenia“. Stav: 299 sladkých receptov.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

@@ -64,10 +64,11 @@ def page_parts(d):
         ing, k = [], 0
         while k < len(raw):  # dvojice „400 g“ + „hladká múka“, alebo samotný riadok bez množstva
             if re.match(rf"^(asi |)?{NUM}(\s*[–-]\s*{NUM})?(\s+(g|kg|ml|l|ks|PL|KL|ČL|zarovnan\S*|vrchovat\S*|balíč\S*|balen\S*|plátk\S*|plátok|polievkov\S*|kávov\S*|lyžic\S*|lyžičk\S*|kusov|kusy))*$|^(štipka|špetka|polovica|trochu)$", raw[k]) and len(raw[k]) < 30 and k + 1 < len(raw):
+                if raw[k + 1].isupper(): k += 1; continue  # osamotené číslo pred nadpisom skupiny (počet pomôcok)
                 if not re.search(r"košíčk|forma|plech(?!ovk)|papier|pohár|dóz|misk", raw[k + 1], re.I): ing.append(raw[k] + " " + raw[k + 1])
                 k += 2
             else:
-                if raw[k].isupper() or re.search(r"forma|plech(?!ovk)|dóz|zmrzlinovač|pohár|šľahač|šlehač|váľok|valček|mixér|vrecko|sáček|misk|hrniec|panvica|košíčk|rádielko|formičk|trubičk|papier|fóli|vykrajovač", raw[k], re.I):
+                if raw[k].isupper() or re.search(r"forma|plech(?!ovk)|dóz|zmrzlinovač|pohár|šľahač|šlehač|váľok|valček|mixér|vrecko|sáček|misk|hrniec|panvica|košíčk|rádielko|formičk|trubičk|papier|fóli|vykrajovač|vykrajovan|pečiatk|vytláčan", raw[k], re.I):
                     k += 1; continue  # nadpis skupiny alebo pomôcka
                 ing.append(raw[k]); k += 1
         steps, _ = between(r"^(Príprava|Příprava):$", [r"^(PROSÍME|OHODNOŤTE|SÚVISIACE|SOUVISEJÍCÍ)"])

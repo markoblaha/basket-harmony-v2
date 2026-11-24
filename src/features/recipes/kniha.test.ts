@@ -214,4 +214,9 @@ describe("množstvá priamo v postupe", () => {
     ], s as never, amountOf);
     expect(out.map(show)[2]).toBe("Buchty poukladáme do maslom vymazanej formy a potrieme rozšľahaným vajíčkom (z 2 ks). Posypeme práškovým cukrom.");
   });
+  it("„kávou“ je rozpustná káva skupiny, nie kávové zrná na ozdobu", () => {
+    const s = [ing("instantna_kava", 20, "g", "instantná káva", "20 g rozpustnej kávy", "Krém"), ing("kava", 50, "g", "kávové zrná", "50 g kávových zŕn", "Na ozdobu")];
+    const out = stepAmounts([{ text: "Mlieko vymiešame s kávou. Ozdobíme kávovými zrnami.", ingGroup: "Krém" }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Mlieko vymiešame s kávou (20 g). Ozdobíme kávovými zrnami."]);
+  });
 });

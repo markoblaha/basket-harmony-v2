@@ -1,0 +1,404 @@
+=== medvedie_labky
+nazov: Medvedie labky a fúkané rožky
+pod: cukrovie
+vytazok: 30 porcií | porcie: 30 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/medvedie-labky-a-fukane-rozky | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Medvedie labky
+220 g hladkej múky | hladká múka | muka | 220 | g | Medvedie labky
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g | Medvedie labky
+30 g kakaa | kakao | kakao | 30 | g | Medvedie labky
+3 mleté klinčeky | klinčeky | klincek | 3 | ks | Medvedie labky
+½ lyžičky mletej škorice | škorica mletá | skorica | 0.5 | lyzicka | Medvedie labky
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Medvedie labky
+½ lyžičky soli | soľ | sol | 0.5 | lyzicka | Medvedie labky
+100 g mletých vlašských orechov | vlašské orechy | orechy | 100 | g | Medvedie labky
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Medvedie labky
+220 g masla | maslo | maslo | 220 | g | Medvedie labky
+bravčová masť na vymazanie formičiek | bravčová masť | mast | 0 |  | Medvedie labky
+20 g vanilínového cukru | vanilkový cukor | cukor_vanil | 20 | g | Medvedie labky
+## Fúkané kokosové rožky
+150 g hladkej múky | hladká múka | muka | 150 | g | Fúkané kokosové rožky
+štipka soli | soľ | sol | 1 | stipka | Fúkané kokosové rožky
+1 lyžička sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzicka | Fúkané kokosové rožky
+370 g práškového cukru | práškový cukor | cukor_mly | 370 | g | Fúkané kokosové rožky
+200 g strúhaného kokosu | strúhaný kokos | kokos | 200 | g | Fúkané kokosové rožky
+250 g masla | maslo | maslo | 250 | g | Fúkané kokosové rožky
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g | Fúkané kokosové rožky
+20 g kokosového oleja | kokosový olej | kokosovy_olej | 20 | g | Fúkané kokosové rožky
+[postup]
+Múku, 150 g práškového cukru a kakao preosejeme. Primiešame klinčeky, škoricu, citrónovú kôru a soľ. Pridáme orechy, žĺtky a maslo. Vymiešame kompaktné cesto, ktoré zabalíme do fólie a necháme v chladničke odležať najlepšie do druhého dňa.
+Na druhý deň vymažeme formičky na medvedie labky rozpustenou bravčovou masťou (môžeme použiť aj maslo) a naplníme ich pripraveným cestom až po okraj. V strede urobíme malú priehlbinku. Formičky uložíme na plech a pečieme pri 170 °C približne 5-7 minút.
+Ešte teplé labky vyklopíme z formy a obaľujeme vo vanilínovom cukre zmiešanom so zvyšným práškovým cukrom.
+### Fúkané kokosové rožky
+[Fúkané kokosové rožky] Všetky suché ingrediencie preosejeme a spolu s maslom vymiešame na kompaktné cesto. Zabalíme do fólie a necháme v chladničke odležať najlepšie do druhého dňa.
+[Fúkané kokosové rožky] Formičky vymažeme rozpustenou bravčovou masťou alebo maslom a naplníme ich pripraveným cestom do polovice. Po celej dĺžke urobíme veľkú priehlbinu, aby sa rožky nafúkli.
+[Fúkané kokosové rožky] Formičky uložíme na plech a pečieme pri 170 °C približne 12-15 minút. Po vychladnutí končeky rožkov namáčame do rozpustenej čokolády s olejom.
+
+=== orechove_rozky
+nazov: Orechové rožky
+pod: cukrovie
+vytazok: 12 porcií | porcie: 12 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/orechove-rozky | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+250 ml mlieka | mlieko polotučné | mlieko | 250 | ml | Cesto
+4 lyžice kryštálového cukru | cukor | cukor | 4 | lyzica | Cesto
+20 g droždia | droždie | drozdie | 20 | g | Cesto
+250 g polohrubej múky | polohrubá múka | muka_polohruba | 250 | g | Cesto
+200 g hladkej múky | hladká múka | muka | 200 | g | Cesto
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Cesto
+200 g masla | maslo | maslo | 200 | g | Cesto
+1 vajíčko na potieranie | vajcia | vajce | 1 | ks | Cesto
+## Plnka
+100 ml mlieka | mlieko polotučné | mlieko | 100 | ml | Plnka
+3 lyžice medu | med | med | 3 | lyzica | Plnka
+200 g mletých vlašských orechov | vlašské orechy | orechy | 200 | g | Plnka
+50 g mletých piškót | cukrárske piškóty | piskoty | 50 | g | Plnka
+30 ml tuzemáku | rum | rum | 30 | ml | Plnka
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Plnka
+[postup]
+Vo vlažnom mlieku s kryštálovým cukrom necháme z droždia vykysnúť kvások. V miske potom z oboch druhov múky, práškového cukru, soli, žĺtkov a 100 g zmäknutého masla vypracujeme vláčne cesto (musí sa odliepať od stien nádoby). Cesto necháme ešte kysnúť na teplom mieste približne 20 minút.
+### Plnka
+[Plnka] Do kastróla dáme zohriať mlieko s medom. Keď sa med v mlieku rozpustí, prisypeme orechy, citrónovú kôru a prilejeme tuzemák. Asi 2 minúty povaríme a potom stiahneme zo sporáka. Na záver vmiešame aj pomleté piškóty a plnku necháme vychladnúť.
+### Orechové rožky
+Vykysnuté cesto ešte párkrát premiesime na pomúčenej doske a rozdelíme ho na 2 časti. Každú časť natenko rozvaľkáme, nakrájame na trojuholníky a potrieme zmäknutým maslom. Na každý trojuholník nanesieme plnku a cesto zrolujeme. Rožky uložíme na plech vystlaný papierom na pečenie, potrieme ich rozšľahaným vajíčkom a pečieme asi 20 minút pri 200°C.
+
+=== orechove_kosicky
+nazov: Orechové košíčky
+pod: cukrovie
+vytazok: 30 porcií | porcie: 30 | scale: piece
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/orechove-kosicky | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Košíčky
+100 g hladkej múky | hladká múka | muka | 100 | g | Košíčky
+40 g práškového cukru | práškový cukor | cukor_mly | 40 | g | Košíčky
+35 g mletých mandlí | mandle | mandle | 35 | g | Košíčky
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Košíčky
+80 g masla | maslo | maslo | 80 | g | Košíčky
+kôra z 1 pomaranča | pomarančová kôra | pomarancova_kora | 1 | ks | Košíčky
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Košíčky
+## Náplň
+150 g mletých vlašských orechov | vlašské orechy | orechy | 150 | g | Náplň
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g | Náplň
+60 g hladkej múky | hladká múka | muka | 60 | g | Náplň
+20 g kukuričného škrobu | kukuričný / zemiakový škrob | skrob | 20 | g | Náplň
+½ lyžičky mletej škorice | škorica mletá | skorica | 0.5 | lyzicka | Náplň
+50 g masla | maslo | maslo | 50 | g | Náplň
+2 vajcia | vajcia | vajce | 2 | ks | Náplň
+20 ml škoricového likéru | škoricový likér | liker | 20 | ml | Náplň
+kôra z 1 pomaranča | pomarančová kôra | pomarancova_kora | 1 | ks | Náplň
+450 g marhuľového džemu | džem / lekvár | dzem | 450 | g | Náplň
+## Poleva
+200 g horkej čokolády | horká čokoláda | cokolada_horka | 200 | g | Poleva
+10 ml rastlinného oleja | olej | olej | 10 | ml | Poleva
+100 g vlašských orechov | vlašské orechy | orechy | 100 | g | Poleva
+[postup]
+### Košíčky
+[Košíčky] Múku, cukor, mleté mandle, prášok do pečiva, maslo, kôru z pomaranča a žĺtok vymiešame v robote na kompaktné cesto. Vymiesené cesto preložíme do formičiek.
+### Náplň
+[Náplň] Mleté vlašské orechy, práškový cukor, hladkú múku, kukuričný škrob, mletú škoricu, roztopené maslo, vajcia a škoricový likér vymiešame v robote na hladkú hmotu. Náplň ochutíme pomarančovou kôrou, prelejeme do cukrárskeho vrecka bez špičky a nanesieme ju na pripravené košíčky. Pečieme v rúre vyhriatej na 180 °C približne 15 minút. Upečené košíčky vyberieme z formy. Necháme vychladnúť, potrieme marhuľovým džemom a namočíme v čokoláde roztopenej s olejom vo vodnom kúpeli.
+### Servírovanie
+Orechové košíčky na povrchu ozdobíme vlašskými orechmi.
+
+=== mozartove_kosicky
+nazov: Mozartove košíčky
+pod: cukrovie
+vytazok: 20 porcií | porcie: 20 | scale: piece
+stranka: cas=1 h 40 min
+zdroj: https://kuchynalidla.sk/recepty/mozartove-kosicky | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Linecké cesto
+280 g hladkej múky | hladká múka | muka | 280 | g | Linecké cesto
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Linecké cesto
+30 g kakaa | kakao | kakao | 30 | g | Linecké cesto
+štipka soli | soľ | sol | 1 | stipka | Linecké cesto
+200 g masla | maslo | maslo | 200 | g | Linecké cesto
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Linecké cesto
+## Krém
+150 g horkej čokolády | horká čokoláda | cokolada_horka | 150 | g | Krém
+100 ml smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 100 | ml | Krém
+50 g medu | med | med | 50 | g | Krém
+150 ml smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 150 | ml | Krém
+250 g mascarpone | mascarpone | mascarpone | 250 | g | Krém
+200 g marcipánu | marcipán | marcipan | 200 | g | Krém
+## Poleva
+200 g horkej čokolády | horká čokoláda | cokolada_horka | 200 | g | Poleva
+50 g bielej čokolády | biela čokoláda | cokolada_biela | 50 | g | Poleva
+30 g masla | maslo | maslo | 30 | g | Poleva
+## Ešte budeme potrebovať
+posýpka z horkej čokolády | horká čokoláda | cokolada_horka | 0 |  | Ešte budeme potrebovať
+zlatý a medený prášok | zlatý a medený prášok na zdobenie | cukrove_zdobenie | 0 |  | Ešte budeme potrebovať
+[postup]
+### Cesto
+V kuchynskom robote s nadstavcom lopatka zmiešame preosiatu múku, práškový cukor, kakao, soľ, maslo, vypracujeme mrveničku, následne pridáme žĺtky a cesto spojíme. Cestom naplníme malé košíčky, poprepichujeme vidličkou, aby sa počas pečenia nevydúvali a pečieme v rúre vyhriatej na 170 °C cca 10 minút. Po upečení necháme vychladnúť a ešte vlažné ich vyklopíme z foriem.
+### Krém
+[Krém] Vo vodnom kúpeli roztopíme horkú čokoládu, smotanu na šľahanie a med. V kuchynskom robote s nadstavcom metlička vymiešame smotanu na šľahanie a mascarpone. Roztopenú čokoládovú zmes vlejeme k zmesi v kuchynskom robote a rýchlo prešľaháme. Hotový krém preložíme do cukrárskeho vrecka so zúbkovanou špičkou.
+[Krém] Marcipán rozdelíme na rovnaké kúsky a vytvarujeme malé guľôčky.
+### Poleva
+[Poleva] Vo vodnom kúpeli roztopíme horkú čokoládu, bielu čokoládu a maslo. Rozmiešame do hladka a prelejeme do menšej misky.
+### Skladanie dezertu
+Na dno košíčku nanesieme malú vrstvu krému, na krém položíme a jemne pritlačíme marcipánovú guľôčku, navrstvíme väčšie množstvo krému tak, aby sme guľôčku zakryli a takto pripravené košíčky vložíme na cca 20 minút do mrazničky. Po vybratí košíčky namočíme do pripravenej čokoládovej zmesi, posypeme posýpkou a dozdobíme zlatým alebo medeným popraškom.
+
+=== makronky_lidl
+nazov: Makrónky
+pod: cukrovie
+vytazok: 50 porcií | porcie: 50 | scale: piece
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/makronky | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Cesto
+150 g mandľových plátkov | mandle | mandle | 150 | g | Cesto
+150 g práškového cukru | práškový cukor | cukor_mly | 150 | g | Cesto
+100 g bielkov | vaječný bielok | bielok | 100 | g | Cesto
+40 g vody | voda | voda | 40 | g | Cesto
+150 g kryštálového cukru | cukor | cukor | 150 | g | Cesto
+ružové potravinárske Farbivo | potravinárske farbivo | farbivo | 0 |  | Cesto
+## Krém
+200 g malín | maliny | maliny | 200 | g | Krém
+125 g smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 125 | g | Krém
+240 g bielej čokolády | biela čokoláda | cokolada_biela | 240 | g | Krém
+## Na ozdobenie
+100 g bielej čokolády | biela čokoláda | cokolada_biela | 100 | g | Na ozdobenie
+[postup]
+Zamrazené mandľové plátky po malých množstvách rozmixujeme najemno. Ešte raz ich rozmixujeme spolu s práškovým cukrom a zmes potom preosejeme. Pridáme 50 g bielkov a stierkou vymiešame na hladkú pastu. Zafarbíme naružovo. Zvyšné bielky vyšľaháme na tuhý a lesklý sneh. Cukor s vodou varíme na sirup, kým jeho teplota nedosiahne 112 °C. Potom ho pomaly po stene misky vlejeme za stáleho šľahania do snehu. Šľaháme do vychladnutia. Najprv zmiešame približne 1/3 snehu s mandľovým základom. Potom pridáme zvyšok a miešame, až kým cesto nezačne pomaly stekať zo stierky. Naplníme ním cukrárske vrecko a nanesieme na silikónovú podložku, ktorú sme položili na plech na pečenie. Plechom niekoľkokrát buchneme o pracovnú dosku, aby sme sa zbavili bubliniek. Makrónky necháme zaschnúť pri izbovej teplote, až kým sa pri dotyku nelepia na prsty. Pečieme ich pri 140 ‒ 150 °C približne 12 ‒ 15 minút.
+### Krém
+[Krém] Nasekanú čokoládu zalejeme horúcou smotanou. Necháme asi minútu postáť, potom rozmiešame dohladka. Maliny rozmixujeme a na miernom ohni rozvaríme na pyré. Prepasírujeme ho a pridáme ku krému. Cukrárske vrecko naplníme krémom a necháme stuhnúť v chladničke ideálne cez noc.
+### Makrónky
+Makrónky spojíme pomocou stuhnutého krému a ozdobíme rozpustenou bielou čokoládou.
+
+=== mandlove_cantuccini
+nazov: Mandľové cantuccini
+pod: cukrovie
+vytazok: 28 porcií | porcie: 28 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/mandlove-cantuccini | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+115 g trstinového cukru | cukor | cukor | 115 | g
+115 g kryštálového cukru | cukor | cukor | 115 | g
+125 g masla | maslo | maslo | 125 | g
+2 vajcia | vajcia | vajce | 2 | ks
+220 g hladkej múky | hladká múka | muka | 220 | g
+30 g mletých mandlí | mandle | mandle | 30 | g
+1 a ¼ lyžičky kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1.25 | lyzicka
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack
+štipka soli | soľ | sol | 1 | stipka
+100 g mandlí | mandle | mandle | 100 | g
+[postup]
+Oba cukry a zmäknuté maslo zmiešame v mise, kým sa všetky ingrediencie spoja. Pridáme vajcia, múku, mleté mandle, kypriaci prášok, vanilínový cukor a soľ. Spracujeme na jemné lepivé cesto a primiešame kúsky rozdrvených mandlí. Cesto rozdelíme na dva obdĺžniky a uložíme ho na plech vystlaný papierom na pečenie.
+TIP: Aby sme vedeli s cestom jednoduchšie pracovať, ruky si navlhčíme.
+Pečieme v rúre vyhriatej na 180 °C približne 25 minút, až kým získa bronzovú farbu.
+Po upečení necháme na plechu približne 30 minút vychladnúť. Následne cesto pokvapkáme vodou a počkáme 5 minút, kým ho začneme krájať na pásiky.
+Každý pásik uložíme na reznú stranu, opäť vložíme do rúry a dopekáme na 130 °C ešte 25 – 30 minút.
+
+=== orechove_stanglicky
+nazov: Orechové štangličky s citrónovým snehom
+pod: cukrovie
+vytazok: 24 porcií | porcie: 24 | scale: piece
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/orechove-stanglicky-s-citronovym-snehom | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+## Orechové štangličky
+220 g práškového cukru | práškový cukor | cukor_mly | 220 | g | Orechové štangličky
+20 g Zlatého klasu | kukuričný / zemiakový škrob | skrob | 20 | g | Orechové štangličky
+štipka soli | soľ | sol | 1 | stipka | Orechové štangličky
+125 g na jemno mletých vlašských orechov | vlašské orechy | orechy | 125 | g | Orechové štangličky
+125 g na hrubo mletých vlašských orechov | vlašské orechy | orechy | 125 | g | Orechové štangličky
+1 celé vajce | vajcia | vajce | 1 | ks | Orechové štangličky
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Orechové štangličky
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Orechové štangličky
+## Citrónový sneh
+200 g práškového cukru | práškový cukor | cukor_mly | 200 | g | Citrónový sneh
+1 bielok | vaječný bielok | bielok | 1 | ks | Citrónový sneh
+šťava z ½ citróna | citrónová šťava | citron | 0.5 | ks | Citrónový sneh
+10 g Zlatého klasu | kukuričný / zemiakový škrob | skrob | 10 | g | Citrónový sneh
+## Ešte potrebujeme
+cca 40 g Zlatého klasu (na podsýpanie) | kukuričný / zemiakový škrob | skrob | 40 | g | Ešte potrebujeme
+1 bielok | vaječný bielok | bielok | 1 | ks | Ešte potrebujeme
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Ešte potrebujeme
+[postup]
+### Orechové štangličky
+[Orechové štangličky] Všetky suroviny spolu zmiešame, zabalíme do fólie a necháme tuhnúť v chladničke aspoň 30 minút.
+[Orechové štangličky] Odstáte cesto rozvaľkáme na Zlatým klasom poprášenej pracovnej doske do tvaru obdĺžnika.
+TIP: S cestom pracujeme rýchlo, aby nezmäklo. Ak nepripravujeme bezlepkové štangličky, tak na podsýpanie môžeme použiť aj múku.
+[Orechové štangličky] Cesto nakrájame na 24 pásov (3 × 8 kusov) s rozmermi cca 2 × 10 cm. Uložíme ich na plech vystlaný papierom na pečenie a necháme tuhnúť v chladničke.
+### Citrónový sneh
+[Citrónový sneh] Z cukru a bielka šľaháme nad parom vo vodnom kúpeli sneh asi 5 minút. Miešame, kým sa cukor rozpustí a zmes je teplá na dotyk. Preložíme do mixéra a na najvyššej rýchlosti šľaháme do vychladnutia. Potom pridáme zvyšné suroviny a zašľaháme. Snehom naplníme cukrárske vrecko.
+[Citrónový sneh] Stuhnuté tyčinky potrieme bielkom.
+TIP: Vďaka bielku bude citrónový sneh lepšie držať a neodliepať sa.
+[Citrónový sneh] Potom ich úhľadne ozdobíme snehom, posypeme citrónovou kôrou a sušíme v rúre vyhriatej na 120 °C približne 20 – 30 minút. Upečené ich necháme vychladnúť na plechu.
+
+=== pernicky_citronove
+nazov: Perníčky s citrónovou polevou
+pod: cukrovie
+vytazok: 35 porcií | porcie: 35 | scale: piece
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pernicky-s-citronovou-polevou | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+380 g hladkej múky | hladká múka | muka | 380 | g | Cesto
+155 g práškového cukru | práškový cukor | cukor_mly | 155 | g | Cesto
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Cesto
+1 a ½ lyžičky perníkového korenia | perníkové korenie | pernikove_korenie | 1.5 | lyzicka | Cesto
+1 lyžička sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzicka | Cesto
+60 g masla | maslo | maslo | 60 | g | Cesto
+120 g medu | med | med | 120 | g | Cesto
+2 vajcia | vajcia | vajce | 2 | ks | Cesto
+## Poleva
+cca 100 ml citrónovej šťavy | citrón | citron | 100 | ml | Poleva
+5 lyžíc práškového cukru | práškový cukor | cukor_mly | 5 | lyzica | Poleva
+[postup]
+### Cesto
+[Cesto] V mise zmiešame hladkú múku, práškový cukor, kypriaci prášok, perníkové korenie a sódu bikarbónu. Pridáme zmäknuté maslo, med a vajcia. Suroviny ručne spracujeme na tuhé cesto, ktoré zabalíme do fólie a odložíme na 3 hodiny do chladničky. Cesto rozbalíme a tvarujeme guľôčky o veľkosti pingpongovej loptičky. Guľôčky poukladáme na plech vystlaný papierom na pečenie a pečieme v rúre vyhriatej na 175 °C cca 10 minút.
+### Poleva
+[Poleva] Po upečení perníčky z vrchu namočíme do citrónovej šťavy, následne obalíme v cukre a ešte raz namočíme do šťavy z citróna. Necháme zaschnúť a môžeme podávať.
+
+=== linecke_orechove_tycinky
+nazov: Vianočné linecké orechové tyčinky
+pod: cukrovie
+vytazok: 20 porcií | porcie: 20 | scale: piece
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/vianocne-linecke-orechove-tycinky | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Cesto
+300 g hladkej múky | hladká múka | muka | 300 | g | Cesto
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Cesto
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Cesto
+200 g masla | maslo | maslo | 200 | g | Cesto
+3 žĺtky | vaječný žĺtok | zltok | 3 | ks | Cesto
+## Sneh
+3 bielky | vaječný bielok | bielok | 3 | ks | Sneh
+160 g práškového cukru | práškový cukor | cukor_mly | 160 | g | Sneh
+60 g kokosu | strúhaný kokos | kokos | 60 | g | Sneh
+150 g vlašských orechov | vlašské orechy | orechy | 150 | g | Sneh
+## Ešte budeme potrebovať
+400 g višňového džemu | džem / lekvár | dzem | 400 | g | Ešte budeme potrebovať
+[postup]
+### Cesto
+[Cesto] V kuchynskom robote s nadstavcom lopatka zmiešame múku, práškový cukor, soľ, vanilínový cukor, kôru z citróna, maslo a vypracujeme mrveničku. Pridáme vajíčka a spojíme cesto. Hotové cesto vyvaľkáme medzi dvomi papiermi na pečenie na veľkosť plechu. Preložíme na plech, poprepichujeme vidličkou a odložíme do chladničky, kým pripravíme sneh.
+### Sneh
+[Sneh] V kuchynskom robote s nadstavcom metlička vyšľaháme bielky, postupne pridáme práškový cukor a vytvoríme sneh. Prisypeme kokos, mleté orechy a zľahka ručne zamiešame. Pripravené cesto potrieme džemom, pridáme sneh a pečieme v rúre vyhriatej na 170 °C cca 20 minút dozlatista. Po upečení vyberieme z plechu, nakrájame na tyčinky a podávame.
+
+=== kavove_linecke_kolieska
+nazov: Kávové linecké kolieska
+pod: cukrovie
+vytazok: 20 porcií | porcie: 20 | scale: piece
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/kavove-linecke-kolieska | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+male_fotky: ano
+[suroviny]
+## Linecké cesto
+260 g hladkej múky | hladká múka | muka | 260 | g | Linecké cesto
+90 g práškového cukru | práškový cukor | cukor_mly | 90 | g | Linecké cesto
+štipka soli | soľ | sol | 1 | stipka | Linecké cesto
+150 g masla | maslo | maslo | 150 | g | Linecké cesto
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Linecké cesto
+10 g rozpustnej kávy | instantná káva | instantna_kava | 10 | g | Linecké cesto
+## Kávový krém
+40 g Zlatého stebla | kukuričný / zemiakový škrob | skrob | 40 | g | Kávový krém
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Kávový krém
+80 g vanilínového cukru | vanilkový cukor | cukor_vanil | 80 | g | Kávový krém
+300 ml mlieka | mlieko polotučné | mlieko | 300 | ml | Kávový krém
+20 g rozpustnej kávy | instantná káva | instantna_kava | 20 | g | Kávový krém
+## Ešte budeme potrebovať
+300 g masla | maslo | maslo | 300 | g | Ešte budeme potrebovať
+120 g práškového cukru | práškový cukor | cukor_mly | 120 | g | Ešte budeme potrebovať
+## Na ozdobu
+200 g horkej čokolády | horká čokoláda | cokolada_horka | 200 | g | Na ozdobu
+50 g kávových zŕn | kávové zrná | kava | 50 | g | Na ozdobu
+[postup]
+### Linecké cesto
+[Linecké cesto] Múku, cukor, štipku soli a maslo vymiešame v robote s nadstavcom lopatka na mrveničku. Pridáme žĺtky a rozpustnú kávu. Cesto ručne premiesime a zabalíme do fólie. Necháme ho aspoň 60 – 120 minút odpočinúť v chladničke. Stuhnuté cesto rozvaľkáme na pomúčenej pracovnej doske na 2 mm plát. Z cesta vykrajujeme kolieska, ktoré ukladáme na plech vystlaný papierom na pečenie. Pečieme ich v rúre vyhriatej na 180 °C približne 10 – 15 minút. Po upečení necháme kolieska úplne vychladnúť.
+### Kávový krém
+[Kávový krém] Zlaté steblo vymiešame so žĺtkami, vanilínovým cukrom, trochou mlieka a kávou. Miešame, kým odstránime hrudky a následne prilejeme zvyšné mlieko. Za stáleho miešania uvaríme hustý puding. Uvarený kávový puding prelejeme do misky a prikryjeme ho fóliou, aby sa na ňom nevytvorila koža. Kým puding chladne, vymiešame maslo s práškovým cukrom. Do maslovej zmesi pridáme rozmiešaný kávový puding. Krémom naplníme cukrárske vrecko s ozdobnou zúbkovanou špičkou. Necháme ho stuhnúť v chladničke. Koliesko naplníme krémom a prikryjeme druhým kolieskom. Na záver ich namočíme do roztopenej čokolády a ozdobíme celými kávovými zrnami.
+
+=== americke_cookies
+nazov: Americké cookies s kúskami čokolády
+pod: cukrovie
+vytazok: 20 porcií | porcie: 20 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/americke-cookies-s-kuskami-cokolady | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+340 g hladkej múky | hladká múka | muka | 340 | g
+200 g masla | maslo | maslo | 200 | g
+200 g kryštálového cukru | cukor | cukor | 200 | g
+2 vajcia | vajcia | vajce | 2 | ks
+vanilkový extrakt podľa chuti | vanilkový extrakt | vanilka | 0 | 
+3 g kypriaceho prášku do pečiva | kypriaci prášok | prasok | 3 | g
+3 g sódy bikarbóny | sóda bikarbóna | soda | 3 | g
+štipka soli | soľ | sol | 1 | stipka
+100 g bielej čokolády | biela čokoláda | cokolada_biela | 100 | g
+200 g čokolády na varenie | horká čokoláda | cokolada_horka | 200 | g
+[postup]
+Múku rovnomerne vysypeme na plech a pečieme v rúre vyhriatej na 200 °C približne 15 minút.
+Zmäknuté maslo vyšľaháme s cukrom. Postupne po jednom zapracujeme na nízkych otáčkach vajcia a vanilkový extrakt.
+Upečenú múku preosejeme, kým je ešte teplá, aby nestvrdla. Potom ju zmiešame s kypriacim práškom, sódou a štipkou soli.
+Sypkú zmes po lyžiciach vmiešavame do maslovej zmesi. Bielu čokoládu a 150 g čokolády na varenie nasekáme na menšie kúsky a vmiešame do cesta. Vytvoríme z neho guľôčky, ktoré ukladáme v dostatočných rozostupoch na plech vystlaný papierom na pečenie. Do každej guľôčky vtlačíme zvrchu pár kúskov nasekanej zvyšnej čokolády na dozdobenie. Pečieme v rúre vyhriatej na 190 °C asi 15 minút.
+
+=== kokosove_gulocky_lidl
+nazov: Kokosové guľôčky
+pod: cukrovie
+vytazok: 15 porcií | porcie: 15 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/kokosove-gulocky | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+150 g strúhaného kokosu | strúhaný kokos | kokos | 150 | g
+50 ml tuzemáku | rum | rum | 50 | ml
+150 ml sladeného kondenzovaného mlieka | sladené kondenzované mlieko | kondenz | 150 | ml
+80 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 80 | ml
+100 g čokolády na varenie (52 % kakaa) | horká čokoláda | cokolada_horka | 100 | g
+80 g zmäknutého masla | maslo | maslo | 80 | g
+50 g bielej čokolády | biela čokoláda | cokolada_biela | 50 | g
+[postup]
+Do misky nasypeme kokos, polejeme ho tuzemákom a premiešame. Prilejeme sladené kondenzované mlieko a miešame, kým sa prísady spoja. Hmotu necháme stuhnúť v chladničke asi 2 hodiny.
+Medzitým nasekáme čokoládu na varenie na menšie kúsky, zalejeme ju horúcou smotanou a miešame, kým sa úplne rozpustí. Potom pridáme zmäknuté maslo a vymiešame dohladka.
+Zo stuhnutej hmoty rukami vytvarujeme guľôčky, ktoré polejeme vychladnutou čokoládovou polevou. Dáme ich na 30 minút do chladničky, aby boli úplne studené a potom ich dozdobíme roztopenou bielou čokoládou.
+
+=== medovo_orechove_gule
+nazov: Medovo-orechové gule
+pod: cukrovie
+vytazok: 30 porcií | porcie: 30 | scale: piece
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/medovo-orechove-gule | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+230 g hladkej múky | hladká múka | muka | 230 | g
+100 g mletých vlašských orechov | vlašské orechy | orechy | 100 | g
+½ lyžičky kypriaceho prášku do pečiva | kypriaci prášok | prasok | 0.5 | lyzicka
+½ lyžičky sódy bikarbóny | sóda bikarbóna | soda | 0.5 | lyzicka
+1 lyžička perníkového korenia | perníkové korenie | pernikove_korenie | 1 | lyzicka
+50 g práškového cukru | práškový cukor | cukor_mly | 50 | g
+60 g masla | maslo | maslo | 60 | g
+3 lyžice medu | med | med | 3 | lyzica
+2 vajcia | vajcia | vajce | 2 | ks
+125 g kondenzovaného mlieka | kondenzované mlieko | kondenz | 125 | g
+## Servírovanie
+mleté vlašské orechy | vlašské orechy | orechy | 0 |  | Servírovanie
+[postup]
+Múku, orechy, kypriaci prášok, sódu bikarbónu, perníkové korenie, cukor, 30 g masla, med a vajcia spolu zmiešame a vypracujeme pevné cesto. Cesto rozvaľkáme na plech a pečieme v rúre vyhriatej na 180 °C približne 10 minút. Upečené ho necháme úplne vychladnúť.
+Vychladnuté cesto rozmrvíme. Pridáme kondenzované mlieko, 30 g masla a opäť vypracujeme cesto, z ktorého tvoríme malé guľôčky.
+### Servírovanie
+[Servírovanie] Guľôčky servírujeme obalené v mletých vlašských orechoch.

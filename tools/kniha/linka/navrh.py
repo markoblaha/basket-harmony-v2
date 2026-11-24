@@ -7,8 +7,12 @@ import json, re, sys
 
 BRANDS = r"\s+(Belbake|Pilos|Kania|Alesto( Fine)?|Fin Carr[ée]|Vita D[´'’]or|Milbona|Maribel|Sympathica|Freshona|Tastino|Mikado|Promienna|Uniferm|Gardis|Confeira|Italiamo|Lovilio|Flaggis|Bellarom|Pikok|Alliance|Primadonna|Dr\. ?Oetker(?= |$)|Alpenmark|Deluxe|Solevita|Snack Day|Crownfield|Baresa|Combino|Vitasia|Kuchyňa Lidla|Lidl|Fairglobe|Way to Go|Bellarom|Dulano|Cien|Confiserie Firenze|Campo Largo|Gelatelli|Vemondo|Milbonaa?|Queen Margot|Armilar|Sondey|Chef Select( & You)?|Vita D‘or|Mlekovita)(?=\s|$|,)"
 FOODS = [  # (regex v názve, potravina) – prvá zhoda vyhráva
+    (r"perníkov\S* koreni|korenie spekulatius", "pernikove_korenie"), (r"rozpustn\S* káv|instantn\S* káv", "instantna_kava"), (r"kávov\S* zŕn|espress|mlet\S* káv", "kava"),
+    (r"pomaranč\S* kôr|kôr\S* z \d* ?pomaranč", "pomarancova_kora"), (r"farbiv|farba gél", "farbivo"), (r"smeta-fix|stužovač", "stuzovac"),
+    (r"polev\S* svetl|svetl\S* polev|biel\S* polev|zdobiac\S* polev", "cokolada_biela"), (r"zdobeni|perličk|posýpk\S* farebn", "cukrove_zdobenie"),
+    (r"fondán", "fondan"), (r"aníz", "aniz"), (r"rozmarín", "rozmarin"), (r"masť", "mast"), (r"ananás", "ovocie"), (r"vanilkov\S* extrakt", "vanilka"),
     (r"lístkov\S* cest|cesto lístkov", "listkove_cesto"), (r"mal[ií]n", "maliny"), (r"zemiak", "zemiaky"), (r"javorov", "javorovy_sirup"), (r"mät", "mata"),
-    (r"krupic", "krupica"), (r"vanilkov\S* struk|vanilkový lusk", "vanilka"), (r"klinč", "klincek"), (r"solamyl|gustin", "skrob"), (r"nektarin", "ovocie"),
+    (r"krupicov\S* cuk", "cukor"), (r"krupic", "krupica"), (r"granátov", "ovocie"), (r"vanilkov\S* struk|vanilkový lusk", "vanilka"), (r"klinč", "klincek"), (r"solamyl|gustin", "skrob"), (r"nektarin", "ovocie"),
     (r"ovsen\S* vločk", "ovsene_vlocky"), (r"mango", "mango"), (r"pšen", "pseno"), (r"vianočk", "vianocka"), (r"zmrzlin", "zmrzlina"), (r"čerešn", "ceresne"), (r"kompót višň|višňov\S* kompót", "visne"), (r"zlat\S* stebl", "skrob"), (r"kefír", "kefir"),
     (r"kysl\S* smotan|smotana kysl", "kysla_smotana"), (r"poleva mliečn|mliečn\S* polev", "cokolada_mliecna"), (r"trstinov\S* cukor s rum", "cukor"),
     (r"kôr\S* z \d* ?citrón", "citron_kora"), (r"strúhank", "struhanka"),
@@ -110,7 +114,11 @@ def oetker(d, rid, sub):
         l = L[k]
         if re.match(r"^(CELKOVO|PRÍPRAVA|DOBA PEČENIA|ODPOČINOK|UKÁŽ)", l) or re.fullmatch(r"\d+( MIN)?", l): k += 1; continue
         if l == "Náš tip" and k + 1 < end: steps.append(("TIP", L[k + 1], head)); k += 2; continue
-        if l.startswith("Doba pečenia:") and steps:
+        if re.match(r"^(Elektrická|Teplovzdušná|Plynová) rúra", l) and steps:  # rúra bez riadku „Doba pečenia“
+            parts = [l]
+            while k + 1 < end and re.match(r"^(Elektrická|Teplovzdušná|Plynová) rúra", L[k + 1]): k += 1; parts.append(L[k])
+            kind, txt, hd = steps[-1]; steps[-1] = (kind, txt + " " + ", ".join(parts[:1] + [p[0].lower() + p[1:] for p in parts[1:]]) + ".", hd); k += 1; continue
+        if re.match(r"Doba (pečenia|sušenia):", l) and steps:
             parts = [l.rstrip(".")]
             while k + 1 < end and re.match(r"^(Elektrická|Teplovzdušná|Plynová) rúra", L[k + 1]): k += 1; parts.append(L[k])
             bake = parts[0] + ". " + ", ".join(parts[1:2] + [p[0].lower() + p[1:] for p in parts[2:]]) + ("." if len(parts) > 1 else "")
