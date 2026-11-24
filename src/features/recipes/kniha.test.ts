@@ -243,4 +243,10 @@ describe("množstvá priamo v postupe", () => {
     const out = stepAmounts([{ text: "Záviny potrite rozšľahaným vajcom." }], s as never, amountOf);
     expect(show(out[0]!)).toBe("Záviny potrite rozšľahaným vajcom (z 3 ks).");
   });
+  it("surovina bez množstva („škorica na dochutenie“) sa v kroku zvýrazní bez zátvorky", () => {
+    const s = [ing("skorica", 0, "", "škorica", "mletá škorica na dochutenie")];
+    const out = stepAmounts([{ text: "Vmiešajte škoricu." }], s as never, amountOf);
+    expect(show(out[0]!)).toBe("Vmiešajte škoricu.");
+    expect(out[0]!.filter((x) => x.mark).map((x) => x.text.slice(x.text.length - x.mark!))).toEqual(["škoricu"]);
+  });
 });

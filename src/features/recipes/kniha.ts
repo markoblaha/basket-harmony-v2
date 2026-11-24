@@ -168,7 +168,17 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
     type Hit = { ing: Ingredient; start: number; end: number; score: number; part: boolean; adj: boolean; quiet?: boolean };
     const hits: Hit[] = [];
     for (const ing of scaled) {
-      if (seen.has(ing) || !ing.qty) continue;
+      if (seen.has(ing)) continue;
+      // Surovina bez množstva („škorica na dochutenie“): len zvýraznenie prvej zmienky, bez zátvorky.
+      if (!ing.qty) {
+        const pat0 = nounPattern(ing);
+        const m0 = pat0 ? text.match(new RegExp(`(^|[^${LETTER}])(${pat0})[${LETTER}]*`, "i")) : null;
+        if (m0 && !steps.slice(0, si).some((p) => pat0 && new RegExp(`(^|[^${LETTER}])(${pat0})`, "i").test(p.text))) {
+          const s0 = m0.index! + m0[1]!.length;
+          hits.push({ ing, start: s0, end: s0 + m0[0].length - m0[1]!.length, score: -100, part: false, adj: false, quiet: true });
+        }
+        continue;
+      }
       // Krok patrí k inej skupine surovín zdroja, kde je tá istá potravina („maslo“ do cesta, nie do drobenky).
       if (st.ingGroup && ing.group !== st.ingGroup && scaled.some((o) => o !== ing && o.food === ing.food && o.group === st.ingGroup)) continue;
       // Surovina skupiny, ktorej vlastné kroky prídu až neskôr, sa v skoršom kroku inej skupiny nepočíta
@@ -286,7 +296,8 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
     // Len zvýraznenie (bez množstva) nesmie prekryť skutočnú zmienku s množstvom.
     for (let i = picked.length - 1; i >= 0; i--) {
       const q = picked[i]!;
-      if (q.quiet && picked.some((o) => !o.quiet && o.start < q.end && q.start < o.end)) picked.splice(i, 1);
+      // aj tesne pred ňou („arašidovým | maslom“ – prívlastok patrí k zmienke s množstvom)
+      if (q.quiet && picked.some((o) => !o.quiet && o.start <= q.end + 1 && q.start < o.end)) picked.splice(i, 1);
     }
     const segs: StepSeg[] = [];
     let pos = 0;
