@@ -1,0 +1,309 @@
+=== zltkove_rezy
+nazov: Žĺtkové rezy
+pod: kolace_rezy
+vytazok: 24 porcií (plech cca 35 × 40 cm) | porcie: 24 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/zltkove-rezy | Kuchyňa Lidla | Adriana Poláková | |
+jazyk: sk
+[suroviny]
+## Cesto
+250 g masla | maslo | maslo | 250 | g
+200 g práškového cukru | práškový cukor | cukor_mly | 200 | g
+250 g nasekaných vlašských orechov | vlašské orechy | orechy | 250 | g
+150 g polohrubej múky | polohrubá múka | muka_polohruba | 150 | g
+3 lyžičky kypriaceho prášku do pečiva | prášok do pečiva | prasok | 3 | lyzicka
+6 bielkov | bielky | bielok | 6 | ks
+maslo na vymastenie plechu | maslo | maslo | 0 |
+polohrubá múka na vysypanie plechu | polohrubá múka | muka_polohruba | 0 |
+## Žĺtková poleva
+6 žĺtkov | žĺtky | zltok | 6 | ks
+250 g práškového cukru | práškový cukor | cukor_mly | 250 | g
+## Na ozdobenie
+čokoláda na varenie (52 % kakaa) | čokoláda na varenie | cokolada_horka | 0 |
+[postup]
+### Cesto
+[Cesto] Maslo s práškovým cukrom vyšľaháme mixérom dopenista. Potom primiešame orechy a múku zmiešanú s práškom do pečiva. Na záver metličkou zľahka primiešame sneh z bielkov.
+[Cesto] Cesto vylejeme a rovnomerne rozotrieme na plech vytretý maslom a vysypaný múkou. Pečieme v predhriatej rúre približne 25 minút pri 180 °C.
+### Žĺtková poleva
+[Žĺtková poleva] Žĺtky vymiešame metličkou s práškovým cukrom dohladka.
+### Žĺtkové rezy
+[Na ozdobenie] Koláč vyberieme z rúry a na horúci natrieme žĺtkovú polevu, ktorá na koláči pekne zatuhne. Vychladnutý koláč môžeme ozdobiť rozpustenou čokoládou.
+
+=== zerbo_rezy
+nazov: Žerbó rezy
+pod: kolace_rezy
+vytazok: 24 porcií (plech cca 28 × 24 cm) | porcie: 24 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/zerbo-rezy | Kuchyňa Lidla | Veronika Bušová | |
+jazyk: sk
+[suroviny]
+## Cesto
+100 ml teplého mlieka (3,5 %) | mlieko | mlieko | 100 | ml
+12 g čerstvého droždia | čerstvé droždie | drozdie | 12 | g
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g
+400 g polohrubej múky | polohrubá múka | muka_polohruba | 400 | g
+80 g zmäknutého masla | maslo | maslo | 80 | g
+70 g bravčovej masti | bravčová masť | mast | 70 | g
+2 žĺtky | žĺtky | zltok | 2 | ks
+## Náplň
+300 g slivkového lekváru | slivkový lekvár | dzem | 300 | g
+300 g mletých vlašských orechov | mleté vlašské orechy | orechy | 300 | g
+40 g škoricového cukru | škoricový cukor | skoricovy_cukor | 40 | g
+## Zdobenie
+150 g horkej čokolády (74 %) | horká čokoláda | cokolada_horka | 150 | g
+50 g masla | maslo | maslo | 50 | g
+1 hrsť vlašských orechov | vlašské orechy | orechy | 1 | hrst
+[postup]
+### Cesto
+[Cesto] V teplom mlieku rozmiešame rozdrobené droždie, polovicu cukru a lyžicu múky. Necháme na teplom mieste približne 5 – 10 minút podkysnúť.
+[Cesto] Potom v robote zmiešame všetky zvyšné suroviny spolu s vykysnutým kváskom a na strednej rýchlosti vymiesime elastické cesto. Následne ho rukami pár ťahmi premiesime, rozdelíme na 3 rovnaké časti, zabalíme do fólie a necháme 10 minút odpočinúť v chladničke.
+[Cesto] Každú časť na pomúčenej ploche rozvaľkáme na rozmer plechu a prebytočné okraje zrežeme.
+### Náplň
+[Náplň] Na dno plechu vystlaného papierom na pečenie uložíme prvý plát. Poprepichujeme ho vidličkou, potrieme polovicou lekváru a posypeme polovicou zmesi orechov a cukru. Opatrne pomocou lyžice utlačíme. Rovnakým spôsobom pripravíme ďalšiu vrstvu.
+[Náplň] Ukončíme posledným plátom, ktorý poprepichujeme vidličkou, prikryjeme utierkou a necháme na teplom mieste 30 minút vykysnúť.
+[Náplň] Pečieme v rúre vyhriatej na 170 °C asi 45 minút. Upečený koláč necháme najprv vychladnúť a potom ho pomocou druhého plechu vyklopíme.
+### Zdobenie
+[Zdobenie] Vo vodnom kúpeli roztopíme nasekanú čokoládu spolu s maslom. Polevu rovnomerne nanesieme na koláč a necháme stuhnúť v mrazničke.
+[Zdobenie] Koláč nakrájame nožom namočeným do horúcej vody a dozdobíme celými a nasekanými orechmi.
+
+=== kavove_rezy
+nazov: Kávové rezy so šľahačkou
+pod: zakusky
+vytazok: 24 porcií (plech cca 35 × 40 cm) | porcie: 24 | scale: piece
+stranka: cas=4 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kavove-rezy-so-slahackou | Kuchyňa Lidla | Adriana Poláková | |
+jazyk: sk
+[suroviny]
+## Cesto
+6 vajíčok | vajcia | vajce | 6 | ks
+6 lyžíc práškového cukru | práškový cukor | cukor_mly | 6 | lyzica
+3 lyžice rastlinného oleja | rastlinný olej | olej | 3 | lyzica
+6 lyžíc polohrubej múky | polohrubá múka | muka_polohruba | 6 | lyzica
+1 lyžica kakaa | kakao | kakao | 1 | lyzica
+2 lyžičky kypriaceho prášku do pečiva | prášok do pečiva | prasok | 2 | lyzicka
+100 g nasekaných vlašských orechov | vlašské orechy | orechy | 100 | g
+maslo na vymastenie plechu | maslo | maslo | 0 |
+polohrubá múka na vysypanie plechu | polohrubá múka | muka_polohruba | 0 |
+## Krém
+4 vajíčka | vajcia | vajce | 4 | ks
+3 lyžice trstinového cukru | trstinový cukor | cukor | 3 | lyzica
+50 ml silnej kávy (aj so zrniečkami) | silná káva | kava | 50 | ml
+1 lyžica kakaa | kakao | kakao | 1 | lyzica
+250 g zmäknutého masla | maslo | maslo | 250 | g
+500 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 500 | ml
+## Na ozdobenie
+50 g čokolády na varenie (52 % kakaa) | čokoláda na varenie | cokolada_horka | 50 | g
+[postup]
+### Cesto
+[Cesto] Celé vajíčka s práškovým cukrom vyšľaháme mixérom do peny. Potom k nim za stáleho šľahania po lyžiciach zašľaháme olej. V druhej miske zmiešame múku, kakao a prášok do pečiva. Sypkú zmes po častiach metličkou zľahka vmiešame do vaječnej zmesi. Na záver vmiešame do cesta aj nasekané orechy.
+[Cesto] Cesto vylejeme na plech vytretý maslom a vysypaný múkou. Niekoľkokrát ním silno buchneme o pracovnú dosku, aby bublinky v ceste popraskali. Pečieme približne 20 minút v predhriatej rúre pri teplote 180 °C. Upečený korpus necháme vychladnúť.
+### Krém
+[Krém] V miske zmiešame vajíčka, trstinový cukor, vychladnutú kávu aj so zrniečkami a kakao. Misku preložíme do vodného kúpeľa a za stáleho šľahania pri nízkych otáčkach uvaríme hustý krém.
+[Krém] Keď krém vychladne, po častiach doňho zašľaháme zmäknuté maslo. Krém necháme v chladničke aspoň 1 hodinu stuhnúť. Medzitým vyšľaháme smotanu na pevnú šľahačku.
+### Kávové rezy so šľahačkou
+Na vychladnuté cesto rovnomerne natrieme krém. Na vrstvu krému natrieme šľahačku.
+[Na ozdobenie] Vrch ozdobíme čokoládovými hoblinkami alebo nastrúhanou čokoládou. Pred podávaním necháme koláč dôkladne stuhnúť.
+
+=== snehova_kokosova_torta
+nazov: Snehová kokosová torta s malinami
+pod: torty
+vytazok: 12 porcií (forma s priemerom 22 cm) | porcie: 12 | scale: piece
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/snehova-kokosova-torta-s-malinami | Kuchyňa Lidla | Veronika Bušová | |
+jazyk: sk
+[suroviny]
+## Korpus
+225 g masla | maslo | maslo | 225 | g
+300 g kryštálového cukru | kryštálový cukor | cukor | 300 | g
+260 g hladkej múky | hladká múka | muka | 260 | g
+1 kypriaci prášok do pečiva | prášok do pečiva | prasok | 1 | pack
+100 g strúhaného kokosu | strúhaný kokos | kokos | 100 | g
+250 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 250 | ml
+120 g bielkov (z cca 4 vajec) | bielky | bielok | 120 | g
+1 lyžička soli | soľ | sol | 1 | lyzicka
+## Náplň
+200 g malinového džemu | malinový džem | dzem | 200 | g
+250 g čerstvých malín | maliny | maliny | 250 | g
+## Sneh
+180 g bielkov (z cca 6 vajec) | bielky | bielok | 180 | g
+300 g kryštálového cukru | kryštálový cukor | cukor | 300 | g
+## Ozdoba
+50 g strúhaného kokosu | strúhaný kokos | kokos | 50 | g
+200 g čerstvých malín | maliny | maliny | 200 | g
+[postup]
+### Korpus
+[Korpus] Maslo s cukrom šľaháme asi 5 minút do peny. Medzitým zmiešame múku, kypriaci prášok a kokos. Do maslovej peny za stáleho miešania striedavo pridávame pripravené sypké suroviny a mlieko.
+TIP: Všetky suroviny musia mať izbovú teplotu, aby sa cesto nezrazilo.
+[Korpus] Bielky so soľou vyšľaháme dotuha a vmiešame do cesta.
+[Korpus] Cesto nalejeme do formy vystlanej papierom na pečenie a pečieme v rúre vyhriatej na 170 °C približne hodinu.
+### Náplň
+[Náplň] Upečený vychladnutý korpus vyberieme z formy a pozdĺžne prerežeme na polovicu. Spodnú časť potrieme asi tretinou džemu, prikryjeme druhou polovicou korpusu, na ktorú tiež nanesieme cca tretinu džemu. Na tortu tesne vedľa seba úhľadne poukladáme maliny, ktoré prelejeme zvyšným džemom.
+### Sneh
+[Sneh] Bielky spolu s cukrom šľaháme vo vodnom kúpeli, kým sa cukor úplne rozpustí a zmes je horúca na dotyk. Potom ich v mixéri na najvyšších otáčkach šľaháme do pevného snehu, kým vychladnú.
+[Sneh] Sneh kopcovito nanesieme na tortu, pomocou lyžice na ňom vytvoríme vzor a oflambujeme.
+TIP: Ak flambovaciu pištoľ nemáte, tento krok môžete vynechať.
+### Ozdoba
+[Ozdoba] Snehovú tortu posypeme kokosom a dozdobíme malinami.
+TIP: Pred podávaním necháme stuhnúť v chladničke.
+
+=== esterhazy_rezy
+nazov: Esterházy rezy
+pod: zakusky
+vytazok: 20 porcií (2 plechy 33 × 46 cm) | porcie: 20 | scale: piece
+stranka: cas=2 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/esterhazy-rezy | Kuchyňa Lidla | Veronika Bušová | |
+jazyk: sk
+[suroviny]
+## Korpus
+200 g bielkov (z 5 vajec) | bielky | bielok | 200 | g
+štipka soli | soľ | sol | 1 | stipka
+200 g kryštálového cukru | kryštálový cukor | cukor | 200 | g
+200 g pomletých lieskových orechov | mleté lieskové orechy | lieskove_oriesky | 200 | g
+1 lyžička mletej škorice | mletá škorica | skorica | 1 | lyzicka
+## Krém
+30 g kukuričného škrobu | kukuričný škrob | skrob | 30 | g
+30 g polohrubej múky | polohrubá múka | muka_polohruba | 30 | g
+70 g kryštálového cukru | kryštálový cukor | cukor | 70 | g
+3 žĺtky | žĺtky | zltok | 3 | ks
+300 ml mlieka | mlieko | mlieko | 300 | ml
+250 g masla | maslo | maslo | 250 | g
+450 g marhuľového džemu | marhuľový džem | dzem | 450 | g
+## Poleva
+350 g práškového cukru | práškový cukor | cukor_mly | 350 | g
+60 ml tuzemáku | tuzemák | rum | 60 | ml
+70 g horkej čokolády | horká čokoláda | cokolada_horka | 70 | g
+15 ml rastlinného oleja | rastlinný olej | olej | 15 | ml
+[postup]
+### Korpus
+[Korpus] Bielky šľaháme so štipkou soli a postupne pridávame cukor. Šľaháme približne 10 minút, kým sa cukor v snehu úplne rozpustí. Do snehu prisypeme najemno mleté orechy a štipku škorice.
+[Korpus] Dva rovnaké plechy na pečenie vystelieme papierom a cesto rozdelené na dve polovice rovnomerne nanesieme na plechy. Pečieme v rúre vyhriatej na 170 °C približne 20 minút. Po upečení necháme pláty cesta vychladnúť na plechu.
+### Krém
+[Krém] V hrnci zmiešame kukuričný škrob, múku, cukor a žĺtky. Prilejeme mlieko, zmes rozmiešame dohladka a uvaríme hustý puding.
+[Krém] Horúci puding šľaháme v robote a keď mierne vychladne, pridáme maslo izbovej teploty a opäť prešľaháme.
+[Krém] Vychladnuté pláty cesta rozkrojíme na polovicu a potrieme vrstvou džemu a krému. Preložíme ďalším plátom a pokračujeme, kým spracujeme všetky pláty cesta, džem a krém. Dezert necháme stuhnúť v chladničke ideálne do ďalšieho dňa.
+### Poleva
+[Poleva] V mise zmiešame cukor s tuzemákom. Čokoládu s olejom zohrejeme a prelejeme do cukrárskeho vrecka.
+[Poleva] Na dezert najskôr nanesieme polevu z cukru a tuzemáku. Následne pomocou cukrárskeho vrecka s čokoládou a cukrom urobíme na cukrovú polevu zvislé čiary, z ktorých pomocou špajdle urobíme ozdobný vzor.
+Dezert necháme stuhnúť v chladničke a pred podávaním ho nakrájame na rezy.
+
+=== tiramisu_torta
+nazov: Tiramisu torta s višňami
+pod: torty
+vytazok: 12 porcií (forma s priemerom 24,5 cm) | porcie: 12 | scale: piece
+stranka: cas=2 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/tiramisu-torta-s-visnami | Kuchyňa Lidla | Veronika Bušová | |
+jazyk: sk
+[suroviny]
+## Korpus
+6 bielkov | bielky | bielok | 6 | ks
+štipka soli | soľ | sol | 1 | stipka
+140 g kryštálového cukru | kryštálový cukor | cukor | 140 | g
+6 žĺtkov | žĺtky | zltok | 6 | ks
+190 g polohrubej múky | polohrubá múka | muka_polohruba | 190 | g
+12 g kypriaceho prášku do pečiva | prášok do pečiva | prasok | 12 | g
+## Puding
+40 g Zlatého klasu | Zlatý klas | skrob | 40 | g
+30 g kryštálového cukru | kryštálový cukor | cukor | 30 | g
+50 ml tuzemáku | tuzemák | rum | 50 | ml
+680 g višní v náleve | višne v náleve | visne | 680 | g
+## Krém
+200 g bielej čokolády | biela čokoláda | cokolada_biela | 200 | g
+750 g mascarpone | mascarpone | mascarpone | 750 | g
+500 ml smotany na šľahanie (40 %) | smotana na šľahanie | smotana_sladka | 500 | ml
+## Sirup
+200 ml mlieka | mlieko | mlieko | 200 | ml
+20 g instantnej kávy | instantná káva | instantna_kava | 20 | g
+100 ml tuzemáku | tuzemák | rum | 100 | ml
+100 ml sladeného kondenzovaného mlieka | sladené kondenzované mlieko | kondenz | 100 | ml
+## Na posypanie
+100 g horkej čokolády | horká čokoláda | cokolada_horka | 100 | g
+200 g čerstvých višní | čerstvé višne | visne | 200 | g
+[postup]
+### Korpus
+[Korpus] Bielky šľaháme so štipkou soli. Počas šľahania postupne pridávame cukor, až kým vznikne vyšľahaná zmes. Následne primiešame žĺtky, prisypeme preosiatu múku a prášok do pečiva.
+[Korpus] Zmes vlejeme do formy vystlanej papierom na pečenie a pečieme v rúre vyhriatej na 170 °C približne 45 minút. Dozlatista upečený korpus necháme úplne vychladnúť vo forme.
+### Puding
+[Puding] V mise zmiešame Zlatý klas s kryštálovým cukrom. Prilejeme tuzemák a rozmiešame dohladka.
+[Puding] Višne v náleve aj s nálevom zohrejeme. Prilejeme pripravenú tekutú zmes a prevaríme na hustý puding. Uvarený puding necháme vychladnúť.
+### Krém
+[Krém] Bielu čokoládu roztopíme vo vodnom kúpeli. Mascarpone vyšľaháme so smotanou na šľahanie do polotuha. Roztopenú bielu čokoládu zašľaháme do krému. Krém preložíme do cukrárskeho vrecka.
+### Sirup
+[Sirup] Mlieko zohrejeme, prisypeme kávu a rozmiešame. Do sirupu prilejeme tuzemák a sladené kondenzované mlieko, čím sirup okamžite ochladíme.
+Korpus vyrežeme z formy, pretočíme, stiahneme papier na pečenie a nakrájame ho na tri rovnaké časti. Spodný korpus napustíme sirupom. Pridáme vrstvu krému, višne a prikryjeme druhým korpusom. Opäť nalejeme sirup, pridáme višne, krém a prikryjeme aj posledným korpusom. Ten tiež napustíme sirupom.
+[Na posypanie] Na vrch ozdobne nanesieme krém, posypeme nastrúhanou horkou čokoládou a ozdobíme čerstvými višňami.
+
+=== orechove_kocky
+nazov: Orechové kocky
+pod: kolace_rezy
+vytazok: asi 16 ks (plát 30 × 40 cm) | porcie: 16 | scale: piece
+stranka: cas=45 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/orechove-kocky | Dr. Oetker | Dr. Oetker | |
+jazyk: sk
+[suroviny]
+## Na cesto
+160 g hladkej múky | hladká múka | muka | 160 | g
+70 g strúhaných mandlí | strúhané mandle | mandle | 70 | g
+1 zarovnaná kávová lyžička kypriaceho prášku do pečiva Dr. Oetker | prášok do pečiva | prasok | 1 | lyzicka
+štipka soli | soľ | sol | 1 | stipka
+70 g cukru | cukor | cukor | 70 | g
+0,5 balenia vanilínového cukru Dr. Oetker | vanilínový cukor | cukor_vanil | 0.5 | pack
+100 g zmäknutého masla | maslo | maslo | 100 | g
+1 vajce | vajce | vajce | 1 | ks
+2 polievkové lyžice mlieka | mlieko | mlieko | 2 | lyzica
+## Na náplň
+100 g strúhaných vlašských orechov | strúhané vlašské orechy | orechy | 100 | g
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g
+0,5 balenia vanilínového cukru Dr. Oetker | vanilínový cukor | cukor_vanil | 0.5 | pack
+3 polievkové lyžice rumu | rum | rum | 3 | lyzica
+trochu vody | voda | voda | 0 |
+## Na posypanie
+1 polievková lyžica práškového cukru | práškový cukor | cukor_mly | 1 | lyzica
+[postup]
+### Príprava cesta
+[Na cesto] Na prípravu cesta v mise zmiešame múku s mandľami, kypriacim práškom, soľou, cukrom a vanilínovým cukrom. Pridáme maslo, vajce a mlieko a ručne vypracujeme hladké cesto. Cesto zabalíme do mikroténového vrecka a odložíme asi na 30 minút do chladničky.
+[Na cesto] Cesto na pomúčenej pracovnej ploche pomocou váľka vyvaľkáme na plát s rozmermi 30 × 40 cm, ktorý prenesieme na vymastený a múkou vysypaný plech. Vložíme do predhriatej rúry a pečieme. Doba pečenia: asi 30 minút. Elektrická rúra: 180 °C, teplovzdušná rúra: 160 °C.
+Plát necháme vychladnúť. Potom ho rozdelíme na polovicu.
+### Príprava náplne
+[Na náplň] Na prípravu náplne v mise zmiešame orechy s cukrom a vanilínovým cukrom. Pridáme rum a vodu a vymiešame. Náplň rozotrieme na polovicu plátu a druhým plátom zakryjeme.
+[Na posypanie] Nakrájame na kocky a posypeme práškovým cukrom.
+
+=== smotanova_torta_cucoriedky
+nazov: Smotanová torta s čučoriedkami
+pod: torty
+vytazok: asi 12 porcií (forma s priemerom 26 cm) | porcie: 12 | scale: piece
+stranka: cas=70 min; narocnost=1
+zdroj: https://www.oetker.sk/recipes/r/smotanova-torta-s-cucoriedkami | Dr. Oetker | Dr. Oetker | 5 | 4
+jazyk: sk
+[suroviny]
+## Na cesto
+3 vajcia | vajcia | vajce | 3 | ks
+140 g práškového cukru | práškový cukor | cukor_mly | 140 | g
+3 zarovnané polievkové lyžice oleja | olej | olej | 3 | lyzica
+6 polievkových lyžíc vlažnej vody | vlažná voda | voda | 6 | lyzica
+180 g hladkej múky | hladká múka | muka | 180 | g
+1 balíček kypriaceho prášku do pečiva Dr. Oetker | prášok do pečiva | prasok | 1 | pack
+## Na náplň
+200 g čučoriedkového kompótu | čučoriedkový kompót | cucoriedky | 200 | g
+250 g kyslej smotany | kyslá smotana | kysla_smotana | 250 | g
+4 zarovnané polievkové lyžice práškového cukru | práškový cukor | cukor_mly | 4 | lyzica
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+1 balíček Želatínového stužovača Dr. Oetker | želatínový stužovač | zelatina | 1 | pack
+100 ml vody | voda | voda | 100 | ml
+## Na ozdobenie
+250 ml vody | voda | voda | 250 | ml
+250 ml šťavy z kompótu | šťava z kompótu | cucoriedky | 250 | ml
+1 balíček Zlatého klasu Dr. Oetker (40 g) | Zlatý klas | skrob | 1 | pack
+2 zarovnané polievkové lyžice cukru | cukor | cukor | 2 | lyzica
+[postup]
+### Príprava cesta a pečenie
+[Na cesto] Na prípravu cesta v mise vyšľaháme vajcia s cukrom elektrickým ručným šľahačom na najvyššom stupni do peny. Pridáme olej, vodu a múku zmiešanú s kypriacim práškom a na najnižšom stupni vymiešame dohladka.
+[Na cesto] Cesto rozotrieme do vymastenej a múkou vysypanej formy. Vložíme do predhriatej rúry a pečieme. Doba pečenia: 30 minút. Elektrická rúra: 170 °C, teplovzdušná rúra: 150 °C.
+Korpus necháme vychladnúť.
+### Príprava náplne
+[Na náplň] Na prípravu náplne necháme kompót na sitku odkvapkať. V mise metličkou vymiešame kyslú smotanu s cukrom. Smotanu ušľaháme elektrickým ručným šľahačom na najvyššom stupni dotuha a zľahka vmiešame do zmesi. Želatínový stužovač pripravíme s vodou podľa návodu na obale a ihneď vmiešame do kyslej smotany.
+### Rozotretie náplne na korpus
+Korpus preložíme na podnos a okolo upevníme očistený okraj formy. Náplň rovnomerne rozotrieme na korpus a uhladíme. Odložíme asi na 1 hodinu do chladničky.
+[Na náplň] Odkvapkané čučoriedky rozložíme na náplň.
+### Príprava želé
+[Na ozdobenie] Na prípravu želé privedieme v kastróliku vodu do varu. V šťave rozmiešame Zlatý klas s cukrom, nalejeme do vriacej vody a povaríme asi 1 minútu. Opatrne nalejeme na čučoriedky. Odložíme do chladničky a necháme stuhnúť.
+TIP: Namiesto Zlatého klasu môžeme použiť Cukrárenské želé červené Dr. Oetker.

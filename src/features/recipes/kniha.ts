@@ -164,6 +164,9 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
       if (seen.has(ing) || !ing.qty) continue;
       // Krok patrí k inej skupine surovín zdroja, kde je tá istá potravina („maslo“ do cesta, nie do drobenky).
       if (st.ingGroup && ing.group !== st.ingGroup && scaled.some((o) => o !== ing && o.food === ing.food && o.group === st.ingGroup)) continue;
+      // Surovina skupiny, ktorej vlastné kroky prídu až neskôr, sa v skoršom kroku inej skupiny nepočíta
+      // („žĺtok“ v piškótach nie je žĺtok do krému, ktorý sa robí až potom).
+      if (st.ingGroup && ing.group && ing.group !== st.ingGroup && si < (firstOf.get(ing.group) ?? -1)) continue;
       if (ing.food === "voda" && ing.group && si < (firstOf.get(ing.group) ?? 0)) continue;
       if (ing.group && groupDone.has(ing.group) && sg !== ing.group && scaled.some((o) => o.food === ing.food && o.group !== ing.group)) continue;
       const pat = nounPattern(ing);
@@ -183,6 +186,12 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         const noun = words(ing).find((w) => !ADJ.test(w) && w !== "pyré");
         if (isAdj && next && noun && !text.slice(start, end).toLowerCase().startsWith(stem(noun).slice(0, 3)) && !(next && next[1]!.toLowerCase().startsWith(stem(noun).slice(0, 3)))) continue;
         if (isAdj && next && GENERIC.test(next[1]!) && !words(ing).some((w) => w.startsWith(next[1]!.toLowerCase().slice(0, 4)))) continue;
+        // Prídavné meno od suroviny pred názvom inej suroviny („kakaovú smotanu“ je smotana, nie kakao).
+        if (isAdj && next) {
+          const nx = next[1]!.toLowerCase();
+          const hits = (o: Ingredient) => words(o).some((w) => !ADJ.test(w) && w.length >= 4 && nx.startsWith(stem(w).slice(0, Math.max(3, stem(w).length - 1))));
+          if (!hits(ing) && scaled.some((o) => o.food !== ing.food && hits(o))) continue;
+        }
         if (next && !/^(a|aj|alebo|na|do|so|vo|zo|pre|sa)$/i.test(next[1]!) && (isAdj || words(ing).some((w) => next[1]!.toLowerCase().startsWith(stem(w).slice(0, Math.max(3, stem(w).length - 1)))))) end += next[0].length;
         const word = text.slice(start, end);
         // Prívlastok pred slovom patrí inej surovine („vanilkovom cukre“ nie je práškový cukor).
@@ -202,7 +211,9 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         // „okrem masla“, „bez cukru“, „namiesto smotany“: surovina sa práve nepridáva – žiadne množstvo.
         if (/(^|\s)(okrem|bez|namiesto|miesto)\s+([^\s,]+\s+)?$/i.test(before)) continue;
         // „Formu vymažte maslom a vysypte múkou“: na vymastenie formy, nie surovina do cesta.
-        if (/(vymaž|vymast|vytri|vysyp)\S*\s+([^\s,]+\s+)?$/i.test(before)) continue;
+        if (/(vymaž|vymaz|vymast|vytri|vytret|vysyp)\S*\s+([^\s,]+\s+)?$/i.test(before)) continue;
+        // „prebytočnej vody“: voda, ktorá z cesta či tvarohu odchádza, nie surovina.
+        if (/prebyto\S*\s+$/i.test(before)) continue;
         // Počet slovom („tri banány“, „dve vajcia“) je tiež množstvo zo zdroja.
         if (/(^|\s)(jeden|jedna|jedno|jednej|jednu|jednou|jedného|dva|dve|dvoch|dvoma|dvom|tri|troch|troma|štyri|štyroch|päť|šesť|pol)\s+([^\s,]+\s+)?$/i.test(before)) {
           seen.add(ing);

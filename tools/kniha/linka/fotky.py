@@ -7,7 +7,9 @@ python3 fotky.py <priečinok snímkov> <výstup>
 import io, json, os, re, sys, glob, hashlib, urllib.request
 from PIL import Image, ImageFilter, ImageStat
 
-MIN_W = 1000          # menšie fotky neberieme (nie sú dosť ostré na predlohu)
+MIN_LONG = 880        # dlhšia strana aspoň 880 px (aj fotka na výšku 960 × 1280)
+MIN_PX = 500_000      # a aspoň 0,5 Mpx – menšie nie sú dosť podrobné na predlohu
+MAX_RATIO = 2.2       # širšie pásy sú bannery, nie fotka jedla
 MIN_SHARP = 60.0      # 99. percentil hrán – rozmazaná fotka nemá ostré hrany ani v zaostrenej časti
 
 def originals(src):
@@ -25,6 +27,8 @@ def originals(src):
         out.append(base)
     if "oetker" in src and re.search(r"/\d+x\d+/", src):
         out.append(re.sub(r"/\d+x\d+/", "/1920x1080/", src))
+    if "images.lecker.de" in src and re.search(r",w=\d+", src):
+        out.append(re.sub(r",w=\d+", ",w=1600", src).replace(".webp", ".jpeg"))
     out.append(src)
     return list(dict.fromkeys(out))
 
@@ -86,9 +90,9 @@ def main(snap_dir, out_dir):
                     im = Image.open(io.BytesIO(b)); im.load()
                 except Exception:
                     continue
-                if not best or im.width > best[1].width:
+                if not best or im.width * im.height > best[1].width * best[1].height:
                     best = (u, im, b)
-                if im.width >= 1600:
+                if max(im.size) >= 1600:
                     break
             if not best:
                 continue
@@ -97,7 +101,8 @@ def main(snap_dir, out_dir):
             fn = f"{od}/{len(cands)+1:02d}_{h}.{(im.format or 'jpg').lower()}"
             open(fn, "wb").write(b)
             cands.append({"file": fn, "url": u, "w": im.width, "h": im.height, "sharp": round(sharp(im), 1),
-                          "title": i.get("y") == -1, "ok": im.width >= MIN_W and sharp(im) >= MIN_SHARP})
+                          "title": i.get("y") == -1, "ok": max(im.size) >= MIN_LONG and im.width * im.height >= MIN_PX
+                          and max(im.size) / min(im.size) <= MAX_RATIO and sharp(im) >= MIN_SHARP})
         json.dump(cands, open(f"{od}/kandidati.json", "w"), indent=1)
         print(rid, " ".join(f"{c['w']}x{c['h']}/{c['sharp']}{'' if c['ok'] else '✗'}" for c in cands))
 

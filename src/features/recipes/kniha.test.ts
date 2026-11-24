@@ -193,4 +193,16 @@ describe("množstvá priamo v postupe", () => {
     const out = stepAmounts([{ text: "Rozpustite maslo.", ingGroup: "Cesto" }, { text: "Prilejte mlieko s maslom.", ingGroup: "Cesto" }, { text: "Všetky suroviny zmiešajte.", ingGroup: "Drobenka" }, { text: "Posypte cukrom." }], s as never, amountOf);
     expect(out.map(show)).toEqual(["Rozpustite maslo (60 g).", "Prilejte mlieko s maslom.", "Všetky suroviny zmiešajte.", "Posypte cukrom."]);
   });
+  it("surovina neskoršej skupiny, prídavné meno pred inou surovinou, vymazanie olejom a prebytočná voda", () => {
+    const s = [ing("vajce", 1, "ks", "vajce", "1 vajce", "Piškóty"), ing("zltok", 3, "ks", "žĺtky", "3 žĺtky", "Krém"), ing("kakao", 45, "g", "holandské kakao", "45 g kakaa", "Krém"),
+      ing("smotana_sladka", 350, "ml", "smotana na šľahanie", "350 ml smotany", "Krém"), ing("olej", 30, "g", "rastlinný olej", "30 g oleja", "Krém"), ing("voda", 1, "lyzica", "voda", "1 lyžica vody", "Piškóty")];
+    const out = stepAmounts([
+      { text: "Bielok vyšľahajte, vmiešajte žĺtok. Plech vymazať rastlinným olejom.", ingGroup: "Piškóty" },
+      { text: "Pridajte vodu.", ingGroup: "Piškóty" },
+      { text: "Kakaovú smotanu vyšľahajte. Tvaroh zbavte prebytočnej vody.", ingGroup: "Krém" },
+      { text: "Žĺtky a olej zmiešajte.", ingGroup: "Krém" },
+    ], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Bielok vyšľahajte, vmiešajte žĺtok. Plech vymazať rastlinným olejom.", "Pridajte vodu (1 lyžica).",
+      "Kakaovú smotanu vyšľahajte. Tvaroh zbavte prebytočnej vody.", "Žĺtky (3 ks) a olej (30 g) zmiešajte."]);
+  });
 });

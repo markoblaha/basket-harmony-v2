@@ -23,7 +23,7 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 FOODS = set(re.findall(r"^\s*([a-z0-9_]+): f\(", open(f"{ROOT}/src/features/recipes/foods.ts").read(), re.M))
 UNITS = {"g", "ml", "ks", "lyzica", "lyzicka", "pack", "stipka", "hrncek", "hrst", ""}
-CZ = re.compile(r"\b(troub|mouk|máslo|másla|vejce|smetan|lednic|těst|nechte|přidejte|mísy|míse|ořech|žloutk|bílk|šlehač|pečicí|rendlík|krupicov)", re.I)
+CZ = re.compile(r"\b(troub|mouk|máslo|másla|vejce|smetan|lednic|těst|nechte|přidejte|mísy|míse|ořech|žloutk|bílk|šlehač|pečicí|rendlík|krupicov|lžíc|lžič|smíchej|vyšlehej)", re.I)
 
 def parse(path):
     out = []
@@ -116,7 +116,7 @@ def check(r, snap):
         for k, l in enumerate(lines):
             if re.match(r"^\(\d+x\)$", l):
                 credit = lines[k + 3] if k + 3 < len(lines) and re.match(r"\d+\. \d+\. \d{4}", lines[k + 2]) else ""
-                if re.search(r"shutterstock|unsplash|getty|adobe|pexels|pixabay", credit, re.I): err.append(f"fotka z fotobanky ({credit})")
+                if re.search(r"shutterstock|unsplash|getty|adobe|pexels|pixabay|image professionals|stockfood|profimedia|isifa", credit, re.I): err.append(f"fotka z fotobanky ({credit})")
                 break
         a = re.search(r"Autor:\s*([^\n,]+)", src)
         if not a or not re.search(r"redakc|apetit", a.group(1), re.I):
@@ -156,7 +156,10 @@ def photos(rid, fotodir, outdir, choice=None):
 
 def row(r, ph):
     page = r["page"]
-    minutes = int(re.findall(r"\d+", page["time"])[0]) if page.get("time") else 60
+    t = page.get("time", "")
+    h = re.search(r"(\d+)\s*h", t)
+    m = re.search(r"(\d+)\s*min", t)
+    minutes = (int(h.group(1)) * 60 if h else 0) + (int(m.group(1)) if m else 0) or 60
     ver = {"kind": "copy", "pipeline": "linka v1", "lang": "sk", "source_lang": r["lang"],
            "method": "recept presne podľa viditeľného textu stránky, preložený do slovenčiny; suroviny a množstvá ako v origináli",
            "source": {"site": r["src"]["site"], "author": r["src"]["author"], "rating": r["src"]["rating"], "votes": r["src"]["votes"]},
@@ -176,7 +179,7 @@ def main(work, out, txt="pilot"):
             snap = json.load(open(f"{work}/snimky/{r['id']}.json"))
             err, warn = check(r, snap)
             ph = photos(r["id"], f"{work}/fotky", f"{ROOT}/public/kniha/v2", r.get("photos")) if not err else []
-            if not ph: err.append("žiadna fotka nespĺňa kontrolu (min. 1000 px, ostrá)")
+            if not ph: err.append("žiadna fotka nespĺňa kontrolu (min. 880 px a 0,5 Mpx, ostrá)")
             print(f"{'OK ' if not err else 'CHYBA'} {r['id']:26s} suroviny {len(r['ings']):2d}, kroky {len(r['steps']):2d}, fotky {len(ph)}")
             for e in err: print("   ✗", e)
             for w in warn: print("   ·", w)

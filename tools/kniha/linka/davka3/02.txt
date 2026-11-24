@@ -1,0 +1,254 @@
+=== harlekyn
+nazov: Torta Harlekýn
+pod: torty
+vytazok: 1 torta (forma s priemerom 20–22 cm) | porcie: 1 | scale: whole
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/dort-harlekyn | Apetit | Redakcia Apetit (Apetit 2010/10) | 4.0 | 380
+[suroviny]
+## Na korpus
+5 vajec | vajcia | vajce | 5 | ks
+120 g kryštálového cukru | kryštálový cukor | cukor | 120 | g
+1 balíček vanilkového cukru | vanilkový cukor | cukor_vanil | 1 | pack
+4 polievkové lyžice rastlinného oleja | rastlinný olej | olej | 4 | lyzica
+130 g polohrubej pšeničnej múky (+ prípadne zmiešanej s 1 lyžičkou prášku do pečiva) | polohrubá múka | muka_polohruba | 130 | g
+1 čajová lyžička prášku do pečiva | prášok do pečiva | prasok | 1 | lyzicka
+30 g holandského kakaa | holandské kakao | kakao | 30 | g
+1 štipka soli | soľ | sol | 1 | stipka
+maslo na formu | maslo | maslo | 0 |
+hrubá pšeničná múka na formu | hrubá múka | muka_hruba | 0 |
+## Na kakaovú šľahačku
+350 ml smotany na šľahanie (min. 33 %) | smotana na šľahanie | smotana_sladka | 350 | ml
+30 g kryštálového cukru | kryštálový cukor | cukor | 30 | g
+45 g holandského kakaa | holandské kakao | kakao | 45 | g
+## Na dokončenie
+200 ml smotany na šľahanie (33–40 %) | smotana na šľahanie | smotana_sladka | 200 | ml
+1 balíček stužovača šľahačky | stužovač šľahačky | stuzovac | 1 | pack
+práškový cukor (podľa chuti) | práškový cukor | cukor_mly | 0 |
+holandské kakao na poprášenie (nemusí byť) | holandské kakao | kakao | 0 |
+25 g čokoládových hoblín z tmavej čokolády (nemusí byť) | čokoládové hobliny | cokolada_horka | 25 | g
+[postup]
+[Na kakaovú šľahačku] Deň vopred pripravte kakaovú smotanu. Smotanu na šľahanie povarte s kryštálovým cukrom a holandským kakaom a po vychladnutí uložte do chladničky.
+[Na korpus] Rúru predhrejte na 160 °C. Formu s priemerom 20–22 cm vymažte maslom a vyložte papierom na pečenie alebo vysypte hrubou múkou.
+[Na korpus] Vajcia vyšľahajte s oboma druhmi cukru do nadýchanej peny. Vmiešajte olej. Múku, prášok do pečiva a kakao preosejte cez jemné sitko, zmiešajte so soľou a jemne vmiešajte do cesta.
+[Na korpus] Cesto vlejte do pripravenej formy a pečte približne 45 minút alebo dovtedy, kým špajľa zapichnutá do cesta nebude po vytiahnutí suchá. Ak sa vám bude zdať, že povrch korpusu príliš rýchlo tmavne, prikryte ho kúskom alobalu a dopečte prikrytý.
+Nechajte vychladnúť, v prípade potreby zarovnajte povrch a potom korpus raz vodorovne prekrojte.
+[Na kakaovú šľahačku] Kakaovú smotanu vyšľahajte dotuha.
+[Na dokončenie] Smotanu na šľahanie vyšľahajte so stužovačom dotuha a osláďte práškovým cukrom podľa chuti.
+Tretinou kakaovej šľahačky potrite spodnú polovicu korpusu a priklopte vrchnou polovicou.
+Druhou tretinou potrite povrch aj boky torty a uhlaďte.
+Zvyšnou tretinou naplňte cukrárske vrecko s rezanou špičkou. Vyšľahanou bielou šľahačkou naplňte druhé cukrárske vrecko s rezanou špičkou.
+[Na dokončenie] Povrch torty ozdobte oboma druhmi šľahačky. Môžete poprášiť kakaom alebo dozdobiť hoblinami horkej čokolády.
+TIP: Keď korpus na Harlekýn upečiete radšej deň vopred, pôjde lepšie rozkrojiť. Nenaplnený sa dá zmraziť a skladovať až 4 mesiace. Aby zostal vláčny, zabaľte ho ešte vlahý do alobalu a zmrazte.
+TIP: „Parížsku smotanu“ môžete kúpiť hotovú v tégliku. Budete jej potrebovať asi 450 ml. A môžete ju pripraviť aj úplne bez cukru, prípadne ho dať menej podľa chuti.
+POZOR: Ak nechcete používať stužovač, rozhodne kúpte smotanu s vyšším obsahom tuku (40 %), ale šľahajte ju na najnižšie otáčky. Predídete tým jej zrazeniu.
+
+=== krtkova_torta
+nazov: Krtkova torta na plechu
+pod: torty
+vytazok: 1 plech (25 × 40 cm) | porcie: 1 | scale: whole
+stranka: cas=< 90 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/krtkuv-dort-na-plech | Apetit | Redakcia Apetit (foto: Maria Panzer / Einfach Backen) | 3.8 | 574
+[suroviny]
+## Na cesto
+225 ml slnečnicového oleja | slnečnicový olej | olej | 225 | ml
+2 vajcia | vajcia | vajce | 2 | ks
+240 g kryštálového cukru | kryštálový cukor | cukor | 240 | g
+1 balíček vanilkového cukru | vanilkový cukor | cukor_vanil | 1 | pack
+380 g hladkej pšeničnej múky | hladká múka | muka | 380 | g
+1 štipka soli | soľ | sol | 1 | stipka
+1 balíček prášku do pečiva | prášok do pečiva | prasok | 1 | pack
+4 polievkové lyžice holandského kakaa | holandské kakao | kakao | 4 | lyzica
+250 ml mlieka | mlieko | mlieko | 250 | ml
+maslo na vymazanie formy | maslo | maslo | 0 |
+## Na náplň
+600 g smotany na šľahanie | smotana na šľahanie | smotana_sladka | 600 | g
+3 balíčky stužovača šľahačky | stužovač šľahačky | stuzovac | 3 | pack
+1 balíček vanilkového cukru | vanilkový cukor | cukor_vanil | 1 | pack
+100 g čokoládových hoblín (z tmavej čokolády) | čokoládové hobliny | cokolada_horka | 100 | g
+8 banánov (spolu asi 1,2 kg) | banány | banan | 8 | ks
+[postup]
+Predhrejte rúru na 180 °C. Plech s rozmermi asi 40 × 25 × 4 cm vymažte maslom a vyložte papierom na pečenie.
+[Na cesto] Na cesto vyšľahajte olej, vajcia, cukor a vanilkový cukor. Preosiatu múku zmiešajte so soľou, práškom do pečiva a kakaom. Striedavo s mliekom zapracujte po častiach do vaječnej zmesi.
+[Na cesto] Cesto nalejte do pripraveného plechu, uhlaďte a pečte v predhriatej rúre asi 20 – 25 minút.
+Po upečení nechajte korpus úplne vychladnúť.
+Z upečeného a vychladnutého korpusu lyžicou odstráňte asi 1 cm vrstvu cesta po celej ploche tak, aby vám po obvode zostali neporušené okraje. Vydlabané cesto rozdrobte do misy a odložte bokom. Bude slúžiť na neskoršie posypanie koláča.
+[Na náplň] Na náplň pripravte šľahačku podľa návodu na stužovači a vyšľahajte dotuha. Nakoniec zašľahajte vanilkový cukor.
+[Na náplň] Čokoládové hobliny vmiešajte do pripravenej šľahačky.
+[Na náplň] Banány olúpte, najskôr ich prekrojte priečne a potom aj pozdĺžne a vzniknuté štvrtiny tesne poukladajte do vzniknutej jamy v korpuse.
+Na banány rovnomerne naneste vrstvu krému. Povrch posypte pripravenými omrvinkami z korpusu. Nechajte dobre vychladiť v chladničke.
+TIP: Ak chcete vyskúšať zmenu, môžete namiesto banánov použiť asi 900 g jahôd.
+
+=== cokoladove_rezy
+nazov: Čokoládové rezy s parížskou šľahačkou
+pod: zakusky
+vytazok: 20–24 ks (plech 40 × 30 cm) | porcie: 20 | scale: piece
+zdroj: https://vikendovepeceni.cz/2026/08/cokoladove-rezy/ | Víkendové pečení | Míša Landová | |
+[suroviny]
+## Kakaový plát
+35 g žĺtkov | žĺtky | zltok | 35 | g
+100 g celých vajec | celé vajcia | vajce | 100 | g
+60 g bielkov | bielky | bielok | 60 | g
+80 g kryštálového cukru | kryštálový cukor | cukor | 80 | g
+20 g invertného cukru alebo medu | invertný cukor alebo med | med | 20 | g
+45 g hladkej múky | hladká múka | muka | 45 | g
+30 g prírodného kakaa | prírodné kakao | kakao | 30 | g
+## Parížska šľahačka
+500 g smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 500 | g
+160 g horkej čokolády 55 % (napr. Callebaut 811) | horká čokoláda | cokolada_horka | 160 | g
+## Zostavenie
+obľúbený alkohol alebo likér (použila som Baileys) | alkohol alebo likér | liker | 0 |
+## Čokoládová poleva
+150 g horkej čokolády 55 % (Callebaut 811) | horká čokoláda | cokolada_horka | 150 | g
+30 g rastlinného oleja | rastlinný olej | olej | 30 | g
+## Parížska šľahačka na zdobenie
+250 g smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 250 | g
+80 g horkej čokolády 55 % (napr. Callebaut 811) | horká čokoláda | cokolada_horka | 80 | g
+[postup]
+### Kakaový plát
+[Kakaový plát] Žĺtky vyšľahajte s polovicou cukru, potom postupne pridajte celé vajcia. Šľahajte pri strednej rýchlosti do hustej peny. Bielky vyšľahajte s druhou polovicou cukru a invertným cukrom (medom) do snehu.
+[Kakaový plát] Obe hmoty stierkou zľahka spojte a vmiešajte preosiatu múku zmiešanú s kakaom. Cesto rozotrite po celej ploche silikónovej podložky Tapis s rozmerom 42 × 35 cm alebo na veľký plech 40 × 30 cm vyložený papierom na pečenie. Podložku odporúčam vopred zľahka vymazať rastlinným olejom.
+[Kakaový plát] Pečte v rúre vyhriatej na 220 °C (horný/dolný ohrev) asi 7 – 8 minút. Po upečení otočte plát aj s podložkou (papierom) na zľahka pomúčený čistý hárok papiera na pečenie a nechajte vychladnúť. Až po vychladnutí podložku (papier) z plátu veľmi opatrne zlúpnite.
+### Parížska šľahačka (šľahaná ganache)
+[Parížska šľahačka] Polovicu smotany zohrejte na 65 – 70 °C a nalejte na čokoládu. Nechajte 1 – 2 minúty odstáť, potom vymiešajte stierkou do rozpustenia a premixujte tyčovým mixérom. Prilejte druhú polovicu studenej smotany a znova premixujte. Zakryte fóliou priamo na povrchu a dajte do chladničky cez noc vychladiť. Toto množstvo je iba na premazanie a obmaz, nie na zdobenie špičkou.
+### Zostavenie
+[Parížska šľahačka] Piškótový plát rozkrojte pozdĺžne na tri rovnako široké pásy. Vychladenú parížsku šľahačku pozvoľna pri nižšej rýchlosti vyšľahajte a preložte do vrecka s hladkou špičkou s priemerom 9 – 10 mm.
+[Zostavenie] Prvý pás cesta položte na podložku vyloženú papierom na pečenie, dostatočne zvlhčite likérom a pomocou vrecka naneste necelú polovicu krému. Uhlaďte do roviny, priklopte druhým pásom a zľahka pritlačte. Opäť pokvapkajte likérom a naneste krém. Priklopte tretím pásom a celý rez zľahka obmažte zvyškom krému. Dajte do chladničky stuhnúť a odležať.
+TIP: Rezy odporúčam po premazaní nechať do druhého dňa odležať, aby sa chute prepojili, zároveň sa budú lepšie krájať.
+### Čokoládová poleva
+[Čokoládová poleva] Asi dve tretiny čokolády rozpustite vo vodnom kúpeli alebo v mikrovlnnej rúre, prisypte zvyšok čokolády a miešajte do úplného rozpustenia. Pridajte olej, miešajte do schladnutia na teplotu 31 – 32 °C a potom polevu nalejte na vychladený rez. Pomocou noža alebo paletky rozotrite polevu po celej ploche aj po bokoch a nechajte stuhnúť.
+Krájajte ostrým nožom nahriatym v horúcej vode, po každom reze nôž utrite. Rezy môžete ozdobiť pomocou rezanej špičky (Wilton 1M) parížskou šľahačkou, ktorú si musíte pripraviť navyše, alebo ich nechať len s polevou. Ja som ich nakoniec ešte postriekala zlatými trblietkami.
+TIP: Celý rez najskôr polejte polevou a až potom krájajte. Pre jednoduchšiu variantu môžete vynechať aj zdobenie špičkou a rezy nechať len poliate čokoládou, aj tak budú dostatočne krémové.
+### Parížska šľahačka na zdobenie
+[Parížska šľahačka na zdobenie] Pripravte ju rovnako ako šľahačku do vnútra rezov. Pre lepšiu stabilitu a vzhľad môžete do tejto šľahačky na zdobenie pridať želatínu a glukózový sirup. Bližšie informácie a postup nájdete v samostatnom príspevku Šľahaná čokoládová ganache na blogu Víkendové pečení.
+
+=== likerove_spicky
+nazov: Likérové špičky s Baileys
+pod: zakusky
+vytazok: 8 ks | porcie: 8 | scale: piece
+zdroj: https://vikendovepeceni.cz/2024/05/baileys-likerove-spicky/ | Víkendové pečení | Míša Landová | 4.88 | 17
+[suroviny]
+## Piškóty
+1 vajce „M“ | vajce | vajce | 1 | ks
+25 g kryštálového cukru | kryštálový cukor | cukor | 25 | g
+25 g hladkej múky | hladká múka | muka | 25 | g
+## Čokoládový krém
+200 g smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 200 | g
+3 veľké žĺtky | žĺtky | zltok | 3 | ks
+75 g kryštálového cukru | kryštálový cukor | cukor | 75 | g
+150 g horkej čokolády 70 % | horká čokoláda | cokolada_horka | 150 | g
+45 g masla | maslo | maslo | 45 | g
+## Čokoládová poleva
+250 g čokolády (mix horkej a mliečnej) | čokoláda | cokolada_horka | 250 | g
+50 – 60 g rastlinného oleja (repkový, kokosový…) | rastlinný olej | olej | 50 | g
+## Baileys náplň
+160 g likéru Baileys Original, vol. 17 % | likér Baileys | liker | 160 | g
+70 g smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 70 | g
+1 plátok želatíny Dr. Oetker alebo Ewald | plátková želatína | zelatina_platky | 1 | ks
+## Dokončenie
+asi 100 g smotany na šľahanie min. 35 – 40 % | smotana na šľahanie | smotana_sladka | 100 | g
+mletá vanilka | mletá vanilka | vanilka | 0 |
+[postup]
+### Piškóty
+[Piškóty] Bielok vyšľahajte s cukrom do pevného snehu, vmiešajte žĺtok a stierkou preosiatu múku. Pomocou vrecka s hladkou špičkou nastriekajte na plech vyložený papierom piškóty s priemerom 5 – 6 cm. Pečte v rúre vyhriatej na 165 °C (teplovzdušná) asi 15 – 20 minút. Nechajte vychladnúť.
+### Čokoládový krém
+[Čokoládový krém] Žĺtky prešľahajte s cukrom a pozvoľna zalejte horúcou smotanou. Premiešajte, zmes vráťte späť do hrnca a za stáleho miešania pozvoľna varte na teplotu 82 – 84 °C. Nalejte na čokoládu, premiešajte a premixujte tyčovým mixérom. Nakoniec tyčovým mixérom zapracujte aj maslo.
+[Čokoládový krém] Pomocou vrecka rozdeľte krém do otvorov (dutiniek) silikónovej formy Wilton Shot, ktorú si položte na pevnú podložku. Formou zľahka buchnite o stôl a každý otvor uzavrite piškótou. Dajte aspoň na 12 hodín zamraziť (ideálne na 24 hodín).
+TIP: Špičky si môžete samozrejme pripraviť aj do inej silikónovej formy a ísť cestou klasického vkladu. Alebo si ich pokojne pripravte aj do pohárikov.
+### Čokoládová poleva
+[Čokoládová poleva] Čokoládu rozpustite (vo vodnom kúpeli alebo v mikrovlnke) a vmiešajte olej. Prelejte ju do vyššieho pohára a zmrznuté špičky postupne namáčajte. Dajte do chladničky, kým si pripravíte Baileys náplň.
+### Baileys náplň
+[Baileys náplň] Želatínu namočte do studenej vody a nechajte napučať. Smotanu zohrejte a rozpustite v nej napučanú a vytlačenú želatínu. Prilejte likér, premiešajte a rozlejte do namočených špičiek. Nechajte v chladničke stuhnúť.
+### Dokončenie
+[Dokončenie] Nakoniec ozdobte špičky vyšľahanou smotanou a môžete ich posypať mletou vanilkou. Pred podávaním ich nechajte 2 – 3 hodiny v chladničke povoliť (rozmraziť).
+
+=== ovocne_rezy
+nazov: Ovocné rezy s tvarohom
+pod: zakusky
+vytazok: 15 kúskov (plech 40 × 30 cm) | porcie: 15 | scale: piece
+zdroj: https://vikendovepeceni.cz/2026/06/ovocne-rezy-s-tvarohem/ | Víkendové pečení | Míša Landová | |
+[suroviny]
+## Piškótový plát
+3 vajcia „M“ | vajcia | vajce | 3 | ks
+100 g kryštálového cukru | kryštálový cukor | cukor | 100 | g
+125 g hladkej múky | hladká múka | muka | 125 | g
+1 lyžica vody | voda | voda | 1 | lyzica
+## Tvarohový krém
+250 g tučného tvarohu vo vaničke/tégliku | tučný tvaroh | tvaroh | 250 | g
+200 g smotany na šľahanie 40 % | smotana na šľahanie | smotana_sladka | 200 | g
+30 – 40 g kryštálového cukru | kryštálový cukor | cukor | 30 | g
+## Dokončenie
+kyslastý džem | kyslastý džem | dzem | 0 |
+čerstvé ovocie | čerstvé ovocie | ovocie | 0 |
+[postup]
+### Piškótový plát
+[Piškótový plát] Vajcia a cukor vyšľahajte do veľmi hustej peny, ku koncu šľahania pridajte vodu. Stierkou vmiešajte preosiatu múku a cesto rozotrite na veľký plech (40 × 30 cm) vyložený papierom na pečenie.
+[Piškótový plát] Pečte v rúre vyhriatej na 230 °C (horný/dolný ohrev) asi 6 – 7 minút. Ihneď po upečení stiahnite plát aj s papierom z horúceho plechu a preklopte ho na zľahka pomúčený hárok papiera. Nechajte ho takto medzi papiermi vychladnúť.
+### Tvarohový krém
+[Tvarohový krém] Tvaroh nechajte v plátennej utierke pár hodín odkvapkať, pokojne aj cez noc. Zbaví sa tak prebytočnej vody a bude pekne hustý. Smotanu a cukor spolu vyšľahajte a stierkou vmiešajte do tvarohu.
+TIP: Tvaroh použite tučný, obsahuje menej vody a má lepšiu chuť. Niektoré značky sú husté a nepotrebujú ani odkvapkať, ale určite tým nič nepokazíte. Smotanu vmiešajte do tvarohu len stierkou a vopred vyšľahanú.
+TIP: Cukor do krému si upravte podľa chuti, dal by sa určite aj vynechať, pretože piškóta aj džem sú dosť sladké.
+### Dokončenie
+[Dokončenie] Z vychladnutého plátu zlúpnite papier a rozkrojte ho na polovicu. Obe polovice potrite džemom, ja som vybrala čierne a červené ríbezle. Jednu polovicu plátu položte na podnos alebo podložku a rozotrite na ňu všetok krém. Husto poukladajte ovocie, vtlačte ho do krému a uhlaďte do roviny. Priklopte druhou polovicou plátu natretou stranou nadol a zľahka pritlačte. Dajte do chladničky na pár hodín vychladiť a odležať, ideálne cez noc.
+TIP: Ovocie voľte podľa dostupnosti, najlepšie sú drobné plody ako maliny, ríbezle, čučoriedky alebo ostružiny.
+TIP: Oplatí sa pripraviť ich deň vopred, aby sa odležali, ale v krajnom prípade im stačí aj pár hodín.
+Odležané rezy krájajte ostrým nožom na ľubovoľné tvary, po každom reze nezabudnite nôž utrieť. Práškovým cukrom ozdobte až pred podávaním, v chladničke by zvlhol a nebolo by ho vidieť.
+
+=== slahackove_rezy
+nazov: Šľahačkové rezy s ovocím
+pod: zakusky
+vytazok: asi 14 ks (plech 40 × 30 cm) | porcie: 14 | scale: piece
+zdroj: https://vikendovepeceni.cz/2019/08/slehackove-rezy-s-ovocem/ | Víkendové pečení | Míša Landová | 5 | 2
+[suroviny]
+## Piškótový plát
+4 vajcia, oddelene (veľkosť M) | vajcia | vajce | 4 | ks
+100 g kryštálového cukru | kryštálový cukor | cukor | 100 | g
+20 g kukuričného škrobu | kukuričný škrob | skrob | 20 | g
+90 g hladkej múky | hladká múka | muka | 90 | g
+citrónová kôra alebo citrónový olej | citrónová kôra | citron_kora | 0 |
+## Šľahačková náplň
+350 g mascarpone | mascarpone | mascarpone | 350 | g
+350 g smotany na šľahanie min. 33 % | smotana na šľahanie | smotana_sladka | 350 | g
+1 – 2 lyžice kryštálového cukru (dá sa vynechať) | kryštálový cukor | cukor | 1 | lyzica
+čerstvé ovocie | čerstvé ovocie | ovocie | 0 |
+[postup]
+Rúru predhrejte na 200 °C, veľký plech asi 40 × 30 cm vyložte papierom na pečenie.
+### Piškótový plát
+[Piškótový plát] Žĺtky vyšľahajte s polovicou kryštálového cukru a citrónovou kôrou do hustej peny.
+[Piškótový plát] Bielky vyšľahajte so zvyšným cukrom na pevný sneh. Obe hmoty zľahka stierkou spojte a veľmi opatrne vmiešajte zmes preosiatej múky a škrobu, ideálne v 2 – 3 dávkach.
+[Piškótový plát] Hmotu rozotrite na plech vyložený papierom na pečenie a dajte piecť do vyhriatej rúry asi na 8 – 10 minút. Medzitým si pripravte čistý hárok papiera na pečenie, ktorý husto posypte práškovým cukrom. Ihneď po upečení plát zložte z plechu a otočte na pripravený pocukrovaný papier. Nechajte úplne vychladnúť, potom papier opatrne zlúpnite.
+### Šľahačková náplň
+[Šľahačková náplň] Mascarpone, smotanu a cukor dajte do misy a spolu vyšľahajte. Pripravte si ovocie, väčšie kúsky ako jahody nakrájajte.
+[Šľahačková náplň] Vychladnutý plát rozrežte na dve polovice. Prvú polovicu položte na podnos, zľahka potrite trochou krému a husto poukladajte ovocie. Ovocie zakryte ďalším krémom a pritlačte druhou polovicou piškótového plátu.
+Navrch rozotrite zvyšok krému, pekne uhlaďte do roviny a zúbkovanou kartou alebo nožom môžete urobiť „vlnky“.
+TIP: Ak ste milovníci džemu, môžete pláty pred nanesením krému ešte slabo potrieť džemom alebo citrónovým krémom.
+Rezy dajte do chladničky vychladiť, ideálne cez noc. Krájajte ostrým tenkým nožom, po každom reze nôž utrite. Jednotlivé kúsky ozdobte čerstvým ovocím.
+TIP: Ovocie použite podľa momentálnej situácie, chuti či dostupnosti. Ja som do vnútra rezov dala kúsky jahôd, navrch ostružiny, maliny a čučoriedky.
+TIP: Rezy sú zostavené z piškótového plátu, takže ak sa vám nechce „rezať“, pokojne si stočte roládu.
+
+=== malakov
+nazov: Malakov (Malakoff torta)
+pod: torty
+vytazok: 16 kúskov (tortový krúžok s priemerom 24 cm) | porcie: 16 | scale: piece
+stranka: cas=60 min; narocnost=1
+zdroj: https://www.lecker.de/malakoff-torte-19172.html | LECKER (Bauer Media) | Katharina Klieme | 4.0 | 174
+jazyk: de
+[suroviny]
+1 balíček vanilkového pudingového prášku (na varenie) | vanilkový pudingový prášok | puding | 1 | pack
+1/2 l mlieka | mlieko | mlieko | 500 | ml
+50 g mandľových lupienkov | mandľové lupienky | mandle | 50 | g
+350 g piškót | piškóty | piskoty | 350 | g
+9 – 10 polievkových lyžíc rumu | rum | rum | 9 | lyzica
+250 g mäkkého masla | maslo | maslo | 250 | g
+100 g práškového cukru | práškový cukor | cukor_mly | 100 | g
+30 g mletých mandlí bez šupky | mleté mandle | mandle | 30 | g
+300 g smotany na šľahanie | smotana na šľahanie | smotana_sladka | 300 | g
+1 balíček vanilínového cukru | vanilínový cukor | cukor_vanil | 1 | pack
+čokoládové rolky na ozdobenie | čokoládové rolky | cokolada_horka | 0 |
+[postup]
+Pudingový prášok a 6 polievkových lyžíc mlieka rozmiešajte dohladka. Zvyšné mlieko priveďte do varu, vmiešajte pudingový prášok, znova priveďte do varu a asi 1 minútu povarte. Puding preložte do misy a povrch zakryte fóliou.
+Mandľové lupienky opražte na panvici bez tuku dozlatista. Nechajte vychladnúť na plytkom tanieri.
+Tortový krúžok (s priemerom 24 cm) položte na tortový podnos. Na dno uložte vrstvu piškót a pokvapkajte ich 3 – 4 polievkovými lyžicami rumu.
+Maslo a práškový cukor vymiešajte metlami ručného šľahača asi 10 minút do krémova. Najprv po lyžiciach vmiešajte puding, potom mleté mandle.
+Tretinu maslového krému natrite na piškóty vo forme. Uložte druhú vrstvu piškót, pokvapkajte ich 3 – 4 polievkovými lyžicami rumu a natrite ďalšou tretinou maslového krému. Uložte ďalšiu vrstvu piškót, pokvapkajte zvyškom rumu a natrite zvyšok maslového krému. Tortu dajte aspoň na 1 hodinu do chladu.
+Tortový krúžok z torty uvoľnite. Smotanu vyšľahajte metlami ručného šľahača dotuha, pritom do nej postupne prisypte vanilínový cukor. Tortu šľahačkou voľne potrite. Okraj torty posypte mandľovými lupienkami.
+Tortu ozdobte čokoládovými rolkami a do podávania ju uložte do chladu.

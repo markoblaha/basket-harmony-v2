@@ -128,6 +128,8 @@ export function scaleOrig(orig: string, f: number): string {
   const re = new RegExp(String.raw`^(\s*)(${NUM_RE})(?:(\s*[-–]\s*)(${NUM_RE}))?(?:(\s+)((?:polievkov|čajov)\S* )?(lyžic|lyžíc|lyžič)\S*)?`);
   let wholeN: number | null = null;
   const lead0 = orig.replace(re, (m: string, sp: string, a: string, dash?: string, b?: string, gap?: string, adj?: string, spoon?: string) => {
+    // Pri pôvodnom počte porcií ostane riadok presne ako v origináli („3 lyžičky“, nie „1 lyžica“).
+    if (spoon && f === 1 && /^\s*\d+(\s*[-–]\s*\d+)?\s/.test(m)) return m;
     if (spoon) return sp + scaleSpoon(numOf(a) * f, dash && b ? numOf(b) * f : null, spoon !== "lyžič", !!adj, dash ?? "–", gap ?? " ");
     if (f === 1 && !m.includes(".")) return m;
     // Štipka a vajcia sa nedelia: najmenej 1, inak celé čísla („0,5 štipka soli“ ani „1,5 vajca“ sa nepíše).
