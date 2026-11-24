@@ -1074,8 +1074,8 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Pomôcky („Potrebujeme“ na Lidli, pomôcky medzi prísadami Oetkera) linka preberá doslova do `tools` (v appke „Potrebujete“);
     doplnené aj 24 receptom z dávok 3–5. Pridaných 33 receptov: štrúdle a záviny (tvarohová, orechová, makovo-višňová,
     kakaový, makový so slivkami), bublaniny (ovocná, kakaová s višňami, s broskyňami a tvarohom, mramorová), buchty (tvarohové,
-    marhuľové, trhané), 7 bábovok, 8 cheesecakov, 5 druhov cukrovia. Vyradené: slivkové buchty a trhané buchty Oetkera
-    na hotovej zmesi „Buchty“ (trhané nakoniec z vlastného cesta – ponechané), makové srdiečka (nezvyčajné múky), mandľové
+    marhuľové, trhané), 7 bábovok, 8 cheesecakov, 5 druhov cukrovia. Vyradené: slivkové buchty s makom (Oetker – z hotovej
+    zmesi „Buchty Dr. Oetker“), makové srdiečka (nezvyčajné múky), mandľové
     hviezdičky (chyba na stránke „10,5 bielka“, hodnotenie 2/5). Množstvá v krokoch: tuk aj za slovom („do maslom vymazanej
     formy“), vajcia po skoršom žĺtku ako časť („z 2 ks“), „všetky ingrediencie“ ako všetky suroviny skupiny (nie „suché“).
     Stav: 229 sladkých receptov.
