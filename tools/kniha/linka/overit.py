@@ -184,7 +184,7 @@ def check(r, d):
             for sent in sents:
                 sent = re.sub(r"^Tip:\s*", "", sent).strip()
                 if len(sent) < 15: continue
-                if re.search(r"nájdete\s+(tu|TU|na|v)\b|celý recept nájdete|vy[zs]kúšajte napríklad|dozviete v sekcii", sent, re.I): continue  # odkaz na iný článok / reklama výrobku
+                if re.search(r"nájdete\s+(tu|TU|na|v)\b|celý recept nájdete|vy[zs]kúšajte napríklad|dozviete v sekcii|pozri našu ponuku", sent, re.I): continue  # odkaz na iný článok / reklama výrobku
                 if re.sub(r"[^\w°]+", " ", sent.lower()).strip() in flat: continue
                 best = max((difflib.SequenceMatcher(None, sent.lower(), o.lower()).ratio() for o in ours_s), default=0)
                 if best < 0.8: errs.append(f"veta stránky nie je v postupe ({best:.2f}): „{sent[:90]}“")

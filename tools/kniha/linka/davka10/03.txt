@@ -1,0 +1,219 @@
+=== kuracia_polievka_zelenina
+nazov: Kuracia polievka so zeleninou
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kuracia-polievka-so-zeleninou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1,5 l vody | voda | voda | 1500 | ml
+2 mrkvy | mrkva | mrkva | 2 | ks
+¼ zeleru | zeler | zeler | 0.25 | ks
+2 petržleny | petržlen | petrzlen | 2 | ks
+2 cibule | cibuľa | cibula | 2 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks
+15 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 15 | ks
+2 kuracie stehná | kuracie stehná | kuracie_stehna | 2 | ks
+soľ | soľ | sol | 0 | 
+200 g zemiakov | zemiaky | zemiaky | 200 | g
+50 g delikatesnej slaniny | slanina | slanina | 50 | g
+1 lyžica masla | maslo | maslo | 1 | lyzica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+100 g stonkového zeleru | stonkový zeler | zeler_stopkovy | 100 | g
+3 lyžice hladkej múky | hladká múka | muka | 3 | lyzica
+100 ml smotany na šľahanie (33 % tuku) | smotana na šľahanie | smotana_sladka | 100 | ml
+štipka ostrej mletej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | stipka
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+100 g sterilizovanej kukurice | kukurica | kukurica | 100 | g
+1 lyžica nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | lyzica
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+[postup]
+Do hrnce nalejeme vodu, pridáme očistenú a na veľké kusy nakrájanú koreňovú zeleninu (mrkvy, zeler a  petržleny), 1 cibuľu aj so šupkou prekrojenú na polovice, divoké korenie (bobkové listy, nové a celé čierne korenie), kuracie stehná a soľ. Varíme asi 2 hodiny. Približne v polovici času varenia pridáme i ošúpané zemiaky. Vývar scedíme pomocou kovového sitka, zemiaky a mäso opatrne preložíme na tanier.
+Slaninu nakrájame na rezance. V hrnci s kúskom masla ju opečieme a potom preložíme na papierovú utierku. Vypečený tuk necháme v hrnci, pridáme najemno nakrájanú cibuľu, cesnak na plátky, stonkový zeler na kocky a múku. Krátko restujeme. Potom podlejeme 1,2 l vývaru, ktorý prilievame po malých dávkach a hneď metličkou rozmiešavame, aby sa netvorili hrudky.  Necháme prevariť, zjemníme smotanou, ochutíme ostrou paprikou, soľou a mletým čiernym korením.  Do polievky pridáme kukuricu, nakrájané varené zemiaky, vykostené mäso a nasekanú petržlenovú vňať.
+### Servírovanie
+Kuraciu polievku podávame v hlbokom tanieri posypanú lahôdkovou cibuľkou, vypraženou slaninou a podľa chuti i štipkou ostrej papriky.
+
+=== frankfurtska_polievka
+nazov: Frankfurtská polievka
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/frankfurtska-polievka | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+2 lyžice repkového oleja Vita D’Or | olej | olej | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+6 viedenských párkov | viedenské párky | parky | 6 | ks
+2 lyžičky sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzicka
+1 lyžička sušeného cesnaku | sušený cesnak | cesnak_suseny | 1 | lyzicka
+1,5 l zeleninového vývaru alebo vody | zeleninový vývar | vyvar | 1500 | ml
+300 g zemiakov | zemiaky | zemiaky | 300 | g
+½ lyžičky soli | soľ | sol | 0.5 | lyzicka
+## Servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Servírovanie
+[postup]
+Na repkovom oleji opražíme cibuľu dosklovita. Párky nakrájame na kolieska, pridáme  k cibuli spolu s mletou paprikou a sušeným cesnakom. Očistené a nadrobno nakrájané zemiaky prihodíme k párkom, osolíme a zalejeme vývarom alebo vodou. Prikryjeme pokrievkou a varíme cca 30 minút, kým zemiaky zmäknú.
+### Servírovanie
+[Servírovanie] Frankfurtskú polievku na záver ozdobíme čerstvou petržlenovou vňaťou.
+
+=== drzkova_polievka
+nazov: Držková polievka
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/drzkova-polievka | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+4 lyžice bravčovej masti | bravčová masť | mast | 4 | lyzica
+2 cibule | cibuľa | cibula | 2 | ks
+1 lyžička rasce | rasca | rasca | 1 | lyzicka
+35 g mrkvy | mrkva | mrkva | 35 | g
+35 g petržlenu | petržlen | petrzlen | 35 | g
+30 g zeleru | zeler | zeler | 30 | g
+2 lyžice mletej maďarskej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+1,2 l silného hovädzieho vývaru | hovädzí vývar | vyvar | 1200 | ml
+500 g varených hovädzích držiek | hovädzie držky | drzky | 500 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 hrsť sušeného majoránu | majorán | majoran | 1 | hrst
+1 vetvička petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+## Servírovanie
+chlieb alebo pečivo podľa chuti | chlieb | chlieb | 0 |  | Servírovanie
+[postup]
+Na 2 lyžiciach bravčovej masti orestujeme na kocky nakrájanú cibuľu s rascou dosklovita. Následne pridáme koreňovú zeleninu nakrájanú na rezančeky a posypeme mletou paprikou. Orestujeme, podlejeme vývarom, pridáme držky, ochutíme soľou a korením a varíme.
+V malom hrnci zohrejeme 2 lyžice bravčovej masti, prisypeme múku a pripravíme tmavšiu zápražku. Necháme vychladnúť a za stáleho miešania prelejeme do vriacej polievky. Ochutíme najemno nasekaným cesnakom a varíme približne 20 minút.
+### Servírovanie
+[Servírovanie] Hotovú polievku ochutíme majoránom a pred podávaním posypeme nasekanou petržlenovou vňaťou. Podávame s čerstvým pečivom.
+
+=== gulasova_polievka_fazula
+nazov: Gulášová polievka s fazuľou a klobásou
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/gulasova-polievka-s-fazulou-a-klobasou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+4 lyžice gazdovskej masti | bravčová masť | mast | 4 | lyzica
+200 g cibule | cibuľa | cibula | 200 | g
+400 g hovädzieho predného mäsa bez kosti, vcelku | hovädzie predné mäso | hovadzie | 400 | g
+celá rasca | rasca | rasca | 0 | 
+2 strúčiky cesneku | cesnak | cesnak | 2 | ks
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+3 lyžice mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 3 | lyzica
+1 l hovädzieho vývaru | hovädzí vývar | vyvar | 1000 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+100 g uherskej klobásy | klobása | klobasa | 100 | g
+50 g bielej fazule | biela fazuľa | fazula_biela | 50 | g
+majoránka | majorán | majoran | 0 | 
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 drevorubačský chlieb na servírovanie | chlieb | chlieb | 1 | ks
+[postup]
+V hrnci necháme rozpustiť 2 lyžice masti a dozlatista na nej orestujeme cibuľu nakrájanú najemno. Pridáme hovädzie mäso nakrájané na pásiky a rascu a krátko orestujeme. Pridáme prelisovaný cesnak, pretlak, zasypeme paprikou a krátko restujeme. Podlejeme vývarom, osolíme, okoreníme a varíme na miernom plameni domäkka (45-50 minút).
+V ďalšom hrnci rozpustíme zvyšné 2 lyžice masti, prisypeme hladkú múku a pripravíme tmavšiu zápražku.
+Klobásu nakrájame na polkolieska a opečieme na rozohriatej panvici.
+Do hrnca s mäsom pridáme pred dokončením fazule, ktoré sme uvarili podľa návodu na obale, a orestovanú klobásu. Zahustíme pripravenou zápražkou a ešte aspoň 15-20 minút prevaríme. Na záver pridáme majoránku.
+### Servírovanie
+Gulášovú polievku dozdobíme nakrájanou lahôdkovou cibuľkou a servírujeme s chlebom.
+
+=== fazulova_polievka_bravcove
+nazov: Fazuľová polievka s bravčovým mäsom
+pod: masove
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/fazulova-polievka-s-bravcovym-masom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+300 g bravčového pliecka bez kosti vcelku | bravčové pliecko | pliecko | 300 | g
+1 veľká cibuľa | cibuľa | cibula | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+5 bobkových listov | bobkové listy | bobkovy_list | 5 | ks
+10 strúčikov cesnaku | cesnak | cesnak | 10 | ks
+nové korenie | nové korenie | nove_korenie | 0 | 
+200 g bielej suchej fazule (namočenej cez noc) | biela fazuľa | fazula_biela | 200 | g
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+400 g lúpaných krájaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+1,7 l horúceho vývaru alebo vody | vývar | vyvar | 1700 | ml
+150 g hlivy ustricovej | hliva ustricová | hliva | 150 | g
+sušená majoránka | majorán | majoran | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+cmarový chlieb | chlieb | chlieb | 0 | 
+[postup]
+Cibuľu nasekanú nadrobno opečieme vo väčšom hrnci s trochou oleja dozlatista. Osolíme, okoreníme a pridáme bobkové listy. 9 strúčikov cesnaku nakrájame nadrobno a pridáme k základu. Podľa potreby môžeme pridať olej.
+Mäso nakrájame na menšie kocky a restujeme spolu so základom. Dochutíme soľou, čiernym a celým novým korením. Keď sa mäso zatiahne, pridáme deň vopred namočenú fazuľu a premiešame. Podlejeme vínom a chvíľu varíme, aby sa z neho odparil alkohol.
+Potom pridáme paradajky z konzervy a premiešame. Zmes zalejeme horúcou vodou alebo vývarom. Osolíme, okoreníme a varíme pod pokrievkou asi 1,5 hodiny, pokým mäso s fazuľou nezmäknú. Približne v polovici varenia pridáme hlivu nakrájanú na menšie kúsky a majoránku. Podľa potreby  dochutíme soľou a korením.
+Tesne pred servírovaním krajce cmarového chleba opečieme na rozohriatej panvici na troche olivového oleja z oboch strán dochrumkava. Krajce potrieme strúčikom cesnaku.
+### Servírovanie
+Fazuľovú polievku podávame v hlbokom tanieri posypanú nasekanou petržlenovou vňaťou a opečeným krajcom chleba.
+
+=== sosovicova_polievka_klobasa
+nazov: Šošovicová polievka s klobásou
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/sosovicova-polievka-s-klobasou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+100 g šošovice | šošovica | sosovica | 100 | g
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+100 g uherskej klobásy | klobása | klobasa | 100 | g
+30 g mrkvy | mrkva | mrkva | 30 | g
+35 g zeleru | zeler | zeler | 35 | g
+35 g petržlenu | petržlen | petrzlen | 35 | g
+2 cibule | cibuľa | cibula | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+2 lyžice mletej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+1,25 l hydinového vývaru | hydinový vývar | vyvar | 1250 | ml
+2 lyžice masla | maslo | maslo | 2 | lyzica
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čerstvá petržlenová vňať alebo pažítka | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Šošovicu zalejeme vodou a necháme 2 hodiny odstáť.
+Na roztopenej masti orestujeme nakrájanú klobásu, postupne pridávame na menšie kúsky nakrájanú mrkvu, zeler a petržlen, najemno nasekané cibule, cesnak a restujeme na strednom plameni 5 - 10 minút.
+Ochutíme paradajkovým pretlakom, celými bobkovými listami a mletou paprikou podľa chuti (sladkou, štipľavou alebo mix). Krátko orestujeme, do hrnca pridáme šošovicou, podlejeme vývarom a varíme 15 - 20 minút.
+Tesne pred dokončením pripravíme zápražku. Na panvici roztopíme maslo. Prisypeme hladkú múku a na miernom ohni pražíme. Tmavú zápražku pridáme do polievky a varíme, až kým šošovica zmäkne.
+Na záver dochutíme soľou a korením.
+### Servírovanie
+Šošovicovú polievku servírujeme dozdobenú nasekanou petržlenovou vňaťou alebo pažítkou a podávame s krajcom chleba.
+
+=== zeleninova_polievka_knedlicky
+nazov: Zeleninová polievka s mäsovými knedličkami
+pod: masove
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninova-polievka-s-masovymi-knedlickami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+4 mrkvy | mrkva | mrkva | 4 | ks
+4 petržleny | petržlen | petrzlen | 4 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 kaleráby | kaleráb | kalerab | 2 | ks
+½ zeleru | zeler | zeler | 0.5 | ks
+soľ | soľ | sol | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+6 guľôčok nového korenia | nové korenie | nove_korenie | 6 | ks
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+6 guľôčok celého čierneho korenie | celé čierne korenie | korenie_cele | 6 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 kg mletého bravčového mäso z pliecka | mleté bravčové mäso | mlete | 1000 | g
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 vajce | vajcia | vajce | 1 | ks
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+2 lyžice strúhanky | strúhanka | struhanka | 2 | lyzica
+[postup]
+Do hrnca s vodou vložíme očistenú zeleninu (mrkvy, petržleny, cibuľu, kaleráb a zeler) a osolíme. Z petržlenovej vňate odtrhneme lístky a stonky pridáme do hrnca. Prihodíme nové korenie, bobkové listy, celé čierne korenie a pokvapkáme olivovým olejom. Vývar varíme približne 60 minút.
+Kým sa vývar varí, pripravíme mäsové knedličky. V mise zmiešame mäso ochutené soľou a korením. Pridáme vajce, hladkú múku, strúhanku, a nasekanú petržlenovú vňať. Zo zmesi vytvarujeme guľôčky. Zeleninu z vývaru vyberieme a nakrájame na menšie kúsky. Medzitým do vývaru vložíme guľôčky a necháme chvíľu povariť, kým vyplávajú na povrch. Následne do vývaru vložíme aj nakrájanú zeleninu a necháme všetko spolu prevrieť.
+### Servírovanie
+Zeleninovú polievku s mäsovými knedličkami posypeme nasekanou petržlenovou vňaťou.

@@ -1,0 +1,227 @@
+=== kremova_cesnakova_polievka
+nazov: Krémová cesnaková polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/kremova-cesnakova-polievka | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+1 lyžica repkového oleja | olej | olej | 1 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+12 strúčikov cesnaku | cesnak | cesnak | 12 | ks
+2 zemiaky | zemiaky | zemiaky | 2 | ks
+700 ml zeleninového vývaru | zeleninový vývar | vyvar | 700 | ml
+1 lyžička soli | soľ | sol | 1 | lyzicka
+⅓ lyžičky čierneho mletého korenia | mleté čierne korenie | korenie | 0.33 | lyzicka
+100 ml ovsenej smotany | ovsená smotana | smotana_ovsena | 100 | ml
+## Servírovanie
+krutóny | krutóny | krutony | 0 |  | Servírovanie
+[postup]
+Na rozohriatom repkovom oleji orestujeme cibuľu dosklovita. Pridáme očistené strúčiky cesnaku. Premiešame, prihodíme 2 nakrájané zemiaky a zalejeme zeleninovým vývarom. Prikryjeme a varíme cca 20 minút, kým zemiaky zmäknú. Polievku rozmixujeme na krém, osolíme, okoreníme a zjemníme smotanou. Opäť premiešame a podávame s krutónmi.
+
+=== porova_polievka
+nazov: Pórová polievka s krutónmi
+pod: kremove
+vytazok: 5 porcií | porcie: 5 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/porova-polievka-s-krutonmi | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+3 lyžice masla | maslo | maslo | 3 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 pór | pór | por | 1 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 lyžička soli | soľ | sol | 1 | lyzicka
+⅓ lyžičky čierneho korenia | mleté čierne korenie | korenie | 0.33 | lyzicka
+3 stredne veľké zemiaky | zemiaky | zemiaky | 3 | ks
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+1 vetvička rozmarínu | rozmarín | rozmarin | 1 | ks
+200 ml smotany na varenie (12 %) | smotana na varenie | smotana | 200 | ml
+## Ešte budeme potrebovať
+4 krajce toastového chleba | toastový chlieb | toastovy_chlieb | 4 | ks | Ešte budeme potrebovať
+1 lyžica sušenej bazalky | sušená bazalka | bazalka_susena | 1 | lyzica | Ešte budeme potrebovať
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Ešte budeme potrebovať
+6 lyžíc olivového oleja | olivový olej | olivovy_olej | 6 | lyzica | Ešte budeme potrebovať
+¼ lyžičky soli | soľ | sol | 0.25 | lyzicka | Ešte budeme potrebovať
+[postup]
+Na masle orestujeme na menšie kúsky nakrájanú cibuľu a kolieska póru. Restujeme cca 3 minúty. Pridáme nakrájaný strúčik cesnaku, soľ, čierne korenie a očistené zemiaky. Všetko zalejeme zeleninovým vývarom, pridáme rozmarín a pod pokrievkou varíme cca 25 minút.
+Kým sa polievka varí, nakrájame toastový chlieb na malé kocky a v mise ho zmiešame so sušenou bazalkou, pretlačenými strúčikmi cesnaku, soľou a olivovým olejom. Krutóny orestujeme na panvici dochrumkava cca 5 minút.
+Polievku rozmixujeme, pridáme smotanu a opäť rozmixujeme.
+### Servírovanie
+Podávame s chrumkavými krutónmi.
+
+=== zelerova_kremova_polievka
+nazov: Zelerová krémová polievka s krutónmi
+pod: kremove
+vytazok: 10 porcií | porcie: 10 | scale: piece
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/zelerova-kremova-polievka-s-krutonmi | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+2 cibule | cibuľa | cibula | 2 | ks
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+20 g masla | maslo | maslo | 20 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 lyžička rasce (ideálne rímskej rasce) | rímska rasca | rimska_rasca | 1 | lyzicka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 zeler (cca 620 g po očistení) | zeler | zeler | 1 | ks
+1 zemiak (cca 300 g) | zemiaky | zemiaky | 1 | ks
+2 jablká | jablká | jablko | 2 | ks
+1,2 l vody | voda | voda | 1200 | ml
+## Servírovanie
+smotana na šľahanie | smotana na šľahanie | smotana_sladka | 0 |  | Servírovanie
+krutóny/pečivo | krutóny | krutony | 0 |  | Servírovanie
+[postup]
+Očistené cibule nakrájame na drobno. V kastróle rozohrejeme olej s maslom. Pridáme nakrájané cibule a opekáme 5 minút. Pridáme nakrájaný cesnak, drvenú rascu, soľ a štipku čierneho korenia. Miešame ďalšiu minútu.
+Zeler a zemiak očistíme a nastrúhame nahrubo. Jablká aj so šupkou nastrúhame. Všetko spolu pridáme do hrnca s cibuľovým základom. Opekáme a miešame 10 minút. Zalejeme vodou a pod pokrievkou na miernom ohni varíme polhodinu.
+Po dovarení všetko rozmixujeme ponorným mixérom a pre krémovejšiu konzistenciu ešte prepasírujeme cez husté sito.
+### Servírovanie
+[Servírovanie] Zelerovú krémovú polievku servírujeme pokvapkanú olivovým olejom, posypanú čerstvo namletým čiernym korením, ozdobenú lyžicou vyšľahanej smotany bez cukru a doplnenú krutónmi.
+TIP: Môžeme pridať aj bylinky, čerstvé klíčky alebo pečivo. Smotanu môžeme priliať aj priamo do rozmixovanej polievky a následne ju ešte krátko prevariť. Olivový olej môžeme nahradiť balzamikovým octom, tekvicovým, sezamovým, avokádovým či iným chuťovo výraznejším druhom oleja.
+
+=== zemiakova_polievka
+nazov: Zemiaková polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakova-polievka | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+## Krémová polievka
+1 cibuľa | cibuľa | cibula | 1 | ks | Krémová polievka
+2 lyžice masla | maslo | maslo | 2 | lyzica | Krémová polievka
+500 g zemiakov | zemiaky | zemiaky | 500 | g | Krémová polievka
+morská soľ v mlynčeku | soľ | sol | 0 |  | Krémová polievka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Krémová polievka
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml | Krémová polievka
+200 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 200 | ml | Krémová polievka
+## Chrumkavá posýpka
+2 malé svetlé bagety z predchádzajúceho dňa | bageta | bageta | 2 | ks | Chrumkavá posýpka
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Chrumkavá posýpka
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Chrumkavá posýpka
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Chrumkavá posýpka
+[postup]
+### Krémová polievka
+[Krémová polievka] Nadrobno nakrájanú cibuľu restujeme v hrnci s rozpáleným maslom. Po chvíli pridáme očistené a na menšie kúsky nakrájané zemiaky. Ochutíme soľou, korením a podlejeme trochou vývaru. Zemiaky podusíme asi 5 minút a potom prilejeme zvyšný vývar. Varíme, kým zemiaky nezmäknú. Uvarenú polievku rozmixujeme pomocou tyčového mixéra dohladka. Prilejeme smotanu a necháme prejsť varom.
+### Chrumkavá posýpka
+[Chrumkavá posýpka] Z pečiva odstránime kôrku. Striedku nakrájame na malé kúsky. Opečieme ju na rozohriatej panvici s olivovým olejom dozlatista. Vychladnutú striedku preložíme do sekacieho mixéra, pridáme nahrubo natrhanú petržlenovú vňať a cesnak. Spolu rozmixujeme na jemnú posýpku.
+### Servírovanie
+Polievku podávame v miskách alebo hlbokých tanieroch ozdobenú posýpkou.
+
+=== bryndzova_polievka_bochnik
+nazov: Bryndzová polievka v bochníku
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/bryndzova-polievka-v-bochniku | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 plátky slaniny | slanina | slanina | 3 | ks
+3 zemiaky | zemiaky | zemiaky | 3 | ks
+1 l vody | voda | voda | 1000 | ml
+½ lyžičky soli | soľ | sol | 0.5 | lyzicka
+⅓ lyžičky mletého čierneho korenia | mleté čierne korenie | korenie | 0.33 | lyzicka
+250 g bryndze | bryndza | bryndza | 250 | g
+200 ml smotany na varenie (12 %) | smotana na varenie | smotana | 200 | ml
+4 bochníky chleba (1 bochník na 1 porciu) | chlieb | chlieb | 4 | ks
+12 plátkov syra Eidam (3 plátky na 1 porciu) | eidam | eidam | 12 | ks
+## Servírovanie
+čerstvá pažítka | pažítka | pazitka | 0 |  | Servírovanie
+[postup]
+V hrnci na masti orestujeme nadrobno nakrájanú cibuľu a menšie kúsky slaniny. Pridáme očistené kocky zemiakov, ktoré zalejeme vodou. Pridáme soľ, korenie a varíme približne 20 minút, kým zemiaky zmäknú. Zemiaky rozmixujeme na hladký krém.
+Pridáme bryndzu a smotanu. Všetko opäť rozmixujeme a varíme približne ďalších 5 minút. Vrch bochníka odkrojíme a vyberieme vnútro. Na dno bochníka uložíme plátky syra a pečieme v rúre vyhriatej na 180 °C približne 5 – 10 minút.
+### Servírovanie
+[Servírovanie] Bryndzovú polievku v bochníku ozdobíme kúskami pažítky.
+
+=== cesnacka
+nazov: Cesnačka
+pod: zeleninove
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=5 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/cesnacka | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Vývar
+500 g kuracích horných stehien | kuracie stehná | kuracie_stehna | 500 | g | Vývar
+3 l vody | voda | voda | 3000 | ml | Vývar
+2 mrkvy | mrkva | mrkva | 2 | ks | Vývar
+2 petržleny | petržlen | petrzlen | 2 | ks | Vývar
+¼ zeleru | zeler | zeler | 0.25 | ks | Vývar
+1 cibuľa | cibuľa | cibula | 1 | ks | Vývar
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Vývar
+8 guľôčok nového korenia | nové korenie | nove_korenie | 8 | ks | Vývar
+15 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 15 | ks | Vývar
+soľ | soľ | sol | 0 |  | Vývar
+## Krutóny
+1 bageta | bageta | bageta | 1 | ks | Krutóny
+## Cesnačka
+4 zemiaky | zemiaky | zemiaky | 4 | ks | Cesnačka
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Cesnačka
+rastlinný olej | olej | olej | 0 |  | Cesnačka
+10 strúčikov cesnaku | cesnak | cesnak | 10 | ks | Cesnačka
+1 lyžička rasce | rasca | rasca | 1 | lyzicka | Cesnačka
+## Servírovanie
+syr Eidam | eidam | eidam | 0 |  | Servírovanie
+[postup]
+### Vývar
+[Vývar] Do väčšieho hrnca s vodou dáme variť kuracie mäso. Počas varenia lyžičkou odoberáme vzniknutú penu. Pridáme mrkvu, petržlen, zeler v celku, neošúpanú cibuľu, celé strúčiky cesnaku, nové korenie, celé čierne korenie a soľ. Varíme minimálne 3 hodiny na miernom ohni, aby polievka počas varenia nevrela.
+### Krutóny
+[Krutóny] Kým sa vývar varí, nakrájame bagetu na malé kocky. Preložíme na plech a pečieme v rúre vyhriatej na 180 °C dochrumkava.
+### Cesnačka
+[Cesnačka] Do hrnca nalejeme trochu oleja a predtlačíme 10 strúčikov cesnaku. Chvíľu restujme, tak aby cesnak nezhorel. Prisypeme 1 lyžičku rasce a nakrájané zemiaky na kocky. Ochutíme soľou a prilejeme vývar. Varíme, kým zemiaky zmäknú. Na záver pridáme nasekanú petržlenovú vňať.
+### Servírovanie
+[Servírovanie] Cesnačku servírujeme s krutónmi a nastrúhaným syrom. Na záver ozdobíme nasekanou petržlenovou vňaťou.
+
+=== babickina_zeleninova_polievka
+nazov: Babičkina zeleninová polievka
+pod: zeleninove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/babickina-zeleninova-polievka | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+3 lyžice repkového oleja | olej | olej | 3 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 petržlen | petržlen | petrzlen | 1 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+½ kalerábu | kaleráb | kalerab | 0.5 | ks
+¼ zeleru | zeler | zeler | 0.25 | ks
+½ lyžice soli | soľ | sol | 0.5 | lyzica
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+2,5 l vody | voda | voda | 2500 | ml
+## Mrvenička
+1 vajce | vajcia | vajce | 1 | ks | Mrvenička
+7 lyžíc hrubej múky | hrubá múka | muka_hruba | 7 | lyzica | Mrvenička
+[postup]
+Na rozohriatom repkovom oleji dosklovita orestujeme cibuľu. Pridáme nastrúhaný petržlen, 2 mrkvy, ½ kalerábu, ¼ zeleru, osolíme a jemne podlejeme vodou. Restujeme na miernom ohni približne 10 minút. Ďalej pridáme sladkú mletú papriku a všetko zalejeme vodou. Premiešame a varíme cca 20 minút. Medzitým si pripravíme mrveničku z jedného vajca a hrubej múky. Vypracujeme hutné cesto, ktoré nastrúhame na malé kúsky. Vhodíme do polievky a varíme ešte 5 – 10 minút.
+
+=== hrstkova_polievka
+nazov: Hŕstková polievka
+pod: zeleninove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/hrstkova-polievka | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+2 lyžice slnečnicového oleja | olej | olej | 2 | lyzica
+½ cibule | cibuľa | cibula | 0.5 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+⅓ zeleru | zeler | zeler | 0.33 | ks
+1 petržlen | petržlen | petrzlen | 1 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+2 lyžičky soli | soľ | sol | 2 | lyzicka
+100 g hŕstkovej zmesi | hŕstková zmes | hrstkova_zmes | 100 | g
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+2 l vody (+ podľa potreby) | voda | voda | 2000 | ml
+2 zemiaky | zemiaky | zemiaky | 2 | ks
+1 lyžička červenej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1 hrsť čerstvej petržlenovej vňate na dozdobenie | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+Nakrájanú cibuľu s cesnakom opražíme na oleji v hrnci. Pridáme očistený a na menšie kúsky nakrájaný zeler, petržlen a mrkvu. Osolíme, premiešame a chvíľu restujeme. Pridáme hŕstkovú zmes, bobkové listy a vodu. Prihodíme očistené a nakrájané zemiaky spolu s mletou paprikou. Premiešame a varíme približne 60 minút, kým strukoviny dostatočne zmäknú.
+### Servírovanie
+Hŕstkovú polievku dozdobíme čerstvou petržlenovou vňaťou.

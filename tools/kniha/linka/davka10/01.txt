@@ -1,0 +1,206 @@
+=== hovadzi_vyvar_spikove_knedlicky
+nazov: Hovädzí vývar so špikovými knedličkami
+pod: vyvary
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzi-vyvar-so-spikovymi-knedlickami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Hovädzí vývar
+1 kg hovädzej polievkovej zmesi s kosťou | hovädzia polievková zmes s kosťou | hovadzie_kosti | 1000 | g | Hovädzí vývar
+1,5 l vody | voda | voda | 1500 | ml | Hovädzí vývar
+50 g petržlenu | petržlen | petrzlen | 50 | g | Hovädzí vývar
+100 g mrkvy | mrkva | mrkva | 100 | g | Hovädzí vývar
+100 g zeleru | zeler | zeler | 100 | g | Hovädzí vývar
+10 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks | Hovädzí vývar
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks | Hovädzí vývar
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks | Hovädzí vývar
+2 cibule | cibuľa | cibula | 2 | ks | Hovädzí vývar
+morská soľ v mlynčeku | soľ | sol | 0 |  | Hovädzí vývar
+## Špikové knedličky
+2 vajcia | vajcia | vajce | 2 | ks | Špikové knedličky
+150 g maslového toastového chleba | toastový chlieb | toastovy_chlieb | 150 | g | Špikové knedličky
+25 g masla | maslo | maslo | 25 | g | Špikové knedličky
+40 g hladkej múky | hladká múka | muka | 40 | g | Špikové knedličky
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Špikové knedličky
+čerstvá pažítka | pažítka | pazitka | 0 |  | Špikové knedličky
+morská soľ v mlynčeku | soľ | sol | 0 |  | Špikové knedličky
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Špikové knedličky
+[postup]
+### Hovädzí vývar
+[Hovädzí vývar] Špikové kosti vydlabeme a špik odložíme na prípravu knedličiek. Všetky suroviny vložíme do studenej vody a v tlakovom hrnci privedieme do varu. Potom pri nižšej teplote varíme asi 1 hodinu. Odstavíme, necháme vychladnúť a precedíme.
+### Špikové knedličky
+[Špikové knedličky] Z jedného bielka vyšľaháme tuhý sneh. Striedku z čerstvého toastového chleba rozmixujeme na strúhanku. Špik a zmäknuté maslo vyšľaháme do peny. Pridáme jedno celé vajce a jeden žĺtok, následne aj múku a nasekané bylinky. Ručne vmiešame sneh z bielka a 100 g pripravenej mäkkej strúhanky. Dochutíme soľou, korením a necháme hodinu odležať v chladničke. Z hmoty tvarujeme knedličky, ktoré varíme v osolenej vode, podľa veľkosti 5 – 6 minút.
+### Servírovanie
+Hovädzí vývar podávame so špikovými knedličkami, zeleninou, s nakrájaným uvareným mäsom a bylinkami.
+
+=== morcaci_vyvar_rezance
+nazov: Morčací vývar s rezancami
+pod: vyvary
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=3 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/morcaci-vyvar-s-rezancami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Vývar
+2 l vody | voda | voda | 2000 | ml | Vývar
+500 g morčacích dielov na polievku | morčacie diely na polievku | morcacie_kosti | 500 | g | Vývar
+1 cibuľa | cibuľa | cibula | 1 | ks | Vývar
+40 g zeleru | zeler | zeler | 40 | g | Vývar
+1 petržlen | petržlen | petrzlen | 1 | ks | Vývar
+1 mrkva | mrkva | mrkva | 1 | ks | Vývar
+50 g póru | pór | por | 50 | g | Vývar
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks | Vývar
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks | Vývar
+10 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks | Vývar
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Vývar
+## Polievka
+3 lyžice masla | maslo | maslo | 3 | lyzica | Polievka
+50 g karfiolu | karfiol | karfiol | 50 | g | Polievka
+½ lyžičky celej rasce | rasca | rasca | 0.5 | lyzicka | Polievka
+50 g mrkvy | mrkva | mrkva | 50 | g | Polievka
+50 g petržlenu | petržlen | petrzlen | 50 | g | Polievka
+50 g zeleru | zeler | zeler | 50 | g | Polievka
+1 cibuľa | cibuľa | cibula | 1 | ks | Polievka
+morská soľ v mlynčeku | soľ | sol | 0 |  | Polievka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Polievka
+3 lyžice hladkej múky | hladká múka | muka | 3 | lyzica | Polievka
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml | Polievka
+40 g polievkových rezancov | polievkové rezance | rezance | 40 | g | Polievka
+2 lyžice nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica | Polievka
+[postup]
+### Vývar
+[Vývar] Do studenej vody vložíme morčacie diely, očistenú koreňovú zeleninu, korenie a varíme približne 2,5 hodiny. Hotový vývar precedíme a oberieme morčacie mäso, ktoré použijeme do polievky.
+TIP: Vývar bude skôr hotový, pokiaľ ho pripravíme v tlakovom hrnci.
+### Polievka
+[Polievka] V hrnci s rozohriatou lyžicou masla speníme ružičky karfiolu spolu s rascou dozlatista. Potom pridáme nakrájanú mrkvu, zeler, petržlen a cibuľu. Osolíme, podlejeme pripraveným vývarom a 10 minút varíme. V menšom kastróle roztopíme dve lyžice masla. Pridáme doň múku a za stáleho miešania na miernom plameni pražíme dotmava. Zmäknutú zeleninu zahustíme tmavou maslovou zápražkou a 15 - 20 minút povaríme. Tesne pred dokončením prilejeme smotanu a pridáme obraté mäso z vývaru. Nakoniec vložíme vopred uvarené rezance, podľa chuti dosolíme, dokoreníme a dochutíme nasekanou petržlenovou vňaťou.
+
+=== kremova_karfiolova_polievka
+nazov: Krémová karfiolová polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/kremova-karfiolova-polievka | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 malý karfiol | karfiol | karfiol | 1 | ks
+2 stredne veľké zemiaky | zemiaky | zemiaky | 2 | ks
+1 l kuracieho vývaru | kurací vývar | vyvar | 1000 | ml
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1/2 pohára strúhaného syra grana padano | grana padano | parmezan | 50 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Karfiol rozdelíme na ružičky. Zemiaky ošúpeme a nakrájame na kocky. Karfiol a zemiaky vložíme do hrnca, zalejeme vývarom a privedieme do varu.
+Cesnak ošúpeme a nakrájame na tenké plátky. Cibuľu nakrájame na kocky. Na panvici zohrejeme trochu olivového oleja a cesnak s cibuľou opražíme dosklovita. Potom cesnak s cibuľou pridáme do vriacej polievky a varíme na miernom ohni pod pokrievkou, kým zelenina zmäkne. Polievku rozmixujeme tyčovým mixérom. Do horúcej polievky pridáme strúhaný syr a miešame, kým sa nerozpustí. Na záver ochutíme soľou a čiernym mletým korením.
+Podávame ozdobené trochou čerstvo namletého čierneho korenia a strúhaným syrom grana padano.
+
+=== kremova_tekvicova_polievka
+nazov: Krémová tekvicová polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/kremova-tekvicova-polievka | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 kg tekvice Hokkaido | tekvica Hokkaido | tekvica | 1000 | g
+1 mrkva | mrkva | mrkva | 1 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+3 poháre kuracieho vývaru | kurací vývar | vyvar | 750 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+4 lyžice kyslej smotany (18%) | kyslá smotana | kysla_smotana | 4 | lyzica
+[postup]
+Tekvicu ošúpeme, odstránime semienka, nakrájame na kúsky. Mrkvu, cibuľu a cesnak ošúpeme a nakrájame na menšie kúsky. Všetky prísady restujeme v hrnci na troche olivového oleja asi 3 minúty. Potom zeleninu zalejeme vývarom a varíme pod pokrievkou domäkka.
+Na záver polievku rozmixujeme dohladka a ochutíme soľou a mletým čiernym korením.
+Pred podávaním ozdobíme lyžicou kyslej smotany.
+
+=== kremova_mrkvova_polievka
+nazov: Krémová mrkvová polievka
+pod: kremove
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=55 min
+zdroj: https://kuchynalidla.sk/recepty/kremova-mrkvova-polievka | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+800 g mrkvy | mrkva | mrkva | 800 | g
+1 väčšia červená paprika | červená paprika | paprika_cervena | 1 | ks
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+1 batat (cca 300 g) | batat | batat | 1 | ks
+1 lyžica čerstvého tymianu | tymian | tymian | 1 | lyzica
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+50 g masla | maslo | maslo | 50 | g
+1 lyžica čerstvého zázvoru | zázvor | zazvor | 1 | lyzica
+1 lyžička kurkumy | kurkuma | kurkuma | 1 | lyzicka
+1 väčšia paradajka | paradajky | paradajky | 1 | ks
+150 ml smotany na varenie | smotana na varenie | smotana | 150 | ml
+kyslá smotana | kyslá smotana | kysla_smotana | 0 | 
+[postup]
+Rúru predhrejeme na 210 °C.
+Očistenú mrkvu pokrájame na kolieska hrubé 1 cm a premiestnime na plech. Pridáme prepolenú papriku bez jadrovníka, osminy cibule, očistené strúčiky cesnaku, menšie kúsky batatu a lístky tymianu. Ochutíme štipkou soli, čierneho korenia a zalejeme olejom. Premiešame, plech vložíme do rúry a pečieme 35 – 40 minút.
+V hrnci roztopíme maslo a tri minúty na ňom pomaly opekáme strúhaný zázvor. Poprášime kurkumou a na miernom plameni necháme speniť. Paradajku postrúhame a bez šupky pridáme do maslového základu. Miešame ďalšie 3 minúty. Potom prihodíme upečenú zeleninu (pár kúskov mrkvy odložíme na dekoráciu), krátko opečieme, zalejeme 650 ml vriacej vody a smotanou na varenie. Necháme zovrieť a varíme ďalších 5 minút. Potom polievku rozmixujeme ponorným mixérom a v prípade potreby prepasírujeme. Dochutíme soľou.
+### Servírovanie
+Do každej porcie pridáme lyžicu kyslej smotany, lístky tymianu a kolieska pečenej mrkvy.
+TIP: Krémová mrkvová polievka má vďaka pečeniu a kurkume intenzívnu chuť a hustejšiu konzistenciu. Ak obľubujete tekutejšie polievky, prilejte viac smotany alebo vody. Skúste do porcie pridať aj balsamicový ocot či pár kvapiek výraznejších aromatických olejov, prípadne syr alebo krutóny.
+
+=== kremova_paradajkova_polievka
+nazov: Krémová paradajková polievka s bylinkami
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: piece
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/kremova-paradajkova-polievka-s-bylinkami | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+5 paradajok | paradajky | paradajky | 5 | ks
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 polievková lyžica cukru | cukor | cukor | 1 | lyzica
+1 lyžička sušenej bazalky | sušená bazalka | bazalka_susena | 1 | lyzicka
+1 lyžička mletej štipľavej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | lyzicka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+asi 200 ml vody | voda | voda | 200 | ml
+200 ml smotany na šľahanie (30%) | smotana na šľahanie | smotana_sladka | 200 | ml
+[postup]
+V hrnci na rozohriatom oleji najskôr orestujeme cesnak nakrájaný na plátky a cibuľu nasekanú najemno. Pridáme ošúpané paradajky nakrájané na kocky a nasekanú petržlenovú vňať. Restujeme asi 5 minút, kým paradajky trochu zmäknú. Potom pridáme cukor, sušenú bazalku, štipľavú papričku, ochutíme soľou a mletým čiernym korením. Podlejeme asi 200 ml vody a na miernom ohni varíme, kým sa paradajky nerozvaria. Podľa potreby môže zriediť vodou. Na záver do polievky prilejeme smotanu a ešte krátko prevaríme.
+### Servírovanie
+Polievku podávame ozdobenú najemno nasekanou petržlenovou vňaťou. Výborné chutí s bielou opečenou bagetou.
+
+=== sampinonova_polievka
+nazov: Šampiňónová polievka s krutónmi
+pod: kremove
+vytazok: 6 porcií | porcie: 6 | scale: piece
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/sampinonova-polievka-s-krutonmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+čerstvý tymian | tymian | tymian | 0 | 
+250 g bielych šampiňónov | šampiňóny | sampinony | 250 | g
+250 g hnedých šampiňónov | šampiňóny | sampinony | 250 | g
+3 veľké zemiaky | zemiaky | zemiaky | 3 | ks
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+1 bageta | bageta | bageta | 1 | ks
+voda alebo vývar podľa potreby | vývar | vyvar | 0 | 
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+1 lyžica masla | maslo | maslo | 1 | lyzica
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+V hrnci na oleji orestujeme nasekanú cibuľu, cesnak a tymian dozlatista. Prihodíme nakrájané biele šampiňóny, osolíme a okoreníme. Pridáme očistené a na kocky nakrájané zemiaky, chvíľu podusíme a základ zalejeme horúcou vodou alebo vývarom. Prikryjeme pokrievkou a varíme približne 15 – 20 minút, kým šampiňóny a zemiaky zmäknú. Rozmixujeme dohladka, prilejeme smotanu a lyžicu masla, premiešame, chvíľu povaríme, kým sa maslo roztopí.
+Kým sa polievka varí, na panvici s olejom orestujeme nadrobno nakrájané hnedé šampiňóny. Prihodíme nasekaný cesnak a tymian, soľ a korenie.
+Medzitým nakrájame bagetu na malé kúsky a opečieme na oleji dochrumkava. Ochutíme soľou a korením.
+### Servírovanie
+Šampiňónovú polievku servírujeme s krutónmi, opečenými šampiňónmi a nasekanou petržlenovou vňaťou.

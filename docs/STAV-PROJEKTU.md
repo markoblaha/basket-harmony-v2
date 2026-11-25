@@ -1185,6 +1185,19 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     6 receptov (`MIN_SHOW`), aby prázdne nepôsobili nedokončene. Staré „Hlavné jedlá“ sa preradia podľa mäsa
     (kuracie → Hydina, ryby → Ryby, bez mäsa → Bezmäsité, inak Mäso) – v DB, v appke aj v `recipe-ai` (v8, nový zoznam
     kategórií v pokynoch pre AI).
+    **Polievky – dávka 1 (26. 11., `tools/kniha/linka/davka10`, batch 39):** 22 klasík z Kuchyne Lidla (slovenské stránky,
+    bez prekladu): vývary 2 (hovädzí so špikovými knedličkami, morčací s rezancami), krémové 11 (karfiolová, tekvicová,
+    mrkvová, paradajková, šampiňónová, cesnaková, pórová, zelerová, zemiaková, bryndzová v bochníku), zeleninové 3 (cesnačka,
+    babičkina zeleninová, hŕstková), mäsové 7 (kuracia so zeleninou, frankfurtská, držková, gulášová s fazuľou a klobásou,
+    fazuľová s bravčovým, šošovicová s klobásou, zeleninová s mäsovými knedličkami). S kulajdou a kapustnicou je v appke
+    24 polievok – dlaždica Polievky sa ukáže (od 6). Vyradené: „moderné“ verzie (hrášková s batatom a kokosovým mliekom,
+    kôprová s kokosovým mliekom, rybacia s krevetami a feniklom), duplicity (4× cesnaková, 2× karfiolová, 2× paradajková,
+    2× fazuľová, 2× šošovicová, kapustnica s ovarom) a polievka zo sušených húb (na fotke reklamný pruh). Kurací vývar
+    Lidl nemá (článok len s videom) → dávka 2 z českých zdrojov spolu s klasickou hráškovou, kôprovou a rybacou.
+    5 receptov má fotku 653–800 px (`male_fotky`, pravidlo majiteľa z 24. 11.). 24 nových potravín v `foods.ts` (karfiol,
+    pór, kaleráb, batat, držky, hŕstková zmes, polievkové rezance…, hodnoty USDA, alergény). Mäso pri polievke na kuracom
+    vývare = kuracie (filter „bez mäsa“ nesmie ukázať polievku na mäsovom vývare). Kontroly: linka, overit, presne = 0 chýb
+    (značky Lidla Cornfarm/Rivercote/Slovenskô/Luccese a reklama „Pozri našu ponuku…“ doplnené do nástrojov).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
