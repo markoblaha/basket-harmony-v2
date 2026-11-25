@@ -74,3 +74,16 @@ def diff(page_line, our_line, sk=False):
     """(slová navyše u nás, slová zo stránky, ktoré u nás chýbajú)"""
     pw, ow = tok(page_line), tok(our_line)
     return [w for w in ow if not match(w, pw, sk)], [w for w in pw if w not in IGN and not match(w, ow, sk, rev=True)]
+
+def podobnost(a, b):
+    """0–1: podiel slov dvoch textov, ktoré majú náprotivok v druhom (CZ/SK)."""
+    pa, pb = tok(a), tok(b)
+    if not pa or not pb: return 0.0
+    x = sum(1 for w in pa if match(w, pb, False, rev=True)); y = sum(1 for w in pb if match(w, pa, False))
+    return (x + y) / (len(pa) + len(pb))
+
+def pokrytie(a, b):
+    """0–1: podiel slov textu a, ktoré majú náprotivok v texte b (CZ/SK)."""
+    pa, pb = tok(a), tok(b)
+    if not pa: return 1.0
+    return sum(1 for w in pa if match(w, pb, False, rev=True)) / len(pa)

@@ -64,7 +64,7 @@ def vp_struct(snap):
     s veľkým začiatočným písmenom; potom odseky postupu až po „TISK receptu“."""
     L = [l.strip() for l in snap["text"].replace("\u00a0", " ").split("\n") if l.strip()]
     end = next((k for k, l in enumerate(L) if l.startswith("TISK receptu")), len(L))
-    s = max((k for k, l in enumerate(L[:end]) if re.match(r"^recept na\b", l, re.I) and len(l) < 120 and not l.endswith(".")), default=None)
+    s = max((k for k, l in enumerate(L[:end]) if re.match(r"^(Recept|RECEPT) na\b", l) and len(l) < 120 and not l.endswith(".") and not re.search(r"www|web|http", l)), default=None)
     st = {"url": snap["url"], "og": snap.get("og"), "ldImg": None, "groups": [], "steps": [], "tips": []}
     if s is None:
         # starší formát: „Křupavá krusta:“ → suroviny → postup, a znova pre ďalšiu časť
@@ -75,7 +75,7 @@ def vp_struct(snap):
             if re.search(r"Stáhnout|k tisku|Vytisknout|\?$|^(inspirace|recept na .* z webu|zdroj)\b", l, re.I): continue
             l = re.sub(r"\s*[🙂😊😉]+", "", l).strip()
             if not l: continue
-            if l.endswith(":") and len(l) < 50 and not re.match(r"^\d", l):
+            if l.endswith(":") and len(l) < 90 and not re.match(r"^\d", l):
                 cur = {"name": l.rstrip(":"), "items": []}; st["groups"].append(cur); continue
             item = re.match(r"^\d", l) and len(l) <= 140 or len(l) <= 90 and not l.endswith(".")
             if cur is not None and item:
@@ -98,8 +98,8 @@ def vp_struct(snap):
     st["groups"] = [g for g in st["groups"] if g["items"]]
     return st
 
-NIE_SUROVINA = re.compile(r"\?|https?://|www\.|:$|^[—–\-_ ]{3,}$|^\+$|^(Příprava|Ešte budeme potrebovať|Servírovanie|Servírování|inspirace|inšpirácia|recept na|zdroj|Jak připravit)", re.I)
-def cisti_suroviny(pg, tools):
+NIE_SUROVINA = re.compile(r"\?|https?://|www\.|:$|^[—–\-_ ]{3,}$|^\+$|^\(.*\)$|^(Příprava|Ešte budeme potrebovať|Servírovanie|Servírování|inspirace|inšpirácia|recept na|zdroj|Jak připravit|Sestavení)", re.I)
+def cisti_suroviny(pg, tools, name=""):
     """Riadky surovín zo stránky bez nadpisov v zozname, oddeľovačov, odkazov a pomôcok; riadok rozdelený na dva (Lidl:
     „240 ml smotany“ + „na šľahanie (33 %)“) sa spojí; úvodné „+ “ sa zahodí."""
     pom = {x.strip().lower() for x in tools}
@@ -112,8 +112,10 @@ def cisti_suroviny(pg, tools):
                 if items: out.append(dict(g, items=items)); items = []
                 g = dict(g, name=x.rstrip(":").strip()); continue  # podnadpis v zozname („Ešte budeme potrebovať:“)
             if not x or NIE_SUROVINA.search(x) or x.lower() in pom: continue
+            if not out and not items and not re.match(r"^\d", x) and name and re.search(r"\(.*(\d|forma|porc).*\)", x) \
+               and slovnik.podobnost(re.sub(r"\(.*?\)", "", x), name) >= 0.4: continue  # názov receptu v zozname
             if items and re.match(r"^[a-záčďéíľňóšťúýž]", x) and re.match(r"^\d", items[-1]) and len(items[-1].split()) <= 3 \
-               and (x.startswith("na ") or re.search(r"(ého|ej|ých|eho|ý|á|é|ú)$", items[-1])):
+               and (x.startswith("na ") or re.search(r"(ého|ej|ých|eho)$", items[-1])):
                 items[-1] += " " + x; continue
             items.append(x)
         if items: out.append(dict(g, items=items))
@@ -125,12 +127,19 @@ def kroky_stranky(st, host, snap=None, tools=()):
     rada = re.compile(r"^((?!NA )[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ ]{8,}:|NĚCO NAVÍC|TIP\b|Tip:|Tip [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*:|Tipy\b|Profi tip|RADA\b|POZOR\b|VARIANTA\b|\d+ (jednoduchých |zlatých )?(kroků|krokov|tipů|tipov|rad)\b)")
     nfc = lambda x: unicodedata.normalize("NFC", x)  # niektoré stránky majú rozložené znaky (C + mäkčeň)
     st = dict(st, steps=[dict(s, text=nfc(s["text"])) for s in st["steps"] if not re.match(r"^Zdroj:", s["text"])], tips=[nfc(x) for x in st["tips"]])
+    # rada vložená na koniec odseku („…nakrájajte na rezy.\nTIPY & TRIKY\n…“) sa oddelí ako tip
+    kroky, rady = [], []
+    for s in st["steps"]:
+        m = re.search(r"\n(?=(TIPY|TIP|NĚCO NAVÍC|RADA|DOBRÁ RADA)\b[^\n]*\n)", s["text"])
+        if m and m.start() > 0: kroky.append(dict(s, text=s["text"][:m.start()].strip())); rady.append(s["text"][m.start():].strip())
+        else: kroky.append(s)
+    st = dict(st, steps=kroky, tips=st["tips"] + rady)
     st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if rada.match(s["text"])],
               steps=[s for s in st["steps"] if not rada.match(s["text"])])
     # redakčná rada s otázkou v nadpise („JAK DOBŘE…?“) a odkazy na video/Instagram nie sú kroky
     velky_nadpis = re.compile(r"^(?=[^\n]*(TIP|RAD|TRIK|NÁPLN|NAVÍC|CHYB|VYPLATÍ))[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ&+ .]{6,60}\n")  # „TIPY & TRIKY“, „ČTYŘI NÁPLNĚ…“
     otazka = lambda x: (re.match(r"^[^\n]{10,140}\?\s*(\n|$)", x) and len(x) > 200) or nadpis_rady.match(x) or velky_nadpis.match(x) or x.startswith("Na plantáži ")
-    promo = re.compile(r"\b(IG|Instagram\w*|INSTAGRAM\w*|video ?postup|VIDEO|mrkněte|můj příspěvek|dozviete v sekcii|Recept pro vás připravil|Recept pre vás pripravil)\b")
+    promo = re.compile(r"\b(IG|Instagram\w*|INSTAGRAM\w*|video ?postup|VIDEO|mrkněte|můj příspěvek|dozviete v sekcii|Recept pro vás připravil|Recept pre vás pripravil|KOMENTÁŘ\w*|komentář\w*|recepty najdete|recepty nájdete)\b")
     nadpis_rady = re.compile(r"^[^\n]{0,40}\b(tipy?|rady|zajímavost\w*|Tipy?|Rady|Zajímavost\w*)\b[^\n]{0,40}\n")
     st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if otazka(s["text"])],
               steps=[s for s in st["steps"] if not otazka(s["text"]) and not (promo.search(s["text"]) and len(s["text"]) < 160)])
@@ -171,12 +180,30 @@ def check(r, st, snap, public):
     # --- skupiny surovín
     # „Suroviny“ / „Prísady“ je nadpis celého zoznamu, nie skupina – riadky pod ním sú bez skupiny
     pg = [dict(g, name="" if g["name"].strip().lower().rstrip(":") in ("prísady", "přísady", "suroviny") else g["name"]) for g in st["groups"] if g["items"]]
-    if "oetker" not in host: pg = cisti_suroviny(pg, r.get("tools") or [])
+    if "lecker.de" in host:  # lecker.de: „Zutaten“ – dvojice množstvo + názov až po „Utensilien“/„Zubereitung“
+        L = [l.strip() for l in snap["text"].split("\n") if l.strip()]
+        i = next((k for k, l in enumerate(L) if l == "Zutaten"), None)
+        if i is not None:
+            j = next((k for k in range(i, len(L)) if L[k] in ("Utensilien", "Zubereitung")), len(L))
+            raw = [l for l in L[i + 1:j] if l != "Stücke"]; items, k = [], 0
+            while k < len(raw):
+                if re.match(r"^[\d½¼¾⅓][\d½¼¾⅓,./\- ]*(\s*(g|kg|ml|l|EL|TL|Pck\.|Stück|Prise))?$", raw[k]) and k + 1 < len(raw):
+                    items.append(raw[k] + " " + raw[k + 1]); k += 2
+                else: items.append(raw[k]); k += 1
+            pg = [{"name": "", "items": items}]
+    if "oetker" not in host: pg = cisti_suroviny(pg, r.get("tools") or [], r.get("name") or "")
     if "oetker" in host:  # skupiny Oetkera z viditeľného textu (štruktúra stránky nadpisy stráca)
         pg = []
         for h, line in overit.oetker_groups(snap):
             if not pg or pg[-1]["name"] != h: pg.append({"name": h, "items": []})
             pg[-1]["items"].append(line)
+    # „Prísady“ a prvý nadpis, ktorý je len názvom receptu („Dýňový cheesecake (forma 20×20 cm)“), nie sú skupiny
+    def titul(k, n):
+        n = n.strip().rstrip(":")
+        if re.match(r"^(prísady|přísady|suroviny)$", n, re.I): return True
+        znak = re.search(r"\(.*(\d|forma|porc).*\)|připravte$|pripravte$", n, re.I)
+        return k == 0 and bool(znak) and slovnik.podobnost(re.sub(r"\(.*?\)", "", n), r.get("name") or "") >= 0.4
+    pg = [dict(g, name="" if titul(k, g["name"]) else g["name"]) for k, g in enumerate(pg)]
     named = [g for g in pg if g["name"].strip()]
     ours = groups_of(r)
     our_named = [g for g in ours if g[0]]
@@ -199,7 +226,7 @@ def check(r, st, snap, public):
             if len(a["items"]) != b[1]: errs.append(f"skupina „{a['name']}“: stránka {len(a['items'])} riadkov, my {b[1]}")
     # --- slová v riadkoch surovín (po poradí; riadok u nás = riadok na stránke)
     lines = overit.page_parts(snap)[0] if "oetker" in host else [it for g in pg for it in g["items"]]
-    if len(lines) == len(r["ingredients"]):
+    if len(lines) == len(r["ingredients"]) and "lecker.de" not in host:  # slovník je len český/slovenský
         for pl, ing in zip(lines, r["ingredients"]):
             extra, miss = slovnik.diff(pl, ing.get("orig") or "", sk)
             if extra or miss:
@@ -208,19 +235,29 @@ def check(r, st, snap, public):
     if "oetker" not in host and st["steps"]:
         ps, tips = kroky_stranky(st, host, snap, r.get("tools") or ()); st = dict(st, tips=tips)
         os_ = [s["text"] for s in r["steps"]]
+        our_tips = [x for s in r["steps"] for k in ("tip", "warn") if s.get(k) for x in s[k].split("\n")]
+        if len(ps) > len(os_) and our_tips:  # odsek stránky, ktorý máme ako tip pri kroku, nie je chýbajúci krok
+            vsetky_kroky = " ".join(os_)
+            ps = [p for p in ps if not (slovnik.pokrytie(p, " ".join(our_tips)) >= 0.5 and slovnik.pokrytie(p, vsetky_kroky) < 0.5)]
         if len(ps) != len(os_):
             errs.append(f"počet krokov: stránka {len(ps)}, my {len(os_)}")
         else:
             for k, (a, b) in enumerate(zip(ps, r["steps"]), 1):
-                miss = nums(a) - nums(b["text"] + " " + (b.get("tip") or "") + " " + (b.get("warn") or ""))
+                full = b["text"] + " " + (b.get("tip") or "") + " " + (b.get("warn") or "")
+                miss = nums(a) - nums(full)
                 if miss: errs.append(f"krok {k}: čísla zo stránky chýbajú {sorted(miss)}")
+                # slová: krok stránky musí byť v našom kroku a náš krok na stránke (posunuté vety, vynechaný text)
+                if len(slovnik.tok(a)) >= 8 and (slovnik.pokrytie(a, full) < 0.45 or slovnik.pokrytie(b["text"], a) < 0.45):
+                    errs.append(f"krok {k}: text sa líši od stránky (pokrytie {slovnik.pokrytie(a, full):.2f}/{slovnik.pokrytie(b['text'], a):.2f})")
         our_tips = [s.get(k) for s in r["steps"] for k in ("tip", "warn") if s.get(k)]
         for tp in st["tips"]:
-            body = re.sub(r"^(NĚCO NAVÍC|TIP( [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*)?|Tip( [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*)?|Tipy \+ triky|RADA|POZOR|VARIANTA)\s*:?\s*", "", tp).strip()
+            body = re.sub(r"^(NĚCO NAVÍC|TIPY[^\n]*\n|TIP( [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*)?|Tip( [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*)?|Tipy \+ triky|RADA|DOBRÁ RADA|POZOR|VARIANTA|VYPLATÍ SE VĚDĚT\.*)\s*:?\s*", "", tp).strip()
+            if re.match(r"^[^\n]{10,140}\?\s*(\n|$)", tp) or re.match(r"^\d+ (jednoduchých|zlatých)", tp) or tp.startswith("Na plantáži "):
+                continue  # redakčná rada pod receptom / zaujímavosť – neprevzaté (rozhodnutie majiteľa)
             if sk:
                 ok = any(difflib.SequenceMatcher(None, body.lower(), x.lower()).ratio() > 0.8 or body.lower() in x.lower() for x in our_tips)
             else:
-                ok = any(nums(body) <= nums(x) and 0.5 <= len(x) / max(1, len(body)) <= 2 for x in our_tips)
+                ok = nums(body) <= nums(" ".join(our_tips)) and slovnik.pokrytie(body, " ".join(our_tips)) >= 0.5
             if not ok: errs.append(f"tip zo stránky chýba: „{body[:90]}“")
     # --- hlavná fotka
     path = public + r["image_path"] if r.get("image_path") else None

@@ -1144,6 +1144,19 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     voľnejší preklad (posúdené ručne, ostávajú). Fotky 4 slaných receptov (guláš, kulajda, konfitovaná kačica,
     kapustnica) neboli zo stránky receptu – nahradené hlavnou fotkou stránky, ďalšie fotky (-2, -3) zmazané,
     `image_count` = 1. Pavlova a veľkonočný baránok: doplnené tipy zo stránky.
+    **Kroky presne po odsekoch stránky (26. 11.):** 25 receptov malo kroky inak rozdelené (napr. baklava 5 → 2, Žerbó rezy
+    8 → 4, karamelové veterníky 14 → 9) – vety sa zarovnali na odseky stránky podľa slov (CZ→SK) a čísel, text aj tipy
+    ostali slovo po slove rovnaké (overené), zachované časovače, nadpisy častí a `src`. Laskonky: „krok“ so zoznamom
+    pomôcok zmazaný (pomôcky sú v `tools`). Doplnené chýbajúce vety/tipy zo stránky: panettone (10 – 15 minút),
+    tekvicové rezy (krájač), makové tortičky, parížske rezy, vanilkový cheesecake (záverečná veta), tres leches,
+    croissanty, svadobné koláčiky (4 plnky), tvarohový mazanec, pudingové rezy; tekvicové muffiny – vymyslený zoznam
+    surovín v kroku nahradený textom stránky. Opravené skupiny: perníkové rezy („?NA DOKONČENÍ“), mini cheesecaky,
+    tiramisu, recepty z recepty.cz (skupiny sa čítajú z textu položky). `presne.py` teraz: kroky Lidla z viditeľného
+    textu, skupiny Oetkera z textu, rady/tipy/odkazy na video či Instagram nie sú kroky, redakčné rady s otázkou
+    v nadpise sa nehlásia (neprevzaté podľa rozhodnutia), porovnanie slov v každom kroku. **Zostáva (posúdené):**
+    povidlové buchty (článok o kysnutom ceste pod receptom – redakčná rada), marhuľový koláč a šľahačkové rezy (odsek
+    stránky máme ako tip), kokosové muffiny (pod-skupiny polevy), tvarohové koláče a kávové linecké kolieska
+    („Příprava koláčů“/„Ešte budeme potrebovať“ sú na stránke riadky v zozname), slovné hlásenia = voľnejší preklad.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
