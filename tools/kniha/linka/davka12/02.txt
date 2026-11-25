@@ -1,0 +1,435 @@
+=== francuzska_zemiakovo_porova_polievka_vichyssoise
+nazov: Francúzska zemiakovo-pórová polievka Vichyssoise
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/francuzska-zemiakovo-porova-polievka-vichyssoise | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+1 cibuľa | cibuľa | cibula | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+50 g masla | maslo | maslo | 50 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 pór | pór | por | 1 | ks
+1 stonka stonkového zeleru | stonkový zeler | zeler_stopkovy | 1 | ks
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+čerstvý tymian | tymian | tymian | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+soľ | soľ | sol | 0 | 
+500 ml kuracieho vývaru | kurací vývar | vyvar | 500 | ml
+500 ml vody | voda | voda | 500 | ml
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+čerstvá pažítka | pažítka | pazitka | 0 | 
+[postup]
+Nasekanú cibuľu restujeme na oleji a masle. Pridáme nakrájanú zeleninu (cesnak, bielu časť póru, zeler a zemiaky) a opečieme. Dochutíme lístkami tymianu, korením a soľou. Zalejeme vývarom a vodou. Varíme domäkka. Rozmixujeme dohladka, pridáme smotanu a nasekanú petržlenovú vňať. Podľa potreby dochutíme.
+### Servírovanie
+Zemiakovo-pórovú polievku podávame posypanú nasekanou pažítkou.
+
+=== hlivova_polievka
+nazov: Hlivová polievka
+pod: zeleninove
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/hlivova-polievka | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+1 lyžica bravčovej masti | bravčová masť | mast | 1 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+250 g hlivy ustricovej | hliva ustricová | hliva | 250 | g
+1,5 lyžičky mletej červenej papriky | mletá sladká paprika | paprika_mleta | 1.5 | lyzicka
+2,5 lyžičky soli | soľ | sol | 2.5 | lyzicka
+2,5 l vody | voda | voda | 2500 | ml
+3 zemiaky | zemiaky | zemiaky | 3 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+1 petržlen | petržlen | petrzlen | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+200 g smaženej závarky do polievky | smažená závarka | zavarka | 200 | g
+1 hrsť petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+Na masti opražíme nadrobno nakrájanú cibuľu dosklovita. Pridáme nakrájanú hlivu, červenú papriku a soľ. Premiešame. Prilejeme vodu, prihodíme zemiaky, očistené a nakrájané mrkvy, petržlen a pretlačený cesnak. Varíme približne 35 minút, kým zemiaky zmäknú.
+### Servírovanie
+Hlivovú polievku podávame so smaženou závarkou a ozdobenú lístkami petržlenovej vňate.
+
+=== hlivova_polievka_s_bulgurom
+nazov: Hlivová polievka s bulgurom
+pod: zeleninove
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/hlivova-polievka-s-bulgurom | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 kg hlivy ustricovej | hliva ustricová | hliva | 1000 | g
+2 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 2 | lyzica
+8 lyžíc olivového oleja | olivový olej | olivovy_olej | 8 | lyzica
+2 cibule | cibuľa | cibula | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+220 g mrkvy | mrkva | mrkva | 220 | g
+150 g zeleru | zeler | zeler | 150 | g
+160 g zemiakov | zemiaky | zemiaky | 160 | g
+1 lyžica čerstvého tymianu | tymian | tymian | 1 | lyzica
+1 lyžička sušeného oregana | oregano | oregano | 1 | lyzicka
+1 lyžica soli | soľ | sol | 1 | lyzica
+1 lyžica mletého čierneho korenia | mleté čierne korenie | korenie | 1 | lyzica
+1 lyžička dijonskej horčice | dijonská horčica | horcica | 1 | lyzicka
+1 lyžica červenej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+2 l vriacej vody | voda | voda | 2000 | ml
+100 g bulguru | bulgur | bulgur | 100 | g
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Umytú hlivu zbavíme hrubšej dolnej časti a natrháme na menšie kúsky podobné rezancom. Nasucho opekáme 9 - 10 minút vo väčšej panvici s nelepivým povrchom, kým sa väčšina vody odparí. Podlejeme sójovou omáčkou, ešte minútu miešame a stiahneme z plameňa. V hlbšom hrnci na olivovom oleji opečieme najemno nakrájanú cibuľu. Po 5 minútach pridáme nasekaný cesnak, nakrájanú zeleninu (mrkvu, zeler, zemiaky), čerstvý tymian, sušené oregano, soľ, čierne korenie a za občasného miešania opekáme ďalších 5 minút. Potom pridáme horčicu, mletú papriku, premiešame, pridáme opečené huby, zalejeme vriacou vodou a pod pokrievkou na miernom plameni varíme 20 minút. Na záver pridáme bulgur, nasekanú lahôdkovú cibuľku a petržlenovú vňať. Stiahneme z plameňa a necháme 10 minút odpočinúť.
+TIP: Bulgur môžeme nahradiť inou cestovinou alebo ho úplne vynechať. Namiesto hlivy sú vhodné aj šampiňóny či iné huby.
+TIP: Ak obľubujete krémovú polievku, tak bulgur vynechajte a polievku rozmixujte dohladka.
+### Servírovanie
+Hlivovú polievku môžeme podávať s kyslou smotanou, čerstvým tymianom či korením.
+
+=== hovadzia_polievka_so_sosovicou
+nazov: Hovädzia polievka so šošovicou
+pod: masove
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=4 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzia-polievka-so-sosovicou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g hovädzích rebier na polievku | hovädzie mäso s kosťou | hovadzie_kosti | 500 | g
+1 zväzok mrkvy | mrkva | mrkva | 1 | ks
+2 cibule | cibuľa | cibula | 2 | ks
+1 stonkový zeler | stonkový zeler | zeler_stopkovy | 1 | ks
+nové korenie | nové korenie | nove_korenie | 0 | 
+celé čierne korenie | celé čierne korenie | korenie_cele | 0 | 
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+150 g šošovice | šošovica | sosovica | 150 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica
+425 ml pikantných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 425 | ml
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Do kastróla s vlažnou vodou vložíme umyté rebrá a varíme. Postupne pridávame polovicu očistenej zeleniny (mrkvy, cibuľu, stonky zeleru) nakrájanej na väčšie kusy. Ochutíme novým a celým čiernym korením, bobkovými listami a soľou. Varíme 3 – 4 hodiny, pokým mäso zmäkne.
+TIP: Ak chceme mať vývar číry, polievka nesmie vrieť.
+Šošovicu uvaríme podľa návodu na obale do mäkka.
+Zvyšnú očistenú zeleninu (mrkvy, cibuľu, stonky zeleru, strúčiky cesnaku) nakrájame na malé kúsky a restujeme v rozohriatom hrnci s olejom. Ochutíme soľou a korením. Keď je základ dozlatista opečený, pridáme lyžicu paradajkového pretlaku a krátko orestujeme. Potom prilejeme paradajky z konzervy, premiešame a zalejeme precedeným hovädzím vývarom. Prisypeme uvarenú šošovicu a chvíľu povaríme.
+Vývar precedíme, mäso oberieme od kosti a nakrájame alebo natrháme na menšie kúsky.
+### Servírovanie
+Do hlbokého taniera naservírujeme porciu mäsa, ktorú zalejeme hovädzou polievkou. Dozdobíme natrhanou petržlenovou vňaťou.
+
+=== hrachova_polievka_s_udenym_tofu
+nazov: Hrachová polievka s údeným tofu
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/hrachova-polievka-s-udenym-tofu | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+150 g žltého hrachu | žltý hrach | hrach_suchy | 150 | g
+100 ml olivového oleja | olivový olej | olivovy_olej | 100 | ml
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+30 g mrkvy | mrkva | mrkva | 30 | g
+35 g petržlenu | petržlen | petrzlen | 35 | g
+35 g zeleru | zeler | zeler | 35 | g
+asi 500 ml zeleninového vývaru | zeleninový vývar | vyvar | 500 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+100 g vareného cícera | varený cícer | cicer_vareny | 100 | g
+180 g údeného tofu - | tofu | tofu | 180 | g
+lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 0 | 
+50 g čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 50 | g
+50 g slnečnicového oleja | olej | olej | 50 | g
+## Chlebové krutóny
+chlieb (ideálne deň starý) | chlieb | chlieb | 0 |  | Chlebové krutóny
+maslo | maslo | maslo | 0 |  | Chlebové krutóny
+cesnak | cesnak | cesnak | 0 |  | Chlebové krutóny
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Chlebové krutóny
+[postup]
+Hrach zalejeme vodou tak, aby bol tesne ponorený a 24 hodín necháme odstáť.
+V 50 ml rozpáleného olivového oleja restujeme najemno nakrájaný cesnak, cibuľu a na kocky nakrájanú koreňovú zeleninu (mrkvu, petržlen, zeler). Pridáme vopred namočený hrach i s vodou, následne vývar a varíme do mäkka asi 25 minút.
+Uvarený hrach osolíme, okoreníme, ochutíme citrónovou kôrou, prilejeme 50 ml olivového oleja a rozmixujeme.
+### Chlebové krutóny
+[Chlebové krutóny] Starší chlieb nakrájame na kocky. V panvici rozohrejeme maslo, pridáme cesnak podľa chuti, pečivo, soľ, korenie a opečieme dozlatista. Ku koncu opekania posypeme petržlenovou vňaťou.
+### Servírovanie
+Na tanier naservírujeme trochu vareného cícera, no kocky nakrájané tofu, na kolieska nakrájanú lahôdkovú cibuľku a zalejeme uvarenou polievkou. Dozdobíme chlebovými krutónmi a petržlenovým olejom (slnečnicový olej a petržlen spolu rozmixujeme a precedíme).
+
+=== hraskova_polievka_batat
+nazov: Hrášková polievka
+pod: kremove
+vytazok: 12 porcií | porcie: 12 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/hraskova-polievka | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+150 g mladého špenátu | mladý špenát | spenat | 150 | g
+600 g mrazeného hrachu | mrazený hrášok | hrasok_mrazeny | 600 | g
+600 g batatu | batat | batat | 600 | g
+soľ | soľ | sol | 0 | 
+celé čierne korenie | celé čierne korenie | korenie_cele | 0 | 
+1,5 litra vody | voda | voda | 1.5 | ks
+400 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 400 | ml
+160 g šampiňónov | šampiňóny | sampinony | 160 | g
+1 lyžička bieleho sezamu | sezam | sezam | 1 | lyzicka
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+120 g feta syra | feta | feta | 120 | g
+[postup]
+V hlbšom hrnci na olivovom oleji opečieme nasekanú cibuľu. Keď získa zlatistú farbu, pridáme mladý špenát, romrazený hrach, očistený a na kocky nakrájaný batat, soľ a korenie. Zalejeme vodou a pod pokrievkou varíme 20 minút. Potom polievku vyšľaháme ponorným mixérom, prilejeme kokosové mlieko a za občasného miešania varíme ďalších 10 minút. Medzitým očistené a rozštvrtené huby opekáme 5 - 6 minút na panvici s nelepivým povrchom, až kým huby pustia väčšinu vody a zredukujú objem na polovicu. V závere opekania posypeme 1 lyžičkou sezamu. Uvarenú polievku ešte dochutíme nasekanou petržlenovou vňaťou.
+### Servírovanie
+Polievku servírujeme posypanú nasekanou petržlenovou vňaťou, rozmrveným feta syrom a opečenými šampiňónmi. Podávame s pečivom, hriankou alebo krutónmi.
+
+=== hrstkova_polievka_s_udenym_masom
+nazov: Hŕstková polievka s údeným mäsom
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/hrstkova-polievka-s-udenym-masom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+400 g údenej bravčovej krkovičky | údená bravčová krkovička | udene | 400 | g
+1500 ml vývaru | vývar | vyvar | 1500 | ml
+30 g bravčovej masti | bravčová masť | mast | 30 | g
+100 g cibule | cibuľa | cibula | 100 | g
+250 g koreňovej zeleniny (mrkva, zeler, petržlen) | mrkva | mrkva | 250 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+4 hrsti hŕstkovej zmesi | hŕstková zmes | hrstkova_zmes | 4 | hrst
+majoránka | majorán | majoran | 0 | 
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+na ozdobu čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Údenú bravčovú krkovičku uvaríme vo vode, vývar použijeme neskôr do polievky. Do nádoby kuchynského robota vložíme masť, pridáme cibuľu a koreňovú zeleninu nakrájané na menšie kocky a cesnak nadrobno, nastavíme na manuálne varenie, rozohrejeme na 130 °C a restujeme 7 minút dozlatista.
+TIP: „Ak máte radšej hustejšiu polievku, zahustite ju hrsťou ovsených vločiek.“
+Akonáhle je základ orestovaný, podlejeme vývarom, pridáme hŕstkovú zmes a varíme domäkka.
+TIP: „Hŕstkovú zmes je možné nahradiť hrsťou lúpaného hrachu, hrsťou šošovice, hrsťou krúp a hrsťou fazule. Názov hŕstkovej vznikol podľa spôsobu, akým sa odmeriavali hlavné suroviny – na hrsť.“
+Do polievky pridáme údené mäso nakrájané na menšie kocky, majoránku, bobkový list, osolíme, okoreníme a necháme ešte prevariť. Pred podávaním ozdobíme nasekanou čerstvou petržlenovou vňaťou. Môžeme pridať aj pečivo, ak polievka nahrádza plnohodnotné jedlo.
+
+=== kacacia_polievka_s_ryzovymi_rezancami
+nazov: Kačacia polievka s ryžovými rezancami
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kacacia-polievka-s-ryzovymi-rezancami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 celá upečená kačica | kačica | kacica | 1 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+4 cm kúsok zázvoru | zázvor | zazvor | 4 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+200 g húb šitake | huby | huby | 200 | g
+1 väčšia mrkva | mrkva | mrkva | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+4 kapusty pak choi | pak choi | pak_choi | 4 | ks
+1 lyžica sójovej omáčky | sójová omáčka | sojova_omacka | 1 | lyzica
+2 lyžice ryžového octu | ryžový ocot | ocot | 2 | lyzica
+2 hrste celých mrazených fazuľových strukov | zelená fazuľka | fazulka | 2 | hrst
+200 g sklenených rezancov | polievkové rezance | rezance | 200 | g
+[postup]
+Z upečenej a vychladnutej kačice oberieme mäso od kostí. Kosti vložíme do hrnca, zalejeme 2 l vody a varíme približne 1 hodinu na miernom ohni.
+### Polievka
+Štipľavú papričku bez semienok, cesnak a zázvor nasekáme nadrobno a orestujeme na rozohriatom oleji. Pridáme huby šitake nakrájané na menšie kúsky a mrkvu nakrájanú na tenké prúžky. Jemne osolíme a okoreníme. Primiešame nakrájané biele časti lahôdkovej cibuľky a kapusty pak choi. Ochutíme sójovou omáčkou a ryžovým octom. Krátko povaríme, aby sa odparila octová aróma. Pridáme natrhané kačacie mäso, zalejeme horúcim vývarom a varíme asi 20 minút. Po 10 minútach pridáme rozmrazené struky a nakrájané zelené časti kapusty pak choi.
+### Servírovanie
+Polievku servírujeme v miskách s ryžovými rezancami uvarenými podľa návodu posypanú nasekanou zelenou časťou lahôdkovej cibuľky.
+
+=== kapustnica_s_paprikovou_klobasou_kyslou_smotanou
+nazov: Kapustnica s paprikovou klobásou a kyslou smotanou
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kapustnica-s-paprikovou-klobasou-kyslou-smotanou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Vývar
+1 balenie hovädzieho mäsa s kosťou na polievku | hovädzie mäso s kosťou | hovadzie_kosti | 1 | pack | Vývar
+1 cibuľa | cibuľa | cibula | 1 | ks | Vývar
+1 mrkva | mrkva | mrkva | 1 | ks | Vývar
+1 petržlen | petržlen | petrzlen | 1 | ks | Vývar
+¼ zeleru | zeler | zeler | 0.25 | ks | Vývar
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks | Vývar
+10 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks | Vývar
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks | Vývar
+1,5 l vody | voda | voda | 1500 | ml | Vývar
+## Kapustnica
+100 g zemiakov | zemiaky | zemiaky | 100 | g | Kapustnica
+keramický mlynček s morskou soľou | soľ | sol | 0 |  | Kapustnica
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka | Kapustnica
+1 lyžička bravčovej masti | bravčová masť | mast | 1 | lyzicka | Kapustnica
+200 g paprikovej moravskej klobásy | klobása | klobasa | 200 | g | Kapustnica
+1 cibuľa | cibuľa | cibula | 1 | ks | Kapustnica
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks | Kapustnica
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica | Kapustnica
+1 lyžica sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica | Kapustnica
+200 g kyslej kapusty Chef select | kyslá kapusta | kapusta | 200 | g | Kapustnica
+1 lyžička čerstvého tymianu | tymian | tymian | 1 | lyzicka | Kapustnica
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 |  | Kapustnica
+50 ml smotany na varenie (12 %) | smotana na varenie | smotana | 50 | ml | Kapustnica
+4 lyžice kyslej smotany (16 %) | kyslá smotana | kysla_smotana | 4 | lyzica | Kapustnica
+1 lyžica čerstvého petržlenu | petržlen | petrzlen | 1 | lyzica | Kapustnica
+chlieb | chlieb | chlieb | 0 |  | Kapustnica
+[postup]
+Z hovädzieho mäsa, kostí, koreňovej zeleniny a korenia pripravíme vývar. Hotový vývar precedíme. Uchováme mäso a čistý vývar.  Vývar pripravíme tak, že osolíme a okoreníme mäso a spolu s kosťami opečieme v panvici s rozohriatým olivovým olejom zo všetkých strán.
+V panvici opečieme cibuľu, mrkvu, zeler, petržlen a pór nakrájané na veľké kusy dozlatista. Cibuľu nešúpeme. Prekrojíme horizontálne na polovicu a reznou stranou nadol opečieme dozlatista. Opečené mäso, kosti, zeleninu, korenie (nové korenie, bobkový list a guličky korenia) a petržlenovú vňať vložíme do studenej vody a privedieme k varu. Varíme približne 10 minút, následne stíšime a pomaly varíme asi 6 hodín. Nakoniec scedíme cez kovové sitko a získame tak silný vývar aj šťavnaté mäso.
+Zemiaky uvaríme v osolenej vode s polovicou lyžičky rasce. Precedíme a dáme nabok. Masť rozpustíme v hrnci a dochrumkava upečieme na kúsky nakrájanú klobásu. Pridáme nakrájanú cibuľu, zvyšok rasce, bobkové listy a restujeme dosklovita.
+Posypeme múkou a po krátkom orestovaní aj mletou paprikou. Zalejeme pripraveným vývarom a pridáme kapustu. Varíme domäkka.
+TIP: Ak má kapusta dlhé vlákna, môžeme ju pokrájať, aby sa polievka ľahšie naberala.
+Do takmer hotovej polievky pridáme uvarené zemiaky aj s trochou vody, ochutíme nasekaným tymianom, soľou a korením. Zjemníme smotanou na varenie a doplníme kúskami pokrájaného mäsa z vývaru.
+### Servírovanie
+Kapustnicu podávame s chlebom, lyžicou kyslej smotany a ozdobíme nasekanou petržlenovou vňaťou.
+
+=== kapustnica_so_smotanou_a_bravcovym_ovarom
+nazov: Kapustnica so smotanou a bravčovým ovarom
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kapustnica-so-smotanou-a-bravcovym-ovarom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2,5 kg zabíjačkového balíčka (bok, koleno, chvost) | zabíjačkový balíček | bravcove_s_kostou | 2500 | g
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+100 g cibule | cibuľa | cibula | 100 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+250 g uhorskej klobásy | klobása | klobasa | 250 | g
+rasca (podľa chuti) | rasca | rasca | 0 | 
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+1 lyžica mletej štipľavej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | lyzica
+1 l bravčového vývaru (z uvareného mäsa) | vývar | vyvar | 1000 | ml
+200 g kyslej kapusty | kyslá kapusta | kapusta | 200 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+3 lyžice hladkej múky | hladká múka | muka | 3 | lyzica
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml
+100 g uvarených zemiakov | zemiaky | zemiaky | 100 | g
+nasekaná petržlenová vňať (na posypanie) | petržlenová vňať | petrzlenova_vnat | 0 | 
+žitný chlieb | chlieb | chlieb | 0 | 
+[postup]
+Z boku, kolena a chvosta uvaríme vývar. Z kolena oberieme chudé mäso, ktoré následne nakrájame na menšie kúsky a odložíme bokom. V rozohriatom hrnci rozpustíme bravčovú masť a orestujeme na nej nadrobno nakrájanú cibuľu a cesnak dosklovita. Uhorskú klobásu prekrojíme na polovicu, prihodíme do hrnca, prisypeme rascu a bobkový list. Krátko orestujeme. Prisypeme mletú štipľavú papriku, zalejeme pripraveným bravčovým vývarom a prihodíme kyslú kapustu. Polievku osolíme, okoreníme a varíme, kým kapusta zmäkne. Hladkú múku rozmiešame v smotane na hladké cestíčko. Pripravenou zmesou zahustíme polievku a necháme ju variť aspoň 15 – 20 minút. Do polievky pridáme pripravené mäso z kolena a uvarené zemiaky nakrájané na malé kocky.
+TIP: Zemiaky varíme oddelene, pretože v kyslej kapuste by nezmäkli.
+### Servírovanie
+Hotovú polievku servírujeme v hlbokých tanieroch, posypeme nasekanou petržlenovou vňaťou a podávame s krajcom chleba.
+
+=== karfiolova_polievka_so_smotanou_a_s_ochutenymi_k
+nazov: Karfiolová polievka so smotanou a s ochutenými krutónmi
+pod: kremove
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/karfiolova-polievka-so-smotanou-a-s-ochutenymi-krutonmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+soľ | soľ | sol | 0 | 
+1 karfiol | karfiol | karfiol | 1 | ks
+250 g zemiakov | zemiaky | zemiaky | 250 | g
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+zeleninový vývar (podľa potreby) | vývar | vyvar | 0 | 
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+2 lyžice masla | maslo | maslo | 2 | lyzica
+½ ciabatty | ciabatta | ciabatta | 0.5 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+### Karfiolová polievka
+Do rozohriateho hrnca nalejeme olej. Prihodíme nasekanú cibuľu, osolíme a orestujeme dozlatista. Pridáme karfiol rozobratý na ružičky, zemiaky na kocky, ochutíme korením a soľou a podlejeme teplým vývarom. Zakryjeme pokrievkou a varíme, kým karfiol a zemiaky zmäknú. Po uvarení rozmixujeme dohladka. Prilejeme smotanu a maslo a prehrejeme, kým sa maslo rozpustí. Pred servírovaním ešte dochutíme podľa potreby soľou alebo korením.
+### Ochutené krutóny
+Ciabattu nakrájame nadrobno a orestujeme ju v panvici na oleji do chrumkava. Prihodíme nasekanú štipľavú papričku bez semienok, cesnak a petržlenovú vňať. Počas opekania polievame olejom podľa potreby.
+### Servírovanie
+Karfiolovú polievku servírujeme v hlbokom tanieri alebo v miske a posypeme ju ochutenými krutónmi.
+
+=== karfiolova_polievka_z_peceneho_karfiolu
+nazov: Karfiolová polievka z pečeného karfiolu
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/karfiolova-polievka-z-peceneho-karfiolu | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+600 g karfiolu | karfiol | karfiol | 600 | g
+keramický mlynček s čiernym korením | mleté čierne korenie | korenie | 0 | 
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+65 ml olivového oleja | olivový olej | olivovy_olej | 65 | ml
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+200 g vegánskych guľôčok | vegánske guľôčky | veganske_gulocky | 200 | g
+2 lyžice karí korenia | karí korenie | kari_korenie | 2 | lyzica
+100 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 100 | ml
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+1 vetvička čerstvého koriandra | koriander | koriander | 1 | ks
+[postup]
+Karfiol očistíme, nakrájame na kúsky, osolíme, okoreníme a dáme piecť do vyhriatej rúry na 180 °C na 25 minút.
+Do hrnca nalejeme lyžicu oleja, na ktorom dozlatista orestujeme najemno nakrájanú cibuľu a cesnak na plátky. Následne pridáme väčšinu upečeného karfiolu.
+K zvyšnému karfiolu pridáme vegánske guľôčky a vložíme späť do rúry. Teplotu nastavíme na 110 °C a necháme ohrievať.
+Základ s cibuľou a karfiolom opražíme na karí korení, podlejeme kokosovým mliekom, vývarom, dochutíme soľou a korením. Za občasného miešania varíme 10 minút.
+Polievku následne rozmixujeme najemno.
+### Servírovanie
+Karfiolovú polievku servírujeme v hlbokom tanieri so zvyšným opečeným karfiolom s guľôčkami a ozdobíme lístkami koriandra a pár kvapkami oleja.
+
+=== kokosovo_mrkvova_polievka_s_kari
+nazov: Kokosovo-mrkvová polievka s karí
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/kokosovo-mrkvova-polievka-s-kari | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+50 g strúhaného kokosu | strúhaný kokos | kokos | 50 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+30 g zázvoru | zázvor | zazvor | 30 | g
+2 lyžice sezamového oleja alebo rastlinného oleja | sezamový olej | olej | 2 | lyzica
+300 g mrkvy | mrkva | mrkva | 300 | g
+2 lyžičky medu | med | med | 2 | lyzicka
+1 lyžička karí korenia | karí korenie | kari_korenie | 1 | lyzicka
+800 ml zeleninového alebo hydinového vývaru | hydinový vývar | vyvar | 800 | ml
+200 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 200 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvá petržlenová vňať alebo koriander | koriander | koriander | 0 | 
+[postup]
+Na suchej panvici orestujeme strúhaný kokos dozlatista. Potom ho preložíme do misky a necháme vychladnúť.
+Nadrobno nasekanú cibuľu, cesnak a zázvor orestujeme v rozohriatom hrnci na troche sezamového alebo rastlinného oleja. Všetko spolu restujeme približne 30 sekúnd, kým nie sú suroviny zlatohnedé. Potom pridáme mrkvu nakrájanú na kolieska. Ochutíme medom, karí korením a za stáleho miešania ďalej restujeme. Podlejeme vývarom a varíme na miernom plameni približne 30 minút. Keď je mrkva mäkká stiahneme z ohňa, pridáme kokosové mlieko, orestovaný kokos a rozmixujeme na hladký krém. Na záver ochutíme soľou a čiernym korením.
+### Servírovanie
+Polievku servírujeme ozdobenú nasekanou čerstvou petržlenovou vňaťou alebo koriandrom.
+Video, ako očistiť zázvor nájdete na stránke kuchynalidla.sk v sekcií Triky.
+
+=== koprova_polievka
+nazov: Kôprová polievka
+pod: zeleninove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=55 min
+zdroj: https://kuchynalidla.sk/recepty/koprova-polievka | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+1 cibuľa | cibuľa | cibula | 1 | ks
+20 g masla | maslo | maslo | 20 | g
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+100 g čerstvého kôpru | kôpor | kopor | 100 | g
+800 g zemiakov | zemiaky | zemiaky | 800 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1,2 l vody | voda | voda | 1200 | ml
+300 kokosového mlieka z konzervy | kokosové mlieko | kokosove_mlieko | 300 | ks
+ocot | ocot | ocot | 0 | 
+[postup]
+Očistenú cibuľu nakrájame nadrobno a 5 minút opekáme na masle a olivovom oleji vo väčšom hrnci.
+Kôpor nasekáme a polovicu pridáme do hrnca.
+Polovicu ošúpaných zemiakov pokrájame na menšie kocky, druhú polovicu najemno postrúhame a takisto pridáme do hrnca spolu s nastrúhaným cesnakom. Ochutíme štipkou soli a mletého čierneho korenia. Opekáme a miešame ďalšie dve minúty.
+Potom všetko zalejeme vodou, prikryjeme pokrievkou a varíme 35 – 40 minút domäkka, resp. kým sú kocky zemiakov úplne mäkké.
+Následne pridáme kokosové mlieko, druhú polovicu nasekaného kôpru, necháme zovrieť a ešte 10 minút pomaly varíme. Po dovarení dochutíme soľou a necháme polhodinu postáť.
+### Servírovanie
+Kôprovú polievku servírujeme s varenými vajíčkami a opečeným chlebom. Ozdobíme kôprovou vňaťou.
+TIP: Strúhané zemiaky sa rozvaria a polievka nepotrebuje dodatočné zahusťovanie. Ak uprednostňujete hustejšie polievky, rozmixujte časť ponorným mixérom. Pre vegánsku verziu vynechajte maslo alebo ho nahraďte kokosovým olejom.

@@ -215,6 +215,12 @@ describe("množstvá priamo v postupe", () => {
     const out = stepAmounts([{ text: "Pridáme divoké korenie. Vývar preceďte, uvarenú zeleninu vyhoďte." }], s as never, amountOf);
     expect(out.map(show)).toEqual(["Pridáme divoké korenie. Vývar preceďte, uvarenú zeleninu vyhoďte."]);
   });
+  it("„repkový olej“ nie je repa; „2 000 ml“ a „1,5 hlávky“ sú celé množstvá", () => {
+    const s = [ing("cvikla", 500, "g", "červená repa", "500 g predvarenej červenej repy"), ing("olej", 2, "lyzica", "olej", "2 lyžice repkového oleja"),
+      ing("voda", 2000, "ml", "voda", "2 000 ml vody"), ing("cesnak", 1.5, "ks", "cesnak", "1,5 hlávky cesnaku")];
+    const out = stepAmounts([{ text: "Na repkovom oleji orestujeme cesnak. Pridáme repu a zalejeme vodou." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Na repkovom oleji (2 lyžice) orestujeme cesnak (1,5 hlávky). Pridáme repu (500 g) a zalejeme vodou (2 000 ml)."]);
+  });
   it("maslo za slovom „vymazanej formy“, vajcia po žĺtku, „všetky ingrediencie“", () => {
     const s = [ing("maslo", 30, "g", "maslo", "30 g masla", "Na potretie"), ing("vajce", 2, "ks", "vajcia", "2 vajcia", "Cesto"), ing("cukor_mly", 40, "g", "práškový cukor", "40 g práškového cukru", "Krém")];
     const out = stepAmounts([

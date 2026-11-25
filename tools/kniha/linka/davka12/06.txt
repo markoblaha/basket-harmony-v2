@@ -1,0 +1,392 @@
+=== studena_paradajkovo_paprikova_polievka
+nazov: Studená paradajkovo-papriková polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/studena-paradajkovo-paprikova-polievka | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+4 veľké paradajky | paradajky | paradajky | 4 | ks
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+500 ml zeleninového vývaru | zeleninový vývar | vyvar | 500 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice nasekanej čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+[postup]
+Ošúpané paradajky nakrájame na väčšie kúsky. Vo väčšom hrnci rozpálime trochu olivového oleja, na ktorom orestujeme bielu časť nadrobno nasekanej lahôdkovej cibuľky. Potom pridáme nadrobno nakrájané papriky, ktoré sme zbavili jadierok (približne 2 lyžice si odložíme na ozdobenie) a nakrájané paradajky. Restujeme ešte 3 – 4 minúty. Podlejeme vývarom a varíme na miernom plameni približne 20 minút. Ochutíme soľou, čiernym korením a necháme vychladnúť.
+### Servírovanie
+Vychladnutú polievku rozmixujeme na hladký krém, posypeme kúskami papriky a ozdobíme petržlenovou vňaťou. Odporúčame podávať s opečeným toastovým chlebom.
+TIP: Video, ako ošúpať paradajky nájdete na stránke kuchynalidla.sk v sekcií Triky.
+
+=== studena_zeleninova_polievka_s_bruschettou
+nazov: Studená zeleninová polievka s bruschettou
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/studena-zeleninova-polievka-s-bruschettou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+8 plátkov šunky Jamón Serrano Sol&Mar | šunka Serrano | sunka_serrano | 8 | ks
+5 paradajok | paradajky | paradajky | 5 | ks
+1/2 šalátovej uhorky | šalátová uhorka | uhorka | 0.5 | ks
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+30 g cibule | cibuľa | cibula | 30 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+štipľavá paprička podľa chuti | štipľavá paprička | chilli_paprika | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+200 g krájaných lúpaných paradajok z konzervy Nostia | krájané paradajky v konzerve | paradajky_kraj | 200 | g
+8 lístkov čerstvej bazalky | bazalka | bazalka | 8 | ks
+šťava z 1/2 citróna | citrón | citron | 1 | ks
+130 g čiernych olív bez kôstky | olivy | olivy | 130 | g
+8 krajcov drevorubačovho chleba | chlieb | chlieb | 8 | ks
+niekoľko lístkov rukoly | rukola | rukola | 0 | 
+syr Grana Padano na posypanie | grana padano | parmezan | 0 | 
+4 lyžice kyslej smotany | kyslá smotana | kysla_smotana | 4 | lyzica
+[postup]
+Paradajky sparíme a olúpeme, uhorku ošúpeme. Papriku, paradajky, uhorku a cibuľu nakrájame na menšie kúsky, 1 strúčik cesnaku a štipľavú papričku nakrájame nadrobno. Vložíme do misy, osolíme, okoreníme a premiešame. Pridáme 50 ml olivového oleja, paradajky z konzervy, 4 nasekané lístky bazalky a pokvapkáme citrónovou šťavou. Všetko dôkladne rozmixujeme. Podľa potreby dochutíme a necháme vychladiť.
+### Tapenáda z čiernych olív
+Čierne olivy, 100 ml olivového oleja, 1 strúčik cesnaku a 4 lístky bazalky rozmixujeme na jemnú pastu (tapenádu).
+### Bruschetty
+Na rozpálenej panvici rozohrejeme trochu olivového oleja a chlieb na ňom opečieme z oboch strán. Potom každý krajec potrieme pripravenou tapenádou, ozdobíme lístkami rukoly, šunkou Jamón Serrano a hoblinkami syra Grana Padano.
+### Servírovanie
+Polievku naservírujeme do misky. Z papiera na pečenie si pripravíme kornútik, ktorý naplníme kyslou smotanou a polievku ňou ozdobíme. Podávame s bruschettami s tapenádou.
+
+=== syrova_polievka_s_hriankami
+nazov: Syrová polievka s hriankami
+pod: zeleninove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/syrova-polievka-s-hriankami | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 liter zeleninového bujónu | zeleninový bujón | vyvar | 1 | ks
+250 g jemného taveného smotanového syra From ´Dor | tavený smotanový syr | kremovy_syr | 250 | g
+2 cibule | cibuľa | cibula | 2 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+hrsť petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 0 | 
+hrsť mladej cibuľky | cibuľa | cibula | 0 | 
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+starší chlieb na krutóny | chlieb | chlieb | 0 | 
+[postup]
+Na rozohriatu panvicu nalejeme olivový olej a osmažíme na ňom dosklovita najemno nakrájanú cibuľu a cesnak. Zalejeme zeleninovým bujónom. Keď začne vrieť, pridáme syr a ochutíme soľou a čiernym mletým korením a varíme, kým sa úplne nerozpustí.
+Polievku podávame s krutónmi, ktoré sme si opiekli na troche olivového oleja. Pred servírovaním posypeme nasekanou petržlenovou vňaťou a jarnou cibuľkou.
+
+=== tarator_bulharska_studena_polievka
+nazov: Tarator - bulharská studená polievka
+pod: zeleninove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/tarator---bulharska-studena-polievka | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+4 čerstvé uhorky | šalátová uhorka | uhorka | 4 | ks
+400 g bieleho smotanového jogurtu (10%) | biely jogurt | jogurt_biely | 400 | g
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+čerstvá kôprová alebo feniklová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+2 hrste vlašských orechov | vlašské orechy | orechy | 2 | hrst
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Uhorky očistíme a umyjeme. Rozrežeme ich po dĺžke na polovicu a jadierka vydlabeme. Uhorky nakrájame na malé kocky. Vo väčšej miske zmiešame jogurt s nakrájanými uhorkami, olivovým olejom, nadrobno nasekaným cesnakom a kôprom (prípadne feniklovou vňaťou). Trochu vňate si odložíme na neskôr. Ochutíme soľou a čiernym korením. Polievku odložíme na niekoľko hodín do chladničky.
+### Servírovanie
+Polievku servírujeme v miskách, na dno ktorých sme dali 1 – 2 kocky ľadu. Posypeme nahrubo nasekanými orechmi, pokvapkáme olivovým olejom a dozdobíme kôprovou alebo feniklovou vňaťou.
+
+=== tekvicovo_sosovicova_polievka
+nazov: Tekvicovo – šošovicová polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/tekvicovo-sosovicova-polievka | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+1 lyžica repkového oleja Vita D’Or | olej | olej | 1 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 maslová tekvica | maslová tekvica | tekvica | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 lyžička nastrúhaného zázvoru | zázvor | zazvor | 1 | lyzicka
+1 lyžička karí korenia | karí korenie | kari_korenie | 1 | lyzicka
+1 lyžička soli | soľ | sol | 1 | lyzicka
+1000 ml vody | voda | voda | 1000 | ml
+4 lyžice červenej šošovice | šošovica | sosovica | 4 | lyzica
+100 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 100 | ml
+## Ešte budeme potrebovať
+tekvicový olej | tekvicový olej | olej | 0 |  | Ešte budeme potrebovať
+tekvicové semiačka | tekvicové semienka | tekvicove_semienka | 0 |  | Ešte budeme potrebovať
+[postup]
+V hrnci na rozohriatom repkovom oleji orestujeme nakrájanú cibuľu dozlatista. Pridáme očistenú a nakrájanú maslovú tekvicu, pretlačené strúčiky cesnaku, nastrúhaný zázvor a restujeme cca 3 minúty. Následne prisypeme karí korenie, soľ a vodu. Všetko premiešame a prikryjeme. Po 20 minútach pridáme červenú šošovicu a varíme ďalších 15 minút. Nakoniec prilejeme kokosové mlieko a všetko spolu rozmixujeme na hladký krém.
+### Servírovanie
+Tekvicovo – šošovicovú polievku podávame s tekvicovým olejom a tekvicovými semienkami.
+
+=== thajska_polievka_s_krevetami_thom_yam
+nazov: Thajská polievka s krevetami - Thom yam
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/thajska-polievka-s-krevetami---thom-yam | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+400 g uvarených lúpaných kreviet | krevety | krevety | 400 | g
+4 vajcia | vajcia | vajce | 4 | ks
+wok olej | olej | olej | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 lyžice nasekaného zázvoru | zázvor | zazvor | 2 | lyzica
+4 lyžice červenej karí pasty | červená karí pasta | kari_pasta | 4 | lyzica
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+1 l kuracieho vývaru | kurací vývar | vyvar | 1000 | ml
+200 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 200 | ml
+šťava z 1 limetky | limetková šťava | limetka | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 balenie Udon rezancí | polievkové rezance | rezance | 1 | pack
+100 g hlivy ustricovej | hliva ustricová | hliva | 100 | g
+1 väčšia mrkva | mrkva | mrkva | 1 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+cesnakové chipsy | cesnak | cesnak | 0 | 
+[postup]
+Vajcia uvaríme natvrdo a necháme vychladnúť. V rozohriatom hrnci s wok olejom orestujeme najemno nasekané 2 strúčiky cesnaku a zázvor spolu s karí pastou. Pridáme cukor, ktorý necháme skaramelizovať. Podlejeme vývarom a varíme približne 20 minút. Tesne pred dokončením prilejeme kokosové mlieko a dochutíme limetkovou šťavou a soľou.
+TIP: Ako pripraviť kurací vývar nájdete tu.
+Udon rezance uvaríme podľa návodu na obale a precedíme. Vo wok panvici s olejom orestujeme natrhanú hlivu. Pridáme na pásiky nakrájanú mrkvu a varené krevety.
+### Servírovanie
+Do misky naservírujeme udon rezance, restovanú mrkvu s hlivou a krevetami, vajce nakrájané na mesiačiky a nasekanú lahôdkovú cibuľku. Zalejeme karí vývarom a posypeme domácimi cesnakovými chipsami.
+TIP: Cesnakové chipsy pripravíme tak, že 4 strúčiky cesnaku nakrájame na plátky a pomaly smažíme v oleji dozlatista.
+
+=== tortellini_polievka
+nazov: Tortellini polievka
+pod: vyvary
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/tortellini-polievka | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+300 g hladkej múky | hladká múka | muka | 300 | g | Cesto
+2 vajcia | vajcia | vajce | 2 | ks | Cesto
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Cesto
+## Plnka
+300 g mletého bravčového mäsa | mleté bravčové mäso | mlete | 300 | g | Plnka
+50 g parmezánu | parmezán | parmezan | 50 | g | Plnka
+soľ | soľ | sol | 0 |  | Plnka
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Plnka
+1 hrsť čerstvej petržlenovej vňati | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Plnka
+1 lyžica strúhanky | strúhanka | struhanka | 1 | lyzica | Plnka
+3 l kuracieho vývaru | kurací vývar | vyvar | 3000 | ml | Plnka
+2 uvarené mrkvy | mrkva | mrkva | 2 | ks | Plnka
+1 uvarený petržlen | petržlen | petrzlen | 1 | ks | Plnka
+## Servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Servírovanie
+[postup]
+### Cesto
+[Cesto] V mise zmiešame hladkú múku, vajcia a žĺtky. Vymiesime cesto, ktoré následne zafoliujeme.
+### Plnka
+[Plnka] V mise premiešame mleté bravčové mäso, nastrúhaný parmezán, soľ a korenie podľa chuti a nasekanú čerstvú petržlenovú vňať a lyžicu strúhanky.
+[Plnka] Odležané cesto nakrájame na štyri rovnaké časti a rozvaľkáme natenko. Pomúčime z oboch strán a rozvaľkáme na pásy. Pásy prekrojíme na menšie štvorčeky, ktoré následne naplníme plnkou, preložíme na polovicu do tvaru trojuholníka. Protilahlé rohy spojíme a vrchnú časť ohneme.
+[Plnka] Do hrnca nalejeme pripravený vývar, pridáme nadrobno nakrájané mrkvy a petržlen a tortellini. Varíme približne 8 minút, kým vyplávajú na povrch.
+### Servírovanie
+[Servírovanie] Polievku servírujeme v hlbokom tanieri a na záver posypeme nasekanou petržlenovou vňaťou.
+
+=== vegetarianska_drzkova_polievka_z_hlivy
+nazov: Vegetariánska držková polievka z hlivy
+pod: zeleninove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/vegetarianska-drzkova-polievka-z-hlivy | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+3 lyžice rastlinného oleje na vyprážanie | olej | olej | 3 | lyzica
+5 cibúľ | cibuľa | cibula | 5 | ks
+30 g mrkvy | mrkva | mrkva | 30 | g
+35 g zeleru | zeler | zeler | 35 | g
+35 g petržlenu | petržlen | petrzlen | 35 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+200 g hlivy ustricovej | hliva ustricová | hliva | 200 | g
+3 lyžice krájaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 3 | lyzica
+½ lyžičky celej rasce | rasca | rasca | 0.5 | lyzicka
+1 lyžička sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1 lyžička údenej papriky | údená mletá paprika | paprika_udena | 1 | lyzicka
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s čiernym korením | mleté čierne korenie | korenie | 0 | 
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+štipka sušeného majoránu | majorán | majoran | 1 | stipka
+1 lyžica nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | lyzica
+chlieb | chlieb | chlieb | 0 | 
+[postup]
+Hlivu očistíme a nastrúhame na pásiky. Cibulu, cesnak a koreňovú zeleninu očistíme a nakrájame. Pripravíme tmavú zápražku z 2 lyžíc hladkej múky a 2 lyžíc oleja. Necháme  vychladnúť.
+V hrnci s lyžicou rozpáleného oleja restujeme cibuľu asi 3 minúty. Pridáme koreňovú zeleninu, (mrkvu, zeler, petržlen), cesnak, hlivu a krátko orestujeme. Ochutíme paradajkami z konzervy, rascou, sladkou a údenou paprikou, korením a soľou. Zalejeme vývarom  a varíme asi 10 minút.
+Prevarenú polievku zahustíme vychladnutou zápražkou a varíme ďalších 20 minút. Hotovú polievku ochutíme majoránom.
+### Servírovanie
+Vegetariánsku držkovú polievku z hlivy servírujeme v hlbokom tanieri, ozdobenú nasekanou petržlenovou vňaťou. Podávame s krajcom chleba.
+
+=== vegetarianska_kapustnica
+nazov: Vegetariánska kapustnica
+pod: zeleninove
+vytazok: 12 porcií | porcie: 12 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/vegetarianska-kapustnica | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Vegetariánska kapustnica
+1 kg kyslej kapusty | kyslá kapusta | kapusta | 1000 | g | Vegetariánska kapustnica
+4 l vody | voda | voda | 4000 | ml | Vegetariánska kapustnica
+300 g mrkvy | mrkva | mrkva | 300 | g | Vegetariánska kapustnica
+200 g zeleru | zeler | zeler | 200 | g | Vegetariánska kapustnica
+30 g sušených sliviek | sušené slivky | susene_slivky | 30 | g | Vegetariánska kapustnica
+540 g zemiakov | zemiaky | zemiaky | 540 | g | Vegetariánska kapustnica
+30 g sušených húb | sušené huby | huby_susene | 30 | g | Vegetariánska kapustnica
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks | Vegetariánska kapustnica
+1 lyžička soli | soľ | sol | 1 | lyzicka | Vegetariánska kapustnica
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks | Vegetariánska kapustnica
+1 lyžička mletého čierneho korenia | mleté čierne korenie | korenie | 1 | lyzicka | Vegetariánska kapustnica
+1 lyžička mletej rasce | rasca | rasca | 1 | lyzicka | Vegetariánska kapustnica
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Vegetariánska kapustnica
+2 cibule | cibuľa | cibula | 2 | ks | Vegetariánska kapustnica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Vegetariánska kapustnica
+1 lyžička kurkumy | kurkuma | kurkuma | 1 | lyzicka | Vegetariánska kapustnica
+1 lyžica mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica | Vegetariánska kapustnica
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica | Vegetariánska kapustnica
+## Servírovanie
+jogurt alebo smotana | biely jogurt | jogurt_biely | 0 |  | Servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Servírovanie
+[postup]
+Kyslú kapustu varíme hodinu v približne 4 litroch vody. Potom do hrnca pridáme očistené a nakrájané mrkvy, zeler, sušené slivky a zemiaky, na menšie kúsky nalámané huby, nasekanú štipľavú papričku, soľ, bobkové listy, korenie a rascu. Premiešame, prilejeme vodu podľa potreby a pod pokrievkou varíme, kým zemiaky a zeler nie sú polomäkké. V panvici s olivovým olejom 8 minút opekáme nakrájanú cibuľu a potom na ďalšiu minútu pridáme nasekaný cesnak. Panvicu odstavíme z tepelného zdroja, základ poprášime kurkumou a mletou červenou paprikou, opatrne pomiešame pár sekúnd na plameni a ihneď podlejeme trochou šťavy z polievky.
+TIP: Ak máte po ruke údenú mletú papriku, celkom určite ju použite!
+Vmiešame múku a keď zmes mierne zhustne, pridáme ju do polievky a za občasného miešania varíme ešte aspoň 10 minút.
+### Servírovanie
+[Servírovanie] Kapustnici doprajeme pred servírovaním odpočinok. Omnoho lepšie chutí, ak ju necháme aspoň deň postáť v chlade. Podávame ju teplú s lyžicou jogurtu alebo smotany a posypanú petržlenovou vňaťou.
+
+=== vichyssoise_studena_zemiakovo_porova_polievka
+nazov: Vichyssoise (studená zemiakovo-pórová polievka)
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/vichyssoise--studena-zemiakovo-porova-polievka- | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+700 g póru | pór | por | 700 | g
+3 lyžice masla | maslo | maslo | 3 | lyzica
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý tymianu | tymian | tymian | 0 | 
+1 bobkový list | bobkové listy | bobkovy_list | 1 | ks
+700 – 800 ml zeleninového alebo hydinového vývaru | hydinový vývar | vyvar | 700 | ml
+100 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 100 | ml
+[postup]
+Očistené zemiaky pokrájame na kocky a opražíme v hrnci, v ktorom sme rozohriali 2 lyžice masla. Po chvíli pridáme bielu časť póru (asi 650 g) nakrájanú na kolieska. Ochutíme soľou, čiernym korením, tymianom a bobkovým listom.
+Podlejeme 700 ml zeleninového vývaru. Varíme pod pokrievkou na miernom plameni, kým zelenina nezmäkne (približne 20 minút).
+Bobkový list a tymian vyberieme a polievku rozmixujeme. Pridáme smotanu a zvyšný vývar. Polievku necháme vychladnúť a potom ju dáme do chladničky.
+Zvyšný kúsok póru nakrájaného na kolieska orestujeme na zvyšnom masle a osolíme.
+### Servírovanie
+Polievku servírujeme studenú, ozdobenú orestovaným pórom. Na záver môžeme posypať čerstvo namletým čiernym korením.
+TIP: Polievku môžete servírovať aj teplú.
+
+=== zeleninova_polievka_s_bielou_fazulou
+nazov: Zeleninová polievka s bielou fazuľou
+pod: zeleninove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninova-polievka-s-bielou-fazulou | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+2 lyžice repkového oleja | olej | olej | 2 | lyzica
+½ cibule | cibuľa | cibula | 0.5 | ks
+⅓ póru | pór | por | 0.33 | ks
+2 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+½ lyžičky soli | soľ | sol | 0.5 | lyzicka
+2 lyžičky sušeného tymianu | tymian | tymian | 2 | lyzicka
+1,5 l vývaru | vývar | vyvar | 1500 | ml
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+480 g bielej fazule v konzerve | biela fazuľa v konzerve | fazula_biela_konz | 480 | g
+2 hrste mladého špenátu | mladý špenát | spenat | 2 | hrst
+70 g parmezánu | parmezán | parmezan | 70 | g
+1 avokádo | avokádo | avokado | 1 | ks
+[postup]
+Na repkovom oleji orestujeme nadrobno nakrájanú cibuľu dosklovita. Pridáme nakrájaný pór, stonkový zeler, mrkvu, cesnak, soľ a tymian. Premiešame a restujeme ďalšie 3 minúty. Zalejeme vývarom, pridáme bobkový list a varíme cca 25 – 30 minút. Potom pridáme scedenú fazuľu z konzervy, mladý špenát a nastrúhaný parmezán. Varíme ďalšie 3 minúty.
+### Servírovanie
+Zeleninovú polievku s bielou fazuľou podávame s nakrájaným avokádom.
+
+=== zeleninova_polievka_s_kuracim_masom
+nazov: Zeleninová polievka s kuracím mäsom
+pod: masove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninova-polievka-s-kuracim-masom | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 lyžice repkového oleja Vita D'Or | olej | olej | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 lyžička mletej červenej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1 lyžička kurkumy | kurkuma | kurkuma | 1 | lyzicka
+2 petržleny | petržlen | petrzlen | 2 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+1 lyžička soli | soľ | sol | 1 | lyzicka
+50 g slovenskej ryže | ryža | ryza | 50 | g
+2 000 ml vody | voda | voda | 2 | ks
+150 g kuracích pŕs | kuracie prsia | kuracie_prsia | 150 | g
+soľ | soľ | sol | 0 | 
+1 lyžica repkového oleja Vita D'Or | olej | olej | 1 | lyzica
+[postup]
+Na repkovom oleji orestujeme cibuľu do sklovita. Pridáme mletú papriku, kurkumu a na nízkom plameni restujeme s cibuľou. Prihodíme nadrobno nakrájanú mrkvu, petržlen, slovenskú ryžu, osolíme, opäť premiešame a zalejeme vodou. Prikryté varíme cca 30 minút. Ak nemáme zvyšky z pečeného kuraťa, môžeme použiť kuracie prsia, ktoré osolíme a orestujeme z oboch strán na repkovom olej. Podlejeme ich vodou a dusíme 15 minút. Nakoniec mäso natrháme vidličkou a pridáme do polievky. Premiešame a môžeme podávať.
+
+=== zemiakova_polievka_s_lososom
+nazov: Zemiaková polievka s lososom
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakova-polievka-s-lososom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 pór | pór | por | 1 | ks
+3 lyžice olivového oleja Biotrend | olivový olej | olivovy_olej | 3 | lyzica
+1 bobkový list | bobkové listy | bobkovy_list | 1 | ks
+300 g zemiakov | zemiaky | zemiaky | 300 | g
+300 g čerstvého lososa bez kože | losos | losos | 300 | g
+100 ml smotany na varenie | smotana na varenie | smotana | 100 | ml
+1 lyžica zemiakového škrobu | zemiaky | zemiaky | 1 | lyzica
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice nasekanej čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+šťava z 1/2 citróna | citrón | citron | 1 | ks
+[postup]
+Pór nakrájame kolieska. V hrnci zohrejeme olivový olej, na ktorom potom orestujeme pór do sklovita. Pridáme 3 poháre vody, bobkový list a privedieme do varu. Pridáme na kocky nakrájané zemiaky a varíme do zmäknutia.
+Čerstvého lososa bez kože nakrájame na kocky a pridáme do polievky. Varíme ďalších 5 minút, potom pridáme smotanu na varenie, v ktorej sme si rozmiešali zemiakový škrob. Chvíľu povaríme. Dochutíme morskou soľou a mletým čiernym korením.
+Pred podávaním ozdobíme nasekanou petržlenovou vňaťou. Polievku môžete dochutiť citrónovou šťavou.
+
+=== zemiakovo_cesnakova_polievka
+nazov: Zemiakovo-cesnaková polievka
+pod: kremove
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakovo-cesnakova-polievka | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+2 celé hlavičky cesnaku | cesnak | cesnak | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 väčšia cibuľa | cibuľa | cibula | 1 | ks
+½ lyžice sušeného tymianu | tymian | tymian | 0.5 | lyzica
+750 g zemiakov | zemiaky | zemiaky | 750 | g
+1 lyžica soli | soľ | sol | 1 | lyzica
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1,5 l vriacej vody | voda | voda | 1500 | ml
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+pečivo/krutóny | krutóny | krutony | 0 | 
+70 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 70 | g
+[postup]
+Jednu hlávku cesnaku prekrojíme horizontálne na polovice. Pokvapkáme olejom, zabalíme do alobalu a pečieme v rúre vyhriatej na 200 °C približne 40 minút. Potom alobal otvoríme a dopekáme ešte 5 – 10 minút.
+V hlbšom hrnci na oleji opečieme plátky pokrájanej cibule. Po 5 minútach pridáme nahrubo nasekané strúčiky zvyšného (nepečeného) cesnaku a tymian. Miešame a restujeme ďalšie 2 – 3 minúty. Potom pridáme nahrubo postrúhané zemiaky, soľ a štipku čierneho korenia. Všetko dôkladne premiešame, zalejeme vriacou vodou a pod pokrievkou varíme 25 minút.
+Upečený cesnak vytlačíme zo šupky a po dovarení pridáme priamo do polievky. Všetko spolu rozmixujeme, následne primiešame najemno posekané lahôdkové cibuľky a hrsť petržlenovej vňate. Podľa potreby dochutíme soľou či korením.
+### Servírovanie
+Porciu zemiakovo-cesnakovej polievky servírujeme s opečenou hriankou alebo krutónmi posypanú strúhaným parmezánom.
+TIP: Cesnakovú polievku môžeme dochutiť lyžicou bryndze, čerstvou pažítkou či kôprom. Rozmixované zemiaky polievku zahustia a postarajú sa aj o krémovejšiu konzistenciu. Pridať však môžeme aj smotanu alebo jogurt.

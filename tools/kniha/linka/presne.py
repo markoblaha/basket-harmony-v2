@@ -10,7 +10,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import overit, slovnik
 # Odkazy a reklama na stránke (Instagram, video, „naša ponuka“) – nie sú krok ani tip.
-PROMO = re.compile(r"\b(IG|Instagram\w*|INSTAGRAM\w*|video ?postup|VIDEO|mrkněte|můj příspěvek|dozviete v sekcii|Recept pro vás připravil|Recept pre vás pripravil|KOMENTÁŘ\w*|komentář\w*|recepty najdete|recepty nájdete|Pozri našu ponuku)\b")
+PROMO = re.compile(r"\b(IG|Instagram\w*|INSTAGRAM\w*|video ?postup|VIDEO|mrkněte|můj příspěvek|dozviete v sekcii|Recept pro vás připravil|Recept pre vás pripravil|KOMENTÁŘ\w*|komentář\w*|recepty najdete|recepty nájdete|Pozri našu ponuku|Pozri si ako)\b")
 
 CACHE = os.environ.get("FOTO_CACHE", "/tmp/presne-foto")
 os.makedirs(CACHE, exist_ok=True)

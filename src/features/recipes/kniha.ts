@@ -188,8 +188,10 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
       if (ing.group && groupDone.has(ing.group) && sg !== ing.group && scaled.some((o) => o.food === ing.food && o.group !== ing.group)) continue;
       const pat = nounPattern(ing);
       if (!pat) continue;
+      let skipTo = -1;
       for (const m of text.matchAll(new RegExp(`(^|[^${LETTER}])(${pat})`, "gi"))) {
         const start = m.index! + m[1]!.length;
+        if (start < skipTo) continue;
         // Koniec zmienky: celé posledné slovo zhody; prídavné meno („vanilkového“) aj s podstatným menom za ním („cukru“).
         let end = start + m[2]!.length;
         end += text.slice(end).match(new RegExp(`^[${LETTER}]*`, "i"))![0].length;
@@ -197,6 +199,14 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         // Ďalšie slovo patrí k tej istej surovine (je v jej názve): „vanilkového | cukru“, „pudingového | prášku“.
         // Aj keď je zhoda jasné prídavné meno („pudingový | prášok“, „vanilkového | cukru“).
         const isAdj = /(ový|ová|ové|ového|ovému|ovej|ovú|ových|ovou|ovým|ovými|ovom|nému|ný|ná|né|ného|nej|ným|nými|nom|ných|ských|ský|ská|ské)$/i.test(text.slice(start, end));
+        // Prídavné meno, ktoré v riadku suroviny nie je („repkovom oleji“ pri „červenej repe“): iná surovina.
+        const bareW = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+        const w5 = bareW(text.slice(start, end)).slice(0, 5);
+        const ovAdj = /ov(ý|á|é|ého|ému|ej|ú|ých|ou|ým|ými|om)$/i.test(text.slice(start, end));
+        if (ovAdj && ing.orig && w5.length === 5 && !bareW(ing.orig).includes(w5) && !bareW(ing.label ?? "").includes(w5)) {
+          skipTo = end + (next ? next[0].length : 0); // aj podstatné meno za ním („lieskovými | orieškami“)
+          continue;
+        }
         // Prídavné meno od suroviny pri inom jedle („syrovú vrstvu“, „sušienkový základ“, „tvarohovú plnku“) nie je zmienka suroviny.
         // Prídavné meno pri podstatnom mene inej suroviny („vanilkový puding“ nie je vanilkový cukor): ak sa názov
         // suroviny („cukor“) nezhoduje so slovom ani s nasledujúcim slovom, nie je to táto surovina.

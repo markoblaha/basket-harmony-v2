@@ -1216,6 +1216,17 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Množstvá, ktoré appka sama dopĺňa do postupu (`stepAmounts`): „hubový vývar“ už nedostane množstvo vývaru (prídavné
     meno od inej suroviny), „uvarenú zeleninu vyhoďte“ ani „divoké korenie“ (zmes) nedostanú číslo. Porovnanie všetkých
     2 002 krokov 388 receptov pred a po: zmenili sa len tieto 4 miesta. Nadpis „Tajomstvo…“ spojený s prvým tipom.
+    **Polievky – dávka 3 (26. 11., `tools/kniha/linka/davka12`, batch 41, pokyn „čo najviac polievok“):** 84 polievok –
+    všetky zvyšné polievky Kuchyne Lidla (slovenské, bez prekladu; obmeny, zahraničné, studené), okrem ovocných/sladkých a
+    jednej s reklamným pruhom na fotke. Spolu 121 polievok (cieľ 120 splnený): krémové 42+, mäsové 20+, zeleninové 19+,
+    vývary 3+. Kontroly linka/overit/presne = 0 chýb pred aj po importe. Chyba odhalená kontrolou a opravená pred importom:
+    automatické spájanie prerušených viet spájalo aj riadky surovín s nadpisom skupiny (13 receptov) → spája sa len postup.
+    Podkategória: rozmixovaná = krémové, s mäsom/rybou = mäsové, „vývar“ v názve = vývary. Mäso: králik = „kuracie“
+    (filter nemá králika), polievka na kuracom/hovädzom vývare = to mäso. 23 receptov s menšou fotkou (`male_fotky`).
+    ~50 nových potravín (králik, tofu, sójová omáčka, cícer, špargľa, pstruh, morské plody, kel, rukola, koriander…).
+    Množstvá v postupe (`stepAmounts`/`leadAmount`): „2 000 ml“ = celé číslo (bolo „2 ks“), jednotka „hlávka/hlavička“,
+    prídavné meno „-ový“, ktoré nie je v riadku suroviny („repkovom oleji“ pri červenej repe) nie je zmienka tej suroviny.
+    Porovnanie 2 290 krokov 472 receptov pred/po: 13 zmien, všetky zlepšenie (napr. „orieškami (50 g) v čokoláde“).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

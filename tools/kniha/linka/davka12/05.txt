@@ -1,0 +1,408 @@
+=== polievka_z_cervenej_sosovice
+nazov: Polievka z červenej šošovice
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/polievka-z-cervenej-sosovice | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+2 lyžice repkového oleja Vita D’Or | olej | olej | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 mrkvy (cca 300 g) | mrkva | mrkva | 3 | ks
+150 g červenej šošovice | šošovica | sosovica | 150 | g
+2 lyžičky soli | soľ | sol | 2 | lyzicka
+2 lyžičky mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzicka
+1,5 l vody | voda | voda | 1500 | ml
+1 väčší zemiak | zemiaky | zemiaky | 1 | ks
+15 g zázvoru | zázvor | zazvor | 15 | g
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+400 g kokosového mlieka v konzerve | kokosové mlieko | kokosove_mlieko | 400 | g
+## Servírovanie
+sójová smotana na varenie | sójová smotana | smotana_sojova | 0 |  | Servírovanie
+sušené čili | sušené čili | chilli | 0 |  | Servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Servírovanie
+citrónová šťava | citrón | citron | 0 |  | Servírovanie
+[postup]
+V hrnci na repkovom oleji osmažíme cibuľu dosklovita. Pridáme nakrájanú mrkvu, šošovicu, soľ a mletú sladkú papriku. Premiešame. Pridáme vodu, nakrájaný zemiak, bobkové listy a varíme cca 30 minút. Vyberieme bobkové listy a rozmixujeme ponorným mixérom na hladký krém. Na záver prilejeme kokosové mlieko a opäť premiešame.
+### Servírovanie
+[Servírovanie] Polievku z červenej šošovice servírujeme s lyžicou sójovej smotany, štipkou sušeného čili, lístkom petržlenovej vňate a pár kvapkami citrónovej šťavy.
+
+=== polievka_z_peceneho_karfiolu
+nazov: Polievka z pečeného karfiolu
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/polievka-z-peceneho-karfiolu | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+1 karfiol | karfiol | karfiol | 1 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 lyžička soli | soľ | sol | 1 | lyzicka
+⅓ lyžičky mletého čierneho korenia | mleté čierne korenie | korenie | 0.33 | lyzicka
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+100 ml ovsenej smotany | ovsená smotana | smotana_ovsena | 100 | ml
+[postup]
+Karfiol očistíme a rozdelíme na menšie ružičky, ktoré presunieme na plech vystlaný papierom na pečenie. Pridáme očistenú cibuľu nakrájanú na mesiačiky a strúčiky cesnaku. Osolíme, okoreníme a polejeme olivovým olejom. Karfiol pečieme v rúre vyhriatej na 180 °C cca 20 minút. Upečený karfiol rozmixujeme so smotanou a vývarom na hladký krém.
+### Servírovanie
+Polievku z pečeného karfiolu na záver ochutíme olivovým olejom a čiernym korením.
+
+=== polievka_z_pecenej_cervenej_papriky
+nazov: Polievka z pečenej červenej papriky
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/polievka-z-pecenej-cervenej-papriky | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 kg sladkej červenej papriky | červená paprika | paprika_cervena | 1000 | g
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 väčšia cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 lyžica sušeného majoránu | majorán | majoran | 1 | lyzica
+čerstvý tymian | tymian | tymian | 0 | 
+1 l zeleninového alebo hydinového vývaru | hydinový vývar | vyvar | 1000 | ml
+100 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 100 | ml
+1 lyžica balsamica | balzamikový ocot | balsamico | 1 | lyzica
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+[postup]
+Papriky umyjeme, osušíme a poukladáme vedľa seba na plech. Pečieme vo vyhriatej rúre pri 220 °C kým koža paprík nesčernie – uľahčí nám to šúpanie kože. Keď sú papriky upečené, ešte horúce ich vložíme do misky, prikryjeme potravinovou fóliou a necháme asi 5 minút spariť.
+Nadrobno nasekaný cesnak a cibuľu orestujeme v hrnci na troche olivového oleja dozlatista. Ochutíme sušeným majoránom, čerstvým tymianom a podlejeme vývarom.
+Ešte teplé sparené papriky ošúpeme, zbavíme jadierok a nakrájame na kocky. Pridáme do hrnca k vývaru a varíme pod pokrievkou približne 25 minút. Potom polievku rozmixujeme pomocou tyčového mixéra, prilejeme smotanu a balsamico. Necháme prejsť varom a na záver dochutíme soľou a čiernym korením.
+### Servírovanie
+Polievku servírujeme ozdobenú čerstvým rozmarínom.
+
+=== polievka_z_pecenych_paradajok_s_parmezanovou_bag
+nazov: Polievka z pečených paradajok s parmezánovou bagetou
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/polievka-z-pecenych-paradajok-s-parmezanovou-bagetou | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+5 paradajok | paradajky | paradajky | 5 | ks
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+1 lyžičky soli | soľ | sol | 1 | lyzicka
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+1 hlavička cesnaku | cesnak | cesnak | 1 | ks
+1 lyžička provensálskeho korenia | provensálske korenie | provensalske_bylinky | 1 | lyzicka
+100 ml smotany na varenie | smotana na varenie | smotana | 100 | ml
+hrsť čerstvej bazalky | bazalka | bazalka | 0 | 
+1 francúzska bageta | bageta | bageta | 1 | ks
+5 lyžíc olivového oleja | olivový olej | olivovy_olej | 5 | lyzica
+9 lyžíc strúhaného parmezánu | parmezán | parmezan | 9 | lyzica
+## Ešte budeme potrebovať
+olivový olej | olivový olej | olivovy_olej | 0 |  | Ešte budeme potrebovať
+smotana na varenie | smotana na varenie | smotana | 0 |  | Ešte budeme potrebovať
+čerstvá bazalka | bazalka | bazalka | 0 |  | Ešte budeme potrebovať
+[postup]
+Paradajky nakrájame na štvrťky, odstránime stred a vložíme do pekáča. Pridáme na štvrťky nakrájanú červenú cibuľu, osolíme a polejeme olivovým olejom. Hlavičku cesnaku odrežeme, vložíme do stredu paradajok a polejeme lyžicou olivového oleja. Posypeme provensálskym korením a pečieme v rúre vyhriatej na 180 °C cca 35 minút. Medzitým nakrájame bagetu, uložíme na plech, pokvapkáme olivovým olejom, posypeme nastrúhaným syrom a pečieme v rúre vyhriatej na 180 °C cca 5 minút Upečené paradajky vhodíme do hrnca, vytlačíme cesnaky, pridáme smotanu na varenie, hrsť čerstvej bazalky a všetko spolu rozmixujeme na hladký krém.
+### Servírovanie
+Polievku podávame dozdobenú olivovým olejom, smotanou, bazalkou a chrumkavou, zapečenou bagetou.
+
+=== rybacia_polievka_s_pecenym_kaprom
+nazov: Rybacia polievka s pečeným kaprom
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/rybacia-polievka-s-pecenym-kaprom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Kaprí vývar
+1 polovica kapra (asi 800 g) (kosti na vývar, mäso na jedlo) | kapor | kapor | 1 | ks | Kaprí vývar
+1 l vody | voda | voda | 1000 | ml | Kaprí vývar
+1 mrkva | mrkva | mrkva | 1 | ks | Kaprí vývar
+2 cibule | cibuľa | cibula | 2 | ks | Kaprí vývar
+100 g zeleru | zeler | zeler | 100 | g | Kaprí vývar
+50 g póru | pór | por | 50 | g | Kaprí vývar
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks | Kaprí vývar
+25 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 25 | ks | Kaprí vývar
+5 bobkových listov | bobkové listy | bobkovy_list | 5 | ks | Kaprí vývar
+## Polievka
+olivový olej | olivový olej | olivovy_olej | 0 |  | Polievka
+10 strúčikov cesnaku | cesnak | cesnak | 10 | ks | Polievka
+100 g cibule | cibuľa | cibula | 100 | g | Polievka
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks | Polievka
+100 g mrkvy | mrkva | mrkva | 100 | g | Polievka
+100 g fenikla | fenikel | fenikel | 100 | g | Polievka
+morská soľ v mlynčeku | soľ | sol | 0 |  | Polievka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Polievka
+50 g stonkového zeleru | stonkový zeler | zeler_stopkovy | 50 | g | Polievka
+100 g krájaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 100 | g | Polievka
+1 lyžička údenej mletej papriky | údená mletá paprika | paprika_udena | 1 | lyzicka | Polievka
+čerstvý tymian | tymian | tymian | 0 |  | Polievka
+1 lyžica nasekanej petržlenovej vňate + na ozdobu | petržlenová vňať | petrzlenova_vnat | 1 | lyzica | Polievka
+16 mrazených varených lúpaných kreviet | krevety | krevety | 16 | ks | Polievka
+50 g bielej časti póru | pór | por | 50 | g | Polievka
+## Chlebové krutóny
+chlieb (ideálne deň starý) | chlieb | chlieb | 0 |  | Chlebové krutóny
+maslo | maslo | maslo | 0 |  | Chlebové krutóny
+cesnak | cesnak | cesnak | 0 |  | Chlebové krutóny
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Chlebové krutóny
+[postup]
+### Kaprí vývar
+[Kaprí vývar] Polovicu kapra očistíme, pripravíme porcie a z kostí a odrezkov založíme vývar.
+[Kaprí vývar] Do studenej vody vložíme odrezky, zeleninu a divoké korenie (nové a čierne korenie, bobkové listy) a pomalým varom varíme asi 1,5 hodiny. Následne scedíme a uvarené mäso oberieme od kosti.
+### Kapria polievka
+Do hrnce dáme 30 ml olivového oleja, nadrobno nakrájané 4 strúčiky cesnaku, mesiačiky cibule, bobkové listy, mrkvu nakrájanú na hrubšie plátky a rezance fenikla. Osolíme, zľahka okoreníme a restujeme 3 – 5 minút. Pridáme kúsky stonkového zeleru, krájané paradajky a mletú papriku. Zalejeme vývarom a varíme asi 10 minút.
+Kapra nakrájame na porcie, osolíme, okoreníme a v panvici s rozohriatym olejom opečieme na koži do chrumkava. Potom otočíme, pridáme vetvičky tymianu, 6 rozpučených strúčikov cesnaku a už len krátko opečieme.
+Do polievky pridáme lyžicu nasekanej petržlenovej vňate, rozmrazené krevety a pór.
+### Chlebové krutóny
+[Chlebové krutóny] Starší chlieb nakrájame na kocky. V panvici rozohrejeme maslo, pridáme cesnak podľa chuti, pečivo, soľ, korenie a opečieme dozlatista. Ku koncu opekania posypeme petržlenovou vňaťou.
+### Servírovanie
+Rybaciu polievku naservírujeme do hlbokého taniera. Na zeleninu položíme porciu kapra a 1 - 2 strúčiky opečeného cesnaku (z výpeku z kapra), posypeme krutónmi a niekoľkými lístkami petržlenovej vňate.
+
+=== rychla_polievka_s_kukuricou_kesu
+nazov: Rýchla polievka s kukuricou a kešu
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/rychla-polievka-s-kukuricou-kesu | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+50 g mrkvy | mrkva | mrkva | 50 | g
+50 g sladkých zemiakov (batatov) | zemiaky | zemiaky | 50 | g
+50 g stonkového zeleru | stonkový zeler | zeler_stopkovy | 50 | g
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks
+1 hrsť čerstvého tymianu | tymian | tymian | 1 | hrst
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+keramický mlynček s čili | sušené čili | chilli | 0 | 
+5 g údenej papriky | údená mletá paprika | paprika_udena | 5 | g
+750 ml zeleninového vývaru | zeleninový vývar | vyvar | 750 | ml
+200 g extra sladkej kukurice | kukurica | kukurica | 200 | g
+100 g kešu orechov | kešu orechy | kesu | 100 | g
+200 ml vody | voda | voda | 200 | ml
+30 g lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 30 | g
+[postup]
+Na olivovom oleji orestujeme najemno nasekanú cibuľu a cesnak, kocky mrkvy, sladkých zemiakov a stonkového zeleru. Restujeme 5 – 8 minút.
+Následne pridáme kocky papriky, nasekaný tymian, bobkové listy, soľ, čierne korenie a čili. Posypeme mletou paprikou, podlejeme vývarom, pridáme kukuricu a varíme asi 10 minút.
+Kešu spoločne s vodou rozmixujeme ideálne dohladka.
+Pred servírovaním pastu vlejeme do polievky, premiešame a podávame.
+### Servírovanie
+Rýchlu polievku s kukuricou a kešu posypeme nakrájanou lahôdkovou cibuľkou.
+TIP: Do polievky môžeme pridať opražené kúsky tofu alebo vegánske gulôčky.
+
+=== rychla_rybacia_polievka
+nazov: Rýchla rybacia polievka
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/rychla-rybacia-polievka | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+100 g zemiakov | zemiaky | zemiaky | 100 | g
+300 g filety z lososa | losos | losos | 300 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+400 g lúpaných paradajok z konzervy | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+50 ml bieleho suchého vína | biele suché víno | vino_biele | 50 | ml
+zeleninový vývar (podľa potreby) | vývar | vyvar | 0 | 
+150 g kreviet | krevety | krevety | 150 | g
+1 hrsť mladého špenátu | mladý špenát | spenat | 1 | hrst
+šťava z ½ citróna | citrón | citron | 0 | 
+1 bageta | bageta | bageta | 1 | ks
+[postup]
+V hrnci na oleji orestujeme nadrobno nakrájanú bielu časť lahôdkovej cibuľky, nasekaný cesnak a štipľavú papričku. Zemiaky nakrájame na kocky. Lososa stiahneme z kože a nakrájame na malé kúsky. Do základu pridáme zemiaky, osolíme, okoreníme, prihodíme paradajky z konzervy, podlejeme vínom, prikryjeme pokrievkou a varíme, kým zemiaky zmäknú. Následne pridáme lososa, podlejeme vývarom a prihodíme krevety. Varíme približne ďalších 5 minút. Na záver pridáme špenát, na kolieska nakrájanú zelenú časť lahôdkovej cibuľky a šťavu z citróna. Premiešame a polievku odstavíme. Bagetu nakrájame na kúsky a opečieme na rozpálenej panvici s olejom dochrumkava.
+### Servírovanie
+Rýchlu rybaciu polievku servírujeme s opečenou bagetou.
+
+=== rychly_hraskovy_krem
+nazov: Rýchly hráškový krém
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/rychly-hraskovy-krem | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+4 hrnčeky mrazeného zeleného hrášku Icefield | mrazený hrášok | hrasok_mrazeny | 4 | hrncek
+1 mladá cibuľka | cibuľa | cibula | 1 | ks
+3 hrnčeky vody | voda | voda | 3 | hrncek
+1 kocka zeleninového bujónu Cusina | bujón | bujon | 1 | ks
+300 g mozzarelly | mozzarella | mozzarella | 300 | g
+[postup]
+Mladú cibuľku nakrájame na kolieska a uvaríme ju spolu s mrazeným hráškom vo vode, v ktorej sme si rozpustili zeleninový bujón.
+Keď je hrášok mäkký, krém dôkladne rozmixujeme tyčovým mixérom.
+Nakoniec pridáme na kúsky natrhanú mozzarellu a mixujeme, až kým krém nie je úplne hladký.
+
+=== silny_kralici_vyvar_s_cervenou_repou_pecenovymi_
+nazov: Silný králičí vývar s červenou repou a pečeňovými knedličkami
+pod: vyvary
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/silny-kralici-vyvar-s-cervenou-repou-pecenovymi-knedlickami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1 celý králik (bez drobov) | králik | kralik | 1 | ks
+2 l vody | voda | voda | 2000 | ml
+65 g mrkvy | mrkva | mrkva | 65 | g
+65 g zeleru | zeler | zeler | 65 | g
+70 g petržlenu | petržlen | petrzlen | 70 | g
+2 cibule | cibuľa | cibula | 2 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+15 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 15 | ks
+6 guľôčok nového korenia | nové korenie | nove_korenie | 6 | ks
+2 žemle | žemle | zemla | 2 | ks
+3 lyžice masla | maslo | maslo | 3 | lyzica
+200 g kuracích pečienok | kuracie pečienky | kuracia_pecen | 200 | g
+1 vajce | vajcia | vajce | 1 | ks
+1 lyžica sušenej majoránky | majorán | majoran | 1 | lyzica
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+200 g sterilizovanej repy | červená repa | cvikla | 200 | g
+1 hrsť dlhých polievkových rezancov | polievkové rezance | rezance | 1 | hrst
+čerstvá pažítka | pažítka | pazitka | 0 | 
+čerstvý chlieb | chlieb | chlieb | 0 | 
+[postup]
+Králika naporciujeme na väčšie kusy, ľadvinky si odložíme na neskôr a zvyšok vložíme do studenej vody spoločne s ošúpanou mrkvou, zelerom a petržlenom nakrájanými na veľké kusy. Pridáme jednu umytú a prepolenú cibuľu v šupke, divoké korenie (bobkové listy, celé a nové korenie) a prevárame asi 30 minút. Následne stiahneme oheň a na miernom plameni varíme ďalšie 2 hodiny, aby mäso bolo mäkké, nerozvarené a vývar silný. Potom precedíme, mäso oberieme a zeleninu nakrájame.
+Žemle nakrájame na kocky a orestujeme na dvoch lyžiciach masla do zlatista. Pridáme namleté kuracie pečienky, vajce, majoránku, korenie a soľ.
+TIP: Pečienky môžeme namlieť v mlynčeku na mäso alebo rozsekať v mixéri.
+Zvyšnú cibuľu nakrájanú na drobno orestujeme na lyžici masla. Pridáme do zmesi na knedličky a necháme asi 10 minút odležať. Následne mokrou rukou vytvarujeme knedličky, ktoré varíme 8 – 10 minút v osolenej vode.
+TIP: Ak knedličky uvaríte vo vode zvlášť, vývar zostane pekne číry.
+Pripravený vývar dosolíme, pridáme obraté mäso, pokrájanú varenú zeleninu, precedenú sterilizovanú repu nasekanú na kocky, prekrojené králičie ľadvinky a 2 minúty prevaríme.
+Rezance uvaríme podľa návodu na obale.
+### Servírovanie
+Do taniera dáme porciu varených rezancov, pečeňové knedličky a zalejeme vývarom s mäsom a zeleninou. Ozdobíme nasekanou pažítkou a podávame ideálne s krajcom čerstvého chleba.
+
+=== sosovicova_polievka
+nazov: Šošovicová polievka
+pod: masove
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/sosovicova-polievka | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+400 g bravčového pliecka vcelku | bravčové pliecko | pliecko | 400 | g
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+1 veľká cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 veľké mrkvy | mrkva | mrkva | 2 | ks
+4 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 4 | ks
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+4 guľôčky celého nového korenia | nové korenie | nove_korenie | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+200 g šošovice | šošovica | sosovica | 200 | g
+1,7 l horúceho vývaru alebo vody | vývar | vyvar | 1700 | ml
+sušená majoránka podľa chuti | majorán | majoran | 0 | 
+[postup]
+Na rozohriatej bravčovej masti orestujeme cibuľu a cesnak nasekané nadrobno, mrkvu a stonkový zeler očistené a nakrájané na malé kocky. K základu pridáme bobkové listy, celé nové korenie a osolíme. Bravčové pliecko nakrájame na menšie kúsky. Osolíme, okoreníme a dáme do hrnca k základu. Restujeme, kým sa nezatiahne. Po chvíli primiešame pretlak. Šošovicu prepláchneme studenou vodou a pridáme k mäsu. Zalejeme vriacou vodou alebo vývarom a na miernom ohni varíme pod pokrievkou domäkka, približne 40 minút. Pred dokončením polievku dochutíme podľa potreby soľou a koreníme a pridáme majoránku podľa chuti.
+### Servírovanie
+Polievku podávame s čerstvým chlebom, dozdobenú petržlenovou vňaťou.
+
+=== sosovicova_polievka_s_kurkumou_zazvorom
+nazov: Šošovicová polievka s kurkumou a zázvorom
+pod: zeleninove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/sosovicova-polievka-s-kurkumou-zazvorom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+2 lyžice prepusteného masla | maslo | maslo | 2 | lyzica
+2 lyžice sekaného zázvoru | zázvor | zazvor | 2 | lyzica
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+1 lyžica čerstvej kurkumy | kurkuma | kurkuma | 1 | lyzica
+1 lyžička čerstvej štipľavej papričky | štipľavá paprička | chilli_paprika | 1 | lyzicka
+1 stredne veľká cibuľa | cibuľa | cibula | 1 | ks
+400 g krájaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+500 ml zeleninového vývaru | zeleninový vývar | vyvar | 500 | ml
+1 lyžička mletej rímskej rasce | rímska rasca | rimska_rasca | 1 | lyzicka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+200 g červenej šošovice | šošovica | sosovica | 200 | g
+400 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 400 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+[postup]
+V hrnci s rozohriatym prepusteným maslom restujeme nadrobno nasekaný zázvor, cesnak, kurkumu, štipľavú papričku a cibuľu dosklovita.
+Následne do hrnca nalejeme paradajky, vývar, ochutíme rímskou rascou, korením a vmiešame červenú šošovicu. Varíme 10 – 15 minút dozmäknutia.
+Akonáhle šošovica zmäkne, prilejeme kokosové mlieko (asi dve lyžice odložíme na ozdobu). Osolíme a dochutíme nasekaným čerstvým koriandrom.
+### Servírovanie
+Servírujeme v hlbokej polievkovej miske ozdobené pár kvapkami kokosového mlieka a ideálne s indickým chlebom naan.
+
+=== sparglova_polievka
+nazov: Špargľová polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/sparglova-polievka | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 lyžica masla | maslo | maslo | 1 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+500 g bielej špargle | špargľa | sparga | 500 | g
+1 veľký zemiak | zemiaky | zemiaky | 1 | ks
+1 lyžička soli | soľ | sol | 1 | lyzicka
+štipka muškátového orieška | muškátový oriešok | muskat | 1 | stipka
+1 l vody | voda | voda | 1000 | ml
+## Servírovanie
+čerstvý kôpor | kôpor | kopor | 0 |  | Servírovanie
+[postup]
+Na olivovom oleji s maslom orestujeme nadrobno nakrájanú cibuľu. Restujeme cca 3 minúty. Špargľu očistíme a odrežeme konce. Nakrájame ju na menšie kúsky a pridáme k cibuli. Následne prihodíme očistené a nakrájané zemiaky, soľ, muškátový oriešok a vodu. Premiešame, prikryjeme a varíme 25 – 30 minút. Polievku rozmixujeme dohladka a podávame s kôprom.
+
+=== sparglova_polievka_s_krevetami
+nazov: Špargľová polievka s krevetami
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=24 min
+zdroj: https://kuchynalidla.sk/recepty/sparglova-polievka-s-krevetami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 lyžice masla | maslo | maslo | 2 | lyzica
+50 g cibule | cibuľa | cibula | 50 | g
+500 g zelenej špargle + špičky na ozdobu | špargľa | sparga | 500 | g
+100 g zemiakov | zemiaky | zemiaky | 100 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie (4 druhy) | mleté čierne korenie | korenie | 0 | 
+50 ml bieleho suchého vína | biele suché víno | vino_biele | 50 | ml
+800 ml zeleninového vývaru | zeleninový vývar | vyvar | 800 | ml
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml
+200 g varených kreviet | krevety | krevety | 200 | g
+1 avokádo | avokádo | avokado | 1 | ks
+8 cherry paradajok | paradajky | paradajky | 8 | ks
+čerstvú pažítku | pažítka | pazitka | 0 | 
+krutóny | krutóny | krutony | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+[postup]
+V rozohriatom hrnci rozpustíme maslo, na ktorom orestujeme cibuľu. Pridáme na kúsky nakrájanú zelenú špargľu a zemiaky. Osolíme, okoreníme a krátko orestujeme. Prilejeme biele víno, krátko povaríme a zalejeme zeleninovým vývarom. Varíme pod pokrievkou, kým zelenina zmäkne. Po uvarení prilejeme smotanu a všetko rozmixujeme dohladka. V miske zmiešame na kocky nakrájané avokádo, na štvrtiny rozkrájané cherry paradajky, špičky špargle, nasekanú pažítku a na kúsky nakrájané varené krevety. Zmes s marinovanými krevetami, avokádom a paradajkami uložíme do stredu hlbokého taniera, zalejeme pripravenou polievkou, dozdobíme krutónmi a pokvapkáme olivovým olejom.
+
+=== spenatova_polievka_so_syrom_feta
+nazov: Špenátová polievka so syrom feta
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/spenatova-polievka-so-syrom-feta | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 – 3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 lyžička hladkej múky | hladká múka | muka | 1 | lyzicka
+1 l zeleninového alebo hydinového vývaru | hydinový vývar | vyvar | 1000 | ml
+375 g čerstvého špenátu | mladý špenát | spenat | 375 | g
+100 g syra feta Eridanous alebo prírodného zrejúceho syra Eridanous | feta | feta | 100 | g
+100 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 100 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Bielu časť lahôdkovej cibuľky (zelenú si odložíme na neskôr) a cesnak nasekáme nadrobno. Orestujeme ich na olivovom oleji dozlatista. Pridáme múku a ešte chvíľu restujeme. Podlejeme horúcim vývarom a privedieme k varu. Pridáme umytý špenát a varíme pod pokrievkou približne 10 minút. Občas premiešame.
+Medzitým si syr rozdrobíme v rukách na menšie kúsky. Pridáme k nemu nasekanú zelenú časť lahôdkovej cibuľky, premiešame a ochutíme čiernym korením.
+Polievku zjemníme smotanou a rozmixujeme. Osolíme, okoreníme, prípadne môžeme pridať aj štipku nastrúhaného muškátového orieška.
+### Servírovanie
+Pred servírovaním posypeme polievku syrom a nasekanou zelenou časťou lahôdkovej cibuľky.
