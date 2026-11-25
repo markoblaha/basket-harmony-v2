@@ -581,6 +581,43 @@ export function Composer({
       r.style.overflow = prev;
     };
   }, [typing]);
+  // iPhone s otvorenou klávesnicou posúva prstom celú viditeľnú plochu (okno ujde hore, pod ním vykúka zoznam) namiesto
+  // zoznamu v okne. Počas písania sa preto ťah prstom pustí len do zoznamu v okne (zvisle) a do radu bublín (vodorovne);
+  // inde sa zastaví. Zoznam sa pri dotyku odsunie o 1 px od kraja, aby ťah na jeho konci neprešiel na celú plochu.
+  useEffect(() => {
+    if (!typing) return;
+    let sx = 0;
+    let sy = 0;
+    const body = () => root.current?.querySelector<HTMLElement>(".aw-body") ?? null;
+    const onStart = (e: TouchEvent) => {
+      const p = e.touches[0];
+      if (!p) return;
+      sx = p.clientX;
+      sy = p.clientY;
+      const b = body();
+      if (!b || !b.contains(e.target as Node)) return;
+      const max = b.scrollHeight - b.clientHeight;
+      if (max <= 1) return;
+      if (b.scrollTop <= 0) b.scrollTop = 1;
+      else if (b.scrollTop >= max) b.scrollTop = max - 1;
+    };
+    const onMove = (e: TouchEvent) => {
+      const p = e.touches[0];
+      if (!p || e.touches.length > 1) return;
+      const t = e.target as Element;
+      const b = body();
+      if (b && b.contains(t) && b.scrollHeight - b.clientHeight > 1) return;
+      const horiz = Math.abs(p.clientX - sx) > Math.abs(p.clientY - sy);
+      if (horiz && (t.closest?.(".bb-row") || (b && b.contains(t)))) return;
+      if (e.cancelable) e.preventDefault();
+    };
+    document.addEventListener("touchstart", onStart, { passive: true });
+    document.addEventListener("touchmove", onMove, { passive: false });
+    return () => {
+      document.removeEventListener("touchstart", onStart);
+      document.removeEventListener("touchmove", onMove);
+    };
+  }, [typing]);
 
   const submit = (e?: React.FormEvent) => {
     e?.preventDefault();

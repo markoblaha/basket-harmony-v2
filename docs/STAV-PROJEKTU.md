@@ -1149,6 +1149,10 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     s rozmazaným sklom (maska je na obale `.aw-list`, sklo na vrstve `.aw-bg`), zoznam má výslovne `touch-action: pan-y`,
     okno `auto` a len dok s bublinami `pan-x` (potiahnutie nadol zavrie). Test `testy/pridavanie.cjs` posúva zoznam
     skutočným dotykom prsta (predtým len JavaScriptom, preto chybu neodhalil). V Chromiu prechádza; na iPhone overí majiteľ.
+    **Druhá snímka (26. 11.): stále nefungovalo** – iPhone ťahom prsta posúval celú viditeľnú plochu (okno ušlo hore,
+    pod ním vykukol zoznam), nie zoznam v okne. Počas písania sa preto `touchmove` na dokumente zastaví všade okrem
+    zoznamu v okne (zvisle, keď sa nezmestí) a radu bublín (vodorovne); zoznam sa pri dotyku odsunie o 1 px od kraja,
+    aby ťah na konci neprešiel na plochu. Test: ťah po hlavičke zastavený, v zozname nie; potiahnutie doku nadol zavrie.
     **Kroky presne po odsekoch stránky (26. 11.):** 25 receptov malo kroky inak rozdelené (napr. baklava 5 → 2, Žerbó rezy
     8 → 4, karamelové veterníky 14 → 9) – vety sa zarovnali na odseky stránky podľa slov (CZ→SK) a čísel, text aj tipy
     ostali slovo po slove rovnaké (overené), zachované časovače, nadpisy častí a `src`. Laskonky: „krok“ so zoznamom

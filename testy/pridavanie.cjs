@@ -164,6 +164,44 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     expect(await page.locator(".dock.addwin").count(), "okno sa zavrelo");
     expect(await focused(), "pole stratilo kurzor");
   });
+  await step("ťah prstom mimo zoznamu neposúva stránku (iPhone), v zozname áno", async () => {
+    await page.evaluate(() => {
+      window.__tm = [];
+      window.addEventListener("touchmove", (e) => window.__tm.push(e.defaultPrevented), { passive: true });
+    });
+    const cdp = await ctx.newCDPSession(page);
+    const drag = async (sel) => {
+      const b = await page.locator(sel).first().boundingBox();
+      const x = Math.round(b.x + b.width / 2), y = Math.round(b.y + b.height / 2);
+      await page.evaluate(() => (window.__tm = []));
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      for (let i = 1; i <= 4; i++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y - i * 12 }] });
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      return page.evaluate(() => window.__tm);
+    };
+    await page.setViewportSize({ width: 375, height: 380 }); // ako s klávesnicou – zoznam sa nezmestí
+    await page.waitForTimeout(400);
+    const head = await drag(".aw-head .aw-ti");
+    expect(head.length && head.every(Boolean), `ťah po hlavičke nebol zastavený: ${JSON.stringify(head)}`);
+    const list = await drag(".aw-body .row");
+    expect(list.length && !list.some(Boolean), `ťah v zozname bol zastavený: ${JSON.stringify(list)}`);
+    expect(await page.locator(".dock.addwin").count(), "okno sa zavrelo");
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.waitForTimeout(300);
+  });
+  await step("potiahnutie doku nadol okno zavrie", async () => {
+    const b = await page.locator(".bb-dock .field").boundingBox();
+    const x = Math.round(b.x + 40), y = Math.round(b.y + b.height / 2);
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 8; i++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y + i * 10 }] }); await page.waitForTimeout(16); }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(500);
+    expect(!(await page.locator(".dock.addwin").count()), "okno ostalo otvorené");
+    // späť do okna pre ďalší krok
+    await box().click();
+    await page.locator(".dock.addwin .aw-body").waitFor({ timeout: 5000 });
+  });
   await step("ťuk do zoznamu okno zavrie (detail sa neotvorí)", async () => {
     await page.locator(".aw-body .row").first().tap();
     await page.waitForTimeout(600);
