@@ -1157,6 +1157,10 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Počas písania preto zoznam posúva appka sama: podľa polohy prsta na obrazovke (nie podľa prvku pod prstom), s dobehom
     po pustení; prehliadač počas písania neposúva nič (výnimka: vodorovný rad bublín). Potiahnutie riadku ±1 a potiahnutie
     doku nadol fungujú ďalej (test). Na iPhone overí majiteľ.
+    **Kontrola kategórie Koláče a dezerty (26. 11.):** preradené baklava → zákusky, palacinky Suzette → sladké jedlá,
+    tvarohový mazanec (bez droždia) → koláče a rezy, americké cookies, makrónky a cantuccini → muffiny a sušienky;
+    kuchyňa „Česko a Slovensko“ zjednotená na „Česko · Slovensko“ (40 receptov). Návrh novej štruktúry kategórií
+    (typ jedla → podkategória, ostatné ako filtre) čaká na schválenie majiteľa – pozri správu z 26. 11.
     **Kroky presne po odsekoch stránky (26. 11.):** 25 receptov malo kroky inak rozdelené (napr. baklava 5 → 2, Žerbó rezy
     8 → 4, karamelové veterníky 14 → 9) – vety sa zarovnali na odseky stránky podľa slov (CZ→SK) a čísel, text aj tipy
     ostali slovo po slove rovnaké (overené), zachované časovače, nadpisy častí a `src`. Laskonky: „krok“ so zoznamom
