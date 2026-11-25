@@ -1125,6 +1125,23 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     **Kalórie a alergény:** hmotnosť kusu pri droždí, tvarohu, lístkovom ceste, fondáne, sušienkach, želatíne a i.;
     „balenie“ sa ráta podľa hmotnosti balenia (aj v ml); potraviny bez údaja o alergénoch (chlieb, džem, droždie…)
     doplnené a appka ich inak ukáže ako neznáme. Sezamové semienka a mandľové mlieko s alergénom.
+    **Ceny (25. 11., pokyn majiteľa):** cena receptu sa ukáže, len keď poznáme cenu aspoň 90 % riadkov surovín
+    (`PRICE_COVERAGE` v `logic.ts`, riadok bez množstva sa ráta ako bez ceny); inak „cena neznáma“. Pri receptoch na
+    1 kus (koláč, torta) „/ recept“ namiesto „/ porcia“. Čokoládové muffiny: fotka zo stránky ukazovala ruže – skrytá.
+    **Kontrola „presne ako na stránke“ (25. 11., výhrada majiteľa, že kontrola bola slabá):** `struktura.cjs` číta
+    zo stránky skupiny, riadky surovín, kroky, tipy a fotky (aj názvy skupín Recepty.cz – priamy text položky);
+    `presne.py` porovná počty skupín/riadkov/krokov, čísla v krokoch, tipy, fotku (dhash) a teraz aj **slová v každom
+    riadku surovín** (`slovnik.py`: každé slovo nášho riadku musí mať náprotivok na stránke a naopak, CZ→SK kmene,
+    značky Lidla sa nevyžadujú). Výsledok opráv v testovacej DB: 122 receptov má poradie a skupiny surovín podľa
+    stránky (vymyslené skupiny „Korpus/Náplň/Poleva“ tam, kde stránka žiadne nemá, zmizli; preklepnuté skupiny –
+    karamelové veterníky, orechový závin, citrónová roláda – opravené), ~140 riadkov surovín prepísaných presne podľa
+    stránky (doplnené „dá sa nahradiť…“, „môže byť aj menej“, „prepláchnuté“; zmazané vymyslené „studeného“,
+    „na pečenie“, „lúpané mandle“, „ríbezľový džem“, „6 lineckých koliesok“), rozdelené riadky spojené („1 vajce +
+    1 žĺtok“, punčová torta), surovina navyše zmazaná (ovocie v mini cheesecakoch), 19 chýbajúcich tipov zo stránky
+    preložených a doplnených, tipy v limetkovom tarte presunuté z krokov ku krokom. Nahrané cez `_upload_steps`
+    (fx3/fx4/fx5). **Zostáva:** rozdiely v počte krokov (stránka vs. my – pri niektorých receptoch sme dlhý krok
+    rozdelili alebo spojili), fotky 4 slaných receptov (guláš, kulajda, kačica, kapustnica) a slovné upozornenia,
+    ktoré sú len voľnejší preklad (posúdené ručne, ostávajú).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

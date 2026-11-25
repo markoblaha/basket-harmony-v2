@@ -68,8 +68,10 @@ const fs = require("fs");
           if (ri) steps.push(...T(ri).split("\n").map((t) => ({ head: "", text: t })));
         } else if (host.includes("recepty.cz")) {
           for (const g of document.querySelectorAll("li.ingredient-assignment__group")) {
-            const name = T(g.querySelector(":scope > div, :scope > span, :scope > strong, :scope > h3, :scope > p"));
-            add(name && !g.querySelector(":scope > div")?.classList.contains("ingredient-assignment__desc") ? name : "");
+            // názov skupiny je priamy text položky (napr. „těsto“, „sníh“), nie samostatný prvok
+            const own = [...g.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
+            const name = own || T(g.querySelector(":scope > span, :scope > strong, :scope > h3, :scope > p"));
+            add(name || "");
             for (const it of g.querySelectorAll("li.ingredient-assignment__item")) item(T(it).replace(/\n/g, " "));
           }
           for (const it of document.querySelectorAll(".cooking-process__item .cooking-process__text")) {
