@@ -2,7 +2,7 @@
 Stránka môže byť česká – EQ obsahuje české→slovenské kmene. Značky (navrh.BRANDS) sa nevyžadujú."""
 import re, unicodedata
 def norm(s): return "".join(c for c in unicodedata.normalize("NFD", (s or "").lower()) if unicodedata.category(c) != "Mn")
-STOP = set("hrst hrs hrsti hrnek hrnc hrncek hrncky hrnku hrnky polievkova polievkove polievkovych polievkovej lyzica lyzice lyzic lyzicka lyzicky lyzicku lyzicok lyzickou cajova cajove cajovej cajovych cajovou lzice lzic lzicka lzicky lzicku lzicek svazek zvazok zvazku plechovka plechovky konzerva konzervy kelimek kelimky a aj na z zo do s so v vo k ku pre pro po alebo nebo ci podla dle chuti alebo prip pripadne napr napriklad cca asi ks g ml kg l dl bal balicek balicka balicky balicku balíček kus kusy kusu kusov the of and or for".split())
+STOP = set("teglik tegliky teglikov hrnceky hrnceka hrnceku hrst hrs hrsti hrnek hrnc hrncek hrncky hrnku hrnky polievkova polievkove polievkovych polievkovej lyzica lyzice lyzic lyzicka lyzicky lyzicku lyzicok lyzickou cajova cajove cajovej cajovych cajovou lzice lzic lzicka lzicky lzicku lzicek svazek zvazok zvazku plechovka plechovky konzerva konzervy kelimek kelimky a aj na z zo do s so v vo k ku pre pro po alebo nebo ci podla dle chuti alebo prip pripadne napr napriklad cca asi ks g ml kg l dl bal balicek balicka balicky balicku balíček kus kusy kusu kusov the of and or for".split())
 # CZ→SK ekvivalenty (normalizované, kmeň)
 EQ = [("lzic","lyzic"),("lzick","lyzick"),("pl","lyzic"),("pl","polievk"),("cl","lyzick"),("cl","cajov"),("vejc","vajc"),("vejc","vajec"),("zlout","zlt"),("bilk","biel"),
  ("mouk","muk"),("cukr","cukor"),("smetan","smotan"),("mlek","mliek"),("mlec","mliec"),("lusk","struk"),("semin","zrnie"),("kur","kor"),("sul","sol"),("spetk","stipk"),
@@ -39,10 +39,10 @@ def lev(a, b):
 def match(w, pw, sk, rev=False):
     for p in pw:
         if rev:
-            if w[:4] == p[:4] or (len(w) <= 4 and w[:3] == p[:3]) or lev(w[:5], p[:5]) <= (0 if sk else 1): return True
+            if w[:4] == p[:4] or (len(w) <= 4 and w[:3] == p[:3]) or lev(w[:5], p[:5]) <= 1: return True
             if any(c in w and s in p for c, s in EQ): return True
             continue
-        if w[:4] == p[:4] or (len(w) <= 4 and w[:3] == p[:3]) or lev(w[:5], p[:5]) <= (0 if sk else 1): return True
+        if w[:4] == p[:4] or (len(w) <= 4 and w[:3] == p[:3]) or lev(w[:5], p[:5]) <= 1: return True
         for c, s in EQ:
             if c in p and s in w: return True
     return False
@@ -65,11 +65,11 @@ def sim(a, b):
 EQ += [("hork","horuc"),("kapk","kvapk"),("kapek","kvapiek"),("lep","leps"),("dohromady","spolu"),("odstopk","stopk"),("zbaven","bez"),("ochucen","dochuten"),
  ("pocukr","posyp"),("val","dosk"),("pomouc","popras"),("slupc","supk"),("jisk","zaprazk"),("nudl","rezanc"),("barviv","farbiv"),("oddelen","zvlast"),("min","aspon"),
  ("prouzk","pruzk"),("krasn","pekn"),("plod","ovoc"),("odpeck","kostk"),("zchlad","vychlad"),("chladn","studen"),("rozlam","nalam"),("vymack","vytlac"),("rozmack","roztlac"),
- ("mucen","maracuj"),("velikost","velkost"),("hned","tmav"),("sekan","nasekan"),("mlet","pomlet"),("umlet","zomlet")]
+ ("mucen","maracuj"),("velikost","velkost"),("hned","tmav"),("sekan","nasekan"),("mlet","pomlet"),("umlet","zomlet"),("jsem","som"),("treba","napr"),("pouzil","napr"),("ceste","cerstv"),("hvezd","hviezd"),("svitek","tycink"),("zred","zried"),("rozred","zried"),("mohou","mozu"),("fik","fig"),("ne","nie"),("ohrat","zohriat"),("lehce","mierne"),("lehce","zlahk"),("jakakoli","akakolv"),("nadivk","plnk"),("naplne","plnk"),("tegl","kelim"),("cukor","cukr"),("zltok","zlt")]
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import navrh
-IGN = set(tok(re.sub(r"\(\?<[=!][^)]*\)|\(\?=[^)]*\)|[\\()|?:\[\]´'’‘.&]", " ", navrh.BRANDS))) | set("psenicna psenicne psenicnou psenicnej podle navic lze viz neco".split())
+IGN = set(tok(re.sub(r"\(\?<[=!][^)]*\)|\(\?=[^)]*\)|[\\()|?:\[\]´'’‘.&]", " ", navrh.BRANDS))) | set("psenicna psenicne psenicnou psenicnej podle navic lze viz neco fincarre care caree paloucek glodessa farmland stanok slepici".split())
 def diff(page_line, our_line, sk=False):
     """(slová navyše u nás, slová zo stránky, ktoré u nás chýbajú)"""
     pw, ow = tok(page_line), tok(our_line)

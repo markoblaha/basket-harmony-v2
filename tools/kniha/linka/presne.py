@@ -137,7 +137,7 @@ def check(r, st, snap, public):
     # --- kroky a tipy (Apetit, Lidl, Recepty.cz)
     if "oetker" not in host and st["steps"]:
         # Odsek začínajúci veľkými písmenami s dvojbodkou („TIPY PRO DOKONALÝ VÝSLEDEK:“) je rada, nie krok.
-        rada = re.compile(r"^([A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ ]{8,}:|NĚCO NAVÍC|TIP\b|Tip:|RADA\b|POZOR\b|VARIANTA\b)")
+        rada = re.compile(r"^([A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ ]{8,}:|NĚCO NAVÍC|TIP\b|Tip:|Tip [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*:|Tipy\b|RADA\b|POZOR\b|VARIANTA\b|\d+ (jednoduchých |zlatých )?(kroků|krokov|tipů|tipov|rad)\b)")
         st = dict(st, steps=[s for s in st["steps"] if not re.match(r"^Zdroj:", s["text"])])
         st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if rada.match(s["text"])],
                   steps=[s for s in st["steps"] if not rada.match(s["text"])])
@@ -153,7 +153,7 @@ def check(r, st, snap, public):
                 if miss: errs.append(f"krok {k}: čísla zo stránky chýbajú {sorted(miss)}")
         our_tips = [s.get(k) for s in r["steps"] for k in ("tip", "warn") if s.get(k)]
         for tp in st["tips"]:
-            body = re.sub(r"^(NĚCO NAVÍC|TIP|RADA|POZOR|VARIANTA)\s*:?\s*", "", tp).strip()
+            body = re.sub(r"^(NĚCO NAVÍC|TIP( [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*)?|Tip( [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*)?|Tipy \+ triky|RADA|POZOR|VARIANTA)\s*:?\s*", "", tp).strip()
             if sk:
                 ok = any(difflib.SequenceMatcher(None, body.lower(), x.lower()).ratio() > 0.8 or body.lower() in x.lower() for x in our_tips)
             else:
