@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import {
-  Baby, Beef, CakeSlice, ChevronRight, CookingPot, Croissant, Drumstick, Egg, Fish, Ham, Heart, Mic, Salad, ShoppingBasket, Soup, Sparkles,
+  Baby, Beef, CakeSlice, Carrot, ChevronRight, CookingPot, Croissant, Drumstick, Egg, Fish, Ham, Heart, Mic, Pizza, Salad, ShoppingBasket, Soup, Sparkles,
   Timer, UtensilsCrossed, Wheat, X, type LucideIcon,
 } from "lucide-react";
 import { haptic } from "@/components/kit";
@@ -16,7 +16,7 @@ import { DISHES, Dish } from "./dishes";
 import { mergeIngredients, recipeMeta } from "./logic";
 import type { Recipe } from "./types";
 
-const ICONS: Record<string, LucideIcon> = { CookingPot, UtensilsCrossed, Soup, CakeSlice, Egg, Salad, Timer, Baby, Beef, Ham, Drumstick, Wheat, Croissant, Fish };
+const ICONS: Record<string, LucideIcon> = { CookingPot, UtensilsCrossed, Soup, CakeSlice, Egg, Salad, Timer, Baby, Beef, Ham, Drumstick, Wheat, Croissant, Fish, Carrot, Pizza };
 export function RIcon({ name, size, strokeWidth }: { name: string; size?: number; strokeWidth?: number }) {
   const I = ICONS[name] ?? CookingPot;
   return <I size={size} strokeWidth={strokeWidth} />;

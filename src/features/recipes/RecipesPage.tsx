@@ -20,6 +20,7 @@ import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api"
 import { VoiceSearch } from "./common";
 import { ImportSheet } from "./ImportSheet";
 import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, toListEntry } from "./logic";
+import { MIN_SHOW } from "./catalog";
 import { RCATS, RCOLS, RCard, art, isCheap, recipeRows, useRecipeFacts } from "./mk";
 import { PlanSheet } from "./sheets";
 import type { Recipe } from "./types";
@@ -235,7 +236,7 @@ export function RecipesPage() {
                       const list = recipes.all.filter(c.test);
                       return { c, n: list.length, pic: list.map((r) => art(r).pic).find(Boolean) };
                     })
-                      .filter(({ n }) => n > 0)
+                      .filter(({ c, n }) => n >= (c.id === "all" ? 1 : MIN_SHOW))
                       .map(({ c, n, pic }) => (
                         <button type="button" key={c.id} className={`ctile ${pic ? `pic-${pic}` : `bg-${c.bg}`}`} onClick={() => navigate(`/recipes/c/cat/${c.id}`)}>
                           {!pic && <E k={c.e} />}

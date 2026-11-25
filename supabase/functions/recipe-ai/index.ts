@@ -25,7 +25,9 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const MODELS = () => [Deno.env.get("GEMINI_MODEL") ?? "gemini-3.8-flash", "gemini-3.6-flash"];
-const CATEGORIES = ["hlavne", "cestoviny", "polievky", "sladke", "ranajky", "salaty"];
+// Kategórie = typ jedla (rovnaký zoznam ako src/features/recipes/catalog.ts a migrácia …047_recipe_taxonomy).
+const CATEGORIES = ["polievky", "maso", "hydina", "ryby", "cestoviny", "ryza", "muctne", "bezmasa", "salaty", "pizza", "ranajky", "sladke"];
+const CATEGORY_HINT = "polievky; maso = hovädzie, bravčové, mleté, jahňacie, zverina; hydina = kuracie, kačica, hus, morka; ryby = ryby a morské plody; cestoviny; ryza = ryža, rizotá, kuskus, bulgur, pohánka; muctne = halušky, pirohy, knedle, noky, zemiakové jedlá; bezmasa = bezmäsité hlavné jedlá; salaty; pizza = pizza, slané koláče, chlieb a pečivo; ranajky; sladke = koláče a dezerty";
 const MEATS = ["kuracie", "bravcove", "hovadzie", "ryby", "bez"];
 const UNITS = ["g", "ml", "ks", "lyzica", "lyzicka", "strucik", "stipka", "hrst"];
 const TAGS = ["klasika", "deti", "rychle", "sladke"];
@@ -150,7 +152,7 @@ Pravidlá:
   timer_min = minúty, ak sa v kroku čaká (varenie, dusenie, pečenie, kysnutie, odpočinok), inak null. wait = true, ak treba časovač.
   done = ako poznáš, že je krok hotový; tip = jedna praktická rada; more = podrobnejší postup pre začiatočníka (2–3 vety).
 - qa: 2 časté otázky k receptu s krátkou odpoveďou.
-- category: ${CATEGORIES.join(", ")}; meat: ${MEATS.join(", ")} ("bez" = bez mäsa); difficulty 1–3; minutes = celkový čas; portions = počet porcií.
+- category (typ jedla): ${CATEGORY_HINT}; meat: ${MEATS.join(", ")} ("bez" = bez mäsa); difficulty 1–3; minutes = celkový čas; portions = počet porcií.
 - tags: "klasika" (tradičné jedlo), "deti" (chutí deťom), "rychle" (do 30 min), "sladke".
 Databáza potravín (key=názov): ${foods.slice(0, 6000)}`;
 }
@@ -273,11 +275,14 @@ function clean(raw: Record<string, unknown>, source: string, sourceUrl: string |
     uncertain: str(x.uncertain, 200) || null,
   })).filter((s) => s.text);
   if (!ingredients.length || !steps.length) throw new Error("NOT_A_RECIPE");
-  const category = CATEGORIES.includes(String(raw.category)) ? String(raw.category) : "hlavne";
+  const meat = MEATS.includes(String(raw.meat)) ? String(raw.meat) : "bez";
+  // neznáma kategória (napr. staré „hlavne“) → podľa druhu mäsa
+  const category = CATEGORIES.includes(String(raw.category)) ? String(raw.category)
+    : meat === "kuracie" ? "hydina" : meat === "ryby" ? "ryby" : meat === "bez" ? "bezmasa" : "maso";
   return {
     name: str(raw.name, 120) || "Recept",
     category,
-    meat: MEATS.includes(String(raw.meat)) ? String(raw.meat) : "bez",
+    meat,
     icon: ICONS.includes(String(raw.icon)) ? String(raw.icon) : null,
     minutes: int(raw.minutes, 5, 1440, 30),
     difficulty: int(raw.difficulty, 1, 3, 1),

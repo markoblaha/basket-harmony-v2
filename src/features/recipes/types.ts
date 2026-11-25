@@ -123,7 +123,8 @@ export type BookInfo = {
 
 export type QA = { q: string; a: string };
 
-export type RecipeCategory = "hlavne" | "cestoviny" | "polievky" | "sladke" | "ranajky" | "salaty";
+/** Kategória receptu (typ jedla) – zoznam a podkategórie v catalog.ts (TAXONOMY). */
+export type RecipeCategory = "polievky" | "maso" | "hydina" | "ryby" | "cestoviny" | "ryza" | "muctne" | "bezmasa" | "salaty" | "pizza" | "ranajky" | "sladke";
 export type Meat = "kuracie" | "bravcove" | "hovadzie" | "ryby" | "bez";
 
 export type Recipe = {
@@ -145,6 +146,6 @@ export type Recipe = {
   mine?: boolean;
   ai?: boolean;
   book?: BookInfo;
-  /** Podkategória (SUBCATS v mk.tsx), napr. torty, cheesecaky, hovadzie. */
+  /** Podkategória (catalog.ts TAXONOMY), napr. torty, cheesecaky, hovadzie. */
   sub?: string;
 };

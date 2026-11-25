@@ -53,10 +53,12 @@ z prerušeného behu na začiatku ukončí (`end_shopping`).
    price_comparable_kind, price_comparable_sizes – súbor je ich súčet). Po nasadení spustiť `supabase/tests/price_model_test.sql`
    (vráti všetko späť, hľadaj `fails=0`; v ostrej DB treba upraviť názov testovacej domácnosti v 1. riadku bloku).
    Kniha receptov: `20261117000043_recipe_book`, `20261120000044_book_recipe_lang` (jazyk receptu `lang`, cs/sk) a
-   `20261120000045_book_recipe_images` (počet fotiek, stav 'source') a `20261120000046_book_recipe_subcategory_yield`.
+   `20261120000045_book_recipe_images` (počet fotiek, stav 'source') a `20261120000046_book_recipe_subcategory_yield`,
+   `20261126000047_recipe_taxonomy` (nové kategórie receptov – pozri „Nová štruktúra kategórií“; staré „hlavne“ sa preradí
+   podľa mäsa, aj vo vlastných receptoch domácností).
 3. Edge funkcie: pri zlúčení nasadiť do ostrej všetky z repozitára aj so spoločnými súbormi `_shared/` (gemini, receipt, guard).
    Nasadzujú sa s cestami `<funkcia>/index.ts` + `_shared/*.ts` (vstup `<funkcia>/index.ts`). V testovacej DB: parse-voice v5,
-   recipe-ai v6 (obe s `guard.ts` – vyžadujú `household_id`, inak NOT_FOUND), extract-receipt v3, normalize-products v4,
+   recipe-ai v8 (nové kategórie; obe s `guard.ts` – vyžadujú `household_id`, inak NOT_FOUND), extract-receipt v3, normalize-products v4,
    read-statement v3. Funkciu `proto-images` (vypnutá, 410) možno zmazať.
 4. `supabase/tests/core_test.sql` celý nebežal (obsahuje `delete` testovacích riadkov vo vnútri bloku, ktorý sa celý vráti
    späť → treba súhlas majiteľa). Nové časti (fronta dokladov, poistka AI, katalóg položiek) overené samostatným blokom:
@@ -1174,6 +1176,15 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     povidlové buchty (článok o kysnutom ceste pod receptom – redakčná rada), marhuľový koláč a šľahačkové rezy (odsek
     stránky máme ako tip), kokosové muffiny (pod-skupiny polevy), tvarohové koláče a kávové linecké kolieska
     („Příprava koláčů“/„Ešte budeme potrebovať“ sú na stránke riadky v zozname), slovné hlásenia = voľnejší preklad.
+    **Nová štruktúra kategórií (26. 11., schválené „poďme na implementáciu“):** kategória = typ jedla, podkategória = druh
+    v ňom, všetko ostatné (mäso, kuchyňa, čas, cena, pre deti) sú filtre. 12 kategórií: Polievky, Mäso, Hydina, Ryby a morské
+    plody, Cestoviny, Ryža a obilniny, Halušky/pirohy/knedle, Bezmäsité jedlá, Šaláty, Pizza a slané pečivo, Raňajky, Koláče
+    a dezerty (45 podkategórií). Jediný zoznam je `src/features/recipes/catalog.ts` (`TAXONOMY`); v DB rovnaký zoznam
+    vo funkcii `recipe_subcategory_ok` (migrácia `…047_recipe_taxonomy`, obmedzenia na `book_recipes` aj `recipes`) –
+    test `catalog.test.ts` zlyhá, ak sa líšia, alebo ak chýba slovenský/anglický názov. Kategória sa na úvode ukáže od
+    6 receptov (`MIN_SHOW`), aby prázdne nepôsobili nedokončene. Staré „Hlavné jedlá“ sa preradia podľa mäsa
+    (kuracie → Hydina, ryby → Ryby, bez mäsa → Bezmäsité, inak Mäso) – v DB, v appke aj v `recipe-ai` (v8, nový zoznam
+    kategórií v pokynoch pre AI).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

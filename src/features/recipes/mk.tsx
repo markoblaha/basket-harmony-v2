@@ -9,34 +9,16 @@ import { eur, recipeArt } from "@/mockup/kit";
 import { useEstimator, type Estimator } from "@/features/lists/estimate";
 import { buyPlan, fullCost, mergeIngredients, recipeTime, type Row } from "./logic";
 import { STAPLE_KEYS } from "./foods";
+import { TAXONOMY } from "./catalog";
 import type { Recipe } from "./types";
 
-/** Kategórie knihy (ako v mockupe) – nad kategóriami a druhom mäsa receptov z appky. Obrázok dlaždice = fotka prvého receptu kategórie, inak ikona. */
+/** Dlaždice kategórií (zo zoznamu TAXONOMY v catalog.ts) + „Všetky recepty“. Obrázok dlaždice = fotka prvého receptu kategórie, inak 3D emoji. */
 export const RCATS: { id: string; e: string; bg: string; test: (r: Recipe) => boolean }[] = [
-  { id: "polievky", e: "stew", bg: "peach", test: (r) => r.category === "polievky" },
-  { id: "maso", e: "meat", bg: "rose", test: (r) => (r.meat === "bravcove" || r.meat === "hovadzie") && r.category !== "polievky" && r.category !== "cestoviny" && r.category !== "salaty" },
-  { id: "hydina", e: "poultry", bg: "rose", test: (r) => r.meat === "kuracie" && r.category !== "polievky" },
-  { id: "cestoviny", e: "spaghetti", bg: "butter", test: (r) => r.category === "cestoviny" },
-  { id: "ryby", e: "fish", bg: "sky", test: (r) => r.meat === "ryby" },
-  { id: "bezmasa", e: "salad", bg: "sage", test: (r) => r.category === "salaty" || (r.meat === "bez" && !["sladke", "ranajky", "polievky"].includes(r.category)) },
-  { id: "ranajky", e: "pancakes", bg: "butter", test: (r) => r.category === "ranajky" },
-  { id: "sladke", e: "cake", bg: "rose", test: (r) => r.category === "sladke" },
+  ...TAXONOMY.map((c) => ({ id: c.id, e: c.e, bg: c.bg, test: (r: Recipe) => r.category === c.id })),
   { id: "all", e: "books", bg: "peach", test: () => true },
 ];
-/**
- * Podkategórie hlavných kategórií (podľa veľkých receptových webov – Vaření, Varecha, Apetit). Recept má podkategóriu
- * v databáze (book_recipes.subcategory); na stránke kategórie sú to filtre. Text: rk.sub.<id>.
- */
-export const SUBCATS: Record<string, string[]> = {
-  polievky: ["vyvary", "kremove", "zeleninove", "masove"],
-  maso: ["hovadzie", "bravcove", "jahnacie_zverina"],
-  hydina: ["kuracie", "kacica_hus", "morka"],
-  ryby: ["ryby", "morske"],
-  cestoviny: ["zapekane", "omacky", "ryza", "pizza"],
-  bezmasa: ["zeleninove_jedla", "syr_vajcia", "strukoviny", "salaty"],
-  ranajky: ["sladke_ranajky", "slane_ranajky", "kase"],
-  sladke: ["torty", "cheesecaky", "kolace_rezy", "kysnute", "zakusky", "cukrovie", "muffiny", "dezerty", "sladke_jedla"],
-};
+/** Podkategórie kategórií (recept má podkategóriu v book_recipes.subcategory); na stránke kategórie sú to filtre. Text: rk.sub.<id>. */
+export const SUBCATS: Record<string, string[]> = Object.fromEntries(TAXONOMY.map((c) => [c.id, c.subs]));
 
 /** Do koľko € na porciu je jedlo „lacné“. */
 export const CHEAP = 1.2;
@@ -72,9 +54,7 @@ const GUESS: [RegExp, string, string][] = [
   [/vajc|omelet|prazenic/, "egg", "butter"],
   [/bravc|hovadz|rezen|steak|pecen|masov|kotlet|sekan|fasirk|maso/, "meat", "rose"],
 ];
-const CAT_ART: Record<string, [string, string]> = {
-  polievky: ["soup", "peach"], cestoviny: ["spaghetti", "butter"], sladke: ["pancakes", "butter"], ranajky: ["egg", "butter"], salaty: ["salad", "sage"],
-};
+const CAT_ART: Record<string, [string, string]> = { ...Object.fromEntries(TAXONOMY.map((c) => [c.id, [c.e, c.bg] as [string, string]])), polievky: ["soup", "peach"] };
 const MEAT_ART: Record<string, [string, string]> = { kuracie: ["poultry", "rose"], bravcove: ["meat", "rose"], hovadzie: ["meat", "rose"], ryby: ["fish", "sky"], bez: ["salad", "sage"] };
 function guessArt(r: Pick<Recipe, "name"> & Partial<Pick<Recipe, "category" | "meat">>): { e: string; bg: string } {
   const n = r.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");

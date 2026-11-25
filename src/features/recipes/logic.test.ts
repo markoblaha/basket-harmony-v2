@@ -8,14 +8,14 @@ const base = { minutes: 60, difficulty: 2 as const, portions: 4, hue: 0, icon: "
 const ing = (food: string, qty: number, unit: string, note?: string): Ingredient => ({ food, qty, unit, ...(note ? { note } : {}) });
 const SAMPLES: Recipe[] = [
   {
-    ...base, id: "segedin", name: "Segedínsky guláš", category: "hlavne", meat: "bravcove",
+    ...base, id: "segedin", name: "Segedínsky guláš", category: "maso", meat: "bravcove",
     ingredients: [ing("pliecko", 800, "g"), ing("cibula", 2, "ks"), ing("cesnak", 2, "strucik"), ing("vyvar", 500, "ml"), ing("kapusta", 500, "g"), ing("smotana_sladka", 200, "ml"), ing("sol", 1, "lyzicka")],
   },
   {
-    ...base, id: "paprikas", name: "Kurací paprikáš", category: "hlavne", meat: "kuracie",
+    ...base, id: "paprikas", name: "Kurací paprikáš", category: "hydina", meat: "kuracie",
     ingredients: [ing("kuracie_stehna", 1000, "g"), ing("cibula", 1, "ks"), ing("paprika_mleta", 2, "lyzica"), ing("smotana", 200, "ml"), ing("muka", 3, "lyzica"), ing("maslo", 30, "g"), ing("sol", 1, "lyzicka", "do vody")],
   },
-  { ...base, id: "gulas", name: "Hovädzí guláš", category: "hlavne", meat: "hovadzie", ingredients: [ing("hovadzie", 800, "g")] },
+  { ...base, id: "gulas", name: "Hovädzí guláš", category: "maso", meat: "hovadzie", ingredients: [ing("hovadzie", 800, "g")] },
 ];
 const find = (id: string) => SAMPLES.find((r) => r.id === id);
 const segedin = find("segedin")!;

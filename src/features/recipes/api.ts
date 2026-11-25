@@ -13,6 +13,7 @@ import type { Json } from "@/lib/database.types";
 import { injectBookPics } from "./kniha";
 import { FOODS } from "./foods";
 import { pageTimeText } from "./logic";
+import { CATEGORY_IDS, TAXONOMY } from "./catalog";
 import type { BookCheck, Ingredient, Meat, QA, Recipe, RecipeCategory, Step } from "./types";
 
 export const recipeKeys = {
@@ -39,8 +40,12 @@ type RecipeRow = {
   ai: boolean;
 };
 
-const HUES: Record<string, number> = { hlavne: 25, cestoviny: 45, polievky: 95, sladke: 340, ranajky: 50, salaty: 130 };
-const ICONS: Record<string, string> = { hlavne: "CookingPot", cestoviny: "UtensilsCrossed", polievky: "Soup", sladke: "CakeSlice", ranajky: "Egg", salaty: "Salad" };
+/** Kategória z rozpísaného receptu; stará („hlavne“ z uloženého konceptu) sa preloží podľa druhu mäsa. */
+const knownCategory = (cat: string, meat: string) =>
+  (CATEGORY_IDS as string[]).includes(cat) ? cat : meat === "kuracie" ? "hydina" : meat === "ryby" ? "ryby" : meat === "bez" ? "bezmasa" : "maso";
+
+const HUES: Record<string, number> = Object.fromEntries(TAXONOMY.map((c) => [c.id, c.hue]));
+const ICONS: Record<string, string> = Object.fromEntries(TAXONOMY.map((c) => [c.id, c.icon]));
 
 function fromRow(r: RecipeRow): Recipe {
   return {
@@ -179,7 +184,7 @@ export function useSaveRecipe(householdId: string) {
         .insert({
           household_id: householdId,
           name: d.name.trim().slice(0, 120),
-          category: d.category,
+          category: knownCategory(d.category, d.meat),
           meat: d.meat,
           minutes: d.minutes,
           difficulty: d.difficulty,

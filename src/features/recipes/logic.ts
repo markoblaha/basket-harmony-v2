@@ -25,7 +25,7 @@ export const recipeMeta = (r: Recipe) => (r.book ? [r.book.pageTime, r.book.page
 export const isSweet = (r: Recipe) => r.category === "sladke" || r.tags.includes("sladke");
 export const ingName = (ing: Ingredient) => FOODS[ing.food]?.name || ing.label || ing.food;
 export const isStaple = (food: string | null) => !!food && STAPLE_KEYS.includes(food);
-export const categoryName = (id: string) => t(`rc.cat.${id}` as Key);
+export const categoryName = (id: string) => t((id === "rychle" || id === "deti" ? `rc.cat.${id}` : `rk.cat.${id}`) as Key);
 
 /** Zhoda receptu s kategóriou z mriežky (rýchle a pre deti sú filtre). */
 export function inCategory(r: Recipe, cat: string | null) {
@@ -494,10 +494,10 @@ export function interpretQuery(q: string) {
   take(/ ryb\w* | fish /, () => (filters.meat = "ryby"), "rc.meat.ryby");
   take(/ sladk\w* | sweet /, () => (filters.taste = "sladke"), "rc.taste.sladke");
   take(/ slan\w* | savoury | savory /, () => (filters.taste = "slane"), "rc.taste.slane");
-  take(/ polievk\w* | soup\w* /, () => (filters.cat = "polievky"), "rc.cat.polievky");
-  take(/ cestovin\w* | pasta /, () => (filters.cat = "cestoviny"), "rc.cat.cestoviny");
-  take(/ salat\w* | salad\w* /, () => (filters.cat = "salaty"), "rc.cat.salaty");
-  take(/ ranajk\w* | breakfast /, () => (filters.cat = "ranajky"), "rc.cat.ranajky");
+  take(/ polievk\w* | soup\w* /, () => (filters.cat = "polievky"), "rk.cat.polievky");
+  take(/ cestovin\w* | pasta /, () => (filters.cat = "cestoviny"), "rk.cat.cestoviny");
+  take(/ salat\w* | salad\w* /, () => (filters.cat = "salaty"), "rk.cat.salaty");
+  take(/ ranajk\w* | breakfast /, () => (filters.cat = "ranajky"), "rk.cat.ranajky");
   take(/ pre deti | for kids /, () => (filters.cat = "deti"), "rc.cat.deti");
   const terms = text.split(" ").filter((w) => w && !STOP.has(w)).map(stem);
   return { terms, filters, implied };

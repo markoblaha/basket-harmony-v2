@@ -8,11 +8,12 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { errorMessage } from "@/lib/errors";
 import { t, tn, type Key } from "@/i18n";
 import { useSaveRecipe, type RecipeDraft } from "./api";
+import { CATEGORY_IDS } from "./catalog";
 import { clearDraft, loadDraft } from "./cart";
 import { AiBadge, NoTabScreen } from "./common";
 import { formatAmount, ingName, renderStep } from "./logic";
 
-const CATS = ["hlavne", "cestoviny", "polievky", "sladke", "ranajky", "salaty"] as const;
+const CATS = CATEGORY_IDS;
 const stepFor = (unit: string) => (unit === "g" || unit === "ml" ? 50 : 1);
 const hint = (u: string) => (u === "#qty" ? t("rc.check.qtyMissing") : u);
 
@@ -102,7 +103,7 @@ export function CheckPage() {
           <div className="chips">
             {CATS.map((c) => (
               <button key={c} type="button" className={cx("chip", draft.category === c && "on")} onClick={() => edit((d) => { d.category = c; })}>
-                {t(`rc.cat.${c}`)}
+                {t(`rk.cat.${c}` as Key)}
               </button>
             ))}
           </div>
