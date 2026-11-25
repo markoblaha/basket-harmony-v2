@@ -139,8 +139,27 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     expect(await page.locator(".bb-row .bb-lab", { hasText: "Často kupuješ" }).count(), "po Enter sa nevrátili časté veci");
     return rows.map((x) => `${x.name} ${x.quantity}`).join(", ");
   });
-  await step("posúvanie zoznamu v okne nechá klávesnicu", async () => {
-    await page.locator(".aw-body").evaluate((e) => e.scrollBy(0, 120));
+  await step("posúvanie zoznamu prstom v okne (klávesnica ostane)", async () => {
+    // menšia výška = viditeľná plocha nad klávesnicou; zoznam sa nezmestí a musí sa dať posunúť prstom
+    await page.setViewportSize({ width: 375, height: 380 });
+    await page.waitForTimeout(400);
+    const body = page.locator(".aw-body");
+    const m = await body.evaluate((e) => ({ sh: e.scrollHeight, ch: e.clientHeight }));
+    expect(m.sh > m.ch + 20, `zoznam sa zmestí (${m.sh}/${m.ch}) – nie je čo posúvať`);
+    const bx = await page.locator(".aw-body .row").first().boundingBox();
+    const cdp = await ctx.newCDPSession(page);
+    // skutočný dotyk prstom: položiť, ťahať nahor, pustiť
+    const x0 = Math.round(bx.x + bx.width / 2), y0 = Math.round(bx.y + bx.height / 2) + 60;
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: x0, y: y0 }] });
+    for (let i = 1; i <= 10; i++) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x0, y: y0 - i * 10 }] });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(400);
+    const top = await body.evaluate((e) => e.scrollTop);
+    expect(top > 20, `zoznam sa prstom neposunul (scrollTop ${top})`);
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.waitForTimeout(300);
     expect(await page.locator(".dock.addwin").count(), "okno sa zavrelo");
     expect(await focused(), "pole stratilo kurzor");

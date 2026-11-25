@@ -738,6 +738,7 @@ export function Composer({
       ref={root}
       style={typing ? ({ top: vv ? vv.top : 0, height: vv ? vv.h : "100dvh" } as CSSProperties) : undefined}
     >
+      {typing && <div className="aw-bg" aria-hidden="true" />}
       {typing && (
         <div className="aw-head">
           {/* Späť = zavrieť okno a vrátiť sa do zoznamu (tam je Nakupovať a ‹ Nákupy) */}
@@ -754,8 +755,10 @@ export function Composer({
         </div>
       )}
       {typing && (
-        <div className="aw-body" onPointerDownCapture={listDown} onClickCapture={listClick}>
-          {list}
+        <div className="aw-list">
+          <div className="aw-body" onPointerDownCapture={listDown} onClickCapture={listClick}>
+            {list}
+          </div>
         </div>
       )}
       <div className="bb-dock" onPointerDown={dragDown} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={dragEnd}>

@@ -1144,6 +1144,11 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     voľnejší preklad (posúdené ručne, ostávajú). Fotky 4 slaných receptov (guláš, kulajda, konfitovaná kačica,
     kapustnica) neboli zo stránky receptu – nahradené hlavnou fotkou stránky, ďalšie fotky (-2, -3) zmazané,
     `image_count` = 1. Pavlova a veľkonočný baránok: doplnené tipy zo stránky.
+    **Okno pridávania – posúvanie zoznamu s klávesnicou (26. 11., snímka majiteľa z iPhonu):** zoznam v okne nad
+    klávesnicou sa na iPhone nedal posúvať. Posúvaný prvok (`.aw-body`) už nie je vnútri prvku s maskou ani
+    s rozmazaným sklom (maska je na obale `.aw-list`, sklo na vrstve `.aw-bg`), zoznam má výslovne `touch-action: pan-y`,
+    okno `auto` a len dok s bublinami `pan-x` (potiahnutie nadol zavrie). Test `testy/pridavanie.cjs` posúva zoznam
+    skutočným dotykom prsta (predtým len JavaScriptom, preto chybu neodhalil). V Chromiu prechádza; na iPhone overí majiteľ.
     **Kroky presne po odsekoch stránky (26. 11.):** 25 receptov malo kroky inak rozdelené (napr. baklava 5 → 2, Žerbó rezy
     8 → 4, karamelové veterníky 14 → 9) – vety sa zarovnali na odseky stránky podľa slov (CZ→SK) a čísel, text aj tipy
     ostali slovo po slove rovnaké (overené), zachované časovače, nadpisy častí a `src`. Laskonky: „krok“ so zoznamom

@@ -15,10 +15,16 @@
   animation: aw-in 240ms var(--ease-out);
   transition: height 220ms var(--ease-out);
 }
-:root .g .bhm.bhm-dock .dock.addwin {
-  background: color-mix(in srgb, var(--bg) 80%, transparent) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(1.6); backdrop-filter: blur(34px) saturate(1.6);
-}
+/* Sklo: rozmazanie je na samostatnej vrstve pozadia (.aw-bg), nie na okne – posúvaný zoznam tak nie je vnútri prvku
+   s backdrop-filter ani maskou (iPhone vtedy zoznam s otvorenou klávesnicou neposúval). */
+:root .g .bhm.bhm-dock .dock.addwin { background: none !important; }
+.bhm .aw-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.g .bhm .aw-bg { background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(34px) saturate(1.6); backdrop-filter: blur(34px) saturate(1.6); }
+/* Okno: ťahanie prstom smie ísť zvisle (posúvanie zoznamu); dok s bublinami ostáva len vodorovne (potiahnutie nadol zavrie). */
+:root .bhm.bhm-dock .dock.addwin { touch-action: auto; }
+.bhm .addwin .aw-head { touch-action: manipulation; }
+.bhm .addwin .bb-dock { touch-action: pan-x; }
 .bhm .dock.addwin::before { display: none; }
 /* Pod oknom (pri pásiku ˄ ˅ ✓ a klávesnici iPhonu) neprešvitá zoznam: pozadie okna siaha pod jeho spodok. */
 .bhm .dock.addwin::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 160px; background: var(--bg); pointer-events: none; }
@@ -39,11 +45,12 @@
   transition: transform 460ms var(--ease-spring); }
 .bhm .aw-done:active { transform: scale(.94); transition-duration: 90ms; }
 
-/* zoznam v okne: posúva sa sám, klávesnica pri tom ostáva */
-.bhm .aw-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-  display: flex; flex-direction: column; gap: 12px; padding: 6px 14px 14px;
+/* zoznam v okne: posúva sa sám, klávesnica pri tom ostáva. Vyblednutie okrajov je na obale (.aw-list), nie na posúvanom prvku. */
+.bhm .aw-list { flex: 1; min-height: 0; display: flex; flex-direction: column;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 12px), transparent);
   mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 12px), transparent); }
+.bhm .aw-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  touch-action: pan-y; display: flex; flex-direction: column; gap: 12px; padding: 6px 14px 14px; }
 .bhm .aw-body > * { flex-shrink: 0; }
 .bhm .aw-body .row { min-height: 58px; padding-top: 6px; padding-bottom: 6px; }
 .bhm .aw-body .th { width: 40px; height: 40px; border-radius: 14px; }
