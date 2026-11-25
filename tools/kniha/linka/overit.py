@@ -45,6 +45,30 @@ def ld_last_step(d):
                 return re.sub(r"\s+", " ", (x.get("text") if isinstance(x, dict) else str(x)) or "").strip()
     return ""
 
+def oetker_lines(raw):
+    """Oetker: [(nadpis skupiny, riadok suroviny)] z riadkov za „Prísady“ – dvojice „400 g“ + „hladká múka“
+    alebo samotný riadok bez množstva; nadpis = riadok veľkými písmenami, pomôcky sa vynechajú."""
+    ing, k, head = [], 0, ""
+    while k < len(raw):  # dvojice „400 g“ + „hladká múka“, alebo samotný riadok bez množstva
+        if re.match(rf"^(asi |)?{NUM}(\s*[–-]\s*{NUM})?(\s+(g|kg|ml|l|ks|PL|KL|ČL|zarovnan\S*|vrchovat\S*|balíč\S*|balen\S*|plátk\S*|plátok|polievkov\S*|kávov\S*|lyžic\S*|lyžičk\S*|kus\S*|polovic\S*|hviezdič\S*))*$|^(štipka|špetka|polovica|polovina|trochu)( balíčk\S*| balen\S*| KL| ČL| PL)?$", raw[k]) and len(raw[k]) < 30 and k + 1 < len(raw):
+            if raw[k + 1].isupper(): k += 1; continue  # osamotené číslo pred nadpisom skupiny (počet pomôcok)
+            if not re.search(r"košíčk|forma|plech(?!ovk)|papier|pohár|dóz|misk", raw[k + 1], re.I): ing.append((head, raw[k] + " " + raw[k + 1]))
+            k += 2
+        else:
+            if raw[k].isupper() or re.search(r"forma|plech(?!ovk)|dóz|zmrzlinovač|pohár|šľahač|šlehač|váľok|valček|mixér|vrecko|sáček|misk|hrniec|panvica|pánev|pánvi|pistol|pištoľ|teploměr|teplomer|sitko|síto|košíčk|rádielko|formičk|trubičk|papier|fóli|vykrajovač|vykrajovan|pečiatk|vytláčan", raw[k], re.I):
+                if raw[k].isupper(): head = raw[k].rstrip(":").strip()
+                k += 1; continue  # nadpis skupiny alebo pomôcka
+            ing.append((head, raw[k])); k += 1
+    return ing
+
+def oetker_groups(d):
+    """Oetker: [(nadpis skupiny, riadok)] z viditeľného textu."""
+    t = re.sub(r"\n\s*\n+", "\n", d["text"]); L = [l.strip() for l in t.split("\n") if l.strip()]
+    i = next((k for k, l in enumerate(L) if l in ("Prísady", "Přísady")), None)
+    if i is None: return []
+    j = next((k for k in range(i + 1, len(L)) if L[k].startswith("Zobrazi")), len(L))
+    return oetker_lines(L[i + 1:j])
+
 def page_parts(d):
     """(riadky surovín, text postupu, metaúdaje) z viditeľného textu stránky."""
     t = re.sub(r"\n\s*\n+", "\n", d["text"]); u = d["url"]
@@ -78,16 +102,7 @@ def page_parts(d):
             meta["difficulty"] = {"JEDNODUCHÉ": 1, "STREDNE NÁROČNÉ": 2, "NÁROČNÉ": 3, "SNADNÉ": 1, "STŘEDNĚ NÁROČNÉ": 2}.get(L[h + 3]) if h + 3 < len(L) else None
             meta["time"] = L[h + 4] if h + 4 < len(L) else None
         raw, _ = between(r"^(Prísady|Přísady)$", [r"^Zobrazi"])
-        ing, k = [], 0
-        while k < len(raw):  # dvojice „400 g“ + „hladká múka“, alebo samotný riadok bez množstva
-            if re.match(rf"^(asi |)?{NUM}(\s*[–-]\s*{NUM})?(\s+(g|kg|ml|l|ks|PL|KL|ČL|zarovnan\S*|vrchovat\S*|balíč\S*|balen\S*|plátk\S*|plátok|polievkov\S*|kávov\S*|lyžic\S*|lyžičk\S*|kusov|kusy))*$|^(štipka|špetka|polovica|trochu)$", raw[k]) and len(raw[k]) < 30 and k + 1 < len(raw):
-                if raw[k + 1].isupper(): k += 1; continue  # osamotené číslo pred nadpisom skupiny (počet pomôcok)
-                if not re.search(r"košíčk|forma|plech(?!ovk)|papier|pohár|dóz|misk", raw[k + 1], re.I): ing.append(raw[k] + " " + raw[k + 1])
-                k += 2
-            else:
-                if raw[k].isupper() or re.search(r"forma|plech(?!ovk)|dóz|zmrzlinovač|pohár|šľahač|šlehač|váľok|valček|mixér|vrecko|sáček|misk|hrniec|panvica|košíčk|rádielko|formičk|trubičk|papier|fóli|vykrajovač|vykrajovan|pečiatk|vytláčan", raw[k], re.I):
-                    k += 1; continue  # nadpis skupiny alebo pomôcka
-                ing.append(raw[k]); k += 1
+        ing = [line for _, line in oetker_lines(raw)]
         steps, _ = between(r"^(Príprava|Příprava):$", [r"^(PROSÍME|OHODNOŤTE|SÚVISIACE|SOUVISEJÍCÍ)"])
         steps = [l for l in steps if not re.match(r"^(CELKOVO|CELKEM|PRÍPRAVA|PŘÍPRAVA|DOBA PEČEN|ODPOČINOK|UKÁŽ|\d+$|\d+ MIN)", l)]
         return ing, steps, meta, "sk" if sk else "cs"
