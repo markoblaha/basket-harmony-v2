@@ -1,7 +1,7 @@
 === hovadzi_vyvar_spikove_knedlicky
 nazov: Hovädzí vývar so špikovými knedličkami
 pod: vyvary
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=1 h 30 min
 zdroj: https://kuchynalidla.sk/recepty/hovadzi-vyvar-so-spikovymi-knedlickami | Kuchyňa Lidla | Roman Paulus |  | 
 jazyk: sk
@@ -38,7 +38,7 @@ Hovädzí vývar podávame so špikovými knedličkami, zeleninou, s nakrájaný
 === morcaci_vyvar_rezance
 nazov: Morčací vývar s rezancami
 pod: vyvary
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=3 h 30 min
 zdroj: https://kuchynalidla.sk/recepty/morcaci-vyvar-s-rezancami | Kuchyňa Lidla | Roman Paulus |  | 
 jazyk: sk
@@ -79,7 +79,7 @@ TIP: Vývar bude skôr hotový, pokiaľ ho pripravíme v tlakovom hrnci.
 === kremova_karfiolova_polievka
 nazov: Krémová karfiolová polievka
 pod: kremove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=40 min
 zdroj: https://kuchynalidla.sk/recepty/kremova-karfiolova-polievka | Kuchyňa Lidla | LIDL |  | 
 jazyk: sk
@@ -101,7 +101,7 @@ Podávame ozdobené trochou čerstvo namletého čierneho korenia a strúhaným 
 === kremova_tekvicova_polievka
 nazov: Krémová tekvicová polievka
 pod: kremove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=50 min
 zdroj: https://kuchynalidla.sk/recepty/kremova-tekvicova-polievka | Kuchyňa Lidla | LIDL |  | 
 jazyk: sk
@@ -123,7 +123,7 @@ Pred podávaním ozdobíme lyžicou kyslej smotany.
 === kremova_mrkvova_polievka
 nazov: Krémová mrkvová polievka
 pod: kremove
-vytazok: 8 porcií | porcie: 8 | scale: piece
+vytazok: 8 porcií | porcie: 8 | scale: free
 stranka: cas=55 min
 zdroj: https://kuchynalidla.sk/recepty/kremova-mrkvova-polievka | Kuchyňa Lidla | Martin Pyco Rausch |  | 
 jazyk: sk
@@ -154,7 +154,7 @@ TIP: Krémová mrkvová polievka má vďaka pečeniu a kurkume intenzívnu chuť
 === kremova_paradajkova_polievka
 nazov: Krémová paradajková polievka s bylinkami
 pod: kremove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=30 min
 zdroj: https://kuchynalidla.sk/recepty/kremova-paradajkova-polievka-s-bylinkami | Kuchyňa Lidla | LIDL |  | 
 jazyk: sk
@@ -179,7 +179,7 @@ Polievku podávame ozdobenú najemno nasekanou petržlenovou vňaťou. Výborné
 === sampinonova_polievka
 nazov: Šampiňónová polievka s krutónmi
 pod: kremove
-vytazok: 6 porcií | porcie: 6 | scale: piece
+vytazok: 6 porcií | porcie: 6 | scale: free
 stranka: cas=45 min
 zdroj: https://kuchynalidla.sk/recepty/sampinonova-polievka-s-krutonmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
 jazyk: sk

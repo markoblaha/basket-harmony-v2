@@ -1198,6 +1198,9 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     pór, kaleráb, batat, držky, hŕstková zmes, polievkové rezance…, hodnoty USDA, alergény). Mäso pri polievke na kuracom
     vývare = kuracie (filter „bez mäsa“ nesmie ukázať polievku na mäsovom vývare). Kontroly: linka, overit, presne = 0 chýb
     (značky Lidla Cornfarm/Rivercote/Slovenskô/Luccese a reklama „Pozri našu ponuku…“ doplnené do nástrojov).
+    Oprava po prvom pohľade v appke: polievky mali typ výťažku „kusy“ (ako koláče) → appka písala „Koľko upiecť … nie časy
+    pečenia“. Polievky majú teraz `scale = free` (porcie ½–2×), `navrh.py` dáva „free“ všetkému okrem sladkého a nápis
+    „Koľko upiecť“ sa ukáže len pri pečení (forma/kusy).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

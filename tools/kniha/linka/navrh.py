@@ -142,9 +142,12 @@ def oetker(d, rid, sub):
                 yield_=yld.lower().replace(" ks", " ks"), site="Dr. Oetker", author="Dr. Oetker", rating=rating.group(1) if rating and votes and votes.group(1) != "0" else "",
                 votes=votes.group(1) if votes and votes.group(1) != "0" else "", url=d["url"], ings=ings, groups=groups, steps=steps)
 
+# Pečivo a dezerty sa prepočítavajú po kusoch/formách, varené jedlá (polievky, hlavné jedlá) voľne po porciách.
+SWEET = {"torty", "cheesecaky", "kolace_rezy", "kysnute", "zakusky", "cukrovie", "muffiny", "dezerty", "sladke_jedla"}
+
 def render(r):
     out = [f"=== {r['id']}", f"nazov: {r['title']}", f"pod: {r['sub']}",
-           f"vytazok: {r['yield_']} | porcie: {r['portions']} | scale: piece"]
+           f"vytazok: {r['yield_']} | porcie: {r['portions']} | scale: {'piece' if r['sub'] in SWEET else 'free'}"]
     st = "; ".join(x for x in [f"cas={r['time']}" if r["time"] else "", f"narocnost={r['diff']}" if r["diff"] else ""] if x)
     if st: out.append(f"stranka: {st}")
     out += [f"zdroj: {r['url']} | {r['site']} | {r['author']} | {r['rating']} | {r['votes']}", "jazyk: sk", "[suroviny]"]

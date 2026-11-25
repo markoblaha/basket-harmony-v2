@@ -1,7 +1,7 @@
 === kuracia_polievka_zelenina
 nazov: Kuracia polievka so zeleninou
 pod: masove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=2 h 30 min
 zdroj: https://kuchynalidla.sk/recepty/kuracia-polievka-so-zeleninou | Kuchyňa Lidla | Roman Paulus |  | 
 jazyk: sk
@@ -38,7 +38,7 @@ Kuraciu polievku podávame v hlbokom tanieri posypanú lahôdkovou cibuľkou, vy
 === frankfurtska_polievka
 nazov: Frankfurtská polievka
 pod: masove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=40 min
 zdroj: https://kuchynalidla.sk/recepty/frankfurtska-polievka | Kuchyňa Lidla | Beautifood |  | 
 jazyk: sk
@@ -61,7 +61,7 @@ Na repkovom oleji opražíme cibuľu dosklovita. Párky nakrájame na kolieska, 
 === drzkova_polievka
 nazov: Držková polievka
 pod: masove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=1 h 0 min
 zdroj: https://kuchynalidla.sk/recepty/drzkova-polievka | Kuchyňa Lidla | Roman Paulus |  | 
 jazyk: sk
@@ -92,7 +92,7 @@ V malom hrnci zohrejeme 2 lyžice bravčovej masti, prisypeme múku a pripravím
 === gulasova_polievka_fazula
 nazov: Gulášová polievka s fazuľou a klobásou
 pod: masove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=2 h 0 min
 zdroj: https://kuchynalidla.sk/recepty/gulasova-polievka-s-fazulou-a-klobasou | Kuchyňa Lidla | Roman Paulus |  | 
 jazyk: sk
@@ -124,7 +124,7 @@ Gulášovú polievku dozdobíme nakrájanou lahôdkovou cibuľkou a servírujeme
 === fazulova_polievka_bravcove
 nazov: Fazuľová polievka s bravčovým mäsom
 pod: masove
-vytazok: 6 porcií | porcie: 6 | scale: piece
+vytazok: 6 porcií | porcie: 6 | scale: free
 stranka: cas=2 h 30 min
 zdroj: https://kuchynalidla.sk/recepty/fazulova-polievka-s-bravcovym-masom | Kuchyňa Lidla | Marcel Ihnačák |  | 
 jazyk: sk
@@ -157,7 +157,7 @@ Fazuľovú polievku podávame v hlbokom tanieri posypanú nasekanou petržlenovo
 === sosovicova_polievka_klobasa
 nazov: Šošovicová polievka s klobásou
 pod: masove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=1 h 0 min
 zdroj: https://kuchynalidla.sk/recepty/sosovicova-polievka-s-klobasou | Kuchyňa Lidla | Roman Paulus |  | 
 jazyk: sk
@@ -191,7 +191,7 @@ Na záver dochutíme soľou a korením.
 === zeleninova_polievka_knedlicky
 nazov: Zeleninová polievka s mäsovými knedličkami
 pod: masove
-vytazok: 6 porcií | porcie: 6 | scale: piece
+vytazok: 6 porcií | porcie: 6 | scale: free
 stranka: cas=1 h 0 min
 zdroj: https://kuchynalidla.sk/recepty/zeleninova-polievka-s-masovymi-knedlickami | Kuchyňa Lidla | Marcel Ihnačák |  | 
 jazyk: sk

@@ -238,7 +238,7 @@ export function RecipePage() {
           {tab === "ing" ? (
             <>
               <div className="portion">
-                <span className="meta">{t(r.book?.yield ? "rk.howMuch" : "rk.forHowMany")}</span>
+                <span className="meta">{t(r.book?.yield && r.book.scale !== "free" ? "rk.howMuch" : "rk.forHowMany")}</span>
                 <Stepper label={porLabel} minDisabled={por <= lim.min} onMinus={() => setPor(Math.max(lim.min, por - lim.step))} onPlus={() => setPor(Math.min(lim.max, por + lim.step))} />
               </div>
               {r.book?.yield && (

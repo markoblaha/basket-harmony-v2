@@ -1,7 +1,7 @@
 === kremova_cesnakova_polievka
 nazov: Krémová cesnaková polievka
 pod: kremove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=20 min
 zdroj: https://kuchynalidla.sk/recepty/kremova-cesnakova-polievka | Kuchyňa Lidla | Beautifood |  | 
 jazyk: sk
@@ -22,7 +22,7 @@ Na rozohriatom repkovom oleji orestujeme cibuľu dosklovita. Pridáme očistené
 === porova_polievka
 nazov: Pórová polievka s krutónmi
 pod: kremove
-vytazok: 5 porcií | porcie: 5 | scale: piece
+vytazok: 5 porcií | porcie: 5 | scale: free
 stranka: cas=40 min
 zdroj: https://kuchynalidla.sk/recepty/porova-polievka-s-krutonmi | Kuchyňa Lidla | Beautifood |  | 
 jazyk: sk
@@ -53,7 +53,7 @@ Podávame s chrumkavými krutónmi.
 === zelerova_kremova_polievka
 nazov: Zelerová krémová polievka s krutónmi
 pod: kremove
-vytazok: 10 porcií | porcie: 10 | scale: piece
+vytazok: 10 porcií | porcie: 10 | scale: free
 stranka: cas=50 min
 zdroj: https://kuchynalidla.sk/recepty/zelerova-kremova-polievka-s-krutonmi | Kuchyňa Lidla | Martin Pyco Rausch |  | 
 jazyk: sk
@@ -83,7 +83,7 @@ TIP: Môžeme pridať aj bylinky, čerstvé klíčky alebo pečivo. Smotanu mô�
 === zemiakova_polievka
 nazov: Zemiaková polievka
 pod: kremove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=40 min
 zdroj: https://kuchynalidla.sk/recepty/zemiakova-polievka | Kuchyňa Lidla | Marcel Ihnačák |  | 
 jazyk: sk
@@ -112,7 +112,7 @@ Polievku podávame v miskách alebo hlbokých tanieroch ozdobenú posýpkou.
 === bryndzova_polievka_bochnik
 nazov: Bryndzová polievka v bochníku
 pod: kremove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=40 min
 zdroj: https://kuchynalidla.sk/recepty/bryndzova-polievka-v-bochniku | Kuchyňa Lidla | Beautifood |  | 
 jazyk: sk
@@ -139,7 +139,7 @@ Pridáme bryndzu a smotanu. Všetko opäť rozmixujeme a varíme približne ďal
 === cesnacka
 nazov: Cesnačka
 pod: zeleninove
-vytazok: 8 porcií | porcie: 8 | scale: piece
+vytazok: 8 porcií | porcie: 8 | scale: free
 stranka: cas=5 h 0 min
 zdroj: https://kuchynalidla.sk/recepty/cesnacka | Kuchyňa Lidla | Viktor Nagy |  | 
 jazyk: sk
@@ -179,7 +179,7 @@ syr Eidam | eidam | eidam | 0 |  | Servírovanie
 === babickina_zeleninova_polievka
 nazov: Babičkina zeleninová polievka
 pod: zeleninove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=40 min
 zdroj: https://kuchynalidla.sk/recepty/babickina-zeleninova-polievka | Kuchyňa Lidla | Beautifood |  | 
 jazyk: sk
@@ -203,7 +203,7 @@ Na rozohriatom repkovom oleji dosklovita orestujeme cibuľu. Pridáme nastrúhan
 === hrstkova_polievka
 nazov: Hŕstková polievka
 pod: zeleninove
-vytazok: 4 porcie | porcie: 4 | scale: piece
+vytazok: 4 porcie | porcie: 4 | scale: free
 stranka: cas=1 h 10 min
 zdroj: https://kuchynalidla.sk/recepty/hrstkova-polievka | Kuchyňa Lidla | Beautifood |  | 
 jazyk: sk
