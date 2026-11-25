@@ -1140,8 +1140,10 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     1 žĺtok“, punčová torta), surovina navyše zmazaná (ovocie v mini cheesecakoch), 19 chýbajúcich tipov zo stránky
     preložených a doplnených, tipy v limetkovom tarte presunuté z krokov ku krokom. Nahrané cez `_upload_steps`
     (fx3/fx4/fx5). **Zostáva:** rozdiely v počte krokov (stránka vs. my – pri niektorých receptoch sme dlhý krok
-    rozdelili alebo spojili), fotky 4 slaných receptov (guláš, kulajda, kačica, kapustnica) a slovné upozornenia,
-    ktoré sú len voľnejší preklad (posúdené ručne, ostávajú).
+    rozdelili alebo spojili; väčšina hlásení sú bloky tipov alebo úvodné vety stránky) a slovné upozornenia, ktoré sú len
+    voľnejší preklad (posúdené ručne, ostávajú). Fotky 4 slaných receptov (guláš, kulajda, konfitovaná kačica,
+    kapustnica) neboli zo stránky receptu – nahradené hlavnou fotkou stránky, ďalšie fotky (-2, -3) zmazané,
+    `image_count` = 1. Pavlova a veľkonočný baránok: doplnené tipy zo stránky.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
