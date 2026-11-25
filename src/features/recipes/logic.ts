@@ -528,3 +528,16 @@ export function matchesFilters(r: Recipe, f: Filters) {
 /** Časovač len pri krokoch, kde sa čaká (dusenie, pečenie v rúre, varenie, kysnutie, odpočinok). */
 const WAIT = /(dus|peč.*rúr|v rúre|var(?!.*krátko)|kysn|odpoč|nechaj|chlad|marin|simmer|bake|boil|rest|rise)/i;
 export const isWait = (step: { text: string; timerMin?: number | null; wait?: boolean }) => !!step.timerMin && (step.wait ?? WAIT.test(step.text));
+
+/* ------------------------------------------------------------------ cena surovín */
+/** Podiel surovín, ktorých cenu musí appka poznať, aby cenu vôbec ukázala (pokyn majiteľa 25. 11.). */
+export const PRICE_COVERAGE = 0.9;
+/**
+ * Cena surovín len pri dostatočných údajoch: aspoň 90 % riadkov má známu cenu. Riadok bez množstva
+ * („smotana na podávanie“) ceniť nevieme, preto sa ráta ako neznámy. Inak 0 – radšej nič ako zavádzajúce číslo.
+ */
+export function fullCost(rows: { cost: number; qty: number }[]) {
+  if (!rows.length) return 0;
+  const priced = rows.filter((x) => x.qty > 0 && x.cost > 0);
+  return priced.length / rows.length >= PRICE_COVERAGE ? priced.reduce((s, x) => s + x.cost, 0) : 0;
+}

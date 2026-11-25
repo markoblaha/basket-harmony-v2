@@ -16,7 +16,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes, useSetPlanStatus } from "./api";
 import { recipeTime, toListEntry } from "./logic";
-import { art, recipeRows, useHave } from "./mk";
+import { art, fullCost, recipeRows, useHave } from "./mk";
 import { useEstimator } from "@/features/lists/estimate";
 import type { Recipe } from "./types";
 
@@ -203,7 +203,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const [day, setDay] = useState<string | null>(null);
   const L = lists.find((l) => l.id === lid);
   const cand = recipeRows(r, portions, recipes.find, est, isHome).filter((x) => !x.home);
-  const total = cand.reduce((a, x) => a + x.cost, 0);
+  const total = fullCost(cand);
   const title = name.trim() || t("rk.recipeList");
   const a = art(r);
   const today = new Date();
@@ -238,7 +238,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
         </span>
         <div className="grow">
           <h2>{r.name}</h2>
-          <div className="meta">{t("rk.toBuy", { items: tn("rk.ingredients", cand.length), price: eur(total) })}</div>
+          <div className="meta">{total > 0 ? t("rk.toBuy", { items: tn("rk.ingredients", cand.length), price: eur(total) }) : t("rk.toBuyNoPrice", { items: tn("rk.ingredients", cand.length) })}</div>
         </div>
       </div>
       <div className="sh-body">
@@ -312,7 +312,7 @@ export function HaveSheet({ open, onClose, r, onBuy, onOpen }: { open: boolean; 
   const buy = rows.filter((x) => !x.home);
   const home = rows.filter((x) => x.home);
   // Súčet len keď poznáme cenu všetkého, inak by „~2 €“ za 8 vecí klamal.
-  const cost = buy.every((x) => x.cost > 0) ? buy.reduce((s, x) => s + x.cost, 0) : 0;
+  const cost = fullCost(buy);
   const pct = rows.length ? Math.round((home.length / rows.length) * 100) : 0;
   return (
     <Sheet open={open} onClose={onClose} label={t("hv.title")} cls="hvsh">

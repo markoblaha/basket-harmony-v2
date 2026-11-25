@@ -500,6 +500,7 @@ export const skRecipes = {
   "rk.recipeList": "Nákup k receptu",
   "rk.addIngTitle": "Pridať suroviny",
   "rk.toBuy": "{items} na kúpu · ~{price}",
+  "rk.toBuyNoPrice": "{items} na kúpu",
   "rk.whereAdd": "Kam pridať",
   "rk.newList": "Nový zoznam",
   "rk.listName": "Názov zoznamu",

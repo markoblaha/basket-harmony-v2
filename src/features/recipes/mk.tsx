@@ -7,7 +7,7 @@ import { t } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import { eur, recipeArt } from "@/mockup/kit";
 import { useEstimator, type Estimator } from "@/features/lists/estimate";
-import { buyPlan, mergeIngredients, recipeTime, type Row } from "./logic";
+import { buyPlan, fullCost, mergeIngredients, recipeTime, type Row } from "./logic";
 import { STAPLE_KEYS } from "./foods";
 import type { Recipe } from "./types";
 
@@ -159,9 +159,7 @@ export type IngRow = Row & { home: boolean; cost: number; plan: ReturnType<typeo
  * Súčet cien riadkov, len keď appka pozná cenu každej suroviny s množstvom; inak 0 = cenu neukázať
  * (pokyn majiteľa: radšej nič ako zlá cena – napr. kačica bez ceny kačice by vyšla na pár centov).
  */
-export function fullCost(rows: Pick<IngRow, "cost" | "qty">[]) {
-  return rows.every((x) => x.cost > 0 || !(x.qty > 0)) ? rows.reduce((s, x) => s + x.cost, 0) : 0;
-}
+export { fullCost, PRICE_COVERAGE } from "./logic";
 
 /** Suroviny receptu pre daný počet porcií: čo mám doma a koľko stojí to, čo treba kúpiť. */
 export function recipeRows(r: Recipe, portions: number, find: (id: string) => Recipe | undefined, est: Estimator, isHome: (rid: string, row: Row) => boolean): IngRow[] {
