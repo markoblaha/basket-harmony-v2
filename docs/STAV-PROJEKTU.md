@@ -1205,7 +1205,7 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     okopírovanie“):** 13 klasík z Apetitu (redakcia, vlastné fotky 1600 px), preklad z češtiny riadok po riadku: vývary 3
     (najjednoduchší kurací, slepačia s rezancami, kurací s pečeňovými knedličkami), krémové 2 (hrášková, brokolicová),
     zeleninové 5 (poctivá zemiaková s hubami = bramboračka, hrachová, hubová, rascová s droždiovými knedličkami, kapustová
-    z kyslej kapusty), mäsové 3 (vianočná rybacia z kapra, gulášová, fazuľková s klobásou). Spolu 46 polievok. Vyradené:
+    z kyslej kapusty), mäsové 3 (vianočná rybacia z kapra, gulášová, fazuľková s klobásou). Spolu 37 polievok. Vyradené:
     recepty používateľov (kôprová „Marcela“, kôprovka „jance“, valašská kyselica „colin“), karfiolová (fotka Pixabay),
     „koprovka s vajíčkom“ (je to omáčka). Kôprová polievka od redakcie Apetitu nie je → ďalšia dávka z iného zdroja.
     Kontrola: každý riadok surovín ručne vedľa originálu (počet, poradie, čísla, poznámky), linka/overit/presne = 0 chýb
@@ -1213,6 +1213,9 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     doplnený (houby, zelí, kuličky, petrželka = petržlenová vňať…), `presne.py` nájde nadpis rady „NĚCO NAVÍC“/„Tajemství…“,
     ktorý štruktúra stratí, `overit.py` berie rámček „Tajemství…“ ako súčasť receptu. Regresia na celej knihe dezertov:
     žiadne nové hlásenie (jedno falošné ubudlo). 9 nových potravín (sliepka, kuracia pečeň, čedar, suchý hrach…).
+    Množstvá, ktoré appka sama dopĺňa do postupu (`stepAmounts`): „hubový vývar“ už nedostane množstvo vývaru (prídavné
+    meno od inej suroviny), „uvarenú zeleninu vyhoďte“ ani „divoké korenie“ (zmes) nedostanú číslo. Porovnanie všetkých
+    2 002 krokov 388 receptov pred a po: zmenili sa len tieto 4 miesta. Nadpis „Tajomstvo…“ spojený s prvým tipom.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

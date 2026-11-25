@@ -217,6 +217,10 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
           const p5 = prev.slice(0, 5);
           const mine = words(ing).some((w) => w.startsWith(p5));
           if (!mine && scaled.some((o) => o !== ing && o.food !== ing.food && words(o).some((w) => w.startsWith(p5)))) continue;
+          // Prídavné meno odvodené od inej suroviny („hubový vývar“ = voda z húb, nie vývar zo surovín).
+          const base = prev.match(/^(.{3,}?)ov(ý|á|é|ej|ú|om|ého|ému|ou|ým|ými|ých)$/)?.[1];
+          const bare = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "");
+          if (!mine && base && scaled.some((o) => o !== ing && o.food !== ing.food && words(o).some((w) => bare(w).startsWith(bare(base))))) continue;
         }
         // Vajcia: „žĺtky“ či „bielky“ nie sú počet vajec.
         if (ing.food === "vajce" && /^(žĺt|biel)/i.test(word)) continue;
@@ -231,6 +235,8 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         if (/(vymaž|vymaz|vymast|vytri|vytret|vysyp)\S*\s+([^\s,]+\s+)?$/i.test(before)) continue;
         // „do maslom vymazanej formy“: tuk na formu je aj za slovom.
         if (/^\s+(vymaz|vymaž|vymast|vytret)/i.test(text.slice(start + word.length))) continue;
+        // „uvarenú zeleninu vyhoďte“: surovina sa vyhadzuje, nepridáva; „divoké korenie“ je zmes viacerých korenín.
+        if (/^\s+(vyhoď|vyhodí|vyhodi)/i.test(text.slice(end)) || /divok\S*\s+$/i.test(before)) continue;
         // „prebytočnej vody“: voda, ktorá z cesta či tvarohu odchádza, nie surovina.
         if (/prebyto\S*\s+$/i.test(before)) continue;
         // Počet slovom („tri banány“, „dve vajcia“) je tiež množstvo zo zdroja.

@@ -205,6 +205,16 @@ describe("množstvá priamo v postupe", () => {
     expect(out.map(show)).toEqual(["Bielok vyšľahajte, vmiešajte žĺtok. Plech vymazať rastlinným olejom.", "Pridajte vodu (1 lyžica).",
       "Kakaovú smotanu vyšľahajte. Tvaroh zbavte prebytočnej vody.", "Žĺtky (3 ks) a olej (30 g) zmiešajte."]);
   });
+  it("prídavné meno od inej suroviny („hubový vývar“) nie je zmienka tej suroviny", () => {
+    const s = [ing("huby_susene", 2, "hrst", "sušené huby", "2 hrste sušených húb"), ing("vyvar", 1500, "ml", "vývar", "1,5 l vývaru")];
+    const out = stepAmounts([{ text: "Huby povarte. Získate tak skvelý hubový vývar." }, { text: "Zápražku zalejte vývarom." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Huby (2 hrste) povarte. Získate tak skvelý hubový vývar.", "Zápražku zalejte vývarom (1,5 l)."]);
+  });
+  it("vyhodená zelenina a „divoké korenie“ nemajú množstvo", () => {
+    const s = [ing("korenova_zelenina", 200, "g", "koreňová zelenina", "200 g koreňovej zeleniny"), ing("korenie_cele", 15, "ks", "celé čierne korenie", "15 guľôčok čierneho korenia")];
+    const out = stepAmounts([{ text: "Pridáme divoké korenie. Vývar preceďte, uvarenú zeleninu vyhoďte." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Pridáme divoké korenie. Vývar preceďte, uvarenú zeleninu vyhoďte."]);
+  });
   it("maslo za slovom „vymazanej formy“, vajcia po žĺtku, „všetky ingrediencie“", () => {
     const s = [ing("maslo", 30, "g", "maslo", "30 g masla", "Na potretie"), ing("vajce", 2, "ks", "vajcia", "2 vajcia", "Cesto"), ing("cukor_mly", 40, "g", "práškový cukor", "40 g práškového cukru", "Krém")];
     const out = stepAmounts([
