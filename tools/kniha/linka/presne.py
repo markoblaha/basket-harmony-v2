@@ -136,13 +136,22 @@ def kroky_stranky(st, host, snap=None, tools=()):
         if m and m.start() > 0: kroky.append(dict(s, text=s["text"][:m.start()].strip())); rady.append(s["text"][m.start():].strip())
         else: kroky.append(s)
     st = dict(st, steps=kroky, tips=st["tips"] + rady)
+    # nadpis rady je na stránke samostatný riadok, ktorý štruktúra stratí („NĚCO NAVÍC“ nad odsekom) – hľadá sa vo viditeľnom texte
+    if snap:
+        vis = nfc(snap["text"])
+        def pred_nadpis(x):
+            i = vis.find(x[:40])
+            if i <= 0: return False
+            prev = vis[:i].rstrip("\n").rsplit("\n", 1)[-1].strip()
+            return prev in ("NĚCO NAVÍC", "Pro vegetariány")
+        st = dict(st, steps=[dict(s, text="NĚCO NAVÍC\n" + s["text"]) if pred_nadpis(s["text"]) else s for s in st["steps"]])
     st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if rada.match(s["text"])],
               steps=[s for s in st["steps"] if not rada.match(s["text"])])
     # redakčná rada s otázkou v nadpise („JAK DOBŘE…?“) a odkazy na video/Instagram nie sú kroky
     velky_nadpis = re.compile(r"^(?=[^\n]*(TIP|RAD|TRIK|NÁPLN|NAVÍC|CHYB|VYPLATÍ))[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ&+ .]{6,60}\n")  # „TIPY & TRIKY“, „ČTYŘI NÁPLNĚ…“
     otazka = lambda x: (re.match(r"^[^\n]{10,140}\?\s*(\n|$)", x) and len(x) > 200) or nadpis_rady.match(x) or velky_nadpis.match(x) or x.startswith("Na plantáži ")
     promo = PROMO
-    nadpis_rady = re.compile(r"^[^\n]{0,40}\b(tipy?|rady|zajímavost\w*|Tipy?|Rady|Zajímavost\w*)\b[^\n]{0,40}\n")
+    nadpis_rady = re.compile(r"^[^\n]{0,40}\b(tipy?|rady|zajímavost\w*|Tipy?|Rady|Zajímavost\w*|Tajemství|tajemství)\b[^\n]{0,40}\n")
     st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if otazka(s["text"])],
               steps=[s for s in st["steps"] if not otazka(s["text"]) and not (promo.search(s["text"]) and len(s["text"]) < 160)])
     ps = [s["text"] for s in st["steps"]]

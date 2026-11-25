@@ -1,0 +1,86 @@
+=== vianocna_rybacia_polievka
+nazov: Vianočná rybacia polievka z kapra
+pod: masove
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 75 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/vanocni-rybi-polevka-z-kapra | Apetit | Redakcia Apetit (Apetit 2008/12) | 4.4 | 70
+jazyk: cs
+[suroviny]
+1 kapor – kapria hlava, očistená a bez žiabier | kapria hlava | kapor | 1 | ks
+morská soľ | soľ | sol | 0 |
+1 cibuľa, olúpaná | cibuľa | cibula | 1 | ks
+1 bobkový list | bobkový list | bobkovy_list | 1 | ks
+4 guľôčky nového korenia | nové korenie | nove_korenie | 4 | ks
+4 guľôčky korenia | celé čierne korenie | korenie_cele | 4 | ks
+50 g masla | maslo | maslo | 50 | g
+1 mrkva, malá | mrkva | mrkva | 1 | ks
+1 petržlen, malý | petržlen | petrzlen | 1 | ks
+zeler, kúsok | zeler | zeler | 0 |
+1 polievková lyžica hladkej pšeničnej múky | hladká múka | muka | 1 | lyzica
+rybie vnútornosti – mliečie a vnútornosti z jedného kapra | rybie vnútornosti | kapor | 0 |
+1 štipka muškátového kvetu | muškátový kvet | muskat | 1 | stipka
+1 polievková lyžica petržlenovej vňate, nasekanej | petržlenová vňať | petrzlenova_vnat | 1 | lyzica
+[postup]
+Rybiu hlavu vložte do hrnca a zalejte litrom studenej vody. Osoľte. Pridajte olúpanú cibuľu a divoké korenie. Pomaly varte 30 minút.
+Odstavte a opatrne sceďte. Vývar a mäso z rybej hlavy odložte bokom. Zvyšok ryby, cibuľu a korenie vyhoďte.
+Mrkvu, petržlen a zeler nastrúhajte najemno. Maslo rozohrejte v hrnci. Pridajte zeleninu a na miernom ohni restujte približne 5-7 minút. Pridajte múku a ešte 1 minútu miešajte.
+Zalejte vývarom z hlavy a dôkladne rozmiešajte. Do polievky vložte rybie vnútornosti a mliečie. Okoreňte muškátovým kvetom a varte 15–20 minút.
+Polievku odstavte z platne, vmiešajte nasekanú čerstvú petržlenovú vňať a ihneď podávajte.
+
+=== gulasova_polievka
+nazov: Gulášová polievka
+pod: masove
+vytazok: 4-6 osôb | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/gulasova-polevka | Apetit | Redakcia Apetit (Apetit 2014/1) | 3.5 | 54
+jazyk: cs
+[suroviny]
+300 g hovädzieho predného mäsa (hruď alebo krk) | hovädzie predné mäso | hovadzie | 300 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+1 polievková lyžica masti | bravčová masť | mast | 1 | lyzica
+1 cibuľa, nakrájaná nadrobno | cibuľa | cibula | 1 | ks
+1 čajová lyžička drvenej rasce | rasca | rasca | 1 | lyzicka
+2 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 2 | lyzica
+3 strúčiky cesnaku, rozdrveného | cesnak | cesnak | 3 | ks
+2 polievkové lyžice mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+1/4 čajovej lyžičky mletej pálivej papriky | mletá pálivá paprika | paprika_stiplava | 0.25 | lyzicka
+1,2 l hovädzieho vývaru | hovädzí vývar | vyvar | 1200 | ml
+1 čajová lyžička majoránu (drveného) + na ozdobu | majorán | majoran | 1 | lyzicka
+2 zemiaky, nakrájané na kocky | zemiaky | zemiaky | 2 | ks
+[postup]
+Mäso nakrájajte na kocky (zhruba veľkosti 5 x 5 mm), osoľte a okoreňte.
+Cibuľu olúpte, umyte a nakrájajte nadrobno. Na masti ju opekajte asi 6 minút dozlatista. Pridajte rascu a mäso a opekajte ďalších 10–15 minút, kým sa neodparí všetka šťava, ktorú mäso pustilo. Miešajte ešte 2 minúty, aby sa mäso opieklo, a potom poprášte múkou. Orestujte ju, kým spení a zružovie.
+Pridajte cesnak, sladkú aj pálivú papriku, zamiešajte a zalejte vývarom.
+Prešľahajte, aby sa zápražka z múky rozpustila, a priveďte do varu. Stiahnite plameň a nechajte ťahať 25 minút, alebo kým je mäso mäkké.
+Po 10 minútach varu pridajte rozotretý majorán a zemiaky a ďalej varte, kým je všetko mäkké. Polievku podľa chuti osoľte, okoreňte a ozdobte majoránom.
+
+=== fazulkova_polievka
+nazov: Fazuľková polievka
+pod: masove
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/fazolkova-polevka | Apetit | Redakcia Apetit | 4.6 | 10
+jazyk: cs
+[suroviny]
+1 cibuľa | cibuľa | cibula | 1 | ks
+300 g klobásy | klobása | klobasa | 300 | g
+350 g zelenej fazuľky | zelená fazuľka | fazulka | 350 | g
+2 polievkové lyžice oleja | olej | olej | 2 | lyzica
+4 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 4 | lyzica
+500 ml paradajkovej passaty – pyré | pasírované paradajky | pasirovane | 500 | ml
+1 l vývaru | vývar | vyvar | 1000 | ml
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+4 guľôčky mletého korenia | korenie | korenie_cele | 4 | ks
+soľ | soľ | sol | 0 |
+korenie | mleté čierne korenie | korenie | 0 |
+## Na ozdobu
+3 vajcia natvrdo | vajcia | vajce | 3 | ks
+6 polievkových lyžíc kyslej smotany | kyslá smotana | kysla_smotana | 6 | lyzica
+kôpor na posypanie | kôpor | kopor | 0 |
+[postup]
+Cibuľu nakrájajte nadrobno, klobásy (najlepšie ostravské) na kolieska. Nerozmrazenú fazuľku vhoďte do vriacej osolenej vody (stačí pol litra), priveďte do varu a dve až tri minúty varte. Rozpáľte olej. Dajte naň cibuľku, stiahnite plameň a smažte asi tri minúty, kým zmäkne.
+K cibuľke vhoďte klobásu a smažte asi päť minút, aby sa zatiahla. Základ poprášte múkou a premiešajte, nech sa cibuľka aj údenina dobre obalia vo vzniknutej zápražke. Na chvíľu odstavte hrniec z ohňa a za stáleho miešania (aby sa nevytvorili hrudky) vlievajte paradajkové pyré.
+Do polievkového základu prilejte fazuľku aj s vodou, v ktorej sa varila, a vývar. Premiešajte, vhoďte korenie a priveďte do varu. Potom stiahnite plameň a nechajte čiastočne zakryté a za občasného premiešania prebublávať na sporáku ešte asi desať minút. Dochuťte soľou a korením.
+[Na ozdobu] Podávajte s pečivom (napríklad s dalamánkami s datľami a figami), ozdobené kôpkou kyslej smotany a vajcom natvrdo, husto posypané nadrobno nasekaným kôprom.
+TIP: Pre vegetariánov: Táto polievka chutí výborne, aj keď úplne vynecháte údeninu. Môžete ju tiež nahradiť údeným tofu.

@@ -1,0 +1,136 @@
+=== kuraci_vyvar
+nazov: Najjednoduchší kurací vývar
+pod: vyvary
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/nejsnazsi-kureci-vyvar | Apetit | Redakcia Apetit (Apetit 2014/3) | 4.4 | 161
+jazyk: cs
+[suroviny]
+1 kurča (cca 1,2 kg) | kurča | kurca | 1 | ks
+2 mrkvy, nakrájané na kúsky | mrkva | mrkva | 2 | ks
+2 stonky stonkového zeleru, nakrájané na kúsky | stonkový zeler | zeler_stopkovy | 2 | ks
+1 cibuľa, nakrájaná na mesiačiky | cibuľa | cibula | 1 | ks
+1 polievková lyžica soli | soľ | sol | 1 | lyzica
+1/2 čajovej lyžičky čerstvo mletého korenia | mleté čierne korenie | korenie | 0.5 | lyzicka
+[postup]
+Kurča vložte do veľkého hrnca a zalejte studenou vodou tak, aby bolo celé ponorené. Prikryte, priveďte do varu, potom stiahnite plameň a nechajte pomaly ťahať 30 minút. Priebežne zbierajte penu z povrchu.
+Pridajte mrkvu, stonkový zeler, cibuľu, soľ a korenie. Pomaly varte ďalších 20 minút, kým nebude zelenina mäkká a kuracie mäso uvarené.
+Kurča pomocou klieští a dierovanej naberačky vyberte a nechajte asi 10 minút vychladnúť. Vývar so zeleninou medzitým nechajte do polovice prikrytý ďalej pomaly variť.
+Kurča vykostite a mäso rozdeľte na kúsky. Kosti vráťte do hrnca, prikryte a vývar ťahajte ďalších 30 minút. Podľa potreby dolievajte vodu, aby bolo všetko stále ponorené.
+Kosti vyberte a vývar preceďte cez jemné sitko. Zeleninu zľahka pritlačte, aby ste z nej získali čo najviac tekutiny. Vývar vydrží 3 dni v chlade alebo v mrazničke 3 mesiace.
+
+=== slepacia_polievka
+nazov: Najlepšia slepačia polievka
+pod: vyvary
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/nejlepsi-slepici-polevka | Apetit | Redakcia Apetit (Apetit 2007/6) | 4.7 | 56
+jazyk: cs
+[suroviny]
+1 sliepka | sliepka | slepica | 1 | ks
+1 cibuľa, stredne veľká, aj so šupkou | cibuľa | cibula | 1 | ks
+50 g zeleru | zeler | zeler | 50 | g
+150 g mrkvy | mrkva | mrkva | 150 | g
+40 g petržlenu | petržlen | petrzlen | 40 | g
+soľ | soľ | sol | 0 |
+2 guľôčky celého korenia | celé čierne korenie | korenie_cele | 2 | ks
+2 hrste rezancov (najlepšie domácich) | rezance | rezance | 2 | hrst
+mleté korenie | mleté čierne korenie | korenie | 0 |
+1 štipka zázvoru (mletého) na dochutenie | mletý zázvor | zazvor_mlety | 1 | stipka
+petržlenová vňať, nasekaná, na ozdobu | petržlenová vňať | petrzlenova_vnat | 0 |
+[postup]
+Očistenú sliepku rozsekajte na štvrtiny, krídla aj stehná v kĺbe narežte alebo nastrihnite kuchynskými nožnicami.
+Mäso vložte do dostatočne veľkého hrnca. Zalejte asi litrom a pol mierne ohriatej vody, osoľte, pridajte prekrojenú cibuľu, kúsok mrkvy a zeleru a guľôčky korenia. Zvyšnú zeleninu si odložte na neskôr.
+Priveďte do varu, potom zmiernite plameň, hrniec prikryte pokrievkou a varte zhruba 2 hodiny alebo kým nebude mäso mäkké. S varením sa neponáhľajte a hlavne nevarte prudko – vývar by zbytočne prišiel o väčšinu vône a chuti! Počas varu vystupuje tuk na povrch; môžete ho odoberať malou naberačkou.
+Hotový vývar prelejte cez cedník do iného hrnca, mäso zo sliepky oberte a časť vráťte do polievky. Ak varíte vývar vopred, nechajte ho vychladnúť a z povrchu zoberte väčšiu časť tuku (nevyhadzovať, využitie pozri ďalej alebo ako základ zápražky).
+Zvyšnú zeleninu jemne nakrájajte alebo nahrubo nastrúhajte. Ak chcete zvýrazniť jej chuť a farbu, opražte ju na troche odobratého tuku, zalejte vývarom a polievku 10–15 minút povarte.
+Rezance povarte zvlášť v mierne osolenej vode a pridajte do polievky až na záver, polievka vďaka tomu zostane číra. Podľa chuti osoľte, okoreňte, poprášte zázvorom (dodá vôňu ako od babičky) a podávajte posypané petržlenovou vňaťou.
+
+=== kuraci_vyvar_pecenove_knedlicky
+nazov: Kurací vývar s pečeňovými knedličkami
+pod: vyvary
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kureci-vyvar-s-jatrovymi-knedlicky | Apetit | Redakcia Apetit (Apetit 2009/10) | 3.8 | 14
+jazyk: cs
+[suroviny]
+400 g kuracích vnútorností (drobky, krídla, odrezky) | kuracie drobky a krídla | kuracie_droby | 400 | g
+200 g koreňovej zeleniny (asi 1/2 väčšieho zeleru, 3 väčšie mrkvy, 2 petržleny – očistené) | koreňová zelenina | korenova_zelenina | 200 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 vetvička petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+6 guľôčok celého korenia | celé čierne korenie | korenie_cele | 6 | ks
+3 guľôčky nového korenia | nové korenie | nove_korenie | 3 | ks
+soľ | soľ | sol | 0 |
+## Na pečeňové knedličky
+250 g kuracej pečene, zbavenej blán, umytej | kuracia pečeň | kuracia_pecen | 250 | g
+250 g kuracích pŕs | kuracie prsia | kuracie_prsia | 250 | g
+175 g strúhanky (175–200 g podľa potreby) | strúhanka | struhanka | 175 | g
+50 ml mlieka na zaliatie strúhanky | mlieko | mlieko | 50 | ml
+4 žĺtky | žĺtky | zltok | 4 | ks
+1 polievková lyžica nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | lyzica
+2 čajové lyžičky majoránu (drveného), 1–2 lyžičky podľa chuti | majorán | majoran | 2 | lyzicka
+3 strúčiky cesnaku, prelisovaného | cesnak | cesnak | 3 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+Kuracie mäso, 1/2 zeleru, 2 mrkvy, 1 petržlen, cibuľu, petržlenovú vňať a korenie dajte do 1,5 litra studenej vody, priveďte do varu a nechajte mierne prebublávať asi 2 hodiny.
+[Na pečeňové knedličky] Medzitým pripravte knedličky: kuraciu pečeň a prsia rozmixujte, pridajte strúhanku namočenú v mlieku, osoľte, okoreňte, pridajte žĺtky, petržlenovú vňať, majorán a prelisovaný cesnak. Premiešajte a nechajte asi 1 hodinu v chladničke.
+Vývar preceďte, uvarenú zeleninu vyhoďte. Polievku vráťte späť na platničku a priveďte do varu.
+Čerstvú mrkvu, zeler a petržlen nakrájajte na drobné kocky a vhoďte do vývaru.
+Pomocou dvoch lyžičiek tvarujte z pečeňovej hmoty malé nočky a varte ich vo vývare, kým nevyplávajú; stačiť by malo 5 minút.
+Polievku dochuťte soľou a korením, pridajte nasekanú čerstvú petržlenovú vňať a podávajte.
+
+=== hraskova_polievka
+nazov: Hrášková polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/hraskova-polevka | Apetit | Redakcia Apetit (Apetit 2009/8) | 4.2 | 200
+jazyk: cs
+[suroviny]
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 cibuľa, nakrájaná najemno | cibuľa | cibula | 1 | ks
+1 strúčik cesnaku, na plátky | cesnak | cesnak | 1 | ks
+1 zemiak, stredne veľký, olúpaný, nakrájaný | zemiaky | zemiaky | 1 | ks
+500 ml zeleninového vývaru | zeleninový vývar | vyvar | 500 | ml
+300 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 300 | g
+100 g petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 100 | g
+2 vetvičky mäty, otrhané lístky + navyše na ozdobenie | mäta | mata | 2 | ks
+100 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 100 | ml
+soľ podľa potreby | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+V hrnci rozohrejte olej a opečte na ňom cibuľu a cesnak. Trvá to asi 4 minúty.
+Pridajte nakrájaný zemiak, vývar a asi 500 ml vody.
+Priveďte do varu a povarte 10 minút.
+Pridajte hrášok a petržlenovú vňať, premiešajte, prikryte a nechajte prebublávať 3 minúty.
+Vhoďte mätu a polievku rozmixujte tyčovým mixérom.
+Vlejte smotanu a dochuťte soľou a korením, krátko prehrejte, ale nevarte.
+Podávajte ozdobené lístkami mäty a čerstvo mletým korením.
+
+=== brokolicova_polievka
+nazov: Brokolicová polievka
+pod: kremove
+vytazok: 3–4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/brokolicova-polevka | Apetit | Redakcia Apetit (Apetit 2020/6) | 4.4 | 21
+jazyk: cs
+[suroviny]
+2 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 cibuľa, nakrájaná na kocky | cibuľa | cibula | 1 | ks
+2 mrkvy, nakrájané na kocky | mrkva | mrkva | 2 | ks
+2 stonky stonkového zeleru, nakrájané nadrobno | stonkový zeler | zeler_stopkovy | 2 | ks
+2 strúčiky cesnaku, rozdrvené | cesnak | cesnak | 2 | ks
+250 g mrazeného listového špenátu, povoleného | špenát | spenat | 250 | g
+750 ml zeleninového alebo kuracieho vývaru | vývar | vyvar | 750 | ml
+soľ | soľ | sol | 0 |
+farebné korenie, čerstvo mleté | mleté korenie | korenie | 0 |
+1 brokolica, veľká, na drobné ružičky | brokolica | brokolica | 1 | ks
+1 zväzok hladkolistej petržlenovej vňate, nasekanej | petržlenová vňať | petrzlenova_vnat | 1 | ks
+50 g čedaru, nastrúhaného + ďalší na podávanie | čedar | cedar | 50 | g
+4 polievkové lyžice tučnej kyslej smotany | kyslá smotana | kysla_smotana | 4 | lyzica
+[postup]
+V rajnici na strednom ohni rozohrejte olej, vsypte cibuľu, mrkvu a stonkový zeler a opečte domäkka, trvá to asi 5 minút. Potom vsypte cesnak a minútu miešajte, aby sa rozvoňal, ale nepripálil. Potom pridajte špenát a zalejte vývarom, osoľte. Priveďte do varu, stlmte oheň a pomaly varte 15 minút. Na posledných 5 minút prihoďte brokolicu.
+Odstavte, vylovte časť brokolice a zatiaľ ju dajte bokom. Do rajnice vsypte väčšinu petržlenovej vňate a syr, dosoľte a okoreňte podľa chuti. Rozmixujte dohladka tyčovým mixérom alebo v stolnom mixéri. Ak je polievka príliš hustá, zrieďte ju trochou horúcej vody.
+Polievku rozdeľte do misiek a ozdobte kyslou smotanou. Podávajte s odloženými ružičkami brokolice a petržlenovou vňaťou a pridajte ďalší syr na posypanie podľa chuti.
+TIP: Polievku môžete doplniť krutónmi alebo chrumkavým pečivom. Čerstvú brokolicu možno nahradiť 350–400 g mrazenej (s tou zaobchádzajte podľa návodu na obale).

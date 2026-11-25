@@ -79,7 +79,7 @@ export const FOODS: Record<string, Food> = {
   uhorka: f("Uhorka šalátová", "produce", [15, 0.7, 3.6, 1.7, 0.1, 0, 0.5, 0], { g: 300 }),
   paprika: f("Paprika", "produce", [20, 0.9, 4.6, 2.4, 0.2, 0.1, 1.7, 0.01], { g: 150, loose: true, al: [] }), // fdc 170427 (zelená)
   paprika_cervena: f("Červená paprika", "produce", [26, 1, 6, 4.2, 0.3, 0.1, 2.1, 0.01], { g: 180, loose: true, al: [] }), // fdc 170108
-  brokolica: f("Brokolica", "produce", [34, 2.8, 6.6, 1.7, 0.4, 0, 2.6, 0.08], { g: 400 }),
+  brokolica: f("Brokolica", "produce", [34, 2.8, 6.6, 1.7, 0.4, 0, 2.6, 0.08], { g: 400, al: [] }),
   citron: f("Citrón", "produce", [29, 1.1, 9.3, 2.5, 0.3, 0, 2.8, 0.01], { g: 100, al: [] }), // fdc 167746
   kopor: f("Kôpor čerstvý", "produce", [43, 3.5, 7, 0, 1.1, 0.1, 2.1, 0.15], { g: 25, lyz: 4, pack: { ks: 1 }, al: [] }), // fdc 172233
   cucoriedky: f("Čučoriedky", "produce", [57, 0.7, 14, 10, 0.3, 0, 2.4, 0], { pack: { g: 125 }, al: [] }),
@@ -322,6 +322,16 @@ Object.assign(FOODS, {
   kurkuma: f("Kurkuma mletá", "pantry", [312, 9.7, 67.1, 3.2, 3.3, 1.8, 22.7, 0.07], { lyz: 7, lyzk: 3, pack: { g: 30 }, al: [] }), // fdc 172231
   paprika_stiplava: f("Mletá štipľavá paprika", "pantry", [282, 14.1, 54, 10.3, 12.9, 2.1, 34.9, 0.17], { lyz: 7, lyzk: 2.5, pack: { g: 50 }, al: [] }), // ako sladká, fdc 171329
   cesnak_suseny: f("Sušený cesnak", "pantry", [331, 16.6, 72.7, 2.4, 0.7, 0.2, 9, 0.15], { lyz: 9, lyzk: 3, pack: { g: 30 }, al: [] }), // fdc 171325
+  /* Polievky – dávka 2 (USDA FoodData Central, SR Legacy). */
+  slepica: f("Sliepka", "meat_fish", [258, 17.5, 0, 0, 20.3, 5.8, 0, 0.18], { g: 1800, loose: true, edible: 0.65, al: [] }), // fdc 172375 (mäso s kožou)
+  kuracie_droby: f("Kuracie drobky a krídla", "meat_fish", [124, 17.9, 1.8, 0, 4.5, 1.3, 0, 0.19], { loose: true, edible: 0.8, al: [] }), // fdc 171092 (drobky)
+  kuracia_pecen: f("Kuracia pečeň", "meat_fish", [119, 16.9, 0.7, 0, 4.8, 1.6, 0, 0.18], { pack: { g: 500 }, al: [] }), // fdc 171060
+  korenova_zelenina: f("Koreňová zelenina (mrkva, zeler, petržlen)", "produce", [40, 1.2, 9, 4, 0.3, 0.1, 3, 0.1], { loose: true, al: ["zeler"] }), // zmes, priemer fdc 170393/169988/170417
+  hrasok_mrazeny: f("Mrazený hrášok", "frozen", [77, 5.2, 13.6, 4.9, 0.4, 0.1, 4.5, 0.27], { pack: { g: 450 }, al: [] }), // fdc 170101
+  hrach_suchy: f("Suchý lúpaný hrach", "pantry", [341, 24.6, 60.4, 8, 1.2, 0.2, 25.5, 0.04], { pack: { g: 500 }, al: [] }), // fdc 172428
+  fazulka: f("Zelená fazuľka", "frozen", [31, 1.8, 7, 3.3, 0.2, 0, 2.7, 0.02], { pack: { g: 450 }, al: [] }), // fdc 169961
+  huby_lesne: f("Lesné huby čerstvé", "produce", [22, 2.5, 4.3, 1.7, 0.1, 0, 0.6, 0.01], { loose: true, al: [] }), // fdc 169249 (hnedé huby), lesné podobne
+  cedar: f("Čedar", "dairy_eggs", [403, 22.9, 3.1, 0.5, 33.3, 18.9, 0, 1.63], { pack: { g: 200 }, al: ["mlieko"] }), // fdc 173414
 } satisfies Record<string, Food>);
 
 /** Čo býva doma vždy (v „Čo máš doma?“ je predvolene označené). */

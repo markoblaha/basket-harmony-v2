@@ -87,3 +87,10 @@ def pokrytie(a, b):
     pa, pb = tok(a), tok(b)
     if not pa: return 1.0
     return sum(1 for w in pa if match(w, pb, False, rev=True)) / len(pa)
+# Polievky – dávka 2 (Apetit): české slová, ktoré sa prekladajú inak
+EQ += [("houb","hub"),("kolec","koliesk"),("drhnut","drven"),("krouz","kruz"),("zbyt","zvys"),("petrzelk","vnat"),("polevk","polievk"),("rohlik","rozk"),
+ ("zeli","kapust"),("kysan","kysl"),("pokrajen","nakraj"),("zaber","ziab"),("kulic","guloc"),("vnitrnost","vnutornost"),("mlici","mliec"),("rajcat","paradajk"),
+ ("rapikat","stonk"),("barev","fareb"),("lze","mozn"),("pote","potom")]
+EQ += [("kure","kurc"),("rapik","stonk"),("klin","mesiac"),("slepic","sliepk"),("slupk","supk"),("cely","cel"),("vets","vacs"),("snit","vetvick"),
+ ("jatr","pecen"),("odblan","zbaven"),("odblan","blan")]
+STOP |= {"hrste"}

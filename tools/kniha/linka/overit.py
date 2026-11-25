@@ -139,7 +139,8 @@ def page_parts(d):
         last = ld_last_step(d)
         k = next((i + 1 for i in range(len(steps) - 1, -1, -1) if last and last[-30:] in steps[i]), 0)
         if k:
-            while k < len(steps) and re.match(r"^(NĚCO NAVÍC|TIP|RADA|POZOR|VARIANTA)", steps[k]): k += 1
+            # aj rámček „Tajemství …“ s radami v tvare „Sušené houby – …“ (nadpis bez bodky už vypadol)
+            while k < len(steps) and re.match(r"^(NĚCO NAVÍC|TIP|RADA|POZOR|VARIANTA|Tajemství)|^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][^–\n]{1,30} – ", steps[k]): k += 1
             steps = steps[:k]
         return ing, steps, meta, "cs"
     if "vikendovepeceni" in u:
