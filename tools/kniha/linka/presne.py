@@ -148,7 +148,7 @@ def kroky_stranky(st, host, snap=None, tools=()):
     st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if rada.match(s["text"])],
               steps=[s for s in st["steps"] if not rada.match(s["text"])])
     # redakčná rada s otázkou v nadpise („JAK DOBŘE…?“) a odkazy na video/Instagram nie sú kroky
-    velky_nadpis = re.compile(r"^(?=[^\n]*(TIP|RAD|TRIK|NÁPLN|NAVÍC|CHYB|VYPLATÍ))[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ&+ .]{6,60}\n")  # „TIPY & TRIKY“, „ČTYŘI NÁPLNĚ…“
+    velky_nadpis = re.compile(r"^(?=[^\n]*(TIP|RAD|TRIK|NÁPLN|NAVÍC|CHYB|VYPLATÍ|ZAJÍMAV))[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ&+ .]{6,60}\n")  # „TIPY & TRIKY“, „ČTYŘI NÁPLNĚ…“
     otazka = lambda x: (re.match(r"^[^\n]{10,140}\?\s*(\n|$)", x) and len(x) > 200) or nadpis_rady.match(x) or velky_nadpis.match(x) or x.startswith("Na plantáži ")
     promo = PROMO
     nadpis_rady = re.compile(r"^[^\n]{0,40}\b(tipy?|rady|zajímavost\w*|Tipy?|Rady|Zajímavost\w*|Tajemství|tajemství)\b[^\n]{0,40}\n")
@@ -263,7 +263,7 @@ def check(r, st, snap, public):
         our_tips = [s.get(k) for s in r["steps"] for k in ("tip", "warn") if s.get(k)]
         for tp in st["tips"]:
             body = re.sub(r"^(NĚCO NAVÍC|TIPY[^\n]*\n|TIP( [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*)?|Tip( [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*)?|Tipy \+ triky|RADA|DOBRÁ RADA|POZOR|VARIANTA|VYPLATÍ SE VĚDĚT\.*)\s*:?\s*", "", tp).strip()
-            if re.match(r"^[^\n]{10,140}\?\s*(\n|$)", tp) or re.match(r"^\d+ (jednoduchých|zlatých)", tp) or tp.startswith("Na plantáži ") or PROMO.search(tp):
+            if re.match(r"^[^\n]{10,140}\?\s*(\n|$)", tp) or re.match(r"^\d+ (jednoduchých|zlatých)", tp) or tp.startswith(("Na plantáži ", "ZAJÍMAV")) or PROMO.search(tp):
                 continue  # redakčná rada pod receptom / zaujímavosť – neprevzaté (rozhodnutie majiteľa)
             if sk:
                 ok = any(difflib.SequenceMatcher(None, body.lower(), x.lower()).ratio() > 0.8 or body.lower() in x.lower() for x in our_tips)

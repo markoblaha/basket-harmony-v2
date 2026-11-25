@@ -1,0 +1,133 @@
+=== toskanska_paradajkova_polievka
+nazov: Toskánska paradajkovo-chlebová polievka
+pod: kremove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/toskanska-rajcatovo-chlebova-polevka | Apetit | Redakcia Apetit (Apetit 2013/8) | 4.2 | 24
+jazyk: cs
+[suroviny]
+3 polievkové lyžice panenského olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+4 strúčiky cesnaku, nadrobno | cesnak | cesnak | 4 | ks
+1 čerstvá chilli paprička, zbavená semien, nadrobno nakrájaná | štipľavá paprička | chilli_paprika | 1 | ks
+2 konzervy konzervovaných lúpaných paradajok (800 g) | lúpané paradajky v konzerve | paradajky_kraj | 800 | g
+1 čajová lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka
+morská soľ | soľ | sol | 0 |
+100 g talianskeho chleba (benátsky, ciabatta, nizza), deň starého, bez kôrky a nakrájaného na kocky | ciabatta | ciabatta | 100 | g
+2 čajové lyžičky balzamikového octu | balzamikový ocot | balsamico | 2 | lyzicka
+1 polievková lyžica nasekanej bazalky + lístky na ozdobenie | bazalka | bazalka | 1 | lyzica
+## Na paradajkové pesto
+4 sušené paradajky nakladané v oleji | sušené paradajky | susene_paradajky | 4 | ks
+7 polievkových lyžíc panenského olivového oleja | olivový olej | olivovy_olej | 7 | lyzica
+1/2 strúčika cesnaku | cesnak | cesnak | 0.5 | ks
+[postup]
+[Na paradajkové pesto] Rozmixujte suroviny na paradajkové pesto a dajte ich bokom.
+Na olivovom oleji speňte cesnak a chilli. Pridajte paradajky a cukor, prilejte 250 ml vody, osoľte a priveďte do varu. Stlmte a nechajte pomaly bublať 15 minút, kým sa paradajky nezačnú rozpadať.
+Medzitým dajte chlieb do misy a pokvapkajte ho balzamikovým octom. Nechajte pár minút vsiaknuť. Potom pridajte spolu s bazalkou do polievky a varte 5 minút do zhustnutia.
+Rozmixujte dohladka a dolaďte chuť soľou a balzamikovým octom. Podávajte ozdobenú paradajkovým pestom a lístkami bazalky.
+TIP: A čo ešte vyskúšať… Talianska strúhanka: Zvyšný biely toastový chlieb, taliansky alebo bagetu v robote rozmixujte s petržlenovou vňaťou, troškou cesnaku a 1–2 lyžicami strúhaného parmezánu. Zamrazte a používajte na obaľovanie mäsa či posypanie zapekaných jedál.
+
+=== polievka_stracciatella
+nazov: Polievka stracciatella
+pod: vyvary
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/polevka-stracciatella | Apetit | Redakcia Apetit (Apetit 2016/4) |  | 0
+jazyk: cs
+[suroviny]
+1,3 l zeleninového vývaru (možno nahradiť hydinovým) | zeleninový vývar | vyvar | 1300 | ml
+2 vajcia | vajcia | vajce | 2 | ks
+3 polievkové lyžice mletých mandlí | mleté mandle | mandle | 3 | lyzica
+3 polievkové lyžice strúhaného parmezánu, na posypanie (podľa chuti) | parmezán | parmezan | 3 | lyzica
+štipka čerstvo strúhaného muškátového orieška | muškátový oriešok | muskat | 1 | stipka
+3 polievkové lyžice nasekanej petržlenovej vňate, + na podávanie | petržlenová vňať | petrzlenova_vnat | 3 | lyzica
+pažítka na posypanie | pažítka | pazitka | 0 |
+jarná cibuľka na posypanie | jarná cibuľka | cibulka_jarna | 0 |
+polníček podľa chuti, na posypanie | polníček | polnicek | 0 |
+opražené mandľové plátky, na posypanie | mandle | mandle | 0 |
+[postup]
+Vývar priveďte do varu v rajnici. Zmiernite oheň, aby vývar len veľmi mierne prebublával. Prešľahajte vajcia s mletými mandľami, parmezánom a muškátovým orieškom. Do rajnice pridajte petržlenovú vňať, potom okamžite vlejte vaječnú zmes. Pár sekúnd miešajte krúživým pohybom. Potom odstavte a podávajte s ďalšou petržlenovou vňaťou, parmezánom, pažítkou, jarnou cibuľkou, polníčkom a opraženými mandľovými lupienkami.
+
+=== talianska_svadobna_polievka
+nazov: Talianska svadobná polievka
+pod: masove
+vytazok: 4–6 osôb | porcie: 4 | scale: free
+stranka: cas=< 25 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/italska-svatebni-polevka | Apetit | Redakcia Apetit (Apetit 2024/1) | 5.0 | 3
+jazyk: cs
+[suroviny]
+2 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 cibuľa, nadrobno nakrájaná | cibuľa | cibula | 1 | ks
+2 mrkvy, nadrobno nakrájané | mrkva | mrkva | 2 | ks
+3 stonky stonkového zeleru, nakrájané nadrobno | stonkový zeler | zeler_stopkovy | 3 | ks
+1/2 čajovej lyžičky sušených talianskych byliniek | talianske bylinky | talianske_bylinky | 0.5 | lyzicka
+4 strúčiky cesnaku, rozdrvené | cesnak | cesnak | 4 | ks
+2 l kuracieho vývaru | kurací vývar | vyvar | 2000 | ml
+1 hrnček drobných cestovín (napr. acini di pepe, ditalini alebo perlový kuskus) | drobné cestoviny | cestoviny | 1 | hrncek
+500 g hotových mäsových guliek | mäsové guľky | masove_gulky | 500 | g
+4 hrnčeky baby špenátu | baby špenát | spenat | 4 | hrncek
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+strúhaný parmezán, na podávanie | parmezán | parmezan | 0 |
+hladkolistá petržlenová vňať, na podávanie | petržlenová vňať | petrzlenova_vnat | 0 |
+[postup]
+V hrnci rozohrejte olej a pomaly na ňom opekajte cibuľu, mrkvu a zeler, trvá to 5–10 minút.
+Vmiešajte sušené bylinky a cesnak, krátko opečte a vlejte vývar. Priveďte do varu a po 5 minútach vsypte cestoviny a mäsové guľky.
+Varte 10 minút, stiahnite z ohňa a vmiešajte baby špenát. Dochuťte soľou a korením. Na tanieri posypte parmezánom a petržlenovou vňaťou.
+TIP: Ak si chcete pripraviť domáce guľky do polievky, zmiešajte 450 g mletého mäsa (mix bravčového a hovädzieho), 1/2 hrnčeka strúhanky, 1/4 hrnčeka hladkolistej petržlenovej vňate, nakrájanej nadrobno, 3 strúčiky cesnaku, rozdrvené, 1/2 hrnčeka strúhaného parmezánu, 2 vajcia, soľ a čerstvo mleté korenie. Tvorte guľky a opečte ich na panvici alebo upečte v rúre dozlatista. Takisto ich môžete uvariť v polievke alebo vo vode. Najlepšie je pripraviť si ich aspoň dvojnásobné množstvo a zamraziť, budete tak mať domáce mäsové guľky vždy poruke.
+
+=== pasulj_srbska_fazulova_polievka
+nazov: Pasulj (srbská fazuľová polievka)
+pod: zeleninove
+vytazok: 4–6 osôb | porcie: 4 | scale: free
+stranka: cas=< 50 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pasulj-srbska-fazolova-polevka | Apetit | Redakcia Apetit (Apetit 2020/3) | 4.9 | 14
+jazyk: cs
+[suroviny]
+2 polievkové lyžice olivového oleja (možno nahradiť 30 g dobrej masti, pozri Tip) | olivový olej | olivovy_olej | 2 | lyzica
+1 cibuľa, nadrobno | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku, utreté so soľou | cesnak | cesnak | 3 | ks
+1 čajová lyžička mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1 čajová lyžička mletej údenej pálivej papriky | údená mletá paprika | paprika_udena | 1 | lyzicka
+2 mrkvy, na kocky | mrkva | mrkva | 2 | ks
+1 paštrnák, na kocky | paštrnák | pastrnak | 1 | ks
+1 zemiak, väčší, olúpaný, na kocky | zemiaky | zemiaky | 1 | ks
+2 konzervy fazule (800 g), scedenej, prepláchnutej a odkvapkanej | fazuľa v konzerve | fazula_biela_konz | 800 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+200 g kyslej smotany, minimálne 15 % | kyslá smotana | kysla_smotana | 200 | g
+1 čajová lyžička bieleho vínneho octu, až 2 čajové lyžičky, podľa chuti | vínny ocot | ocot | 1 | lyzicka
+1 hrsť nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 hrsť nasekaného kôpru + trochu na ozdobenie | kôpor | kopor | 1 | hrst
+[postup]
+Vo veľkom hrnci rozohrejte tuk a najprv na ňom opečte cibuľu domäkka. Potom pridajte utretý cesnak a nechajte ho rozvoňať. Potom poprášte oboma druhmi papriky a tiež ju nechajte rozvinúť arómu (nespáľte ju!), stačí papriku opekať a miešať 10 sekúnd.
+Pridajte mrkvu, paštrnák a zemiak, hneď zalejte vodou, aby boli ponorené, a priveďte do varu. Pomaly varte zhruba 20–30 minút, aby zelenina zmäkla. Ku koncu vsypte fazuľu a dolejte horúcu vodu tak, aby bolo všetko opäť ponorené. Osoľte a okoreňte.
+Kyslú smotanu rozmixujte s naberačkou horúcej polievky a potom ju vmiešajte do polievky v hrnci. Dolaďte octom, vmiešajte bylinky a podávajte, podľa chuti ozdobené ďalším kôprom.
+TIP: Polievka pripravená s olivovým olejom bude jemnejšia aj mierne vychladnutá. Ak sa však nechcete držať ‚bezmäsitého‘ ladenia, použite do základu 50–100 g slaniny (ideálne sušenej), ktorú necháte nasucho pustiť tuk a na ňom potom pokračujete s cibuľou a cesnakom. Polievku možno uvariť aj z vopred namočenej a potom zvlášť podľa návodu na obale v čerstvej vode uvarenej suchej bielej fazule (tej budete potrebovať 200–250 g).
+
+=== grecka_kuracia_polievka_s_citronom
+nazov: Grécka kuracia polievka s citrónom
+pod: masove
+vytazok: 6–8 osôb | porcie: 6 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/recka-kureci-polevka-s-citronem | Apetit | Redakcia Apetit (Apetit 2019/5) | 3.6 | 5
+jazyk: cs
+[suroviny]
+3 polievkové lyžice masla | maslo | maslo | 3 | lyzica
+1 pór, veľký, svetlá časť na polkolieska | pór | por | 1 | ks
+2 stonky stonkového zeleru na 0,5 cm plátky, listy ponechané na dokončenie | stonkový zeler | zeler_stopkovy | 2 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+3 strúčiky cesnaku, prelisované | cesnak | cesnak | 3 | ks
+2 l kuracieho vývaru | kurací vývar | vyvar | 2000 | ml
+200 g drobných cestovín (napr. tarhoňa či orzo) | drobné cestoviny | cestoviny | 200 | g
+350 g grilovaného kurčaťa, natrhaného na vlákna (pozri Tip) | grilované kurča | kuracie_prsia | 350 | g
+5 vajec, veľkosť L | vajcia | vajce | 5 | ks
+2 čajové lyžičky nastrúhanej citrónovej kôry | citrónová kôra | citron_kora | 2 | lyzicka
+3 polievkové lyžice citrónovej šťavy | citrónová šťava | citron | 3 | lyzica
+3 jarné cibuľky, nakrájané natenko | jarná cibuľka | cibulka_jarna | 3 | ks
+vetvičky kôpru, pár vetvičiek, na dokončenie | kôpor | kopor | 0 |
+[postup]
+Vo veľkom hrnci na strednom plameni rozpustite maslo. Pridajte pór, stonkový zeler, osoľte a okoreňte a opekajte domäkka, asi 8 minút, na poslednú minútu pridajte cesnak. Vlejte vývar a priveďte do varu. Do vriaceho vývaru vsypte drobné cestoviny a varte – po dobu uvedenú na obale tak, aby boli al dente, občas premiešajte. Polievku odstavte z platne a vmiešajte natrhané kuracie mäso.
+V miske prešľahajte vajcia s citrónovou šťavou a za stáleho šľahania do misky pomaly prilejte 1–2 naberačky horúcej polievky tak, aby sa vajcia nezrazili. Vzniknutú zmes potom opäť za stáleho šľahania pomaly prilejte späť do polievky. Nakoniec vmiešajte jarnú cibuľku, vráťte na platňu a nechajte ešte 5 minút pomaly variť do zhustnutia.
+Polievku rozdeľte do tanierov a každú porciu ozdobte lístkami stonkového zeleru, citrónovou kôrou, vetvičkami kôpru a čerstvo namletým čiernym korením.
+TIP: Do polievky môžete použiť aj pečené mäso z predchádzajúceho dňa alebo 2 kuracie prsné rezne, buď opečené na panvici na troche oleja, alebo pošírované.

@@ -203,6 +203,12 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         const bareW = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
         const w5 = bareW(text.slice(start, end)).slice(0, 5);
         const ovAdj = /ov(ý|á|é|ého|ému|ej|ú|ých|ou|ým|ými|om)$/i.test(text.slice(start, end));
+        // Slovo presnejšie zodpovedá inej surovine („papričkou“ = chilli paprička, nie červená paprika).
+        const w6 = bareW(text.slice(start, end)).slice(0, 7);
+        const has6 = (o: Ingredient) => words(o).some((w) => bareW(w).slice(0, 7) === w6);
+        const common = (a: string, b: string) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; };
+        const mineBest = Math.max(0, ...words(ing).map((w) => common(bareW(w), bareW(text.slice(start, end)))));
+        if (!isAdj && w6.length === 7 && mineBest < 6 && !has6(ing) && scaled.some((o) => o !== ing && o.food !== ing.food && has6(o))) continue;
         if (ovAdj && ing.orig && w5.length === 5 && !bareW(ing.orig).includes(w5) && !bareW(ing.label ?? "").includes(w5)) {
           skipTo = end + (next ? next[0].length : 0); // aj podstatné meno za ním („lieskovými | orieškami“)
           continue;

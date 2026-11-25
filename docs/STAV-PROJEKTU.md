@@ -1227,6 +1227,18 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Množstvá v postupe (`stepAmounts`/`leadAmount`): „2 000 ml“ = celé číslo (bolo „2 ks“), jednotka „hlávka/hlavička“,
     prídavné meno „-ový“, ktoré nie je v riadku suroviny („repkovom oleji“ pri červenej repe) nie je zmienka tej suroviny.
     Porovnanie 2 290 krokov 472 receptov pred/po: 13 zmien, všetky zlepšenie (napr. „orieškami (50 g) v čokoláde“).
+    **Polievky – dávka 4 (26. 11., `davka13`, batch 42):** 15 zahraničných a regionálnych klasík z Apetitu (redakcia, vlastné
+    fotky), preklad riadok po riadku: krémová hubová, kuracia s knedličkami, valašská kyselica, vyprosťovacia a poľská horská
+    zelňačka, žurek, halászlé, nórska rybacia, pho bo, tom kha kai, toskánska paradajkovo-chlebová, stracciatella, talianska
+    svadobná, pasulj, grécka kuracia s citrónom. Spolu **136 polievok**. Vyradené: 12 kandidátov (recepty používateľov,
+    fotky Shutterstock/Pexels/Wikimedia/Olive Magazine, komerčná prezentácia, duplicity) a hovädzí vývar s pečeňovými
+    knedličkami (štruktúra stránky stráca odseky). Kontroly 0 chýb okrem 2 posúdených: halászlé – vynechaný redakčný článok
+    „Vianoce v Maďarsku“ (dĺžka 0,66×), toskánska – tip „A čo ešte vyskúšať…“ zo stránky (dĺžka 1,56×). „(viz Něco navíc)“
+    je preložené ako „(pozri Tip)“, lebo appka rámček ukazuje ako Tip. Kuchyňa zahraničných polievok podľa krajiny (aj pri
+    dávke 3: Francúzsko, Taliansko, Thajsko, Bulharsko, Ázia). `presne.py` neberie „ZAJÍMAVOSTI“ (článok) ako krok,
+    `overit.py` počíta text pod samostatným nadpisom „NĚCO NAVÍC“. Množstvá v postupe: jednotka „hrsť“ (bolo „1 ks“, 24
+    krokov), „chilli papričkou“ už nedostane množstvo červenej papriky; porovnanie 2 355 krokov 487 receptov – 25 zmien,
+    všetky zlepšenie (prvé verzie pravidla mali zhoršenia pri „práškom do pečiva“ a „citróna“ – opravené pred commitom).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

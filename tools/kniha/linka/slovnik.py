@@ -94,3 +94,10 @@ EQ += [("houb","hub"),("kolec","koliesk"),("drhnut","drven"),("krouz","kruz"),("
 EQ += [("kure","kurc"),("rapik","stonk"),("klin","mesiac"),("slepic","sliepk"),("slupk","supk"),("cely","cel"),("vets","vacs"),("snit","vetvick"),
  ("jatr","pecen"),("odblan","zbaven"),("odblan","blan")]
 STOP |= {"hrste"}
+# Polievky – dávka 4 (Apetit)
+EQ += [("odrhn","otrh"),("chleb","chlieb"),("kuz","koz"),("uzen","uden"),("buc","boc"),("zebr","rebr"),("uchov","uschov"),("celku","vcelku"),("zakvas","kvas"),
+ ("viz","pozri"),("navic","tip"),("ocas","chvost"),("prouz","pasik"),("rajc","paradajk"),("druh","druh"),("skelet","kostr"),("ohan","chvost"),("svick","svieck"),
+ ("kyt","stehn"),("bal","balen"),("rybi","ryb"),("semen","semien"),("ital","talian"),("drubez","hydin"),("kulic","gul"),("soli","sol"),("okap","kvapk"),("porek","por"),("snit","vetvic")]
+STOP |= {"pokud", "pri"}
+EQ += [("zebr","rebi"),("rajcat","paradaj")]
+STOP |= {"balenie"}

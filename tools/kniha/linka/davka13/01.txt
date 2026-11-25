@@ -1,0 +1,136 @@
+=== kremova_hubova_polievka
+nazov: Krémová hubová polievka
+pod: kremove
+vytazok: 6 osôb | porcie: 6 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kremova-houbova-polevka | Apetit | Redakcia Apetit (Apetit 2014/10) | 3.6 | 48
+jazyk: cs
+[suroviny]
+600 g húb – zmes čerstvých húb, najlepšie lesných | lesné huby | huby_lesne | 600 | g
+2 polievkové lyžice slnečnicového oleja | olej | olej | 2 | lyzica
+1 cibuľa – olúpaná a nakrájaná na plátky | cibuľa | cibula | 1 | ks
+2 stonky stonkového zeleru – nakrájané na plátky | stonkový zeler | zeler_stopkovy | 2 | ks
+3 strúčiky cesnaku – nakrájané na plátky | cesnak | cesnak | 3 | ks
+1 zväzok hladkolistej petržlenovej vňate – listy a stonky zvlášť, nasekané + na ozdobenie | petržlenová vňať | petrzlenova_vnat | 1 | ks
+3 vetvičky tymianu – otrhané lístky | tymian | tymian | 3 | ks
+1,5 l kuracieho vývaru (alebo zeleninového) | kurací vývar | vyvar | 1500 | ml
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+150 ml smotany na šľahanie + navyše na ozdobenie | smotana na šľahanie | smotana_sladka | 150 | ml
+čerstvý chlieb, na podávanie | chlieb | chlieb | 0 |
+[postup]
+Huby očistite, zo šampiňónov, bedlí a iných podobných húb olúpte klobúčiky, pri hríbovitých hubách s tmavými rúrkami zvážte ich odstránenie, aby polievka nebola príliš tmavá.
+Huby nakrájajte na plátky, malé kuriatka nechajte vcelku.
+V hrnci na strednom plameni rozohrejte olej, pridajte cibuľu, stonkový zeler, cesnak, stonky petržlenovej vňate, vetvičky tymianu a huby. Osoľte, prikryte a pomaly duste domäkka.
+Odložte 4 lyžice hubovej zmesi. Zvyšok húb v hrnci zalejte vývarom a priveďte do varu. Stlmte a varte 15 minút.
+Podľa potreby dosoľte, okoreňte a rozmixujte dohladka. Vmiešajte smotanu, priveďte späť do varu a ihneď vypnite.
+Polievku podávajte v miskách, ozdobenú lístkami petržlenovej vňate a odloženými hubami. Ozdobte smotanou a doplňte opečenými plátkami chleba, na ktoré môžete navŕšiť časť odložených húb.
+
+=== knedlickova_kuracia_polievka
+nazov: Kuracia polievka s knedličkami
+pod: vyvary
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/knedlickova-kureci-polevka | Apetit | Redakcia Apetit (Apetit 2006/1) | 5.0 | 5
+jazyk: cs
+[suroviny]
+4 kuracie stehná s kožou a kosťami | kuracie stehná | kuracie_stehna | 4 | ks
+1 mrkva | mrkva | mrkva | 1 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+hrsť čerstvého kôpru | kôpor | kopor | 1 | hrst
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+## Na knedličky
+2 vajcia | vajcia | vajce | 2 | ks
+2 polievkové lyžice rastlinného oleja | olej | olej | 2 | lyzica
+2 polievkové lyžice perlivej vody | voda | voda | 2 | lyzica
+50 g strúhanky alebo hrsť drvených macesov | strúhanka | struhanka | 50 | g
+1/2 čajovej lyžičky soli | soľ | sol | 0.5 | lyzicka
+[postup]
+Kuracie stehná zalejte vo veľkom hrnci asi jeden a pol litrom studenej vody, pridajte mrkvu, cibuľu, soľ a priveďte do varu. Potom plameň stiahnite, aby sa budúci vývar len mierne prevaroval (môžete ho pripraviť aj deň vopred, rovnako ako knedličky). Priebežne odstraňujte bielu penu z povrchu.
+Po štyridsiatich minútach vyberte kuracie stehná, odstráňte kožu a mäso olúpte na vlákna; dobre to ide pomocou vidličky. Kosti vráťte do hrnca a pomaly varte ešte hodinu a pol. Na záver polievku preceďte a podľa potreby dosoľte a okoreňte.
+[Na knedličky] Vajcia, vodu a olej spolu premiešajte, pridajte strúhanku, osoľte a prepracujte. Zabaľte do fólie a uložte zhruba na pol hodiny do chladu; zmes potom pôjde lepšie tvarovať. Poprášte si ruky trochou strúhanky a vytvorte asi dvanásť knedličiek. Zhruba päť minút ich povarte.
+Do horúceho vývaru vložte mäso, povarené knedličky a ešte krátko prehrejte. Ozdobte kôprom a podávajte.
+
+=== kyselica_s_hubami
+nazov: Kyselica s hubami
+pod: zeleninove
+vytazok: 8 osôb | porcie: 8 | scale: free
+stranka: cas=< 50 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kyselica-s-houbami | Apetit | Redakcia Apetit (Apetit 2014/10) | 3.6 | 55
+jazyk: cs
+[suroviny]
+500 g veľkej červenej fazule | červená fazuľa | fazula_biela | 500 | g
+150 g sušených húb (v sezóne možno použiť aj čerstvé) | sušené huby | huby_susene | 150 | g
+100 g masla | maslo | maslo | 100 | g
+200 g cibule, nadrobno | cibuľa | cibula | 200 | g
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks
+1 čajová lyžička rasce | rasca | rasca | 1 | lyzicka
+2 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 2 | lyzica
+1 l slepačieho vývaru | slepačí vývar | vyvar | 1000 | ml
+750 g kyslej kapusty, nakrájanej | kyslá kapusta | kapusta | 750 | g
+500 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 500 | ml
+soľ a čerstvo mleté korenie | soľ | sol | 0 |
+[postup]
+Deň vopred namočte fazuľu, aby napučala. Aspoň hodinu pred varením namočte aj sušené huby.
+Fazuľu uvarte v novej vode domäkka. Na masle speňte cibuľu spolu s korením, potom prisypte múku a nechajte zľahka speniť. Zalejte vodou z húb, ak máte sušené, a vývarom. Priveďte do varu.
+Do polievky vložte kapustu (vodu nevylievajte, použijete ju na dochutenie namiesto octu), uvarenú fazuľu a namočené huby. Dôkladne prevarte pol hodiny, dochuťte soľou a korením a vodou z kapusty, zalejte smotanou, počkajte na prvú bublinku a môžete podávať.
+TIP: Dalibor Křivánek z mäsiarstva Naše maso o svojom obľúbenom jedle z rodného kraja prezrádza: „Kyselica je poriadne hutná polievka, ktorá najlepšie chutí s cmarovým chlebom. U nás doma sa jedla vždy na Vianoce, ale dať si ju môžete aj na jeseň s čerstvo nazbieranými hubami.“
+
+=== vyprostovacia_kapustnica
+nazov: Vyprosťovacia kapustová polievka (zelňačka)
+pod: masove
+vytazok: 6 osôb | porcie: 6 | scale: free
+stranka: cas=< 75 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/vyprostovaci-zelnacka | Apetit | Redakcia Apetit (Apetit 2010/1) | 3.8 | 107
+jazyk: cs
+[suroviny]
+2 polievkové lyžice masti (možno nahradiť slnečnicovým olejom) | bravčová masť | mast | 2 | lyzica
+100 g údeného bôčika (možno nahradiť anglickou slaninou) | údený bôčik | udene | 100 | g
+2 cibule – nakrájané nadrobno | cibuľa | cibula | 2 | ks
+2 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 2 | lyzica
+2 čajové lyžičky mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzicka
+500 g kyslej kapusty – prepláchnutej, nakrájanej | kyslá kapusta | kapusta | 500 | g
+5 guľôčok celého korenia | celé čierne korenie | korenie_cele | 5 | ks
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks
+1 štipka sušeného mletého chilli | chilli | chilli | 1 | stipka
+soľ | soľ | sol | 0 |
+2 zemiaky – olúpané, nakrájané na kocky | zemiaky | zemiaky | 2 | ks
+200 g kyslej smotany | kyslá smotana | kysla_smotana | 200 | g
+150 g debrecínskej klobásy, nakrájanej na plátky (možno nahradiť inou pikantnou klobásou) | klobása | klobasa | 150 | g
+[postup]
+Bôčik (alebo slaninu) nakrájajte na kocky a asi 5 minút ho v hrnci na tuku opekajte dozlatista.
+Pridajte cibuľu a miešajte ďalších 5 minút.
+Poprášte múkou a dobre ju rozmiešajte. Po minúte prisypte papriku a krátko ju orestujte.
+Všetko zalejte 1,5 litrom vody, pridajte kapustu, korenie, soľ a chilli a za občasného miešania odo dna varte domäkka 20–30 minút.
+Medzitým v inom hrnci uvarte domäkka zemiaky a sceďte ich.
+Zemiaky vhoďte do kapustovej polievky tesne pred dokončením. Pridajte aj 150 g kyslej smotany, nakrájanú klobásu a všetko prehrejte, prípadne dosoľte. Podávajte ozdobené zvyšnou kyslou smotanou.
+TIP: Zemiaky do zelňačky sa pripravujú zvlášť, pretože v kyslom prostredí zostávajú aj po dlhšom varení tvrdé. Dajú sa samostatne podávať aj roztlačené na opečenej cibuľke. Každý si ich naloží do taniera sám.
+
+=== polska_horska_kapustnica
+nazov: Poľská horská kapustová polievka
+pod: masove
+vytazok: 6-8 osôb | porcie: 6 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/polska-horska-zelnacka | Apetit | Redakcia Apetit (Apetit 2023/10) | 5.0 | 3
+jazyk: cs
+[suroviny]
+600 g surových bravčových rebier | bravčové rebrá | bravcove_s_kostou | 600 | g
+1 zarovnaná čajová lyžička celého korenia | celé čierne korenie | korenie_cele | 1 | lyzicka
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+3 guľôčky nového korenia | nové korenie | nove_korenie | 3 | ks
+400 g údených bravčových rebier, nasekaných | údené bravčové rebrá | udene | 400 | g
+200 g farmárskej slaniny, na kocky | slanina | slanina | 200 | g
+1 hrsť sušených lesných hríbovitých húb, možno použiť čerstvé, nakrájané (možno vynechať) | sušené huby | huby_susene | 1 | hrst
+600 g zemiakov na kocky | zemiaky | zemiaky | 600 | g
+1 čajová lyžička celej rasce | rasca | rasca | 1 | lyzicka
+500 g kyslej kapusty, vytlačenej a nakrájanej (šťavu z kapusty uschovajte) | kyslá kapusta | kapusta | 500 | g
+3 strúčiky cesnaku, rozdrvené | cesnak | cesnak | 3 | ks
+1 polievková lyžica majoránu (drveného) + čerstvé vetvičky na ozdobenie | majorán | majoran | 1 | lyzica
+[postup]
+Surové rebierka nasekajte na kusy, vložte ich do veľkého hrnca s objemom 4 litre a zalejte ich vodou, aby boli ponorené (cca 2,5 litra). Pridajte do vody celé čierne korenie, bobkové listy, nové korenie a priveďte do varu. Zoberte z hladiny penu, potom stlmte oheň, prikryte a pomaly varte asi 45–50 minút alebo kým mäso nezmäkne. Môžete aj prvú vodu (bez korenia) po prejdení varom zliať, mäso zaliať čerstvou vodou a dať znova variť s korením.
+Pridajte do hrnca údené rebierka a slaninu. Varte do zmäknutia rebierok, asi 20 minút. Potom obe mäsá oberte z kostí a vráťte do hrnca. Vložte do polievky huby, zemiaky, rascu a varte do zmäknutia zemiakov. Pridajte kapustu, cesnak a varte do zmäknutia kapusty. Asi v polovici varenia vsypte majorán.
+Ochutnajte, ak je to potrebné, polievku dosoľte, ale najskôr bude dosť slaná. Podľa chuti môžete pridať šťavu z kapusty. Posypte čerstvým majoránom.
+TIP: Zemiaky môžete uvariť aj zvlášť a dať ich do polievky prehriať, vodu z nich však uschovajte, môže sa hodiť na zriedenie polievky.

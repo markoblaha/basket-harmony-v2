@@ -379,6 +379,20 @@ Object.assign(FOODS, {
   tekvicove_semienka: f("Tekvicové semienka", "pantry", [559, 30.2, 10.7, 1.4, 49, 8.7, 6, 0.02], { lyz: 9, pack: { g: 100 }, al: [] }), // fdc 170556
   provensalske_bylinky: f("Provensálske bylinky", "pantry", [265, 9, 64, 4, 5, 2, 38, 0.06], { lyz: 3, lyzk: 1, pack: { g: 20 }, al: [] }), // zmes sušených byliniek, ako oregano
   kari_korenie: f("Karí korenie", "pantry", [325, 14.3, 55.8, 2.8, 14, 2.2, 53.2, 0.13], { lyz: 6, lyzk: 2, pack: { g: 30 }, al: [] }), // fdc 170924
+  /* Polievky – dávka 4 (USDA FoodData Central, SR Legacy; výrobky podľa obalu, check). */
+  rybia_omacka: f("Rybia omáčka", "pantry", [35, 5.1, 3.6, 3.6, 0, 0, 0, 18.4], { lyz: 18, lyzk: 6, dens: 1.2, pack: { ml: 200 }, al: ["ryby"], check: true }), // fdc 174531
+  galangal: f("Galangal", "produce", [80, 1.8, 17.8, 1.7, 0.8, 0.2, 2, 0.03], { g: 30, al: [] }), // ako zázvor
+  citronova_trava: f("Citrónová tráva", "produce", [99, 1.8, 25.3, 0, 0.5, 0.1, 0, 0.01], { g: 20, pack: { ks: 3 }, al: [] }), // fdc 168573
+  kafirove_listy: f("Kafírové listy", "produce", null, { g: 0.5, pack: { g: 10 }, al: [] }),
+  ryzove_rezance: f("Ryžové rezance", "pantry", [364, 6, 80, 0, 0.6, 0.2, 1.6, 0.4], { pack: { g: 200 }, al: [], check: true }), // fdc 168923
+  perila: f("Perila (vietnamská mäta)", "produce", null, { pack: { ks: 1 }, al: [] }),
+  klicky_mungo: f("Klíčky mungo", "produce", [30, 3, 5.9, 4.1, 0.2, 0, 1.8, 0.01], { pack: { g: 200 }, al: [] }), // fdc 168587
+  zitny_kvas: f("Žitný kvások", "pantry", [100, 3, 20, 0, 0.5, 0.1, 3, 0.5], { pack: { g: 500 }, al: ["lepok"], check: true }), // podľa obalu
+  pastrnak: f("Paštrnák", "produce", [75, 1.2, 18, 4.8, 0.3, 0.1, 4.9, 0.02], { g: 150, loose: true, al: [] }), // fdc 170417
+  talianske_bylinky: f("Talianske bylinky sušené", "pantry", [265, 9, 64, 4, 5, 2, 38, 0.06], { lyz: 3, lyzk: 1, pack: { g: 20 }, al: [] }), // zmes, ako oregano
+  masove_gulky: f("Mäsové guľky hotové", "meat_fish", [250, 15, 8, 1, 18, 7, 0.5, 1.5], { pack: { g: 500 }, al: ["lepok", "vajcia"], check: true }), // podľa obalu
+  polnicek: f("Polníček", "produce", [21, 2, 3.6, 0, 0.4, 0, 0, 0.01], { pack: { g: 100 }, al: [] }), // fdc 168429
+  libecek: f("Libeček", "produce", null, { pack: { ks: 1 }, al: ["zeler"] }), // príbuzný zeleru
 } satisfies Record<string, Food>);
 
 /** Čo býva doma vždy (v „Čo máš doma?“ je predvolene označené). */

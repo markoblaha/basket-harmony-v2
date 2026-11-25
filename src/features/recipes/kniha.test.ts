@@ -221,6 +221,12 @@ describe("množstvá priamo v postupe", () => {
     const out = stepAmounts([{ text: "Na repkovom oleji orestujeme cesnak. Pridáme repu a zalejeme vodou." }], s as never, amountOf);
     expect(out.map(show)).toEqual(["Na repkovom oleji (2 lyžice) orestujeme cesnak (1,5 hlávky). Pridáme repu (500 g) a zalejeme vodou (2 000 ml)."]);
   });
+  it("„chilli papričkou“ nie je červená paprika; „1 hrsť“ je hrsť", () => {
+    const s = [ing("paprika_cervena", 2, "ks", "červená paprika", "2 červené papriky"), ing("chilli_paprika", 0, "", "štipľavá paprička", "chilli paprička, nasekaná"),
+      ing("huby_susene", 1, "hrst", "sušené huby", "1 hrsť sušených húb")];
+    const out = stepAmounts([{ text: "Pridajte papriky a huby. Podávajte s nasekanou chilli papričkou." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Pridajte papriky (2 ks) a huby (1 hrsť). Podávajte s nasekanou chilli papričkou."]);
+  });
   it("maslo za slovom „vymazanej formy“, vajcia po žĺtku, „všetky ingrediencie“", () => {
     const s = [ing("maslo", 30, "g", "maslo", "30 g masla", "Na potretie"), ing("vajce", 2, "ks", "vajcia", "2 vajcia", "Cesto"), ing("cukor_mly", 40, "g", "práškový cukor", "40 g práškového cukru", "Krém")];
     const out = stepAmounts([

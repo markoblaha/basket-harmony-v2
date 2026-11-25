@@ -1,0 +1,149 @@
+=== polievka_zurek
+nazov: Polievka žurek
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/polevka-zurek | Apetit | Redakcia Apetit (Apetit 2020/3) | 3.7 | 89
+jazyk: cs
+[suroviny]
+150 g údeného mäsa – údený bok bez kosti, nakrájaný na kocky | údený bok | udene | 150 | g
+1 cibuľa – väčšia, nakrájaná najemno | cibuľa | cibula | 1 | ks
+2 l zeleninového vývaru | zeleninový vývar | vyvar | 2000 | ml
+300 g klobásy – šunkovej, vcelku | klobása | klobasa | 300 | g
+5 zemiakov – olúpaných, nakrájaných na kocky | zemiaky | zemiaky | 5 | ks
+1 mrkva – nakrájaná na kolieska | mrkva | mrkva | 1 | ks
+250 g žitného kvásku (pozri odkaz v postupe) | žitný kvások | zitny_kvas | 250 | g
+2 strúčiky cesnaku – rozdrvené | cesnak | cesnak | 2 | ks
+1 polievková lyžica majoránu (drveného) | majorán | majoran | 1 | lyzica
+5 polievkových lyžíc smotany na šľahanie | smotana na šľahanie | smotana_sladka | 5 | lyzica
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+## Na servírovanie
+vajcia – uvarené natvrdo, nakrájané na osminy | vajcia | vajce | 0 |
+pažítka nakrájaná najemno | pažítka | pazitka | 0 |
+[postup]
+V hrnci najprv opečte nakrájaný údený bok. Hneď ako pustí tuk, pridajte cibuľu a opekajte dozlatista.
+Pridajte vývar, klobásy a varte na miernom ohni asi 20 minút. Prisypte zemiaky s mrkvou a varte, kým nie je zelenina mäkká.
+Vlejte kvások, pridajte podrvený cesnak a majorán a pár minút povarte.
+Odstavte z ohňa a vlejte smotanu, podľa chuti osoľte a okoreňte.
+[Na servírovanie] Klobásu vyberte, nakrájajte a vráťte do polievky. Tú rozdeľte do tanierov, ozdobte vajcami a pažítkou.
+TIP: Použiť možno aj kvas, ktorý predávajú na krkonošské kyselo. Bobkový list a nové korenie v tom prípade pridajte pri opekaní boku k cibuli.
+
+=== madarska_rybacia_polievka
+nazov: Maďarská rybacia polievka (halászlé)
+pod: masove
+vytazok: 6–8 osôb | porcie: 6 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/madarska-rybi-polevka | Apetit | Redakcia Apetit (Apetit 2014/12) | 3.8 | 34
+jazyk: cs
+[suroviny]
+kapor – hlavy, chvosty a odrezky z kapra (alebo aj iných rýb, ak máte) | kapor | kapor | 0 |
+1 cibuľa, nakrájaná nadrobno | cibuľa | cibula | 1 | ks
+1,5 polievkovej lyžice mletej sladkej papriky, pálivej alebo sladkej, podľa chuti | mletá paprika | paprika_mleta | 1.5 | lyzica
+2 červené papriky, zbavené semienok, na pásiky | červená paprika | paprika_cervena | 2 | ks
+2 paradajky, veľké, mäsité – sparené, olúpané a nakrájané na kocky | paradajky | paradajky | 2 | ks
+2 mrkvy, vcelku | mrkva | mrkva | 2 | ks
+1/2 zeleru, vcelku | zeler | zeler | 0.5 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+1 zväzok hladkolistej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+800 g rýb – väčšie kusy filet zo sladkovodných rýb (stačí len kapor, ale zmes viacerých druhov je lepšia) | filety zo sladkovodných rýb | kapor | 800 | g
+cibuľa, jemné kolieska | cibuľa | cibula | 0 |
+chilli paprička, nasekaná, na podávanie | štipľavá paprička | chilli_paprika | 0 |
+kyslá smotana na podávanie | kyslá smotana | kysla_smotana | 0 |
+[postup]
+Na dno vyššieho hrnca vložte hlavy, chvosty a odrezky z kapra. Na ne nasypte cibuľu, mletú papriku, nakrájané papriky a paradajky a vrstvu osoľte a okoreňte. Na túto vrstvu dajte koreňovú zeleninu a časť petržlenovej vňate (niečo nechajte na ozdobenie), zalejte vodou, aby bolo všetko úplne ponorené, a priveďte do varu.
+Varte 45 minút (ak je to potrebné, dolievajte vodu), potom vložte kúsky filet a varte ešte 15 minút – nemiešajte, aby sa ryby nerozpadli.
+Potom vývar opatrne, aby ste neporušili kusy rýb, sceďte do nahriatej misy. Z cedníka vyberte kusy filet a (ak chcete) kúsky paprík a paradajok, rozdeľte ich na taniere a zalejte vývarom. Polievku ozdobte petržlenovou vňaťou a na stôl dajte misky s jemnými kolieskami surovej cibule (ktorú si do halászlé pridávajú maďarskí rybári), nasekanou chilli papričkou pre milovníkov ostrých chutí a kyslou smotanou na zjemnenie.
+
+=== norska_rybacia_polievka
+nazov: Nórska rybacia polievka
+pod: masove
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/norska-rybi-polevka | Apetit | Redakcia Apetit (Apetit 2009/1) | 4.6 | 22
+jazyk: cs
+[suroviny]
+2 lososie kostry (dostať v supermarketoch pri pulte s chladenými rybami) | lososie kostry | losos | 2 | ks
+2 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 2 | lyzica
+3 polievkové lyžice paradajkovej passaty – pyré | pasírované paradajky | pasirovane | 3 | lyzica
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+300 g lososích filet | losos | losos | 300 | g
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g
+250 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 250 | ml
+150 g lúpaných kreviet | krevety | krevety | 150 | g
+1 polievková lyžica nasekanej bazalky | bazalka | bazalka | 1 | lyzica
+[postup]
+Rybie kostry dajte do hrnca spolu s 3/4 litra vody a varte pomaly 30 minút.
+Vmiešajte múku rozmiešanú v troche studenej vody a ešte 10 minút prevárajte.
+Vývar preceďte, pridajte doň paradajkové pyré, osoľte, okoreňte a priveďte opäť do varu.
+Rybie mäso nakrájajte na kocky, vložte do polievky, pridajte hrášok a prilejte smotanu.
+Stlmte a nechajte 5 minút pomaly ťahať. Vsypte krevety a bazalku a už len prehrejte.
+
+=== polievka_pho_bo
+nazov: Vietnamská polievka pho bo
+pod: masove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/vietnamska-polevka-pho-bo | Apetit | Redakcia Apetit (Apetit 2012/3) | 4.5 | 296
+jazyk: cs
+[suroviny]
+3 hovädzie morkové kosti | hovädzie morkové kosti | hovadzie_kosti | 3 | ks
+500 g hovädzieho chvosta | hovädzí chvost | hovadzie_kosti | 500 | g
+80 g zázvoru (čerstvého) | zázvor | zazvor | 80 | g
+1 svitok škorice | škorica | skorica | 1 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+5 hviezdičiek badiánu | badián | badian | 5 | ks
+3 tobolky kardamónu | kardamón | kardamon | 3 | ks
+2 polievkové lyžice soli | soľ | sol | 2 | lyzica
+rybia omáčka – na dochutenie (možno vynechať) | rybia omáčka | rybia_omacka | 0 |
+500 g kližky | hovädzia kližka | hovadzie | 500 | g
+## Do polievky
+500 g hovädzieho mäsa (falošná sviečková, stehno alebo pliecko) | hovädzie mäso | hovadzie | 500 | g
+4 porcie ryžových rezancov | ryžové rezance | ryzove_rezance | 4 | ks
+1 zväzok čerstvého koriandra | koriander | koriander | 1 | ks
+4 jarné cibuľky | jarná cibuľka | cibulka_jarna | 4 | ks
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+1 zväzok perily (vietnamská mäta) | perila | perila | 1 | ks
+1 balenie výhonkov mungo | klíčky mungo | klicky_mungo | 1 | pack
+3 chilli papričky | štipľavá paprička | chilli_paprika | 3 | ks
+1 citrón | citrón | citron | 1 | ks
+[postup]
+Kosti vložte do hrnca, zalejte studenou vodou a priveďte do varu. Vodu zlejte a kosti dôkladne umyte. Zaistíte tým, že vývar bude číry.
+Kosti vráťte do hrnca, pridajte chvost a zalejte čistou vodou. Priveďte do varu. Ak sa vytvorí väčšie množstvo tmavej peny, vodu znova zlejte a mäso aj kosti opláchnite. V opačnom prípade stiahnite plameň a priebežne zbierajte svetlú penu z hladiny.
+Zázvor pozdĺžne rozpoľte a naklepte paličkou. Nasucho ho opečte na panvici spolu so škoricou, badiánom, kardamónom a rozpolenou cibuľou. Riaďte sa zafarbením cibule, ktorá by na reze mala byť tmavohnedá (pozri obrázok vyššie).
+Hneď ako z vývaru zoberiete penu, pridajte opečenú cibuľu, zázvor a korenie, soľ a kližku. Stiahnite plameň a vývar pomaly ťahajte 2–3 hodiny.
+Vyberte uvarenú kližku a vývar ťahajte ďalšie 2–3 hodiny. Ak sa voda príliš odparuje, podľa potreby ju doplňte. Hotový vývar dochuťte soľou alebo rybou omáčkou.
+[Do polievky] Všetky suroviny na servírovanie si pripravte tesne predtým, ako budete polievku podávať.
+[Do polievky] Najskôr dajte na hodinu namočiť ryžové rezance do studenej vody.
+[Do polievky] Medzitým prepláchnite v mise s vodou bylinky. Perila sa je aj so stonkou, len odlomte drevnatejšiu časť.
+[Do polievky] Varenú kližku alebo surovú falošnú sviečkovú (stehno alebo pliecko) nakrájajte na čo najtenšie plátky.
+[Do polievky] Na tanier si pripravte klíčky mungo, koriander a perilu. Na ďalší tanier dajte mesiačiky citróna a nakrájanú chilli papričku.
+[Do polievky] Namočené rezance krátko uvarte v horúcej vode, sceďte a rozdeľte do misiek. Rezance v miske ešte napučia.
+[Do polievky] Mäso rozložte na rezance. Pridajte nasekaný koriander, jarnú cibuľku aj nakrájanú červenú cibuľu. Zalejte vriacim vývarom a ihneď podávajte. Vývar lejte po stranách misky, nie do jej stredu, bylinky tak nezvädnú.
+
+=== polievka_tom_kha_kai
+nazov: Polievka tom kha kai
+pod: masove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/polevka-tom-kha-kai | Apetit | Redakcia Apetit (Apetit 2014/2) | 4.3 | 33
+jazyk: cs
+[suroviny]
+100 g kuracích pŕs | kuracie prsia | kuracie_prsia | 100 | g
+3 cm galangalu | galangal | galangal | 1 | ks
+1 červená chilli paprička | štipľavá paprička | chilli_paprika | 1 | ks
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+1 citrónová tráva | citrónová tráva | citronova_trava | 1 | ks
+200 ml kuracieho vývaru | kurací vývar | vyvar | 200 | ml
+3 listy kafírovej limetky | kafírové listy | kafirove_listy | 3 | ks
+200 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 200 | ml
+3 čajové lyžičky trstinového cukru | trstinový cukor | cukor | 3 | lyzicka
+1/2 čajovej lyžičky palmového cukru | palmový cukor | cukor | 0.5 | lyzicka
+2 polievkové lyžice rybej omáčky | rybia omáčka | rybia_omacka | 2 | lyzica
+limetková šťava z jednej limetky | limetka | limetka | 1 | ks
+[postup]
+Kuracie mäso nakrájajte na tenšie rezančeky, galangal na zhruba 10 plátkov. Chilli papričku pozdĺžne rozrežte a zbavte semienok. Koriander nasekajte nahrubo.
+Citrónovú trávu položte na dosku, chyťte za slabší koniec a naklepte po celej dĺžke rukoväťou noža. Potom ju nakrájajte na väčšie kusy.
+Vývar priveďte do varu, vhoďte galangal, citrónovú trávu, kafírové listy, chilli papričku a mäso. Varte zhruba 4 minúty a vmiešajte kokosové mlieko, cukor a rybiu omáčku a ešte 5 minút povarte. Dochuťte limetkovou šťavou a koriandrom.
