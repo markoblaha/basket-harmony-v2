@@ -34,6 +34,8 @@ Ak nie, povedz to otvorene s dôvodom a navrhni lepšiu cestu. Rovnako priznaj s
 
 ## Kniha receptov
 
+**Nová kategória alebo dávka receptov = presne podľa `tools/kniha/POSTUP.md`** (pravidlá, nástroje, kontroly, cieľové počty).
+
 - Recept sa preberá z textu, ktorý je **na stránke naozaj vidieť** (v prehliadači `document.body.innerText`), nie zo
   skrytých dát (JSON-LD, HTML pre vyhľadávače) – tie sa môžu líšiť (tekvicové rezy: v dátach „lžíce“, na stránke „lžička“).
   Skryté dáta slúžia len na rýchle nájdenie surovín; pri rozdiele platí viditeľný text.
