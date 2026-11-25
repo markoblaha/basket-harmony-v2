@@ -1153,6 +1153,10 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     pod ním vykukol zoznam), nie zoznam v okne. Počas písania sa preto `touchmove` na dokumente zastaví všade okrem
     zoznamu v okne (zvisle, keď sa nezmestí) a radu bublín (vodorovne); zoznam sa pri dotyku odsunie o 1 px od kraja,
     aby ťah na konci neprešiel na plochu. Test: ťah po hlavičke zastavený, v zozname nie; potiahnutie doku nadol zavrie.
+    **Tretia správa (26. 11.): „zoznam je pevný, posúva sa niečo na pozadí“** – iPhone dotyk do zoznamu v okne nepustí.
+    Počas písania preto zoznam posúva appka sama: podľa polohy prsta na obrazovke (nie podľa prvku pod prstom), s dobehom
+    po pustení; prehliadač počas písania neposúva nič (výnimka: vodorovný rad bublín). Potiahnutie riadku ±1 a potiahnutie
+    doku nadol fungujú ďalej (test). Na iPhone overí majiteľ.
     **Kroky presne po odsekoch stránky (26. 11.):** 25 receptov malo kroky inak rozdelené (napr. baklava 5 → 2, Žerbó rezy
     8 → 4, karamelové veterníky 14 → 9) – vety sa zarovnali na odseky stránky podľa slov (CZ→SK) a čísel, text aj tipy
     ostali slovo po slove rovnaké (overené), zachované časovače, nadpisy častí a `src`. Laskonky: „krok“ so zoznamom

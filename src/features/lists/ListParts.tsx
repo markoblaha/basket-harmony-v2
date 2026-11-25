@@ -581,41 +581,77 @@ export function Composer({
       r.style.overflow = prev;
     };
   }, [typing]);
-  // iPhone s otvorenou klávesnicou posúva prstom celú viditeľnú plochu (okno ujde hore, pod ním vykúka zoznam) namiesto
-  // zoznamu v okne. Počas písania sa preto ťah prstom pustí len do zoznamu v okne (zvisle) a do radu bublín (vodorovne);
-  // inde sa zastaví. Zoznam sa pri dotyku odsunie o 1 px od kraja, aby ťah na jeho konci neprešiel na celú plochu.
+  // iPhone s otvorenou klávesnicou nepustí ťah prstom do zoznamu v okne: posúva celú viditeľnú plochu alebo stránku pod
+  // oknom. Počas písania preto appka posúva zoznam sama – podľa polohy prsta na obrazovke (nie podľa prvku, ktorý telefón
+  // dotyku pridelí), s dobehom po pustení. Prehliadač pri tom neposúva nič; výnimka je vodorovný rad bublín.
   useEffect(() => {
     if (!typing) return;
-    let sx = 0;
-    let sy = 0;
+    type G = { x: number; y: number; top: number; ly: number; lt: number; v: number; mode: "x" | "y" | null; inBody: boolean };
+    let g: G | null = null;
+    let raf = 0;
     const body = () => root.current?.querySelector<HTMLElement>(".aw-body") ?? null;
+    const inside = (el: Element, x: number, y: number) => {
+      const r = el.getBoundingClientRect();
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    };
     const onStart = (e: TouchEvent) => {
+      cancelAnimationFrame(raf);
       const p = e.touches[0];
-      if (!p) return;
-      sx = p.clientX;
-      sy = p.clientY;
+      if (!p || e.touches.length > 1) {
+        g = null;
+        return;
+      }
       const b = body();
-      if (!b || !b.contains(e.target as Node)) return;
-      const max = b.scrollHeight - b.clientHeight;
-      if (max <= 1) return;
-      if (b.scrollTop <= 0) b.scrollTop = 1;
-      else if (b.scrollTop >= max) b.scrollTop = max - 1;
+      g = { x: p.clientX, y: p.clientY, top: b?.scrollTop ?? 0, ly: p.clientY, lt: performance.now(), v: 0, mode: null, inBody: !!b && inside(b, p.clientX, p.clientY) };
     };
     const onMove = (e: TouchEvent) => {
       const p = e.touches[0];
-      if (!p || e.touches.length > 1) return;
-      const t = e.target as Element;
-      const b = body();
-      if (b && b.contains(t) && b.scrollHeight - b.clientHeight > 1) return;
-      const horiz = Math.abs(p.clientX - sx) > Math.abs(p.clientY - sy);
-      if (horiz && (t.closest?.(".bb-row") || (b && b.contains(t)))) return;
+      if (!g || !p) {
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      const dx = p.clientX - g.x;
+      const dy = p.clientY - g.y;
+      if (!g.mode && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) g.mode = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (g.mode === "x" && (e.target as Element).closest?.(".bb-row")) return; // bubliny sa posúvajú do strán samy
       if (e.cancelable) e.preventDefault();
+      if (g.mode !== "y" || !g.inBody) return;
+      const b = body();
+      if (!b) return;
+      b.scrollTop = g.top - dy;
+      const now = performance.now();
+      if (now > g.lt) g.v = (p.clientY - g.ly) / (now - g.lt);
+      g.ly = p.clientY;
+      g.lt = now;
+    };
+    const onEnd = () => {
+      const s = g;
+      g = null;
+      if (!s || s.mode !== "y" || !s.inBody || performance.now() - s.lt > 80) return;
+      const b = body();
+      let v = s.v;
+      if (!b || Math.abs(v) < 0.05) return;
+      let last = performance.now();
+      const step = (now: number) => {
+        const dt = Math.min(32, now - last);
+        last = now;
+        const before = b.scrollTop;
+        b.scrollTop -= v * dt;
+        v *= Math.pow(0.95, dt / 16);
+        if (Math.abs(v) > 0.02 && b.scrollTop !== before) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
     };
     document.addEventListener("touchstart", onStart, { passive: true });
     document.addEventListener("touchmove", onMove, { passive: false });
+    document.addEventListener("touchend", onEnd);
+    document.addEventListener("touchcancel", onEnd);
     return () => {
+      cancelAnimationFrame(raf);
       document.removeEventListener("touchstart", onStart);
       document.removeEventListener("touchmove", onMove);
+      document.removeEventListener("touchend", onEnd);
+      document.removeEventListener("touchcancel", onEnd);
     };
   }, [typing]);
 

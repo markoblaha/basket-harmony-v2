@@ -164,7 +164,7 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     expect(await page.locator(".dock.addwin").count(), "okno sa zavrelo");
     expect(await focused(), "pole stratilo kurzor");
   });
-  await step("ťah prstom mimo zoznamu neposúva stránku (iPhone), v zozname áno", async () => {
+  await step("ťah prstom mimo zoznamu nič neposúva, ťah v zozname posunie zoznam", async () => {
     await page.evaluate(() => {
       window.__tm = [];
       window.addEventListener("touchmove", (e) => window.__tm.push(e.defaultPrevented), { passive: true });
@@ -183,11 +183,30 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     await page.waitForTimeout(400);
     const head = await drag(".aw-head .aw-ti");
     expect(head.length && head.every(Boolean), `ťah po hlavičke nebol zastavený: ${JSON.stringify(head)}`);
-    const list = await drag(".aw-body .row");
-    expect(list.length && !list.some(Boolean), `ťah v zozname bol zastavený: ${JSON.stringify(list)}`);
+    // zoznam posúva appka sama (iPhone dotyk do zoznamu nepustí) – prehliadač nesmie posúvať nič iné
+    await page.locator(".aw-body").evaluate((e) => (e.scrollTop = 0));
+    await drag(".aw-body .row");
+    const top = await page.locator(".aw-body").evaluate((e) => e.scrollTop);
+    expect(top > 20, `ťah v zozname zoznam neposunul (scrollTop ${top})`);
     expect(await page.locator(".dock.addwin").count(), "okno sa zavrelo");
     await page.setViewportSize({ width: 375, height: 812 });
     await page.waitForTimeout(300);
+  });
+  await step("potiahnutie riadku doprava v okne pridá 1 ks", async () => {
+    const sum = async () => (await dbItems(listId)).filter((r) => r.status === "OPEN").reduce((s, r) => s + Number(r.quantity), 0);
+    const before = await sum();
+    await page.locator(".aw-body").evaluate((e) => (e.scrollTop = 0));
+    const b = await page.locator(".aw-body .swfg").first().boundingBox();
+    const x = Math.round(b.x + 60), y = Math.round(b.y + b.height / 2);
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 10; i++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + i * 10, y }] }); await page.waitForTimeout(16); }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForTimeout(2000);
+    const after = await sum();
+    expect(after === before + 1, `počet ${before} → ${after}`);
+    expect(await page.locator(".dock.addwin").count(), "okno sa zavrelo");
+    return `${before} → ${after}`;
   });
   await step("potiahnutie doku nadol okno zavrie", async () => {
     const b = await page.locator(".bb-dock .field").boundingBox();
