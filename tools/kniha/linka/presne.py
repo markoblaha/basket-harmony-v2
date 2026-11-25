@@ -137,7 +137,7 @@ def check(r, st, snap, public):
     # --- kroky a tipy (Apetit, Lidl, Recepty.cz)
     if "oetker" not in host and st["steps"]:
         # Odsek začínajúci veľkými písmenami s dvojbodkou („TIPY PRO DOKONALÝ VÝSLEDEK:“) je rada, nie krok.
-        rada = re.compile(r"^([A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ ]{8,}:|NĚCO NAVÍC|TIP\b|Tip:|Tip [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*:|Tipy\b|RADA\b|POZOR\b|VARIANTA\b|\d+ (jednoduchých |zlatých )?(kroků|krokov|tipů|tipov|rad)\b)")
+        rada = re.compile(r"^([A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ ]{8,}:|NĚCO NAVÍC|TIP\b|Tip:|Tip [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*:|Tipy\b|Profi tip|RADA\b|POZOR\b|VARIANTA\b|\d+ (jednoduchých |zlatých )?(kroků|krokov|tipů|tipov|rad)\b)")
         st = dict(st, steps=[s for s in st["steps"] if not re.match(r"^Zdroj:", s["text"])])
         st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if rada.match(s["text"])],
                   steps=[s for s in st["steps"] if not rada.match(s["text"])])
