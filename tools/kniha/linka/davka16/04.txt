@@ -1,0 +1,124 @@
+=== bravcova_pecena_knedla_kapusta
+nazov: Bravčová pečienka, knedľa a kapusta podľa Václava Friča
+pod: bravcove
+vytazok: 4-6 osôb | porcie: 4 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/vepro-knedlo-zelo-podle-vaclava-frice | Apetit | Václav Frič (Apetit 2010/2) | 4.6 | 144
+jazyk: cs
+[suroviny]
+1,2 kg krkovičky | krkovička | krkovicka | 1200 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+2 čajové lyžičky čerstvo drvenej rasce | rasca | rasca | 2 | lyzicka
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+2 cibule, nadrobno | cibuľa | cibula | 2 | ks
+100 g bravčovej masti | bravčová masť | mast | 100 | g
+1 polievková lyžica hladkej pšeničnej múky na zahustenie | hladká múka | muka | 1 | lyzica
+## Na kapustu
+500 g kyslej kapusty | kyslá kapusta | kapusta | 500 | g
+2 polievkové lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+100 g slaniny | slanina | slanina | 100 | g
+2 cibule, nadrobno | cibuľa | cibula | 2 | ks
+drvená rasca | rasca | rasca | 0 |
+4 polievkové lyžice kryštálového cukru | kryštálový cukor | cukor | 4 | lyzica
+10 ml octu alebo podľa chuti | ocot | ocot | 10 | ml
+soľ podľa chuti | soľ | sol | 0 |
+2 polievkové lyžice hrubej pšeničnej múky na zahustenie | hrubá múka | muka_hruba | 2 | lyzica
+## Na knedle
+1 kg hrubej pšeničnej múky | hrubá múka | muka_hruba | 1000 | g
+10 g soli | soľ | sol | 10 | g
+1 vajce | vajce | vajce | 1 | ks
+20 g čerstvého droždia | droždie | drozdie | 20 | g
+5 g kryštálového cukru | kryštálový cukor | cukor | 5 | g
+500 ml vlažného mlieka | mlieko | mlieko | 500 | ml
+2 rožky na kocky | rožky | rozok | 2 | ks
+masť na potretie | bravčová masť | mast | 0 |
+[postup]
+Predhrejte rúru na 140 °C. Krkovičku osoľte, okoreňte, posypte rascou a zo všetkých strán ju potrite prelisovaným cesnakom. Mäso dajte do pekáča na cibuľu, pridajte masť, podlejte hrnčekom horúcej vody a pečte prikryté do zmäknutia. Trvá to asi 3 hodiny.
+[Na knedle] Pripravte knedle. V mise zmiešajte múku, soľ, vajce, rozdrobené droždie, štipku cukru a vlažné mlieko. Nechajte asi 5 minút stáť.
+[Na knedle] V robote s hákovým nástavcom alebo ručne vymiesite hladké cesto, pridajte nakrájané pečivo a nechajte asi hodinu kysnúť. Potom vytvarujte tri až štyri šišky a opäť nechajte asi 20 minút dokysnúť.
+[Na knedle] Varte v osolenej vriacej vode 18 minút, v polovici varu knedle otočte. Po uvarení ich po celej dĺžke popichajte vidličkou, aby sa nezrazili. Dajte pozor, aby ste sa nepopálili.
+[Na knedle] Dokonalosť dosiahnete, keď hotové knedle ešte zľahka potriete masťou. Budú krásne voňavé a chutné.
+[Na kapustu] Kapustu sceďte a prekrájajte na drobnejšie kúsky. Scedený nálev nevylievajte. Na rozohriatej masti osmažte pokrájanú slaninu, cibuľu a rascu. Vmiešajte kapustu, zalejte ju nálevom a priveďte do varu. Potom pridajte 4 lyžice cukru, ocot a soľ a kapustu duste asi 15 minút.
+[Na kapustu] Po približne 15 minútach dusenia poprášte kapustu hrubou múkou, premiešajte a znova asi 15 minút varte na miernom ohni. Kapusta by mala mať jemne nasladlú chuť, lesklú farbu a primerané množstvo šťavy. Dávajte pozor, aby ste ju nerozvarili.
+Upečené mäso vyberte z pekáča a nechajte ho 15–20 minút odpočinúť. „Počas toho času sa šťava v mäse rovnomerne rozloží. Ihneď po upečení býva viac v strede, a naopak pod kôrkou takmer žiadna,“ vysvetľuje Václav Frič.
+Teplé odpočinuté mäso nakrájajte na plátky s hrúbkou zhruba 1,5 centimetra. Bravčové by malo byť krásne šťavnaté a mäkké, s chrumkavou kôročkou.
+Pekáč, v ktorom ste piekli mäso, postavte na sporák a zohrievajte. Vypečenú šťavu s kúskami cibule nechajte mierne odpariť, potom vsypte múku a trochu ju osmažte. Zalejte asi 200 ml studenej vody a zhruba 20 minút varte.
+Najprv dajte na tanier kapustu – úplne obyčajne, ako ste zvyknutí, podávate predsa českú klasiku. Na porciu stačia 2–3 lyžice.
+Pridajte masťou potreté knedle. Nakrájať ich môžete niťou alebo nožom. Ukladajte ich cez seba.
+Na kapustu posaďte dva plátky mäsa, kôročkou nahor.
+Nakoniec patrí vypečená, silná šťava – tá dodá jedlu správnu chuť. Prelievajte ju cez mäso aj kapustu.
+
+=== stavnata_bravcova_pecena
+nazov: Dokonale šťavnatá bravčová pečienka
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=90 min; narocnost=2
+zdroj: https://www.recepty.cz/recept/dokonale-stavnata-veprova-pecene-168230 | Recepty.cz | Redakce | 4.7 | 468
+jazyk: cs
+[suroviny]
+1,20 kg bravčovej pečienky v celku, bez kosti | bravčová pečienka | bravcove_stehno | 1200 | g
+2 väčšie cibule | cibuľa | cibula | 2 | ks
+2 lyžičky tymianu | tymian | tymian | 2 | lyzicka
+olej | olej | olej | 0 |
+150 ml mäsového vývaru | mäsový vývar | vyvar | 150 | ml
+mleté korenie | mleté čierne korenie | korenie | 0 |
+soľ | soľ | sol | 0 |
+[postup]
+Pečienku nikdy nezbavujte tukového krytia. Naopak ho nožom narežte do mriežky a dávajte pozor, aby ste neprerezali mäso. Potom pečienku osoľte a soľ prstami dôkladne vtrite do mäsa. Osolenú pečienku zviažte kuchynským špagátom – mäso sa bude rovnomernejšie prepekať.
+Rozohrejte panvicu, nalejte do nej olej a mäso zo všetkých strán prudko orestujte. Na otáčanie mäsa použite pinzetu. Do mäsa nikdy nepichajte vidličkou, aby z neho nevytiekla šťava.
+Orestované mäso vyberte z panvice a dajte bokom. Do panvice teraz pridajte nahrubo nakrájanú cibuľu. Prisypte tymian, prilejte vývar a varechou zoškrabte výpek z panvice.
+Do pekáča preložte orestovanú cibuľu, na ňu položte mäso a prelejte výpekom. Mäso pečte odkryté v rúre predhriatej na 120 °C (horný, dolný ohrev) 70 minút (počítajte s tým, že každých 100 g mäsa navyše potrebuje cca 10 minút navyše, a rovnako naopak, ak máte menší kúsok).
+Hotovú bravčovú pečienku nakrájajte ostrým nožom na veľmi tenké plátky a podávajte s opekanými zemiakmi a zeleninou.
+
+=== bravcova_pecena_v_mlieku
+nazov: Krehká bravčová pečienka v mlieku
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/krehka-veprova-pecene-v-mlece | Apetit | Redakcia Apetit (Apetit 2009/10) | 4.2 | 223
+jazyk: cs
+[suroviny]
+600 g pečienky (karé) s kosťou alebo bez, najlepšie so silnejšou vrstvou tuku | bravčové karé | bravcova_kotleta | 600 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+500 ml mlieka | mlieko | mlieko | 500 | ml
+4 vetvičky čerstvého tymianu | tymian | tymian | 4 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 polievková lyžica škrobu maizena | škrob | skrob | 1 | lyzica
+100 ml kyslej smotany | kyslá smotana | kysla_smotana | 100 | ml
+opekané zemiaky na podávanie, dajú sa nahradiť stlačenými | zemiaky | zemiaky | 0 |
+[postup]
+Rúru predhrejte na 140 °C.
+Bravčovú pečienku poriadne osoľte a okoreňte. Rozohrejte na sporáku hlbšiu kameninovú alebo liatinovú nádobu na pečenie, do ktorej sa mäso zmestí akurát.
+Bravčové do nej vložte a opekajte ho dohneda zo všetkých strán. Vďaka prirodzenej vrstve tuku okolo pečienky by nemalo byť potrebné pridávať olej.
+Prilejte mlieko tak, aby bolo mäso takmer ponorené, pridajte tymian aj cesnak a priveďte do varu. Keď sa mlieko zrazí, nevadí.
+Vložte do rúry a neprikryté pečte asi hodinu a pol. Ak sa šťava príliš rýchlo vypeká, prilejte mlieko, občas mäso prelievajte výpekom.
+Mäso vyberte na servírovací tanier. Na sporáku priveďte šťavu, ktorá zostala v pekáči, do varu a zvarte na polovicu.
+Pridajte škrob prešľahaný s kyslou smotanou a miešajte do zhustnutia. Osoľte a okoreňte.
+Mäso krájajte na plátky, prelievajte omáčkou a servírujte s opekanými alebo stlačenými zemiakmi.
+
+=== bravcove_na_horcici_a_smotane
+nazov: Bravčové na horčici a smotane
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/veprove-na-horcici-smetane | Apetit | Redakcia Apetit (Apetit 2005/2) | 4.7 | 36
+jazyk: cs
+[suroviny]
+2 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+700 g bravčovej panenky nakrájanej na tenké plátky | bravčová panenka | bravcova_panenka | 700 | g
+2 veľké cibule, tenko nakrájané | cibuľa | cibula | 2 | ks
+2 strúčiky cesnaku, rozdrveného | cesnak | cesnak | 2 | ks
+200 g šampiňónov alebo iných čerstvých húb, nakrájaných na plátky | šampiňóny | sampinony | 200 | g
+200 ml kyslej smotany | kyslá smotana | kysla_smotana | 200 | ml
+2 polievkové lyžice hrubozrnnej horčice, dá sa nahradiť kremžskou horčicou | hrubozrnná horčica | horcica | 2 | lyzica
+1 hrsť čerstvých bylín, nasekaných | čerstvé bylinky | petrzlenova_vnat | 1 | hrst
+soľ | soľ | sol | 0 |
+korenie | mleté čierne korenie | korenie | 0 |
+1 balenie baby mrkvy alebo ružičkového kelu, ak chcete, aj oboch druhov zeleniny | baby mrkva | mrkva | 1 | pack
+[postup]
+V hrubostennom kastróli alebo vo vysokej panvici rozpáľte olej a prudko na ňom osmažte tenké (nie však vyslovene priesvitné) plátky bravčovej panenky.
+Vsypte najprv kúsky cibule, potom rozdrvený cesnak a nakoniec plátky húb; osoľte a okoreňte. Za občasného premiešania zmes opekajte ešte tri až štyri minúty. Strážte si čas, aby ste nevypiekli šťavu.
+Vmiešajte smotanu a horčicu, vsypte bylinky a opäť premiešajte. Hneď ako smotana získa tekutejšiu konzistenciu, stiahnite jedlo z ohňa.
+Podávajte s ryžou a zeleninou. Ideálnu chuťovú kombináciu vytvorí baby karotka – môžete ju buď dietne uvariť v pare, alebo v mikrovlnnej rúre, alebo (pre labužníkov) krátko osmažiť na masle. Lahodný je aj ružičkový kel orestovaný na masle; pokojne ho podávajte spolu s baby karotkou.

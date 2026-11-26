@@ -1,0 +1,122 @@
+=== pomaly_pecene_jahnacie_stehno_na_cesnaku
+nazov: Pomaly pečené jahňacie stehno na cesnaku s kašou
+pod: jahnacie_zverina
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pomalu-pecena-jehneci-kyta-na-cesneku-s-kasi | Apetit | Redakcia Apetit (Apetit 2014/4) | 4.2 | 123
+jazyk: cs
+[suroviny]
+1,7 kg jahňacieho stehna s kosťou | jahňacie stehno | jahnacie | 1700 | g
+2 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 polievková lyžica morskej soli | soľ | sol | 1 | lyzica
+6 hláv cesnaku, vodorovne rozpolených | cesnak | cesnak | 6 | ks
+1 zväzok rozmarínu | rozmarín | rozmarin | 1 | ks
+## Na kašu
+350 g zemiakov – olúpaných, na kocky | zemiaky | zemiaky | 350 | g
+350 g paštrnáku – olúpaného, na kocky | paštrnák | pastrnak | 350 | g
+350 g zeleru – olúpaného, na kocky | zeler | zeler | 350 | g
+50 g masla | maslo | maslo | 50 | g
+200 ml horúceho mlieka | mlieko | mlieko | 200 | ml
+50 g strúhaného parmezánu | parmezán | parmezan | 50 | g
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+Rúru predhrejte na 180 °C.
+Očistené stehno potrite olejom, poriadne osoľte a soľ vmasírujte do mäsa.
+Dajte mäso do pekáča, obložte cesnakom a rozmarínom a podlejte 250 ml vody.
+Pečte prikryté alobalom 1 hodinu.
+Vyberte z rúry, podlejte ďalšími 250 ml vody, opäť prikryte a pečte ďalšiu hodinu.
+Potom zložte alobal a pečte ešte 30 minút, kým nebude mäso takmer odpadávať od kosti. Nakrájajte.
+[Na kašu] Medzitým si pripravte kašu. Uvarte zemiaky, paštrnák a zeler v osolenej vode domäkka; trvá to asi 20 minút.
+[Na kašu] Sceďte, vráťte do hrnca a roztlačte s maslom a mliekom na kašu.
+[Na kašu] Nakoniec vmiešajte strúhaný parmezán a osoľte a okoreňte.
+Podávajte s plátkami stehna a s pečeným cesnakom.
+
+=== jahnacie_na_tymiane
+nazov: Jahňacie na tymiane
+pod: jahnacie_zverina
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/jehneci-na-tymianu | Apetit | Věra Strnadová (Apetit 2012/4) | 4.3 | 49
+jazyk: cs
+[suroviny]
+800 g jahňacieho stehna – vykosteného | jahňacie stehno | jahnacie | 800 | g
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+4 vetvičky čerstvého tymianu, alebo 1 lyžička sušeného | tymian | tymian | 4 | ks
+2 veľké mrkvy | mrkva | mrkva | 2 | ks
+2 veľké cibule | cibuľa | cibula | 2 | ks
+3 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+2 polievkové lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+200 ml bieleho vína | biele víno | vino_biele | 200 | ml
+250 ml mäsového vývaru | mäsový vývar | vyvar | 250 | ml
+morská soľ | soľ | sol | 0 |
+[postup]
+Z jahňacieho odstráňte prebytočný tuk a mäso nakrájajte na väčšie kocky. Osoľte ho a obaľte v štyroch rozdrvených strúčikoch cesnaku a vo väčšine tymianu. Zeleninu očistite a nakrájajte na veľké kusy.
+Rozohrejte rúru na 180 °C. Na hlbšej panvici, ktorá sa hodí do rúry, rozpáľte 2 lyžice oleja a mäso na ňom zo všetkých strán rýchlo osmažte, aby sa zatiahlo. Potom ho z panvice vyberte, prilejte zvyšok oleja a opečte na ňom mrkvu s cibuľou.
+Pridajte tymian, zvyšné celé strúčiky cesnaku a pretlak. Prilejte víno a nechajte ho na strednom plameni odpariť. Potom vlejte vývar, osoľte, priveďte do varu, vráťte do panvice opečené mäso a prikryte pokrievkou. Dajte do rúry piecť asi na hodinu a pol. Keď je mäso krásne mäkké, môžete zvyšnú tekutinu spolu so zeleninou prepasírovať cez sitko, získate tak výbornú omáčku.
+Podávajte s polentou premiešanou so strúhaným parmezánom alebo s bylinkovou ryžou a s polníčkom.
+
+=== pomaly_pecene_srnacie_stehno
+nazov: Pomaly pečené srnčie stehno
+pod: jahnacie_zverina
+vytazok: 7 porcií | porcie: 7 | scale: free
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pomalu-pecena-srnci-kyta | Apetit | Redakcia Apetit (Apetit 2009/9) | 4.4 | 160
+jazyk: cs
+[suroviny]
+2 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+3 polievkové lyžice masla + trochu na zjemnenie | maslo | maslo | 3 | lyzica
+2 mrkvy – nahrubo nastrúhané | mrkva | mrkva | 2 | ks
+140 g petržlenu – nahrubo nastrúhaného | petržlen | petrzlen | 140 | g
+100 g zeleru – nahrubo nastrúhaného | zeler | zeler | 100 | g
+2 cibule – nahrubo nakrájané | cibuľa | cibula | 2 | ks
+2 strúčiky cesnaku – nakrájané na plátky | cesnak | cesnak | 2 | ks
+5 polievkových lyžíc hladkej pšeničnej múky – ochutenej soľou a korením | hladká múka | muka | 5 | lyzica
+1 kg srnčieho mäsa – stehno, vykostené, nakrájané na kocky | srnčie stehno | jelenie | 1000 | g
+2 polievkové lyžice ríbezľového džemu | ríbezľový džem | dzem | 2 | lyzica
+450,0 ml suchého červeného vína | červené víno | vino_cervene | 450 | ml
+450,0 ml hovädzieho vývaru | hovädzí vývar | vyvar | 450 | ml
+2 vetvičky tymianu | tymian | tymian | 2 | ks
+1 bobkový list | bobkový list | bobkovy_list | 1 | ks
+soľ | soľ | sol | 0 |
+korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+Rúru predhrejte na 180 °C. Rozohrejte veľký hrniec s ťažkým dnom (najlepšie liatinový), dajte doň väčšinu olivového oleja a masla a osmažte mrkvu, petržlen, cesnak, cibuľu aj zeler.
+Po zhruba 4–5 minútach prihoďte cesnak a miešajte ďalšiu minútu.
+Hladkú múku vsypte do väčšieho vrecka, vložte doň stehno a pretraste, aby sa zo všetkých strán obalilo.
+Zeleninu v hrnci zhrňte k jednej strane a na voľné miesto dajte zvyšok oleja aj masla, plameň zvýšte na maximum a osmažte zo všetkých strán mäso, tak aby sa zatiahlo a všetka vôňa a šťava zostali vnútri. Potom mäso aj zeleninu vyberte.
+Do hrnca pridajte ríbezľovú marmeládu, červené víno a priveďte do varu, prilejte vývar a vhoďte tymian, bobkový list, premiešajte a do hrnca vráťte mäso aj zeleninu. Priveďte do varu.
+Prikryté preložte do rúry a pečte minimálne hodinu a pol. Po vytiahnutí z rúry dochuťte soľou, korením a zjemnite maslom. Podávajte s bagetou.
+
+=== svieckova_zo_zveriny
+nazov: Sviečková zo zveriny
+pod: jahnacie_zverina
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/svickova-ze-zveriny | Apetit | Redakcia Apetit (Apetit 2008/2) | 4.0 | 48
+jazyk: cs
+[suroviny]
+1,2 kg srnčieho mäsa na pečenie, dá sa nahradiť dančím | srnčie mäso | jelenie | 1200 | g
+olej na smaženie | olej | olej | 0 |
+150 g anglickej slaniny | anglická slanina | slanina | 150 | g
+1 väčšia cibuľa | cibuľa | cibula | 1 | ks
+1 polievková lyžica kryštálového cukru (podľa chuti) | kryštálový cukor | cukor | 1 | lyzica
+1 polievková lyžica octu (podľa chuti) | ocot | ocot | 1 | lyzica
+1 veľká mrkva | mrkva | mrkva | 1 | ks
+1 paštrnák, dá sa nahradiť veľkým petržlenom + 1/4 zeleru | paštrnák | pastrnak | 1 | ks
+brusnicový kompót do omáčky + na podávanie | brusnicový kompót | brusnice | 0 |
+nové korenie na dochutenie | nové korenie | nove_korenie | 0 |
+celé korenie na dochutenie | celé čierne korenie | korenie_cele | 0 |
+tymian na dochutenie | tymian | tymian | 0 |
+soľ na dochutenie | soľ | sol | 0 |
+korenie na dochutenie | mleté čierne korenie | korenie | 0 |
+múka na zahustenie omáčky | múka | muka | 0 |
+200 ml sladkej alebo kyslej smotany | smotana | smotana_sladka | 200 | ml
+žemľové knedle na podávanie | knedľa | knedla | 0 |
+citrón na podávanie | citrón | citron | 0 |
+[postup]
+Rúru predhrejte na 180 °C, teplovzdušnú na 160 °C.
+Mäso nechajte v celku a zo všetkých strán ho osmažte na oleji vo veľkom kastróli. Vyberte, vsypte pokrájanú slaninu a cibuľu a asi 5 minút opekajte, aby zozlatli. Poprášte lyžicou cukru a nechajte chvíľu karamelizovať, pokvapkajte octom a nechajte odpariť.
+Vsypte pokrájanú alebo nahrubo nastrúhanú zeleninu, lyžicu brusníc a premiešajte. Vložte späť mäso, pridajte korenie, zľahka osoľte a prikryté vložte do rúry. Pečte asi hodinu; občas skontrolujte, či netreba podliať.
+Keď je mäso mäkké, vyberte ho.
+Šťavu nechajte na sporáku odpariť, poprášte troškou hladkej múky, zasmažte, zalejte smotanou a krátko povarte. Vyberte bobkový list aj celé korenie a omáčku rozmixujte alebo prepasírujte dohladka. Ochutnajte a prípadne dolaďte.
+Pečené srnčie mäso nakrájajte na plátky a podávajte preliate sviečkovou omáčkou, s knedľou, brusnicami a citrónom.

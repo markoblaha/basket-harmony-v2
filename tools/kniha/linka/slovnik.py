@@ -104,3 +104,6 @@ EQ += [("zebr","rebi"),("rajcat","paradaj")]
 EQ += [("vyjm","vyber"),("snadn","lahk"),("derov","dierov"),("pokraj","nakraj"),("rajc","paradaj"),("okurk","uhork"),("cern","cier"),("nate","vnat"),("alespon","aspon")]
 STOP |= {"ich"}
 STOP |= {"balenie", "baleni"}  # „1 bal“ / „1 balení“ / „1 balenie“ – jednotka
+EQ += [("vaz","hmotnost"),("utren","roztlac"),("skroj","mesiac"),("zavaren","kompot"),("houskov","zemlov"),("jehnec","jahnac"),("palic","hlav"),("horizontaln","vodorovn"),
+       ("spek","slanin"),("naklad","steriliz"),("podeln","pozdlz"),("libov","chud"),("prorost","preraste"),("okurk","uhoriek"),("drobno","nadrobno"),("nov","nov")]
+EQ += [("svazan","zviazan"),("stouchan","stlacen"),("tence","tenko"),("kapustic","ruzick"),("kapustic","kel"),("obou","oboch"),("kren","chren"),("zapras","popras")]

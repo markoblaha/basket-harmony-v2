@@ -1,0 +1,113 @@
+=== madarsky_perkelt
+nazov: Maďarský perkelt
+pod: hovadzie
+vytazok: 6 osôb | porcie: 6 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/madarsky-perkelt | Apetit | Redakcia Apetit (Apetit 2010/10) | 4.5 | 119
+jazyk: cs
+[suroviny]
+4 polievkové lyžice masti | masť | mast | 4 | lyzica
+750 g cibule nakrájanej nadrobno | cibuľa | cibula | 750 | g
+2 polievkové lyžice mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+1 kg hovädzieho mäsa – plece alebo zadné hovädzie, nakrájané na kocky | hovädzie mäso | hovadzie | 1000 | g
+2 zelené tenkostenné papriky | zelená paprika | paprika | 2 | ks
+4 paradajky | paradajky | paradajky | 4 | ks
+1 sušená chilli paprička | sušená chilli paprička | chilli | 1 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+hovädzí vývar podľa potreby | hovädzí vývar | vyvar | 0 |
+chlieb ako príloha, alebo halušky či tarhoňa | chlieb | chlieb | 0 |
+čerstvá chilli paprička, na ozdobenie | chilli paprička | chilli_paprika | 0 |
+[postup]
+V hrnci rozpustite masť. Na masti opekajte cibuľu pomaly za stáleho miešania asi 10 minút doružova. Mala by veľmi zmäknúť, ale nie pripáliť sa.
+Cibuľu zasypte mletou paprikou a zamiešajte. Ihneď pridajte na kocky nakrájané mäso, osoľte, okoreňte, premiešajte a zosilnite oheň.
+Nakrájajte papriky a paradajky na kúsky. Sušenú chilli papričku rozdrobte alebo nasekajte. Keď mäso zosvetlie a zatiahne sa, vsypte papriku, paradajky a chilli papričku a priveďte do varu. Opäť stlmte a duste prikryté pokrievkou vo vlastnej šťave domäkka, trvá to najmenej 2 hodiny.
+Počas varenia podlievajte vývarom, ale len toľko, aby bolo mäso takmer ponorené, ale neplávalo. Maďarský perkelt sa nezahusťuje, takže pri dokončovaní zrieďte tekutinu, ako chcete (perkelt by mal byť hustý), a podľa chuti dosoľte a okoreňte.
+Podávajte v miske s chlebom, v Maďarsku sa niekedy je so špeciálnymi cestovinami zvanými tarhoňa.
+TIP: Na prípravu domácej tarhone prešľahajte 3 vajcia, osoľte a postupne pridávajte zhruba 500 g múky, až vznikne tuhé cesto, ktoré sa dá strúhať. Nastrúhajte nahrubo na plech a nechajte preschnúť v mierne vyhriatej rúre; nevadí, keď zružovie. Potom v hrnci na tuku speňte cibuľu, pridajte tarhoňu a po 3 minútach miešania zalejte vriacou vodou. Osoľte, prikryte a na miernom plameni duste domäkka.
+TIP: Na guláš a perkelt je tradične najlepšie hovädzie predné mäso (plece, kližka), pretože po uvarení zostane krásne mäkké a šťavnaté. Len sa musí zbaviť šliach a blán. Ak vás to obťažuje, kúpte hovädzie zadné – je však trochu suchšie. Perkelt môžete urobiť aj ostrejší – záleží na vás.
+
+=== zakladne_hovadzie_ragu
+nazov: Základné hovädzie ragú
+pod: mlete
+vytazok: 12 porcií | porcie: 12 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zakladni-hovezi-ragu | Apetit | Redakcia Apetit (Apetit 2009/1) | 4.5 | 37
+jazyk: cs
+[suroviny]
+2 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+12 plátkov údenej prerastenej slaniny, na rezančeky | údená slanina | slanina | 12 | ks
+3 veľké cibule, nadrobno | cibuľa | cibula | 3 | ks
+4 stonky stonkového zeleru, nadrobno | stonkový zeler | zeler_stopkovy | 4 | ks
+6 strúčikov cesnaku, rozdrveného | cesnak | cesnak | 6 | ks
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+2 kg mletého chudého hovädzieho mäsa | mleté hovädzie mäso | mlete_hovadzie | 2000 | g
+4 polievkové lyžice paradajkovej passaty – pyré | pasírované paradajky | pasirovane | 4 | lyzica
+2 čajové lyžičky zmesi sušených byliniek, talianskych, provensálskych a pod. | sušené bylinky | talianske_bylinky | 2 | lyzicka
+400 ml suchého červeného vína | červené víno | vino_cervene | 400 | ml
+600 ml horúceho hovädzieho vývaru | hovädzí vývar | vyvar | 600 | ml
+2 konzervy konzervovaných krájaných paradajok, 800 g | krájané paradajky | paradajky_kraj | 800 | g
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+Všetky prísady rozdeľte na dve polovice a pripravujte zvlášť v dvoch veľkých panviciach. Je to preto, aby sa mäso opekalo, nie dusilo.
+Na oleji asi 3–4 minúty prudko opekajte slaninu dozlatista.
+Pridajte cibuľu, stonkový zeler, cesnak a bobkový list, stlmte oheň a za občasného miešania opekajte ďalších 5 minút.
+Vyberte zeleninu dierovanou lyžicou a dajte bokom.
+Panvice vráťte na oheň a v každej opekajte kilo mletého mäsa 6–8 minút dohneda. Počas opekania miešajte a drvte varechou mäso, aby sa rozdrobilo.
+Do panvice vráťte zmes slaniny so zeleninou, pridajte bylinky a premiešajte.
+Vmiešajte paradajkové pyré, víno a poduste, aby sa víno zredukovalo na polovicu.
+Potom pridajte horúci hovädzí vývar a do každej panvice vlejte plechovku krájaných paradajok.
+Osoľte, okoreňte a pomaly varte 45 minút do zhustnutia.
+Nechajte vychladnúť a odstráňte bobkový list.
+TIP: Ragú po vychladnutí rozdeľte do troch plastových vrecúšok. Uzavrite a zamrazte až na pol roka. Na rozmrazenie jedno vrecúško vyberte a nechajte povoliť pri izbovej teplote 8 hodín alebo v chladničke 24 hodín. Z každej dávky potom pripravíte jedlo pre 4 osoby.
+
+=== talianske_ossobuco
+nazov: Talianske ossobuco – základný recept
+pod: hovadzie
+vytazok: 12 porcií | porcie: 12 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/italske-ossobuco-zakladni-recept | Apetit | Redakcia Apetit (Apetit 2009/3) | 4.2 | 139
+jazyk: cs
+[suroviny]
+90 ml olivového oleja | olivový olej | olivovy_olej | 90 | ml
+3 červené cibule | červená cibuľa | cervena_cibula | 3 | ks
+6 strúčikov cesnaku – rozpolených | cesnak | cesnak | 6 | ks
+12 plátkov teľacieho ossobuca po 200 g, teľacia kližka s morkovou kosťou (koleno) | teľacia kližka | telecie | 2400 | g
+hladká pšeničná múka na poprášenie | hladká múka | muka | 0 |
+375 ml suchého červeného vína | červené víno | vino_cervene | 375 | ml
+750 ml hovädzieho vývaru | hovädzí vývar | vyvar | 750 | ml
+3 konzervy konzervovaných krájaných paradajok – 3 x 400 g | krájané paradajky | paradajky_kraj | 1200 | g
+7 bobkových listov | bobkové listy | bobkovy_list | 7 | ks
+1 polievková lyžica kryštálového cukru | kryštálový cukor | cukor | 1 | lyzica
+1 čajová lyžička morskej soli | soľ | sol | 1 | lyzicka
+[postup]
+Rúru predhrejte na 180 ºC.
+Cibuľu olúpte a nakrájajte na tenké plátky.
+Olivový olej rozohrejte vo veľkom pekáči. Pridajte cibuľu s cesnakom a opekajte na strednom ohni 8-10 minút dozlatista.
+Vyberte dierovanou lyžicou a dajte bokom.
+Mäso poprášte múkou, prebytok oklepte. Prudko opečte vo zvyšnom oleji 3–4 minúty dohneda.
+Vráťte do pekáča cesnak a cibuľu. Zalejte vínom a 2 minúty povarte.
+Prilejte vývar a krájané paradajky z konzervy. Pridajte bobkové listy, cukor, soľ a premiešajte.
+Prikryte pokrievkou a vložte do rúry. Nechajte dusiť asi 2 hodiny domäkka. Počas dusenia mäso raz obráťte. Podľa potreby podlievajte vodou alebo vývarom.
+TIP: Ossobuco môžete ešte vylepšiť, keď k cibuli s cesnakom pridáte 2 mrkvy a 2 stonky zeleru nakrájané na plátky. Spolu s vývarom potom môžete pridať 3 pásiky citrónovej kôry a štipku tymianu. Jedlo možno podávať ihneď, s chrumkavým bielym pečivom, alebo sa inšpirujte Talianmi – dajte si ho s milánskym rizotom.
+
+=== vyprazane_bravcove_rezne
+nazov: Vyprážané bravčové rezne
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/smazene-veprove-rizky | Apetit | Redakcia Apetit (Apetit 2007/10) | 3.9 | 24
+jazyk: cs
+[suroviny]
+1 kg bravčovej panenky | bravčová panenka | bravcova_panenka | 1000 | g
+200 g hrubej pšeničnej múky | hrubá múka | muka_hruba | 200 | g
+4 vajcia | vajcia | vajce | 4 | ks
+1 čajová lyžička soli | soľ | sol | 1 | lyzicka
+rastlinný olej na vyprážanie | olej | olej | 0 |
+300 g strúhanky | strúhanka | struhanka | 300 | g
+3 polievkové lyžice masti | masť | mast | 3 | lyzica
+citrón na podávanie | citrón | citron | 0 |
+[postup]
+Bravčové panenky nakrájajte na asi centimetrové plátky, trochu našikmo, aby bola plocha väčšia. Položte ich po dvoch na seba a zľahka naklepte, stačia kĺby ruky. Postupne ich obaľujte v hrubej múke – dobre ju pritlačte –, vo vajciach rozšľahaných so soľou a v strúhanke. Vrstvy vajíčka a strúhanky môžete aj zopakovať.
+Rezne pomaly vyprážajte vo vysokej vrstve oleja; pridajte do neho lyžicu masti. Občas môžete nádobu prikryť, aby rezne ľahko „suflovali“ – obal sa nadýchne. Podávajte s citrónom, zemiakmi či kašou.

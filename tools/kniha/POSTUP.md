@@ -19,6 +19,9 @@ história a rozhodnutia majiteľa v `docs/STAV-PROJEKTU.md`.
 - **Fotky len zo stránky receptu** (nie fotobanka, nie ilustračná); ak titulná fotka neukazuje jedlo, zvoliť inú.
 - **Zdroje:** len redakčné / profesionálne recepty – Apetit (redakcia), Víkendové pečení, Kuchyňa Lidla, Dr. Oetker
   CZ/SK, Recepty.cz (autori Redakce, F.O.O.D.), lecker.de. Nie recepty používateľov, nie recepty z hotových zmesí.
+  Iné profesionálne stránky povolené (26. 11.), ak majú redakciu/šéfkuchára, vlastné fotky a úplný postup na stránke.
+  Posúdené: BBC Good Food – áno, ale až s anglickým slovníkom v kontrolách; Rohlík Chef, Dobrú chuť – nie.
+  Apetit: fotka s kreditom fotobanky (Pixabay, Image Professionals, Shutterstock) = recept nebrať.
 - Každá potravina použitá v recepte musí byť v `src/features/recipes/foods.ts` aj s alergénmi (`al`).
 
 ## 2. Postup jednej dávky (20–50 receptov)

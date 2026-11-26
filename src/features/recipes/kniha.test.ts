@@ -173,6 +173,11 @@ describe("množstvá priamo v postupe", () => {
   const ing = (food: string, qty: number, unit: string, label: string, orig: string, group?: string) => ({ food, qty, unit, label, orig, ...(group ? { group } : {}) });
   const amountOf = (x: { orig?: string }) => leadAmount(x.orig ?? "");
   const show = (segs: { text: string; amt?: string; part?: boolean }[]) => segs.map((x) => x.text + (x.amt ? ` (${x.part ? "z " : ""}${x.amt})` : "")).join("");
+  it("krok pred skupinou berie surovinu z hlavného zoznamu („osoľte“ mäso, nie soľ do knedlí); worcester nie je „omáčka“", () => {
+    const s = [ing("sol", 0, "", "soľ", "soľ"), ing("sol", 10, "g", "soľ", "10 g soli", "Na knedle"), ing("worcester", 1, "lyzica", "worcesterová omáčka", "1 polievková lyžica worcesterovej omáčky")];
+    const out = stepAmounts([{ text: "Mäso osoľte. Pridajte worcester." }, { text: "Potierajte pripravenou omáčkou." }, { text: "Zmiešajte múku a soľ.", ingGroup: "Na knedle" }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Mäso osoľte. Pridajte worcester (1 polievková lyžica).", "Potierajte pripravenou omáčkou.", "Zmiešajte múku a soľ (10 g)."]);
+  });
   it("doplní množstvo pri prvej zmienke, nie keď číslo už je v texte", () => {
     const s = [ing("vajce", 2, "ks", "vajcia", "2 vajcia"), ing("muka", 1000, "g", "hladká múka", "1 kg hladkej múky"), ing("sol", 20, "g", "soľ", "20 g soli")];
     const out = stepAmounts([{ text: "Pridajte 1 vajce, múku a soľ." }, { text: "Potrite vajcom a poprášte múkou." }], s as never, amountOf);

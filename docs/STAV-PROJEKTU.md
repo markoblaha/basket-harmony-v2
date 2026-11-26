@@ -1266,6 +1266,24 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     porovnanie 2 635 krokov 549 receptov – 11 zmien, všetky zlepšenie.
     Čevapčiči: stránka Lidla uvádza „4 min“ a „60 porcií“ (500 g mäsa) – chyba zdroja; čas sa neukazuje (ako keď ho stránka
     neuvádza, inak by recept padol medzi rýchle), porcie ostávajú podľa stránky – na rozhodnutie majiteľa.
+    **Mäso – dávka 2 (26. 11., `davka16`, batch 45):** 28 klasík z Apetitu (redakcia, preklad z češtiny) a Recepty.cz
+    (Redakce): hovädzie 10 (koprová omáčka s hovädzím, pravý viedenský rezeň, španielsky vtáčik, boeuf bourguignon,
+    klasická a znojemská pečienka, rostbíf, maďarský perkelt, ossobuco), bravčové 13 (vyprážané rezne, bravčová pečienka
+    s knedľou a kapustou, pečienka v mlieku, na horčici, francúzske ragú, kotlety ×2, rebierka na pive, souvlaki,
+    medailónky s camembertom, plnená panenka), mleté 3 (plnené papriky, švédske guľky, hovädzie ragú), jahňacie a zverina 4.
+    Mäso má 87 receptov. Vyradené: steak s korenistou omáčkou (postup odkazuje na iný recept), karbonátky a pastiersky koláč
+    (fotky z fotobanky Pixabay/Image Professionals), údené s hrachovou kašou (stránka neuvádza porcie), detská paradajková
+    omáčka (bez mäsa). Teľacie mäso = hovädzie, srnčie = jelenie. Nové potraviny: teľacie, pesto, gnocchi.
+    Kontroly: 0 chýb okrem 2 posúdených (rebierka – vynechaná reklama na pivo pod receptom; klasická pečienka – rámček
+    „Pečeně z hrnce“ prevzatý ako tip, kontrola ho nevidí ako súčasť stránky). `overit.py` berie aj rámčeky rád
+    „TIPY & TRIKY“, „PRO DOKONALÝ VÝSLEDEK“, „Tipy redakce“; slovník +25 dvojíc CZ→SK. Množstvá v postupe: krok pred
+    krokmi skupiny berie surovinu z hlavného zoznamu („krkovičku osoľte“ nie je soľ do knedlí), worcester ≠ „pripravená
+    omáčka“, jednotka „hláv“; porovnanie 2 815 krokov 577 receptov – ~35 zmien, všetky ručne prejdené ako zlepšenie
+    (doplnené množstvá, kde sa doteraz pre dve rovnaké potraviny v rôznych skupinách nezobrazilo nič).
+    **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
+    produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
+    (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)
+    vedia len CZ/SK – pred použitím treba doplniť anglický slovník. Klasiky SK/CZ zatiaľ stačia schválené zdroje.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

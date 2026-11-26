@@ -1,0 +1,90 @@
+=== bravcove_medailonky_s_camembertom
+nazov: Bravčové medailónky s camembertom
+pod: bravcove
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/veprove-medailonky-s-camembertem | Apetit | Redakcia Apetit (Apetit 2006/11) | 4.2 | 85
+jazyk: cs
+[suroviny]
+400 g bravčovej panenky | bravčová panenka | bravcova_panenka | 400 | g
+korenie | mleté čierne korenie | korenie | 0 |
+50 g masla | maslo | maslo | 50 | g
+50 ml suchého bieleho vína | biele víno | vino_biele | 50 | ml
+125 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 125 | ml
+sušené bylinky, napr. majorán, tymian, šalvia (podľa chuti) | sušené bylinky | majoran | 0 |
+120 g camembertu na plátky, zbaveného kôrky | camembert | brie | 120 | g
+1 polievková lyžica dijonskej horčice | dijonská horčica | horcica | 1 | lyzica
+soľ | soľ | sol | 0 |
+[postup]
+Mäso nakrájajte na zhruba dvojcentimetrové plátky, zľahka naklepte a okoreňte. Maslo rozohrejte na panvici a medailónky z oboch strán opečte; trvá to celkovo asi päť minút. Vyberte ich na tanier a udržujte v teple.
+Do panvice vlejte víno, priveďte do varu a zoškrabujte pritom výpek. Prilejte smotanu s bylinkami, po chvíli pridajte syr, horčicu aj šťavu, ktorú pustilo opečené mäso. Chvíľu povarte a podľa chuti dosoľte.
+
+=== plnena_bravcova_panenka_so_spenatom
+nazov: Bravčová panenka plnená špenátom a mozzarellou
+pod: bravcove
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/veprova-panenka-plnena-spenatem-mozzarellou | Apetit | František Hlavnička (Apetit 2005/10) | 4.1 | 84
+jazyk: cs
+[suroviny]
+6 bravčových paneniek (každá zhruba s hmotnosťou 150 g) | bravčová panenka | bravcova_panenka | 900 | g
+600 g špenátu (čerstvého) | špenát | spenat | 600 | g
+300 g mozzarelly (nakrájanej na plátky) | mozzarella | mozzarella | 300 | g
+300 g pancetty (dá sa nahradiť anglickou slaninou) | pancetta | slanina | 300 | g
+olivový olej (podľa potreby) | olivový olej | olivovy_olej | 0 |
+soľ (podľa potreby) | soľ | sol | 0 |
+korenie (čerstvo mleté) | mleté čierne korenie | korenie | 0 |
+[postup]
+Mäso rozkrájajte na plátky, jemne naklepte, osoľte a okoreňte. Špenát sparte horúcou vodou a prebytočnú tekutinu zľahka vytlačte.
+Listy položte na panenku spolu s plátkami mozzarelly. Vytvorte z mäsa závitok a ten potom obaľte v pancette, prípadne anglickej slanine.
+Predhrejte rúru na 250 °C, teplovzdušnú na 230 °C. Na panvici rozpáľte olej a prudko na ňom opečte kapsy, z každej strany asi 2 minúty. Potom ich vložte do pekáča a zhruba štvrť hodiny pečte v rúre.
+Pri servírovaní závitok rozrežte a položte ho na tanier rezom nahor.
+
+=== plnene_papriky_s_paradajkovou_omackou
+nazov: Plnené papriky s paradajkovou omáčkou a knedľou
+pod: mlete
+vytazok: 8 paprík | porcie: 8 | scale: free
+stranka: cas=< 90 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/plnene-papriky-s-rajskou-omackou-knedlikem | Apetit | Redakcia Apetit (Apetit 2008/9) | 4.5 | 156
+jazyk: cs
+[suroviny]
+5 plátkov toastového chleba | toastový chlieb | toastovy_chlieb | 5 | ks
+100 ml mlieka (prípadne trochu na zriedenie mäsa) | mlieko | mlieko | 100 | ml
+2 cibule (olúpané, jedna do omáčky, jedna do mäsovej zmesi) | cibuľa | cibula | 2 | ks
+500 g paradajok | paradajky | paradajky | 500 | g
+500 g mletého mäsa (mix hovädzieho a bravčového) | mleté mäso | mlete | 500 | g
+strúhanka (podľa potreby na zahustenie) | strúhanka | struhanka | 0 |
+1 vajce | vajce | vajce | 1 | ks
+8 paprík (najlepšie svetlozelených tenkostenných) | paprika | paprika | 8 | ks
+2 polievkové lyžice slnečnicového oleja | slnečnicový olej | olej | 2 | lyzica
+2 čajové lyžičky mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzicka
+divoké korenie (bobkový list, 5 guľôčok korenia, 5 guľôčok nového korenia) | divoké korenie | nove_korenie | 0 |
+3 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 3 | lyzica
+200 ml kyslej smotany | kyslá smotana | kysla_smotana | 200 | ml
+korenie (čerstvo mleté) | mleté čierne korenie | korenie | 0 |
+morská soľ (podľa potreby) | soľ | sol | 0 |
+žemľové knedle (na podávanie, dajú sa nahradiť ryžou) | knedľa | knedla | 0 |
+[postup]
+### Príprava
+Toastový chlieb nakrájajte na kocky, dajte ho do misy a pokropte mliekom. Nastrúhajte cibuľu na hrubom strúhadle. Na omáčku vopred najemno nakrájajte druhú cibuľu. Z paradajok vykrojte zelené časti pri stopke a pokrájajte ich na kocky.
+### Mäsová zmes
+Do misy k navlhčenému chlebu pridajte mleté mäso, strúhanú cibuľu a rozklepnite vajce. Osoľte a okoreňte podľa chuti.
+Potom dobre premiešajte rukami alebo aj v kuchynskom robote pomocou sekacieho nástavca. Ak je zmes príliš riedka a preteká vám medzi prstami, zahustite ju strúhankou, tuhú zase zriedite mliekom.
+### Papriky
+Z paprík vyrežte stopku a opatrne vyberte semeník aj biele rebrá tak, aby ste neporušili zvyšok papriky. Väčší otvor znamená ľahšie čistenie vnútra, ale zase vnútri horšie drží mleté mäso. Naplňte papriky mäsovou zmesou, hmotu vnútri jemne upchajte tak, aby ste vyplnili dutiny.
+### Základ omáčky
+V hrnci na oleji opekajte cibuľu nakrájanú na kocky asi 4 minúty dosklovita. Poprášte sladkou paprikou, zamiešajte a ihneď zalejte 600 ml vody. Pridajte divoké korenie a priveďte do varu. Do vriaceho základu vložte naplnené papriky.
+### Paradajky
+K paprikám pridajte vopred nakrájané paradajky. Osoľte, prikryte a pomaly duste asi pol hodiny, kým je mäso hotové.
+Papriky opatrne vyberte a dajte bokom. Múku dobre rozmiešajte v kyslej smotane a za stáleho miešania pridajte do omáčky.
+### Dokončenie
+Varte 2 minúty. Potom prepasírujte cez cedník. Ochutnajte, prípadne dosoľte. Omáčka by mala byť redšia, preto ju prípadne zrieďte horúcou vodou.
+Vložte späť papriky a už len krátko prehrejte. Podávajte s knedľou alebo s ryžou.
+TIP: Ochutenie mäsa: Kto nerád ochutnáva surovú mäsovú zmes, môže si kúsok opiecť na panvici a až podľa toho upraviť množstvo soli a korenia. Milovníci intenzívnych chutí môžu zmes dochutiť 1⁄2 kocky hovädzieho bujónu rozpustenou v troške horúcej vody, rovnako možno ochutiť aj omáčku.
+TIP: Zvyšná zmes: Ak už máte papriky minuté a zostala vám mäsová zmes, vytvorte z nej gule veľkosti pingpongových loptičiek a pripravujte spolu s plnenými paprikami – budú sa vám hodiť, keď si niekto bude chcieť pridať. Alebo zo zmesi vytvorte guľky, zamrazte ich a použite napríklad do špagiet.
+TIP: Divočina: Divoké korenie môžete zaviazať do plátienka alebo dať do uzatvárateľného sitka na čaj, potom ho ľahko vyberiete. Potom nemusíte omáčku pasírovať a bude mať autentický charakter s malými kúskami paradajok a cibule.
+TIP: Cedník: Cedník určený na pasírovanie by mal mať také oká, akú požadujete omáčku. S hustým cedníkom bude omáčka veľmi hladká. Cedník s väčšími okami len pomôže odstrániť paradajkové šupky, divoké korenie a prípadné múčne hrčky, pričom omáčka si zachová zaujímavejšiu štruktúru.
+TIP: Paradajková: Pre omáčku viac pripomínajúcu paradajkovú možno vynechať sladkú papriku a kyslú smotanu. Spolu s paradajkami pridajte 2 lyžice paradajkového pretlaku a po prepasírovaní prípadne dotiahnite chuť štipkou cukru a pár kvapkami octu.
+TIP: Ostré: Ak nepripravujete papriky pre deti, okoreňte omáčku mletým chilli alebo obľúbenou chilli pastou. Omáčka dostane ten správny šmrnc.
+TIP: Ryža: Mäsovú zmes možno nastaviť ryžou, podľa vzoru balkánskej kuchyne. Vynechajte toastový chlieb, ale namiesto neho pridajte 100–300 gramov varenej ryže (podľa vlastného uváženia, ako veľmi chcete mať mäso „zriedené“). Ak nemáte varenú ryžu, môžete do mäsa pridať 3 lyžice nevarenej prepláchnutej ryže, len potom do omáčky prilejte viac vody, pretože ju ryža nasaje.
+TIP: Plechovka: Čerstvé paradajky sa dajú nahradiť konzervovanými krájanými paradajkami z plechovky. Stačí jedna s hmotnosťou 400 gramov.

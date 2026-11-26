@@ -1,0 +1,123 @@
+=== francuzske_bravcove_ragu
+nazov: Francúzske bravčové ragú
+pod: bravcove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/francouzske-veprove-ragu | Apetit | Redakcia Apetit podľa Cornelie Trischberger (Apetit 2012/3) | 4.5 | 22
+jazyk: cs
+[suroviny]
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 cm čerstvého zázvoru | zázvor | zazvor | 1 | ks
+100 g šalotky | šalotka | salotka | 100 | g
+250 g bravčovej panenky | bravčová panenka | bravcova_panenka | 250 | g
+1 polievková lyžica oleja | olej | olej | 1 | lyzica
+120 ml zeleninového vývaru | zeleninový vývar | vyvar | 120 | ml
+1 čajová lyžička sušeného tymianu | tymian | tymian | 1 | lyzicka
+1 bobkový list | bobkový list | bobkovy_list | 1 | ks
+1 štipka mletých klinčekov | mleté klinčeky | klincek | 1 | stipka
+2 štipky čerstvo nastrúhaného muškátového orieška | muškátový oriešok | muskat | 2 | stipka
+2 polievkové lyžice smotany na šľahanie | smotana na šľahanie | smotana_sladka | 2 | lyzica
+soľ | soľ | sol | 0 |
+kajenské korenie | kajenské korenie | chilli | 0 |
+1 čajová lyžička citrónovej šťavy podľa chuti | citrónová šťava | citron | 1 | lyzicka
+[postup]
+Olúpte a najemno nasekajte cesnak a zázvor. Šalotky olúpte a pozdĺžne rozkrojte na štvrtiny. Mäso osušte kuchynským papierom a očistite ho od blán.
+Potom ho nakrájajte na plátky a z nich nakrájajte tenké rezančeky.
+Na panvici s nepriľnavým povrchom zohrejte olej. Asi 3 minúty na ňom opekajte cibuľu, potom vsypte zázvor a mäso. Opekajte ho na strednom plameni zo všetkých strán, aby zhnedlo a zatiahlo sa.
+Prilejte zeleninový vývar, prihoďte tymian, bobkový list, mleté klinčeky a muškátový oriešok a zhruba 4–5 minút povarte.
+Vmiešajte smotanu a dochuťte ragú soľou, kajenským korením a podľa chuti citrónovou šťavou. Povarte ďalšie 2–3 minúty a podávajte.
+TIP: Vhodné prílohy: K ragú sa hodí zemiaková kaša s cesnakom alebo s horčicou a chilli.
+TIP: Cesnakovú pripravíte z 3 veľkých múčnatých zemiakov, domäkka uvarených, 4 lyžíc zeleninového vývaru, 80 g smotany, 2 prelisovaných strúčikov cesnaku, soli, korenia a štipky muškátového orieška.
+TIP: Zemiakovú kašu s horčicou roztlačte z 3 veľkých múčnatých zemiakov, uvarených domäkka, 3 lyžíc olivového oleja, 2 lyžíc dijonskej horčice, 1 rozdrobenej sušenej feferónky a soli.
+
+=== marinovane_bravcove_kotlety
+nazov: Marinované bravčové kotlety
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/marinovane-veprove-kotlety | Apetit | Redakcia Apetit (Apetit 2004/5) | 4.5 | 36
+jazyk: cs
+[suroviny]
+1 polievková lyžica čerstvého alebo sušeného tymianu | tymian | tymian | 1 | lyzica
+1 strúčik cesnaku, roztlačený alebo prelisovaný | cesnak | cesnak | 1 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+1 citrón – kôra aj šťava | citrón | citron | 1 | ks
+2 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+4 kotlety bez kosti | bravčové kotlety | bravcova_kotleta | 4 | ks
+4 polievkové lyžice pesta | pesto | pesto | 4 | lyzica
+[postup]
+Tymian, cesnak, soľ, korenie, citrónovú šťavu, kôru a lyžicu oleja starostlivo zmiešajte. Zmesou potrite kotlety a nechajte ich v marináde najmenej hodinu odležať.
+V hrubostennej panvici rozohrejte zvyšok oleja a mäso opečte z oboch strán dozlatista. Ak sú plátky vyššie, podlejte ich troškou vody a prikryté asi štvrť hodiny poduste.
+Na každú kotletu dajte lyžicu pesta. Podávajte s ryžou alebo so stlačenými zemiakmi.
+
+=== kotlety_s_horcicovou_omackou
+nazov: Kotlety s horčicovou omáčkou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kotlety-s-horcicnou-omackou | Apetit | Redakcia Apetit (Apetit 2013/7) | 4.6 | 27
+jazyk: cs
+[suroviny]
+4 plátky kotlety bez kosti s hmotnosťou cca 600 - 800 g | bravčové kotlety | bravcova_kotleta | 600 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+3 polievkové lyžice oleja | olej | olej | 3 | lyzica
+2 cibule, dajú sa nahradiť 4 šalotkami, na kolieska | cibuľa | cibula | 2 | ks
+75 ml bieleho vína | biele víno | vino_biele | 75 | ml
+1 polievková lyžica hrubozrnnej horčice | hrubozrnná horčica | horcica | 1 | lyzica
+150 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 150 | ml
+zelená fazuľka na podávanie | zelená fazuľka | fazulka | 0 |
+zemiakové gnocchi na podávanie | zemiakové gnocchi | gnocchi | 0 |
+[postup]
+Kotlety cez mikroténové vrecko krátko a rázne naklepte, aby sa trochu stenčili. Osoľte ich a okoreňte.
+Na panvici rozohrejte lyžicu oleja a opečte na ňom kotlety dozlatista, trvá to asi 5 minút z každej strany. Mäso zabaľte do alobalu a odložte bokom.
+Potom do panvice prilejte zvyšný olej a pomaly na strednom plameni opekajte cibuľu do svetlo zlatej farby.
+Podlejte ju vínom a pritom zo dna panvice varechou zoškrabte pripečeniny.
+Vmiešajte horčicu a smotanu, primiešajte šťavu, ktorú pustilo mäso, podľa potreby dosoľte a už len prehrejte.
+Mäso podávajte preliate omáčkou. Ako príloha sa hodí blanšírovaná zelená fazuľka; ak máte veľký hlad, uvarte si k tomu ešte zemiakové noky.
+
+=== bravcove_rebierka_glazovane_pivom
+nazov: Bravčové rebierka glazované pivom
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/veprova-zebirka-glazovana-pivem | Apetit | Redakcia Apetit (Apetit 2012/11) | 4.4 | 28
+jazyk: cs
+[suroviny]
+2 kg bravčových rebier | bravčové rebrá | bravcove_rebierka | 2000 | g
+1/2 čajovej lyžičky soli | soľ | sol | 0.5 | lyzicka
+1/2 čajovej lyžičky mletého korenia + na dochutenie | mleté čierne korenie | korenie | 0.5 | lyzicka
+700 ml tmavého piva stout – Guinness, Harrach Primátor | tmavé pivo | pivo | 700 | ml
+1 cibuľa na plátky | cibuľa | cibula | 1 | ks
+90 g hnedého cukru | hnedý cukor | cukor | 90 | g
+60 g hustého paradajkového pretlaku, napr. Heinz Tomato Paste | paradajkový pretlak | pretlak | 60 | g
+3 polievkové lyžice nakladaného chrenu | chren | chren | 3 | lyzica
+2 polievkové lyžice dijonskej horčice | dijonská horčica | horcica | 2 | lyzica
+1 polievková lyžica worcesterovej omáčky | worcesterová omáčka | worcester | 1 | lyzica
+chlieb | chlieb | chlieb | 0 |
+[postup]
+Vmasírujte do rebierok soľ a korenie. Dajte ich do pekáča mäsitou stranou nadol, prilejte pivo, pridajte cibuľu a cesnak, prikryte a pri 160 °C pečte 1 a 1/2 hodiny domäkka. Preložte rebrá na tanier. Z pekáča zoberte tuk. Šťavu sceďte a uchovajte.
+Vlejte 375 ml šťavy do kastróla, zašľahajte do nej cukor, paradajkový pretlak, chren, horčicu a worcester. Na strednom plameni priveďte do varu a za častého miešania varte zhruba 15 minút, kým sa nezvarí na 250 ml.
+Rebierka dajte na gril a za častého potierania pripravenou omáčkou grilujte 12–15 minút, kým sa na povrchu nevytvorí glazúra. Podávajte s čerstvým chlebom.
+
+=== bravcove_souvlaki
+nazov: Bravčové souvlaki
+pod: bravcove
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/veprove-souvlaki | Apetit | Marie Holobrádková (Apetit 2013/9) | 4.1 | 27
+jazyk: cs
+[suroviny]
+700 g bravčového mäsa – krkovička bez kosti | krkovička | krkovicka | 700 | g
+2 strúčiky cesnaku, rozdrvené | cesnak | cesnak | 2 | ks
+2 čajové lyžičky morskej soli | soľ | sol | 2 | lyzicka
+4 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+1 citrón – nastrúhaná kôra a šťava | citrón | citron | 1 | ks
+1 polievková lyžica nasekaného kôpru | kôpor | kopor | 1 | lyzica
+pita (arabský chlieb) na podávanie | pita | chlieb | 0 |
+[postup]
+Mäso nakrájajte na väčšie kocky. Cesnak a soľ rozdrvte v mažiari (alebo použite mixér), aby vznikla cesnaková pasta. Prešľahajte olej, citrónovú šťavu, kôru, kôpor a rozmixovaný cesnak. Pridajte mäso a marinádu doň zľahka vmasírujte. Prikryte a nechajte aspoň 2 hodiny marinovať v chladničke, najlepšie však cez noc. Ak sa chystáte použiť drevené špajle, namočte ich tiež vopred do vody.
+Mäso vyberte z chladničky 30 minút predtým, ako ho začnete opekať. Napichajte ho na špajle alebo ihly a rozpáľte gril alebo grilovaciu panvicu na najvyšší stupeň. Špízy opekajte 2–3 minúty z každej strany a pritom ich potierajte zvyšnou marinádou. Potom zľahka na panvici opečte chlieb pita. Špízy podávajte s gréckym šalátom a tzatziki s chlebom pita.
+TIP: Namiesto bravčovej krkovičky môžete použiť aj jahňací krk alebo stehno.
+TIP: Grécky šalát: Nakrájajte 4 veľké paradajky, 1 uhorku, olúpanú, a 1/2 červenej cibule na menšie kúsky. Na kúsky nakrájajte aj syr feta (cca 85 g). Všetko vložte do misy, pridajte 16 olív kalamata, 1 lyžičku sušeného oregana a 4 lyžice gréckeho olivového oleja. Zľahka premiešajte a podávajte s chlebom pita.

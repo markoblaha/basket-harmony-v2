@@ -1,0 +1,137 @@
+=== boeuf_bourguignon
+nazov: Boeuf bourguignon podľa Julie Child
+pod: hovadzie
+vytazok: 6 osôb | porcie: 6 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/boeuf-bourguignon-podle-julie-child | Apetit | Redakcia Apetit podľa Julie Child (Apetit 2010/7) | 4.6 | 173
+jazyk: cs
+[suroviny]
+170 g špeku nakrájaného na pásiky (alebo slaniny) | špek | slanina | 170 | g
+1 polievková lyžica slnečnicového oleja | slnečnicový olej | olej | 1 | lyzica
+1,5 kg hovädzieho mäsa nakrájaného na kocky 5 x 5 cm | hovädzie mäso | hovadzie | 1500 | g
+1 mrkva nakrájaná na kolieska | mrkva | mrkva | 1 | ks
+1 cibuľa nakrájaná na pásiky | cibuľa | cibula | 1 | ks
+2 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 2 | lyzica
+1 čajová lyžička soli | soľ | sol | 1 | lyzicka
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+750 ml plného mladého červeného vína ako Châteauneuf-du-Pape, Chianti (viac pozri Niečo navyše) | červené víno | vino_cervene | 750 | ml
+500 ml hovädzieho vývaru až 600 ml, silného | hovädzí vývar | vyvar | 500 | ml
+1 polievková lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica
+2 strúčiky cesnaku, rozdrveného | cesnak | cesnak | 2 | ks
+1 čajová lyžička tymianu | tymian | tymian | 1 | lyzicka
+1 bobkový list | bobkový list | bobkovy_list | 1 | ks
+## Na cibuľky
+750 g šalotky | šalotka | salotka | 750 | g
+30 g masla | maslo | maslo | 30 | g
+1 polievková lyžica oleja | olej | olej | 1 | lyzica
+200 ml hovädzieho vývaru alebo červeného či bieleho vína | hovädzí vývar | vyvar | 200 | ml
+bouquet garni – 4 vetvičky petržlenovej vňate, 1 bobkový list, 2 vetvičky tymianu – zviazané v gáze | bouquet garni | petrzlenova_vnat | 0 |
+## Na šampiňóny
+60 g masla | maslo | maslo | 60 | g
+2 polievkové lyžice oleja | olej | olej | 2 | lyzica
+2 šalotky (alebo 1 cibuľa, nasekaná) | šalotka | salotka | 2 | ks
+500 g húb, napr. šampiňónov portobello | šampiňóny | sampinony | 500 | g
+[postup]
+Pásiky slaniny 10 minút povarte v horúcej vode, potom ich sceďte a osušte. Povarením sa ich povrch zatiahne.
+Zohrejte slnečnicový olej a slaninu v ňom zľahka opečte dozlatista. Vyberte ju dierovanou naberačkou a položte bokom.
+Olej v hrnci rozpáľte na maximum a len po niekoľkých kúskoch v ňom opekajte dokonale osušené hovädzie mäso zbavené blán a šliach, nakrájané na kocky. Potom ho vyberte a odložte k slanine.
+Rúru rozpáľte na 230 °C.
+V hrnci osmažte mrkvu a cibuľu, až budú hnedé.
+Dajte do hrnca späť všetko mäso a slaninu, poprášte múkou, soľou a korením. Hrniec potom dajte neprikrytý na 4 minúty do rúry.
+Mäso premiešajte a po ďalších 4 minútach ho vytiahnite z rúry.
+Teplotu znížte na 160 °C. Do hrnca vlejte víno a toľko vývaru, aby bolo mäso len-len zakryté. Pridajte pretlak, cesnak, bylinky.
+Na platni priveďte zmes do varu, prikryte a vložte do spodnej časti rúry. Tekutina v hrnci by mala celý čas jemne prebublávať. O 3–4 hodiny budete mať hotovo – keď mäso budete môcť jemne nakrájať vidličkou.
+[Na cibuľky] Na cibuľky, čiže oignons glacés à brun, olúpte šalotky a rozdeľte ich na kúsky podľa toho, aké sú veľké.
+[Na cibuľky] Keď začne maslo s olejom na panvici bublať, vhoďte cibuľky a na miernom ohni ich opekajte 10 minút. Priebežne ich otáčajte, aby zhnedli zo všetkých strán.
+[Na cibuľky] Zalejte ich tekutinou, pridajte bouquet garni, prikryte a nechajte mierne ťahať 40–50 minút. Ak sa tekutina dovtedy vyvarí, prilejte trochu vody, aby sa cibuľky nepripálili. Vyberte bylinky a môžete podávať.
+[Na šampiňóny] Na šampiňónové soté (champignons sautés au beurre) rozpáľte na panvici olej s maslom. Keď spenia, vhoďte na väčšie kusy nakrájané huby a cibuľku. Za stáleho miešania opekajte asi 4 minúty. Keď huby zhnednú, dochuťte ich soľou a korením a môžete ich podávať.
+TIP: Julia radí omáčku z mäsa preceďiť, dať mäso do čistého hrnca a opäť preliať. Ja som po prvé lenivá a po druhé mi príde škoda nechať mäso chladnúť a hostí čakať, takže podávam rovno na stôl. K boeuf bourguignon odporúča Julia okrem šampiňónov a cibuliek podávať zemiaky v šupke a zelenú fazuľku, ja hlasujem za karlovarskú knedľu.
+TIP: Julia Child odporúča okrem rumpsteaku tieto druhy mäsa: predné, zadné, kližku, hovädzie pero, orech a vrchný či spodný šál.
+TIP: Ak nemáte rúru, nezúfajte – hovädzie môžete pripravovať aj na dostatočne veľkej platni v hrnci, najlepšie hrubostennom liatinovom type Le Creuset. V rúre je zaručené, že teplota bude všade rovnomerne rozložená.
+TIP: Z vín podávajte k mäsu tie plnšie, mladšie ako Beaujolais, dobré Côtes du Rhône, St. Émilion Claret alebo burgundské. Tieto vína môžete použiť aj do základného receptu.
+
+=== klasicka_hovadzia_pecena
+nazov: Klasická hovädzia pečienka
+pod: hovadzie
+vytazok: 4-6 osôb | porcie: 4 | scale: free
+stranka: cas=> 120 min; narocnost=3
+zdroj: https://www.apetitonline.cz/recept/klasicka-hovezi-pecene | Apetit | Redakcia Apetit (Apetit 2007/5) | 4.6 | 152
+jazyk: cs
+[suroviny]
+1,5 kg hovädzieho mäsa – stehno, zbavené blán | hovädzie stehno | hovadzie | 1500 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+bylinky – majorán a tymian | majorán | majoran | 0 |
+4 polievkové lyžice oleja | olej | olej | 4 | lyzica
+1 veľká cibuľa, na kocky | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku, nadrobno | cesnak | cesnak | 4 | ks
+1/2 hrnčeka červeného vína | červené víno | vino_cervene | 0.5 | hrncek
+500 ml zeleninového vývaru alebo hovädzieho vývaru | zeleninový vývar | vyvar | 500 | ml
+2 mrkvy, pozdĺžne nakrájané | mrkva | mrkva | 2 | ks
+1 polievková lyžica hladkej pšeničnej múky na poprášenie omáčky | hladká múka | muka | 1 | lyzica
+[postup]
+Mäso zbavte blán, osoľte a okoreňte. Posypte bylinkami a všetko dobre vmasírujte. Cibuľu olúpte a nakrájajte na kocky. Cesnak olúpte a nakrájajte nadrobno. Mrkvu olúpte a rozkrojte na polovice.
+V hrnci rozohrejte olej. Vložte mäso a zo všetkých strán ho opečte.
+Hovädzie vyberte, do hrnca vložte cibuľu a osmažte ju dosklovita. Pridajte cesnak, premiešajte v horúcom tuku a navrch posaďte mäso. Podlejte vínom, prilejte 200 ml vývaru, prikryte a duste na veľmi miernom ohni až 4 hodiny. Alternatívou je pečenie v rúre pri 150 °C (prikryté).
+Pol hodiny pred koncom dusenia pridajte mrkvu.
+Keď je hovädzie úplne mäkké, vyberte ho aj s mrkvou. Omáčku nechajte odvariť, poprášte múkou a nechajte zasmažiť. Zalejte zvyšným vývarom, odvarte pripečeniny a zhruba 20 minút mierne varte. Ak chcete mať naozaj hladkú omáčku, prepasírujte ju.
+TIP: Pečienka z hrnca: V časoch, keď sa rúry nevyznačovali výkonom ani spoľahlivosťou (alebo sa varilo bez nich), vznikla tzv. „pot roast“, čiže pečienka z hrnca. Po opečení sa mäso s prísadami jednoducho dusí pod pokrievkou pri miernej teplote, či už na sporáku, alebo v rúre. Aj lacnejšie mäso tak krásne skrehne. Spôsob z repertoáru prvých anglosaských osadníkov dodnes patrí k najobľúbenejším. Odlišuje sa tak aj názvom od luxusnejších pečení z roštu, ktoré sa pečú bez prikrytia na mriežke.
+
+=== znojemska_hovadzia_pecena
+nazov: Znojemská hovädzia pečienka
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/znojemska-hovezi-pecene | Apetit | Redakcia Apetit (Apetit 2008/10) | 4.6 | 58
+jazyk: cs
+[suroviny]
+600 g lúpaného pleca | hovädzie plece | hovadzie | 600 | g
+50 g údenej slaniny, nakrájanej na pásiky | údená slanina | slanina | 50 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+1 cibuľa nakrájaná nahrubo | cibuľa | cibula | 1 | ks
+2 polievkové lyžice masti alebo slnečnicového oleja | masť | mast | 2 | lyzica
+500 ml hovädzieho vývaru | hovädzí vývar | vyvar | 500 | ml
+2 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 2 | lyzica
+100 g sterilizovaných uhoriek, nakrájaných na plátky | sterilizované uhorky | uhorky_kysle | 100 | g
+žemľové knedle na podávanie | knedľa | knedla | 0 |
+[postup]
+Do mäsa urobte po smere vlákien tenkým nožom diery, rozšírte ich otáčaním noža a potom prstom a vpichnite do nich pásiky slaniny.
+Cibuľu speňte v hrnci na tuku a vložte mäso. Opečte ho krátko zo všetkých strán, aby sa zatiahlo, a podlejte asi 150 ml vody.
+Prikryté duste v rúre predhriatej na 160 °C domäkka asi 1,5 hodiny (ak mäso stále nebude mäkké, pridajte ešte 30 minút).
+Vyberte mäso z rúry a uchovajte ho horúce.
+Do šťavy v hrnci prilejte vývar a priveďte do varu.
+Vmiešajte múku rozšľahanú v 100 ml studenej vody. Varte asi 20 minút a potom preceďte. Podľa chuti osoľte a okoreňte. Ak je omáčka príliš hustá, zrieďte ju vývarom.
+Do omáčky vložte uhorky a už len krátko prehrejte. Plátky mäsa s knedľou na tanieri prelejte omáčkou a podávajte.
+TIP: Rada šéfkuchára: Uhorky nemusíte dávať do omáčky všetky, jedlo nimi možno posypať až na tanieri. V oboch prípadoch im ale veľmi prospeje, keď ich predtým krátko prehrejete na kocôčkach rozpustenej slaniny. Navyše je omáčku možné zahustiť aj zápražkou, potom ju stačí prevariť len 10 minút.
+
+=== klasicky_rostbif
+nazov: Klasický rostbíf
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/klasicky-rostbif | Apetit | Zdeněk Lacman (Apetit 2007/1) | 4.4 | 42
+jazyk: cs
+[suroviny]
+## Na mäso
+800 g hovädzej roštenky | hovädzia roštenka | hovadzia_rostenka | 800 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+3 polievkové lyžice kremžskej horčice, dá sa nahradiť hrubozrnnou | kremžská horčica | horcica | 3 | lyzica
+10 vetvičiek čerstvého tymianu, dá sa nahradiť 1 lyžicou sušeného | tymian | tymian | 10 | ks
+drvené korenie | drvené čierne korenie | korenie | 0 |
+soľ | soľ | sol | 0 |
+3 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+## Na podávanie
+jarná cibuľka | jarná cibuľka | cibulka_jarna | 0 |
+cherry paradajky | cherry paradajky | paradajky | 0 |
+brusnicový kompót | brusnicový kompót | brusnice | 0 |
+kyslá smotana | kyslá smotana | kysla_smotana | 0 |
+pažítka | pažítka | pazitka | 0 |
+omáčka Tisíc ostrovov (hotový výrobok) | omáčka Tisíc ostrovov | majoneza | 0 |
+[postup]
+[Na mäso] Najprv je nutné hovädzie dobre očistiť od tuku, blán a šliach. Špičkou ostrého noža zajdite medzi blanu a mäso a postupne ju uvoľnite. Blana ide obvykle stiahnuť takmer sama; ak nie, zrežte ju nožom, ktorý držíte prakticky rovnobežne s mäsom. Odrezky môžete použiť na polievku (alebo ich tiež zamraziť na neskôr).
+[Na mäso] Zviazanie zaistí mäsu pekný tvar a rovnomerné prepečenie. Odstrihnite kuchynský špagát asi trikrát dlhší, ako je valec mäsa. Jeden koniec obtočte okolo hovädzieho a zaviažte. Zvyšný špagát dvakrát podvlečte, vytvorte slučku, ktorá voľne skĺzne k zápästiu, zakrúťte ju a navlečte na mäso. Postupne takto oviažte celú roštenku.
+[Na mäso] Aby mäso získalo výraznú chuť, prospeje mu marináda. Z tymianu stiahnite lístky (sušený rozotrite), cesnak jemne nasekajte. V miske všetko premiešajte s horčicou, korením, troškou soli (množstvo prispôsobte ostrosti horčice) a olejom; výsledkom by mala byť hustá kašička.
+[Na mäso] Najlepšie na plochom tanieri mäso zo všetkých strán pokryte hustou horčicovou zmesou. Ako pri každom marinovaní je dobré nechať mäso s voňavými prísadami v chlade odpočívať – najlepšie cez noc, ale postačí aj hodina. Čím dlhšie marinovanie, tým intenzívnejšia vôňa. Ak marinujete dlhšie, mäso raz či dvakrát obráťte.
+[Na mäso] Predhrejte rúru na 190 stupňov. Nechajte rozohriať hrubostennú panvicu, vlejte na ňu asi lyžicu oleja, a keď bude horúci, zo všetkých strán na ňom prudko opečte naložené mäso. Potom ho presuňte do pekáča a do predhriatej rúry. Aby bolo hovädzie vnútri krvavé až ružové, pečte ho 35 až 45 minút; stačí len pár minút navyše, a prepečie sa úplne!
+[Na podávanie] Upečené mäso vyberte z rúry a neprikryté nechajte asi štvrť hodiny odpočinúť. Ak by ste rostbíf podávali zatepla, krájajte ho na hrubšie plátky a podávajte so zeleninou dusenou na masle. Zastudena ho nakrájajte naopak veľmi tenko a servírujte so studenými omáčkami, horčicou, čerstvou aj nakladanou zeleninou a smotanovým chrenom.

@@ -148,7 +148,7 @@ def kroky_stranky(st, host, snap=None, tools=()):
     st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if rada.match(s["text"])],
               steps=[s for s in st["steps"] if not rada.match(s["text"])])
     # redakčná rada s otázkou v nadpise („JAK DOBŘE…?“) a odkazy na video/Instagram nie sú kroky
-    velky_nadpis = re.compile(r"^(?=[^\n]*(TIP|RAD|TRIK|NÁPLN|NAVÍC|CHYB|VYPLATÍ|ZAJÍMAV))[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ&+ .]{6,60}\n")  # „TIPY & TRIKY“, „ČTYŘI NÁPLNĚ…“
+    velky_nadpis = re.compile(r"^(?=[^\n]*(TIP|RAD|TRIK|NÁPLN|NAVÍC|CHYB|VYPLATÍ|ZAJÍMAV|VÝSLED))[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ&+ .]{6,60}\n")  # „TIPY & TRIKY“, „ČTYŘI NÁPLNĚ…“
     otazka = lambda x: (re.match(r"^[^\n]{10,140}\?\s*(\n|$)", x) and len(x) > 200) or nadpis_rady.match(x) or velky_nadpis.match(x) or x.startswith("Na plantáži ")
     promo = PROMO
     nadpis_rady = re.compile(r"^[^\n]{0,40}\b(tipy?|rady|zajímavost\w*|Tipy?|Rady|Zajímavost\w*|Tajemství|tajemství)\b[^\n]{0,40}\n")

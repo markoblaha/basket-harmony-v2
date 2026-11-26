@@ -133,13 +133,14 @@ def page_parts(d):
         if ing: meta["yield"] = ing[0]; ing = ing[1:]
         if meta.get("yield") == "Porce" and ing: meta["yield"] = "Porce " + ing[0]; ing = ing[1:]
         steps, _ = between(r"^Postup přípravy$", [r"^Autor:"])
-        steps = [l for l in steps if (re.search(r"[.!:]$", l) or len(l) > 90 or re.match(r"^NĚCO NAVÍC\s*$", l)) and not re.match(r"^\d+x ", l)]  # bez odkazov na články (nadpis „Něco navíc“ ostáva)
+        steps = [l for l in steps if (re.search(r"[.!:]$", l) or len(l) > 90 or re.match(r"^NĚCO NAVÍC\s*$", l) or TIPNADPIS.match(l)) and not re.match(r"^\d+x ", l)]  # bez odkazov na články (nadpis „Něco navíc“ ostáva)
         # Pod receptom býva článok (história, rady redakcie): kroky receptu podľa počtu krokov v dátach stránky,
         # za nimi ešte rámčeky „Něco navíc“ / „Tip“, ktoré k receptu patria.
         last = ld_last_step(d)
         k = next((i + 1 for i in range(len(steps) - 1, -1, -1) if last and last[-30:] in steps[i]), 0)
         if k:
             # aj rámček „Tajemství …“ s radami v tvare „Sušené houby – …“ (nadpis bez bodky už vypadol)
+            if k < len(steps) and TIPNADPIS.match(steps[k]): k = len(steps)  # rámček rád („TIPY & TRIKY“, „Tipy redakce“) až do konca
             while k < len(steps) and re.match(r"^(NĚCO NAVÍC|TIP|RADA|POZOR|VARIANTA|Tajemství)|^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][^–\n]{1,30} – ", steps[k]):
                 k += 2 if re.match(r"^NĚCO NAVÍC\s*$", steps[k]) else 1  # samostatný nadpis + odsek pod ním
             steps = steps[:k]
@@ -152,6 +153,8 @@ def page_parts(d):
     if "lecker" in u:
         return [], [], meta, "de"
     return [], [], meta, "?"
+
+TIPNADPIS = re.compile(r"^((?=[^\n]*(TIP|TRIK|VÝSLED|PŘÍLOH))[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ&+ .:]{6,40}|Tipy redakce|Další nápady)\s*$")
 
 def is_heading(l, groups):
     return l.rstrip(":").lower() in groups or (len(l) < 40 and not re.search(r"\d", l) and re.match(r"^(Na |Pro |Für |Zum )", l))

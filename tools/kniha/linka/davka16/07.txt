@@ -1,0 +1,27 @@
+=== svedske_masove_gulky
+nazov: Švédske mäsové guľky
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/svedske-masove-kulicky | Apetit | Redakcia Apetit (Apetit 2009/7) | 4.4 | 126
+jazyk: cs
+[suroviny]
+400 g mletého bravčového mäsa – chudého | mleté bravčové mäso | mlete | 400 | g
+1 vajce, prešľahané | vajce | vajce | 1 | ks
+1 malá cibuľa, najemno nakrájaná | cibuľa | cibula | 1 | ks
+85 g strúhanky z bieleho pečiva | strúhanka | struhanka | 85 | g
+1 polievková lyžica najemno nasekaného kôpru + na podávanie | kôpor | kopor | 1 | lyzica
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 polievková lyžica masla | maslo | maslo | 1 | lyzica
+2 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 2 | lyzica
+400 ml hovädzieho vývaru – horúceho | hovädzí vývar | vyvar | 400 | ml
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+brusnicový kompót na podávanie | brusnicový kompót | brusnice | 0 |
+zemiaková kaša na podávanie | zemiaková kaša | zemiaky | 0 |
+[postup]
+Mäso zmiešajte s vajcom, cibuľou, strúhankou a kôprom. Dochuťte. Z hmoty vytvarujte cca 20 gúľ.
+Zohrejte olej vo veľkej nepriľnavej panvici a opečte guľky dohneda. Najskôr to bude treba nadvakrát.
+Potom mäso vyberte z panvice, rozpustite maslo, poprášte ho múkou a 2 minúty poriadne miešajte.
+Potom pomaly zašľahajte vývar. Miešajte, kým nevznikne hustá omáčka.
+Potom vráťte na panvicu guľky a prehrejte ich. Posypte kôprom a podávajte.

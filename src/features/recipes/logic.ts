@@ -227,7 +227,7 @@ export function leadAmount(line: string): string | null {
   return m[2] ? m[0].trim() : `${m[1]!.trim()} ks`;
 }
 const LEAD_AMOUNT = new RegExp(
-  String.raw`^\s*((?:\d{1,3}(?:[  ]\d{3})+(?!\d)|\d+ a (?:[½¼¾⅓⅔]|\d\/\d)|[\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*)(?:\s*[–-]\s*[\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*)?)\s*((?:(?:zarovnan|vrchovat|plochr)\S*\s+)?(?:(?:polievkov|čajov)\S*\s+)?(?:g|kg|ml|l|dl|ks|kus\S*|lyžic\S*|lyžíc|lyžič\S*|štipk\S*|štipiek|balíč\S*|balen\S*|bal\.?|kock\S*|kociek|plátk\S*|plátok|strúč\S*|hrs[tť]\S*|hrnč\S*|konzerv\S*|zväz\S*|vrecúšk\S*|pohár\S*|šálk\S*|šálok|kvapk\S*|tabuľk\S*|tyčink\S*|hlávk\S*|hlavičk\S*))?(?=[\s,)]|$)`,
+  String.raw`^\s*((?:\d{1,3}(?:[  ]\d{3})+(?!\d)|\d+ a (?:[½¼¾⅓⅔]|\d\/\d)|[\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*)(?:\s*[–-]\s*[\d½¼¾⅓⅔][\d,./½¼¾⅓⅔]*)?)\s*((?:(?:zarovnan|vrchovat|plochr)\S*\s+)?(?:(?:polievkov|čajov)\S*\s+)?(?:g|kg|ml|l|dl|ks|kus\S*|lyžic\S*|lyžíc|lyžič\S*|štipk\S*|štipiek|balíč\S*|balen\S*|bal\.?|kock\S*|kociek|plátk\S*|plátok|strúč\S*|hrs[tť]\S*|hrnč\S*|konzerv\S*|zväz\S*|vrecúšk\S*|pohár\S*|šálk\S*|šálok|kvapk\S*|tabuľk\S*|tyčink\S*|hlávk\S*|hlavičk\S*|hláv|hlav[auy]))?(?=[\s,)]|$)`,
 );
 
 /** Suroviny prepočítané na počet porcií. */

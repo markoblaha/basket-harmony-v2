@@ -420,6 +420,9 @@ Object.assign(FOODS, {
   kapusta_cervena: f("Červená kapusta", "produce", [31, 1.4, 7.4, 3.8, 0.2, 0, 2.1, 0.07], { g: 1000, loose: true, al: [] }), // fdc 169977
   kapary: f("Kapary", "pantry", [23, 2.4, 4.9, 0.4, 0.9, 0.2, 3.2, 6.8], { lyz: 9, pack: { g: 100 }, al: [] }), // fdc 172240
   salat_ladovy: f("Ľadový šalát", "produce", [14, 0.9, 3, 1.8, 0.1, 0, 1.2, 0.03], { g: 500, pack: { ks: 1 }, al: [] }), // fdc 169249
+  telecie: f("Teľacie mäso", "meat_fish", [112, 20.3, 0, 0, 2.6, 0.8, 0, 0.21], { loose: true, al: [] }), // fdc 172457
+  pesto: f("Pesto", "pantry", [418, 5, 6, 2, 41, 6.5, 1.5, 1.8], { lyz: 15, pack: { g: 190 }, al: ["mlieko", "orechy"] }), // priemer bazalkové pesto
+  gnocchi: f("Zemiakové gnocchi", "pantry", [150, 3.5, 33, 0.5, 0.3, 0.1, 1.5, 0.9], { pack: { g: 500 }, al: ["lepok", "vajcia"] }), // priemer balené gnocchi
 } satisfies Record<string, Food>);
 
 /** Čo býva doma vždy (v „Čo máš doma?“ je predvolene označené). */
