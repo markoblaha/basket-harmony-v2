@@ -1295,6 +1295,17 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     **ešte nie je nasadená** (v testovacej je stále v8 – nasadiť spolu s ďalšou zmenou funkcie).
     **„Robot“ → „kuchynský robot“ (26. 11., pokyn majiteľa):** 21 receptov v testovacej DB („v robote“, „do robota“,
     „v robotovi“) aj zdrojové `davka*/*.txt`; pravidlo v `POSTUP.md`.
+    **Mäso – dávka 3 (26. 11., `davka17`, batch 46):** 53 receptov Kuchyne Lidla od šéfkuchárov (Marcel Ihnačák, Roman
+    Paulus): bravčové 28 (živánske rebrá, líčka na víne, bigos, frikasé, ragú na pive/smotane, krkovička na tmavom pive,
+    bôčik s dusenou kapustou, piccata…), hovädzie 12 (falošná sviečková s paradajkovou, kôprová s falošnou sviečkovou,
+    držky na milánsky spôsob, nožina na pive, steak s hubovou omáčkou…), mleté 7 (polpete, fašírky s fetou, plnená
+    sekaná roláda, šošovicový prívarok s fašírkou, špecle s mletým mäsom…), jahňacie 3 a zverina 3. **Mäso má 140 receptov.**
+    13 receptov s menšou fotkou (600–880 px, pravidlo majiteľa 24. 11.). Kontroly 0 chýb okrem 1 posúdeného (jelenie
+    stehno na víne – nadpis skupiny je len názov receptu, podľa pravidiel nie je skupina). Opravy pri ručnej kontrole:
+    značky Lidla v surovinách (Baroni, Chira, Duc de Coeur, Argus, Faxe, Primadona…, doplnené do `navrh.py`), eidam
+    priradený ako plesňový syr, vínny ocot ako víno, jahňacie kolená ako bravčové, úvodný text stránky medzi surovinami.
+    Nové potraviny: jačmenné krúpy, kuskus, tarhoňa. Množstvá v postupe: „pečivo“ už nezachytí sloveso „pečieme“
+    (porovnanie 630 receptov – 1 zmena, presne tá chyba).
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)

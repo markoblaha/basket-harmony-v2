@@ -1,0 +1,487 @@
+=== dusene_bravcove_s_paprikou_a_kyslou_kapustou
+nazov: Dusené bravčové s paprikou a kyslou kapustou
+pod: bravcove
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/dusene-bravcove-s-paprikou-a-kyslou-kapustou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g bravčových kociek zo stehna | bravčové stehno | bravcove_stehno | 500 | g
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+50 g údenej slaniny | slanina | slanina | 50 | g
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+200 ml suchého bieleho vína | biele suché víno | vino_biele | 200 | ml
+100 g sušených sliviek | sušené slivky | susene_slivky | 100 | g
+800 g kyslej kapusty | kyslá kapusta | kapusta | 800 | g
+1,5 l mäsového vývaru | vývar | vyvar | 1500 | ml
+1 hrsť nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+Vo väčšom hrnci na rozpálenej masti opražíme nadrobno nakrájanú cibuľu a cesnak. Slaninu nakrájame na kocky a pridáme k cibuli a cesnaku. Ochutíme rascou a opražíme dozlatista. Pridáme kocky bravčového mäsa, osolíme, okoreníme a opekáme zo všetkých strán dozlatista. Posypeme mletou paprikou, krátko orestujeme a podlejeme vínom. Keď sa alkohol z vína odparí, pridáme k mäsu sušené slivky a scedenú kyslú kapustu. Dôkladne premiešame, podlejeme teplým vývarom a pod pokrievkou dusíme asi 30 – 40 minút domäkka. Na záver posypeme nasekanou petržlenovou vňaťou.
+### SERVÍROVANIE
+Dusené bravčové s kyslou kapustou môžeme podávať s opečeným chlebíkom, ktorý potrieme strúčikom cesnaku.
+
+=== bravcove_roladky_s_kremovymi_zemiakmi_s_poro
+nazov: Bravčové roládky s krémovými zemiakmi s pórom
+pod: bravcove
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-roladky-s-kremovymi-zemiakmi-s-porom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+3 bravčové rezne | bravčové rezne | bravcove_stehno | 3 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+3 lyžičky hrubozrnnej horčice | horčica | horcica | 3 | lyzicka
+1 hrsť čerstvých byliniek (petržlenová vňať, pažítka, mäta) | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+30 g syra Grana Padano | grana padano | parmezan | 30 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+4 lyžice masla | maslo | maslo | 4 | lyzica
+200 ml suchého bieleho vína | biele suché víno | vino_biele | 200 | ml
+600 g zemiakov | zemiaky | zemiaky | 600 | g
+1 pór (iba biela časť) | pór | por | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+200 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 200 | ml
+[postup]
+### Bravčové roládky
+Bravčové rezne naklepeme cez fóliu na tenké plátky. Osolíme, okoreníme a každý plátok potrieme 1 lyžičkou hrubozrnnej horčice. Bylinky nasekáme nadrobno a mäso nimi posypeme. Na bravčové rezne pridáme aj nastrúhaný syr Grana Padano. Každý plátok mäsa zrolujeme a previažeme špagátom. Roládky sprudka opečieme zo všetkých strán na panvici na rozpálenom olivovom oleji do zlatohneda. K opečenému mäsu pridáme maslo. Po rozpustení masla podlejeme roládky bielym vínom. Keď sa alkohol z vína odparí, preložíme bravčové roládky aj so šťavou do zapekacej misy, prikryjeme alobalom a vložíme do rúry vyhriatej na 200 °C na približne 10 minút. Z upečených roládiek odstránime špagát. Do výpeku pridáme 2 lyžice masla a omáčku ešte krátko do zhustnutia povaríme.
+### Krémové zemiaky s pórom
+Zemiaky ošúpeme a vcelku uvaríme v osolenej vode do polomäkka. Potom ich scedíme, necháme odkvapkať a nakrájame na štvrtinky. Bielu časť póru nakrájame na polkolieska a cesnak nadrobno. Opražíme ich vo väčšom hrnci na troche olivového oleja do zmäknutia. Osolíme a okoreníme, pridáme predvarené zemiaky a podlejeme smotanou. Varíme ešte približne 10 minút, kým zemiaky úplne nezmäknú.
+### Servírovanie
+Roládky nakrájame na kolieska a prelejeme pripravenou omáčkou. Podávame s krémovými zemiakmi s pórom.
+
+=== bravcove_frikase_so_sampinonmi
+nazov: Bravčové frikasé so šampiňónmi
+pod: bravcove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-frikase-so-sampinonmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+600 g bravčových kociek na guláš | bravčové stehno | bravcove_stehno | 600 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+3 – 4 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+1 pór | pór | por | 1 | ks
+150 g šampiňónov | šampiňóny | sampinony | 150 | g
+4 vetvičky tymianu | tymian | tymian | 4 | ks
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica
+2 lyžice masla | maslo | maslo | 2 | lyzica
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+šťava z 1/2 citróna | citrón | citron | 1 | ks
+800 g zemiakov | zemiaky | zemiaky | 800 | g
+[postup]
+### Bravčové frikasé
+Cibuľu a cesnak nasekáme nadrobno a orestujeme na troche olivového oleja dozlatista. Pridáme bravčové kocky, ochutíme soľou, čiernym korením a bobkovými listami. Za občasného miešania restujeme dozlatista. Medzitým nakrájame pór na menšie kúsky. Dôkladne ho umyjeme pod tečúcou vodou a pridáme k orestovanému mäsu. Umyté a očistené šampiňóny zbavíme nožičiek a nakrájame ich na osminky. Pridáme k mäsu a zľahka premiešame. Ochutíme lístkami čerstvého tymianu a podlejeme suchým bielym vínom. Keď sa víno odparí, prilejeme teplý vývar a dusíme pod pokrievkou na miernom ohni domäkka. Občas premiešame a podľa potreby podlejeme teplým vývarom. Frikasé zahustíme francúzskym maslom (hladká múka a maslo zmiešané v pomere 1:1), ktoré pridávame postupne. Na záver ochutíme nahrubo nasekanou petržlenovou vňaťou a šťavou z polovice citróna.
+### Varené zemiaky s petržlenovou vňaťou
+Očistené a umyté zemiaky nakrájané na väčšie kúsky a uvaríme domäkka v osolenej vode. Uvarené zemiaky scedíme, pridáme k nim lyžicu masla, nasekanú petržlenovú vňať a premiešame.
+### Servírovanie
+Do hlbokého taniera neservírujeme varené zemiaky s petržlenovou vňaťou a vedľa frikasé s bravčovým mäsom a šampiňónmi.
+
+=== bravcove_ragu_na_pive
+nazov: Bravčové ragú na pive
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-ragu-na-pive | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g bravčových kociek na guláš | bravčové stehno | bravcove_stehno | 800 | g
+100 ml rastlinného oleja | olej | olej | 100 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+50 g slaniny na kocky | slanina | slanina | 50 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+50 g mrkvy | mrkva | mrkva | 50 | g
+50 g petržlenu | petržlen | petrzlen | 50 | g
+100 g zeleru | zeler | zeler | 100 | g
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+500 ml tmavého piva | pivo | pivo | 500 | ml
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+4 vetvičky čerstvého tymianu | tymian | tymian | 4 | ks
+4 vetvičky čerstvého rozmarínu | rozmarín | rozmarin | 4 | ks
+500 ml silného kuracieho vývaru | kurací vývar | vyvar | 500 | ml
+50 g hladkej múky | hladká múka | muka | 50 | g
+[postup]
+### Bravčové ragú
+Bravčové kocky ochutíme soľou, čiernym korením a orestujeme vo väčšom hrnci na rozpálenom oleji dozlatista. Mäso vyberieme do misky. Do výpeku pridáme slaninu nakrájanú na kocky, nadrobno nasekanú cibuľu, na plátky nakrájaný cesnak a na menšie kocky nakrájanú mrkvu, petržlen a zeler. Všetky suroviny orestujeme na miernom ohni. Po chvíli pridáme paradajkový pretlak, krátko orestujeme a podlejeme tmavým pivom. Ochutíme bobkovými listami, vetvičkami tymianu a rozmarínu, ktoré sme predtým zviazali niťou. Pridáme orestované bravčové kocky a vývar. Mäso zalejeme vývarom približne do 1/2 a dusíme pod pokrievkou domäkka. Medzitým si v menšom kastróliku pripravíme zápražku – hladkú múku orestujeme na 50 ml oleja dozlatista. Necháme vychladnúť, primiešame k ragú a varíme ešte asi 15 – 20 minút.
+### Servírovanie
+Bravčové ragú servírujeme v hlbokom tanieri ozdobené vetvičkou rozmarínu. Ako príloha sa výborne hodia opečené zemiaky, zemiakové šúľance alebo krajec chleba.
+
+=== bravcove_ragu_na_smotane
+nazov: Bravčové ragú na smotane
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-ragu-na-smotane | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g bravčových kociek na guláš | bravčové stehno | bravcove_stehno | 800 | g
+200 g mrkvy | mrkva | mrkva | 200 | g
+180 g zeleru | zeler | zeler | 180 | g
+2 cibule | cibuľa | cibula | 2 | ks
+80 g póru | pór | por | 80 | g
+10 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks
+10 bobkových listov | bobkové listy | bobkovy_list | 10 | ks
+rastlinný olej | olej | olej | 0 | 
+40 g masla | maslo | maslo | 40 | g
+60 g hladkej múky | hladká múka | muka | 60 | g
+500 ml bravčového vývaru | vývar | vyvar | 500 | ml
+150 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml
+2 sterilizované uhorky | šalátová uhorka | uhorka | 2 | ks
+nastrúhaná kôra z ½ pomaranča | pomarančová kôra | pomarancova_kora | 0 | 
+nastrúhaná kôra z ½ citróna | citrónová kôra | citron_kora | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+50 ml nálevu zo sterilizovaných uhoriek | nálev zo sterilizovaných uhoriek | uhorky_kysle | 50 | ml
+[postup]
+Do hrnca s horúcou vodou postupne pridáme očistenú a na menšie kúsky nakrájanú zeleninu – 50 g mrkvy, 100 g zeleru, 1 cibuľu a ½ póru. Ochutíme guľôčkami celého čierneho, nového korenia a bobkovými listami. Keď začne voda vrieť, pridáme bravčove kocky a varíme na miernom plameni pod pokrievkou 40 – 50 minút domäkka.
+Vyvar precedíme a mäso vyberieme do misky. Zvyšnú mrkvu a zeler nakrájame na tenké rezance, ktoré orestujeme v hrnci na rozohriatom rastlinnom oleji. Po chvíli pridáme cibuľu a druhú polovicu póru nakrájane na tenké pásiky. Restujeme spolu 2 – 3 minúty (zelenina nesmie zhnednúť). Vyberieme a v tom istom hrnci pripravíme zápražku – hladkú múku orestujeme na rastlinnom oleji a masle dozlatista. Necháme vychladnúť a potom za stáleho miešania prilievame teplý bravčový vývar.
+Omáčku varíme ešte ďalších 10 – 15 minút. Zjemnime smotanou a necháme prejsť varom. Potom do omáčky postupne pridáme vopred otestovanú zeleninu, mäso, kyslú uhorku nakrájanú na tenké rezance, nastrúhanú pomarančovú a citrónovú kôru.
+Na zaver pridáme nahrubo nasekanú petržlenovú vňať, premiešame a necháme prejsť varom. Stiahneme z ohňa a pridáme nálev z kyslých uhoriek.
+### Servírovanie
+Bravčové ragú na smotane servírujeme v hlbokom tanieri, ozdobene lístkami petržlenovej vňate a kúskami kyslej uhorky. Ako príloha sa hodí karlovarská alebo hrnčeková knedľa.
+
+=== dusene_bravcove_kocky_na_cervenom_vine
+nazov: Dusené bravčové kocky na červenom víne
+pod: bravcove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/dusene-bravcove-kocky-na-cervenom-vine | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+600 g bravčových kociek na guláš | bravčové stehno | bravcove_stehno | 600 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+100 g slaniny vcelku | slanina | slanina | 100 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+200 ml suchého červeného vína | červené víno | vino_cervene | 200 | ml
+1 konzerva krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 1 | ks
+500 ml zeleninového vývaru | zeleninový vývar | vyvar | 500 | ml
+sušený majorán | majorán | majoran | 0 | 
+3 lyžice masla | maslo | maslo | 3 | lyzica
+1 kel | kel | kel | 1 | ks
+2 fenikle | fenikel | fenikel | 2 | ks
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+V hrnci na troche olivového oleja orestujeme nadrobno nasekanú cibuľu a slaninu nakrájanú na menšie kocky. Po chvíli pridáme nahrubo nasekaný cesnak. Keď sú suroviny orestované dozlatista, pridáme bravčove kocky, ochutíme soľou a čiernym korením. Restujeme, kým mäso nezíska zlatohnedú farbu. Podlejeme suchým červeným vínom a počkáme, kým sa alkohol z vina odparí. Pridáme paradajky z konzervy a dôkladne premiešame. Podlejeme vývarom a dusíme pod pokrievkou približne 40 minút domäkka.
+Pár minút pred koncom pridáme sušený majorán a 2 lyžice masla.
+### Restovaný kel s feniklom
+Kel rozkrojíme na polovicu a hlúbik vykrojíme. Rozoberieme ho na listy, ktoré dôkladne umyjeme pod studenou tečúcou vodou a nakrájame na hrubšie prúžky. Kel krátko oblanšírujeme - povaríme v osolenej vriacej vode (asi 2 minúty). Potom ho scedíme a necháme odkvapkať. Medzitým nakrájame umytý a očistený fenikel na tenké prúžky (vňať si odložíme na ozdobenie). Orestujeme ho dozlatista na panvici, na ktorej sme rozohriali olivový olej a 1 lyžicu masla. Ochutíme soľou a čiernym korením. Potom pridáme odkvapkaný oblanšírovaný kel a krátko spolu orestujeme. Na záver pridáme hrsť nasekanej petržlenovej vňate a premiešame.
+### Servírovanie
+Do hlbokého taniera naservírujeme porciu restovaného fenikla s kelom a vedľa dusené bravčove kocky na víne. Jedlo ozdobíme feniklovou vňaťou.
+
+=== dusene_bravcove_so_slivkami_a_speclami
+nazov: Dusené bravčové so slivkami a špeclami
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/dusene-bravcove-so-slivkami-a-speclami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+600 g bravčových kociek na guláš | bravčové stehno | bravcove_stehno | 600 | g
+1 stredne veľká cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 stopky stopkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+1 lyžica bravčovej masti | bravčová masť | mast | 1 | lyzica
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+100 g sušených sliviek | sušené slivky | susene_slivky | 100 | g
+1 lyžička nastrúhaného zázvoru | zázvor | zazvor | 1 | lyzicka
+štipka mletej škorice | škorica mletá | skorica | 1 | stipka
+1 hrsť strúhanky | strúhanka | struhanka | 1 | hrst
+1 lyžica slivkového lekváru | džem / lekvár | dzem | 1 | lyzica
+150 ml suchého červeného vína Bordeaux | červené víno | vino_cervene | 150 | ml
+1 l teplého zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+šťava z 1 citróna | citrón | citron | 1 | ks
+500 g chladených špeclí | špecle | specle | 500 | g
+1 lyžica masla | maslo | maslo | 1 | lyzica
+čerstvá mäta | mäta čerstvá | mata | 0 | 
+[postup]
+Cibuľu, cesnak a stopkový zeler nakrájame nadrobno a orestujeme v hrnci na rozohriatej bravčovej masti. Pridáme bobkové listy, bravčové kocky, osolíme a okoreníme. Keď je mäso orestované, pridáme sušené slivky prerezané na polovice, nastrúhaný zázvor, štipku škorice a strúhanku. Pridáme slivkový lekvár a ešte chvíľu restujeme. Podlejeme červeným vínom a počkáme, kým sa z neho odparí alkohol. Potom prilejeme asi 700 ml teplého zeleninového vývaru. Bravčové kocky dusíme na miernom plameni pod pokrievkou približne 1 hodinu domäkka. Počas dusenia podľa potreby prilievame zvyšný vývar. Na záver pridáme šťavu z polovice citróna.
+### Špecle
+Špecle krátko povaríme vo vriacej osolenej vode, kým nevyplávajú (asi 1 - 2 minúty), scedíme a necháme odkvapkať. Potom ich orestujeme na panvici na rozpustenom masle.
+### Servírovanie
+Na plytký tanier naservírujeme porciu špeclí a vedľa dusené bravčové so slivkami. Jedlo posypeme lístkami čerstvej mäty.
+Video, ako OČISTIŤ ZÁZVOR, nájdete na www.kuchynalidla.sk v kategórii Triky.
+
+=== pecena_krkovicka_na_tmavom_pive
+nazov: Pečená krkovička na tmavom pive
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-krkovicka-na-tmavom-pive | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1 kg bravčovej krkovičky bez kosti vcelku | bravčová krkovička | krkovicka | 1000 | g
+soľ | soľ | sol | 0 | 
+2 cibule | cibuľa | cibula | 2 | ks
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+bobkový list | bobkové listy | bobkovy_list | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+500 ml tmavého piva 12° | pivo | pivo | 500 | ml
+30 g masla | maslo | maslo | 30 | g
+1/2 mrkvy | mrkva | mrkva | 0.5 | ks
+30 g zeleru | zeler | zeler | 30 | g
+1/2 petržlenu | petržlen | petrzlen | 0.5 | ks
+1/2 stopky stopkového zeleru | stonkový zeler | zeler_stopkovy | 0.5 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+15 g hladkej múky | hladká múka | muka | 15 | g
+100 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 100 | ml
+100 ml plnotučného mlieka | mlieko polotučné | mlieko | 100 | ml
+400 g kalerábu | kaleráb | kalerab | 400 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Umytú a osušenú krkovičku dôkladne osolíme a preložíme na pekáč. Pridáme k nej cibule nakrájané na hrubšie pásiky, celé strúčiky cesnaku, bobkový list a lístky čerstvého rozmarínu.
+Podlejeme tmavým pivom.
+Krkovičku pečieme pod pokrievkou vo vyhriatej rúre pri 160 °C. Po 1 hodine odstránime pokrievku a pečieme ďalej pri rovnakej teplote ešte ďalšiu hodinu.
+Upečenú krkovičku preložíme na plech a prikryjeme ju alobalom. Výpek scedíme do hrnca, upečenú cibuľu a cesnak prepasírujeme. Výpek ochutíme vetvičkou rozmarínu a necháme prejsť varom.
+### Krémový kaleráb
+V hrnci rozohrejeme maslo. Pridáme koreňovú zeleninu a stopkový zeler nakrájané na malé kocky. Restujeme 3 - 4 minúty (zelenina nesmie zhnednúť). Ochutíme soľou a pridáme múku. Premiešame a ešte chvíľku restujeme. Podlejeme polovicou smotany a počkáme, kým omáčka zhustne.
+Potom prilejeme druhú polovicu smotany a necháme prejsť varom (často premiešavame, aby omáčka neprihorela). Pridáme očistený kaleráb nakrájaný na hranolčeky. Krátko spolu povaríme a stiahneme z ohňa. Na záver primiešame nahrubo nasekanú petržlenovú vňať.
+### Servírovanie
+Na tanier naservírujeme kaleráb, vedľa položíme 2 - 3 plátky pečenej krkovičky a prelejeme výpekom.
+TIP: Tmavé pivo môžeme nahradiť polotmavým alebo svetlým pivom, ktoré sme zmiešali s 2 lyžicami medu.
+
+=== bravcova_panenka_pecena_v_listkovom_ceste
+nazov: Bravčová panenka pečená v lístkovom ceste
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/bravcova-panenka-pecena-v-listkovom-ceste | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+600 g bravčovej panenky | bravčová panenka | bravcova_panenka | 600 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+80 g kuracích pŕs | kuracie prsia | kuracie_prsia | 80 | g
+80 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 80 | ml
+6 plátkov Schwarzwaldskej šunky | šunka | sunka | 6 | ks
+1 chladené lístkové cesto | lístkové cesto | listkove_cesto | 1 | ks
+1 vajíčko | vajcia | vajce | 1 | ks
+200 g brokolice | brokolica | brokolica | 200 | g
+syr grana padano na posypanie | grana padano | parmezan | 0 | 
+[postup]
+### Bravčová panenka v lístkovom ceste
+Bravčovú panenku umyjeme, osušíme a očistíme od blán. Ochutíme ju soľou a čiernym korením. Orestujeme ju spolu s čerstvým tymianom zo všetkých strán na rozpálenej panvici na troche olivového oleja. Orestovanú panenku osušíme na kuchynských utierkach.
+Vychladené surové kuracie prsia preložíme do sekacieho mixéra, ochutíme soľou a čiernym korením. Pridáme nahrubo nasekaný tymian a 80 ml smotany, ktorú pridáme na 2-krát. Zakaždým dôkladne zmixujeme.
+Na pracovnú dosku poukladáme plátky Schwarzwaldskej šunky tak, aby sa trochu prekrývali. Potrieme ich rovnomerne plnkou z kuracích pŕs, osolíme a okoreníme. Na ňu položíme orestovanú a osušenú bravčovú panenku a opatrne zabalíme.
+Lístkové cesto rozvinieme a odrežeme z neho približne polovicu, ktorú dôkladne potrieme rozšľahaným vajíčkom, do stredu položíme panenku zabalenú v Schwarzwaldskej šunke a zavinieme. Panenku v lístkovom ceste položíme spojom nadol na plech potretý olivovým olejom. Závin potrieme vajíčkom a zľahka popicháme vidličkou. Pečieme vo vyhriatej rúre pri 210 °C približne 12 – 15 minút. Upečenú panenku necháme pred servírovaním 2 – 3 minúty odpočívať. Potom ju nakrájame na plátky.
+### Varená brokolica
+Brokolicu rozdelíme na menšie ružičky a dôkladne umyjeme pod studenou tečúcou vodou. Uvaríme ju v osolenej vriacej vode domäkka, potom scedíme a necháme odkvapkať. Pred servírovaním ju zohrejeme v hrnci, na dno ktorého sme pridali trochu vody. Brokolicu osolíme, pokvapkáme olivovým olejom a necháme pod pokrievkou 3 minúty zohriať. Potom ju vyberieme a osušíme na kuchynských utierkach.
+### Servírovanie
+Na tanier naservírujeme 2 – 3 plátky panenky v lístkovom ceste a ružičky varenej brokolice. Posypeme strúhaným syrom grana padano a pokvapkáme olivovým olejom.
+
+=== udena_pecena_krkovicka_pecena_s_medom_a_horc
+nazov: Údená pečená krkovička pečená s medom a horčicou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/udena-pecena-krkovicka-pecena-s-medom-a-horcicou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g údenej krkovičky bez kosti | bravčová krkovička | krkovicka | 800 | g
+3 lyžice dijonskej horčice | horčica | horcica | 3 | lyzica
+100 g medu | med | med | 100 | g
+3 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 3 | lyzica
+300 g uvarených zemiakov | zemiaky | zemiaky | 300 | g
+200 g cibule | cibuľa | cibula | 200 | g
+rastlinný olej | olej | olej | 0 | 
+200 ml kuracieho vývaru | kurací vývar | vyvar | 200 | ml
+kryštálový cukor | cukor | cukor | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+100 ml smotany na šľahanie (33% ) | smotana na šľahanie | smotana_sladka | 100 | ml
+300 g červenej kapusty | červená kapusta | kapusta_cervena | 300 | g
+červený vínny ocot | červený vínny ocot | ocot | 0 | 
+celá rasca | rasca | rasca | 0 | 
+1 lyžica smotanového chrenu | chren | chren | 1 | lyzica
+[postup]
+Krkovičku preložíme na pekáč a prelejeme ju marinádou z dijonskej horčice, medu a sójovej omáčky. Podlejeme trochou vody a pečieme vo vyhriatej rúre pri 160 °C približne 1 hodinu. Počas pečenia podlievame krkovičku vodou a chvíľu pred dokončením už iba výpekom.
+### Zemiakovo - cibuľové pyré
+Cibuľu nakrájame na pásiky a orestujeme ju na rozohriatom oleji. Podlejeme ju vývarom, stíšime plameň a dusíme domäkka. Keď sa všetok vývar odparí pridáme cukor a necháme ho skaramelizovať. Potom ochutíme soľou a korením. Uvarené zemiaky popučíme, pridáme k nim orestovanú cibuľu, smotanu a dôkladne premiešame.
+### Kapustový šalát
+Kapustu nakrájame na rezance, pridáme k nej trochu vínneho octu, oleja, cukru, rasce a chren. Dochutíme soľou a korením. Dôkladne premiešame a necháme krátko odležať.
+### Servírovanie
+Upečenú krkovičku nakrájame na plátky a podávame ju so zemiakovo – cibuľovým pyré a šalátom z červenej kapusty. Na záver môžeme jedlo pokvapkať výpekom.
+
+=== hovadzie_maso_na_pive
+nazov: Hovädzie mäso na pive
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzie-maso-na-pive | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g hovädzieho predného bez kosti | hovädzie predné mäso | hovadzie_predne | 800 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+hladkú múka (na pomúčenie) | hladká múka | muka | 0 | 
+rastlinný olej | olej | olej | 0 | 
+250 g koreňovej zeleniny (mrkva, zeler, petržlen) | mrkva | mrkva | 250 | g
+500 ml tmavého piva | pivo | pivo | 500 | ml
+150 g cibule | cibuľa | cibula | 150 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+1 lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+1 lyžica mletej štipľavej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | lyzica
+500 ml hovädzieho vývaru | hovädzí vývar | vyvar | 500 | ml
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Mäso nakrájame na kocky, osolíme, okoreníme, poprášime múkou a opečieme zo všetkých strán v rozohriatom hrnci s olejom. Kúsky mäsa vyberieme z hrnca. Na výpeku opečieme na menšie kocky nakrájanú koreňovú zeleninu. Ak sa výpek začne pripaľovať, podlejeme trochou piva a necháme odvariť. Pridáme nadrobno nakrájaný cesnak a cibuľu, bobkové listy a cukor. Keď cukor skaramelizuje pridáme pretlak a mletú papriku. Krátko spolu restujeme. Podlejeme zvyšným pivom a necháme prejsť varom.
+Mäso vrátime späť do hrnca, podlejeme vývarom a pod pokrievkou dusíme domäkka (aspoň 1 hodinu).
+### Servírovanie
+Jedlo podávame v hlbokých tanieroch dozdobené čerstvou petržlenovou vňaťou. Ako príloha sa hodia zemiaky uvarené v šupke alebo dusené ryža.
+
+=== hovadzi_steak_s_hubovou_omackou
+nazov: Hovädzí steak s hubovou omáčkou
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzi-steak-s-hubovou-omackou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+4 steaky z hovädzej sviečkovice | hovädzia sviečkovica | hovadzie_svieckovica | 4 | ks
+150 g syra Roquefort | plesňový syr | syr_plesnivy | 150 | g
+100 g sušenej šunky | šunka | sunka | 100 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+150 g húb shimeji | huby | huby | 150 | g
+čerstvé bylinky (napr. tymian) | tymian | tymian | 0 | 
+2 lyžice masla | maslo | maslo | 2 | lyzica
+150 ml suchého bieleho vína | biele suché víno | vino_biele | 150 | ml
+600 g zemiakov | zemiaky | zemiaky | 600 | g
+80 g sušených paradajok v oleji | sušené paradajky | susene_paradajky | 80 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+50 g grana padano vcelku | grana padano | parmezan | 50 | g
+[postup]
+Steaky narežeme ostrým špicatým nožom tak, aby vznikli kapsy, ktoré naplníme syrom. Po obvode ich obalíme sušenou šunkou. Prichytíme špáradlami, osolíme a okoreníme. Steaky opečieme na rozpálenej panvici z oboch strán do zlatohneda.
+TIP: Mäso otáčame kliešťami, zbytočne do neho nepicháme, aby nestratilo šťavu.
+Po chvíli k steakom pridáme očistené a umyté huby. Ochutíme bylinkami, soľou a korením. Orestujeme, potom pridáme maslo, ktoré necháme rozpustiť a podlejeme vínom. Krátko povaríme, aby sa z vína odparil alkohol. Takto pripravené steaky dopečieme ešte 5 minút v rúre vyhriatej na 200 °C.
+### Zemiaková kaša
+Očistené a umyté zemiaky nakrájame na menšie kúsky a uvaríme v osolenej vode domäkka. Zlejeme vodu, no trochu necháme v hrnci. K zemiakom s trochou vody pridáme scedené a nasekané sušené paradajky, nasekanú čerstvú petržlenovú vňať a nastrúhaný parmezán. Popučíme a v prípade potreby dochutíme.
+### Servírovanie
+Pred podávaním zo steakov odstránime špáradlá. Servírujeme ich so zemiakovou kašou preliate omáčkou s hubami. Na záver dozdobíme čerstvými bylinkami.
+
+=== bravcove_licka_na_vine
+nazov: Bravčové líčka na víne
+pod: bravcove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-licka-na-vine | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Bravčové líčka
+800 g bravčových líčok | bravčových líčok | bravcove_stehno | 800 | g | Bravčové líčka
+soľ | soľ | sol | 0 |  | Bravčové líčka
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Bravčové líčka
+hladká múka (na pomúčenie) | hladká múka | muka | 0 |  | Bravčové líčka
+rastlinný olej | olej | olej | 0 |  | Bravčové líčka
+1 väčšia mrkva | mrkva | mrkva | 1 | ks | Bravčové líčka
+100 g zeleru | zeler | zeler | 100 | g | Bravčové líčka
+100 g anglickej slaniny | slanina | slanina | 100 | g | Bravčové líčka
+1 cibuľa | cibuľa | cibula | 1 | ks | Bravčové líčka
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Bravčové líčka
+50 g stopkového zeleru | stonkový zeler | zeler_stopkovy | 50 | g | Bravčové líčka
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica | Bravčové líčka
+250 ml suchého červeného vína | červené víno | vino_cervene | 250 | ml | Bravčové líčka
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks | Bravčové líčka
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks | Bravčové líčka
+5 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 5 | ks | Bravčové líčka
+500 ml silného hovädzieho vývaru | hovädzí vývar | vyvar | 500 | ml | Bravčové líčka
+1 lyžica masla | maslo | maslo | 1 | lyzica | Bravčové líčka
+## Zelerové pyré
+1 lyžica masla | maslo | maslo | 1 | lyzica | Zelerové pyré
+2 cibule | cibuľa | cibula | 2 | ks | Zelerové pyré
+200 g zeleru | zeler | zeler | 200 | g | Zelerové pyré
+200 ml kuracieho vývaru | kurací vývar | vyvar | 200 | ml | Zelerové pyré
+150 ml smotany na šľahanie (33 % tuku) | smotana na šľahanie | smotana_sladka | 150 | ml | Zelerové pyré
+200 g prepasírovaných uvarených zemiakov | zemiaky | zemiaky | 200 | g | Zelerové pyré
+## Na servírovanie
+100 g anglickej slaniny | slanina | slanina | 100 | g | Na servírovanie
+100 g šampiňónov | šampiňóny | sampinony | 100 | g | Na servírovanie
+100 g stopkového zeleru | stonkový zeler | zeler_stopkovy | 100 | g | Na servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Na servírovanie
+## Na ozdobenie
+crema di Balsamico | balzamikový ocot | balsamico | 0 |  | Na ozdobenie
+[postup]
+### Bravčové líčka
+[Bravčové líčka] Bravčové líčka okoreníme, osolíme a posypeme múkou. Opečieme ich v rozohriatom hrnci s olejom. Mäso vyberieme na tanier a na výpeku orestujeme mrkvu a zeler nakrájané na kocky. Po chvíli pridáme slaninu na pásiky a restujeme ďalej dozlatista. Potom pridáme cibuľu, cesnak a stonkový zeler nakrájané na väčšie kusy a paradajkový pretlak. Podlejeme vínom a ochutíme bobkovými listami, guľôčkami nového aj čierneho korenia. Vopred opečené bravčové líčka vložíme späť do hrnca a varíme.
+[Bravčové líčka] Keď sa víno zredukuje, podlejeme vývarom (líčka nemusia byť zaliate úplne). Hrniec vložíme do rúry vyhriatej na 140 - 160 °C a dusíme pod pokrievkou približne 2 hodiny. Priebežne podlievame a kontrolujeme, či je mäso mäkké. Mäso môžeme dusiť aj pri nižšej teplote (120 – 130 °C) približne 4 hodiny, bude krehkejšie.
+[Bravčové líčka] Mäkké líčka vyberieme z hrnca, omáčku precedíme a zeleninu zľahka popučíme, ale nepasírujeme ju. Omáčku zredukujeme na požadovanú hustotu a na záver primiešame maslo na zjemnenie. Necháme ešte raz prejsť varom.
+### Zelerové pyré
+[Zelerové pyré] V hrnci na rozohriatom masle restujeme dosklovita najemno nakrájanú cibuľu. Potom pridáme zeler nakrájaný na kocky, osolíme, krátko opečieme a podlejeme vývarom. Dusíme asi 20 minút domäkka. Prilejeme smotanu, necháme prejsť varom a rozmixujeme. Na záver primiešame prepasírované zemiaky.
+### Servírovanie
+Na rozpálenej panvici opečieme slaninu nakrájanú na pásiky a očistené a na štvrtiny nakrájané šampiňóny. Po chvíli pridáme stopkový zeler nakrájaný na väčšie kúsky a na záver nasekanú petržlenovú vňať.
+Bravčové líčka podávame so zelerovým pyré a opečenou slaninkou, šampiňónmi a stopkovým zelerom.
+
+=== pecene_bravcove_stehno_s_kyslou_kapustou
+nazov: Pečené bravčové stehno s kyslou kapustou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-bravcove-stehno-s-kyslou-kapustou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Bravčové stehno
+2 cibule | cibuľa | cibula | 2 | ks | Bravčové stehno
+1 celý cesnak | cesnak | cesnak | 1 | ks | Bravčové stehno
+5 bobkových listov | bobkové listy | bobkovy_list | 5 | ks | Bravčové stehno
+600 g bravčového stehna bez kosti vcelku | bravčové stehno | bravcove_stehno | 600 | g | Bravčové stehno
+soľ | soľ | sol | 0 |  | Bravčové stehno
+celá rasca | rasca | rasca | 0 |  | Bravčové stehno
+bravčový vývar (na podliatie) | vývar | vyvar | 0 |  | Bravčové stehno
+1/2 lyžice hladkej múky | hladká múka | muka | 0.5 | lyzica | Bravčové stehno
+## Kyslá kapusta
+1 lyžica bravčovej masti | bravčová masť | mast | 1 | lyzica | Kyslá kapusta
+50 g anglickej slaniny | slanina | slanina | 50 | g | Kyslá kapusta
+1 cibuľa | cibuľa | cibula | 1 | ks | Kyslá kapusta
+celá rasca | rasca | rasca | 0 |  | Kyslá kapusta
+400 g kyslej kapusty | kyslá kapusta | kapusta | 400 | g | Kyslá kapusta
+1 menší zemiak | zemiaky | zemiaky | 1 | ks | Kyslá kapusta
+## Zemiakové ňoky
+300 g zemiakov | zemiaky | zemiaky | 300 | g | Zemiakové ňoky
+1 vajíčko | vajcia | vajce | 1 | ks | Zemiakové ňoky
+100 g hrubej múky | hrubá múka | muka_hruba | 100 | g | Zemiakové ňoky
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica | Zemiakové ňoky
+1 cibuľa | cibuľa | cibula | 1 | ks | Zemiakové ňoky
+1 lyžica čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | lyzica | Zemiakové ňoky
+## Viedenská cibuľka
+1 cibuľa | cibuľa | cibula | 1 | ks | Viedenská cibuľka
+hladká múka (na obalenie) | hladká múka | muka | 0 |  | Viedenská cibuľka
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka | Viedenská cibuľka
+rastlinný olej | olej | olej | 0 |  | Viedenská cibuľka
+[postup]
+### Bravčové stehno
+[Bravčové stehno] Zapekaciu misu vyložíme cibuľou nakrájanou na rezance, olúpanými strúčikmi cesnaku nakrájanými na plátky a bobkovými listami. Potom pridáme mäso, ktoré ochutíme soľou a rascou. Podlejeme vývarom, prikryjeme pokrievkou a pečieme v rozohriatej rúre na 160 °C domäkka 2 - 2,5 hodiny. Tesne pred dokončením odokryjeme a dopečieme.
+### Kyslá kapusta
+[Kyslá kapusta] V panvici roztopíme masť a orestujeme slaninu nakrájanú na rezance spolu s najemno nasekanou cibuľou a rascou. Pridáme kapustu aj s trochou šťavy a surový nahrubo nastrúhaný ošúpaný zemiak. Dusíme pod pokrievkou na miernom plameni za občasného miešania približne 30 minút. Tesne pred dokončením pridáme soľ podľa chuti.
+### Zemiakové ňoky
+[Zemiakové ňoky] Zemiaky uvaríme v šupke v osolenej vode domäkka. Scedíme a necháme trochu vychladnúť. Potom ich ošúpeme, prepasírujeme (alebo najemno nastrúhame) do misky. Pridáme soľ, vajíčko a hrubú múku. Zamiešame a z cesta vypracujeme ňoky. Cesto je potrebné vypracovať rýchlo, aby príliš nezmäklo. Takto pripravené ňoky varíme v osolenej vriacej vode asi 3 – 4 minúty.
+[Zemiakové ňoky] V rozohriatej panvici s roztopenou masťou orestujeme cibuľu nakrájanú najemno dosklovita. Pridáme ňoky, ktoré sme práve vybrali z vriacej vody, posypeme nasekanou petržlenovou vňaťou a podávame.
+### Viedenská cibuľka
+[Viedenská cibuľka] Cibuľu nakrájame na kolieska, obalíme v zmesi hladkej múky a mletej papriky a usmažíme v rozohriatom hrnci s olejom. Smažíme na miernom ohni za občasného miešania, aby sa kolieska cibule nezlepili. Dozlatista usmaženú cibuľu preložíme na papierové utierky, aby sme sa zbavili prebytočného tuku.
+### Servírovanie
+Hotové mäso vyberieme z misy a zvyšný tuk zahustíme hladkou múkou. Tuk krátko povaríme, precedíme, prípadne i prepasírujeme. Nakrájané mäso podávame s kapustou a zemiakovými ňoky. Jedlo prelejeme výpekom a dochutíme viedenskou cibuľkou.

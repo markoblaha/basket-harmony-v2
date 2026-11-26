@@ -113,7 +113,8 @@ function nounPattern(ing: Ingredient): string | null {
   if (SAID[ing.food]) return SAID[ing.food]!;
   const ws = words(ing);
   const noun = ws.find((w) => !ADJ.test(w)) ?? ws[ws.length - 1];
-  return noun ? esc(stem(noun)) : null;
+  // „pečivo“ → „peči“ by zachytilo aj „pečieme“, „pečie“ (sloveso) – ponechá sa „pečiv“.
+  return noun ? esc(noun === "pečivo" ? "pečiv" : stem(noun)) : null;
 }
 
 /** Slová, ktoré pred zmienkou znamenajú, že sa pridáva len časť suroviny. */

@@ -173,6 +173,10 @@ describe("množstvá priamo v postupe", () => {
   const ing = (food: string, qty: number, unit: string, label: string, orig: string, group?: string) => ({ food, qty, unit, label, orig, ...(group ? { group } : {}) });
   const amountOf = (x: { orig?: string }) => leadAmount(x.orig ?? "");
   const show = (segs: { text: string; amt?: string; part?: boolean }[]) => segs.map((x) => x.text + (x.amt ? ` (${x.part ? "z " : ""}${x.amt})` : "")).join("");
+  it("pečivo nie je sloveso „pečieme“", () => {
+    const s = [ing("chlieb", 0.5, "ks", "pečivo", "1/2 bieleho chleba alebo iného pečiva")];
+    expect(stepAmounts([{ text: "Pečieme bez pokrievky. Podávame s pečivom." }], s as never, amountOf).map(show)).toEqual(["Pečieme bez pokrievky. Podávame s pečivom (1/2 ks)."]);
+  });
   it("krok pred skupinou berie surovinu z hlavného zoznamu („osoľte“ mäso, nie soľ do knedlí); worcester nie je „omáčka“", () => {
     const s = [ing("sol", 0, "", "soľ", "soľ"), ing("sol", 10, "g", "soľ", "10 g soli", "Na knedle"), ing("worcester", 1, "lyzica", "worcesterová omáčka", "1 polievková lyžica worcesterovej omáčky")];
     const out = stepAmounts([{ text: "Mäso osoľte. Pridajte worcester." }, { text: "Potierajte pripravenou omáčkou." }, { text: "Zmiešajte múku a soľ.", ingGroup: "Na knedle" }], s as never, amountOf);
