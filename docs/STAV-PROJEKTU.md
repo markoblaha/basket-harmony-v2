@@ -1264,6 +1264,8 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     jelenie, diviak, jahňacie, šunka, škvarky, špecle, pohánka, červená kapusta, kapary, ľadový šalát). Množstvá v postupe:
     „1 a ½ lyžičky“ (bolo „1 ks“), zlomok pred slovom („¼ lyžičkou“) je zadané množstvo, „po ¼ pridávame“ nie;
     porovnanie 2 635 krokov 549 receptov – 11 zmien, všetky zlepšenie.
+    Čevapčiči: stránka Lidla uvádza „4 min“ a „60 porcií“ (500 g mäsa) – chyba zdroja; čas sa neukazuje (ako keď ho stránka
+    neuvádza, inak by recept padol medzi rýchle), porcie ostávajú podľa stránky – na rozhodnutie majiteľa.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

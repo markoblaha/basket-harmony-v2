@@ -391,7 +391,6 @@ Zemiakový prívarok podávame s fašírkami.
 nazov: Čevapčiči s tzatziki dipom
 pod: mlete
 vytazok: 60 porcií | porcie: 60 | scale: free
-stranka: cas=4 min
 zdroj: https://kuchynalidla.sk/recepty/cevapcici-s-tzatziki-dipom | Kuchyňa Lidla | LIDL |  | 
 jazyk: sk
 [suroviny]
