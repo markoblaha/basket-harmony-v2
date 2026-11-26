@@ -27,7 +27,7 @@ male_fotky: ano
 ### Korpus
 [Korpus] V mixéri rozomelieme sušienky, zmiešame s hladkou múkou a roztopeným maslom. Vzniknutou zmesou vystelieme dno formy a vyrobíme aj 1 cm vysoké okraje po celom obvode formy. Pomocou lyžičky zmes rovnomerne utlačíme. Sušienkový korpus dáme zapiecť na 10 minút do rúry vyhriatej na 180 °C. Predpečený korpus necháme vychladnúť.
 ### Náplň
-[Náplň] V robote zmiešame nátierku z čerstvého syra, tvaroh a smotanu. Vo vodnom kúpeli roztopíme čokoládu. K tvarohovej zmesi na najnižšej rýchlosti zašľaháme po jednom vajíčka. Potom ešte zašľaháme vlažnú roztopenú čokoládu. Na predpečený korpus rovnomerne nalejeme malú časť krému. Naň poukladáme vrstvu sušienok a pritlačíme ku dnu, aby sa počas pečenia nehýbali. Zalejeme zvyšným krémom a pečieme v rúre vyhriatej na 120 °C približne 1 hodinu. Upečený cheesecake necháme vychladnúť a následne ho dáme stuhnúť do chladničky.
+[Náplň] V kuchynskom robote zmiešame nátierku z čerstvého syra, tvaroh a smotanu. Vo vodnom kúpeli roztopíme čokoládu. K tvarohovej zmesi na najnižšej rýchlosti zašľaháme po jednom vajíčka. Potom ešte zašľaháme vlažnú roztopenú čokoládu. Na predpečený korpus rovnomerne nalejeme malú časť krému. Naň poukladáme vrstvu sušienok a pritlačíme ku dnu, aby sa počas pečenia nehýbali. Zalejeme zvyšným krémom a pečieme v rúre vyhriatej na 120 °C približne 1 hodinu. Upečený cheesecake necháme vychladnúť a následne ho dáme stuhnúť do chladničky.
 ### Poleva
 [Poleva] Smotanu s cukrom vymiešame dohladka a rovnomerne nanesieme na cheesecake. Necháme ho stuhnúť v chladničke ideálne cez noc. Na druhý deň uvoľníme z formy a ozdobíme sušienkami.
 
@@ -100,7 +100,7 @@ jazyk: sk
 ### Korpus
 [Korpus] Sušienky rozomelieme najemno, primiešame kokos a roztopené maslo. Zmesou vystelieme dno tortovej formy, rovnomerne utlačíme a pečieme v rúre vyhriatej na 180 °C približne 10 minút.
 ### Krém
-[Krém] Nasekanú čokoládu roztopíme vo vodnom kúpeli. V robote vymiešame nátierku z čerstvého syra spolu so smotanou. Postupne po jednom zašľaháme vajcia. Prisypeme Zlatý klas, prilejeme roztopenú čokoládu a zašľaháme. Krém rozdelíme na dve polovice. Do jednej polovice primiešame mangové pyré a do druhej malinové. Na vychladnutý korpus nalejeme najprv mangový krém.
+[Krém] Nasekanú čokoládu roztopíme vo vodnom kúpeli. V kuchynskom robote vymiešame nátierku z čerstvého syra spolu so smotanou. Postupne po jednom zašľaháme vajcia. Prisypeme Zlatý klas, prilejeme roztopenú čokoládu a zašľaháme. Krém rozdelíme na dve polovice. Do jednej polovice primiešame mangové pyré a do druhej malinové. Na vychladnutý korpus nalejeme najprv mangový krém.
 TIP: Aby sa vrstvy nezmiešali, cheesecake odložíme na 20 minút do mrazničky.
 [Krém] Potom na stuhnutú mangovú vrstvu nanesieme malinový krém a pečieme v rúre vyhriatej na 160 °C približne 25 minút. Upečený cheesecake necháme vo forme vychladnúť.
 ### Poleva
@@ -243,7 +243,7 @@ male_fotky: ano
 ### Craqueline
 [Craqueline] Všetky suroviny vymiešame na kompaktné cesto. Potom ho rozvaľkáme medzi dvoma papiermi na pečenie na hrúbku cca 3 mm a odložíme do mrazničky.
 ### Éclairs
-[Éclairs] Do hrnca dáme variť mlieko, vodu, maslo, cukor a štipku soli. Keď sa maslo rozpustí a zmes začne vrieť, prisypeme múku a dôkladne miešame. Vzniknuté cesto za stáleho miešania odpaľujeme v hrnci 2 – 3 minúty, kým sa začne odliepať od stien hrnca. Preložíme ho do robota a miešame na najnižšej rýchlosti, kým vychladne. Následne primiešame po jednom vajíčka. Cestom naplníme cukrárskeho vrecko s hladkou špičkou.
+[Éclairs] Do hrnca dáme variť mlieko, vodu, maslo, cukor a štipku soli. Keď sa maslo rozpustí a zmes začne vrieť, prisypeme múku a dôkladne miešame. Vzniknuté cesto za stáleho miešania odpaľujeme v hrnci 2 – 3 minúty, kým sa začne odliepať od stien hrnca. Preložíme ho do kuchynského robota a miešame na najnižšej rýchlosti, kým vychladne. Následne primiešame po jednom vajíčka. Cestom naplníme cukrárskeho vrecko s hladkou špičkou.
 [Éclairs] Na plech vystlaný papierom na pečenie nanesieme pásiky (cca 1,5 x 10 cm). Z craqueline odstránime papier na pečenie a nakrájame na pásy (cca 2 x 10 cm). Tie opatrne položíme na vrch éclairs. Vložíme do rúry predhriatej na 200 °C, teplotu znížime na 180 °C a pečieme 20 – 25 minút. Počas pečenia rúru neotvárame.
 ### Krém
 [Krém] Mascarpone so smotanou a cukrom vyšľaháme do tuha. Prisypeme kokos a došľaháme. Krémom naplníme cukrárske vrecko a odložíme do chladničky.
@@ -311,7 +311,7 @@ práškový cukor (na ozdobenie krémeša) | práškový cukor | cukor_mly | 0 |
 hladkú múku (na posypanie papiera na pečenie) | hladká múka | muka | 0 |  | Ešte budeme potrebovať
 [postup]
 ### Medové pláty
-[Medové pláty] Všetky ingrediencie dáme do robota s nadstavcom lopatka a vymiesime kompaktné cesto, ktoré zabalené necháme v chladničke aspoň hodinu odpočinúť. Potom ho rozdelíme na dve polovice a rozvaľkáme na pomúčenom papieri na pečenie na tenko do tvaru obdĺžnika. Vyrežeme obdĺžnik s rozmermi 30 x 20 cm. Preložíme na plech a pečieme v rozohriatej rúre na 180 °C približne 10 minút. Dávame pozor, aby sa cesto nepripieklo. Rovnakým spôsobom upečieme aj druhý plát.
+[Medové pláty] Všetky ingrediencie dáme do kuchynského robota s nadstavcom lopatka a vymiesime kompaktné cesto, ktoré zabalené necháme v chladničke aspoň hodinu odpočinúť. Potom ho rozdelíme na dve polovice a rozvaľkáme na pomúčenom papieri na pečenie na tenko do tvaru obdĺžnika. Vyrežeme obdĺžnik s rozmermi 30 x 20 cm. Preložíme na plech a pečieme v rozohriatej rúre na 180 °C približne 10 minút. Dávame pozor, aby sa cesto nepripieklo. Rovnakým spôsobom upečieme aj druhý plát.
 ### Snehový pudingový krém
 [Snehový pudingový krém] Mlieko necháme zovrieť v hrnci. Medzitým Zlatý klas vymiešame s vaječnými žĺtkami dohladka. Primiešame polovicu cukru. Bielky šľaháme so štipkou soli a zvyšným cukrom. Do vaječnej zmesi prilejeme trochu horúceho mlieka a premiešame. Následne zmes vlejeme naspäť do hrnca so zvyšným mliekom a za stáleho miešania uvaríme hustý puding. Horúci puding prilejeme k šľahajúcim sa bielkam. Krém rovnomerne nanesieme na upečený plát a dáme stuhnúť do chladničky.
 ### Medový krémeš

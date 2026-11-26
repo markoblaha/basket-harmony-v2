@@ -56,7 +56,7 @@ jazyk: sk
 [postup]
 ### Cesto
 [Cesto] V teplom mlieku rozmiešame rozdrobené droždie, polovicu cukru a lyžicu múky. Necháme na teplom mieste približne 5 – 10 minút podkysnúť.
-[Cesto] Potom v robote zmiešame všetky zvyšné suroviny spolu s vykysnutým kváskom a na strednej rýchlosti vymiesime elastické cesto. Následne ho rukami pár ťahmi premiesime, rozdelíme na 3 rovnaké časti, zabalíme do fólie a necháme 10 minút odpočinúť v chladničke.
+[Cesto] Potom v kuchynskom robote zmiešame všetky zvyšné suroviny spolu s vykysnutým kváskom a na strednej rýchlosti vymiesime elastické cesto. Následne ho rukami pár ťahmi premiesime, rozdelíme na 3 rovnaké časti, zabalíme do fólie a necháme 10 minút odpočinúť v chladničke.
 [Cesto] Každú časť na pomúčenej ploche rozvaľkáme na rozmer plechu a prebytočné okraje zrežeme.
 ### Náplň
 [Náplň] Na dno plechu vystlaného papierom na pečenie uložíme prvý plát. Poprepichujeme ho vidličkou, potrieme polovicou lekváru a posypeme polovicou zmesi orechov a cukru. Opatrne pomocou lyžice utlačíme. Rovnakým spôsobom pripravíme ďalšiu vrstvu.
@@ -179,7 +179,7 @@ jazyk: sk
 [Korpus] Dva rovnaké plechy na pečenie vystelieme papierom a cesto rozdelené na dve polovice rovnomerne nanesieme na plechy. Pečieme v rúre vyhriatej na 170 °C približne 20 minút. Po upečení necháme pláty cesta vychladnúť na plechu.
 ### Krém
 [Krém] V hrnci zmiešame kukuričný škrob, múku, cukor a žĺtky. Prilejeme mlieko, zmes rozmiešame dohladka a uvaríme hustý puding.
-[Krém] Horúci puding šľaháme v robote a keď mierne vychladne, pridáme maslo izbovej teploty a opäť prešľaháme.
+[Krém] Horúci puding šľaháme v kuchynskom robote a keď mierne vychladne, pridáme maslo izbovej teploty a opäť prešľaháme.
 [Krém] Vychladnuté pláty cesta rozkrojíme na polovicu a potrieme vrstvou džemu a krému. Preložíme ďalším plátom a pokračujeme, kým spracujeme všetky pláty cesta, džem a krém. Dezert necháme stuhnúť v chladničke ideálne do ďalšieho dňa.
 ### Poleva
 [Poleva] V mise zmiešame cukor s tuzemákom. Čokoládu s olejom zohrejeme a prelejeme do cukrárskeho vrecka.

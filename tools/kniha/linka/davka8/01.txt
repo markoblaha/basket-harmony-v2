@@ -104,9 +104,9 @@ kôra z 1 pomaranča | pomarančová kôra | pomarancova_kora | 1 | ks | Náplň
 100 g vlašských orechov | vlašské orechy | orechy | 100 | g | Poleva
 [postup]
 ### Košíčky
-[Košíčky] Múku, cukor, mleté mandle, prášok do pečiva, maslo, kôru z pomaranča a žĺtok vymiešame v robote na kompaktné cesto. Vymiesené cesto preložíme do formičiek.
+[Košíčky] Múku, cukor, mleté mandle, prášok do pečiva, maslo, kôru z pomaranča a žĺtok vymiešame v kuchynskom robote na kompaktné cesto. Vymiesené cesto preložíme do formičiek.
 ### Náplň
-[Náplň] Mleté vlašské orechy, práškový cukor, hladkú múku, kukuričný škrob, mletú škoricu, roztopené maslo, vajcia a škoricový likér vymiešame v robote na hladkú hmotu. Náplň ochutíme pomarančovou kôrou, prelejeme do cukrárskeho vrecka bez špičky a nanesieme ju na pripravené košíčky. Pečieme v rúre vyhriatej na 180 °C približne 15 minút. Upečené košíčky vyberieme z formy. Necháme vychladnúť, potrieme marhuľovým džemom a namočíme v čokoláde roztopenej s olejom vo vodnom kúpeli.
+[Náplň] Mleté vlašské orechy, práškový cukor, hladkú múku, kukuričný škrob, mletú škoricu, roztopené maslo, vajcia a škoricový likér vymiešame v kuchynskom robote na hladkú hmotu. Náplň ochutíme pomarančovou kôrou, prelejeme do cukrárskeho vrecka bez špičky a nanesieme ju na pripravené košíčky. Pečieme v rúre vyhriatej na 180 °C približne 15 minút. Upečené košíčky vyberieme z formy. Necháme vychladnúť, potrieme marhuľovým džemom a namočíme v čokoláde roztopenej s olejom vo vodnom kúpeli.
 ### Servírovanie
 Orechové košíčky na povrchu ozdobíme vlašskými orechmi.
 
@@ -329,7 +329,7 @@ male_fotky: ano
 50 g kávových zŕn | kávové zrná | kava | 50 | g | Na ozdobu
 [postup]
 ### Linecké cesto
-[Linecké cesto] Múku, cukor, štipku soli a maslo vymiešame v robote s nadstavcom lopatka na mrveničku. Pridáme žĺtky a rozpustnú kávu. Cesto ručne premiesime a zabalíme do fólie. Necháme ho aspoň 60 – 120 minút odpočinúť v chladničke. Stuhnuté cesto rozvaľkáme na pomúčenej pracovnej doske na 2 mm plát. Z cesta vykrajujeme kolieska, ktoré ukladáme na plech vystlaný papierom na pečenie. Pečieme ich v rúre vyhriatej na 180 °C približne 10 – 15 minút. Po upečení necháme kolieska úplne vychladnúť.
+[Linecké cesto] Múku, cukor, štipku soli a maslo vymiešame v kuchynskom robote s nadstavcom lopatka na mrveničku. Pridáme žĺtky a rozpustnú kávu. Cesto ručne premiesime a zabalíme do fólie. Necháme ho aspoň 60 – 120 minút odpočinúť v chladničke. Stuhnuté cesto rozvaľkáme na pomúčenej pracovnej doske na 2 mm plát. Z cesta vykrajujeme kolieska, ktoré ukladáme na plech vystlaný papierom na pečenie. Pečieme ich v rúre vyhriatej na 180 °C približne 10 – 15 minút. Po upečení necháme kolieska úplne vychladnúť.
 ### Kávový krém
 [Kávový krém] Zlaté steblo vymiešame so žĺtkami, vanilínovým cukrom, trochou mlieka a kávou. Miešame, kým odstránime hrudky a následne prilejeme zvyšné mlieko. Za stáleho miešania uvaríme hustý puding. Uvarený kávový puding prelejeme do misky a prikryjeme ho fóliou, aby sa na ňom nevytvorila koža. Kým puding chladne, vymiešame maslo s práškovým cukrom. Do maslovej zmesi pridáme rozmiešaný kávový puding. Krémom naplníme cukrárske vrecko s ozdobnou zúbkovanou špičkou. Necháme ho stuhnúť v chladničke. Koliesko naplníme krémom a prikryjeme druhým kolieskom. Na záver ich namočíme do roztopenej čokolády a ozdobíme celými kávovými zrnami.
 

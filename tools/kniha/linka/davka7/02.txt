@@ -265,7 +265,7 @@ male_fotky: ano
 300 g dlhých cukrárskych piškót | cukrárske piškóty | piskoty | 300 | g | Ešte budeme potrebovať
 100 g pistácií | pistácie | pistacie | 100 | g | Ešte budeme potrebovať
 [postup]
-V robote s nadstavcom metlička vymiešame žĺtky a vajce. V menšom hrnci zohrievame cukor s vodou. Cukrový sirup by mal mať 112 °C. Postupne po stene misky ho prilievame k šľahajúcim sa vajciam. Šľaháme do vychladnutia. V druhej miske vyšľaháme smotanu na šľahanie s mascarpone dopolotuha. Pridáme pistáciový krém a došľaháme. Krém ešte ručne premiešame a vaječno-cukrovú zmes prelejeme k pistáciovému krému. Zmes preložíme do cukrárskeho vrecka bez špičky. Rozpustnú kávu zmiešame s horúcou vodou. Prilejeme tuzemák a premiešame. Keď kávová zmes vychladne, namáčame do nej piškóty a ukladáme ich na dno formy. Na piškóty uložíme krém, pokračujeme vrstvou piškót namočených v káve a následne opäť vrstvou krému. Tiramisu necháme stuhnúť v chladničke ideálne do druhého dňa. Pred podávaním ho posypeme nasekanými pistáciami.
+V kuchynskom robote s nadstavcom metlička vymiešame žĺtky a vajce. V menšom hrnci zohrievame cukor s vodou. Cukrový sirup by mal mať 112 °C. Postupne po stene misky ho prilievame k šľahajúcim sa vajciam. Šľaháme do vychladnutia. V druhej miske vyšľaháme smotanu na šľahanie s mascarpone dopolotuha. Pridáme pistáciový krém a došľaháme. Krém ešte ručne premiešame a vaječno-cukrovú zmes prelejeme k pistáciovému krému. Zmes preložíme do cukrárskeho vrecka bez špičky. Rozpustnú kávu zmiešame s horúcou vodou. Prilejeme tuzemák a premiešame. Keď kávová zmes vychladne, namáčame do nej piškóty a ukladáme ich na dno formy. Na piškóty uložíme krém, pokračujeme vrstvou piškót namočených v káve a následne opäť vrstvou krému. Tiramisu necháme stuhnúť v chladničke ideálne do druhého dňa. Pred podávaním ho posypeme nasekanými pistáciami.
 
 === citronove_tiramisu
 nazov: Citrónové tiramisu
@@ -303,7 +303,7 @@ TIP: Krém je hotový, keď po vareške prejdeme prstom a krém sa nezleje.
 [Citrónový krém] Citrónový krém necháme úplne vychladnúť a následne ho prelejeme do cukrárskeho vrecka.
 ### Tiramisu krém
 [Tiramisu krém] 1 vajce a žĺtky vyšľaháme ručným šľahačom nad parou do hustej svetlej peny.
-[Tiramisu krém] Mascarpone so smotanou na šľahanie vyšľaháme v robote s nadstavcom metlička.
+[Tiramisu krém] Mascarpone so smotanou na šľahanie vyšľaháme v kuchynskom robote s nadstavcom metlička.
 [Tiramisu krém] Obe zmesi spojíme a zľahka premiešame.
 [Tiramisu krém] V menšej miske zmiešame med s citrónovou šťavou.
 [Tiramisu krém] Na dno formy uložíme vrstvu piškót, ktoré polejeme medovo-citrónovým sirupom.

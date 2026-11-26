@@ -1293,6 +1293,8 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     `…048_meat_zverina`, nasadená v testovacej DB): 6 receptov s jelením a diviačím mäsom preradených; hľadanie rozumie
     „zverina/divina“. Jahňacie ostáva pod hovädzím (len zverina podľa pokynu). Funkcia `recipe-ai` má „zverina“ v kóde,
     **ešte nie je nasadená** (v testovacej je stále v8 – nasadiť spolu s ďalšou zmenou funkcie).
+    **„Robot“ → „kuchynský robot“ (26. 11., pokyn majiteľa):** 21 receptov v testovacej DB („v robote“, „do robota“,
+    „v robotovi“) aj zdrojové `davka*/*.txt`; pravidlo v `POSTUP.md`.
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)

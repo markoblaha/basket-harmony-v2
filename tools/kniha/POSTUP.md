@@ -16,6 +16,7 @@ história a rozhodnutia majiteľa v `docs/STAV-PROJEKTU.md`.
 - **Kroky po odsekoch stránky** – jeden odsek = jeden krok (nedeliť, nespájať). Rady zo stránky („Tip:“, „NĚCO NAVÍC“,
   „TIPY & TRIKY“) → políčko tip pri kroku, preložené celé. Redakčné články pod receptom („5 krokov k…“, otázka
   v nadpise) a odkazy (Instagram, video, „recept vám pripravil…“) sa neberú.
+- Slovník kuchyne: „v robote/do robota“ vždy „v kuchynskom robote / do kuchynského robota“ (pokyn majiteľa 26. 11.).
 - **Fotky len zo stránky receptu** (nie fotobanka, nie ilustračná); ak titulná fotka neukazuje jedlo, zvoliť inú.
 - **Zdroje:** len redakčné / profesionálne recepty – Apetit (redakcia), Víkendové pečení, Kuchyňa Lidla, Dr. Oetker
   CZ/SK, Recepty.cz (autori Redakce, F.O.O.D.), lecker.de. Nie recepty používateľov, nie recepty z hotových zmesí.

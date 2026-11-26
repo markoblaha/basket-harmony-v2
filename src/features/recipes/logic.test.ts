@@ -179,7 +179,7 @@ describe("časy úkonov v kroku (každý zvlášť)", () => {
     expect(stepTimers("Pečte jednu hodinu a desať minút.")).toEqual([{ min: 70, label: "pečte" }]);
     expect(stepTimers("Opekajte ešte tri až štyri minúty.")).toEqual([{ min: 3, label: "opekajte" }]);
     expect(stepTimers("Ak šľaháte ručne, trvá to asi 40 minút.")).toEqual([]);
-    expect(stepTimers("Miesime 20 minút, v robote 10 minút.").map((x) => x.label)).toEqual(["miesime", ""]);
+    expect(stepTimers("Miesime 20 minút, v kuchynskom robote 10 minút.").map((x) => x.label)).toEqual(["miesime", ""]);
     expect(stepTimers("Premiešajte.", 12)).toEqual([{ min: 12, label: "" }]);
   });
   it("zverina vo vyhľadávaní", async () => {

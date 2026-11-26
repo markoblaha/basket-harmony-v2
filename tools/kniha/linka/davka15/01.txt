@@ -83,7 +83,7 @@ Po pár minútach pridáme zabalené koreniny, zalejeme vodou, dochutíme soľou
 Uvarené mäso spolu s koreninami vyberieme na tanier. Omáčku rozmixujeme, prilejeme smotanu a ak je omáčka príliš hustá, tak aj mlieko. Na miernom ohni krátko prehrejeme a dochutíme citrónovou šťavou.
 ### Kysnutá knedľa
 [Kysnutá knedľa] V menšej miske zmiešaním cukru, rozdrobeného droždia, 40 g hladkej múky a 200 ml teplého mlieka pripravíme kvások. Necháme ho približne 10 minút na teplom mieste napučať.
-[Kysnutá knedľa] V robotovi zmiešame obe zvyšné múky, soľ a pripravený kvások. Postupne podľa potreby prilievame asi 100 ml mlieka.
+[Kysnutá knedľa] V kuchynskom robote zmiešame obe zvyšné múky, soľ a pripravený kvások. Postupne podľa potreby prilievame asi 100 ml mlieka.
 TIP: Správne vymiesené cesto sa odliepa od stien misky. Ak je cesto príliš riedke alebo husté, môžeme po trochách pridávať múku alebo mlieko.
 [Kysnutá knedľa] Cesto pomúčenými rukami našponuje, vrátime naspäť do misky, poprášime múkou, prikryjeme utierkou a necháme na teplom mieste približne polhodinu kysnúť.
 [Kysnutá knedľa] Cesto rozdelíme na 3 časti (počet záleží od veľkosti parného hrnca), z ktorých vypracujeme knedle. Posypeme ich múkou, prikryjeme utierkou a necháme 5 minút kysnúť.
@@ -159,7 +159,7 @@ soľ | soľ | sol | 0 |  | Znojemský guláš
 [Znojemský guláš] V rozpálenom hrnci orestujeme cibuľu. Po chvíli pridáme mäso, ochutíme rascou, soľou a čiernym korením. Dusíme, kým sa odparí všetka tekutina. Pridáme pretlak, ktorý chvíľu orestujeme a prisypeme hladkú múku a sladkú mletú papriku. Zalejeme vodou, pridáme pretlačené strúčiky cesnaku a varíme, kým mäso zmäkne. Na záver ochutíme majoránom.
 [Znojemský guláš] Kyslé uhorky pridáme podľa chuti priamo do gulášu alebo až pri servírovaní na mäso v tanieri.
 ### Knedľa
-[Knedľa] V teplej vode rozmiešame droždie a cukor. Necháme odstáť. V mise zmiešame múku, soľ a olej. Prilejeme kvások a v robote vymiesime jemné cesto. Prikryjeme ho fóliou a necháme 45 minút kysnúť.
+[Knedľa] V teplej vode rozmiešame droždie a cukor. Necháme odstáť. V mise zmiešame múku, soľ a olej. Prilejeme kvások a v kuchynskom robote vymiesime jemné cesto. Prikryjeme ho fóliou a necháme 45 minút kysnúť.
 [Knedľa] Vykysnuté cesto vytvarujeme do tvaru bochníka. Opäť prikryjeme fóliou a necháme podkysnúť približne 10 minút. Knedľu naparujeme na utierke v hrnci s vriacou vodou približne 20 minút.
 ### Servírovanie
 Znojemský guláš podávame s parenou knedľou.
@@ -393,7 +393,7 @@ morská soľ v mlynčeku | soľ | sol | 0 |  | Chrenová omáčka
 [Hovädzie plátky] Do očisteného mäsa urobíme tenkým nožom asi 12 otvorov, do ktorých vložíme na polovice prekrojené strúčiky cesnaku. Mäso prerežeme na polovicu, zo všetkých strán osolíme, okoreníme a sprudka restujeme na olivovom oleji v rozpálenom veľkom kastróle. Počas restovania ho otáčame. Keď sa zatiahne, pridáme k nemu na väčšie kúsky nakrájanú koreňovú zeleninu (mrkvy, zeler, cibuľu), nové korenie a bobkové listy.
 [Hovädzie plátky] Po približne 5 minútach podlejeme vínom a chvíľu povaríme, aby sa z neho odparil alkohol. Potom prilejeme horúcu vodu tak, aby bolo mäso zaliate. Prikryjeme pokrievkou a na miernom ohni dusíme domäkka približne 60 – 90 minút. Pred podávaním ho nakrájame na plátky.
 ### Parená knedľa
-[Parená knedľa] V teplej vode rozmiešame rozdrobené droždie a cukor. Necháme na teplom mieste približne 10 minút kysnúť. V robote s lopatkovým nadstavcom vymiesime z múky, soli, vajca a pripraveného kvásku hladké cesto, ktoré sa odliepa od stien misky.
+[Parená knedľa] V teplej vode rozmiešame rozdrobené droždie a cukor. Necháme na teplom mieste približne 10 minút kysnúť. V kuchynskom robote s lopatkovým nadstavcom vymiesime z múky, soli, vajca a pripraveného kvásku hladké cesto, ktoré sa odliepa od stien misky.
 TIP: Ak je cesto príliš riedke alebo husté, môžeme po trochách pridávať múku alebo mlieko.
 [Parená knedľa] Cesto pomúčenými rukami našponuje, vrátime naspäť do misky, poprášime múkou, prikryjeme utierkou a necháme na teplom mieste približne 20 minút podkysnúť.
 [Parená knedľa] Cesto rozdelíme na 3 časti (počet záleží od veľkosti parného hrnca), z ktorých vypracujeme bochníky. Prikryjeme ich utierkou a necháme 5 minút kysnúť. Potom z nich vypracujeme knedle, ktoré v závislosti od veľkosti naparujeme v hrnci 15 – 20 minút. Hotovú knedľu poprepichujeme špáradlom.
