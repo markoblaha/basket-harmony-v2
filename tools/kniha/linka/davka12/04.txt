@@ -316,7 +316,7 @@ jazyk: sk
 2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
 1 konzerva krájaných paradajok Nostia | krájané paradajky v konzerve | paradajky_kraj | 1 | ks
 2 kocky zeleninového bujónu Cusina | bujón | bujon | 2 | ks
-2 litre vody | voda | voda | 2 | ks
+2 litre vody | voda | voda | 2000 | ml
 soľ | soľ | sol | 0 | 
 mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
 1/2 lyžičky sušeného oregana | oregano | oregano | 0.5 | lyzicka

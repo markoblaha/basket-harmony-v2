@@ -99,7 +99,7 @@ jazyk: sk
 [suroviny]
 4 lyžice gazdovskej masti | bravčová masť | mast | 4 | lyzica
 200 g cibule | cibuľa | cibula | 200 | g
-400 g hovädzieho predného mäsa bez kosti, vcelku | hovädzie predné mäso | hovadzie | 400 | g
+400 g hovädzieho predného mäsa bez kosti, vcelku | hovädzie predné mäso | hovadzie_predne | 400 | g
 celá rasca | rasca | rasca | 0 | 
 2 strúčiky cesneku | cesnak | cesnak | 2 | ks
 2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica

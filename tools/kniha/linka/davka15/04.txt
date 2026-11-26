@@ -1,0 +1,466 @@
+=== hovadzi_hamburger
+nazov: Hovädzí hamburger
+pod: mlete
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzi-hamburger | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+500 g mletého hovädzieho mäsa | mleté hovädzie mäso | mlete_hovadzie | 500 | g
+1 a 1/2 červenej cibule | červená cibuľa | cervena_cibula | 1.5 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks
+3 lyžičky jemného kečupu | kečup | kecup | 3 | lyzicka
+1 lyžička plnotučnej horčice | horčica | horcica | 1 | lyzicka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 a 1/4 lyžičky mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1.25 | lyzicka
+4 lyžice strúhanky | strúhanka | struhanka | 4 | lyzica
+olivový olej | olivový olej | olivovy_olej | 0 | 
+6 lyžíc majonézy | majonéza | majoneza | 6 | lyzica
+šťava z 1 citróna | citrón | citron | 1 | ks
+150 g cherry paradajok | paradajky | paradajky | 150 | g
+1 lyžička balsamica | balzamikový ocot | balsamico | 1 | lyzicka
+čerstvá bazalka | bazalka | bazalka | 0 | 
+6 bielych alebo hamburgerových žemlí | žemle | zemla | 6 | ks
+250 g mozzarelly | mozzarella | mozzarella | 250 | g
+[postup]
+### Hovädzí hamburger
+Na panvici na troche olivového oleja orestujeme 1 červenú cibuľu nasekanú nadrobno. Necháme ju trochu vychladnúť.
+V miske zmiešame mleté hovädzie mäso, 2 nasekané strúčiky cesnaku, petržlenovú vňať, 1 žĺtok s orestovanou cibuľou. Ochutíme kečupom, horčicou, soľou, korením, ¼ lyžičkou mletej papriky.
+Ak je mäsová zmes príliš riedka, môžeme pridať strúhanku. Mäsovú zmes rozdelíme na 6 rovnako veľkých častí, z ktorých rukami vytvarujeme 6 fašírok. Aby sa nám mäso nelepilo na ruky, môžeme si ich potrieť olivovým olejom. Pripravené fašírky odložíme do chladničky a vyberieme ich tesne pred grilovaním.
+Mäsové fašírky pokvapkáme olivovým olejom a položíme ich na gril. Grilujeme z oboch strán, aby bolo mäso nielen prepečené, ale aj šťavnaté. Môžeme ich pripraviť aj na dobre rozpálenej grilovacej panvici.
+### Papriková majonéza
+Majonézu zmiešame s 1 lyžičkou mletej sladkej papriky a citrónovou šťavou. Odložíme na chvíľu do chladničky.
+### Salsa
+V miske zmiešame nadrobno nasekanú zeleninu - ½ červenej cibule, 1 strúčik cesnaku a cherry paradajky. Ochutíme soľou a čiernym korením. Prilejeme balsamico a 3 lyžice olivového oleja. Salsu odložíme na 30 minút do chladničky. Pred servírovaním pridáme lístky čerstvej bazalky nasekanej nadrobno. Podľa potreby dochutíme soľou a čiernym korením.
+### Servírovanie
+Žemle prekrojíme na polovice, každú pokvapkáme olivovým olejom a opečieme na grile alebo grilovacej panvici dozlatista. Spodnú časť žemle potrieme cesnakom a paprikovou majonézou, položíme plátok mozzarelly, fašírku, opäť plátok mozzarelly a na záver pridáme salsu. Prikryjeme vrchnou časťou žemle a podávame.
+
+=== smash_burger
+nazov: Smash burger
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/smash-burger | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Žemle
+50 ml mlieka | mlieko polotučné | mlieko | 50 | ml | Žemle
+90 ml vody | voda | voda | 90 | ml | Žemle
+12 g čerstvého droždia | droždie | drozdie | 12 | g | Žemle
+320 g hladkej múky | hladká múka | muka | 320 | g | Žemle
+50 g masla | maslo | maslo | 50 | g | Žemle
+1 vajce | vajcia | vajce | 1 | ks | Žemle
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Žemle
+8 g soli | soľ | sol | 8 | g | Žemle
+1 vajce na potretie žemlí | žemle | zemla | 1 | ks | Žemle
+20 g masla na opekanie žemlí | žemle | zemla | 20 | g | Žemle
+## Dresing
+4 lyžice majonézy | majonéza | majoneza | 4 | lyzica | Dresing
+½ cibule | cibuľa | cibula | 0.5 | ks | Dresing
+1 kyslá uhorka | kyslé uhorky | uhorky_kysle | 1 | ks | Dresing
+½ lyžičky sušeného cesnaku | sušený cesnak | cesnak_suseny | 0.5 | lyzicka | Dresing
+soľ | soľ | sol | 0 |  | Dresing
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Dresing
+## Zelenina
+2 paradajky | paradajky | paradajky | 2 | ks | Zelenina
+¼ ľadového šalátu | ľadový šalát | salat_ladovy | 0.25 | ks | Zelenina
+## Ešte budeme potrebovať
+1 kg mletého hovädzieho mäsa na burger | mleté hovädzie mäso | mlete_hovadzie | 1000 | g | Ešte budeme potrebovať
+100 g plátkov syra cheddar Valley Spire | čedar | cedar | 100 | g | Ešte budeme potrebovať
+[postup]
+### Cesto
+V teplom mlieku s vodou rozmiešame droždie a necháme odstáť, kým začne pracovať. V mise zmiešame múku, maslo, vajce, žĺtok, soľ, kvások a zo zmesi vymiesime cesto.
+Vypracované cesto prekryjeme fóliou a necháme vykysnúť. Vykysnuté cesto rozdelíme na 4 rovnaké bochníky. Uložíme ich na plech vystlaný papierom na pečenie a necháme ich ešte približne 60 minút prikryté podkysnúť. Následne ich potrieme rozšľahaným vajcom s trochou mlieka a pečieme v rúre vyhriatej na 200 °C približne 20 minút. Upečené a vychladnuté žemle ešte opečieme reznou stranou nadol v panvici na masle dochrumkava.
+### Dresing
+[Dresing] Majonézu, nadrobno nasekanú cibuľu s kyslou uhorkou, soľ, čierne mleté korenie a sušený cesnak zmiešame v miske. Hovädzie mäso na burgre položíme na panvicu opekať z oboch strán. Na ešte horúce mäso uložíme 2 plátky syra.
+[Dresing] Listy ľadového šalátu nasekáme nadrobno a paradajky nakrájame na tenké kolieska.
+### Servírovanie
+Žemľu pozdĺžne prerežeme, obe strany potrieme dresingom. Na spodnú časť položíme nasekaný šalát, plátky paradajok, 2 upečené mäsá so syrom a na záver prikryjeme vrchnou časťou žemle.
+
+=== kelove_zavitky_s_mletym_masom_v_paradajkovej
+nazov: Kelové závitky s mletým mäsom v paradajkovej omáčke
+pod: mlete
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kelove-zavitky-s-mletym-masom-v-paradajkovej-omacke | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+5 kelových listov | kel | kel | 5 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1000 g hovädzieho mletého mäsa | mleté hovädzie mäso | mlete_hovadzie | 1000 | g
+60 g strúhanky | strúhanka | struhanka | 60 | g
+hrsť čerstvého rozmarínu | rozmarín | rozmarin | 0 | 
+480 g paradajok z konzervy | paradajky | paradajky | 480 | g
+1000 g zemiakov | zemiaky | zemiaky | 1000 | g
+50 g masla | maslo | maslo | 50 | g
+hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Kelové listy odrežeme, umyjeme, vložíme do hrnca s vriacou vodou, po pár minútach vyberieme, preložíme do misky a necháme mierne vychladnúť. Pokračujeme s prípravou omáčky. Cibuľu a cesnak nakrájame nadrobno, ½ z pripraveného množstva prihodíme do rozpálenej panvice s olivovým olejom a restujeme dozlatista. Základ osolíme a okoreníme. Následne pripravíme mäso. Do misky pridáme mäso, zvyšnú cibuľu, cesnak, strúhanku, olivový olej, nasekaný čerstvý rozmarín a premiešame. Do omáčky taktiež pridáme rozmarín, paradajky z konzervy a povaríme. Kelové listy položíme na dosku, vykrojíme hlúbiky, naplníme pripravenou mäsovou zmesou, uložíme do zapekacej misy, prelejeme omáčkou a pečieme v rúre vyhriatej na 200 °C cca 30 minút. Medzitým uvaríme zemiaky nakrájané na kocky domäkka. K uvareným zemiakom pridáme maslo, čerstvú petržlenovú vňať a servírujeme.
+
+=== paradajkova_omacka_s_masovymi_gulkami
+nazov: Paradajková omáčka s mäsovými guľkami
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/paradajkova-omacka-s-masovymi-gulkami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Mäsové guľôčky
+500 g mletého mäsa mix | mleté mäso | mlete | 500 | g | Mäsové guľôčky
+1 kaiserka | kaiserka | zemla | 1 | ks | Mäsové guľôčky
+1 vajíčko | vajcia | vajce | 1 | ks | Mäsové guľôčky
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Mäsové guľôčky
+sušené oregano | oregano | oregano | 0 |  | Mäsové guľôčky
+morská soľ v mlynčeku | soľ | sol | 0 |  | Mäsové guľôčky
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Mäsové guľôčky
+## Omáčka
+bio olivový olej | olivový olej | olivovy_olej | 0 |  | Omáčka
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Omáčka
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks | Omáčka
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml | Omáčka
+800 g lúpaných krájaných paradajok (2 konzervy) | krájané paradajky v konzerve | paradajky_kraj | 800 | g | Omáčka
+## Maslová kukurica
+1 lyžica masla | maslo | maslo | 1 | lyzica | Maslová kukurica
+200 g cukrovej kukurice | kukurica | kukurica | 200 | g | Maslová kukurica
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks | Maslová kukurica
+400 g basmati ryže Golden Sun | ryža | ryza | 400 | g | Maslová kukurica
+[postup]
+Mleté mäso, kaiserku, ktorú sme predtým namočili a vyžmýkali, vajíčko, nasekaný cesnak, oregano, soľ a korenie dôkladne premiešame. Pomocou lyžice namočenej v studenej vode tvarujeme zo zmesi guľôčky, ktoré ukladáme na plech vystlaný papierom na pečenie. Pečieme ich v rúre vyhriatej na 180 °C asi 30 minút.
+### Omáčka
+[Omáčka] Cesnak nakrájame na plátky a orestujeme na rozohriatom olivovom oleji dozlatista. Pridáme štipľavú papričku nakrájanú na kolieska a po chvíli podlejeme vínom. Necháme asi 1 minút prevariť. Pridáme paradajky, osolíme, okoreníme a na miernom ohni varíme, kým vznikne hustejšia omáčka.
+### Maslová kukurica
+[Maslová kukurica] V hrnci necháme rozpustiť maslo, pridáme scedenú kukuricu, osolíme, okoreníme a orestujeme.
+### Servírovanie
+Do hlbšieho taniera naservírujeme najskôr omáčku, potom mäsové guľôčky a kukuricu. Jedlo dozdobíme lahôdkovou cibuľkou nakrájanou na kolieska. Ako príloha sa hodí varená ryža.
+
+=== leco_so_sekanou_v_slanine
+nazov: Lečo so sekanou v slanine
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/leco-so-sekanou-v-slanine | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Sekaná
+800 g mletého bravčového mäsa | mleté mäso | mlete | 800 | g | Sekaná
+2 žemle (ideálne z predchádzajúceho dňa) | žemle | zemla | 2 | ks | Sekaná
+250 ml plnotučného mlieka | mlieko polotučné | mlieko | 250 | ml | Sekaná
+soľ | soľ | sol | 0 |  | Sekaná
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Sekaná
+1 hrsť čerstvej nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Sekaná
+1 cibuľa | cibuľa | cibula | 1 | ks | Sekaná
+mletá pikantná paprika | červená paprika | paprika_cervena | 0 |  | Sekaná
+2 vajíčka | vajcia | vajce | 2 | ks | Sekaná
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Sekaná
+2 lyžice plnotučnej horčice | horčica | horcica | 2 | lyzica | Sekaná
+200 g delikatesnej slaniny | slanina | slanina | 200 | g | Sekaná
+## Lečo
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks | Lečo
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Lečo
+rastlinný olej | olej | olej | 0 |  | Lečo
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks | Lečo
+1 žltá paprika | červená paprika | paprika_cervena | 1 | ks | Lečo
+2 biele papriky | červená paprika | paprika_cervena | 2 | ks | Lečo
+10 cherry paradajok | paradajky | paradajky | 10 | ks | Lečo
+200 ml krájaných lúpaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 200 | ml | Lečo
+4 vajíčka | vajcia | vajce | 4 | ks | Lečo
+2 lyžice nasekanej čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica | Lečo
+## Ešte budeme potrebovať
+400 g malých zemiakov | zemiaky | zemiaky | 400 | g | Ešte budeme potrebovať
+[postup]
+Pečivo namočíme do mlieka. Mleté mäso osolíme, okoreníme, pridáme petržlenovú vňať a cibuľu nasekané najemno, mletú papriku, vajcia, prelisovaný cesnak, vyžmýkané pečivo a horčicu. Premiešame a mokrými rukami vytvarujeme dve šišky, ktoré ozdobne zabalíme do slaniny. Vložíme do pekáča s trochou vody a pečieme v rúre vyhriatej na 180 °C približne 40 - 45 minút. Podľa potreby podlievame vodou.
+### Lečo
+[Lečo] Cibule nasekáme na rezance, cesnak na plátky a restujeme na oleji. Postupne pridávame papriky nakrájané na pásiky, soľ, čierne korenie, cherry paradajky na štvrtiny a paradajky z konzervy. Dusíme na miernom plameni do mäkka. Tesne pred dokončením prilejeme rozšľahané vajíčka a nasekanú vňať. Varíme, pokým vajíčka nezískajú krémovú konzistenciu. Zemiaky v šupke uvaríme v osolenej vode a necháme vychladnúť. Prekrojíme na polovice a opečieme na rozpálenom oleji dozlatista.
+
+=== francuzske_zemiaky_s_mletym_masom
+nazov: Francúzske zemiaky s mletým mäsom
+pod: mlete
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/francuzske-zemiaky-s-mletym-masom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+500 g mletého mäsa mix | mleté mäso | mlete | 500 | g
+1,5 kg zemiakov | zemiaky | zemiaky | 1500 | g
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+150 g sterilizovaných kyslých uhoriek | kyslé uhorky | uhorky_kysle | 150 | g
+2 cibule | cibuľa | cibula | 2 | ks
+150 g maďarskej klobásy Csabai | klobása | klobasa | 150 | g
+4 vajcia | vajcia | vajce | 4 | ks
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+[postup]
+Očistené a umyté zemiaky nakrájame na tenké plátky. Polovicu rozložíme na dno zapekacej misy, osolíme a okoreníme. Mleté mäso ochutíme soľou, čiernym korením a nasekaných tymianom. Rovnomerne ho rozprestrieme na zemiaky.
+Pridáme vrstvu uhoriek nakrájaných na tenko, cibúľ na prúžky, klobásy na kolieska a na záver vrstvu zvyšných zemiakov. Nakoniec všetko zalejeme zmesou z vajíčok, smotany na šľahanie, soli a čierneho korenia. Pečieme v rúre vyhriatej na 200 °C približne 60 – 90 minút.
+### Servírovanie
+Francúzske zemiaky podávame posypané lahôdkovou cibuľkou.
+
+=== jelenie_ragu
+nazov: Jelenie ragú
+pod: jahnacie_zverina
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=1 h 45 min
+zdroj: https://kuchynalidla.sk/recepty/jelenie-ragu | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 kg jelenieho gulášu | jelenie mäso | jelenie | 1000 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+150 g zeleru | zeler | zeler | 150 | g
+2 mrkvy | mrkva | mrkva | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 veľká cibuľa | cibuľa | cibula | 1 | ks
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+nové korenie | nové korenie | nove_korenie | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+100 g slaniny | slanina | slanina | 100 | g
+1 hrsť sušených brusníc | brusnice | brusnice | 1 | hrst
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica
+150 ml červeného suchého vína | červené víno | vino_cervene | 150 | ml
+horúci vývar alebo voda | vývar | vyvar | 0 | 
+100 g hnedých šampiňónov | šampiňóny | sampinony | 100 | g
+## Servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Servírovanie
+1 chlieb | chlieb | chlieb | 1 | ks | Servírovanie
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Servírovanie
+[postup]
+Vo veľkom hrnci zohrejeme olej. Postupne doň vkladáme zeler a mrkvy nakrájané na menšie kocky, soľ, korenie, cibuľu nasekanú nadrobno, bobkové listy, nové korenie, cesnak nakrájaný najemno, slaninu nadrobno a brusnice na menšie kúsky. Za občasného miešania restujeme, kým základ získa zlatistú farbu. Potom doň pridáme očistené mäso nakrájané na menšie kúsky. Keď sa mäso zatiahne, pridáme paradajkový pretlak, premiešame a chvíľu restujeme. Potom prilejeme víno a krátko povaríme, aby sa z neho odparil alkohol. Osolíme, okoreníme, podlejeme horúcim vývarom alebo vodou tak, aby bolo mäso zaliate. Prikryjeme pokrievkou a za občasného miešania dusíme domäkka približne hodinu.
+Asi 20 minút pred dokončením pridáme huby nakrájané na štvrtiny.
+### Servírovanie
+[Servírovanie] Jelenie ragú servírujeme posypané nasekanou petržlenovou vňaťou. Ako prílohu podávame na oleji opečené krajce chleba potreté cesnakom.
+
+=== jeleni_gulas_so_speclami
+nazov: Jelení guláš so špecľami
+pod: jahnacie_zverina
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/jeleni-gulas-so-speclami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+2 mrkvy | mrkva | mrkva | 2 | ks
+2 petržleny | petržlen | petrzlen | 2 | ks
+3 cibule | cibuľa | cibula | 3 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+6 guľôčok nového korenia | nové korenie | nove_korenie | 6 | ks
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+1 kg jelenieho gulášu | jelenie mäso | jelenie | 1000 | g
+140 g paradajkového pretlaku | paradajkový pretlak | pretlak | 140 | g
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+200 ml červeného vína | červené víno | vino_cervene | 200 | ml
+voda (podľa potreby) | voda | voda | 0 | 
+500 g špeclí | špecle | specle | 500 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+V hrnci na masti orestujeme na plátky nakrájanú mrkvu a petržlen. Prihodíme nadrobno nasekanú cibuľu a orestujeme dozlatista. Ochutíme soľou, korením, prihodíme bobkové listy, nové korenie a ďalej restujeme. Pridáme nadrobno nasekaný cesnak a mäso, osolíme, okoreníme a restujeme, kým sa mäso zatiahne. Následne pridáme paradajkový pretlak a nasekaný rozmarín. Keď sa pretlak orestuje, podlejeme vínom. Dusíme, kým sa z vína odparí alkohol a následne podlejeme vodou po povrch mäsa. Premiešame, ochutíme podľa potreby a dusíme, kým mäso zmäkne. Špecle uvaríme podľa návodu na obale. Následne ich orestujeme v panvici na oleji, okoreníme a posypeme nasekanou petržlenovou vňaťou.
+### Servírovanie
+Jelení guláš servírujeme so špeclami.
+
+=== gulas_z_diviaka
+nazov: Guláš z diviaka
+pod: jahnacie_zverina
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/gulas-z-diviaka | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+100 g sedliackej údenej slaniny | slanina | slanina | 100 | g
+500 g cibule + na servírovanie | cibuľa | cibula | 500 | g
+1 kg mäsa z diviaka (na guláš) | diviačie mäso | diviak | 1000 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie (4 druhy) | mleté čierne korenie | korenie | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+100 g krájaných lúpaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 100 | g
+2 lyžice sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+300 ml červeného vína | červené víno | vino_cervene | 300 | ml
+10 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks
+5 bobkových listov | bobkové listy | bobkovy_list | 5 | ks
+1 lyžica brusnicového džemu | brusnice | brusnice | 1 | lyzica
+1 l bravčového alebo hovädzieho vývaru | hovädzí vývar | vyvar | 1000 | ml
+300 g zemiakov | zemiaky | zemiaky | 300 | g
+## Karlovarské knedle
+400 g staršieho bieleho pečiva (žemlí) | pečivo | chlieb | 400 | g | Karlovarské knedle
+250 ml čerstvého mlieka (3,5 %) | mlieko polotučné | mlieko | 250 | ml | Karlovarské knedle
+150 g masla | maslo | maslo | 150 | g | Karlovarské knedle
+100 g vareného pšena | pšeno | pseno | 100 | g | Karlovarské knedle
+4 vajcia | vajcia | vajce | 4 | ks | Karlovarské knedle
+muškátový orech | vlašské orechy | orechy | 0 |  | Karlovarské knedle
+petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Karlovarské knedle
+[postup]
+Na kocky nakrájanú údenú slaninu vyškvaríme v hrnci. Pridáme nakrájanú cibuľu a opekáme dozlatista. Následne pridáme na kocky nakrájané mäso, osolíme, okoreníme a pridáme plátky cesnaku. Všetko spolu cca 2 minúty opražíme. Pridáme paradajky z konzervy a mletú papriku. Podlejeme červeným vínom. Pridáme zväzok korenia (celé čierne korenie, nové korenie a bobkový list) a necháme variť. Podlejeme vývarom a dusíme, kým mäso zmäkne. Potom pridáme nastrúhané zemiaky a varíme domäkka. Pečivo nakrájané na kocky prelejeme vlažným mliekom, osolíme, prilejeme rozpustené maslo, pridáme varené pšeno, žĺtky, nastrúhaný muškátový oriešok, nasekanú petržlenovú vňať a premiešame. Opatrne vmiešame sneh z bielkov. Cesto nanesieme na fóliu, zabalíme, po stranách utiahneme, prípadné vzduchové bubliny prepichneme špičkou noža a ešte zabalíme do alobalu. Vložíme do vriacej vody a varíme podľa veľkosti asi 25 minút, v polovici varenia knedle otočíme. Knedle môžeme variť aj v parnej rúre. Uvarené knedle necháme chvíľu vychladnúť a nakrájame na plátky.
+### Servírovanie
+Guláš podávame s karlovarskými knedľami. Na tanieri môžeme ozdobiť surovou cibuľou a lístkami petržlenu.
+
+=== jelenie_stehno_na_smotane
+nazov: Jelenie stehno na smotane
+pod: jahnacie_zverina
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/jelenie-stehno-na-smotane | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Jelenie závitky
+800 g jelenieho stehna | jelenie mäso | jelenie | 800 | g | Jelenie závitky
+morská soľ v mlynčeku | soľ | sol | 0 |  | Jelenie závitky
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Jelenie závitky
+30 g mrkvy | mrkva | mrkva | 30 | g | Jelenie závitky
+35 g petržlenu | petržlen | petrzlen | 35 | g | Jelenie závitky
+35 g zeleru | zeler | zeler | 35 | g | Jelenie závitky
+2 kyslé uhorky Cornichons | kyslé uhorky | uhorky_kysle | 2 | ks | Jelenie závitky
+2 sliezske klobásy | klobása | klobasa | 2 | ks | Jelenie závitky
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica | Jelenie závitky
+## Omáčka
+15 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 15 | ks | Omáčka
+6 guľôčok nového korenia | nové korenie | nove_korenie | 6 | ks | Omáčka
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks | Omáčka
+1 menší bio citrón | citrón | citron | 1 | ks | Omáčka
+50 g anglickej slaniny | slanina | slanina | 50 | g | Omáčka
+120 g mrkvy | mrkva | mrkva | 120 | g | Omáčka
+60 g zeleru | zeler | zeler | 60 | g | Omáčka
+65 g petržlenu | petržlen | petrzlen | 65 | g | Omáčka
+100 g cibule | cibuľa | cibula | 100 | g | Omáčka
+50 g masla | maslo | maslo | 50 | g | Omáčka
+1 sladké jablko | jablká | jablko | 1 | ks | Omáčka
+2 lyžice plnotučnej horčice | horčica | horcica | 2 | lyzica | Omáčka
+1 lyžička cukru | cukor | cukor | 1 | lyzicka | Omáčka
+1 vetvička čerstvého rozmarínu | rozmarín | rozmarin | 1 | ks | Omáčka
+2 lyžice octu | ocot | ocot | 2 | lyzica | Omáčka
+550 ml hovädzieho vývaru | hovädzí vývar | vyvar | 550 | ml | Omáčka
+200 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 200 | ml | Omáčka
+3 lyžice zaváraných brusníc | brusnice | brusnice | 3 | lyzica | Omáčka
+hrnčekové knedle | knedľa | knedla | 0 |  | Omáčka
+[postup]
+### Jelenie závitky
+[Jelenie závitky] Plátky mäsa naklepeme, osolíme a okoreníme. Na každý plátok do stredu uložíme koreňovú zeleninu, uhorky a klobásu nakrájanú na hranolky. Zvinieme do rolády a zviažeme špagátom. Závitky opekáme zo všetkých strán v rozohriatom hrnci s masťou. Opečené ich vyberieme a na výpeku pripravíme omáčku.
+### Omáčka
+[Omáčka] Divoké korenie (čierne korenie, bobkové listy a nové korenie) zviažeme pomocou špagátu do gázy. Do misky nastrúhame citrónovú kôru a odložíme na neskôr.
+[Omáčka] Do hrnce s výpekom zo závitkov pridáme na kocky nakrájanú slaninu, koreňovú zeleninu (mrkvu, zeler, petržlen). Po chvíli pridáme najemno nasekanú cibuľu a restujeme dozlatista. Potom vhodíme lyžicu masla a na kocky nakrájané jablko bez jadrovníka. Následne nakrájaný citrón, ktorý sme nožom očistili tak, aby na ňom nezostala žiadna biela dužina.
+[Omáčka] Ochutíme horčicou, cukrom a necháme skaramelizovať. Prevoniame lístkami rozmarínu. Pokvapkáme octom a krátko prevaríme. Podlejeme vývarom, vrátime opečené mäso do hrnca, vložíme zabalené divoké korenie a na miernom ohni pod pokrievkou dusíme domäkka.
+[Omáčka] Varené rolády preložíme do pekáča a prikryjeme alobalom. Vyberieme i divoké korenie. Omáčku zjemníme smotanou, lyžicou masla, ochutíme odloženou citrónovou kôrou, brusnicami a rozmixujeme. Rozmixovanú omáčku podľa potreby ešte dochutíme či prehrejeme.
+### Servírovanie
+Rolády z jelenieho stehna podávame s omáčkou a hrnčekovými knedľami.
+
+=== jahnacie_stehno_na_vine
+nazov: Jahňacie stehno na víne
+pod: jahnacie_zverina
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/jahnacie-stehno-na-vine | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1,3 kg jahňacieho stehna | jahňacie mäso | jahnacie | 1300 | g
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+100 g údenej slaniny v celku | slanina | slanina | 100 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 cibule | cibuľa | cibula | 2 | ks
+300 ml bieleho suchého vína | biele suché víno | vino_biele | 300 | ml
+2 zväzky mrkvy s vňaťou | mrkva | mrkva | 2 | ks
+1 zväzok petržlenu s vňaťou | petržlenová vňať | petrzlenova_vnat | 1 | ks
+2 fenikle | fenikel | fenikel | 2 | ks
+1 malý kaleráb | kaleráb | kalerab | 1 | ks
+1 zväzok zelenej špargle | špargľa | sparga | 1 | ks
+## Bylinková salsa
+4 vajcia | vajcia | vajce | 4 | ks | Bylinková salsa
+1 hrsť čerstvej mäty | mäta čerstvá | mata | 1 | hrst | Bylinková salsa
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Bylinková salsa
+šťava z ½ citróna | citrón | citron | 0 |  | Bylinková salsa
+[postup]
+Do umytého a osušeného mäsa urobíme tenkým nožom niekoľko otvorov, do ktorých vložíme na polovice prekrojené strúčiky cesnaku a slaninu nakrájanú na menšie kúsky. Našpikované stehno preložíme do zapekacej misy alebo na plech, osolíme, okoreníme, posypeme nasekaným rozmarínom a pokvapkáme olejom. Okolo mäsa poukladáme na väčšie kusy nakrájané cibule a podlejeme asi 200 ml bieleho vína. Pečieme v rúre vyhriatej na 200 °C asi 2 hodiny. Počas pečenie polievame výpekom.
+Medzitým očistenú koreňovú zeleninu (mrkvy, petržleny) prekrojíme pozdĺžne na polovice alebo štvrtiny. Z feniklov odrežeme spodnú drevnatú časť a tiež vrchnú časť s vňaťou.
+TIP: Podľa potreby odstránime aj vonkajšie listy a vňať odložíme na neskôr.
+Fenikle nakrájame na rezance a očistený kaleráb na hranolčeky. Špargle očistíme škrabkou do 2/3 dĺžky (hlavičky nešúpeme) a prekrojíme na polovice. Zeleninu zmiešame v miske, osolíme, okoreníme, polejeme olejom a rukami premasírujeme, aby bola rovnomerne ochutená.
+Približne polhodinu pred dopečením, mäso vyberieme z rúry, okolo poukladáme zeleninu, podlejeme zvyšným vínom a pokračujeme v pečení.
+### Bylinková salsa
+[Bylinková salsa] Vajcia uvaríme na tvrdo. Žĺtky vyberieme a nastrúhame najemno. Pridáme nadrobno nasekané bylinky, feniklovú vňať, soľ, korenie a väčšie množstvo oleja tak, aby vznikla hustá kaša. Dochutíme citrónovou šťavou.
+### Servírovanie
+Jahňacie stehno podávame s upečenou zeleninou a preliate výpekom. Salsu servírujeme v samostatnej miske.
+
+=== pecene_jahnacie_s_rozmarinom_a_cesnakom
+nazov: Pečené jahňacie s rozmarínom a cesnakom
+pod: jahnacie_zverina
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-jahnacie-s-rozmarinom-a-cesnakom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+2 kg jahňacieho zadného | jahňacie mäso | jahnacie | 2000 | g
+10 strúčikov cesnaku | cesnak | cesnak | 10 | ks
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+4 mrkvy | mrkva | mrkva | 4 | ks
+4 petržleny | petržlen | petrzlen | 4 | ks
+2 cibule | cibuľa | cibula | 2 | ks
+750 ml suchého červeného vína Cabernet Sauvignon | červené víno | vino_cervene | 750 | ml
+olivový olej | olivový olej | olivovy_olej | 0 | 
+250 g suchej pohánky | pohánka | pohanka | 250 | g
+1 stopka stopkového zeleru | stonkový zeler | zeler_stopkovy | 1 | ks
+2 – 3 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+1 citrón | citrón | citron | 1 | ks
+250 g mladého špenátu | mladý špenát | spenat | 250 | g
+2 lyžice masla | maslo | maslo | 2 | lyzica
+[postup]
+Do umytého a osušeného jahňacieho zadného urobíme tenkým nožom 7 – 8 otvorov, do ktorých dáme strúčiky cesnaku a čerstvý rozmarín. Mäso ochutíme po všetkých stranách soľou a čiernym korením. 3 mrkvy, 3 petržleny a 1 cibuľu nakrájame nahrubo a vystelieme nimi dno zapekacej misy. Na ne položíme prešpikované stehno a podlejeme vínom. Pokvapkáme ho olivovým olejom, prikryjeme alobalom a pečieme v rozohriatej rúre pri 180 °C asi 2,5 hodiny. V polovici času pečenia odstránime alobal a jahňacie pečieme ďalej odokryté.
+Medzitým uvaríme pohánku podľa návodu na obale. Potom scedíme a necháme odkvapkať.
+Medzitým nadrobno nakrájame 1 cibuľu, 2 strúčiky cesnaku,1 mrkvu, 1 petržlen a stopkový zeler. Zeleninu restujeme na panvici s olivovým olejom a bobkovými listami dozlatista, kým trochu zmäknú. Potom primiešame pohánku, ochutíme soľou, korením a citrónovou šťavou.
+Na záver primiešame umytý a osušený špenát a maslo.
+### Servírovanie
+Na tanier naservírujeme porciu pohánky a 1 – 2 plátky pečenej jahňaciny.
+### TIP
+Špikované jahňacie môžeme marinovať v červenom víne celú noc. Na druhý deň zlejeme časť vína, aby bolo mäso zaliate do 1/3 a pečieme podľa inštrukcií v recepte.
+Pozrite si aj recept Marcela Ihnačáka ako pripraviť chutné jahňacie kotlety.
+
+=== jahnacie_kotlety_s_bylinkovou_salsou
+nazov: Jahňacie kotlety s bylinkovou salsou
+pod: jahnacie_zverina
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/jahnacie-kotlety-s-bylinkovou-salsou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+400 g jahňacích kotliet s kosťou | jahňacie mäso | jahnacie | 400 | g
+300 g zemiakov | zemiaky | zemiaky | 300 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+50 g oravskej slaniny v celku Baroni | slanina | slanina | 50 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 póry (iba biela časť) | pór | por | 2 | ks
+2 vetvičky čerstvého rozmarínu | rozmarín | rozmarin | 2 | ks
+hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 0 | 
+1 lyžica kapár | kapary | kapary | 1 | lyzica
+1 lyžice dijónskej horčice Duc De Coeur | horčica | horcica | 1 | lyzica
+olivový olej Biotrend | olivový olej | olivovy_olej | 0 | 
+1 citrón | citrón | citron | 1 | ks
+1 lyžica masla | maslo | maslo | 1 | lyzica
+[postup]
+### Restované zemiaky
+Ošúpané zemiaky uvaríme domäkka v osolenej vode. Potom ich scedíme, necháme vychladnúť a nakrájame na menšie kúsky.
+Na malé kocky nakrájanú slaninu a orestujeme na rozohriatej panvici. Keď pustí trochu tuku, pridáme restovať 2 nadrobno nasekané strúčiky cesnaku. Bielu časť póru umyjeme, rozkrojíme pozdĺžne na polovice, nakrájame na polkolieska a pridáme restovať k slaninke a cesnaku. Po chvíli pridáme nakrájané uvarené zemiaky, ochutíme soľou a mletým čiernym korením. Na miernom ohni restujeme, kým zemiaky nechytia zlatistú farbu.
+### Bylinková salsa
+Rozmarín, petržlenovú vňať a kapary nasekáme nadrobno. Preložíme do misky a zmiešame s lyžicou dijónskej horčice a väčším množstvom olivového oleja. Ochutíme šťavou z polovice citróna, soľou čiernym mletým korením. Dôkladne premiešame.
+### Mäso
+Jahňacie kotlety dôkladne očistíme od prebytočného tuku a blán, opláchneme a dôkladne osušíme. Nakrájame ich na kúsky podľa kosti, osolíme a okoreníme z oboch strán. Opekáme ich na rozpálenej panvici na troche olivového oleja dohneda (z každej strany asi 2-3 minúty). Na záver pridáme na panvicu rozpustiť 1 lyžicu masla, ktoré mäso zjemní a pokvapkáme šťavou z polovice citróna. Stiahneme z ohňa a na panvici necháme ešte chvíľu dôjsť (3-5 minút).
+### Servírovanie
+Na tanier naložíme restované zemiaky s pórom a slaninkou, pridáme niekoľko kúskov jahňacích kotliet a polejeme ich pripravenou bylinkovou salsou.

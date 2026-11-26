@@ -1,0 +1,536 @@
+=== svieckova_na_smotane_s_brusnicami_a_domacou
+nazov: Sviečková na smotane s brusnicami a domácou knedľou
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/svieckova-na-smotane-s-brusnicami-a-domacou-knedlou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1 kg hovädzej falošnej sviečkovej | hovädzia falošná sviečková | hovadzie_predne | 1000 | g
+100 g anglickej slaniny vcelku | slanina | slanina | 100 | g
+2 mrkvy (na špikovanie) | mrkva | mrkva | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+repkový olej | olej | olej | 0 | 
+80 g masla | maslo | maslo | 80 | g
+75 g mrkvy | mrkva | mrkva | 75 | g
+60 g zeleru | zeler | zeler | 60 | g
+65 g petržlenu | petržlen | petrzlen | 65 | g
+100 g cibule | cibuľa | cibula | 100 | g
+1 sladké jablko | jablká | jablko | 1 | ks
+1 lyžička cukru | cukor | cukor | 1 | lyzicka
+1 menší citrón | citrón | citron | 1 | ks
+2 lyžice plnotučnej horčice | horčica | horcica | 2 | lyzica
+ocot (podľa chuti) | ocot | ocot | 0 | 
+750 ml hovädzieho vývaru | hovädzí vývar | vyvar | 750 | ml
+10 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks
+1 lyžička hladkej múky | hladká múka | muka | 1 | lyzicka
+200 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 200 | ml
+3 lyžice sladených brusníc | brusnice | brusnice | 3 | lyzica
+hrnčekové knedle | knedľa | knedla | 0 | 
+karlovarské knedle | knedľa | knedla | 0 | 
+[postup]
+Polovicu slaniny (50 g) nakrájame na dlhé kúsky vhodné na špikovanie, ktoré dáme zamraziť. Na špikovanie pozdĺžne nakrájame aj 2 ošúpané mrkvy. Hovädzie mäso prešpikujeme stuhnutou slaninou a mrkvou, zviažeme špagátom, osolíme a okoreníme. V stredne veľkom hrnci rozohrejeme olej. Pridáme pripravené hovädzie, krátko opečieme zo všetkých strán a preložíme do pekáča. Do hrnca pridáme repkový olej, 50 g masla, na kocky nakrájanú slaninu a koreňovú zeleninu (mrkvu, zeler, petržlen). Po chvíli pridáme cibuľu nakrájanú na jemno a restujeme do zlatista. Potom pridáme jablko zbavené jadrovníka nakrájané na drobno a cukor. Necháme skaramelizovať. Kôru citróna nastrúhame a odložíme na neskôr. Potom citrón prerežeme na polovicu, ošúpeme tak, aby na ňom neostala žiadna biela dužina a vložíme do hrnca. Ochutíme horčicou, octom a krátko povaríme. Prilejeme vývar a opäť krátko povaríme. Divoké korenie (celé čierne korenie, bobkové listy a nové korenie) zviažeme špagátom do plátna. Vložíme ho k mäsu do pekáča a zalejeme restovanou zeleninou z hrnca. Pekáč prikryjeme pokrievkou a vložíme do rúry vyhriatej na 160 °C. Pečieme asi 2 hodiny, kým mäso nezmäkne. Asi 20 minút pred dokončením pečenia pripravíme domáce knedle.
+TIP: Postup ako pripraviť karlovarskú knedľu nájdete tu. Postup na hrnčekovú knedľu nájdete tu.
+Upečené mäso preložíme na tanier a prikryjeme alobalom. Z pekáča vyberieme plátno s korením, celý základ na omáčku prelejeme do hrnca a privedieme do varu. V miske rozmiešame múku so smotanou, prelejeme do hrnca a asi 20 minút povaríme. Potom omáčku preložíme do mixéra, zjemníme 30 g masla, ochutíme citrónovou kôrou a rozmixujeme do hladka. Počas mixovania pridáme lyžicu brusníc. Pre jemnejšiu štruktúru môžeme prepasírovať cez kovové sitko a privedieme znova k varu.
+### Servírovanie
+Pečené mäso zbavíme špagátu a nakrájame na plátky. Podávame s domácou knedľou, omáčkou a lyžičkou brusníc.
+
+=== falosna_svieckova_na_smotane_s_kysnutou_kned
+nazov: Falošná sviečková na smotane s kysnutou knedľou
+pod: hovadzie
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/falosna-svieckova-na-smotane-s-kysnutou-knedlou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+## Sviečková na smotane
+olivový olej | olivový olej | olivovy_olej | 0 |  | Sviečková na smotane
+1 zväzok petržlenu | petržlen | petrzlen | 1 | ks | Sviečková na smotane
+1 zväzok mrkvy | mrkva | mrkva | 1 | ks | Sviečková na smotane
+150 g zeleru | zeler | zeler | 150 | g | Sviečková na smotane
+morská soľ v mlynčeku | soľ | sol | 0 |  | Sviečková na smotane
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Sviečková na smotane
+1 cibuľa | cibuľa | cibula | 1 | ks | Sviečková na smotane
+800 g falošnej hovädzej sviečkovej | hovädzia falošná sviečková | hovadzie_predne | 800 | g | Sviečková na smotane
+50 g údenej slaniny v celku | slanina | slanina | 50 | g | Sviečková na smotane
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks | Sviečková na smotane
+celé čierne korenie | celé čierne korenie | korenie_cele | 0 |  | Sviečková na smotane
+nové korenie | nové korenie | nove_korenie | 0 |  | Sviečková na smotane
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks | Sviečková na smotane
+2 lyžice plnotučnej horčice | horčica | horcica | 2 | lyzica | Sviečková na smotane
+1 lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka | Sviečková na smotane
+cca 2 l horúcej vody alebo hovädzieho vývaru | hovädzí vývar | vyvar | 2000 | ml | Sviečková na smotane
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Sviečková na smotane
+cca 200 ml mlieka | mlieko polotučné | mlieko | 200 | ml | Sviečková na smotane
+1 citrón | citrón | citron | 1 | ks | Sviečková na smotane
+## Kysnutá knedľa
+1 lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka | Kysnutá knedľa
+20 g čerstvého droždia | droždie | drozdie | 20 | g | Kysnutá knedľa
+300 g hladkej múky | hladká múka | muka | 300 | g | Kysnutá knedľa
+300 g polohrubej múky | polohrubá múka | muka_polohruba | 300 | g | Kysnutá knedľa
+morská soľ v mlynčeku | soľ | sol | 0 |  | Kysnutá knedľa
+cca 300 ml plnotučného mlieka | mlieko polotučné | mlieko | 300 | ml | Kysnutá knedľa
+[postup]
+### Sviečková na smotane
+V kastróle rozohrejeme olej. Očistenú koreňovú zeleninu (petržlen, mrkvu, zeler) nakrájame na menšie kúsky a vložíme do hrnca. Osolíme, okoreníme, pridáme na jemno nasekanú cibuľu a restujeme.
+Do očistenej sviečkovej urobíme nožom otvory, do ktorých vložíme menšie kúsky slaniny. Mäso zo všetkých strán osolíme, okoreníme a pridáme k zelenine restovať.
+Bobkové listy, celé čierne a nové korenie vložíme do čajového sitka alebo zabalíme do gázy.
+Keď je mäso opečené, primiešame na drobno nasekané strúčiky cesnaku, horčicu a cukor.
+Po pár minútach pridáme zabalené koreniny, zalejeme vodou, dochutíme soľou, korením a pod pokrievkou dusíme do mäkka 2 – 3 hodiny. Podľa potreby môžeme prilievať vodu.
+Uvarené mäso spolu s koreninami vyberieme na tanier. Omáčku rozmixujeme, prilejeme smotanu a ak je omáčka príliš hustá, tak aj mlieko. Na miernom ohni krátko prehrejeme a dochutíme citrónovou šťavou.
+### Kysnutá knedľa
+[Kysnutá knedľa] V menšej miske zmiešaním cukru, rozdrobeného droždia, 40 g hladkej múky a 200 ml teplého mlieka pripravíme kvások. Necháme ho približne 10 minút na teplom mieste napučať.
+[Kysnutá knedľa] V robotovi zmiešame obe zvyšné múky, soľ a pripravený kvások. Postupne podľa potreby prilievame asi 100 ml mlieka.
+TIP: Správne vymiesené cesto sa odliepa od stien misky. Ak je cesto príliš riedke alebo husté, môžeme po trochách pridávať múku alebo mlieko.
+[Kysnutá knedľa] Cesto pomúčenými rukami našponuje, vrátime naspäť do misky, poprášime múkou, prikryjeme utierkou a necháme na teplom mieste približne polhodinu kysnúť.
+[Kysnutá knedľa] Cesto rozdelíme na 3 časti (počet záleží od veľkosti parného hrnca), z ktorých vypracujeme knedle. Posypeme ich múkou, prikryjeme utierkou a necháme 5 minút kysnúť.
+[Kysnutá knedľa] V parnom hrnci necháme zovrieť vodu a sito pokvapkáme olejom, aby sa knedle neprilepovali. Každú knedľu naparujeme pod pokrievkou asi 10 minút, v závislosti od veľkosti. Hotovú ju poprepichujeme špáradlom a potrieme olejom.
+### Servírovanie
+Sviečkovú nakrájame na plátky a servírujeme s knedľou a omáčkou.
+TIP: Môžeme dozdobiť nasekanou čerstvou petržlenovou vňaťou alebo lyžicou kompótových brusníc.
+
+=== hovadzi_gulas_klasicky
+nazov: Hovädzí guláš
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzi-gulas | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g hovädzieho zadného | hovädzie mäso | hovadzie | 800 | g
+400 g cibule | cibuľa | cibula | 400 | g
+100 g bravčovej masti | bravčová masť | mast | 100 | g
+soľ s jódom | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+100 g staršieho bieleho chleba | chlieb | chlieb | 100 | g
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+1 l silného hovädzieho vývaru | hovädzí vývar | vyvar | 1000 | ml
+3 lyžice mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 3 | lyzica
+celá rasca (podľa chuti) | rasca | rasca | 0 | 
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+rastlinný olej | olej | olej | 0 | 
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks
+1 menšia červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+1 – 2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+sušený majorán | majorán | majoran | 0 | 
+[postup]
+Cibuľu nakrájame na nadrobno a orestujeme ju na 70 g bravčovej masti dozlatohneda. Umyté a osušené mäso nakrájame na kocky, osolíme, okoreníme, pridáme do hrnca k cibuli a restujeme ďalších 5 minút. Pridáme paradajkový pretlak, trochu vývaru a mletú papriku. Krátko orestujeme, pridáme opäť trochu vývaru, rascu a na kocky nakrájaný chlieb, ktorý sme opiekli na zvyšnej masti. Podlejeme zvyšným vývarom, tak aby bolo mäso úplne zaliate a pridáme prelisovaný cesnak. Guláš dusíme pod pokrievkou asi 1,5 hodiny domäkka.
+Medzitým na panvici rozohrejeme trochu oleja, na ktorom orestujeme na väčšie kúsky nakrájanú červenú papriku, červenú cibuľu a lahôdkovú cibuľku.
+Uvarený guláš dochutíme sušeným majoránom.
+### Servírovanie
+Guláš servírujeme v miskách alebo hlbokých tanieroch, ozdobený orestovanou zeleninou. Ako príloha sa hodí knedľa, halušky, špecle alebo chlieb.
+
+=== znojemsky_gulas_s_parenou_knedlou
+nazov: Znojemský guláš s parenou knedľou
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/znojemsky-gulas-s-parenou-knedlou | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Znojemský guláš
+4 stredne veľké cibule | cibuľa | cibula | 4 | ks | Znojemský guláš
+750 g hovädzieho stehna | hovädzie mäso | hovadzie | 750 | g | Znojemský guláš
+1 lyžica bravčovej masti | bravčová masť | mast | 1 | lyzica | Znojemský guláš
+soľ | soľ | sol | 0 |  | Znojemský guláš
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Znojemský guláš
+1 lyžička rasce | rasca | rasca | 1 | lyzicka | Znojemský guláš
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica | Znojemský guláš
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica | Znojemský guláš
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka | Znojemský guláš
+1 l vody | voda | voda | 1000 | ml | Znojemský guláš
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Znojemský guláš
+1 lyžička majoránu | majorán | majoran | 1 | lyzicka | Znojemský guláš
+## Knedľa
+250 ml teplej vody | voda | voda | 250 | ml | Knedľa
+14 g čerstvého droždia | droždie | drozdie | 14 | g | Knedľa
+štipka kryštálového cukru | cukor | cukor | 1 | stipka | Knedľa
+400 g polohrubej múky | polohrubá múka | muka_polohruba | 400 | g | Knedľa
+5 g soli | soľ | sol | 5 | g | Knedľa
+2 lyžice rastlinného oleja | olej | olej | 2 | lyzica | Knedľa
+## Ešte budeme potrebovať
+2 kyslé uhorky | kyslé uhorky | uhorky_kysle | 2 | ks | Ešte budeme potrebovať
+[postup]
+### Znojemský guláš
+[Znojemský guláš] Cibule ošúpeme a nakrájame na väčšie kúsky. Mäso nakrájame na väčšie kocky.
+[Znojemský guláš] V rozpálenom hrnci orestujeme cibuľu. Po chvíli pridáme mäso, ochutíme rascou, soľou a čiernym korením. Dusíme, kým sa odparí všetka tekutina. Pridáme pretlak, ktorý chvíľu orestujeme a prisypeme hladkú múku a sladkú mletú papriku. Zalejeme vodou, pridáme pretlačené strúčiky cesnaku a varíme, kým mäso zmäkne. Na záver ochutíme majoránom.
+[Znojemský guláš] Kyslé uhorky pridáme podľa chuti priamo do gulášu alebo až pri servírovaní na mäso v tanieri.
+### Knedľa
+[Knedľa] V teplej vode rozmiešame droždie a cukor. Necháme odstáť. V mise zmiešame múku, soľ a olej. Prilejeme kvások a v robote vymiesime jemné cesto. Prikryjeme ho fóliou a necháme 45 minút kysnúť.
+[Knedľa] Vykysnuté cesto vytvarujeme do tvaru bochníka. Opäť prikryjeme fóliou a necháme podkysnúť približne 10 minút. Knedľu naparujeme na utierke v hrnci s vriacou vodou približne 20 minút.
+### Servírovanie
+Znojemský guláš podávame s parenou knedľou.
+
+=== hovadzia_rostenka_na_hubach
+nazov: Hovädzia roštenka na hubách
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzia-rostenka-na-hubach | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+4 plátky hovädzej roštenky | hovädzia roštenka | hovadzia_rostenka | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+4 lyžičky hrubozrnnej horčice Duc De Coeur | horčica | horcica | 4 | lyzicka
+rastlinný olej | olej | olej | 0 | 
+hladká múka (na pomúčenie) | hladká múka | muka | 0 | 
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+maslo | maslo | maslo | 0 | 
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml
+300 ml hovädzieho vývaru | hovädzí vývar | vyvar | 300 | ml
+150 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml
+300 g zemiakov | zemiaky | zemiaky | 300 | g
+50 ml mlieka | mlieko polotučné | mlieko | 50 | ml
+50 g pohánky | pohánka | pohanka | 50 | g
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+100 g hlivy ustricovej alebo kotúčovej | hliva ustricová | hliva | 100 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Roštenku naklepeme a okraje plátkov na 2 - 3 miestach narežeme (vďaka tomu si mäso udrží svoj tvar). Ochutíme soľou a korením a každý potrieme hrubozrnnou horčicou. Opečieme ich na rozpálenej panvici s olejom z každej strany. Opečené plátky vyberieme, do tej istej panvice v ktorej sme opekali mäso, prilejem trochu oleja a orestujeme na ňom šampiňóny nakrájané na väčšie kúsky. Po chvíli pridáme 1 lyžicu masla, cibuľu a 2 strúčiky cesnaku nakrájané na väčšie kúsky. Orestované huby s cibuľou a cesnakom podlejeme vínom a necháme chvíľu povariť. Potom do panvice vrátime orestované plátky roštenky a podlejeme vývarom tak, aby bolo mäso zľahka ponorené. Prikryjeme pokrievkou  a dusíme domäkka (minimálne 1 hodinu). Potom mäso opäť vyberieme, do panvice prilejeme 100 ml smotany a rozmixujeme. Do pripravenej omáčky vrátime mäso.
+### Nadstavovaná zemiaková kaša
+Zemiaky uvaríme v osolenej vode domäkka a scedíme. Potom ich roztlačíme, osolíme, pridáme 50 g masla, prilejeme 50 ml smotany, mlieko a premiešame. Nakoniec primiešame uvarenú pohánku a nakrájanú lahôdkovú cibuľku nakrájanú na kolieska.
+### Hliva ustricová
+Z umytej a očistenej hlivy odstránime tvrdé časti, nakrájame ju na kúsky a opečieme na rozohriatej panvici s olejom. Po chvíli pridáme 3 strúčiky cesnaku nakrájané na plátky a nasekanú petržlenovú vňať.
+### Servírovanie
+Na tanier naservírujeme mäso s omáčkou, porciu nadstavovanej zemiakovej kaše a restovanú hlivu s cesnakom. Dozdobíme lístkami petržlenovej vňate.
+
+=== hovadzi_stroganov
+nazov: Hovädzí stroganov
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzi-stroganov | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+400 g hovädzích rezančekov zo stehna | hovädzie mäso | hovadzie | 400 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice plnotučnej horčice | horčica | horcica | 2 | lyzica
+100 g hnedých šampiňónov | šampiňóny | sampinony | 100 | g
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+asi 0,5 l horúcej vody alebo hovädzieho vývaru | hovädzí vývar | vyvar | 500 | ml
+200 g jazmínovej ryže Golden Sun | ryža | ryza | 200 | g
+200 g kyslej smotany | kyslá smotana | kysla_smotana | 200 | g
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+[postup]
+Na rozohriatej panvici s olejom restujeme na drobno nakrájanú cibuľu. Prihodíme nasekaný cesnak a soľ. Do základu pridáme mäso, osolíme, okoreníme a sprudka restujeme. Keď sa mäso zatiahne, ochutíme horčicou, premiešame a chvíľu restujeme. Prihodíme nakrájané šampiňóny, soľ a korenie. Podlejeme vínom a krátko povaríme, aby sa z neho odparil alkohol. Potom podlejeme vývarom alebo horúcou vodou, prikryjeme pokrievkou a na miernom ohni dusíme približne 30 minút do mäkka. Počas dusenia podľa potreby prilievame vodu.
+Medzitým do rozohriateho kastróla s olejom nasypeme ryžu, osolíme a krátko restujeme. Potom ju zalejeme vriacou vodou (1 cm nad ryžu), prikryjeme pokrievkou a vložíme do rúry vyhriatej na 200 °C približne na 10 ‒ 15 minút. Hotovú ju premiešame a vo vypnutej rúre necháme dôjsť.
+Keď je mäso mäkké, najprv smotanu zmiešame s múkou, potom ju primiešame k mäsu a krátko na miernom ohni povaríme. Stiahneme z ohňa a posypeme nasekanou petržlenovou vňaťou.
+### Servírovanie:
+Hovädzie stroganov servírujeme s ryžou dozdobené nakrájanou lahôdkovou cibuľkou.
+
+=== tatarsky_biftek_z_hovadzej_svieckovice
+nazov: Tatársky biftek z hovädzej sviečkovice
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/tatarsky-biftek-z-hovadzej-svieckovice | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+200 g steaku z hovädzej sviečkovice | hovädzia sviečkovica | hovadzie_svieckovica | 200 | g
+1 - 2 kúsky pečiva (môže byť aj staršie) | pečivo | chlieb | 1 | ks
+1/2 cibule | cibuľa | cibula | 0.5 | ks
+1 sterilizovaná uhorka | šalátová uhorka | uhorka | 1 | ks
+mletá štipľavá paprika (podľa chuti) | mletá štipľavá paprika | paprika_stiplava | 0 | 
+1 lyžica dijonskej horčice Duc De Coeur | horčica | horcica | 1 | lyzica
+1 lyžička worchestrovej omáčky | worcestrová omáčka | worcester | 1 | lyzicka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+rastlinný olej | olej | olej | 0 | 
+4 zemiaky | zemiaky | zemiaky | 4 | ks
+4 žĺtky | vaječný žĺtok | zltok | 4 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+syr Grana Padano | grana padano | parmezan | 0 | 
+[postup]
+Umytý a osušený steak nakrájame na menšie kocky a najemno zomelieme v mlynčeku. Aby sme vymleli všetko mäso z mlynčeka, použijeme na záver kúsok pečiva.
+Polovicu cibule a sterilizovanú uhorku nasekáme nadrobno a pridáme k mäsu. Ochutíme mletou štipľavou paprikou, 1 lyžicou dijonskej horčice, 1 lyžičkou worchestrovej omáčky, soľou a čiernym korením. Dôkladne premiešame, aby sa všetky ingrediencie spojili. Tatársky biftek odložíme odpočívať do chladničky na 15 minút.
+### Chrumkavé zemiaky
+Medzitým si na panvici rozpálime väčšie množstvo slnečnicového oleja. Umyté, neošúpané zemiaky nakrájame na tenké (asi 2 mm) plátky. Zemiaky pridáme na panvicu a opečieme z oboch strán dochrumkava. Z panvice ich preložíme na papierovú utierku, aby sme ich zbavili prebytočného tuku a osolíme.
+### Servírovanie
+Tatársky biftek natlačíme do okrúhlej formičky. Malou lyžičkou urobíme do stredu jamku, do ktorej vyklepneme 1 žĺtok. Formičku opatrne odstránime. Tatársky biftek podávame s chrumkavými zemiakmi, posypaný nasekanou čerstvou petržlenovou vňaťou a hoblinkami syra Grana Padano.
+
+=== hamburska_falosna_svieckovica_s_hrncekovymi
+nazov: Hamburská falošná sviečkovica s hrnčekovými knedľami
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/hamburska-falosna-svieckovica-s-hrncekovymi-knedlami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Hamburská sviečkovica
+1 kg hovädzej falošnej sviečkovice | hovädzia falošná sviečková | hovadzie_predne | 1000 | g | Hamburská sviečkovica
+100 g anglickej slaniny vcelku | slanina | slanina | 100 | g | Hamburská sviečkovica
+130 g mrkvy | mrkva | mrkva | 130 | g | Hamburská sviečkovica
+125 g petržlenu | petržlen | petrzlen | 125 | g | Hamburská sviečkovica
+65 g zeleru | zeler | zeler | 65 | g | Hamburská sviečkovica
+soľ | soľ | sol | 0 |  | Hamburská sviečkovica
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Hamburská sviečkovica
+repkový olej | olej | olej | 0 |  | Hamburská sviečkovica
+100 g cibule | cibuľa | cibula | 100 | g | Hamburská sviečkovica
+1 lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka | Hamburská sviečkovica
+6 bobkových listov | bobkové listy | bobkovy_list | 6 | ks | Hamburská sviečkovica
+15 guľôčok nového korenia | nové korenie | nove_korenie | 15 | ks | Hamburská sviečkovica
+20 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 20 | ks | Hamburská sviečkovica
+2 lyžice plnotučnej horčice | horčica | horcica | 2 | lyzica | Hamburská sviečkovica
+750 ml hovädzieho vývaru | hovädzí vývar | vyvar | 750 | ml | Hamburská sviečkovica
+200 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 200 | ml | Hamburská sviečkovica
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica | Hamburská sviečkovica
+šťava z ½ citróna | citrón | citron | 0 |  | Hamburská sviečkovica
+50 g masla | maslo | maslo | 50 | g | Hamburská sviečkovica
+70 g kyslých uhoriek Cornichons | kyslé uhorky | uhorky_kysle | 70 | g | Hamburská sviečkovica
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Hamburská sviečkovica
+## Hrnčekové knedle
+4 biele žemle | žemle | zemla | 4 | ks | Hrnčekové knedle
+50 g masla | maslo | maslo | 50 | g | Hrnčekové knedle
+50 g delikatesnej šunky | šunka | sunka | 50 | g | Hrnčekové knedle
+hrsť petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 0 |  | Hrnčekové knedle
+soľ | soľ | sol | 0 |  | Hrnčekové knedle
+2 hrnčeky hrubej múky | hrubá múka | muka_hruba | 2 | hrncek | Hrnčekové knedle
+2 hrnčeky mlieka | mlieko polotučné | mlieko | 2 | hrncek | Hrnčekové knedle
+2 vajíčka | vajcia | vajce | 2 | ks | Hrnčekové knedle
+50 g šampiňónov | šampiňóny | sampinony | 50 | g | Hrnčekové knedle
+½ lyžice bravčovej masti | bravčová masť | mast | 0.5 | lyzica | Hrnčekové knedle
+[postup]
+### Hamburská sviečkovica
+[Hamburská sviečkovica] Polovicu slaniny nakrájame na dlhé kúsky a necháme zamraziť. Zvyšnú slaninu nakrájame na kocky. Zo 60 g mrkvy a 60 g petržlenu pripravíme rezance a zo zbytku koreňovej zeleniny kocky. Mäso prešpikujeme zmrznutou slaninou, zviažeme špagátom, osolíme, okoreníme a v panvici s rozpáleným olejom sprudka opečieme zo všetkých strán.
+[Hamburská sviečkovica] V stredne veľkom hrnci rozohrejeme olej, osmažíme na ňom kocky slaniny, pridáme kocky koreňovej zeleniny, najemno nasekanú cibuľu a restujeme dozlatista. Potom zeleninu ochutíme cukrom a necháme trochu skaramelizovať.
+[Hamburská sviečkovica] Medzitým zabalíme do plátna bobkové listy, nové korenie, celé korenie a zviažeme špagátom. K restovanej zelenine pridáme horčicu, zalejeme vývarom, pridáme opečené mäso, divoké korenie v plátne a dusíme do mäkka. Hrniec môžeme nechať na miernom plameni alebo ho vložiť do rúry vyhriatej na 150 – 160 °C na asi 2,5 hodiny. Hotové mäso a plátno s korením vyberieme zo základu, do ktorého pridáme múku rozmiešanú v smotane. Po chvíli prilejeme citrónovú šťavu a necháme variť 10 - 15 minút. Potom rozmixujeme, hladkú omáčku nalejeme naspäť do čistého hrnca a zjemníme lyžicou masla. V panvici rozohrejeme maslo, na ktorom orestujeme zeleninu a kyslé uhorky nakrájané na rezance.
+### Hrnčekové knedle
+[Hrnčekové knedle] Žemle nakrájame na menšie kocky, osmažíme na masle a preložíme do misy. Pridáme šunku nakrájanú na kocky, nasekanú petržlenovú vňať a soľ. Z múky, mlieka a žĺtkov pripravíme hladké cesto. Šampiňóny nakrájame na kocky a orestujeme v panvici s rozohriatou masťou, pridáme k žemli a prelejeme pripraveným cestom. Z bielkov vyšľaháme sneh a zapracujeme do cesta. Hrnčeky vymažeme masťou, vysypeme múkou a naplníme pripraveným cestom asi 2 cm pod okraj. Potom vložíme do hrnca s vriacou vodou a pod pokrievkou varíme asi 25 minút. Knedle vyklopíme z hrnčekov a nakrájame na plátky.
+### Servírovanie
+Hamburskú sviečkovicu s hrnčekovou knedľou podávame ozdobenú petržlenovou vňaťou.
+
+=== dusene_hovadzie_na_hubach_s_korenovou_zeleni
+nazov: Dusené hovädzie na hubách s koreňovou zeleninou
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=55 min
+zdroj: https://kuchynalidla.sk/recepty/dusene-hovadzie-na-hubach-s-korenovou-zeleninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+800 g hovädzieho zadného | hovädzie mäso | hovadzie | 800 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+hladká múka na obalenie | hladká múka | muka | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 stredne veľké mrkvy | mrkva | mrkva | 2 | ks
+2 petržleny | petržlen | petrzlen | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+100 g hnedých šampiňónov | šampiňóny | sampinony | 100 | g
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica
+200 ml suchého červeného vína | červené víno | vino_cervene | 200 | ml
+3 lyžice masla | maslo | maslo | 3 | lyzica
+200 ml teplého zeleninového alebo hovädzieho vývaru | hovädzí vývar | vyvar | 200 | ml
+800 g zemiakov | zemiaky | zemiaky | 800 | g
+50 g syra grana padano | grana padano | parmezan | 50 | g
+1 – 2 lahôdkové cibuľky (iba zelená časť) | lahôdková cibuľka | cibulka_jarna | 1 | ks
+[postup]
+Umyté a osušené hovädzie zadné nakrájame na tenšie plátky a naklepeme pod potravinovou fóliou. Po oboch stranách ich ochutíme soľou a korením. Obalíme ich v múke (prebytočnú múku oklepeme) a opečieme na rozpálenej panvici s olivovým olejom z jednej strany dozlatista. Pridáme mrkvu, petržlen a cesnak nakrájané na kolieska a nahrubo nasekanú cibuľu. Ochutíme čerstvým rozmarínom a pridáme šampiňóny nakrájané na štvrtinky. Osolíme, okoreníme a pridáme paradajkový pretlak.
+Podlejeme vínom a počkáme, kým sa z neho odparí alkohol. Na záver pridáme približne 1 lyžicu masla.
+Plátky mäsa preložíme do zapekacej misy spolu s opečenou zeleninou a šampiňónmi. Ak sa nám omáčka zdá príliš hustá, môžeme priliať asi 100 ml teplého zeleninového vývaru. Pečieme vo vyhriatej rúre pri 200 °C približne 30 minút. Podľa potreby prilievame počas pečenia zvyšný vývar.
+Medzitým si nakrájame očistené zemiaky na menšie kúsky a varíme ich pod pokrievkou v osolenej vode domäkka. V menšej panvici v troche olivového oleja rozpustíme 2 lyžice masla. K scedeným uvareným zemiakom pridáme rozpustené maslo s olivovým olejom, nastrúhaný syr grana padano a roztlačíme.
+### Servírovanie
+Na tanier naservírujeme plátok mäsa s trochou pečenej zeleniny a prelejeme šťavou. Pridáme porciu roztlačených zemiakov, posypeme nasekanou zelenou časťou lahôdkovej cibuľky a hoblinkami syra grana padano. Môžeme pokvapkať olivovým olejom.
+
+=== hovadzie_platky_s_chrenovou_omackou_domacou
+nazov: Hovädzie plátky s chrenovou omáčkou a domácou knedľou
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzie-platky-s-chrenovou-omackou-domacou-knedou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+## Hovädzie plátky
+700 g hovädzej falošnej sviečkovej z pleca | hovädzia falošná sviečková | hovadzie_predne | 700 | g | Hovädzie plátky
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks | Hovädzie plátky
+morská soľ v mlynčeku | soľ | sol | 0 |  | Hovädzie plátky
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Hovädzie plátky
+olivový olej | olivový olej | olivovy_olej | 0 |  | Hovädzie plátky
+3 menšie mrkvy | mrkva | mrkva | 3 | ks | Hovädzie plátky
+100 g zeleru | zeler | zeler | 100 | g | Hovädzie plátky
+1 cibuľa | cibuľa | cibula | 1 | ks | Hovädzie plátky
+nové korenie | nové korenie | nove_korenie | 0 |  | Hovädzie plátky
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks | Hovädzie plátky
+150 ml bieleho suchého vína | biele suché víno | vino_biele | 150 | ml | Hovädzie plátky
+## Parená knedľa
+150 ml teplej vody | voda | voda | 150 | ml | Parená knedľa
+20 g čerstvého droždia | droždie | drozdie | 20 | g | Parená knedľa
+1 lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka | Parená knedľa
+500 g hladkej múky | hladká múka | muka | 500 | g | Parená knedľa
+štipka soli | soľ | sol | 1 | stipka | Parená knedľa
+1 vajce | vajcia | vajce | 1 | ks | Parená knedľa
+## Chrenová omáčka
+olivový olej | olivový olej | olivovy_olej | 0 |  | Chrenová omáčka
+2 lyžice masla | maslo | maslo | 2 | lyzica | Chrenová omáčka
+2 šalotky | šalotka | salotka | 2 | ks | Chrenová omáčka
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks | Chrenová omáčka
+nové korenie | nové korenie | nove_korenie | 0 |  | Chrenová omáčka
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Chrenová omáčka
+morská soľ v mlynčeku | soľ | sol | 0 |  | Chrenová omáčka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Chrenová omáčka
+1 a pol lyžice hladkej múky | hladká múka | muka | 1 | ks | Chrenová omáčka
+300 ml mlieka | mlieko polotučné | mlieko | 300 | ml | Chrenová omáčka
+185 g sterilizovaného strúhaného chrenu | chren | chren | 185 | g | Chrenová omáčka
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Chrenová omáčka
+šťava z ½ citróna | citrón | citron | 0 |  | Chrenová omáčka
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Chrenová omáčka
+[postup]
+### Hovädzie plátky
+[Hovädzie plátky] Do očisteného mäsa urobíme tenkým nožom asi 12 otvorov, do ktorých vložíme na polovice prekrojené strúčiky cesnaku. Mäso prerežeme na polovicu, zo všetkých strán osolíme, okoreníme a sprudka restujeme na olivovom oleji v rozpálenom veľkom kastróle. Počas restovania ho otáčame. Keď sa zatiahne, pridáme k nemu na väčšie kúsky nakrájanú koreňovú zeleninu (mrkvy, zeler, cibuľu), nové korenie a bobkové listy.
+[Hovädzie plátky] Po približne 5 minútach podlejeme vínom a chvíľu povaríme, aby sa z neho odparil alkohol. Potom prilejeme horúcu vodu tak, aby bolo mäso zaliate. Prikryjeme pokrievkou a na miernom ohni dusíme domäkka približne 60 – 90 minút. Pred podávaním ho nakrájame na plátky.
+### Parená knedľa
+[Parená knedľa] V teplej vode rozmiešame rozdrobené droždie a cukor. Necháme na teplom mieste približne 10 minút kysnúť. V robote s lopatkovým nadstavcom vymiesime z múky, soli, vajca a pripraveného kvásku hladké cesto, ktoré sa odliepa od stien misky.
+TIP: Ak je cesto príliš riedke alebo husté, môžeme po trochách pridávať múku alebo mlieko.
+[Parená knedľa] Cesto pomúčenými rukami našponuje, vrátime naspäť do misky, poprášime múkou, prikryjeme utierkou a necháme na teplom mieste približne 20 minút podkysnúť.
+[Parená knedľa] Cesto rozdelíme na 3 časti (počet záleží od veľkosti parného hrnca), z ktorých vypracujeme bochníky. Prikryjeme ich utierkou a necháme 5 minút kysnúť. Potom z nich vypracujeme knedle, ktoré v závislosti od veľkosti naparujeme v hrnci 15 – 20 minút. Hotovú knedľu poprepichujeme špáradlom.
+### Chrenová omáčka
+[Chrenová omáčka] V menšom kastróle rozohrejeme olej a roztopíme maslo. Pridáme šalotky nasekané nadrobno, bobkové listy, nové korenie, najemno nakrájaný cesnak, soľ a čierne korenie. Restujeme dozlatista. Potom prisypeme múku a pripravíme svetlohnedú zápražku. Postupne k nej (za stáleho miešania metličkou) prilievame mlieko. Na miernom ohni varíme za občasného miešania približne 10 minút. Potom pridáme sterilizovaný chren a smotanu, premiešame a privedieme k varu. Na záver dochutíme citrónovou šťavou.
+TIP: Ak je omáčka príliš hustá, môžeme ju zriediť mliekom.
+### Servírovanie
+Na tanier naservírujeme porciu nakrájanej knedli. Pridáme omáčku, na ktorú položíme na plátky nakrájané mäso. Dozdobíme na menšie kúsky nasekanou uvarenou mrkvou a petržlenovou vňaťou.
+
+=== pecene_hovadzie_maso_na_cervenom_vine
+nazov: Pečené hovädzie mäso na červenom víne
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-hovadzie-maso-na-cervenom-vine | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 kg hovädzej hrude vcelku | hovädzie predné mäso | hovadzie_predne | 1000 | g
+10 strúčikov cesnaku | cesnak | cesnak | 10 | ks
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+250 ml červeného suchého vína | červené víno | vino_cervene | 250 | ml
+4 mrkvy | mrkva | mrkva | 4 | ks
+4 petržleny | petržlen | petrzlen | 4 | ks
+1/2 zeleru | zeler | zeler | 0.5 | ks
+4 červené cibule | červená cibuľa | cervena_cibula | 4 | ks
+5 lyžíc masla | maslo | maslo | 5 | lyzica
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+[postup]
+Mäso umyjeme, osušíme, tenkým nožom do neho urobíme 8 – 10 otvorov, do ktorých vložíme asi 4 strúčiky cesnaku a čerstvý rozmarín. Ochutíme zo  všetkých strán soľou a korením, opekáme v rozohriatej panvici najprv na mastnejšej strane a potom zo všetkých ostatných. Podľa potreby pokvapkáme olejom. Do zlatohneda opečenú hruď preložíme do zapekacej misy, podlejeme vínom a trochou vody, prikryjeme alobalom a pečieme v rúre vyhriatej na 200 °C asi 2 hodiny domäkka. Koreňovú zeleninu očistíme a nakrájame na väčšie kusy, cibule na mesiačiky. Zeleninu približne v polovici času pečenia mäsa krátko a sprudka opečieme na troche oleja. Ochutíme soľou, korením, rozmarínom a zvyšným rozpučeným cesnakom. Pridáme 2 lyžice masla a preložíme k mäsu. Podľa potreby podlejeme vodou a prikryté pečieme spolu s mäsom ešte 1 hodinu. Upečené mäso preložíme na tanier, prikryjeme alobalom a necháme chvíľu odstáť. Medzitým výpek precedíme na panvicu, pridáme 3 lyžice masla a zredukujeme na hustejšiu omáčku.
+### Servírovanie
+Mäso nakrájané na plátky podávame s upečenou zeleninou preliate omáčkou a posýpané nasekanou lahôdkovou cibuľkou.
+
+=== flamsky_gulas_z_hovadzieho_masa_s_pivom_carb
+nazov: Flámsky guláš z hovädzieho mäsa s pivom (Carbonade Flamande)
+pod: hovadzie
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=4 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/flamsky-gulas-z-hovadzieho-masa-s-pivom-carbonade-flamande | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+repkový olej | olej | olej | 0 | 
+2 cibule | cibuľa | cibula | 2 | ks
+100 g slaniny | slanina | slanina | 100 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+750 g hovädzieho mäsa | hovädzie mäso | hovadzie | 750 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+¼ lyžičky mletej škorice | škorica mletá | skorica | 0.25 | lyzicka
+čerstvý tymian | tymian | tymian | 0 | 
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica
+1 lyžica plnotučnej horčice | horčica | horcica | 1 | lyzica
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+250 ml tmavého piva | pivo | pivo | 250 | ml
+zemiakové hranolčeky Harvest Basket | zemiaky | zemiaky | 0 | 
+[postup]
+Vo väčšom kastróle na rozohriatom oleji restujeme nakrájanú cibuľu, slaninu a cesnak. Vložíme na kocky nakrájané hovädzie mäso a dusíme, kým sa šťava z mäsa vyparí. Ochutíme soľou, čiernym mletým korením, škoricou a lístkami tymianu. Pridáme paradajkový pretlak, horčicu a hladkú múku. Pomiešame a zalejeme tmavým pivom. Podľa potreby dochutíme soľou a dusíme 3 – 4 hodiny, kým mäso zmäkne. Pravidelne ho miešame a podlievame vodou. Ku koncu necháme guláš zredukovať, aby bol hustejší.
+### Servírovanie
+Flámsky guláš servírujeme s vyprážanými hranolčekmi alebo s chlebom.
+
+=== pikantny_hovadzi_gulas_s_haluskami
+nazov: Pikantný hovädzí guláš s haluškami
+pod: hovadzie
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pikantny-hovadzi-gulas-s-haluskami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Hovädzí guláš
+1 kg mäsa na hovädzí guláš | hovädzie predné mäso | hovadzie_predne | 1000 | g | Hovädzí guláš
+3 lyžice bravčovej masti | bravčová masť | mast | 3 | lyzica | Hovädzí guláš
+1 veľká cibuľa | cibuľa | cibula | 1 | ks | Hovädzí guláš
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Hovädzí guláš
+soľ | soľ | sol | 0 |  | Hovädzí guláš
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Hovädzí guláš
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks | Hovädzí guláš
+1 vetvička čerstvého rozmarínu | rozmarín | rozmarin | 1 | ks | Hovädzí guláš
+1 lyžica maďarskej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica | Hovädzí guláš
+150 ml červeného suchého vína | červené víno | vino_cervene | 150 | ml | Hovädzí guláš
+1 l horúceho vývaru alebo vody | vývar | vyvar | 1000 | ml | Hovädzí guláš
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica | Hovädzí guláš
+## Bylinkové halušky
+250 g hladkej múky | hladká múka | muka | 250 | g | Bylinkové halušky
+250 g polohrubej múky | polohrubá múka | muka_polohruba | 250 | g | Bylinkové halušky
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Bylinkové halušky
+čerstvá bazalka | bazalka | bazalka | 0 |  | Bylinkové halušky
+čerstvá pažítka | pažítka | pazitka | 0 |  | Bylinkové halušky
+soľ | soľ | sol | 0 |  | Bylinkové halušky
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Bylinkové halušky
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Bylinkové halušky
+2 vajíčka | vajcia | vajce | 2 | ks | Bylinkové halušky
+250 ml plnotučného mlieka | mlieko polotučné | mlieko | 250 | ml | Bylinkové halušky
+1 lyžica masla | maslo | maslo | 1 | lyzica | Bylinkové halušky
+## Na ozdobenie
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks | Na ozdobenie
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks | Na ozdobenie
+[postup]
+### Hovädzí guláš
+[Hovädzí guláš] V kastróle necháme rozpustiť 2 lyžice bravčovej masti. Pridáme nadrobno nasekanú cibuľu a cesnak. Ochutíme soľou a čiernym korením. Pridáme najemno nakrájané štipľavé papričky zbavené semienok. Rozmarín nasekáme nadrobno a spolu s mäsom pridáme k základu. Premiešame a ďalej restujeme. Keď sa mäso zatiahne, pridáme mletú papriku, premiešame a ešte chvíľu opekáme. Potom podlejeme vínom a chvíľu varíme, aby sa z neho odparil alkohol. Podlejeme horúcim vývarom alebo vodou. Mäso dusíme pod pokrievkou približne 1,5 – 2 hodiny. Tesne pred dokončením pripravíme zápražku. Na panvici rozpustíme lyžicu bravčovej masti. Pridáme 2 lyžice hladkej múky a na miernom ohni pražíme do svetlohneda. Zápražku pridáme do gulášu a ešte chvíľu povaríme.
+### Bylinkové halušky
+[Bylinkové halušky] V miske zmiešame obe múky, nadrobno nasekané bylinky, soľ, korenie, najemno nastrúhaný strúčik cesnaku a vajíčka. Postupne prilievame mlieko, pokým nevznikne hustá kaša. Vo väčšom hrnci necháme zovrieť vodu, ktorú osolíme. Pomocou sitka a stierky na halušky do nej pretlačíme cesto na halušky. Dôkladne premiešame, aby sa nezlepili. Halušky varíme, kým nevyplávajú na hladinu, asi 2 – 3 minúty. Uvarené halušky scedíme a pridáme k nim maslo.
+### Servírovanie
+Hovädzí guláš servírujeme v hlbšom tanieri s bylinkovými haluškami. Jedlo posypeme nasekanou štipľavou papričkou a lahôdkovou cibuľkou.
+
+=== kotlikovy_hovadzi_gulas
+nazov: Kotlíkový hovädzí guláš
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kotlikovy-hovadzi-gulas | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+200 g sedliackej údenej slaniny Pure | slanina | slanina | 200 | g
+1 kg cibule + na ozdobu | cibuľa | cibula | 1000 | g
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+1 kg hovädzej nožiny (glejovky) | hovädzie predné mäso | hovadzie_predne | 1000 | g
+200 g krájaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 200 | g
+200 g červenej papriky | červená paprika | paprika_cervena | 200 | g
+morská soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+4 lyžice sladkej papriky | mletá sladká paprika | paprika_mleta | 4 | lyzica
+1,5 l hovädzieho vývaru | hovädzí vývar | vyvar | 1500 | ml
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+1 lyžica drvenej majoránky | majorán | majoran | 1 | lyzica
+4 krajce chleba alebo iného pečiva | pečivo | chlieb | 4 | ks
+[postup]
+Do rozpáleného kotlíka pridáme na kocky nakrájanú slaninu a necháme krátko podusiť.
+Vložíme nakrájanú cibuľu a orestujeme dozlatista.
+Pridáme nasekaný cesnak, rascu, štipľavú papričku a na kocky nakrájanú hovädziu glejovku. Mäso zo všetkých strán dôkladne orestujeme, dochutíme paradajkami, červenou paprikou nakrájanou na kocky, soľou a korením. Krátko podusíme a dochutíme mletou paprikou. Po chvíli podlejeme vývarom. Ak nemáme vývar, podlejeme vodou.
+TIP: Mletú papriku môžeme použiť sladkú alebo štipľavú podľa chuti.
+Povaríme a asi 30 minút pred dokončením pridáme ošúpané nakrájané zemiaky, majoránku a povaríme domäkka.
+### Servírovanie
+Kotlíkový guláš servírujeme s cibuľou nakrájanou na kolieska a čerstvo upečeným chlebom.
+TIP: Priprav si domáci chlieb

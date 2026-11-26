@@ -227,6 +227,12 @@ describe("množstvá priamo v postupe", () => {
     const out = stepAmounts([{ text: "Pridajte papriky a huby. Podávajte s nasekanou chilli papričkou." }], s as never, amountOf);
     expect(out.map(show)).toEqual(["Pridajte papriky (2 ks) a huby (1 hrsť). Podávajte s nasekanou chilli papričkou."]);
   });
+  it("„1 a 1/4 lyžičky“ je celé množstvo; „¼ lyžičkou“ v texte je už množstvo", () => {
+    const s = [ing("paprika_mleta", 1.25, "lyzicka", "mletá sladká paprika", "1 a 1/4 lyžičky mletej sladkej papriky"), ing("sol", 1.5, "lyzicka", "soľ", "1 a ½ lyžičky soli")];
+    expect(amountOf(s[0]!)).toBe("1 a 1/4 lyžičky");
+    const out = stepAmounts([{ text: "Ochutíme soľou a ¼ lyžičkou mletej papriky." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Ochutíme soľou (1 a ½ lyžičky) a ¼ lyžičkou mletej papriky."]);
+  });
   it("maslo za slovom „vymazanej formy“, vajcia po žĺtku, „všetky ingrediencie“", () => {
     const s = [ing("maslo", 30, "g", "maslo", "30 g masla", "Na potretie"), ing("vajce", 2, "ks", "vajcia", "2 vajcia", "Cesto"), ing("cukor_mly", 40, "g", "práškový cukor", "40 g práškového cukru", "Krém")];
     const out = stepAmounts([

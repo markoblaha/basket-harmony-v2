@@ -117,7 +117,7 @@ stranka: cas=> 120 min; narocnost=1
 zdroj: https://www.apetitonline.cz/recept/polska-horska-zelnacka | Apetit | Redakcia Apetit (Apetit 2023/10) | 5.0 | 3
 jazyk: cs
 [suroviny]
-600 g surových bravčových rebier | bravčové rebrá | bravcove_s_kostou | 600 | g
+600 g surových bravčových rebier | bravčové rebrá | bravcove_rebierka | 600 | g
 1 zarovnaná čajová lyžička celého korenia | celé čierne korenie | korenie_cele | 1 | lyzicka
 2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
 3 guľôčky nového korenia | nové korenie | nove_korenie | 3 | ks

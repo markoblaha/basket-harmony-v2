@@ -332,7 +332,7 @@ jazyk: sk
 2 l vody | voda | voda | 2000 | ml
 2 stonky jarnej cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
 1 lyžička rasce | rasca | rasca | 1 | lyzicka
-2 lyžice zemiakového škrobu ( + 6 lyžíc vody) | zemiaky | zemiaky | 2 | lyzica
+2 lyžice zemiakového škrobu ( + 6 lyžíc vody) | zemiakový škrob | skrob | 2 | lyzica
 4 vajcia | vajcia | vajce | 4 | ks
 [postup]
 Na masti orestujeme nakrájanú cibuľu a nastrúhanú mrkvu. Pridáme soľ, červenú papriku a všetko restujeme cca 3 minúty. Prilejeme 2 litre vody, nakrájanú jarnú cibuľku a rascu. Polievku privedieme k varu a stiahneme na menší plameň.

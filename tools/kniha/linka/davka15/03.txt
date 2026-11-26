@@ -1,0 +1,482 @@
+=== bravcove_na_znojemsky_sposob_z_kotlika
+nazov: Bravčové na znojemský spôsob z kotlíka
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-na-znojemsky-sposob-z-kotlika | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+100 g bravčovej masti | bravčová masť | mast | 100 | g
+3 väčšie cibule | cibuľa | cibula | 3 | ks
+800 g bravčového pliecka | bravčové pliecko | pliecko | 800 | g
+2 lyžice plnotučnej horčice | horčica | horcica | 2 | lyzica
+soľ | soľ | sol | 0 | 
+2 – 3 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+1 l bravčového vývaru | vývar | vyvar | 1000 | ml
+10 bobkových listov | bobkové listy | bobkovy_list | 10 | ks
+20 guľôčok nového korenia | nové korenie | nove_korenie | 20 | ks
+50 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 50 | ks
+200 g nakladaných uhoriek Cornichos Premium | kyslé uhorky | uhorky_kysle | 200 | g
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+čerstvý chlieb | chlieb | chlieb | 0 | 
+[postup]
+V rozohriatom kotlíku s masťou restujeme nadrobno nakrájané cibule dozlatista. Pridáme mäso nakrájané na kocky a krátko orestujeme. Ochutíme horčicou, soľou, poprášime múkou a krátko opražíme. Podlejeme vývarom, pridáme divoké korenie (bobkový list, čierne a nové korenie) zabalené v plátne a dusíme do zmäknutia mäsa asi 45 minút.
+Do omáčky s uvareným mäsom pridáme nakrájané nakladané uhorky a krátko ohrejeme. Podľa chuti môžeme priliať 50 ml nálevu z uhoriek.
+### Servírovanie
+Bravčové na znojemský spôsob servírujeme v hlbokom tanieri posypané nakrájanou lahôdkovou cibuľkou. Podávame s čerstvým chlebom.
+
+=== peceny_bravcovy_bocik_s_kapustou_a_speclami
+nazov: Pečený bravčový bôčik s kapustou a špeclami
+pod: bravcove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/peceny-bravcovy-bocik-s-kapustou-a-speclami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+800 g bravčového bôčiku | bravčový bôčik | bocik | 800 | g
+8 – 9 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+500 g kyslej kapusty Stánok | kyslá kapusta | kapusta | 500 | g
+500 g chladených špeclí | špecle | specle | 500 | g
+2 – 3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+[postup]
+Kožu na umytom a osušenom bôčiku pozdĺžne narežeme. Otočíme ho na druhú stranu a urobíme do neho nožom 5 – 6 otvorov, do ktorých dáme strúčiky cesnaku. Po všetkých stranách ochutíme soľou a korením a položíme ho do zapekacej misy kožou nahor. Posypeme lístkami rozmarínu a podlejeme 250 ml vody alebo vývaru.
+Bôčik pečieme vo vyhriatej rúre pri 200 °C približne 1,5 hodiny. Pred servírovaním necháme trochu vychladnúť.
+Medzitým si pripravíme prílohu. Nadrobno nasekanú cibuľu a 3 strúčiky cesnaku orestujeme na bravčovej masti dozlatista. Osolíme, okoreníme a pridáme trstinový cukor. Keď sa cukor rozpustí, pridáme kyslú kapustu, podlejeme približne 150 – 250 ml vody a dusíme pod pokrievkou 30 minút domäkka.
+Špecle varíme vo vriacej vode, kým nevyplávajú na hladinu. Scedíme a pridáme ich k uvarenej kyslej kapuste. Na záver primiešame nasekanú lahôdkovú cibuľku.
+### Servírovanie
+Na tanier naservírujeme porciu špeclí s kyslou kapustou a na ne plátok upečeného bôčika. Môžeme poliať výpekom a posypať nasekanou lahôdkovou cibuľkou.
+
+=== bravcova_pecen_na_cibuke
+nazov: Bravčová pečeň na cibuľke
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/bravcova-pecen-na-cibuke | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+200 g basmati ryže Golden Sun | ryža | ryza | 200 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica
+50 g anglickej slaniny | slanina | slanina | 50 | g
+200 g cibule | cibuľa | cibula | 200 | g
+600 g bravčovej pečene | bravčová pečeň | bravcova_pecen | 600 | g
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+½ lyžičky sušeného tymianu | tymian | tymian | 0.5 | lyzicka
+½ lyžičky rasce | rasca | rasca | 0.5 | lyzicka
+300 ml bravčového vývaru | vývar | vyvar | 300 | ml
+½ lyžičky sušeného majoránu | majorán | majoran | 0.5 | lyzicka
+1 vetvička čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+1 šalotka | šalotka | salotka | 1 | ks
+1 lyžica rastlinného oleja | olej | olej | 1 | lyzica
+[postup]
+Ryžu uvaríme v osolenej vode podľa návodu na obale.
+V rozohriatej panvici rozpustíme masť, na ktorej vyškvaríme slaninu a cibuľu opečieme dozlatista. Bravčovú pečeň nakrájame na rezančeky, okoreníme, pomúčime, ochutíme sušeným tymianom a premiešame. Do panvice s cibuľou prisypeme rascu, krátko opražíme a prihodíme ochutenú pečeň, ktorú orestujeme. Následne podlejeme vývarom a krátko varíme. Hotovú pečeň na záver osolíme, posypeme majoránom a servírujeme s dusenou ryžou.
+Šalotku ošúpeme, očistíme a nakrájame na rezančeky. Na rastlinnom oleji orestujeme dozlatista a hotové rezančeky necháme odkvapkať na papierovej utierke.
+Na tanieri ozdobíme pečeň nasekanou petržlenovou vňaťou a vyprážanou šalotkou.
+
+=== trhane_bravcove_maso
+nazov: Trhané bravčové mäso
+pod: bravcove
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/trhane-bravcove-maso | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+700 g bravčového pliecka | bravčové pliecko | pliecko | 700 | g
+1 a ½ lyžičky granulovaného sušeného cesnaku | sušený cesnak | cesnak_suseny | 1.5 | lyzicka
+1 a ½ lyžičky soli | soľ | sol | 1.5 | lyzicka
+3 lyžice repkového oleja Vita D'Or | olej | olej | 3 | lyzica
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+250 ml kečupu | kečup | kecup | 250 | ml
+200 ml balsamikového octu | ocot | ocot | 200 | ml
+90 g trstinového cukru | cukor | cukor | 90 | g
+125 ml medu | med | med | 125 | ml
+1 lyžica zemiakového škrobu | zemiakový škrob | skrob | 1 | lyzica
+Chlieb / hamburgerová žemľa | chlieb | chlieb | 0 | 
+Coleslaw šalát | coleslaw šalát | kapusta_biela | 0 | 
+[postup]
+V miske zmiešame sušený cesnak so soľou. Bravčové pliecko rozdelíme na tri menšie kusy, ktoré obalíme z každej strany v pripravenej zmesi. V hrnci na rozohriatom repkovom oleji orestujeme mäso z každej strany, vyberieme ho, prilejeme vývar, premiešame a opäť vložíme mäso tak, aby bolo úplne ponorené. Pečieme prikryté v rúre vyhriatej na 180 °C cca 120 minút. Hotové mäso vyberieme na tanier a vidličkou zľahka natrháme na malé kúsky. K vývaru z mäsa pridáme kečup, balzamikový ocot, trstinový cukor a med. Premiešame, odoberieme cca 100 ml omáčky do pohára, v ktorom rozmiešame zemiakový škrob a zmes opäť prilejeme do zvyšnej omáčky. Varíme na miernom ohni približne 4 minúty, kým omáčka zhustne. Nakoniec do hrnca naspäť vhodíme natrhané bravčové mäso a  obalíme ho v omáčke.
+### Servírovanie
+Bravčové trhané mäso podávame v chlebe s coleslaw šalátom.
+
+=== bravcovy_perkelt_so_susenymi_paradajkami
+nazov: Bravčový perkelt so sušenými paradajkami
+pod: bravcove
+vytazok: 10 porcií | porcie: 10 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/bravcovy-perkelt-so-susenymi-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+3 cibule | cibuľa | cibula | 3 | ks
+125 g bravčovej masti | bravčová masť | mast | 125 | g
+6 – 8 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+2 kg bravčového pleca bez kosti | bravčové pliecko | pliecko | 2000 | g
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+2 hrste sušených paradajok | sušené paradajky | susene_paradajky | 2 | hrst
+500 g kyslej smotany | kyslá smotana | kysla_smotana | 500 | g
+400 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 400 | ml
+200 g paradajkového pretlaku | paradajkový pretlak | pretlak | 200 | g
+2 lyžice sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+voda podľa potreby | voda | voda | 0 | 
+500 g bulguru Golden Sun | bulgur | bulgur | 500 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvá bazalka | bazalka | bazalka | 0 | 
+## Servírovanie
+200 g kyslej smotany | kyslá smotana | kysla_smotana | 200 | g | Servírovanie
+[postup]
+Cibuľu nakrájame na menšie kúsky a cesnak nadrobno.
+Do kotlíka dáme bravčovú masť, prihodíme cibuľu s cesnakom a restujeme.
+Mäso nakrájame na kocky a štipľavé papričky bez semienok nadrobno.
+Do kotlíka prihodíme mäso a papričky, ochutíme soľou, korením, premiešame a ďalej restujeme.
+Sušené paradajky prekrojíme na menšie kúsky.
+Kyslú smotanu zmiešame so smotanou na šľahanie.
+Do kotlíka pridáme pretlak, sladkú mletú papriku, premiešame a krátko orestujeme. Zalejeme teplou alebo horúcou vodou podľa potreby, dôkladne premiešame, zakryjeme pokrievkou a varíme približne 60 minút, kým mäso zmäkne. Pred dokončením perkelt ochutíme podľa potreby a prilejeme smotanu.
+Bulgur uvaríme podľa návodu na obale.
+Do uvareného bulguru pridáme nasekanú lahôdkovú cibuľku, pokvapkáme olejom, ochutíme soľou, korením a nasekanou bazalkou.
+### Servírovanie
+[Servírovanie] Bravčový perkelt servírujeme s bulgurom a ochutíme lyžicou kyslej smotany. Ozdobíme bazalkou a podávame.
+
+=== bravcove_kocky_na_paprike
+nazov: Bravčové kocky na paprike
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-kocky-na-paprike | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g bravčových kociek zo stehna | bravčové stehno | bravcove_stehno | 800 | g
+100 g cibule | cibuľa | cibula | 100 | g
+rastlinný olej | olej | olej | 0 | 
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+4 lyžice mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 4 | lyzica
+asi 500 ml vývaru | vývar | vyvar | 500 | ml
+20 g hladkej múky | hladká múka | muka | 20 | g
+150 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml
+farebné papriky (1/2 červenej, 1/2 žltej) | červená paprika | paprika_cervena | 0 | 
+4 lyžice kyslej smotany | kyslá smotana | kysla_smotana | 4 | lyzica
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Cibuľu nakrájame najemno a orestujeme v rozpálenom hrnci na troche oleja do zlatohneda. Pridáme umyté bravčové kocky a ďalej restujeme. Ochutíme bobkovým listom, soľou, mletým čiernym korením, sladkou paprikou a za stáleho miešania restujeme tak, aby sa paprika nespálila. Podlejeme vývarom a dusíme na miernom ohni pod pokrievkou domäkka.
+Po zmäknutí vyberieme mäso z hrnca. Múku miešame so sladkou smotanou a pripravenou zmesou zahustíme omáčku v hrnci. Necháme variť aspoň 15 minút, potom omáčku prepasírujeme cez sitko. Nakoniec mäso vložíme späť do hrnca a krátko prevaríme.
+### Restovaná paprika
+Umytú papriku nakrájame na kúsky a orestujeme na panvici s trochou oleja. Podľa chuti osolíme a okoreníme.
+### Servírovanie
+Bravčové kocky s omáčkou naservírujeme na tanier. Navrch pridáme orestovanú papriku, ozdobíme lyžicou kyslej smotany a čerstvou petržlenovou vňaťou. Ako príloha sa hodia špecle alebo žemľová knedľa.
+
+=== pecene_bravcove_pliecko_s_kyslou_kapustou_a
+nazov: Pečené bravčové pliecko s kyslou kapustou a restovanými zemiakmi
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-bravcove-pliecko-s-kyslou-kapustou-a-restovanymi-zemiakmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+## Pečené bravčové pliecko
+600 g bravčového pliecka bez kosti vcelku | bravčové pliecko | pliecko | 600 | g | Pečené bravčové pliecko
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks | Pečené bravčové pliecko
+soľ | soľ | sol | 0 |  | Pečené bravčové pliecko
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Pečené bravčové pliecko
+čerstvý rozmarín | rozmarín | rozmarin | 0 |  | Pečené bravčové pliecko
+1 cibuľa | cibuľa | cibula | 1 | ks | Pečené bravčové pliecko
+400 ml tmavého piva | pivo | pivo | 400 | ml | Pečené bravčové pliecko
+## Kyslá kapusta
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica | Kyslá kapusta
+2 cibule | cibuľa | cibula | 2 | ks | Kyslá kapusta
+nové korenie | nové korenie | nove_korenie | 0 |  | Kyslá kapusta
+celé čierne korenie | celé čierne korenie | korenie_cele | 0 |  | Kyslá kapusta
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks | Kyslá kapusta
+celá rasca | rasca | rasca | 0 |  | Kyslá kapusta
+2 lyžice kryštálového cukru | cukor | cukor | 2 | lyzica | Kyslá kapusta
+800 g kyslej kapusty stánok | kyslá kapusta | kapusta | 800 | g | Kyslá kapusta
+soľ | soľ | sol | 0 |  | Kyslá kapusta
+200 ml studenej vody | voda | voda | 200 | ml | Kyslá kapusta
+## Restované zemiaky
+800 g zemiakov | zemiaky | zemiaky | 800 | g | Restované zemiaky
+soľ | soľ | sol | 0 |  | Restované zemiaky
+2 lyžice bravčovej masti | bravčová masť | mast | 2 | lyzica | Restované zemiaky
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Restované zemiaky
+čerstvý rozmarín | rozmarín | rozmarin | 0 |  | Restované zemiaky
+soľ | soľ | sol | 0 |  | Restované zemiaky
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Restované zemiaky
+[postup]
+### Pečené bravčové pliecko
+[Pečené bravčové pliecko] Do očisteného mäsa narežeme 6 otvorov, do ktorých vložíme na polovice prekrojené strúčiky cesnaku. Preložíme do zapekacej misy a ochutíme soľou, čiernym korením a rozmarínom. Pridáme na mesiačiky nakrájanú cibuľu a podlejeme približne 300 ml tmavého piva. Pečieme v rúr vyhriatej na 200 °C asi 2 hodiny. Mäso počas pečenia polievame výpekom. Približne v polovici pečenia môžeme priliať zvyšné pivo.
+### Kyslá kapusta
+[Kyslá kapusta] Vo väčšom kastróle roztopíme bravčovú masť. Pridáme nadrobno nasekané cibule, nové a celé čierne korenie, bobkové listy a rascu. K dozlatista orestovanej cibuli prisypeme cukor a premiešame. Keď sa cukor roztopí, pridáme kyslú kapustu (bez šťavy), premiešame, osolíme a podlejeme studenou vodou. Pod pokrievkou dusíme do mäkka.
+### Restované zemiaky
+[Restované zemiaky] Očistené zemiaky nakrájame na mesiačiky a 2 – 3 minúty povaríme vo vriacej osolenej vode. Zemiaky precedíme a necháme odkvapkať. Na panvici roztopíme bravčovú masť, do ktorej postupne pridáme rozpučené strúčiky cesnaku, rozmarín a predvarené zemiaky. Ochutíme soľou a čiernym korením a za občasného miešania opekáme do zlatohneda.
+
+=== bravcova_panenka_v_slanine_s_hubovym_ragu_pe
+nazov: Bravčová panenka v slanine s hubovým ragú a pečenými zemiakmi
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/bravcova-panenka-v-slanine-s-hubovym-ragu-pecenymi-zemiakmi | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+100 g prepusteného masla alebo ghee masla | maslo | maslo | 100 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+čerstvý tymian | tymian | tymian | 0 | 
+4 veľké zemiaky | zemiaky | zemiaky | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+8 medailónikov z bravčovej panenky v slanine | bravčová panenka | bravcova_panenka | 8 | ks
+8 vetvičiek čerstvého rozmarínu | rozmarín | rozmarin | 8 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 lyžička masla | maslo | maslo | 1 | lyzicka
+200 g šampiňónov | šampiňóny | sampinony | 200 | g
+50 g šalotky | šalotka | salotka | 50 | g
+50 ml brandy | brandy | brandy | 50 | ml
+100 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 100 | ml
+2 lyžice petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+300 g kelu | kel | kel | 300 | g
+[postup]
+V teplom prepustenom masle vylúhujeme strúčik cesnaku a vetvičku tymianu.
+Surové zemiaky v šupke narežeme na tenké plátky, ale neprerežeme, aby zemiaky držali pohromade. Vložíme ich do pekáča, potrieme teplým prepusteným maslom, v ktorom sme vylúhovali cesnak s tymianom. Osolíme a pečieme v rúre vyhriatej na 200 °C približne 30 minút.
+V panvici rozohrejeme dve lyžice prepusteného masla. Medailóniky obalené v slanine prepichneme vetvičkou rozmarínu, aby slanina dobre držala. Osolíme, okoreníme a opekáme z oboch strán v panvici s rozohriatym prepusteným maslom. Po chvíľke stiahneme plameň, prikryjeme pokrievkou a necháme dôjsť.
+Šampiňóny nakrájame na štvrtiny a v rozohriatej panvici s lyžicou masla orestujeme. Osolíme, okoreníme, pridáme najemno nasekané dva strúčiky cesnaku, šalotku a lyžicu nasekaného tymianu. Po chvíli pridáme brandy, prevaríme, podlejeme smotanou a necháme asi 3 minúty prebublať. Ku koncu dochutíme nadrobno nasekanou petržlenovou vňaťou.
+Medzitým z panvice vyberieme hotové medailóniky a na výpeku orestujeme na rezance nakrájaný kel ochutený korením. Dusíme krátko, pokojne môže zostať chrumkavý.
+### Servírovanie
+Servírujeme ideálne uprostred stola na doštičke zvlášť pečené zemiaky, v miske omáčku, kapustu a na tanieri bravčovú panenku v slanine.
+
+=== bravcova_kotleta_s_kremovou_omackou_s_cesnak
+nazov: Bravčová kotleta s krémovou omáčkou s cesnakom a rozmarínom
+pod: bravcove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=1 h 25 min
+zdroj: https://kuchynalidla.sk/recepty/bravcova-kotleta-s-kremovou-omackou-s-cesnakom-rozmarinom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+400 g zemiakov | zemiaky | zemiaky | 400 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 lyžica sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+2 hrste rozmarínu | rozmarín | rozmarin | 2 | hrst
+2 bravčové kotlety | bravčová kotleta | bravcova_kotleta | 2 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 lyžica masla | maslo | maslo | 1 | lyzica
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+šťava z ½ citróna | citrón | citron | 0 | 
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+Zemiaky ošúpeme a nakrájame na kocky. Polejeme olejom, pridáme soľ, korenie, mletú papriku, 3 strúčiky cesnaku nakrájaného na plátky, 1 hrsť nasekaného rozmarínu a všetko spolu premiešame. Preložíme na plech vystlaný papierom na pečenie a pečieme v rúre vyhriatej na 200 °C približne 40 minút.
+Kým sa zemiaky pečú, v panvici na oleji opečieme osolené a okorenené kotlety z oboch strán. Kotlety vyberieme z panvice, preložíme na tanier a prikryjeme alobalom.
+Do panvice, v ktorej sme opekali mäso pridáme nasekanú cibuľu a 3 strúčiky cesnaku. Orestujeme dozlatista. Pridáme maslo, 1 hrsť rozmarínu, podlejeme vínom a chvíľu povaríme. Prilejeme smotanu, citrónovú šťavu a všetko spolu premiešame.
+Podľa potreby ochutíme soľou alebo korením.
+### Servírovanie
+Opečené zemiaky servírujeme s kotletou a prelejeme krémovou omáčkou. Na záver ozdobíme natrhanou petržlenovou vňaťou.
+
+=== sekana_s_opekanymi_zemiakmi
+nazov: Sekaná s opekanými zemiakmi
+pod: mlete
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/sekana-s-opekanymi-zemiakmi | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+600 – 700 g zemiakov | zemiaky | zemiaky | 600 | g
+soľ | soľ | sol | 0 | 
+500 g bravčového stehna | bravčové stehno | bravcove_stehno | 500 | g
+1 rožok | rožok | rozok | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 vajce | vajcia | vajce | 1 | ks
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 lyžička majoránu | majorán | majoran | 1 | lyzicka
+50 g masla | maslo | maslo | 50 | g
+1 lyžica horčice | horčica | horcica | 1 | lyzica
+rastlinný olej | olej | olej | 0 | 
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+Zemiaky v šupke uvaríme v osolenej vode.
+V mlynčeku zomelieme mäso, rožok, cesnak aj cibuľu. Zmes ochutíme soľou, korením a majoránom. Pridáme 1 vajce a všetko spolu premiešame.
+Zmes necháme chvíľu odležať a podľa potreby ešte osolíme alebo okoreníme.
+V zapekacej mise vytvarujeme zo zmesi oválny tvar. Prikryjeme alobalom a pečieme v rúre vyhriatej na 180 °C približne 60 minút.
+Po upečení sekanú potrieme roztopeným maslom a horčicou. Následne dopečieme v rúre vyhriatej na 200 °C približne 10 – 15 minút.
+Uvarené zemiaky ošúpeme. Nakrájame na kocky a restujeme v panvici s olejom, korením a soľou. Na záver zemiaky posypeme nahrubo nasekanou petržlenovou vňaťou.
+### Servírovanie
+Plátky sekanej servírujeme s opekanými zemiakmi preliate výpekom.
+
+=== fasirky_so_stuchanymi_zemiakmi_a_kyslou_uhor
+nazov: Fašírky so šťúchanými zemiakmi a kyslou uhorkou
+pod: mlete
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/fasirky-so-stuchanymi-zemiakmi-a-kyslou-uhorkou | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Šťúchané zemiaky
+700 g zemiakov | zemiaky | zemiaky | 700 | g | Šťúchané zemiaky
+soľ | soľ | sol | 0 |  | Šťúchané zemiaky
+1 lyžica masla | maslo | maslo | 1 | lyzica | Šťúchané zemiaky
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Šťúchané zemiaky
+## Fašírky
+1 rožok | rožok | rozok | 1 | ks | Fašírky
+100 ml mlieka | mlieko polotučné | mlieko | 100 | ml | Fašírky
+½ cibule | cibuľa | cibula | 0.5 | ks | Fašírky
+500 g mletého mäsa | mleté mäso | mlete | 500 | g | Fašírky
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Fašírky
+soľ | soľ | sol | 0 |  | Fašírky
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Fašírky
+1 lyžička majoránu | majorán | majoran | 1 | lyzicka | Fašírky
+## Ešte budeme potrebovať
+100 g strúhanky | strúhanka | struhanka | 100 | g | Ešte budeme potrebovať
+300 ml slnečnicového oleja Vita D&#39;or | olej | olej | 300 | ml | Ešte budeme potrebovať
+[postup]
+### Šťúchané zemiaky
+[Šťúchané zemiaky] Zemiaky ošúpeme, nakrájame na kocky a varíme v osolenej vode. Po uvarení vodu scedíme, pridámemaslo, petržlenovú vňať a zemiaky popučíme.
+### Fašírky
+[Fašírky] Rožok nakrájame na menšie kocky, preložíme do misky, zalejeme mliekom a necháme odstáť, kým sa mlieko vpije do rožkov. Do ďalšej misky pridáme nakrájanú cibuľu, mäso, cesnak, soľ, korenie, majorán, rožky v mlieku a všetko spolu premiešame. Vytvoríme fašírky, obalíme v strúhanke a vypražíme v oleji dozlatista.
+### Servírovanie
+Fašírky so šťúchanými zemiakmi podávame s kyslou uhorkou.
+
+=== zemiakovy_privarok_s_fasirkou
+nazov: Zemiakový prívarok s fašírkou
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakovy-privarok-s-fasirkou | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Zemiakový prívarok
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g | Zemiakový prívarok
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks | Zemiakový prívarok
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Zemiakový prívarok
+1 a ½ l vody | voda | voda | 1500 | ml | Zemiakový prívarok
+soľ | soľ | sol | 0 |  | Zemiakový prívarok
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Zemiakový prívarok
+2 lyžice octu | ocot | ocot | 2 | lyzica | Zemiakový prívarok
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Zemiakový prívarok
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica | Zemiakový prívarok
+## Fašírky
+500 g mletého bravčového mäsa | mleté mäso | mlete | 500 | g | Fašírky
+2 lyžičky sušeného majoránu | majorán | majoran | 2 | lyzicka | Fašírky
+1 lyžička sušeného tymianu | tymian | tymian | 1 | lyzicka | Fašírky
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka | Fašírky
+1 vajce | vajcia | vajce | 1 | ks | Fašírky
+2 rožky | rožok | rozok | 2 | ks | Fašírky
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks | Fašírky
+3 lyžice strúhanky | strúhanka | struhanka | 3 | lyzica | Fašírky
+## Ešte budeme potrebovať
+rastlinný olej na vyprážanie | olej | olej | 0 |  | Ešte budeme potrebovať
+strúhanka na obaľovanie | strúhanka | struhanka | 0 |  | Ešte budeme potrebovať
+[postup]
+### Zemiakový prívarok
+[Zemiakový prívarok] Zemiaky ošúpeme, nakrájame na kocky a dáme ich do hrnca. Pridáme bobkové listy, pretlačené strúčiky cesnaku, zalejeme vodou, osolíme a okoreníme a varíme najskôr dopolomäkka, približne 10 minút. Prilejeme ocot, rozmiešanú a precedenú smotanu s hladkou múkou a trochou vody. Premiešame a necháme prevrieť.
+### Fašírky
+[Fašírky] Mleté bravčové mäso ochutíme majoránom, tymianom, sladkou mletou paprikou, soľou a korením. Pridáme vajce, 2 namočené rožky a pretlačené strúčiky cesnaku. Vytvarujeme fašírky.
+TIP: Ak je zmes riedka, prisypeme strúhanku.
+[Fašírky] Fašírky obalíme v strúhanke a vyprážame na miernom ohni dozlatista.
+### Servírovanie
+Zemiakový prívarok podávame s fašírkami.
+
+=== cevapcici_s_tzatziki_dipom
+nazov: Čevapčiči s tzatziki dipom
+pod: mlete
+vytazok: 60 porcií | porcie: 60 | scale: free
+stranka: cas=4 min
+zdroj: https://kuchynalidla.sk/recepty/cevapcici-s-tzatziki-dipom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+500 g mletého hovädzieho mäsa | mleté hovädzie mäso | mlete_hovadzie | 500 | g
+2 väčšie šalátové uhorky | šalátová uhorka | uhorka | 2 | ks
+3 – 4 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+250 g bieleho jogurtu (3,7%) | biely jogurt | jogurt_biely | 250 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvá mäta alebo kôpor (na ozdobu) | kôpor | kopor | 0 | 
+1 lyžička mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1/2 lyžičky štipľavej papriky | štipľavá paprička | chilli_paprika | 0.5 | lyzicka
+[postup]
+Dôkladne umyté uhorky nastrúhame a necháme chvíľku odstáť v chladničke. 3 – 4 strúčiky cesnaku nastrúhame najemno a osolíme. Prilejeme k nim trochu olivového oleja.
+Uhorky vyberieme z chladničky a v rukách ich poriadne vyžmýkame. Postupne k nim zamiešavame biely jogurt, kým docielime vláčnu konzistenciu tzatziki. Potom k uhorkovo-jogurtovej zmesi primiešame cesnak s olivovým olejom a okoreníme. Dôkladne premiešame a pokvapkáme olivovým olejom. Podľa chuti môžeme pridať nadrobno nasekanú mätu alebo kôpor.
+### Čevapčiči
+50 ml olivového oleja zmiešame s mletou sladkou a štipľavou paprikou. Ochutíme soľou a čiernym korením. Koreninovú zmes primiešame k mletému hovädziemu mäsu. Z mäsovej hmoty formujeme mäsové šišky, ktoré napichujeme na špajdle. Grilujeme ich na rozpálenom rošte zo všetkých strán do zlatohneda. Hotové čevapčiči servírujeme s tzatziki dipom.
+
+=== musaka
+nazov: Musaka
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/musaka | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+5 lyžíc olivového oleja | olivový olej | olivovy_olej | 5 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+200 g stonkového zeleru | stonkový zeler | zeler_stopkovy | 200 | g
+5 bobkových listov | bobkové listy | bobkovy_list | 5 | ks
+500 g mletého mäsa mix | mleté mäso | mlete | 500 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s čiernym mletým korením | mleté čierne korenie | korenie | 0 | 
+keramický mlynček s čili | sušené čili | chilli | 0 | 
+70 g paradajkového pretlaku kania | paradajkový pretlak | pretlak | 70 | g
+200 ml červeného vína | červené víno | vino_cervene | 200 | ml
+štipka mletej škorice | škorica mletá | skorica | 1 | stipka
+300 ml hovädzieho vývaru | hovädzí vývar | vyvar | 300 | ml
+2 baklažány | baklažán | baklazan | 2 | ks
+150 ml plnotučného čerstvého mlieka | mlieko polotučné | mlieko | 150 | ml
+50 g masla | maslo | maslo | 50 | g
+50 g hladkej múky | hladká múka | muka | 50 | g
+400 g zemiakov | zemiaky | zemiaky | 400 | g
+[postup]
+### Mäsové ragú
+Ošúpanú cibuľu a zeler nakrájame najemno, cesnak na plátky. V hrnci rozohrejeme 3 lyžice oleja a orestujeme nakrájanú zeleninu (cibuľu, cesnak a zeler). Pridáme 3 bobkové listy, mleté mäso a ďalej restujeme. Ochutíme soľou, korením, čili, paradajkovým pretlakom, vínom, škoricou a krátko povaríme. Podlejeme vývarom, zakryjeme pokrievkou a necháme dusiť domäkka.
+Umyté baklažány nakrájame na plátky, osolíme a necháme vypotiť. Po chvíli orestujeme na rozpálenej panvici s olejom z oboch strán do zlatohneda.
+### Bešamel
+Mlieko s 2 bobkovými listami zohrejeme v kastróle. Medzitým v menšom hrnci roztopíme maslo, prisypeme múku a pripravíme zápražku. Necháme vychladnúť. Za stáleho miešania do zápražky pridávame ohriate mlieko. Počkáme, kým omáčka zhustne a potom dôkladne premiešame. Privedieme k varu a za stáleho miešania varíme aspoň 15 minút.
+### Musaka
+Ošúpané a umyté zemiaky nakrájame na plátky. Časť uložíme na dno zapekacej misy, zakryjeme mäsovým ragú, plátkami baklažánu a zalejeme bešamelom. Postup opakujeme, kým nepoužijeme všetky suroviny. Na záver prelejeme mäsom a bešamelom. Musaku zapekáme v rúre vyhriatej na 160 °C približne 40 – 45 minút, kým zemiaky zmäknú.
+
+=== chilli_con_carne
+nazov: Chilli con carne
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/chilli-con-carne | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+olivový oleja | olivový olej | olivovy_olej | 0 | 
+1 cibuľu | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 červenú papriku | červená paprika | paprika_cervena | 1 | ks
+500 g mletého hovädzieho mäsa | mleté hovädzie mäso | mlete_hovadzie | 500 | g
+1 lyžičku oregana | oregano | oregano | 1 | lyzicka
+1 lyžičku rímskej rasce | rímska rasca | rimska_rasca | 1 | lyzicka
+1 lyžicu chilli | štipľavá paprička | chilli_paprika | 1 | lyzica
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+1 lyžičku mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+400 g lúpaných krájaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+500 ml hovädzieho vývaru | hovädzí vývar | vyvar | 500 | ml
+400 g červených fazúľ | červená fazuľa | fazula | 400 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie (4 druhy) | mleté čierne korenie | korenie | 0 | 
+3 kocky horkej čokolády (minimálne 74 % kakaa) | horká čokoláda | cokolada_horka | 3 | ks
+1 lahôdkovú cibuľku | lahôdková cibuľka | cibulka_jarna | 1 | ks
+400 g basmati ryže Golden Sun | ryža | ryza | 400 | g
+kyslú smotanu | kyslá smotana | kysla_smotana | 0 | 
+čerstvý koriander | koriander | koriander | 0 | 
+[postup]
+Na rozohriatej panvici s olivovým olejom orestujeme nadrobno nakrájanú cibuľu a pretlačený cesnak. Pridáme na kocky nakrájanú červenú papriku. Následne pridáme mleté hovädzie mäso, oregano, rímsku rascu, chilli a dôkladne orestujeme. Prilejeme paradajkový pretlak a opäť orestujeme. Prisypeme mletú papriku, lúpané krájané paradajky a všetko podlejeme hovädzím vývarom. Zmes dusíme pod pokrievkou domäkka. Pred koncom primiešame scedené červené fazule, dochutíme soľou a korením. Na záver prihodíme kocky horkej čokolády, ktoré necháme rozpustiť a dôkladne zamiešame.
+### Servírovanie
+Chilli con carne podávame s dusenou basmati ryžou, lyžicou kyslej smotany ozdobíme nasekanou lahôdkovou cibuľkou.

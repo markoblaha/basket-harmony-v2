@@ -171,7 +171,7 @@ olivový olej | olivový olej | olivovy_olej | 0 |
 600 g batatu | batat | batat | 600 | g
 soľ | soľ | sol | 0 | 
 celé čierne korenie | celé čierne korenie | korenie_cele | 0 | 
-1,5 litra vody | voda | voda | 1.5 | ks
+1,5 litra vody | voda | voda | 1500 | ml
 400 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 400 | ml
 160 g šampiňónov | šampiňóny | sampinony | 160 | g
 1 lyžička bieleho sezamu | sezam | sezam | 1 | lyzicka

@@ -35,7 +35,7 @@ stranka: cas=> 60 min; narocnost=1
 zdroj: https://www.apetitonline.cz/recept/gulasova-polevka | Apetit | Redakcia Apetit (Apetit 2014/1) | 3.5 | 54
 jazyk: cs
 [suroviny]
-300 g hovädzieho predného mäsa (hruď alebo krk) | hovädzie predné mäso | hovadzie | 300 | g
+300 g hovädzieho predného mäsa (hruď alebo krk) | hovädzie predné mäso | hovadzie_predne | 300 | g
 soľ | soľ | sol | 0 |
 čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
 1 polievková lyžica masti | bravčová masť | mast | 1 | lyzica

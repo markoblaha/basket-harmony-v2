@@ -100,7 +100,7 @@ jazyk: cs
 rybia omáčka – na dochutenie (možno vynechať) | rybia omáčka | rybia_omacka | 0 |
 500 g kližky | hovädzia kližka | hovadzie | 500 | g
 ## Do polievky
-500 g hovädzieho mäsa (falošná sviečková, stehno alebo pliecko) | hovädzie mäso | hovadzie | 500 | g
+500 g hovädzieho mäsa (falošná sviečková, stehno alebo pliecko) | hovädzie mäso | hovadzie_predne | 500 | g
 4 porcie ryžových rezancov | ryžové rezance | ryzove_rezance | 4 | ks
 1 zväzok čerstvého koriandra | koriander | koriander | 1 | ks
 4 jarné cibuľky | jarná cibuľka | cibulka_jarna | 4 | ks

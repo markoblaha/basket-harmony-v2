@@ -244,7 +244,7 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         const before = text.slice(Math.max(0, start - 30), start);
         // Číslo pred slovom už je v zdroji („pridajte 1 vajce“): nič nedopĺňať; ak sedí s množstvom suroviny, je použitá.
         // číslo + najviac 2 slová (jednotka, prívlastok) tesne pred zmienkou, bez spojky medzi („2 žĺtky a mlieko“ nie)
-        const num = before.match(/(\d+(?:[,.]\d+)?)\s+((?:[^\s,.;:]+\s+){0,2})$/);
+        const num = before.match(/(?<!\bpo\s)((?:\d+(?:[,.]\d+)?|[½¼¾⅓⅔]|\d\/\d))\s+((?:[^\s,.;:]+\s+){0,2})$/); // „po ¼ pridávame“ nie je množstvo
         if (num && /(^|\s)(a|aj|alebo|s|so|z|zo)\s/i.test(" " + num[2])) num.length = 0;
         // „okrem masla“, „bez cukru“, „namiesto smotany“: surovina sa práve nepridáva – žiadne množstvo.
         if (/(^|\s)(okrem|bez|namiesto|miesto)\s+([^\s,]+\s+)?$/i.test(before)) continue;

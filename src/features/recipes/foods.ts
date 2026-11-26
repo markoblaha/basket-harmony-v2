@@ -55,7 +55,7 @@ export const FOODS: Record<string, Food> = {
 
   // ---------------------------------------------------- mäso a ryby
   pliecko: f("Bravčové pliecko", "meat_fish", [236, 17.2, 0, 0, 18, 6.2, 0, 0.16], { loose: true, al: [] }), // fdc 167843
-  krkovicka: f("Bravčová krkovička", "meat_fish", [250, 16, 0, 0, 21, 7.5, 0, 0.15], { loose: true }),
+  krkovicka: f("Bravčová krkovička", "meat_fish", [250, 16, 0, 0, 21, 7.5, 0, 0.15], { loose: true, al: [] }),
   bravcove_stehno: f("Bravčové stehno (rezne)", "meat_fish", [140, 21, 0, 0, 6, 2, 0, 0.15], { loose: true, al: [] }),
   kuracie_prsia: f("Kuracie prsia", "meat_fish", [120, 22.5, 0, 0, 2.6, 0.6, 0, 0.11], { loose: true, al: [] }), // fdc 171077
   kuracie_stehna: f("Kuracie stehná", "meat_fish", [214, 16.4, 0.2, 0, 16, 4.4, 0, 0.21], { loose: true, g: 250, edible: 0.75, al: [] }), // fdc 172378 (stehno s kožou); jedlý podiel odhad – kosť asi štvrtina
@@ -400,6 +400,26 @@ Object.assign(FOODS, {
   worcester: f("Worcestrová omáčka", "pantry", [78, 0, 19.5, 10, 0, 0, 0, 2.5], { lyzk: 6, pack: { ml: 150 }, al: ["ryby"], check: true }), // fdc 171609 (sardely)
   kapusta_biela: f("Biela kapusta", "produce", [25, 1.3, 5.8, 3.2, 0.1, 0, 2.5, 0.05], { g: 1000, loose: true, al: [] }), // fdc 169975
   zelenina_sezonna: f("Sezónna zelenina", "produce", [30, 1.5, 6, 3, 0.2, 0, 2.5, 0.05], { loose: true, al: [] }), // odhad (zmes)
+  /* Mäso – dávka 1 (USDA FoodData Central, SR Legacy; výrobky podľa obalu, check). */
+  hovadzie_svieckovica: f("Hovädzia sviečkovica", "meat_fish", [143, 21, 0, 0, 6.3, 2.5, 0, 0.13], { loose: true, al: [] }), // fdc 169449
+  hovadzie_predne: f("Hovädzie predné (hruď, plece, nožina)", "meat_fish", [180, 19, 0, 0, 11.4, 4.5, 0, 0.17], { loose: true, al: [] }), // fdc 169597
+  hovadzia_rostenka: f("Hovädzia roštenka", "meat_fish", [187, 20, 0, 0, 11.7, 4.7, 0, 0.14], { loose: true, al: [] }), // fdc 169547
+  mlete_hovadzie: f("Mleté hovädzie mäso", "meat_fish", [254, 17.2, 0, 0, 20, 7.6, 0, 0.17], { pack: { g: 500 }, al: [] }), // fdc 174036 (80 % chudé)
+  bravcove_rebierka: f("Bravčové rebierka", "meat_fish", [277, 15.5, 0, 0, 23.4, 8.2, 0, 0.21], { loose: true, edible: 0.7, al: [] }), // fdc 167820
+  bravcove_koleno: f("Bravčové koleno", "meat_fish", [221, 18.4, 0, 0, 16, 5.5, 0, 0.2], { g: 1200, loose: true, edible: 0.6, al: [] }), // fdc 167866
+  bravcova_panenka: f("Bravčová panenka", "meat_fish", [120, 21, 0, 0, 3.5, 1.2, 0, 0.13], { loose: true, al: [] }), // fdc 168249
+  bravcova_kotleta: f("Bravčová kotleta s kosťou", "meat_fish", [172, 20, 0, 0, 9.6, 3.3, 0, 0.14], { g: 250, loose: true, edible: 0.8, al: [] }), // fdc 167849
+  bravcova_pecen: f("Bravčová pečeň", "meat_fish", [134, 21.4, 2.5, 0, 3.7, 1.2, 0, 0.22], { loose: true, al: [] }), // fdc 168254
+  jelenie: f("Jelenie mäso", "meat_fish", [120, 23, 0, 0, 2.4, 0.9, 0, 0.13], { loose: true, al: [] }), // fdc 174466
+  diviak: f("Diviačie mäso", "meat_fish", [122, 21.5, 0, 0, 3.3, 1, 0, 0.1], { loose: true, al: [] }), // fdc 172626
+  jahnacie: f("Jahňacie mäso", "meat_fish", [230, 17, 0, 0, 17.5, 7.5, 0, 0.17], { loose: true, edible: 0.75, al: [] }), // fdc 174351
+  sunka: f("Šunka", "meat_fish", [145, 21, 1.5, 1, 6, 2, 0, 2.5], { pack: { g: 100 }, al: [], check: true }), // fdc 168266
+  skvarky: f("Škvarky", "meat_fish", [600, 30, 0, 0, 53, 19, 0, 1.5], { pack: { g: 200 }, al: [] }), // podľa obalu
+  specle: f("Špecle", "pantry", [280, 9, 50, 1, 4, 1, 2, 0.8], { pack: { g: 500 }, al: ["lepok", "vajcia"], check: true }), // podľa obalu (chladené)
+  pohanka: f("Pohánka", "pantry", [343, 13.3, 71.5, 0, 3.4, 0.7, 10, 0.03], { pack: { g: 500 }, al: [] }), // fdc 170286
+  kapusta_cervena: f("Červená kapusta", "produce", [31, 1.4, 7.4, 3.8, 0.2, 0, 2.1, 0.07], { g: 1000, loose: true, al: [] }), // fdc 169977
+  kapary: f("Kapary", "pantry", [23, 2.4, 4.9, 0.4, 0.9, 0.2, 3.2, 6.8], { lyz: 9, pack: { g: 100 }, al: [] }), // fdc 172240
+  salat_ladovy: f("Ľadový šalát", "produce", [14, 0.9, 3, 1.8, 0.1, 0, 1.2, 0.03], { g: 500, pack: { ks: 1 }, al: [] }), // fdc 169249
 } satisfies Record<string, Food>);
 
 /** Čo býva doma vždy (v „Čo máš doma?“ je predvolene označené). */

@@ -1,0 +1,540 @@
+=== hovadzie_rebra_na_vine_s_cesnakom
+nazov: Hovädzie rebrá na víne s cesnakom
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzie-rebra-na-vine-s-cesnakom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Rebrá na víne
+1kg hovädzích rebier | hovädzie mäso s kosťou | hovadzie_kosti | 1000 | g | Rebrá na víne
+morská soľ v mlynčeku | soľ | sol | 0 |  | Rebrá na víne
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Rebrá na víne
+slnečnicový olej | olej | olej | 0 |  | Rebrá na víne
+20 g slaniny Selection | slanina | slanina | 20 | g | Rebrá na víne
+1 väčšia mrkva | mrkva | mrkva | 1 | ks | Rebrá na víne
+100 g zeleru | zeler | zeler | 100 | g | Rebrá na víne
+1 cibuľa | cibuľa | cibula | 1 | ks | Rebrá na víne
+1 stonka stonkového zeleru | stonkový zeler | zeler_stopkovy | 1 | ks | Rebrá na víne
+2 lyžice masla | maslo | maslo | 2 | lyzica | Rebrá na víne
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks | Rebrá na víne
+1 vetvička čerstvého tymianu | tymian | tymian | 1 | ks | Rebrá na víne
+1 vetvička čerstvého rozmarínu | rozmarín | rozmarin | 1 | ks | Rebrá na víne
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks | Rebrá na víne
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica | Rebrá na víne
+450 ml červeného vína | červené víno | vino_cervene | 450 | ml | Rebrá na víne
+500 ml silného hovädzieho vývaru | hovädzí vývar | vyvar | 500 | ml | Rebrá na víne
+1 hrsť smaženej šalotky | šalotka | salotka | 1 | hrst | Rebrá na víne
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks | Rebrá na víne
+## Zelerovo-zemiaková kaša
+3 lyžice masla | maslo | maslo | 3 | lyzica | Zelerovo-zemiaková kaša
+2 cibule | cibuľa | cibula | 2 | ks | Zelerovo-zemiaková kaša
+200 g zeleru | zeler | zeler | 200 | g | Zelerovo-zemiaková kaša
+200 ml kuracieho vývaru | kurací vývar | vyvar | 200 | ml | Zelerovo-zemiaková kaša
+150 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 150 | ml | Zelerovo-zemiaková kaša
+200 g prepasírovaných varených zemiakov | zemiaky | zemiaky | 200 | g | Zelerovo-zemiaková kaša
+[postup]
+### Rebrá na víne
+Väčšie kusy rebier osolíme, okoreníme z oboch strán a sprudka orestujeme na oleji. Mäso preložíme do zapekacej misy a do výpeku pridáme kocky slaniny, mrkvy a zeleru. Akonáhle začne zelenina získavať farbu, pridáme na kocky nakrájanú cibuľu a stonkový zeler, lyžicu masla, plátky cesnaku, vetvičky čerstvých byliniek, bobkové listy a krátko restujeme.
+Následne doplníme paradajkovým pretlakom, podlejeme vínom a necháme 2 – 3 minúty prevariť.
+Základ na omáčku prelejeme cez opečené kusy mäsa, prikryjeme pokrievkou a pečieme v rúre vyhriatej na 160 °C asi 2 hodiny do mäkka.
+Hotové rebierka vyberieme, omáčku precedíme a zľahka prepasírujeme. Na záver ju krátko prevaríme a zjemníme lyžicou studeného masla.
+### Zelerovo-zemiaková kaša
+[Zelerovo-zemiaková kaša] V hrnci rozohrejeme lyžicu masla a zľahka do sklovita orestujeme najemno nakrájanú cibuľu. Pridáme na malé kocky nakrájaný zeler a opäť zľahka zarestujeme. Osolíme, trochu okoreníme a podlejeme kuracím vývarom. Prikryjeme pokrievkou a dusíme do mäkka asi 20 minút. Prilejeme smotanu a rozmixujeme tyčovým mixérom. Vmiešame prepasírované zemiaky a metličkou premiešame. Nakoniec pridáme lyžicu masla, prípadne dosolíme.
+### Servírovanie
+Do hlbokého taniera naservírujeme porciu zelerovo-zemiakovej kaše, pridáme časť pečeného rebra, zalejeme omáčkou a dochutíme smaženou šalotkou a na kolieska nakrájanou lahôdkovou cibuľkou.
+
+=== segedinsky_gulas_s_knedlou
+nazov: Segedínsky guláš s knedľou
+pod: bravcove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/segedinsky-gulas-s-knedlou | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+[suroviny]
+1 lyžica bravčovej masti | bravčová masť | mast | 1 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+2 lyžičky sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzicka
+600 g bravčovej krkovičky | bravčová krkovička | krkovicka | 600 | g
+1 lyžička mletej rasce | rasca | rasca | 1 | lyzicka
+1 lyžička soli | soľ | sol | 1 | lyzicka
+700 ml zeleninového vývaru | zeleninový vývar | vyvar | 700 | ml
+500 g kyslej kapusty | kyslá kapusta | kapusta | 500 | g
+250 ml smotany na varenie (30 %) | smotana na varenie | smotana | 250 | ml
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica
+1 knedľa | knedľa | knedla | 1 | ks
+[postup]
+Na rozpustenej bravčovej masti orestujeme cibuľu dosklovita. Na miernom ohni pridáme pretlačený cesnak a sladkú mletú papriku. Premiešame, aby paprika nezhorkla a pridáme na kocky nakrájané bravčové mäso. Mäso krátko orestujeme a prihodíme mletú rascu, soľ a bobkové listy. Zalejeme vývarom a na miernom ohni pod pokrievkou dusíme asi 45 minút.
+Keď je mäso mäkké, pridáme kapustu a varíme ďalších 15 minút. Nakoniec v miske zmiešame smotanu s hladkou múkou a zmes prilejeme do segedínu. Opäť varíme cca 10 minút.
+### Servírovanie
+Knedľu zohrejeme na pare, nakrájame na kúsky a podávame so segedínskym gulášom.
+
+=== bravcovy_gulas_s_paprikou_a_klobasou
+nazov: Bravčový guláš s paprikou a klobásou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/bravcovy-gulas-s-paprikou-a-klobasou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+600 g bravčových kociek na guláš | bravčové stehno | bravcove_stehno | 600 | g
+150 g bravčovej masti | bravčová masť | mast | 150 | g
+350 g cibule | cibuľa | cibula | 350 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+50 g paradajkového pretlaku | paradajkový pretlak | pretlak | 50 | g
+celá rasca | rasca | rasca | 0 | 
+20 g mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 20 | g
+1 l bravčového vývaru | vývar | vyvar | 1000 | ml
+400 g zemiakov | zemiaky | zemiaky | 400 | g
+100 g pochúťkovej klobásy | klobása | klobasa | 100 | g
+50 g hladkej múky | hladká múka | muka | 50 | g
+sušený majorán | majorán | majoran | 0 | 
+rastlinný olej | olej | olej | 0 | 
+1 červené paprika | červená paprika | paprika_cervena | 1 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+[postup]
+Vo väčšom hrnci rozohrejeme 100 g bravčovej masti, na ktorej orestujeme nasekanú cibuľu. Keď je orestovaná dozlatohneda, pridáme bravčové kocky, ochutíme ich soľou a čiernym korením. Opečieme ich zo všetkých strán a potom pridáme nadrobno nasekaný cesnak a paradajkový pretlak.
+Krátko spolu restujeme. Ochutíme rascou, mletou paprikou a premiešame. Podlejeme vývarom a dusíme na miernom ohni pod pokrievkou približne 1 hodinu domäkka. 20 minút pred dokončením pridáme očistené a umyté zemiaky nakrájané na väčšie kúsky a 50 g nakrájanej klobásy. Medzitým si pripravíme tmavšiu zápražku – hladkú múku orestujeme na 50 g bravčovej masti.
+Necháme ju trochu vychladnúť a potom ju za stáleho miešanie pridáme do gulášu. Varíme ešte 10 – 15 minút. Na záver dochutíme guláš štipkou majoránu.
+### Restovaná klobása s paprikou
+Zvyšnú klobásu a umytú, očistenú papriku nakrájame na približne rovnako veľké kúsky.
+Orestujeme ich na panvici na troche rastlinného oleja dozlatista.
+### Servírovanie
+Do hlbokého taniera naservírujeme porciu gulášu, ozdobíme orestovanou klobásou a červenou paprikou. Na záver posypeme nasekanou lahôdkovou cibuľkou.
+
+=== pecene_bavorske_koleno_s_kyslou_kapustou
+nazov: Pečené bavorské koleno s kyslou kapustou
+pod: bravcove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-bavorske-koleno-s-kyslou-kapustou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 bavorské zadné koleno | bravčové koleno | bravcove_koleno | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 cibule | cibuľa | cibula | 2 | ks
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+nové korenie | nové korenie | nove_korenie | 0 | 
+6 bobkových listov | bobkové listy | bobkovy_list | 6 | ks
+2 lyžice medu | med | med | 2 | lyzica
+500 ml svetlého piva Argus | pivo | pivo | 500 | ml
+400 g malých zemiakov | zemiaky | zemiaky | 400 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+400 g kyslej kapusty stánok | kyslá kapusta | kapusta | 400 | g
+[postup]
+Kožu na kolene narežeme do tvaru mriežky. Mäso preložíme do zapekacej misy, osolíme a okoreníme zo všetkých strán. Okolo neho poukladáme na rezance nakrájané cibule, rozpučené strúčiky cesnaku, nové korenie a štyri bobkové listy. Koleno prelejeme medom a podlejeme pivom. Pečieme v rúre vyhriatej na 200 °C približne 2 hodiny. Aby koža bola chrumkavá a mäso zostalo šťavnaté, pravidelne ho počas celej doby pečenia polievame vlastným výpekom.
+TIP: Mäso môžeme vopred uvariť v osolenej vode s cesnakom a cibuľou do polomäkka a skrátiť dobu pečenia.
+Medzitým umyté zemiaky prepolíme, osolíme, okoreníme a pokvapkáme olejom. Po hodine pečenia ich pridáme k mäsu a pečieme domäkka.
+Na rozohriatej panvici s olejom restujeme na plátky nakrájanú bielu časť lahôdkovej cibuľky. Pridáme precedenú a nasekanú kapustu, soľ, korenie a dva bobkové listy. Restujeme do zlatohneda.
+### Servírovanie
+Bravčové koleno servírujeme s restovanou kapustou a pečenými zemiakmi. Dozdobíme nasekanou zelenou časťou lahôdkovej cibuľky.
+
+=== pecene_bravcove_koleno
+nazov: Pečené bravčové koleno
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=6 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-bravcove-koleno | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+5 l vody | voda | voda | 5000 | ml
+200 g jedlej kamennej soli | soľ | sol | 200 | g
+40 g kryštálového cukru | cukor | cukor | 40 | g
+4 zadné bravčové kolená | bravčové koleno | bravcove_koleno | 4 | ks
+25 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 25 | ks
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks
+5 bobkových listov | bobkové listy | bobkovy_list | 5 | ks
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+strúhaný chren | chren | chren | 0 | 
+plnotučná horčica | horčica | horcica | 0 | 
+remeselný peceň | pečivo | chlieb | 0 | 
+korenené uhorky Cornichons | kyslé uhorky | uhorky_kysle | 0 | 
+[postup]
+Vo vode rozmiešame soľ spolu s cukrom.
+TIP: Množstvo soľného roztoku prispôsobíme množstvu kolien, pričom pomer vody, soli a cukru zachováme.
+Na kolenách narežeme dookola kožu.
+TIP: Ak odložíme mäso na 30 minúť do mrazničky, tak sa bude koža ľahšie krájať.
+Kolená preložíme do soľného roztoku a pridáme čierne a nové korenie, bobkové listy a prelisovaný cesnak. Necháme aspoň 3 dni marinovať v chladničke.
+TIP: Ak kolená nie sú celé potopené, tak ich pravidelne otáčame.
+Marinované kolená vyberieme z roztoku na plech a podliate vodou pečieme v rúre vyhriatej na 120 °C asi 5,5 hodiny. Následne rúru nastavíme na 230 °C na teplý vzduch alebo gril a dopečieme do chrumkava.
+### Servírovanie
+Z mäkkého mäsa pred servírovaním vytiahneme menšiu kosť a podávame ideálne na drievku s chrenom, horčicou, čerstvým chlebom a kyslými uhorkami.
+
+=== pecene_rebierka_v_medovej_marinade
+nazov: Pečené rebierka v medovej marináde
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-rebierka-v-medovej-marinade | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 kg bravčových rebierok | bravčové rebierka | bravcove_rebierka | 1000 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+nové korenie | nové korenie | nove_korenie | 0 | 
+celé čierne korenie | celé čierne korenie | korenie_cele | 0 | 
+3 – 4 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+7 strúčikov cesnaku | cesnak | cesnak | 7 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+2 petržleny | petržlen | petrzlen | 2 | ks
+½ zeleru | zeler | zeler | 0.5 | ks
+kúsok zázvoru | zázvor | zazvor | 0 | 
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks
+100 g medu | med | med | 100 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 ‒ 2 citróny | citrón | citron | 1 | ks
+čerstvý tymian | tymian | tymian | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+200 ml suchého bieleho vína | biele suché víno | vino_biele | 200 | ml
+500 g zelenej špargle | špargľa | sparga | 500 | g
+1 zelené jablko | jablká | jablko | 1 | ks
+3 svetlozelené papriky | červená paprika | paprika_cervena | 3 | ks
+1 hrsť rukoly | rukola | rukola | 1 | hrst
+[postup]
+Umyté rebierka vložíme do hrnca s vriacou vodou. Poriadne osolíme, pridáme guľôčky nového a čierneho korenia, bobkové listy, 4 celé strúčiky cesnaku a na väčšie kúsky nakrájanú zeleninu - cibuľu, mrkvu, petržlen a zeler. Prikryjeme pokrievkou a varíme na miernom ohni približne 1,5 hodiny.
+Medzitým pripravíme marinádu. V miske zmiešame nastrúhaný zázvor, 3 strúčiky cesnaku, nadrobno nasekanú štipľavú papričku, z ktorej sme odstránili semienka, med, olej, nastrúhanú kôru z 1 citróna a šťavu z polovice, nasekaný tymian, soľ a korenie.
+Uvarené rebierka aj so zeleninou preložíme do zapekacej misky, podlejeme trochou vody, v ktorej sa varili, a vínom. Polejeme ich pripravenou marinádou a pečieme v rúre vyhriatej na 200 °C približne 1 hodinu.
+Rebierka by mali byť chrumkavé na povrchu a šťavnaté vo vnútri. Počas pečenia polievame výpekom.
+### Šalát
+Zo špargle odrežeme drevnaté konce (približne 2 cm). Pomocou škrabky ju očistíme do 2/3 (hlavičky nešúpeme) a umyjeme. Oblanšírujeme ju vo vriacej osolenej vode. Scedíme a necháme odkvapkať. Umyté jablko a papriky nakrájame na tenké pásiky. Špargľu nakrájame tiež na tenké pásiky (hlavičky nekrájame). Všetky suroviny preložíme do misky, ochutíme soľou, korením a olivovým olejom. Na záver pridáme nakrájanú štipľavú papričku, z ktorej sme odstránili semienka, a lístky rukoly. Zľahka premiešame.
+### Servírovanie
+Na tanier naservíruje koreňovú zeleninu, naporciované rebierka a šalát.
+
+=== bravcove_rebierka_pecene_s_kyslou_kapustou
+nazov: Bravčové rebierka pečené s kyslou kapustou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-rebierka-pecene-s-kyslou-kapustou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+100 g bravčovej masti | bravčová masť | mast | 100 | g
+3 cibule | cibuľa | cibula | 3 | ks
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+7 strúčikov cesnaku | cesnak | cesnak | 7 | ks
+1 kg kyslej kapusty | kyslá kapusta | kapusta | 1000 | g
+2 lyžice medu | med | med | 2 | lyzica
+voda (podľa potreby) | voda | voda | 0 | 
+1,6 kg bravčových rebierok | bravčové rebierka | bravcove_rebierka | 1600 | g
+100 g plátkov oravskej slaniny | slanina | slanina | 100 | g
+## Zemiaky
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g | Zemiaky
+čerstvá pažítka | pažítka | pazitka | 0 |  | Zemiaky
+2 lyžice masla | maslo | maslo | 2 | lyzica | Zemiaky
+## Servírovanie
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks | Servírovanie
+[postup]
+V hrnci na masti orestujeme pásiky cibule, prihodíme bobkové listy, pridáme soľ a korenie. K základu pridáme cesnak, scedenú a prekrojenú kapustu, soľ, korenie a med. Podlejeme vodou, premiešame, ochutíme vodou z kapusty a necháme predvariť. Rebrá nakrájame, osolíme a okoreníme. Na plech preložíme predvarenú kapustu, na kapustu uložíme rebrá, plátky slaniny a pečieme v rúre vyhriatej na 200 °C približne 60 minút. Zemiaky očistíme, nakrájame na mesiačiky a uvaríme vo vriacej osolenej vode domäkka. Zemiaky scedíme a prihodíme k nim pažítku. V menšom hrnci rozpustíme maslo a prilejeme ho k zemiakom. Lahôdkovú cibuľku nasekáme nadrobno a na záver ňou posypeme rebrá.
+### Servírovanie
+[Servírovanie] Zemiaky servírujeme s bravčovými rebierkami a kyslou kapustou.
+
+=== pecena_krkovicka_s_cervenou_kapustou
+nazov: Pečená krkovička s červenou kapustou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-krkovicka-s-cervenou-kapustou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g bravčovej krkovičky bez kosti vcelku | bravčová krkovička | krkovicka | 800 | g
+500 g červenej kapusty | červená kapusta | kapusta_cervena | 500 | g
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+50 g sušených hrozienok | hrozienka | hrozienka | 50 | g
+50 ml červeného vínneho octu | červené víno | vino_cervene | 50 | ml
+100 ml suchého červeného vína | červené víno | vino_cervene | 100 | ml
+200 ml jablkovej šťavy | jablková šťava | dzus_jablkovy | 200 | ml
+2 jablká | jablká | jablko | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice jahodového džemu | džem / lekvár | dzem | 2 | lyzica
+120 g bravčovej masti | bravčová masť | mast | 120 | g
+celá rasca (podľa chuti) | rasca | rasca | 0 | 
+200 g uvarených prepasírovaných zemiakov | zemiaky | zemiaky | 200 | g
+100 g surových zemiakov | zemiaky | zemiaky | 100 | g
+2 vajcia | vajcia | vajce | 2 | ks
+100 g hrubej múky | hrubá múka | muka_hruba | 100 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+[postup]
+Z kapusty odstránime vonkajšie listy, vyrežeme hlúb a nakrájame na tenké pásiky. Preložíme ju do pekáča a pridáme k nej nahrubo nakrájané červené cibule, hrozienka, vínny ocot, červené víno, jablkovú šťavu, nahrubo nastrúhané jablká, soľ, korenie, jahodový džem a 20 g bravčovej masti.
+Umytú a osušenú krkovičku nakrájame na plátky široké 2 - 3 cm, ochutíme po oboch stranách soľou, korením a poukladáme vedľa seba do pekáča na kapustu. Posypeme rascou a pekáč prikryjeme pokrievkou alebo alobalom. Pečieme vo vyhriatej rúre pri teplote 180 °C približne 2 hodiny. Po dvoch hodinách odstránime pokrievku a pečieme ešte ďalších 30 minút, kým mäso nezíska zlatohnedú farbu.
+### Zemiakové knedličky
+K uvareným prepasírovaným zemiakom pridáme vajcia, soľ, korenie a surové najemno nastrúhané zemiaky, ktoré sme rukami trochu vyžmýkali. Premiešame a postupne pridávame hrubú múku. Z vypracovaného cesta formujeme pomocou lyžice šišky, ktoré varíme vo vriacej osolenej vode 5 – 6 minút. Počas varenia ich otáčame, aby sa uvarili rovnomerne. Uvarené knedličky scedíme.
+Nadrobno nakrájanú cibuľu orestujeme na rozpálenej panvici so zvyšnou bravčovou masťou dozlatista. Potom k nej pridáme scedené knedličky a najemno nakrájanú lahôdkovú cibuľku. Osolíme a zľahka premiešame.
+### Servírovanie
+Na tanier naservírujeme porciu pečenej červenej kapusty. Na ňu položíme plátok bravčovej krkovičky. Knedličky servírujeme v samostatnej miske.
+
+=== krkovicka_na_pive
+nazov: Krkovička na pive
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/krkovicka-na-pive | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1 kg bravčovej krkovičky bez kosti, vcelku | bravčová krkovička | krkovicka | 1000 | g
+grilovacie korenie | mleté čierne korenie | korenie | 0 | 
+2 cibule | cibuľa | cibula | 2 | ks
+1 hlavička cesnaku | cesnak | cesnak | 1 | ks
+500 ml svetlého piva Argus | pivo | pivo | 500 | ml
+4 lyžice hrubozrnnej horčice Duc De Coeur | horčica | horcica | 4 | lyzica
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+kováčsky chlieb | chlieb | chlieb | 0 | 
+sterilizované uhorky Cornichons | kyslé uhorky | uhorky_kysle | 0 | 
+[postup]
+Krkovičku nakrájame na 3 - 4 menšie časti, aby sa lepšie prepiekla. Vložíme ju do zapekacej misy a okoreníme grilovacím korením. Pridáme cibuľu nakrájanú na prúžky, ošúpané strúčiky cesnaku a podlejeme pivom. Prikryjeme a pečieme v rúre rozohriatej na 180 °C asi 2 – 2,5 hodiny, kým sa mäso začne rozpadať.
+Upečené mäso môžeme nechať vychladnúť a vidličkou ho natrháme na kúsky. Pridáme výpek, upečenú cibuľu a cesnak. Ochutíme hrubozrnnou horčicou, soľou, korením a na kolieska nakrájanou lahôdkovou cibuľkou.
+Krajce chleba opečiem na panvici bez tuku.
+### Servírovanie
+Trhanú krkovičku podávame na opečenom chlebe. Dozdobíme zaváranou uhorkou, nakrájanou lahôdkovou cibuľkou a čerstvo pomletým čiernym korením.
+
+=== bravcove_na_smotane_s_domacou_knedlou
+nazov: Bravčové na smotane s domácou knedľou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-na-smotane-s-domacou-knedlou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g bravčového pleca bez kosti vcelku | bravčové pliecko | pliecko | 800 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+bravčová masť | bravčová masť | mast | 0 | 
+50 g anglickej slaniny vcelku | slanina | slanina | 50 | g
+400 g koreňovej zeleniny (mrkva, zeler, petržlen) | mrkva | mrkva | 400 | g
+100 g cibule | cibuľa | cibula | 100 | g
+1 jablko | jablká | jablko | 1 | ks
+1 citrón | citrón | citron | 1 | ks
+1 lyžica plnotučnej horčice | horčica | horcica | 1 | lyzica
+1 lyžica kryštálového cukru | cukor | cukor | 1 | lyzica
+500 ml bravčového vývaru | vývar | vyvar | 500 | ml
+10 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml
+1 - 2 lyžice brusnicového kompótu + na servírovanie | brusnice | brusnice | 1 | lyzica
+1 lyžica masla | maslo | maslo | 1 | lyzica
+## Karlovarská knedľa s pšenom
+400 g staršieho bieleho pečiva | pečivo | chlieb | 400 | g | Karlovarská knedľa s pšenom
+150 g masla | maslo | maslo | 150 | g | Karlovarská knedľa s pšenom
+250 ml plnotučného mlieka | mlieko polotučné | mlieko | 250 | ml | Karlovarská knedľa s pšenom
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Karlovarská knedľa s pšenom
+50 g pšena | pšeno | pseno | 50 | g | Karlovarská knedľa s pšenom
+4 vajcia „M“ | vajcia | vajce | 4 | ks | Karlovarská knedľa s pšenom
+[postup]
+Bravčové plece vcelku zviažeme špagátom, osolíme, okoreníme a opečieme na rozohriatej masti po všetkých stranách. Potom mäso vyberieme a na výpeku orestujeme najprv slaninu nakrájanú na kocky, následne pridáme koreňovú zeleninu na kocky, cibuľu nahrubo, ošúpané jablko na kocky, ošúpaný a horkej bielej dužiny zbavený citrón, horčicu, cukor a necháme skaramelizovať. Podlejeme vývarom, do pekáča vrátime mäso a pridáme korenie zabalené do gázy. Dusíme v rúre vyhriatej na 160 – 170 ∞C domäkka.
+Hotové mäso vyberieme, do výpeku prilejeme smotanu a pridáme nastrúhanú citrónovú kôru. Omáčku krátko povaríme. Primiešame brusnicový kompót a rozmixujeme. Ak je omáčka príliš hustá, môžeme priliať trochu vývaru alebo smotany.
+### Karlovarská knedľa s pšenom
+Pečivo nakrájame na kocky a zmiešame s rozpusteným maslom a mliekom. Necháme trochu postáť. Osolíme, pridáme nasekanú petržlenovú vňať a uvarené pšeno podľa návodu. Primiešame žĺtky a na záver sneh z bielkov.
+Cesto nanesieme na potravinovú fóliu, zabalíme, po stranách dôkladne uzatvoríme, nožom prepichneme prípadné bublinky a ešte zabalíme do alobalu. Vložíme do vriacej vody a varíme asi 20 minút (alebo podľa veľkosti). V polovici varenia knedľu otočíme.
+### Servírovanie
+Z mäsa odstránime špagát a nakrájame ho na plátky. Podávame s knedľou, ktorú tiež nakrájame na plátky. Prelejeme omáčkou a dozdobíme petržlenovou vňaťou. Zvyšnú omáčku a brusnicový kompót servírujeme zvlášť v miskách.
+
+=== bratislavske_pliecko_s_domacou_knedlou
+nazov: Bratislavské pliecko s domácou knedľou
+pod: bravcove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=5 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/bratislavske-pliecko-s-domacou-knedlou | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Mäso
+2 cibule | cibuľa | cibula | 2 | ks | Mäso
+1 lyžica bravčovej masti | bravčová masť | mast | 1 | lyzica | Mäso
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Mäso
+1 kg bravčového pliecka | bravčové pliecko | pliecko | 1000 | g | Mäso
+soľ | soľ | sol | 0 |  | Mäso
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Mäso
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica | Mäso
+1 liter vody | voda | voda | 1000 | ml | Mäso
+## Knedľa
+100 ml vody | voda | voda | 100 | ml | Knedľa
+250 ml plnotučného mlieka | mlieko polotučné | mlieko | 250 | ml | Knedľa
+20 g čerstvého droždia | droždie | drozdie | 20 | g | Knedľa
+štipka kryštálového cukru | cukor | cukor | 1 | stipka | Knedľa
+400 g polohrubej múky | polohrubá múka | muka_polohruba | 400 | g | Knedľa
+soľ | soľ | sol | 0 |  | Knedľa
+2 lyžice slnečnicového oleja | olej | olej | 2 | lyzica | Knedľa
+## Omáčka
+½ zeleru | zeler | zeler | 0.5 | ks | Omáčka
+1 mrkva | mrkva | mrkva | 1 | ks | Omáčka
+3 zavárané kyslé uhorky | kyslé uhorky | uhorky_kysle | 3 | ks | Omáčka
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g | Omáčka
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica | Omáčka
+500 ml plnotučného mlieka | mlieko polotučné | mlieko | 500 | ml | Omáčka
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml | Omáčka
+## Ešte budeme potrebovať
+20 g múky na pomúčenie dosky | hladká múka | muka | 20 | g | Ešte budeme potrebovať
+[postup]
+### Mäso
+[Mäso] Do hrnca pridáme bravčovú masť, nakrájanú cibuľu, pretlačený cesnak a restujeme. Mäso zviažeme špagátom dokopy, vložíme do hrnca a zatiahneme zo všetkých strán. Osolíme, okoreníme, pridáme paradajkový pretlak a pokračujeme v restovaní. Následne zalejeme vodou a varíme približne 120 minút. Mäso po uvarení vyberieme a necháme vychladnúť.
+### Knedľa
+[Knedľa] V odmerka zmiešame vodu, mlieko, droždie a cukor. V kuchynskom robote s nadstavcom lopatka vymiešame múku, soľ, olej, pripravený kvások a vytvoríme polotuhé cesto. Cesto prekryjeme potravinárskou fóliou a necháme vykysnúť po dobu 60 minút. Následne cesto rozdelíme na dve časti, z ktorých vytvarujeme na pomúčenej doske menšie knedle. Prikryjeme potravinárskou fóliou a necháme podkysnúť ďalších 15 minút. Z papiera na pečenie vystrihneme kruh, potrieme olejom a položíme knedľu. Do hrnca s vriacou vodou pridáme sitko, vložíme knedľu s papierom, prikryjeme a necháme pariť približne 15 minút. Zopakujeme aj s druhou knedľou.
+### Omáčka
+[Omáčka] Zeler, mrkvu a kyslé uhorky nakrájame na kocky, pridáme mrazený hrášok. Výpek z mäsa zredukujeme, prisypeme hladkú múku a orestujeme. Prilejeme mlieko po častiach a premiešame. Omáčku precedíme, pridáme pripravenú zeleninu a varíme približne 15 minút. Nakoniec prilejeme smotanu na šľahanie a premiešame. Podľa potreby môžeme dochutiť citrónov
+
+=== bravcove_plece_s_chrenovou_omackou_a_domacou
+nazov: Bravčové plece s chrenovou omáčkou a domácou knedľou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/bravcove-plece-s-chrenovou-omackou-a-domacou-knedlou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1 kg bravčového pleca bez kosti vcelku | bravčové pliecko | pliecko | 1000 | g
+soľ | soľ | sol | 0 | 
+repkový olej | olej | olej | 0 | 
+zeleninový vývar | vývar | vyvar | 0 | 
+150 g masla | maslo | maslo | 150 | g
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+50 g hladkej múky | hladká múka | muka | 50 | g
+185 g chrenu | chren | chren | 185 | g
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml
+1 lyžica kryštálového cukru | cukor | cukor | 1 | lyzica
+šťava z 1 citróna | citrón | citron | 1 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+## Pošírované vajíčka
+2 lyžice octu | ocot | ocot | 2 | lyzica | Pošírované vajíčka
+500 ml vody | voda | voda | 500 | ml | Pošírované vajíčka
+4 vajíčka | vajcia | vajce | 4 | ks | Pošírované vajíčka
+## Domáce knedle
+4 svetlé kaizerky | kaiserka | zemla | 4 | ks | Domáce knedle
+50 g masla | maslo | maslo | 50 | g | Domáce knedle
+50 g delikatesnej šunky | šunka | sunka | 50 | g | Domáce knedle
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Domáce knedle
+50 g šampiňónov | šampiňóny | sampinony | 50 | g | Domáce knedle
+2 hrnčeky hrubej múky | hrubá múka | muka_hruba | 2 | hrncek | Domáce knedle
+2 hrnčeky plnotučného mlieka | mlieko polotučné | mlieko | 2 | hrncek | Domáce knedle
+2 vajíčka | vajcia | vajce | 2 | ks | Domáce knedle
+½ lyžice bravčovej masti | bravčová masť | mast | 0.5 | lyzica | Domáce knedle
+[postup]
+Mäso zviažeme špagátom a osolíme. Sprudka opečieme na rozpálenej panvici s olejom zo všetkých strán. Potom ho vložíme do zeleninového vývaru a na miernom plameni varíme do mäkka. Uvarené mäso preložíme na tanier, prikryjeme alobalom a necháme odpočinúť.
+Z masla, nadrobno nakrájanej cibule a múky pripravíme svetlú zápražku a necháme vychladnúť. Potom podlejeme 600 ml vriaceho vývaru z mäsa a varíme asi 15 minút. Následne pridáme sterilizovaný chren a smotanu. Dochutíme soľou, cukrom a citrónovou šťavou.
+### Pošírované vajíčka
+[Pošírované vajíčka] Vodu s octom necháme zovrieť. Pridáme vyklepnuté vajíčko a varíme približne 3 minúty. Podrobný recept nájdete v triku Ako pripraviť stratené vajce?.
+### Domáce knedle
+[Domáce knedle] Kaizerky nakrájame na menšie kocky, opečieme na masle a preložíme do misy. Pridáme šunku nakrájanú na kocky, nasekanú petržlenovú vňať a soľ. Šampiňóny nakrájame na kocky, krátko orestujeme v panvici s roztopenou bravčovou masťou a pridáme k zmesi. Z múky, mlieka a žĺtkov pripravíme hladké cesto, ktorým prelejeme žemľovú zmes. Na záver z bielkov vyšľaháme sneh, ktorý potom zapracujeme do cesta.
+[Domáce knedle] Hrnčeky vymažeme masťou, vysypeme hrubou múkou a naplníme cestom asi 2 cm pod okrajom. Potom vložíme do hrnca s vriacou vodou a varíme pod pokrievkou približne 25 minút. Knedle vyklopíme z hrnčekov a nakrájame na plátky.
+### Servírovanie
+Mäso zbavíme špagátu, nakrájame a plátky, prelejeme omáčkou a podávame s pošírovaným vajíčkom a domácou knedľou. Ozdobíme petržlenovou vňaťou a tesne pred servírovaním vajíčko ešte osolíme a prerežeme.
+
+=== bravcovy_vrabec_so_spenatom_zemiakmi
+nazov: Bravčový vrabec so špenátom a zemiakmi
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/bravcovy-vrabec-so-spenatom-zemiakmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+800 g bravčového pliecka bez kosti v celku | bravčové pliecko | pliecko | 800 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+50 g bravčovej masti | bravčová masť | mast | 50 | g
+celá rasca | rasca | rasca | 0 | 
+15 strúčikov cesnaku | cesnak | cesnak | 15 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+600 g malých zemiakov | zemiaky | zemiaky | 600 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+2 lyžice masla | maslo | maslo | 2 | lyzica
+200 g mladého špenátu | mladý špenát | spenat | 200 | g
+[postup]
+Očistené mäso nakrájame na menšie kúsky, osolíme, okoreníme a sprudka restujeme na rozohriatej masti. Po chvíli ochutíme rascou a premiešame. Keď sa mäso zatiahne, pridáme šesť nadrobno nasekaných strúčikov cesnaku, cibuľu a za občasného miešania restujeme.
+Medzitým umyté a osušené zemiaky prepolíme a preložíme do zapekacej misy. Pokvapkáme olejom, ochutíme soľou, korením, šiestimi jemne rozpučenými strúčikmi cesnaku (v šupke) a natrhaným rozmarínom. Rukami premasírujeme, aby boli rovnomerne ochutené. Pečieme v rúre vyhriatej na 200 °C približne 45 minút.
+K mäsu primiešame paradajkový pretlak a krátko orestujeme. Podlejeme horúcou vodou tak, aby mäso bolo do 2/3 zaliate. Stiahneme z ohňa a preložíme do druhej zapekacej misy. Pečieme v rúre vyhriatej na 200 °C asi 45 minút až hodinu. Podľa potreby podlievame vodou.
+Tesne pred dokončením na rozohriatom oleji opečieme nadrobno nakrájané tri strúčiky cesnaku. Pridáme maslo a necháme roztopiť. Keď cesnak získa zlatistú farbu, vložíme do panvice umytý a osušený špenát. Zľahka premiešame, osolíme, okoreníme a stiahneme z ohňa.
+
+=== cernohorsky_rezen
+nazov: Černohorský rezeň
+pod: bravcove
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/cernohorsky-rezen | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Černohorský rezeň
+1 kg bravčového stehna vcelku | bravčové stehno | bravcove_stehno | 1000 | g | Černohorský rezeň
+morská soľ v mlynčeku | soľ | sol | 0 |  | Černohorský rezeň
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Černohorský rezeň
+1 - 2 veľké zemiaky | zemiaky | zemiaky | 1 | ks | Černohorský rezeň
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Černohorský rezeň
+3 vajcia | vajcia | vajce | 3 | ks | Černohorský rezeň
+1 lyžička sušenej majoránky | majorán | majoran | 1 | lyzicka | Černohorský rezeň
+3 lyžice hladkej múky + na obalenie | hladká múka | muka | 3 | lyzica | Černohorský rezeň
+slnečnicový olej (na vyprážanie) | olej | olej | 0 |  | Černohorský rezeň
+## Zemiaková kaša
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g | Zemiaková kaša
+3 lyžice roztopeného masla | maslo | maslo | 3 | lyzica | Zemiaková kaša
+1 hrsť nastrúhaného parmezánu Parmigiano Reggiano + na ozdobu | parmezán | parmezan | 1 | hrst | Zemiaková kaša
+## Ešte budeme potrebovať
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Ešte budeme potrebovať
+1 citrón | citrón | citron | 1 | ks | Ešte budeme potrebovať
+[postup]
+### Černohorský rezeň
+[Černohorský rezeň] Očistené mäso nakrájame na plátky a pod fóliou na tenko naklepeme. Osolíme a okoreníme. V miske zmiešame na jemno nastrúhané zemiaky a strúčiky cesnaku, vajíčka, soľ, korenie, majoránku a 3 lyžice hladkej múky. Podľa potreby môžeme priliať vodu alebo mlieko. V panvici rozpálime väčšie množstvo oleja. Rezne postupne obalíme – najskôr v múke a potom v cestíčku. Vyprážame ich z obidvoch strán do zlatohneda. Hotové rezne preložíme na papierové utierky, aby sme ich zbavili prebytočného tuku.
+### Zemiaková kaša
+[Zemiaková kaša] Ošúpané zemiaky nakrájame na kocky, uvaríme v osolenej vode a precedíme (trochu vody necháme). Presypeme do mixéra a spolu s roztopeným maslom a nastrúhaným syrom rozmixujeme dohladka.
+### Servírovanie
+Černohorské rezne posypeme strúhaným syrom. Podávame ich so zemiakovou kašou posypanou nasekanou petržlenovou vňaťou a mesiačikom citróna.
+
+=== pavlisovsky_rezen_s_knedlou_kapustou
+nazov: Pavlišovský rezeň s knedľou a kapustou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pavlisovsky-rezen-s-knedlou-kapustou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Kapusta
+1 lyžica bravčovej masti | bravčová masť | mast | 1 | lyzica | Kapusta
+50 g slaniny | slanina | slanina | 50 | g | Kapusta
+1 cibuľa | cibuľa | cibula | 1 | ks | Kapusta
+400 g kyslej kapusty | kyslá kapusta | kapusta | 400 | g | Kapusta
+100 ml prosecca | prosecco | vino_biele | 100 | ml | Kapusta
+100 g zemiakov | zemiaky | zemiaky | 100 | g | Kapusta
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks | Kapusta
+8 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 8 | ks | Kapusta
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks | Kapusta
+## Rezeň
+600 g bravčového stehna bez kosti v celku | bravčové stehno | bravcove_stehno | 600 | g | Rezeň
+keramický mlynček s morskou soľou | soľ | sol | 0 |  | Rezeň
+keramický mlynček čiernym korením | mleté čierne korenie | korenie | 0 |  | Rezeň
+hladká múka na obalovanie | hladká múka | muka | 0 |  | Rezeň
+2 vajcia | vajcia | vajce | 2 | ks | Rezeň
+strúhanka na obalovanie | strúhanka | struhanka | 0 |  | Rezeň
+bravčová masť na vyprážanie | bravčová masť | mast | 0 |  | Rezeň
+škvarky na ozdobu | škvarky | skvarky | 0 |  | Rezeň
+čerstvá petržlenová vňať na ozdobu | petržlenová vňať | petrzlenova_vnat | 0 |  | Rezeň
+## Knedľa
+300 ml čerstvého mlieka (3,5 % tuku) | mlieko polotučné | mlieko | 300 | ml | Knedľa
+10 g čerstvého droždia | droždie | drozdie | 10 | g | Knedľa
+štipka krupicového cukru | cukor | cukor | 1 | stipka | Knedľa
+200 g bieleho pečiva (najlepšie z predchádzajúceho dňa) | pečivo | chlieb | 200 | g | Knedľa
+1 vajce | vajcia | vajce | 1 | ks | Knedľa
+500 g hrubej múky | hrubá múka | muka_hruba | 500 | g | Knedľa
+[postup]
+### Kapusta
+[Kapusta] V panvici rozohrejeme 1 lyžicu masti, orestujeme slaninu nakrájanú na pásiky spolu s cibuľou nasekanou najemno. Po chvíli pridáme kapustu, podlejeme proseccom, zahustíme najemno nastrúhanými surovými zemiakmi a ochutíme vreckom korenia (bobkové listy, nové korenie a čierne korenie). Pomaly dusíme domäkka a zahustíme zemiakmi.
+TIP: Prosecco môžeme nahradiť bielym vínom.
+### Rezeň
+[Rezeň] Mäso nakrájame na 4 rezne, ktoré naklepeme, osolíme, okoreníme a obalíme v múke, rozšľahaných vajciach a nakoniec v strúhanke. Osmažíme dozlatista v panvici s rozohriatou masťou a necháme odkvapkať v papierovej utierke.
+### Knedľa
+[Knedľa] V zohriatom mlieku rozpustíme droždie a pridáme cukor.
+[Knedľa] Pečivo nakrájané na menšie kúsky dáme do misy, osolíme, prilejeme mlieko s droždím a zamiešame. Pridáme vajce a múku, vypracujeme cesto, ktoré prikryjeme utierkou a necháme na teplom mieste vykysnúť.
+[Knedľa] Z vykysnutého cesta vyvaľkáme knedle, ktoré necháme ešte chvíľu podkysnúť. Následne ich dáme do vriacej osolenej vody a varíme podľa veľkosti knedlí 15 – 20 minút, v priebehu varenia raz otočíme. Po vytiahnutí z vody prepichneme vidličkou a nakrájame na plátky.
+### Servírovanie
+Na tanier dáme knedľu, pridáme bohatú porciu kapusty a rezeň. Jedlo ozdobíme slaninovými škvarkami a petržlenovou vňaťou.

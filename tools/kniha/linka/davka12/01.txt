@@ -146,7 +146,7 @@ keramický mlynček s čiernym korením | mleté čierne korenie | korenie | 0 |
 ## Na dokončenie
 rastlinný olej na vyprážanie | olej | olej | 0 |  | Na dokončenie
 180 g marinovaného tofu | tofu | tofu | 180 | g | Na dokončenie
-zemiakový škrob na obaľovanie | zemiaky | zemiaky | 0 |  | Na dokončenie
+zemiakový škrob na obaľovanie | zemiakový škrob | skrob | 0 |  | Na dokončenie
 20 g slnečnicových semienok s čili | slnečnicové semienka | slnecnicove_semienka | 20 | g | Na dokončenie
 10 g čerstvého koriandra | koriander | koriander | 10 | g | Na dokončenie
 [postup]

@@ -1248,6 +1248,22 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Slovník kontroly: druhé porovnanie kroku (naše slová → stránka) teraz používa ekvivalenty CZ↔SK oboma smermi (predtým len
     jedným, gazpacho krok 2 hlásil 0,44 pri správnom preklade); dezerty: 5 hlásení ubudlo, žiadne nepribudlo. Množstvá v postupe:
     „miso“ už nezodpovedá „miske“ (SAID). Kuchyňa: Ukrajina, Španielsko, Japonsko.
+    **Mäso – dávka 1 (26. 11., `davka15`, batch 44):** 57 klasík z Kuchyne Lidla (slovenské, bez prekladu): hovädzie 15
+    (sviečková, falošná sviečková, guláše, znojemský, roštenka, stroganov, tatarský biftek…), bravčové 23 (segedín, kolená,
+    rebierka, krkovička, bratislavské pliecko, vrabec, černohorský a pavlišovský rezeň, perkelt…), mleté 12 (sekaná, fašírky,
+    čevapčiči, musaka, chilli con carne, burgre, kelové závitky…), jahňacie a zverina 7. Kategória Mäso má 59 receptov
+    (2 staršie). Vyradený steak zo sviečkovice (reklamný pruh na fotke). Lidl `hovadzi_gulas` importovaný ako
+    `hovadzi_gulas_klasicky` (staršie `hovadzi_gulas` = iný recept v tlakovom hrnci). Mäso vo filtri: diviak = bravčové,
+    jeleň a jahňa = hovädzie (filter nemá zverinu/jahňacie – na rozhodnutie majiteľa). Kontroly 0 chýb okrem 2 posúdených
+    (bratislavské pliecko – „Ešte budeme potrebovať“ zo stránky, ktoré štruktúra nevidí; guláš z diviaka – nadpis
+    „Karlovarské knedle:“ vnútri zoznamu). Opravy: nadpisy skupín, ktoré návrh dal medzi suroviny (3 recepty), vynechaný
+    riadok „Coleslaw šalát“. **Chyby v priradení potravín aj v starších dávkach** (kontrola zhody textu ich nevidí): zemiakový
+    škrob → zemiaky, polohrubá múka → hrubá, „1 liter/1,5 litra“ → 1 ks; opravené v 6 polievkach v DB + pravidlá. Úplná kontrola
+    priradenia všetkých 141 polievok (pravidlá vs DB): ďalšie 4 opravy (celé korenie, hovädzie predné ×3, surové rebierka).
+    ~20 nových potravín (sviečkovica, hovädzie predné, roštenka, mleté hovädzie, rebierka, koleno, panenka, kotleta, pečeň,
+    jelenie, diviak, jahňacie, šunka, škvarky, špecle, pohánka, červená kapusta, kapary, ľadový šalát). Množstvá v postupe:
+    „1 a ½ lyžičky“ (bolo „1 ks“), zlomok pred slovom („¼ lyžičkou“) je zadané množstvo, „po ¼ pridávame“ nie;
+    porovnanie 2 635 krokov 549 receptov – 11 zmien, všetky zlepšenie.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

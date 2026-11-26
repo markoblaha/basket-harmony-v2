@@ -63,7 +63,7 @@ stranka: cas=20 min
 zdroj: https://kuchynalidla.sk/recepty/syrova-polievka-s-hriankami | Kuchyňa Lidla | LIDL |  | 
 jazyk: sk
 [suroviny]
-1 liter zeleninového bujónu | zeleninový bujón | vyvar | 1 | ks
+1 liter zeleninového bujónu | zeleninový bujón | vyvar | 1000 | ml
 250 g jemného taveného smotanového syra From ´Dor | tavený smotanový syr | kremovy_syr | 250 | g
 2 cibule | cibuľa | cibula | 2 | ks
 2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
@@ -353,7 +353,7 @@ jazyk: sk
 300 g zemiakov | zemiaky | zemiaky | 300 | g
 300 g čerstvého lososa bez kože | losos | losos | 300 | g
 100 ml smotany na varenie | smotana na varenie | smotana | 100 | ml
-1 lyžica zemiakového škrobu | zemiaky | zemiaky | 1 | lyzica
+1 lyžica zemiakového škrobu | zemiakový škrob | skrob | 1 | lyzica
 morská soľ v mlynčeku | soľ | sol | 0 | 
 čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
 2 lyžice nasekanej čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
