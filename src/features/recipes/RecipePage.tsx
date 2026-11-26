@@ -15,11 +15,11 @@ import { HelpBtn } from "@/features/help/Help";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur } from "@/mockup/kit";
 import { useDeleteRecipe, useFavorites, useRecipes, useToggleFavorite } from "./api";
-import { NUTRIENTS, fmtNutrient, formatAmount, recipeNutrition, renderStep, riPct, scaleIngredients, type NutrientId } from "./logic";
+import { NUTRIENTS, fmtNutrient, formatAmount, recipeNutrition, renderStep, riPct, scaleIngredients, stepTimers, type NutrientId } from "./logic";
 import { RCATS, art, fullCost, recipeRows, useHave } from "./mk";
 import { recipeAllergens } from "./kniha";
 import { AddRecipeSheet, PlanSheet } from "./sheets";
-import { BookIngredients, BookInfo, BookSteps, bookStepSegs, stepPlain } from "./book";
+import { BookIngredients, BookInfo, BookSteps, bookStepSegs, duration, stepPlain } from "./book";
 import { PhotoSwiper } from "./Photos";
 import { useCart } from "./cart";
 import type { Recipe } from "./types";
@@ -286,7 +286,9 @@ export function RecipePage() {
                   <span className="n">{i + 1}</span>
                   <p>
                     {renderStep(st.text, scaled)}
-                    {st.timerMin ? <em> · {t("rk.minutes", { min: st.timerMin })}</em> : null}
+                    {stepTimers(st.text, st.timerMin).map((x, k) => (
+                      <em key={k}> · {duration(x.min)}</em>
+                    ))}
                   </p>
                 </li>
               ))}

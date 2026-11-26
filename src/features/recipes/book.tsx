@@ -9,7 +9,7 @@ import { E, I } from "@/mockup/ui";
 import type { Estimator } from "@/features/lists/estimate";
 import { FOOD_EMOJI, FOODS } from "./foods";
 import { bookCheck, recipeAllergens, stepAmounts, type CheckRow, type StepSeg } from "./kniha";
-import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, rowKey, scaleIngredients, scaleOrig, toGrams } from "./logic";
+import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, rowKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
 import type { IngRow } from "./mk";
 import type { Ingredient, PrepHow, Recipe, Step } from "./types";
 
@@ -162,16 +162,18 @@ export function StepBoxes({ st }: { st: Pick<Step, "done" | "warn" | "tip"> }) {
   );
 }
 
-export function StepChips({ st }: { st: Pick<Step, "timerMin" | "heat"> }) {
-  if (!st.timerMin && !st.heat) return null;
+export function StepChips({ st }: { st: Pick<Step, "text" | "timerMin" | "heat"> }) {
+  // Každý čas úkonu v kroku zvlášť („1 h kysnúť“, „20 min dokysnúť“) – pokyn majiteľa 26. 11.
+  const times = stepTimers(st.text, st.timerMin);
+  if (!times.length && !st.heat) return null;
   return (
     <div className="schips">
-      {st.timerMin ? (
-        <span>
+      {times.map((x, k) => (
+        <span key={k}>
           <I n="timer" />
-          {t("rk.minutes", { min: st.timerMin })}
+          {x.label ? t("rk.timerFor", { time: duration(x.min), what: x.label }) : duration(x.min)}
         </span>
-      ) : null}
+      ))}
       {st.heat && (
         <span>
           <I n="flame" />

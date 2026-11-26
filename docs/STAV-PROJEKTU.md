@@ -1283,7 +1283,16 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Časovač kroku (`linka.py timer`): „1 a 1/2 hodiny“ dávalo 120 min (čítalo „2 hodiny“) – teraz 90; rozumie aj „1,5 hodiny“
     a čas slovom („pol hodiny“, „štvrť hodiny“, „hodinu“) ráta ako ďalší čas (dva časy v kroku = bez časovača). V DB opravené
     3 kroky dávky 45; staršie recepty majú časovače z predchádzajúcej logiky a ostali (~50 rozdielov, väčšinou kroky s dvoma
-    časmi – na prípadné rozhodnutie, či ich zjednotiť).
+    časmi). **Rozhodnutie majiteľa (26. 11.): nezjednocovať – každý čas úkonu ukázať zvlášť.** Appka preto berie časy priamo
+    z textu kroku (`stepTimers` v `logic.ts`): „nechajte hodinu kysnúť … 20 minút dokysnúť“ = dva časovače „1 h · kysnúť“
+    a „20 min · dokysnúť“; zlomky („1 a 1/2 hodiny“), rozpätie (dolná hranica), číslovky slovom („tri až štyri minúty“),
+    „hodinu a štvrť“, „pol hodiny“; čas v podmienke („Ak šľaháte ručne…“) sa vynecháva. Uložený `timerMin` ostáva len
+    pre kroky bez času v texte (vlastné recepty). Recept ukazuje všetky časy kroku, varenie krok za krokom má pri kroku
+    toľko časovačov, koľko úkonov s časom (každý beží zvlášť, aj na pozadí pri inom kroku).
+    **Zverina (26. 11., pokyn majiteľa):** nový druh mäsa vo filtri „Zverina“ (`meat = 'zverina'`, migrácia
+    `…048_meat_zverina`, nasadená v testovacej DB): 6 receptov s jelením a diviačím mäsom preradených; hľadanie rozumie
+    „zverina/divina“. Jahňacie ostáva pod hovädzím (len zverina podľa pokynu). Funkcia `recipe-ai` má „zverina“ v kóde,
+    **ešte nie je nasadená** (v testovacej je stále v8 – nasadiť spolu s ďalšou zmenou funkcie).
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)

@@ -15,7 +15,7 @@ import { haptic } from "@/components/kit";
 import { useCookRecipe, useRecipes } from "./api";
 import { PrepBox, StepChips, StepText, bookStepSegs, boxLines, prepsOf } from "./book";
 import type { Step } from "./types";
-import { formatAmount, ingName, metric, renderStep, scaleIngredients, stepIngredients } from "./logic";
+import { formatAmount, ingName, metric, renderStep, scaleIngredients, stepIngredients, stepTimers } from "./logic";
 import { bookAmount, duration } from "./book";
 import { stepFoods } from "./kniha";
 import { FOODS } from "./foods";
@@ -69,7 +69,8 @@ export function CookPage() {
   const r = recipes.find(id);
   const portions = Number(params.get("p")) || r?.portions || 4;
   const [i, setI] = useState(0);
-  const [timers, setTimers] = useState<Record<number, number | null>>({});
+  // Časovače podľa „krok:čas“ – krok môže mať viac časov úkonov („hodinu kysnúť“, „20 minút dokysnúť“).
+  const [timers, setTimers] = useState<Record<string, number | null>>({});
   const [showIng, setShowIng] = useState(false);
   const [t0] = useState(() => Date.now());
   const [dir, setDir] = useState<0 | 1 | -1>(0);
@@ -119,7 +120,7 @@ export function CookPage() {
     return () => window.removeEventListener("keydown", key);
   }, []);
   const [, tick] = useState(0);
-  const fired = useRef<Record<number, boolean>>({});
+  const fired = useRef<Record<string, boolean>>({});
   const toastRef = useRef(toast);
   toastRef.current = toast;
   useWakeLock();
@@ -129,9 +130,9 @@ export function CookPage() {
     const x = setInterval(() => {
       tick((v) => v + 1);
       for (const [k, end] of Object.entries(timers)) {
-        if (end && Date.now() >= end && !fired.current[+k]) {
-          fired.current[+k] = true;
-          toastRef.current.show(t("rc.timerDone", { n: +k + 1 }), "success");
+        if (end && Date.now() >= end && !fired.current[k]) {
+          fired.current[k] = true;
+          toastRef.current.show(t("rc.timerDone", { n: Number(k.split(":")[0]) + 1 }), "success");
           try {
             navigator.vibrate?.([200, 100, 200]);
           } catch {
@@ -154,17 +155,21 @@ export function CookPage() {
   const segs = r.book && r.steps.length ? bookStepSegs(r, portions) : null;
   // Podrobnosti kroku (kniha aj vlastné recepty prečítané Gemini) sú priamo v kroku.
   const det: Pick<Step, "done" | "tip" | "more" | "warn"> = st;
-  const end = timers[i];
-  const left = end ? Math.max(0, (end - Date.now()) / 1000) : null;
+  const times = stepTimers(st.text, st.timerMin);
   // Suroviny tohto kroku s množstvom (kniha: podľa slov v texte, inak podľa {odkazov}).
   const stepIngs = r.book ? stepFoods(st, scaled) : stepIngredients(st.text, scaled);
   // Koľko času ešte zostáva: bežiace časovače podľa skutočnosti, ostatné kroky podľa receptu.
-  const remain = steps.slice(i).reduce((sum, s2, k) => {
-    const e2 = timers[i + k];
-    return sum + (e2 ? Math.max(0, (e2 - Date.now()) / 60000) : (s2.timerMin ?? 0));
-  }, 0);
+  const remain = steps.slice(i).reduce(
+    (sum, s2, k) =>
+      sum +
+      stepTimers(s2.text, s2.timerMin).reduce((a2, x, j) => {
+        const e2 = timers[`${i + k}:${j}`];
+        return a2 + (e2 ? Math.max(0, (e2 - Date.now()) / 60000) : x.min);
+      }, 0),
+    0,
+  );
   const nextStep = steps[i + 1];
-  const running = Object.entries(timers).filter(([k, e]) => e && e > Date.now() && +k !== i);
+  const running = Object.entries(timers).filter(([k, e]) => e && e > Date.now() && Number(k.split(":")[0]) !== i);
   const last = i >= steps.length - 1;
   const finish = () =>
     cook.mutate(
@@ -207,12 +212,13 @@ export function CookPage() {
             key={k}
             className="runt"
             onClick={() => {
-              setDir(+k > i ? 1 : -1);
-              setI(+k);
+              const n = Number(k.split(":")[0]);
+              setDir(n > i ? 1 : -1);
+              setI(n);
             }}
           >
             <I n="timer" />
-            {t("ck.stepTimer", { n: +k + 1, time: mmss((e! - Date.now()) / 1000) })}
+            {t("ck.stepTimer", { n: Number(k.split(":")[0]) + 1, time: mmss((e! - Date.now()) / 1000) })}
           </button>
         ))}
         <div
@@ -309,7 +315,7 @@ export function CookPage() {
               {i === 0 && prepsOf(r).map((x) => <PrepBox key={x.how.title} how={x.how} first />)}
               {/* Dlhší, podrobne rozpísaný krok má menšie písmo, aby sa zmestil na obrazovku. */}
               <p className={`stx${st.text.length > 260 ? " xl" : st.text.length > 170 ? " lg" : ""}`}>{segs ? <StepText segs={segs[i] ?? [{ text: st.text }]} /> : renderStep(st.text, scaled)}</p>
-              {st.heat && <StepChips st={{ heat: st.heat }} />}
+              {st.heat && <StepChips st={{ text: "", heat: st.heat }} />}
               {stepIngs.length > 0 && (
                 <div className="ck-ing" aria-label={t("ck.forStep")}>
                   {stepIngs.map((x, k) => {
@@ -358,29 +364,34 @@ export function CookPage() {
                   )}
                 </div>
               )}
-              {!!st.timerMin &&
-                (end ? (
-                  <button type="button" className={`timer on${left === 0 ? " fin" : ""}`} onClick={() => setTimers((x) => ({ ...x, [i]: null }))}>
-                    <span className="tring" style={{ ["--p" as string]: String(Math.max(0, Math.min(1, (left ?? 0) / Math.max(1, (st.timerMin ?? 1) * 60)))) }}>
+              {times.map((x, j) => {
+                const key = `${i}:${j}`;
+                const end = timers[key];
+                const left = end ? Math.max(0, (end - Date.now()) / 1000) : null;
+                return end ? (
+                  <button key={key} type="button" className={`timer on${left === 0 ? " fin" : ""}`} onClick={() => setTimers((v) => ({ ...v, [key]: null }))}>
+                    <span className="tring" style={{ ["--p" as string]: String(Math.max(0, Math.min(1, (left ?? 0) / Math.max(1, x.min * 60)))) }}>
                       <I n={left === 0 ? "check" : "pause"} w={left === 0 ? "bold" : "fill"} />
                     </span>
                     <b>{left === 0 ? t("ck.ready") : mmss(left ?? 0)}</b>
-                    <span>{left === 0 ? t("ck.timeUp") : t("ck.stop")}</span>
+                    <span>{left === 0 ? t("ck.timeUp") : x.label || t("ck.stop")}</span>
                   </button>
                 ) : (
                   <button
+                    key={key}
                     type="button"
                     className="timer"
                     onClick={() => {
-                      fired.current[i] = false;
-                      setTimers((x) => ({ ...x, [i]: Date.now() + (st.timerMin ?? 0) * 60000 }));
+                      fired.current[key] = false;
+                      setTimers((v) => ({ ...v, [key]: Date.now() + x.min * 60000 }));
                     }}
                   >
                     <I n="timer" />
-                    <b>{t("rk.minutes", { min: st.timerMin })}</b>
-                    <span>{t("ck.start")}</span>
+                    <b>{duration(x.min)}</b>
+                    <span>{x.label ? t("rk.timerFor", { time: t("ck.start"), what: x.label }) : t("ck.start")}</span>
                   </button>
-                ))}
+                );
+              })}
               {nextStep && (
                 <button type="button" className="ck-peek" onClick={() => move(1)}>
                   <small>{t("ck.nextLabel")}</small>

@@ -40,4 +40,4 @@ export const SUB_PARENT: Record<string, RecipeCategory> = Object.fromEntries(TAX
 /** Kategória sa na úvode ukáže až od tohto počtu receptov (prázdna či takmer prázdna pôsobí nedokončene). */
 export const MIN_SHOW = 6;
 
-export const MEATS = ["kuracie", "bravcove", "hovadzie", "ryby", "bez"] as const;
+export const MEATS = ["kuracie", "bravcove", "hovadzie", "zverina", "ryby", "bez"] as const;

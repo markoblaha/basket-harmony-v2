@@ -163,3 +163,27 @@ describe("scaleOrig – lyžice s desatinným číslom pri pôvodných porciách
     expect(scaleOrig("4,5 čajovej lyžičky sušeného droždia", 1)).toBe("4½ čajovej lyžičky sušeného droždia");
   });
 });
+
+describe("časy úkonov v kroku (každý zvlášť)", () => {
+  it("dva úkony s vlastným časom", async () => {
+    const { stepTimers } = await import("./logic");
+    expect(stepTimers("Vymiesite cesto a nechajte asi hodinu kysnúť. Potom vytvarujte šišky a opäť nechajte asi 20 minút dokysnúť.")).toEqual([
+      { min: 60, label: "kysnúť" },
+      { min: 20, label: "dokysnúť" },
+    ]);
+  });
+  it("zlomky, rozpätie, slovom, podmienka", async () => {
+    const { stepTimers } = await import("./logic");
+    expect(stepTimers("Pri 160 °C pečte 1 a 1/2 hodiny domäkka.")).toEqual([{ min: 90, label: "pečte" }]);
+    expect(stepTimers("Varte 15–20 minút.")).toEqual([{ min: 15, label: "varte" }]);
+    expect(stepTimers("Pečte jednu hodinu a desať minút.")).toEqual([{ min: 70, label: "pečte" }]);
+    expect(stepTimers("Opekajte ešte tri až štyri minúty.")).toEqual([{ min: 3, label: "opekajte" }]);
+    expect(stepTimers("Ak šľaháte ručne, trvá to asi 40 minút.")).toEqual([]);
+    expect(stepTimers("Miesime 20 minút, v robote 10 minút.").map((x) => x.label)).toEqual(["miesime", ""]);
+    expect(stepTimers("Premiešajte.", 12)).toEqual([{ min: 12, label: "" }]);
+  });
+  it("zverina vo vyhľadávaní", async () => {
+    const { interpretQuery } = await import("./logic");
+    expect(interpretQuery("guláš zo zveriny").filters.meat).toBe("zverina");
+  });
+});

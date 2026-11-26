@@ -491,6 +491,7 @@ export function interpretQuery(q: string) {
   take(/ kurac\w* | kura\w* | chicken /, () => (filters.meat = "kuracie"), "rc.meat.kuracie");
   take(/ bravc\w* | pork /, () => (filters.meat = "bravcove"), "rc.meat.bravcove");
   take(/ hovadz\w* | beef /, () => (filters.meat = "hovadzie"), "rc.meat.hovadzie");
+  take(/ zverin\w* | divin\w* | game | venison /, () => (filters.meat = "zverina"), "rc.meat.zverina");
   take(/ ryb\w* | fish /, () => (filters.meat = "ryby"), "rc.meat.ryby");
   take(/ sladk\w* | sweet /, () => (filters.taste = "sladke"), "rc.taste.sladke");
   take(/ slan\w* | savoury | savory /, () => (filters.taste = "slane"), "rc.taste.slane");
@@ -528,6 +529,62 @@ export function matchesFilters(r: Recipe, f: Filters) {
 /** Časovač len pri krokoch, kde sa čaká (dusenie, pečenie v rúre, varenie, kysnutie, odpočinok). */
 const WAIT = /(dus|peč.*rúr|v rúre|var(?!.*krátko)|kysn|odpoč|nechaj|chlad|marin|simmer|bake|boil|rest|rise)/i;
 export const isWait = (step: { text: string; timerMin?: number | null; wait?: boolean }) => !!step.timerMin && (step.wait ?? WAIT.test(step.text));
+
+/** Číslovky slovom v časoch („tri až štyri minúty“, „jednu hodinu“). */
+const NUMW: Record<string, number> = {
+  jednu: 1, jeden: 1, jedna: 1, dve: 2, dva: 2, tri: 3, štyri: 4, päť: 5, šesť: 6, sedem: 7, osem: 8, desať: 10, dvanásť: 12,
+  pätnásť: 15, dvadsať: 20, tridsať: 30, štyridsať: 40, päťdesiat: 50, šesťdesiat: 60, deväťdesiat: 90,
+};
+const NUM = String.raw`\d+ a \d\/\d|\d+\/\d+|\d+(?:[,.]\d+)?|${Object.keys(NUMW).join("|")}`;
+const UNIT = String.raw`(minút\w*|minúty|min\b\.?|hodín|hodiny|hodinu|hod\b\.?)`;
+const TIME_RE = new RegExp(
+  String.raw`(?<![\p{L}\d/,.])(?:(${NUM})(?:\s*(?:[–-]|až|do)\s*(?:${NUM}))?\s*${UNIT}(?:\s+a\s+(${NUM})\s*(minút\w*|minúty))?|(hodinu a pol|hodinu a štvrť|pol\s*hodin\w*|polhodin\w*|štvrť\s*hodin\w*|štvrťhodin\w*|trištvrte\s*hodin\w*|hodinu|hodinku))(?![\p{L}])`,
+  "giu",
+);
+const WORD_MIN: Record<string, number> = { "hodinu a pol": 90, "hodinu a štvrť": 75, hodinu: 60, hodinku: 60 };
+const num = (x: string) => {
+  const w = NUMW[x.toLowerCase()];
+  if (w) return w;
+  if (x.includes(" a ")) {
+    const [a, f] = x.split(" a ");
+    const [p, q] = f!.split("/");
+    return Number(a) + Number(p) / Number(q);
+  }
+  if (x.includes("/")) return Number(x.split("/")[0]) / Number(x.split("/")[1]);
+  return Number(x.replace(",", "."));
+};
+/** Slová okolo času, ktoré nie sú úkon („asi“, „ešte“). */
+const FILL = /^(asi|približne|zhruba|cca|ešte|aspoň|najmenej|minimálne|maximálne|ďalších|ďalšie|ďalšiu|na|po|za|o|do|ich|ho|ju|to|ju|celkom|celkovo|len|už|trvá|potom|a|vždy|ešte)$/i;
+export type StepTimer = { min: number; label: string };
+/**
+ * Všetky časy úkonov v kroku v poradí textu („nechajte hodinu kysnúť … 20 minút dokysnúť“ → 60 min kysnúť, 20 min dokysnúť).
+ * Rozpätie berie dolnú hranicu („15–20 minút“ = 15). Čas v podmienke („Ak šľaháte ručne, trvá to 40 minút“) sa vynechá.
+ * Bez času v texte ostáva uložený časovač kroku (vlastné recepty).
+ */
+export function stepTimers(text: string, fallback?: number | null): StepTimer[] {
+  const out: StepTimer[] = [];
+  for (const sent of text.split(/(?<=[.!?;])\s+/)) {
+    if (/^(Ak|Pokiaľ|Keby|Keď\s+nemáte)\b/.test(sent) || /pred začatím|pred začiatkom/i.test(sent)) continue;
+    for (const m of sent.matchAll(TIME_RE)) {
+      let min: number;
+      if (m[5]) {
+        const w = m[5].toLowerCase().replace(/\s+/g, " ");
+        min = WORD_MIN[w] ?? (/^pol/.test(w) ? 30 : /^štvrť/.test(w) ? 15 : 45);
+      } else {
+        min = num(m[1]!) * (/^hod/i.test(m[2]!) ? 60 : 1) + (m[3] ? num(m[3]) : 0);
+      }
+      min = Math.round(min);
+      if (min < 1 || min > 720) continue;
+      const after = sent.slice(m.index! + m[0].length).match(/^\s+([\p{L}]+)/u)?.[1];
+      const before = sent.slice(0, m.index!).trim().split(/\s+/).reverse().find((w) => w && !FILL.test(w.replace(/[,()]/g, "")));
+      const verb = (w?: string) => !!w && /(ť|[^o]te|me)$/i.test(w);
+      const b = (before ?? "").replace(/[,()]/g, "");
+      const label = (verb(after) ? after! : verb(b) ? b : "").toLowerCase();
+      out.push({ min, label });
+    }
+  }
+  return out.length ? out : fallback ? [{ min: fallback, label: "" }] : [];
+}
 
 /* ------------------------------------------------------------------ cena surovín */
 /** Podiel surovín, ktorých cenu musí appka poznať, aby cenu vôbec ukázala (pokyn majiteľa 25. 11.). */

@@ -125,7 +125,7 @@ export type QA = { q: string; a: string };
 
 /** Kategória receptu (typ jedla) – zoznam a podkategórie v catalog.ts (TAXONOMY). */
 export type RecipeCategory = "polievky" | "maso" | "hydina" | "ryby" | "cestoviny" | "ryza" | "muctne" | "bezmasa" | "salaty" | "pizza" | "ranajky" | "sladke";
-export type Meat = "kuracie" | "bravcove" | "hovadzie" | "ryby" | "bez";
+export type Meat = "kuracie" | "bravcove" | "hovadzie" | "zverina" | "ryby" | "bez";
 
 export type Recipe = {
   id: string;

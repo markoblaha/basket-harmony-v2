@@ -28,7 +28,7 @@ const MODELS = () => [Deno.env.get("GEMINI_MODEL") ?? "gemini-3.8-flash", "gemin
 // Kategórie = typ jedla (rovnaký zoznam ako src/features/recipes/catalog.ts a migrácia …047_recipe_taxonomy).
 const CATEGORIES = ["polievky", "maso", "hydina", "ryby", "cestoviny", "ryza", "muctne", "bezmasa", "salaty", "pizza", "ranajky", "sladke"];
 const CATEGORY_HINT = "polievky; maso = hovädzie, bravčové, mleté, jahňacie, zverina; hydina = kuracie, kačica, hus, morka; ryby = ryby a morské plody; cestoviny; ryza = ryža, rizotá, kuskus, bulgur, pohánka; muctne = halušky, pirohy, knedle, noky, zemiakové jedlá; bezmasa = bezmäsité hlavné jedlá; salaty; pizza = pizza, slané koláče, chlieb a pečivo; ranajky; sladke = koláče a dezerty";
-const MEATS = ["kuracie", "bravcove", "hovadzie", "ryby", "bez"];
+const MEATS = ["kuracie", "bravcove", "hovadzie", "zverina", "ryby", "bez"];
 const UNITS = ["g", "ml", "ks", "lyzica", "lyzicka", "strucik", "stipka", "hrst"];
 const TAGS = ["klasika", "deti", "rychle", "sladke"];
 const ICONS = ["CookingPot", "UtensilsCrossed", "Soup", "CakeSlice", "Egg", "Salad", "Beef", "Ham", "Drumstick", "Wheat", "Croissant", "Fish"];
@@ -152,7 +152,7 @@ Pravidlá:
   timer_min = minúty, ak sa v kroku čaká (varenie, dusenie, pečenie, kysnutie, odpočinok), inak null. wait = true, ak treba časovač.
   done = ako poznáš, že je krok hotový; tip = jedna praktická rada; more = podrobnejší postup pre začiatočníka (2–3 vety).
 - qa: 2 časté otázky k receptu s krátkou odpoveďou.
-- category (typ jedla): ${CATEGORY_HINT}; meat: ${MEATS.join(", ")} ("bez" = bez mäsa); difficulty 1–3; minutes = celkový čas; portions = počet porcií.
+- category (typ jedla): ${CATEGORY_HINT}; meat: ${MEATS.join(", ")} ("zverina" = jeleň, srnec, diviak, zajac; "bez" = bez mäsa); difficulty 1–3; minutes = celkový čas; portions = počet porcií.
 - tags: "klasika" (tradičné jedlo), "deti" (chutí deťom), "rychle" (do 30 min), "sladke".
 Databáza potravín (key=názov): ${foods.slice(0, 6000)}`;
 }

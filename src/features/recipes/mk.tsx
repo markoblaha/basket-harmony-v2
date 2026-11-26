@@ -55,7 +55,7 @@ const GUESS: [RegExp, string, string][] = [
   [/bravc|hovadz|rezen|steak|pecen|masov|kotlet|sekan|fasirk|maso/, "meat", "rose"],
 ];
 const CAT_ART: Record<string, [string, string]> = { ...Object.fromEntries(TAXONOMY.map((c) => [c.id, [c.e, c.bg] as [string, string]])), polievky: ["soup", "peach"] };
-const MEAT_ART: Record<string, [string, string]> = { kuracie: ["poultry", "rose"], bravcove: ["meat", "rose"], hovadzie: ["meat", "rose"], ryby: ["fish", "sky"], bez: ["salad", "sage"] };
+const MEAT_ART: Record<string, [string, string]> = { kuracie: ["poultry", "rose"], bravcove: ["meat", "rose"], hovadzie: ["meat", "rose"], zverina: ["meat", "rose"], ryby: ["fish", "sky"], bez: ["salad", "sage"] };
 function guessArt(r: Pick<Recipe, "name"> & Partial<Pick<Recipe, "category" | "meat">>): { e: string; bg: string } {
   const n = r.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const hit = GUESS.find(([re]) => re.test(n));
