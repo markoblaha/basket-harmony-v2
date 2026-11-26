@@ -1306,6 +1306,19 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     priradený ako plesňový syr, vínny ocot ako víno, jahňacie kolená ako bravčové, úvodný text stránky medzi surovinami.
     Nové potraviny: jačmenné krúpy, kuskus, tarhoňa. Množstvá v postupe: „pečivo“ už nezachytí sloveso „pečieme“
     (porovnanie 630 receptov – 1 zmena, presne tá chyba).
+    **Mäso – dávka 4, uzavretie kategórie (26. 11., `davka18`, batch 47):** 30 receptov – 26 Kuchyňa Lidla (Paulus,
+    Ihnačák, Nagy) a 4 Apetit (redakcia, preklad). Zámer: doplniť tenké podkategórie, bežné jedlá aj niečo nové –
+    hovädzie 12 (hrachová kaša s roštenkou na víne, hovädzia nožina na cesnaku/mrkve, teľacia špička, teľacia pečeň,
+    steak z nízkej roštenky, carpaccio, mexický guláš, tacos s trhaným mäsom, hovädzie rezance so zázvorom a karí…),
+    bravčové 3 (panenka teriyaki, plece na červenom karí, guláš na španielsky spôsob), mleté 7 (balkánske špízy,
+    grécke guľky, taštičky z lístkového cesta, mexické ragú, veľkonočná fašírka…), jahňacie 5 (koleno, stehno,
+    roláda, pliecko na víne, jahňacie s vôňou Orientu) a zverina 3 (jelenie stehno, jelenie medailóniky, zajac na
+    šípkovej). **Mäso: 170 receptov** (hovädzie 49, bravčové 67, mleté 29, jahňacie a zverina 25) – kategória hotová.
+    Vynechané: hovädzí kebab (blogerka Beautifood), jahňací chrbát (fotka 564 px < 600), Apetit od používateľov.
+    Kontroly 0 chýb; opravy pri ručnej kontrole: značky (Goldbrand, El Tequito, Inisvale, Rival, Valey Spire…),
+    hovädzie kocky priradené ako bravčové, jahňacie kolená ako bravčové, prášok do pečiva ako pečivo, žltý hrach
+    ako hrášok (pravidlá doplnené do mapovania). Nové potraviny: tortilla, teľacia pečeň, borievky. Zajac = zverina
+    (potravina jelenie – zverina vo filtri).
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)

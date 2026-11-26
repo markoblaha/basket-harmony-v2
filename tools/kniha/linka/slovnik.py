@@ -107,3 +107,4 @@ STOP |= {"balenie", "baleni"}  # „1 bal“ / „1 balení“ / „1 balenie“
 EQ += [("vaz","hmotnost"),("utren","roztlac"),("skroj","mesiac"),("zavaren","kompot"),("houskov","zemlov"),("jehnec","jahnac"),("palic","hlav"),("horizontaln","vodorovn"),
        ("spek","slanin"),("naklad","steriliz"),("podeln","pozdlz"),("libov","chud"),("prorost","preraste"),("okurk","uhoriek"),("drobno","nadrobno"),("nov","nov")]
 EQ += [("svazan","zviazan"),("stouchan","stlacen"),("tence","tenko"),("kapustic","ruzick"),("kapustic","kel"),("obou","oboch"),("kren","chren"),("zapras","popras")]
+EQ += [("jalov","boriev"),("husi","husac"),("plecko","pliecko")]

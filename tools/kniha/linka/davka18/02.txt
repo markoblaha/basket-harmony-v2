@@ -1,0 +1,406 @@
+=== gulas_na_spanielsky_sposob_s_udenou_paprikou
+nazov: Guláš na španielsky spôsob s údenou paprikou
+pod: bravcove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/gulas-na-spanielsky-sposob-s-udenou-paprikou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 väčšie cibule | cibuľa | cibula | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+600 g bravčových kociek na guláš | bravčové stehno | bravcove_stehno | 600 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 lyžica nasekaného čerstvého tymianu | tymian | tymian | 1 | lyzica
+3 lyžice krájaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 3 | lyzica
+4 lyžice údenej papriky | údená mletá paprika | paprika_udena | 4 | lyzica
+500 ml bravčového vývaru | vývar | vyvar | 500 | ml
+300 g uhorskej klobásy | klobása | klobasa | 300 | g
+150 g ryže | ryža | ryza | 150 | g
+100 g vareného cícera | varený cícer | cicer_vareny | 100 | g
+100 g varenej červenej fazule Kidney | červená fazuľa | fazula | 100 | g
+200 g červenej papriky | červená paprika | paprika_cervena | 200 | g
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+[postup]
+V hrnci s rozpáleným olejem restujeme nadrobno nakrájanú cibuľu a plátky cesnaku dozlatista. Pridáme mäso, osolíme, okoreníme, prisypeme nasekaný tymian a necháme zatiahnuť zo všetkých strán.
+Následne pridáme paradajky z konzervy, údenú papriku, krátko orestujeme, zalejeme vývarom a doplníme nakrájanou klobásou. Dusíme pod pokrievkou za občasného miešania domäkka.
+Ryžu uvaríme podľa návodu na obale.
+K mäkkému mäsu pridáme scedený cícer a fazule, nakrájanú papriku, bazalku, krátko prevaríme a v prípade potreby dosolíme.
+### Servírovanie
+Bravčový guláš servírujeme v hlbokom tanieri spolu s uvarenou ryžou.
+
+=== hrachova_kasa_s_hovadzou_rostenkou_na_vine
+nazov: Hrachová kaša s hovädzou roštenkou na víne
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/hrachova-kasa-s-hovadzou-rostenkou-na-vine | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Roštenka
+4 plátky roštenky | hovädzia roštenka | hovadzia_rostenka | 4 | ks | Roštenka
+morská soľ v mlynčeku | soľ | sol | 0 |  | Roštenka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Roštenka
+4 lyžičky dijonskej horčice | horčica | horcica | 4 | lyzicka | Roštenka
+300 g koreňovej zeleniny (mrkva, zeler, petržlen) | mrkva | mrkva | 300 | g | Roštenka
+rastlinný olej | olej | olej | 0 |  | Roštenka
+1 stredne veľká cibuľa | cibuľa | cibula | 1 | ks | Roštenka
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica | Roštenka
+300 ml suchého červeného vína | červené víno | vino_cervene | 300 | ml | Roštenka
+5 bobkových listov | bobkové listy | bobkovy_list | 5 | ks | Roštenka
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks | Roštenka
+10 guľôčok čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks | Roštenka
+400 ml silného hovädzieho vývaru | hovädzí vývar | vyvar | 400 | ml | Roštenka
+1 lyžica masla | maslo | maslo | 1 | lyzica | Roštenka
+čerstvá petržlenová vňať na ozdobu | petržlenová vňať | petrzlenova_vnat | 0 |  | Roštenka
+## Hrachová kaša
+olivový olej | olivový olej | olivovy_olej | 0 |  | Hrachová kaša
+100 g koreňovej zeleniny (mrkva, zeler, petržlen) | mrkva | mrkva | 100 | g | Hrachová kaša
+1 cibuľa | cibuľa | cibula | 1 | ks | Hrachová kaša
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks | Hrachová kaša
+100 g žltého lúpaného hrachu (namočeného asi 1 hodinu) | lúpaný hrach | hrach_suchy | 100 | g | Hrachová kaša
+1 l hydinového vývaru | hydinový vývar | vyvar | 1000 | ml | Hrachová kaša
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Hrachová kaša
+[postup]
+### Roštenka
+[Roštenka] Z mäsa odrežeme šľachu spolu s tukovým krytím. Plátky naklepeme natenko cez potravinovú fóliu. Každý plátok osolíme, okoreníme, potrieme horčicou, naplníme 100 g koreňovej zeleniny nakrájanej na tenké rezance a zvinieme. Závitky previažeme kuchynským špagátom a opečieme na rozohriatej panvici s rastlinným olejom po všetkých stranách. Opečené závitky vyberieme.
+[Roštenka] Na tú istú panvicu pridáme trochu rastlinného oleja, na ktorom opečieme dozlatista 200 g koreňovej zeleniny nakrájanej na kocky. Pridáme paradajkový pretlak, chvíľu restujeme a podlejeme vínom. Necháme prejsť varom.
+[Roštenka] Guľôčky nového, čierneho korenia a bobkové listy zabalíme do kúska plátna a vložíme do omáčky. Závitky aj s výpekom vrátime späť na panvicu, podlejeme hovädzím vývarom a dusíme pod pokrievkou domäkka.
+[Roštenka] Môžeme vložiť aj do rúry a pomaly piecť pri 160 °C približne 1,5 – 2 hodiny.
+[Roštenka] Keď je mäso mäkké, vyberieme ho spolu s korením v plátne. Omáčku zjemníme maslom. Pred servírovaním odstránime z mäsa špagát.
+### Hrachová kaša
+[Hrachová kaša] V hrnci s rozohriatym olivovým olejom orestujeme koreňovú zeleninu nakrájanú na malé kocky. Keď zelenina spení, pridáme cibuľu nakrájanú na menšie kúsky a cesnak na plátky. Potom pridáme namočený hrach, podlejeme hydinovým vývarom, okoreníme (nesolíme) a varíme domäkka. Keď je hrach mäkký, pridáme nastrúhanú citrónovú kôru, soľ, trochu olivového oleja a rozmixujeme.
+### Servírovanie
+Roštenku podávame nakrájanú na plátky spolu s hrachovou kašou a omáčkou so zeleninou. Dozdobíme čerstvou petržlenovou vňaťou.
+
+=== pecena_telacia_spicka_so_zemiakovou_kasou_s
+nazov: Pečená teľacia špička so zemiakovou kašou, s hráškom a mrkvou
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-telacia-spicka-so-zemiakovou-kasou-s-hraskom-mrkvou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g teľacej špičky | teľacia špička | telecie | 800 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+50 ml rastlinného oleja | olej | olej | 50 | ml
+1 vetvička čerstvého rozmarínu | rozmarín | rozmarin | 1 | ks
+500 g mrkvy | mrkva | mrkva | 500 | g
+4 lyžice masla | maslo | maslo | 4 | lyzica
+100 ml vody | voda | voda | 100 | ml
+200 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 200 | g
+350 g varených zemiakov | zemiaky | zemiaky | 350 | g
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml
+[postup]
+Mäso osolíme, okoreníme a opekáme v panvici s rozpáleným olejom z oboch strán dozlatohneda. Ochutíme natrhaným rozmarínom.
+Obsah panvice preložíme na plech, do mäsa zapichneme teplomer a vložíme do rúry vyhriatej na 130 °C. Pečieme, pokým vnútorná teplota mäsa dosiahne 30 °C. Následne stiahneme teplotu v rúre na  110 °C a pečieme, pokým vnútorná teplota dosiahne 60 °C. Mäso prikryjeme alobalom, teplotu znížime na 80 °C a necháme ešte chvíľu odpočívať.
+Mrkvu ošúpeme a nakrájame na kocky. Vložíme do rozohriateho hrnca s dvomi lyžicami masla, zľahka podlejeme vodou, osolíme, okoreníme, prikryjeme pokrievkou a dusíme dopolomäkka. Ku koncu pridáme hrášok a necháme prehriať.
+Ošúpané zemiaky uvaríme v osolenej vode domäkka a prepasírujeme cez lis na zemiaky. V kastróle rozohrejeme časť smotany, pridáme prelisované zemiaky, osolíme, vmiešame dve lyžice masa a podľa požadovanej hustoty dolievame smotanu.
+### Servírovanie
+Na tanier uložíme porciu zemiakovej kaše, dusenej zeleniny a na plátky nakrájanú teľaciu špičku, ktorú v reze osolíme.
+
+=== jahnacia_rolada_so_spenatom_plesnovym_syrom
+nazov: Jahňacia roláda so špenátom a plesňovým syrom
+pod: jahnacie_zverina
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/jahnacia-rolada-so-spenatom-plesnovym-syrom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+200 g masla | maslo | maslo | 200 | g
+300 g hladkej múky | hladká múka | muka | 300 | g
+120 g mlieka (3,5 %) | mlieko polotučné | mlieko | 120 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+800 g jahňacieho pleca alebo predných dielov | jahňacie mäso | jahnacie | 800 | g
+1 staršia žemľa | žemľa | zemla | 1 | ks
+100 g blanšírovaného špenátu | mladý špenát | spenat | 100 | g
+1 lyžica celej rasce | rasca | rasca | 1 | lyzica
+100 g syra s modrou plesňou | plesňový syr | syr_plesnivy | 100 | g
+1 lyžica čerstvého tymianu | tymian | tymian | 1 | lyzica
+3 vajcia | vajcia | vajce | 3 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+12 plátkov schwarzwaldskej šunky | šunka | sunka | 12 | ks
+400 g zemiakov | zemiaky | zemiaky | 400 | g
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 hrsť čerstvého špenátu | mladý špenát | spenat | 1 | hrst
+100 g čerstvého kozieho syra | kozí syr | kozi_syr | 100 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+[postup]
+V robote zmiešaním zmäknutého masla, múky, mlieka a štipky soli vypracujeme hladké cesto. Zabalíme ho do fólie a necháme do druhého dňa odležať v chladničke.
+Jahňacie mäso namelieme. Žemľu namočíme do vody a vyžmýkame. Čerstvý špenát oblanšírujeme – najprv na niekoľko sekúnd vložíme do vriacej osolenej vody a potom preložíme do misy so studenou vodou.
+K mletému mäsu pridáme vyžmýkanú žemľu, nasekaný špenát, rascu, nastrúhaný plesňový syr, nasekaný tymian, 2 vajcia, soľ, korenie a dôkladne premiešame.
+Odpočinuté cesto rozdelíme na polovicu a každú z nich rozvaľkáme do tvaru obdĺžnika. Na jeden plát položíme 6 plátkov šunky, polovicu mäsovej náplne a pomocou papiera na pečenie zrolujeme. Okraje necháme otvorené. Rovnakým spôsobom pripravíme aj druhú roládu. Rolády obrátime spojom dole, povrch potrieme rozšľahaným vajíčkom, poprepichujeme vidličkou a pečieme v rúre vyhriatej na 170 - 180 °C asi 35 minút.
+Zemiaky uvaríme domäkka a popučíme s olivovým olejom, nakrájanou lahôdkovou cibuľkou, špenátom a kozím syrom.
+Cibuľu nakrájame na kolieska, pomúčime a smažíme v rozpálenom oleji dozlatista.
+
+=== hovadzia_nozina_na_cesnaku_s_pucenymi_zemiak
+nazov: Hovädzia nožina na cesnaku s pučenými zemiakmi
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzia-nozina-na-cesnaku-s-pucenymi-zemiakmi | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1,5 kg hovädzej glejovky | hovädzia glejovka | hovadzie_predne | 1500 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+50 g hladkej múky | hladká múka | muka | 50 | g
+50 g bravčovej masti | bravčová masť | mast | 50 | g
+300 g cibule | cibuľa | cibula | 300 | g
+10 strúčikov cesnaku | cesnak | cesnak | 10 | ks
+3 lyžice horčice | horčica | horcica | 3 | lyzica
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+1 l hovädzieho vývaru | hovädzí vývar | vyvar | 1000 | ml
+50 g masla | maslo | maslo | 50 | g
+30 g zázvoru | zázvor | zazvor | 30 | g
+400 g mrkvy | mrkva | mrkva | 400 | g
+200 ml vody | voda | voda | 200 | ml
+2 väčšie zemiaky | zemiaky | zemiaky | 2 | ks
+50 – 100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 50 | ml
+40 g lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 40 | g
+2 lyžice čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+[postup]
+Glejovku nakrájame na väčšie kocky, osolíme, okoreníme, pomúčime a v hrnci s 30 g rozohriatej masti opečieme zo všetkých strán.
+Opečené mäso vyberieme do misy a na výpeku so zbytkom masti orestujeme cibuľu dozlatista. K restovanej cibuli pridáme rozpučené strúčiky cesnaku, horčicu a bobkové listy.
+Do základu vrátime mäso i so šťavou, zalejeme vývarom a na miernom plameni dusíme do mäkka asi 2 hodiny. Priebežne miešame a v prípade potreby podlievame.
+V hrnci s rozohriatom maslom speníme nastrúhaný zázvor. Pridáme na kocky nakrájanú mrkvu a 2 – 3 minúty orestujeme. Následne podlejeme trochou vody a necháme dusiť do mäkka asi 20 minút. Zemiaky ošúpeme a uvaríme v osolenej vode do mäkka.
+Dusenú mrkvu, varené zemiaky a smotanu najprv popučíme a potom pridáme na kolieska nakrájanú lahôdkovú cibuľku.
+### Servírovanie
+Glejovku so zemiakmi servírujeme v hlbokom tanieri dozdobenú petržlenovou vňaťou.
+
+=== hovadzie_ragu_s_kari_cicerom_a_paradajkami
+nazov: Hovädzie ragú s karí, cícerom a paradajkami
+pod: hovadzie
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzie-ragu-s-kari-cicerom-a-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 kg hovädzieho stehna | hovädzie mäso | hovadzie | 1000 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+50 g hladkej múky | hladká múka | muka | 50 | g
+slnečnicový olej | olej | olej | 0 | 
+3 ks bobkového listu | bobkové listy | bobkovy_list | 3 | ks
+4 mrkvy | mrkva | mrkva | 4 | ks
+2 petržleny | petržlen | petrzlen | 2 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 lyžica mletého kari | karí | kari_korenie | 1 | lyzica
+100 g cíceru | cícer | cicer | 100 | g
+100 ml červeného suchého vína | červené víno | vino_cervene | 100 | ml
+800 g lúpaných paradajok | paradajky | paradajky | 800 | g
+1 lyžica masla | maslo | maslo | 1 | lyzica
+šťava z ½ citróna | citrón | citron | 0 | 
+## Ešte budeme potrebovať
+olivový olej | olivový olej | olivovy_olej | 0 |  | Ešte budeme potrebovať
+1 ciabatta | ciabatta | ciabatta | 1 | ks | Ešte budeme potrebovať
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Ešte budeme potrebovať
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks | Ešte budeme potrebovať
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Ešte budeme potrebovať
+[postup]
+Mäso očistíme, nakrájame na kocky, osolíme, okoreníme a obalíme v hladkej múke. V rozpálenom hrnci na slnečnicovom oleji mäso orestujeme. Prihodíme bobkové listy. Medzitým nakrájame mrkvu, petržlen, cibuľu, cesnak, pridáme do hrnca a restujeme dozlatista. Osolíme, okoreníme, prisypeme kari, suchý cícer, ktorý sme namočili deň vopred, premiešame, podlejeme vínom a pridáme paradajky z konzervy. Zalejeme teplou vodou, hrniec zakryjeme a za občasného miešania dusíme približne 120 minút domäkka. Pred koncom pridáme maslo, šťavu z citróna a krátko povaríme. V rozpálenej panvici na olivovom oleji opečieme ciabattu z obidvoch strán dochrumkava a potrieme cesnakom.
+### Servírovanie
+Hovädzie ragú s karí, cícerom a paradajkami posypeme zelenou časťou lahôdkovej cibuľky, čerstvou petržlenovou vňaťou a podávame s opečenou ciabattou.
+
+=== pecene_hovadzie_rebra_s_fazulou_paradajkami
+nazov: Pečené hovädzie rebrá s fazuľou, paradajkami a so sušenými hubami
+pod: hovadzie
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-hovadzie-rebra-s-fazulou-paradajkami-a-so-susenymi-hubami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1,2 kg hovädzích rebier | hovädzie mäso s kosťou | hovadzie_kosti | 1200 | g
+soľ | soľ | sol | 0 | 
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+5 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 5 | ks
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+100 ml červeného suchého vína | červené víno | vino_cervene | 100 | ml
+1 hrsť sušených húb | sušené huby | huby_susene | 1 | hrst
+400 g lúpaných paradajok z konzervy | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+200 g strakatej suchej fazule | biela fazuľa | fazula_biela | 200 | g
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 ciabatta | ciabatta | ciabatta | 1 | ks
+## Servírovanie
+čerstvý rozmarín | rozmarín | rozmarin | 0 |  | Servírovanie
+100 g baraních rohov | baranie rohy | paprika | 100 | g | Servírovanie
+[postup]
+Rebrá očistíme, prekrojíme na menšie časti, preložíme do hrnca s vodou. Ochutíme soľou, bobkovými listami, čiernym korením a novým korením. Biele časti lahôdkovej cibuľky nakrájame na kolieska. Cesnak nasekáme nahrubo a štipľavé papričky bez semienok najemno. V hrnci na oleji orestujeme cibuľu, cesnak aj papričky. Prisypeme sladkú mletú papriku, chvíľu orestujeme a podlejeme vínom. Prihodíme nasekané sušené huby, paradajky z konzervy a trochu vývaru z rebier. Prihodíme cez noc namočené a následne precedené fazule, ochutíme soľou a korením a ešte približne 5 minút povaríme. Predvarené fazule preložíme do plechu, na vrch uložíme rebrá, prikryjeme pokrievkou a pečieme v rúre vyhriatej na 200 °C približne 60 minút. Na grilovacej panvici s olejom orestujeme krajce ciabatty dochrumkava.
+### Servírovanie
+[Servírovanie] Pečené hovädzie rebrá s fazuľou posypeme rozmarínom, nasekanou zelenou časťou lahôdkovej cibuľky a podávame s opečenou ciabattou a baraními rohmi.
+
+=== tacos_s_trhanym_hovadzim_masom
+nazov: Tacos s trhaným hovädzím mäsom
+pod: hovadzie
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=4 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/tacos-s-trhanym-hovadzim-masom | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+500 g hovädzieho mäsa z pliecka | hovädzie mäso | hovadzie | 500 | g
+rastlinný olej | olej | olej | 0 | 
+1 a ½ cibule | cibuľa | cibula | 1.5 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+1 tyčinka škorice | škorica mletá | skorica | 1 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+rasca | rasca | rasca | 0 | 
+20 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 20 | ks
+soľ | soľ | sol | 0 | 
+200 g hladkej múky | hladká múka | muka | 200 | g
+5 g kypriaceho prášku do pečiva | prášok do pečiva | prasok | 5 | g
+100 g strúhanej mozzarelly | mozzarella | mozzarella | 100 | g
+1 hrsť petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+1 limetka | limetka | limetka | 1 | ks
+[postup]
+### Trhané mäso
+V hrnci na rozpálenom oleji orestujeme mäso. Na chvíľu ho z hrnca vyberieme a na olej prihodíme nakrájanú cibuľu, nasekaný cesnak a paradajkový pretlak. Mäso dáme opäť do hrnca a prilejeme približne 1 liter vody. V sitku na korenie rozdrvíme škoricu, bobkový list, rascu a 20 guľôčok celého čierneho korenia. Sitko ponoríme do hrnca, osolíme a varíme približne 3 hodiny na miernom plameni domäkka. Mäso vyberieme, preložíme na tanier a rozoberieme najemno. Omáčku nakoniec rozmixujeme ponorným mixérom.
+### Tortilly
+V mise zmiešame hladkú múku, prášok do pečiva, 2 lyžice oleja, 100 ml vody a soľ. Z cesta vytvarujeme bochníky, ktoré rozvaľkáme valčekom natenko a vykrajujeme kruhy s priemerom 12 cm. Na suchej panvici opečieme tortilly z oboch strán. Nakoniec prikryjeme utierkou, aby tortilly zmäkli.
+### Tacos
+Tortilly namočíme v omáčke, v ktorej sme varili mäso. Preložíme na suchú rozohriatu panvicu. Na polovicu tortilly uložíme trhané mäso, strúhanú mozzarellu, nasekanú petržlenovú vňať a červenú cibuľu. Preložíme na polovicu a zapečieme.
+### Servírovanie
+Tacos servírujeme s omáčkou ochutenou limetkovou šťavou.
+
+=== dusena_hovadzia_nozina_na_mrkve
+nazov: Dusená hovädzia nožina na mrkve
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/dusena-hovadzia-nozina-na-mrkve | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g hovädzej nožiny | hovädzie predné mäso | hovadzie_predne | 800 | g
+mlynček s morskou soľou | soľ | sol | 0 | 
+mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica
+100 g bravčovej masti | bravčová masť | mast | 100 | g
+200 g cibule | cibuľa | cibula | 200 | g
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka
+400 g mrkvy | mrkva | mrkva | 400 | g
+1 lyžička sušeného tymianu | tymian | tymian | 1 | lyzicka
+1 l hovädzieho vývaru | hovädzí vývar | vyvar | 1000 | ml
+1 vetvička petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+## Karlovarská knedľa
+400 g staršieho bieleho pečiva | pečivo | chlieb | 400 | g | Karlovarská knedľa
+soľ | soľ | sol | 0 |  | Karlovarská knedľa
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Karlovarská knedľa
+muškátový orech | vlašské orechy | orechy | 0 |  | Karlovarská knedľa
+250 ml plnotučného mlieka | mlieko polotučné | mlieko | 250 | ml | Karlovarská knedľa
+150 g masla | maslo | maslo | 150 | g | Karlovarská knedľa
+4 vajcia | vajcia | vajce | 4 | ks | Karlovarská knedľa
+[postup]
+Nožinu nakrájame na kocky osolíme, okoreníme, posypeme múkou a premiešame. V hrnci rozohrejeme masť, na ktorej mäso dôkladne opečieme zo všetkých strán.
+Opečené mäso preložíme na tanier a na rozpálenom výpeku orestujeme nahrubo nakrájanú cibuľu s rascou dozlatista. Pridáme nakrájanú mrkvu a mäso. Ochutíme tymianom, podlejeme vývarom a varíme domäkka približne 120 minút. Mäso počas varenia občas premiešame a v prípade potreby podlejeme.
+### Karlovarská knedľa
+[Karlovarská knedľa] Pečivo nakrájané na kocky osolíme, pridáme nasekanú petržlenovú vňať, muškátový orech, prilejeme vlažné mlieko, rozpustené maslo a premiešame. Prihodíme žĺtky a z bielkov vyšľaháme sneh, ktorý následne do zmesi primiešame. Cesto necháme odstáť v chladničke približne 5 minút. Následne ho zabalíme do potravinárskej fólie a do alobalu. Varíme vo vriacej vode asi 20 minút.
+### Servírovanie
+Dusenú hovädziu nožinu na mrkve podávame s karlovarskou knedľou.
+
+=== restovana_telacia_pecen_s_cervenou_repou
+nazov: Restovaná teľacia pečeň s červenou repou
+pod: hovadzie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/restovana-telacia-pecen-s-cervenou-repou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+500 g červenej repy | červená repa | cvikla | 500 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 chlieb | chlieb | chlieb | 1 | ks
+400 g teľacej pečene | teľacia pečeň | telacia_pecen | 400 | g
+1 lyžica medu | med | med | 1 | lyzica
+1 lyžica balzamika | balzamikový ocot | balsamico | 1 | lyzica
+4 lyžice masla | maslo | maslo | 4 | lyzica
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+100 g rukoly | rukola | rukola | 100 | g
+1 hrsť hoblín parmezánu | parmezán | parmezan | 1 | hrst
+[postup]
+Na rozohriatej panvici s olejom orestujeme pásiky červenej cibule. Predvarenú červenú repu nakrájame na mesiačiky. Cesnak nasekáme na plátky. K cibuli prihodíme repu a cesnak. Osolíme, okoreníme a ďalej opekáme. Podľa potreby prilievame olej. Následne pridáme med a prilejeme balzamiko. Prihodíme maslo a krátko povaríme. V ďalšej panvici s olejom opečieme nakrájané krajce chleba dochrumkava. Plátky teľacej pečene narežeme po okrajoch a restujeme ich na oleji dozlatista približne 2 minúty. Okoreníme a pridáme rozmarín. Prihodíme maslo, na záver osolíme, prikryjeme a necháme chvíľu odpočinúť.
+### Servírovanie
+Červenú repu servírujeme s teľacou pečeňou. Prelejeme výpekom a podávame s opečeným chlebom, čerstvou rukolou ochutenou olejom, soľou, korením a balzamikom. Na záver posypeme hoblinami parmezánu.
+
+=== zapecene_zemiakove_gnocchi_s_mletym_masom_a
+nazov: Zapečené zemiakové gnocchi s mletým mäsom a syrom
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/zapecene-zemiakove-gnocchi-s-mletym-masom-a-syrom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+400 g mletého mäsa mix | mleté mäso | mlete | 400 | g
+300 g zemiakov | zemiaky | zemiaky | 300 | g
+soľ s jódom | soľ | sol | 0 | 
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks
+1 vajce | vajcia | vajce | 1 | ks
+100 g hrubej múky | hrubá múka | muka_hruba | 100 | g
+100 g koreňovej zeleniny (30 g zeleru, 40 g mrkvy, 30 g petržlenu) | mrkva | mrkva | 100 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+150 g krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 150 | g
+50 ml suchého bieleho vína | biele suché víno | vino_biele | 50 | ml
+100 ml zeleninového vývaru | zeleninový vývar | vyvar | 100 | ml
+100 ml čerstvej smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 100 | ml
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvá bazalka | bazalka | bazalka | 0 | 
+30 g syra cheddar | čedar | cedar | 30 | g
+30 g syra grana padano | grana padano | parmezan | 30 | g
+30 g syra gorgonzola | gorgonzola | syr_plesnivy | 30 | g
+[postup]
+### Zemiakové gnocchi
+Zemiaky uvaríme v šupke v osolenej vode domäkka, scedíme a necháme trochu vychladnúť. Potom ich ošúpeme, prepasírujeme (alebo najemno postrúhame) do misky. Osolíme, pridáme 1 žĺtok a 1 celé vajce. Hmotu premiešame a podľa potreby prisypeme hrubú múku. Znova zamiešame a vzniknuté cesto vypracujeme rukami na pomúčenej doske. Cesto je potrebné vypracovať rýchlo, aby príliš nezmäklo. Rozdelíme ho na polovicu a z každej vytvarujeme tenký valec, ktorý nakrájame na menšie kúsky. Z nich vytvoríme gnocchi s priemerom asi 2 cm. Varíme ich v osolenej vriacej vode asi 3 – 4 minúty. Potom scedíme.
+### Mäsovo-paradajková zmes
+Koreňovú zeleninu a cibuľu nakrájame nadrobno. Zeleninu orestujeme na panvici na rozpálenom olivovom oleji dozlatista. Pridáme najemno nasekaný cesnak a bobkové listy. Po 5 minútach pridáme mleté mäso. Keď sa začne mäso rozpadať, prilejeme paradajky z konzervy, biele víno a dusíme spolu asi 3 minúty. Podlejeme vývarom a dusíme ďalších 5 minút. Na záver pridáme smotanu a najemno nasekanú bazalku. Varíme približne 10 – 15 minút.
+### Zapečené zemiakové gnocchi
+Umyté šampiňóny nakrájame na tretiny a orestujeme ich na rozpálenej panvici s olivovým olejom. Osolíme a okoreníme. Pridáme k nim scedené gnocchi a premiešame. Rovnomerne rozprestrieme na dno zapekacej misy a na ňu rozprestrieme mäsovo-paradajkovú zmes. Posypeme nastrúhanými syrmi. Pečieme vo vyhriatej rúre pri 200 °C asi 20 minút.
+
+=== velkonocna_fasirka_v_listkovom_ceste
+nazov: Veľkonočná fašírka v lístkovom ceste
+pod: mlete
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/velkonocna-fasirka-v-listkovom-ceste | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 rožky | rožok | rozok | 2 | ks
+150 ml plnotučného mlieka | mlieko polotučné | mlieko | 150 | ml
+10 vajec | vajcia | vajce | 10 | ks
+800 g mletého mäsa mix | mleté mäso | mlete | 800 | g
+2 hrste nasekaných blanšírovaných pŕhľav | pŕhľava | spenat | 2 | hrst
+mletá údená paprika | červená paprika | paprika_cervena | 0 | 
+2 lyžice hrubozrnnej horčice | horčica | horcica | 2 | lyzica
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+300 g schwarzwaldskej šunky | šunka | sunka | 300 | g
+2 lístkové cesta | lístkové cesto | listkove_cesto | 2 | ks
+zemiaková kaša | zemiaky | zemiaky | 0 | 
+čerstvá žerucha | žerucha | rukola | 0 | 
+[postup]
+Rožky nakrájame na väčšie kusy, prelejeme mliekom a necháme 20 minút odstáť. Vajca uvaríme, necháme vychladnúť a ošúpeme. Do misy vložíme mleté mäso, rožky namočené v mlieku, nasekanú blanšírovanú pŕhľavu, údenú papriku, hrubozrnnú horčicu a 1 vajce. Osolíme, okoreníme a dobre premiešame. Plátky schwarzwaldskej šunky rozložíme na pracovnú plochu a na ne rozprestrieme ochutené mleté mäso.
+TIP: „Mäso rozprestrieme iba do 2/3  plochy, aby ste roládu ľahko zabalili.“
+Na okraj mäsa položíme za sebou jedno po druhom varené vajcia a zarolujeme. Lístkové cesto rozrolujeme a potrieme 1 rozšľahaným vajcom. Doprostred cesta umiestnime roládu so šunkou, zabalíme a spoj zlepíme rozšľahaným vajcom.
+TIP: „Lístkové cesto nechajte do poslednej chvíle v chladničke, aby sa vám s ním dobre pracovalo.“
+Premiestnime na plech s papierom na pečenie. Roládu položíme spojom nadol, vrch ešte potrieme rozšľahaným vajcom a poprepichujeme vidličkou. Sekanú pečieme v rúre vyhriatej na 190 °C približne 25 – 30 minút. Podávame so zemiakovou kašou.
