@@ -393,6 +393,13 @@ Object.assign(FOODS, {
   masove_gulky: f("Mäsové guľky hotové", "meat_fish", [250, 15, 8, 1, 18, 7, 0.5, 1.5], { pack: { g: 500 }, al: ["lepok", "vajcia"], check: true }), // podľa obalu
   polnicek: f("Polníček", "produce", [21, 2, 3.6, 0, 0.4, 0, 0, 0.01], { pack: { g: 100 }, al: [] }), // fdc 168429
   libecek: f("Libeček", "produce", null, { pack: { ks: 1 }, al: ["zeler"] }), // príbuzný zeleru
+  /* Polievky – dávka 5 (USDA FoodData Central, SR Legacy; výrobky podľa obalu, check). */
+  miso_pasta: f("Miso pasta", "pantry", [198, 12.8, 25.4, 6.2, 6, 1, 5.4, 9.4], { lyz: 17, lyzk: 6, pack: { g: 300 }, al: ["soja"], check: true }), // fdc 172442
+  wakame: f("Riasa wakame", "pantry", [45, 3, 9.1, 0.7, 0.6, 0.1, 0.5, 2.2], { g: 2, pack: { g: 50 }, al: [] }), // fdc 168458
+  salotka: f("Šalotka", "produce", [72, 2.5, 16.8, 7.9, 0.1, 0, 3.2, 0.03], { g: 30, al: [] }), // fdc 170499
+  worcester: f("Worcestrová omáčka", "pantry", [78, 0, 19.5, 10, 0, 0, 0, 2.5], { lyzk: 6, pack: { ml: 150 }, al: ["ryby"], check: true }), // fdc 171609 (sardely)
+  kapusta_biela: f("Biela kapusta", "produce", [25, 1.3, 5.8, 3.2, 0.1, 0, 2.5, 0.05], { g: 1000, loose: true, al: [] }), // fdc 169975
+  zelenina_sezonna: f("Sezónna zelenina", "produce", [30, 1.5, 6, 3, 0.2, 0, 2.5, 0.05], { loose: true, al: [] }), // odhad (zmes)
 } satisfies Record<string, Food>);
 
 /** Čo býva doma vždy (v „Čo máš doma?“ je predvolene označené). */

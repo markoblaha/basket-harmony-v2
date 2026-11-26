@@ -40,7 +40,7 @@ def match(w, pw, sk, rev=False):
     for p in pw:
         if rev:
             if w[:4] == p[:4] or (len(w) <= 4 and w[:3] == p[:3]) or lev(w[:5], p[:5]) <= 1: return True
-            if any(c in w and s in p for c, s in EQ): return True
+            if any((c in w and s in p) or (s in w and c in p) for c, s in EQ): return True  # oboma smermi (SK slovo proti CZ stránke)
             continue
         if w[:4] == p[:4] or (len(w) <= 4 and w[:3] == p[:3]) or lev(w[:5], p[:5]) <= 1: return True
         for c, s in EQ:
@@ -100,4 +100,7 @@ EQ += [("odrhn","otrh"),("chleb","chlieb"),("kuz","koz"),("uzen","uden"),("buc",
  ("kyt","stehn"),("bal","balen"),("rybi","ryb"),("semen","semien"),("ital","talian"),("drubez","hydin"),("kulic","gul"),("soli","sol"),("okap","kvapk"),("porek","por"),("snit","vetvic")]
 STOP |= {"pokud", "pri"}
 EQ += [("zebr","rebi"),("rajcat","paradaj")]
-STOP |= {"balenie"}
+# Polievky – dávka 5 (Apetit)
+EQ += [("vyjm","vyber"),("snadn","lahk"),("derov","dierov"),("pokraj","nakraj"),("rajc","paradaj"),("okurk","uhork"),("cern","cier"),("nate","vnat"),("alespon","aspon")]
+STOP |= {"ich"}
+STOP |= {"balenie", "baleni"}  # „1 bal“ / „1 balení“ / „1 balenie“ – jednotka

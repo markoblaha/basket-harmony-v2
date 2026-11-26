@@ -126,7 +126,7 @@ def cisti_suroviny(pg, tools, name=""):
 def kroky_stranky(st, host, snap=None, tools=()):
     """(kroky stránky, tipy stránky) – bez rád, odkazov na video a riadku „Zdroj:“."""
     # Odsek začínajúci veľkými písmenami s dvojbodkou („TIPY PRO DOKONALÝ VÝSLEDEK:“) je rada, nie krok.
-    rada = re.compile(r"^((?!NA )[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ ]{8,}:|NĚCO NAVÍC|TIP\b|Tip:|Tip [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*:|Tipy\b|Profi tip|RADA\b|POZOR\b|VARIANTA\b|\d+ (jednoduchých |zlatých )?(kroků|krokov|tipů|tipov|rad)\b)")
+    rada = re.compile(r"^((?!NA )[A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ ]{8,}:|NĚCO NAVÍC|TIP\b|Tip:|Tip [A-ZÁČĎÉĚÍĽŇÓÔŘŠŤÚŮÝŽ]\w*:|Tipy\b|Profi tip|RADA\b|POZOR\b|VARIANTA\b|Tip na obm|\d+ (jednoduchých |zlatých )?(kroků|krokov|tipů|tipov|rad)\b)")
     nfc = lambda x: unicodedata.normalize("NFC", x)  # niektoré stránky majú rozložené znaky (C + mäkčeň)
     st = dict(st, steps=[dict(s, text=nfc(s["text"])) for s in st["steps"] if not re.match(r"^Zdroj:", s["text"])], tips=[nfc(x) for x in st["tips"]])
     # rada vložená na koniec odseku („…nakrájajte na rezy.\nTIPY & TRIKY\n…“) sa oddelí ako tip

@@ -89,6 +89,7 @@ export const SAID: Record<string, string> = {
   pistacie: "pistáci", marcipan: "marcipán", amaretto: "amarett(?!i)", brandy: "brandy|koňak", tekvicove_pyre: "tekvic", mandlovy_napoj: "nápoj", gastanove_pyre: "gaštan|(?<!(?:na|zemiak\\S*|tekvic\\S*|mang\\S*|malin\\S*)\\s)pyré", instantna_kava: "káv(?!ov)", kava: "káv(?!ov)|espress",
   slahacka_prasok: "šľahačk\\S* v prášk|zmes\\S* na šľahanie", lieskove_oriesky: "oriešk|liesk", visne: "višn", veka: "vek[uyao]\\b|veky", pernik: "perník", pseno: "pšen", vino_biele: "vín", vianocka: "vianočk", zmrzlina: "zmrzlin", kakaove_maslo: "kakaov\\S* masl",
   listkove_cesto: "lístkov", skoricovy_cukor: "škoricov\\S* cukor|škoricov\\S* cukr", hrozienka: "hrozien", tvaroh: "tvaroh(?!ov)", struhanka: "strúhank", hrasok: "hrášok|hrášk", jablko: "jablk|jabĺk", kapia: "kápi",
+  miso_pasta: "pastu miso|miso\\b", // nie „misky“
 };
 /** Výraz, ktorý nájde surovinu v texte (na začiatku slova). */
 export const said = (food: string) => new RegExp(`(^|[^a-záäčďéíĺľňóôŕšťúýž])(${SAID[food] ?? "\\u0000"})`, "i");

@@ -1239,6 +1239,15 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     `overit.py` počíta text pod samostatným nadpisom „NĚCO NAVÍC“. Množstvá v postupe: jednotka „hrsť“ (bolo „1 ks“, 24
     krokov), „chilli papričkou“ už nedostane množstvo červenej papriky; porovnanie 2 355 krokov 487 receptov – 25 zmien,
     všetky zlepšenie (prvé verzie pravidla mali zhoršenia pri „práškom do pečiva“ a „citróna“ – opravené pred commitom).
+    **Polievky – dávka 5, chýbajúce klasiky (26. 11., `davka14`, batch 43, pokyn majiteľa):** krkonošské kyselo, krémový
+    demikát, ukrajinský boršč, gazpacho, japonská miso s wakame (autorka Hanka Zemanová – profesionálka, nie redakcia; ostatné
+    redakcia Apetitu). Spolu **141 polievok**. Kôprová polievka: české „koprovka“ je vždy kôprová omáčka (Apetit aj recepty.cz),
+    polievka je len od používateľov (recepty.cz „Markiis“, „David Cwik“) a Dr. Oetker ju nemá → v knihe ostáva kôprová z Lidla
+    (s kokosovým mliekom). Kontroly 0 chýb okrem posúdenej výnimky: kyselo má aj „Recepty na kvások“ zo stránky (dĺžka 2,51×,
+    overit ich na strane stránky nepočíta). Kontrola celej kategórie (136 v DB pred dávkou 5) presne.py: 134 OK + 2 posúdené.
+    Slovník kontroly: druhé porovnanie kroku (naše slová → stránka) teraz používa ekvivalenty CZ↔SK oboma smermi (predtým len
+    jedným, gazpacho krok 2 hlásil 0,44 pri správnom preklade); dezerty: 5 hlásení ubudlo, žiadne nepribudlo. Množstvá v postupe:
+    „miso“ už nezodpovedá „miske“ (SAID). Kuchyňa: Ukrajina, Španielsko, Japonsko.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
