@@ -1,0 +1,464 @@
+=== zapecene_morcacie_rezanceky
+nazov: Zapečené morčacie rezančeky
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/zapecene-morcacie-rezanceky | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+600 g rezňov z morčacích pŕs | morčacie prsia | morcacie_prsia | 600 | g
+200 g cestovín farfalle | cestoviny | cestoviny | 200 | g
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+400 g krájaných lúpaných paradajok z konzervy | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+50 g syra Grana Padano vcelku | grana padano | parmezan | 50 | g
+100 g syra ementál | ementál | ementaler | 100 | g
+50 g strúhanky | strúhanka | struhanka | 50 | g
+1 lyžička grilovacieho korenia | mleté čierne korenie | korenie | 1 | lyzicka
+[postup]
+Farfalle uvaríme za občasného miešania v osolenej vriacej vode „al dente“ (asi 12 minút). Scedíme cez sitko.
+### Zapečené morčacie rezančeky
+Šampiňóny, cibuľu a cesnak očistíme a umyjeme. Cibuľu nakrájame najemno, cesnak na plátky a šampiňóny na menšie kúsky. Do rozohriateho hrnca nalejeme trochu olivového oleja. Nakrájanú zeleninu a šampiňóny krátko orestujeme. Pridáme morčacie prsia nakrájané na rezančeky, osolíme, okoreníme a orestujeme zo všetkých strán. Ďalej pridáme krájané paradajky z konzervy, premiešame a necháme krátko povariť. Uvarené farfalle dôkladne premiešame v hrnci s pripravenou zmesou. Nakoniec dochutíme nasekanou bazalkou, soľou a mletým čiernym korením. Preložíme do zapekacej misy.
+Syry Grana Padano a ementál nahrubo nastrúhame a zmiešame v miske so strúhankou a grilovacím korením. Morčacie ragú s farfalle posypeme pripravenou zmesou a necháme zapiecť v predhriatej rúre pri 210 °C asi 15 – 20 minút do zlatohneda.
+### Servírovanie
+Zapečené morčacie rezance môžeme podávať s ľahkým zeleninovým alebo listovým šalátom.
+
+=== morcacie_prsia_so_syrom_gorgonzola_a_jablkam
+nazov: Morčacie prsia so syrom gorgonzola a jablkami
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/morcacie-prsia-so-syrom-gorgonzola-a-jablkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+600 g morčacích pŕs vcelku | morčacie prsia | morcacie_prsia | 600 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 zelené jablko | jablká | jablko | 1 | ks
+100 g syra gorgonzola | plesňový syr | syr_plesnivy | 100 | g
+2 - 3 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 lyžice masla | maslo | maslo | 2 | lyzica
+125 g čerstvého špenátu | mladý špenát | spenat | 125 | g
+500 g šúľancov | šúľance | sulance | 500 | g
+hrsť vlašských orechov | vlašské orechy | orechy | 0 | 
+[postup]
+Umyté a osušené morčacie prsia nakrájame na tenšie plátky. Ochutíme soľou, čiernym korením a mäso zľahka naklepeme. Opekáme po oboch stranách na rozpálenej panvici na troche olivového oleja približne 7 - 8 minút.
+Po chvíli pridáme kúsky jablka, ktoré sme zbavili jadrovníka a opekáme spolu s mäsom. Keď sú jablká opečené dozlatohneda, poukladáme ich na plátky mäsa, pridáme kúsky syra gorgonzola a stiahneme z ohňa. Panvicu prikryjeme pokrievkou a počkáme, kým sa syr rozpustí.
+### Šúľance so špenátom
+Cesnak nasekaný nadrobno orestujeme na druhej panvici na troche olivového oleja dozlatista.
+Potom pridáme kúsok masla a umytý osušený špenát. Ochutíme soľou a čiernym korením a restujeme, kým špenát nezmäkne.
+Šúľance varíme vo vriacej osolenej vode asi 2 minúty. Scedíme, pridáme na panvicu k špenátu a premiešame.
+### Servírovanie
+Na plytký tanier naservírujeme porciu šúľancov so špenátom, na ne 2 plátky morčacích pŕs so syrom gorgonzola a jablkami. Jedlo pokvapkáme výpekom a posypeme nasekanými vlašskými orechmi opraženými na suchej panvici.
+
+=== morcacie_prsne_rezne_plnene_prosciuttom_mozz
+nazov: Morčacie prsné rezne plnené prosciuttom a mozzarellou
+pod: morka
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/morcacie-prsne-rezne-plnene-prosciuttom-mozzarellou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+2 morčacie prsné rezne | morčacie prsia | morcacie_prsia | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 plátky prosciutta crudo | prosciutto | sunka_serrano | 2 | ks
+1 mozzarella | mozzarella | mozzarella | 1 | ks
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 lyžice masla | maslo | maslo | 2 | lyzica
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+1 zväzok mrkvy | mrkva | mrkva | 1 | ks
+1 zväzok petržlenu | petržlen | petrzlen | 1 | ks
+4 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 4 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+### Plnené rezne
+Morčacie rezne pod fóliou naklepeme, osolíme a okoreníme. Na každý plátok uložíme prosciutto, polovicu mozzarelly a lístky bazalky. Zabalíme do kapsy a dôkladne uzatvoríme špáradlami. Opekáme na rozohriatej grilovacej panvici s olejom z oboch strán do zlatista asi 10 minút. Pred dopečením pridáme lyžicu masla a necháme roztopiť. Podlejeme vínom a krátko povaríme, aby sa z neho odparil alkohol. Stiahneme z plameňa, prikryjeme alobalom a necháme dôjsť. Pred servírovaním odstránime z rezňov špáradlá a rozrežeme ich na polovicu.
+TIP: Rezne môžeme dopiecť v rúre vyhriatej na 200 °C približne 5 minút.
+### Restovaná zelenina
+Očistené mrkvy a petržleny nakrájame na hranolčeky a blanšírujeme v osolenej vriacej vode. Po 3 minútach pridáme nakrájané stonky zeleru a ešte 2 minúty povaríme.
+Na rozohriatej panvici s olejom restujeme na plátky nasekaný cesnak dozlatista. Pridáme scedenú predvarenú zeleninu, osolíme, okoreníme a restujeme. Zjemníme lyžicou masla a posypeme nasekanou petržlenovou vňaťou.
+### Servírovanie
+Na tanier naservírujeme restovanú zeleninu a na ňu uložíme morčací rezeň. Prelejeme výpekom a posypeme lístkami bazalky.
+
+=== morcacie_stehna_na_paprike
+nazov: Morčacie stehná na paprike
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/morcacie-stehna-na-paprike | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+2 spodné morčacie stehná | morčacie stehno | morcacie_stehno | 2 | ks
+1 pór (iba biela časť) | pór | por | 1 | ks
+2 petržleny | petržlen | petrzlen | 2 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+100 g zeleru | zeler | zeler | 100 | g
+3 cibule | cibuľa | cibula | 3 | ks
+9 bobkových listov | bobkové listy | bobkovy_list | 9 | ks
+guľôčky nového korenia | nové korenie | nove_korenie | 0 | 
+guľôčky celého čierneho korenia | celé čierne korenie | korenie_cele | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+rastlinný olej | olej | olej | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+2 ošúpané paradajky | paradajky | paradajky | 2 | ks
+2 lyžice mletej štipľavej alebo sladkej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+400 ml morčacieho vývaru | vývar | vyvar | 400 | ml
+4 lyžice kyslej smotany (18%) | kyslá smotana | kysla_smotana | 4 | lyzica
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+### Morčací vývar
+Umyté a osušené morčacie stehná vykostíme. Do hrnca so studenou vodou vložíme kosti, kože a šľachy z vykostených stehien. Pridáme zeleninu – pór, petržlen, mrkvu a zeler nakrájané na približne rovnako veľké kúsky. Pridáme 2 cibule nakrájané na štvrtinky, 5 bobkových listov, guľôčky nového a celého čierneho korenia. Varíme 2,5 – 3 hodiny.
+### Morčacie stehná na paprike
+Vykostené morčacie stehná okoreníme, osolíme a posypeme hladkou múkou. Mäso orestujeme na rozpálenej panvici na troche rastlinného oleja. Keď je mäso orestované zo všetkých strán dozlatista, vyberieme ho na tanier. Do výpeku pridáme 1 cibuľu nasekanú nadrobno a cesnak nakrájaný na plátky. Keď sú orestované dozlatista, pridáme na kocky nakrájané červené papriky a ošúpané paradajky. Spolu dusíme 5 – 10 minút. Prisypeme mletú papriku a premiešame. Podlejeme 400 ml precedeného vývaru, pridáme 4 bobkové listy a orestované mäso. Stíšime plameň a pod pokrievkou dusíme približne 40 minút domäkka.
+### Servírovanie
+Do hlbokého taniera naservírujeme porciu morčacích stehien na paprike. Ozdobíme lyžicou kyslej smotany a pár lístkami petržlenovej vňate. Ako príloha sa výborne hodí dusená ryža alebo špecle.
+
+=== morcacie_kari_s_karamelizovanym_ananasom
+nazov: Morčacie karí s karamelizovaným ananásom
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/morcacie-kari-s-karamelizovanym-ananasom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+600 g morčacích prsných rezňov v celku | morčacie prsia | morcacie_prsia | 600 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+50 g póru (iba biela časť) | pór | por | 50 | g
+30 g čerstvého zázvoru | zázvor | zazvor | 30 | g
+rastlinný olej | olej | olej | 0 | 
+20 g masla | maslo | maslo | 20 | g
+550 g jabĺk | jablko | jablko | 550 | g
+3 lyžice karí korenia | karí korenie | kari_korenie | 3 | lyzica
+400 ml hydinového vývaru | hydinový vývar | vyvar | 400 | ml
+100 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 100 | ml
+1/2 lyžičky zemiakového škrobu | zemiakový škrob | skrob | 0.5 | lyzicka
+300 g ryže Basmati | ryža | ryza | 300 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice trstinového cukru | cukor | cukor | 2 | lyzica
+100 g čerstvého ananásu | čerstvého ananásu | ovocie | 100 | g
+[postup]
+### Karí omáčka
+Cesnak, bielu časť póru, cibuľu a zázvor očistíme, nakrájame na malé kúsky a speníme v hrnci na rozpálenom oleji a masle. Jablká ošúpeme, zbavíme jadrovníkov, nakrájame na malé kocky a pridáme k základu. Posypeme karí korením, krátko orestujeme a podlejeme vývarom. Varíme 10–15 minút, kým zelenina nezmäkne. Potom podlejeme smotanou a podľa potreby zahustíme zemiakovým škrobom rozmiešaným s 3 lyžicami vody. Omáčku na záver prepasírujeme cez sitko.
+### Dusená ryža
+Ryžu nasypeme do hrnca, zalejeme vodou (na 1 diel ryže pridáme 1 a 1/2 dielu vody), trochu osolíme, premiešame, prikryjeme pokrievkou a privedieme do varu. Ryžu dusíme na miernom plameni, kým sa voda neodparí. Potom hrniec s ryžou vložíme do rúry vyhriatej na 130 °C a necháme ju zmäknúť (asi 20 minút).
+### Morčacie mäso
+Umyté a osušené morčacie prsia nakrájame na menšie plátky, trochu osolíme, okoreníme a sprudka orestujeme na panvici na troche oleja. Prebytočný olej zlejeme a mäso zalejeme pripravenou omáčkou. Krátko prevaríme.
+### Ananás
+Na menšej panvici skaramelizujeme trstinový cukor. Pridáme ananás nakrájaný na kúsky a chvíľu restujeme. Premiešame, aby sa kúsky ananásu obalili v karameli.
+### Servírovanie
+Morčacie mäso s karí omáčkou podávame v hlbokom tanieri posypané kúskami karamelizovaného ananásu. Dusenú ryžu podávame samostatne v miske.
+
+=== medovo_citronove_morcacie_stehna
+nazov: Medovo-citrónové morčacie stehná
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=9 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/medovo-citronove-morcacie-stehna | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+4 spodné morčacie stehná | morčacie stehno | morcacie_stehno | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+1 a 1/2 citróna | citrón | citron | 1.5 | ks
+1 lyžička celého čierneho korenia | celé čierne korenie | korenie_cele | 1 | lyzicka
+7 guľôčok nového korenia | nové korenie | nove_korenie | 7 | ks
+1 lyžička rasce | rasca | rasca | 1 | lyzicka
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 lyžička mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1/2 lyžičky mletej štipľavej papriky | mletá štipľavá paprika | paprika_stiplava | 0.5 | lyzicka
+2 lyžice medu | med | med | 2 | lyzica
+1 uhorka | šalátová uhorka | uhorka | 1 | ks
+1 zväzok reďkovky | reďkovky | redkovka | 1 | ks
+150 g cherry paradajok | paradajky | paradajky | 150 | g
+125 g šalátu insalatina | listový šalát | salat_ladovy | 125 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvá bazalka | bazalka | bazalka | 0 | 
+biely chlieb | chlieb | chlieb | 0 | 
+[postup]
+### Medovo-citrónové morčacie stehná
+V miske zmiešame morskú soľ, lyžicu trstinového cukru a kôru z 1 citróna. Umyté a osušené morčacie stehná preložíme do pekáča a ochutíme pripravenou zmesou. Pekáč prikryjeme potravinovou fóliou a marinujeme v chladničke minimálne 8 hodín, najlepšie však celú noc. Na suchej panvici zohrejeme celé čierne korenie, nové korenie a rascu. Zmes korenín presypeme do mažiara a rozdrvíme. Pridáme 3 strúčiky cesnaku, 1 lyžičku sladkej, 1/2 lyžičky štipľavej papriky, med a šťavu z 1 citróna. Všetky ingrediencie dobre premiešame. Na plech vyložený papierom na pečenie poukladáme marinované stehná, ktoré sme umyli a osušili. Z oboch strán ich potrieme zmesou korenín a pečieme v rúre predhriatej na 200 °C približne 1 hodinu.
+### Zeleninový šalát
+Uhorku ošúpeme a rozrežeme na polovicu. Lyžičkou vydlabeme jadierka a nakrájame ju na kúsky. Umyté a očistené reďkovky nakrájame na tenké plátky, cherry paradajky na štvrtinky. Nakrájanú zeleninu pridáme do misky k umytému a osušenému šalátu insalatina a pokvapkáme olivovým olejom. Ochutíme šťavou z ½ citróna, soľou a mletým čiernym korením. Pridáme zopár lístkov nasekanej čerstvej bazalky a zľahka premiešame.
+### Bruschetty
+Chlieb nakrájame na tenšie krajce a opečieme na rozohriatej grilovacej panvici na troche olivového oleja z oboch strán dozlatista. Každý krajec potrieme strúčikom cesnaku.
+### Sevírovanie
+Na drevenú dosku naservírujeme hrsť šalátu, pečené morčacie stehno a na polovice prerezané krajce opečeného chleba.
+
+=== pecene_morcacie_prsia_na_ruzovom_vine
+nazov: Pečené morčacie prsia na ružovom víne
+pod: morka
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-morcacie-prsia-na-ruzovom-vine | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+850 g morčacích pŕs vcelku | morčacie prsia | morcacie_prsia | 850 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+1/2 zeleru | zeler | zeler | 0.5 | ks
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+200 ml suchého ružového vína | biele suché víno | vino_biele | 200 | ml
+1 konzerva krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 1 | ks
+800 g zemiakov | zemiaky | zemiaky | 800 | g
+100 g slaniny vcelku | slanina | slanina | 100 | g
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+70 g masla | maslo | maslo | 70 | g
+[postup]
+### Pečené morčacie prsia
+Umyté a osušené morčacie prsia vcelku ochutíme z oboch strán soľou a čiernym korením. Potrieme olivovým olejom a orestujeme zo všetkých strán na rozpálenej panvici dozlatista.
+Na tú istú rozpálenú panvicu s trochou olivového oleja pridáme nakrájanú zeleninu – cibuľu nahrubo, mrkvu a zeler na rovnako veľké kocky a 4 strúčiky cesnaku na plátky. K zelenine pridáme bobkový list, okoreníme, osolíme a chvíľu spolu restujeme. Orestovanú zeleninu podlejeme ružovým vínom, pridáme paradajky z konzervy a spolu varíme asi 5 minút.
+Orestované morčacie prsia preložíme na plech, prelejeme pripravenou zeleninovou zmesou a pečieme v predhriatej rúre pri 200 °C približne 45 minút.
+### Restované zemiaky so slaninkou
+Umyté neošúpané zemiaky nakrájame na tenké plátky a opečieme na panvici na troche olivového oleja. Pridáme slaninu nakrájanú na tenké plátky, lístky čerstvého rozmarínu a 4 strúčiky cesnaku nakrájané na plátky. Ochutíme soľou a čiernym korením a restujeme z oboch strán dochrumkava. Na záver pridáme maslo a necháme rozpustiť.
+### Servírovanie
+Na plytký tanier naservírujeme zemiaky so slaninkou, cesnakom a rozmarínom, plátky pečených morčacích pŕs a dozdobíme pečenou zeleninou. Pred podávaním posypeme čerstvým rozmarínom.
+
+=== kotlikovy_morcaci_gulas
+nazov: Kotlíkový morčací guláš
+pod: morka
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kotlikovy-morcaci-gulas | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 kg morčacieho stehna bez kosti a kože | morčacie stehno | morcacie_stehno | 1000 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+3 cibule | cibuľa | cibula | 3 | ks
+13 strúčikov cesnaku | cesnak | cesnak | 13 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+2 lyžice mletej červenej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+100 g hlivy ustricovej | hliva ustricová | hliva | 100 | g
+200 ml bieleho suchého vína | biele suché víno | vino_biele | 200 | ml
+425 ml krájaných lúpaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 425 | ml
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 drevorubačský chlieb | chlieb | chlieb | 1 | ks
+[postup]
+V kotlíku rozohrejeme olej, na ktorom restujeme nadrobno nakrájanú cibuľu. Pridáme najemno nasekaný cesnak, soľ a čierne korenie. Keď je základ dozlatista opečený, do kotlíka vložíme mäso nakrájané na menšie kúsky. Za občasného miešania restujeme do zatiahnutia. Potom postupne pridáme rozmarín nasekaný nadrobno a mletú papriku, premiešame a krátko restujeme. Medzitým huby nakrájame na menšie kúsky, vložíme do kotlíka a dusíme. Prilejeme víno, ochutíme soľou a korením a krátko povaríme, kým sa z vína odparí alkohol. Pridáme paradajky z konzervy, zemiaky nakrájané na menšie kúsky a vodu. Varíme približne hodinu, kým všetko zmäkne.
+### Servírovanie
+Guláš podávame posypaný nasekanou lahôdkovou cibuľkou a s krajcom chleba.
+
+=== pecena_plnena_morka_s_brusnicovou_omackou
+nazov: Pečená plnená morka s brusnicovou omáčkou
+pod: morka
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=3 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-plnena-morka-s-brusnicovou-omackou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 mladá morka bez drobov | morka | morcacie_prsia | 1 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 stopky stopkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+200 g slaniny na kocky | slanina | slanina | 200 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+250 g hnedých šampiňónov | šampiňóny | sampinony | 250 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 lyžica sušených hrozienok | hrozienka | hrozienka | 1 | lyzica
+500 g staršieho bieleho pečiva | pečivo | chlieb | 500 | g
+2 hrste čerstvých byliniek (petržlenová vňať, tymian, mäta, rozmarín) | petržlenová vňať | petrzlenova_vnat | 2 | hrst
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml
+2 vajcia | vajcia | vajce | 2 | ks
+100 g bravčovej masti | bravčová masť | mast | 100 | g
+500 ml zeleninového vývaru alebo vody (na podlievanie) | zeleninový vývar | vyvar | 500 | ml
+200 ml suchého bieleho vína Chardonnay | biele suché víno | vino_biele | 200 | ml
+2 lyžice trstinového cukru | cukor | cukor | 2 | lyzica
+200 g sušených brusníc | brusnice | brusnice | 200 | g
+300 ml suchého červeného vína Cabernet Sauvignon | červené víno | vino_cervene | 300 | ml
+šťava z 1/2 citróna | citrón | citron | 1 | ks
+1 lyžička zemiakového škrobu | zemiakový škrob | skrob | 1 | lyzicka
+1 lyžica masla | maslo | maslo | 1 | lyzica
+[postup]
+Cibuľu a stopkový zeler nasekáme nadrobno a spolu so slaninou restujeme na panvici s rozohriatym olivovým olejom dozlatista. Medzitým nasekáme šampiňóny na menšie kúsky, cesnak nadrobno a pridáme na panvicu. Ochutíme soľou a korením a ďalej restujeme. Na záver pridáme sušené hrozienka a stiahneme z ohňa. Vo väčšej miske zmiešame pečivo nakrájané na menšie kocky, nadrobno nasekané bylinky, smotanu, vajcia, soľ, korenie a orestovanú zmes.
+Dôkladne premiešame a podľa potreby môžeme priliať trochu vývaru, vody alebo mlieka.
+### Pečená plnená morka
+Morku naplníme pripravenou plnkou. Zvyšnú plnku si odložíme na prípravu knedle. Morku preložíme na pekáč (prsami nahor) a nohy zviažeme kuchynským špagátom. Prelejeme ju roztopenou masťou a ochutíme soľou a korením. Podlejeme vývarom alebo vodou a suchým bielym vínom.
+Pečieme vo vyhriatej rúre pri 160 - 180 °C približne 2 - 2,5 hodiny (pri 5 kg morke, za každý 0,5 kg váhy naviac + 15 min.). Počas celej doby pečenia morku polievame výpekom.
+### Brusnicová omáčka
+Do hrnca nasypeme trstinový cukor a počkáme, kým sa začne rozpúšťať. Pridáme brusnice a červené víno. Varíme na miernom plameni, kým brusnice zmäknú. Potom rozmixujeme a prepasírujeme. Prelejeme do kastrólika, pridáme citrónovú šťavu, trochu vína a privedieme k varu.
+Medzitým v troche vody rozmiešame 1 lyžičku škrobu a pridáme k omáčke. Dôkladne premiešame, osolíme, okoreníme a varíme na miernom plameni približne 5 minút. Stiahneme z ohňa a pridáme 1 lyžicu masla.
+### Žemľová knedľa
+Zvyšnú plnku zabalíme do potravinovej fólie, vytvarujeme do tvaru valca a konce uzatvoríme pomocou špagátu. Varíme vo vriacej vode asi 10 - 15 minút. Potom ju opatrne rozbalíme a necháme vychladnúť. Vychladnutú knedľu nakrájame na plátky.
+### Servírovanie
+Na tanier naservírujeme plátky plnky, porciu pečenej morky a posypeme nasekanou petržlenovou vňaťou. Na záver prelejeme brusnicovou omáčkou.
+
+=== morcacie_fasirky_plnene_bryndzou_s_rozmarino
+nazov: Morčacie fašírky plnené bryndzou s rozmarínovými zemiakmi
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/morcacie-fasirky-plnene-bryndzou-s-rozmarinovymi-zemiakmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Fašírky
+600 g mleté morčacie mäso | morčacie prsia | morcacie_prsia | 600 | g | Fašírky
+1 vajce | vajcia | vajce | 1 | ks | Fašírky
+soľ | soľ | sol | 0 |  | Fašírky
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Fašírky
+1 lyžica strúhanky | strúhanka | struhanka | 1 | lyzica | Fašírky
+2 biele časti lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks | Fašírky
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Fašírky
+hrsť čerstvého rozmarínu | rozmarín | rozmarin | 0 |  | Fašírky
+100 g bryndze | bryndza | bryndza | 100 | g | Fašírky
+100 g strúhanky na obalenie | strúhanka | struhanka | 100 | g | Fašírky
+200 ml repkového oleja | olej | olej | 200 | ml | Fašírky
+## Zemiaky
+1 000 g prílohových zemiakov | zemiaky | zemiaky | 1 | ks | Zemiaky
+olivový olej | olivový olej | olivovy_olej | 0 |  | Zemiaky
+soľ | soľ | sol | 0 |  | Zemiaky
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Zemiaky
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Zemiaky
+hrsť čerstvého rozmarínu | rozmarín | rozmarin | 0 |  | Zemiaky
+## Dip
+100 g majonézy | majonéza | majoneza | 100 | g | Dip
+hrsť kapary malé | kapary | kapary | 0 |  | Dip
+hrsť čerstvej pažítky | pažítka | pazitka | 0 |  | Dip
+čili | štipľavá paprička | chilli_paprika | 0 |  | Dip
+soľ | soľ | sol | 0 |  | Dip
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Dip
+šťava z ½ citróna | citrón | citron | 0 |  | Dip
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Dip
+## Ešte budeme potrebovať
+zelené časti lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 0 |  | Ešte budeme potrebovať
+[postup]
+Do misky pridáme mäso, vajce, soľ, korenie, strúhanku, nadrobno nasekanú bielu časť lahôdkovej cibuľky, cesnak, nadrobno nasekaný rozmarín a poriadne premiešame. Na tanier nasypeme strúhanku, vytvarujeme fašírky, položíme na strúhanku, do stredu každej fašírky pridáme kúsok bryndze, fašírku uzatvoríme, v prípade potreby ešte obalíme v strúhanke a následne vypražíme v oleji na panvici dozlatista.  Do druhej panvice prilejeme olivový olej, prihodíme na kolieska nakrájane a v šupke uvarené zemiaky, osolíme, okoreníme a opečieme. Pred koncom pridáme cesnak nakrájaný na plátky, jemne preseknutý čerstvý rozmarín a dopečieme. Medzitým pripravíme dip. Do misky pridáme majonézu, nasekané kapary, hrsť nasekanej pažítky, čili, soľ, korenie, citrónovú šťavu a nastrúhaný cesnak. Všetko spolu premiešame.
+### Servírovanie
+Na tanier naberieme zemiaky, fašírky, dip a dozdobíme nakrájanou zelenou časťou lahôdkovej cibuľky.
+
+=== grilovane_kuracie_prsia_s_chrumkavou_posypko
+nazov: Grilované kuracie prsia s chrumkavou posýpkou
+pod: kuracie
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/grilovane-kuracie-prsia-s-chrumkavou-posypkou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+600 g kuracích pŕs | kuracie prsia | kuracie_prsia | 600 | g
+600 g zemiakov | zemiaky | zemiaky | 600 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 vetvičky čerstvého rozmarínu | rozmarín | rozmarin | 2 | ks
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 ciabatty | ciabatta | ciabatta | 2 | ks
+4 sušené paradajky v oleji | sušené paradajky | susene_paradajky | 4 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+60 g bryndze | bryndza | bryndza | 60 | g
+čerstvá rukola | rukola | rukola | 0 | 
+šťava z 1/2 citróna | citrón | citron | 1 | ks
+[postup]
+Zemiaky umyjeme a nakrájame na tenké plátky (šúpať ich nemusíme). Preložíme ich do misy, polejeme väčším množstvom olivového oleja a ochutíme morskou soľou a čerstvo namletým čiernym korením. Pridáme natrhaný rozmarín. Čepeľou noža rozpučíme 7 strúčikov cesnaku aj so šupkou a pridáme k zemiakom. Dôkladne premiešame. Preložíme do menšieho pekáča a dáme piecť do rúry vyhriatej na 200 °C do zlatohneda asi na 20 minút.
+### Chrumkavá posýpka
+Z ciabatty odkrojíme kôrku. Striedku nakrájame na malé kocky, ktoré opečieme dozlatista na panvici na troche olivového oleja, do ktorého sme pridali 1 prelisovaný strúčik cesnaku. Sušené paradajky nakrájame nahrubo a pridáme k posýpke. Trochu petržlenovej vňate a tymianu nasekáme nahrubo a zmiešame s opečenou ciabattou a sušenými paradajkami.
+### Kuracie prsia
+Kuracie prsia narežeme tak, aby nám vznikli veľké steaky. Ochutíme ich soľou a mletým čiernym korením. Opečieme ich na rozohriatej grilovacej panvici na olivovom oleji do zlatohneda (asi 5 minút z každej strany). Ešte na panvici pridáme na každý plátok mäsa trochu posýpky a na ňu položíme väčšie kusy bryndze. Potom steaky preložíme do zapekacej misy a dáme zapiecť do rúry pod gril alebo horný ohrev na 5 minút, aby sa bryndza trochu rozpustila a celú posýpku spojila.
+### SERVÍROVANIE
+Na tanier položíme upečené zemiaky a grilované kuracie prsia s posýpkou. Ozdobíme rukolou, ktorú ochutíme olivovým olejom, morskou soľou, mletým čiernym korením a niekoľkými kvapkami citrónovej šťavy.
+
+=== kuracie_prsia_so_schwarzwaldskou_sunkou_a_hr
+nazov: Kuracie prsia so Schwarzwaldskou šunkou a hrachovou kašou
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-prsia-so-schwarzwaldskou-sunkou-a-hrachovou-kasou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+4 kuracie prsné rezne | kuracie prsia | kuracie_prsia | 4 | ks
+slnečnicový olej | olej | olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+100 g koreňovej zeleniny (mrkva, petržlen, zeler) | mrkva | mrkva | 100 | g
+4 vetvičky rozmarínu | rozmarín | rozmarin | 4 | ks
+100 g žltého hrachu (namočíme asi na 1 hodinu do vody) | lúpaný hrach | hrach_suchy | 100 | g
+asi 500 ml kuracieho vývaru | kurací vývar | vyvar | 500 | ml
+soľ | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+kôra z 1/2 citróna | citrónová kôra | citron_kora | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+8 lístkov bazalky | bazalka | bazalka | 8 | ks
+8 plátkov Schwarzwaldskej šunky | šunka | sunka | 8 | ks
+1 menšia cuketa | cuketa | cuketa | 1 | ks
+[postup]
+V hrnci rozpálime 2 lyžice slnečnicového oleja a orestujeme najemno nakrájanú cibuľu a na plátky nakrájaný cesnak. Pridáme na kocky nakrájanú koreňovú zeleninu a restujeme asi 5 minút. Potom pridáme 1 vetvičku rozmarínu, namočený žltý hrach a podlejeme pripraveným kuracím vývarom. Okoreníme, osolíme a varíme 20 – 25 minút domäkka. Podľa potreby podlievame kuracím vývarom. Uvarenú zmes dáme do mixéra. Pridáme nastrúhanú citrónovú kôru, 2 lyžice olivového oleja, dochutíme soľou, mletým čiernym korením a rozmixujeme. Podľa potreby dolejeme trochu kuracieho vývaru a naposledy rozmixujeme dohladka.
+### Kuracie prsia
+Umyté a osušené kuracie prsia okoreníme a osolíme z oboch strán. Na každý plátok mäsa položíme 2 lístky bazalky, zabalíme ho do 2 plátkov Schwarzwaldskej šunky a spojíme špajľou. Takto pripravené kuracie prsia sprudka opečieme z oboch strán na panvici na rozpálenom slnečnicovom oleji. Opekáme spolu s 3 vetvičkami čerstvého rozmarínu. Potom vložíme opečené závitky do pekáča a dáme do predhriatej rúry piecť pri 160 °C na 8 – 10 minút.
+### Restovaná cuketa
+Z cukety odkrojíme oba konce a nakrájame ju na hrubšie kolieska. Okorenené a osolené kolieska opečieme z oboch strán na panvici na olivovom oleji.
+### Servírovanie
+Na tanier dáme najskôr hrachovú kašu, potom plátky opečenej cukety a rozkrojený závitok mäsa, z ktorého vytiahneme špajľu. Celé pokvapkáme olivovým olejom.
+
+=== pecene_vykostene_kurca_so_zemlovou_plnkou
+nazov: Pečené vykostené kurča so žemľovou plnkou
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 45 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-vykostene-kurca-so-zemlovou-plnkou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1 celé kurča | kurča | kurca | 1 | ks
+1/2 cibule | cibuľa | cibula | 0.5 | ks
+2 lyžice masla | maslo | maslo | 2 | lyzica
+100 g moravského údeného (plátky) | údené mäso | udene | 100 | g
+150 ml polotučného mlieka | mlieko polotučné | mlieko | 150 | ml
+2 kusy pečiva (môže byť aj staršie) | pečivo | chlieb | 2 | ks
+2 vajcia | vajcia | vajce | 2 | ks
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+soľ | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+2 vetvičky čerstvého tymianu | tymian | tymian | 2 | ks
+100 ml vody | voda | voda | 100 | ml
+300 g koreňovej zeleniny (mrkva, petržlen, zeler) | mrkva | mrkva | 300 | g
+[postup]
+Na rozohriatej panvici krátko orestujeme cibuľu na 1 lyžici masla. Potom pridáme na kocky nakrájané moravské údené. Orestovanú zmes zalejeme mliekom a necháme krátko povariť. Vo väčšej mise zmiešame na kocky nakrájané pečivo, vajcia a nasekanú petržlenovú vňať. Osolíme, okoreníme a pridáme orestované moravské údené s cibuľou. Všetko premiešame a necháme odstáť 10 – 15 minút.
+### Plnené kurča
+Kurča umyjeme a začneme vykosťovať tak, aby sme neporušili kožu. Najprv odrežeme krídla. Potom kurča otočíme a narežeme na chrbte od kostrče po krk. Ostrým nožom odrezávame mäso od kostí smerom k prsiam až k hrudnej kosti. Celá kostra sa potom pekne oddelí a môžeme ju ľahko vybrať. Odrežeme nadbytočnú kožu a vykostíme aj horné stehná. Necháme len spodné stehenné kosti. Kurča zvnútra osolíme, okoreníme a naplníme plnkou. Mäso zabalíme a otočíme. Získame tvar kurčaťa, aký sme mali pred vykostením. Aby sa nerozpadlo, obalíme ho prúžkom alobalu a dáme opatrne do pekáča. Na kurča položíme zvyšok masla a pridáme na kúsky nakrájanú koreňovú zeleninu. Nakoniec posypeme čerstvým tymianom, osolíme a podlejeme vodou. Kurča pečieme v predhriatej rúre 10 minút pri 190 °C a potom 1 hodinu pri 160 °C.
+### Servírovanie
+Upečené kurča naporciujeme. Podávame so zeleninou a výpekom.
+
+=== grilovane_kuracie_prsia_v_jogurtovej_marinad
+nazov: Grilované kuracie prsia v jogurtovej marináde
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/grilovane-kuracie-prsia-v-jogurtovej-marinade | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+500 g kuracích rezňov | kuracie rezne | kuracie_prsia | 500 | g
+200 ml bieleho jogurtu | biely jogurt | jogurt_biely | 200 | ml
+soľ z mlynčeka | soľ | sol | 0 | 
+čierne korenie z mlynčeka | mleté čierne korenie | korenie | 0 | 
+1 lyžička karí korenia | karí korenie | kari_korenie | 1 | lyzicka
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+2 strúčiky nadrobno nasekaného cesnaku | cesnak | cesnak | 2 | ks
+čerstvý tymian | tymian | tymian | 0 | 
+2 lyžice šťavy z citróna | citrón | citron | 2 | lyzica
+[postup]
+Kuracie rezne umyjeme, osušíme a pozdĺžne prekrojíme na polovice (čiže vzniknú 2 plátky z jedného rezňa).
+Marinádu pripravíme zmiešaním všetkých ostatných surovín. Mäso v nej marinujeme minimálne 2 – 3 hodiny, najlepšie však celú noc.
+Pred grilovaním necháme mäso odkvapkať od prebytočnej marinády a na grile opečieme na oboch stranách dozlatista.

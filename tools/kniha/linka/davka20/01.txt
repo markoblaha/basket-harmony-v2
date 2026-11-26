@@ -1,0 +1,210 @@
+=== pomaly_pecene_kura
+nazov: Bezchybné, pomaly pečené kura
+pod: kuracie
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bezchybne-pomalu-pecene-kure | Apetit | Redakcia Apetit (Apetit 2007/11) | 4.3 | 141
+jazyk: cs
+[suroviny]
+maslo na potretie | maslo | maslo | 0 |
+1 kura cca 1,6 kg | kura | kurca | 1 | ks
+1 kg väčších zemiakov, prípadne nakrájaných na rovnaké kúsky | zemiaky | zemiaky | 1000 | g
+2 hlavy cesnaku, celé, priečne prekrojené | cesnak | cesnak | 2 | ks
+100 ml bieleho vína | biele víno | vino_biele | 100 | ml
+100 ml kuracieho vývaru | kurací vývar | vyvar | 100 | ml
+2 vetvičky čerstvého rozmarínu | rozmarín | rozmarin | 2 | ks
+6 bobkových listov | bobkové listy | bobkovy_list | 6 | ks
+1 citrón na mesiačiky | citrón | citron | 1 | ks
+soľ na dochutenie | soľ | sol | 0 |
+čerstvo mleté korenie, na dochutenie | mleté čierne korenie | korenie | 0 |
+[postup]
+Rúru predhrejte na 160 °C, teplovzdušnú na 140 °C. Veľký pekáč aj kura dobre potrite maslom.
+Kura vložte do pekáča a okolo rozložte zemiaky. Všetko osoľte a okoreňte.
+Vložte cesnak, pokvapkajte vínom aj vývarom, prikryte alobalom a vložte do rúry.
+Pečte asi hodinu, potom zložte alobal a pekáčom zatraste. Pridajte koreniny aj mesiačiky citróna a odkryté pečte ešte 50 minút.
+Teplotu zvýšte na 220/200 °C a pečte ešte pol hodiny.
+Potom vyberte kura, voľne ho prikryte alobalom a nechajte pred porciovaním odpočívať aspoň 10 minút. Zemiaky udržujte v teple.
+Kura podávajte so zemiakmi a vypečenou šťavou.
+
+=== kura_na_tymiane_so_stuchanymi_zemiakmi
+nazov: Kura na tymiane so stlačenými zemiakmi
+pod: kuracie
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 90 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kure-na-tymianu-se-stouchanymi-bramborami | Apetit | Zdeněk Pohlreich (Apetit 2009/11) | 4.5 | 84
+jazyk: cs
+[suroviny]
+1 kura cca 1,4 kg | kura | kurca | 1 | ks
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+3 vetvičky tymianu | tymian | tymian | 3 | ks
+citrónová šťava z 1/2 citróna | citrónová šťava | citron | 0.5 | ks
+50 g kvetového medu | med | med | 50 | g
+60 g masla + na zjemnenie výpeku | maslo | maslo | 60 | g
+polníček na podávanie | polníček | polnicek | 0 |
+## Na stlačené zemiaky
+700 g olúpaných zemiakov | zemiaky | zemiaky | 700 | g
+1 malá cibuľa | cibuľa | cibula | 1 | ks
+60 g masla | maslo | maslo | 60 | g
+1 zväzok pažítky | pažítka | pazitka | 1 | ks
+soľ | soľ | sol | 0 |
+korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+### Osoľte
+Kúpte chladené kura, ideálne v biokvalite, s hmotnosťou zhruba 1,4 kg. Dôkladne ho umyte pod tečúcou vodou, osušte papierovými utierkami a potom zvonka aj zvnútra poriadne osoľte, najlepšie morskou soľou z mlynčeka. Okoreňte čerstvo mletým korením.
+### Zviažte
+Kura zviažte, aby sa mäso nevysušovalo. Pridajte maslo, trochu dajte do brušnej dutiny, časť na kožu. Potom kura položte do pekáča – pŕskami nadol a najlepšie na mriežku, podlejte vodou a vložte do rúry vyhriatej na 190 °C.
+### Prelievajte
+Kura pravidelne prelievajte šťavou, dobre to ide napríklad s malou naberačkou; výpek už neriedte vodou. Zhruba po pol hodine kura obráťte, pridajte otrhané lístky tymianu, šťavu z citróna a pečte ďalších 30 minút dozlatista.
+### Pridajte med
+Päť minút pred koncom pečenia vmiešajte do výpeku med a teplotu v rúre zvýšte na 200–220 °C – med pri potieraní krásne skaramelizuje. Hotové kura naporciujte. Vypečenú šťavu postavte na mierny plameň a povarte ju, aby sa skoncentrovala, potom ju zjemnite maslom.
+### Osmažte
+[Na stlačené zemiaky] Počas pečenia kuraťa pripravte prílohu. Zemiaky pokrájajte a dajte variť do osolenej vody. Cibuľu nasekajte najemno a osmažte na masle dozlatista; za občasného miešania ju môžete opekať aj desať minút. Keď sa zľahka pripečie, nevadí – stlačené zemiaky budú mať lepšiu chuť.
+### Roztlačte
+[Na stlačené zemiaky] Zemiaky sceďte, roztlačte, pridajte k nim cibuľku aj jemne pokrájanú pažítku a dôkladne premiešajte. Dochuťte soľou a korením. Podávajte horúce, s kúskom kuraťa a preliate šťavou z výpeku. Ozdobte čerstvými listami polníčka – ku kuraťu sa skvele hodí.
+
+=== kremove_kura_na_vine
+nazov: Krémové kura na víne
+pod: kuracie
+vytazok: 12 porcií | porcie: 12 | scale: free
+stranka: cas=< 50 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kremove-kure-na-vine | Apetit | Redakcia Apetit (Apetit 2009/2) | 4.2 | 67
+jazyk: cs
+[suroviny]
+16 vykostených kuracích stehien, dajú sa nahradiť 8 kuracími prsnými rezňami | kuracie stehná | kuracie_stehna | 16 | ks
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+3 polievkové lyžice slnečnicového oleja | slnečnicový olej | olej | 3 | lyzica
+5 polievkových lyžíc masla | maslo | maslo | 5 | lyzica
+1 veľká cibuľa, nadrobno | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku, rozdrvené | cesnak | cesnak | 2 | ks
+150 ml suchého bieleho vína | biele víno | vino_biele | 150 | ml
+4 bobkové listy, najlepšie čerstvé | bobkové listy | bobkovy_list | 4 | ks
+3 vetvičky tymianu – čerstvé lístky, dá sa nahradiť štipkou sušeného | tymian | tymian | 3 | ks
+3 polievkové lyžice hladkej pšeničnej múky | hladká múka | muka | 3 | lyzica
+700 ml kuracieho vývaru | kurací vývar | vyvar | 700 | ml
+100 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 100 | ml
+[postup]
+Kuracie mäso nakrájajte na rezančeky, osoľte, okoreňte a dobre premiešajte. V kastróli rozohrejte dve lyžice oleja s lyžicou masla, vložte kura a opekajte na strednom ohni dozlatista. Mäso vyberte dierovanou lyžicou a odložte do misy.
+Do kastróla, kde sa opekalo kura, dajte lyžicu oleja a lyžicu masla, vsypte cibuľu a tri až päť minút ju opekajte domäkka a dozlatista.
+Pridajte cesnak a miešajte ďalších tridsať sekúnd.
+Prilejte víno, vhoďte bylinky a bez pokrievky varte päť až desať minút, kým nezostane asi len lyžica šťavy. Potom celý obsah hrnca presuňte do misy ku kuraťu.
+V kastróli rozpustite zvyšné maslo, poprášte múkou a miešajte a opekajte asi päť minút doružova.
+Prilejte vývar, dôkladne zamiešajte a priveďte do varu.
+Potom pridajte mäso so šťavou z misy, prikryte a pomaly varte päť minút. Prilejte smotanu, prípadne dosoľte a po vychladnutí zamrazte.
+TIP: Zmrazenie: Keď bude kura hotové a vychladne, rozdeľte ho do troch plastových vrecúšok. Uzavrite a zamrazte. Uchovať zamrazené ho možno asi 3 mesiace. Na rozmrazenie jedno vrecúško vyberte a nechajte povoliť pri izbovej teplote 8 hodín alebo v chladničke cez noc. Z každej dávky potom pripravíte kompletné jedlo pre 4 osoby.
+
+=== kuracie_madras
+nazov: Kuracie madrás
+pod: kuracie
+vytazok: 4-6 porcií | porcie: 4 | scale: free
+stranka: cas=< 75 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kureci-madras | Apetit | Redakcia Apetit (Apetit 2012/11) | 4.4 | 72
+jazyk: cs
+[suroviny]
+3 polievkové lyžice rastlinného oleja | olej | olej | 3 | lyzica
+2 cibule, olúpané, nakrájané nadrobno | cibuľa | cibula | 2 | ks
+1 chilli paprička až 4 ks, nakrájané, podľa chuti zbavené semien | chilli paprička | chilli_paprika | 1 | ks
+2 strúčiky cesnaku nadrobno | cesnak | cesnak | 2 | ks
+2 cm čerstvého zázvoru, olúpaného, nastrúhaného | zázvor | zazvor | 2 | ks
+1 čajová lyžička mletej kurkumy | kurkuma | kurkuma | 1 | lyzicka
+2 čajové lyžičky mletej rímskej rasce | rímska rasca | rimska_rasca | 2 | lyzicka
+1 čajová lyžička koriandra – čerstvo mleté semená | koriander | koriander | 1 | lyzicka
+6 listov kari korenia, čerstvých alebo mrazených | kari listy | kari_listy | 6 | ks
+1 čajová lyžička sušeného chilli podľa chuti | sušené chilli | chilli | 1 | lyzicka
+1 celé kura, naporciované na stehná, prsia a paličky | kura | kurca | 1 | ks
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+400 g nakrájaných paradajok | paradajky | paradajky | 400 | g
+1 čajová lyžička garam masala | garam masala | kari_korenie | 1 | lyzicka
+čerstvý koriander na ozdobu | koriander | koriander | 0 |
+citrónová šťava z 0,5 citróna, dá sa nahradiť limetkovou | citrónová šťava | citron | 0.5 | ks
+[postup]
+Na panvici rozohrejte olej, pridajte cibuľu a nechajte ju zmäknúť; trvá to asi 5 minút. Prihoďte chilli papričky, cesnak a zázvor a nechajte 2–3 minúty opekať. Prisypte kurkumu, rascu, koriander, listy kari, chilli korenie a nechajte ešte asi minútu opekať.
+Kura osoľte, okoreňte, pridajte na panvicu a opečte ho. Prilejte 300 ml vody, pridajte paradajky a všetko priveďte do varu. Stlmte plameň a nechajte madrás pol hodiny prebublávať (ak sa bude voda odparovať príliš rýchlo, dolejte ju). Nakoniec prisypte korenie garam masala a nechajte odkryté ešte 10 minút variť.
+Na záver dochuťte citrusovou šťavou a podávajte ozdobené čerstvým koriandrom.
+TIP: Množstvo chilli papričiek a korenia si môžete upraviť podľa vlastných preferencií.
+TIP: Pálivé madrás: Toto kari sa volá podľa regiónu v juhovýchodnej Indii, kde vzniklo. Madrás je názov pre prášok kari aj jedlo – korenené kari, ktoré môžete robiť s kuraťom, bravčovým alebo jahňacím mäsom, a napriek indickým zvykom môžete stretnúť aj variantu s mletým hovädzím. Typické madrás má červenú farbu po papričkách a kurkume a sladkokyslú chuť danú paradajkami, citrónom, limetkou alebo octom.
+
+=== zelene_kuracie_kari
+nazov: Zelené kuracie kari
+pod: kuracie
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zelene-kureci-kari | Apetit | Redakcia Apetit podľa Nigelly Lawson (Apetit 2013/6) | 4.2 | 84
+jazyk: cs
+[suroviny]
+2 polievkové lyžice slnečnicového alebo olivového oleja | slnečnicový olej | olej | 2 | lyzica
+2 jarné cibuľky na kolieska | jarná cibuľka | cibulka_jarna | 2 | ks
+4 polievkové lyžice zelenej thajskej kari pasty | zelená kari pasta | kari_pasta | 4 | lyzica
+300 g kuracích stehien – spodné stehenné rezne, na rezančeky | kuracie stehná | kuracie_stehna | 300 | g
+400 g kokosového mlieka, 1 konzerva | kokosové mlieko | kokosove_mlieko | 400 | g
+250 ml kuracieho vývaru až 500 ml, horúceho | kurací vývar | vyvar | 250 | ml
+1 polievková lyžica thajskej rybacej omáčky | rybia omáčka | rybia_omacka | 1 | lyzica
+180 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 180 | g
+200 g klíčkov mungo | klíčky mungo | klicky_mungo | 200 | g
+150 g zelenej fazuľky, očistenej a zbavenej stredového vlákna | zelená fazuľka | fazulka | 150 | g
+3 polievkové lyžice nasekaného čerstvého koriandra | koriander | koriander | 3 | lyzica
+varená ryža alebo rezance na podávanie | varená ryža | ryza_varena | 0 |
+limetka na dochutenie | limetka | limetka | 0 |
+[postup]
+Na veľkej panvici alebo vo woku (mali by ste k nemu mať pokrievku) rozohrejte olej a za stáleho miešania na ňom opečte jarnú cibuľku a kari pastu.
+Pridajte kuracie mäso a za stáleho miešania opekajte 2 minúty. Prilejte kokosové mlieko, horúci vývar (množstvo upravte podľa toho, aké husté kari máte radi) a rybaciu omáčku.
+Pod pokrievkou duste 10 minút, potom primiešajte hrášok, fazuľku a klíčky mungo a ešte 3–5 minút prehrievajte, podľa potreby prilejte vodu či ďalší vývar. Pred podávaním posypte koriandrom, prípadne okyslite limetkou. Podávajte s ryžou alebo s rezancami.
+
+=== kuracie_prsia_plnene_spenatom_a_fetou
+nazov: Kuracie prsia plnené špenátom a fetou
+pod: kuracie
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kureci-prsa-plnena-spenatem-fetou | Apetit | Redakcia Apetit (Apetit 2009/11) | 4.0 | 56
+jazyk: cs
+[suroviny]
+4 kuracie prsia, najlepšie s kožou | kuracie prsia | kuracie_prsia | 4 | ks
+85 g mrazeného listového špenátu | špenát | spenat | 85 | g
+85 g syra feta, rozdrobeného | feta | feta | 85 | g
+2 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+2 polievkové lyžice píniových orieškov | píniové oriešky | piniove_oriesky | 2 | lyzica
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+Uvoľnite prstom kožu na prsiach z jednej strany. Ak zoženiete len rezne bez kože, prerežte ostrým nožom zo strany do mäsa kapsu. Nechajte špenát povoliť a vytlačte z neho čo najviac vody.
+Špenát premiešajte so syrom feta a štipkou korenia. Zmesou naplňte pripravené kapsy v kuracom mäse a mäso zvonka osoľte a okoreňte.
+Na panvici rozohrejte olej a položte do nej prsia kožou nadol. Opekajte dozlatista, potom obráťte, pridajte píniové oriešky a opekajte aj z druhej strany. Pridajte 6 lyžíc vody, prikryte a poduste 15–20 minút domäkka.
+
+=== kuracie_rezne_v_jogurtovej_marinade
+nazov: Kuracie rezne v jogurtovej marináde
+pod: kuracie
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kureci-rizky-v-jogurtove-marinade | Apetit | Redakcia Apetit (Apetit 2010/6) | 4.2 | 56
+jazyk: cs
+[suroviny]
+4 kuracie prsné rezne | kuracie prsia | kuracie_prsia | 4 | ks
+150 g bieleho jogurtu | biely jogurt | jogurt_biely | 150 | g
+1 čajová lyžička sušeného mletého chilli | sušené chilli | chilli | 1 | lyzicka
+1 polievková lyžica mletej rímskej rasce | rímska rasca | rimska_rasca | 1 | lyzica
+1 polievková lyžica čerstvého mletého koriandra | koriander | koriander | 1 | lyzica
+2 čajové lyžičky mletej kurkumy | kurkuma | kurkuma | 2 | lyzicka
+soľ | soľ | sol | 0 |
+[postup]
+Mäso rozklepte medzi dvoma mikroténovými vreckami tak, aby mal rezeň všade približne rovnakú hrúbku (asi 1 cm). Premiešajte jogurt s chilli, rímskou rascou, koriandrom a kurkumou. Rezne osoľte a naložte aspoň na pol hodiny do jogurtovej marinády.
+Grilujte asi 8 minút z každej strany, kým nebude mäso úplne prepečené.
+
+=== kuraci_rezen_v_sezame
+nazov: Kurací rezeň v sezame
+pod: kuracie
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kureci-rizek-v-sezamu | Apetit | Redakcia Apetit (Apetit 2008/8) | 3.9 | 24
+jazyk: cs
+[suroviny]
+2 kuracie prsia | kuracie prsia | kuracie_prsia | 2 | ks
+soľ | soľ | sol | 0 |
+sezamové semienka | sezam | sezam | 0 |
+rastlinný olej | olej | olej | 0 |
+horčicový dresing | horčica | horcica | 0 |
+zelená fazuľka | zelená fazuľka | fazulka | 0 |
+limetka | limetka | limetka | 0 |
+[postup]
+Kuracie prsia umyte, osušte, zľahka naklepte, osoľte z oboch strán a obaľte v sezamových semienkach a potom osmažte ako klasický rezeň na rastlinnom oleji. Podávajte s horčicovým dresingom, blanšírovanou zelenou fazuľkou a mesiačikmi limetiek.

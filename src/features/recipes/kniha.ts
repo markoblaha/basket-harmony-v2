@@ -69,7 +69,7 @@ export function bookPhotos(r: Pick<Recipe, "id" | "book">) {
 /* Ako sa surovina volá v texte postupu (začiatky slov, slovenské tvary). Používa ho kontrolný program
  * (kniha.test.ts: suroviny ↔ postup) aj varenie (suroviny pri kroku). Nová surovina v knihe = nový riadok. */
 export const SAID: Record<string, string> = {
-  pliecko: "mäs", bocik: "bôčik|mäs", kurca: "kurč|mäs", kuracie_stehna: "steh|mäs|kurať|kurac", kuracie_prsia: "prs|mäs|kurať|kurac", mlete: "mäs", mast: "masť|mast[ií]", cibula: "cibu", cesnak: "cesn", rasca: "rasc",
+  pliecko: "mäs", bocik: "bôčik|mäs", kurca: "kurč|mäs", kuracie_stehna: "steh|mäs|kurať|kurac", kuracie_prsia: "pr[sŕ]s(?!t)|mäs|kurať|kurac", mlete: "mäs", mast: "masť|mast[ií]", cibula: "cibu", cesnak: "cesn", rasca: "rasc",
   paprika_mleta: "papri", paprika_udena: "papri", sol: "soľ|osoľ|osol|soli", korenie: "koren|koreň|okoren|okoreň", gulas_korenie: "koren", tekute_korenie: "tekut\\S* koren",
   vyvar: "vývar", kapusta: "kapust", smotana_sladka: "smotan", smotana: "smotan", kysla_smotana: "smotan", muka: "múk", muka_polohruba: "múk", muka_hruba: "múk",
   knedla: "knedľ", olej: "olej", voda: "vod(?!n|orov)", vajce: "vajc|vajce|vajíč|žĺt|bielk", zltok: "žĺt", maslo: "masl(?!ov)", zemiaky: "zemiak", sampinony: "hub", kopor: "kôpor", ocot: "oct",
@@ -114,6 +114,8 @@ function nounPattern(ing: Ingredient): string | null {
   const ws = words(ing);
   const noun = ws.find((w) => !ADJ.test(w)) ?? ws[ws.length - 1];
   // „pečivo“ → „peči“ by zachytilo aj „pečieme“, „pečie“ (sloveso) – ponechá sa „pečiv“.
+  // „prsia“ → „prs“ by zachytilo aj „prstom“; „pŕs“ (2. pád) sa hľadá tiež.
+  if (noun === "prsia" || noun === "prsné") return "pr[sŕ]s(?!t)";
   return noun ? esc(noun === "pečivo" ? "pečiv" : stem(noun)) : null;
 }
 

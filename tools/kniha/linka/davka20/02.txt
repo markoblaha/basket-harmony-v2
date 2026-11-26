@@ -1,0 +1,171 @@
+=== slepica_na_paprike_s_nokmi
+nazov: Sliepka na paprike s nokmi
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/slepice-na-paprice-s-noky | Apetit | Jitka Ríkosníková (Apetit 2006/3) | 4.4 | 52
+jazyk: cs
+[suroviny]
+1 kura cca 1,5 kg | kura | kurca | 1 | ks
+1 malá mrkva | mrkva | mrkva | 1 | ks
+kúsok zeleru | zeler | zeler | 0 |
+kúsok petržlenu | petržlen | petrzlen | 0 |
+4 guľôčky korenia | celé čierne korenie | korenie_cele | 4 | ks
+4 guľôčky nového korenia | nové korenie | nove_korenie | 4 | ks
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+1 cibuľa nadrobno | cibuľa | cibula | 1 | ks
+50 g masla | maslo | maslo | 50 | g
+2 polievkové lyžice mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzica
+1 polievková lyžica hladkej pšeničnej múky | hladká múka | muka | 1 | lyzica
+250 ml vývaru zo sliepky | slepačí vývar | vyvar | 250 | ml
+250 ml smotany na varenie | smotana na varenie | smotana | 250 | ml
+soľ | soľ | sol | 0 |
+mleté biele korenie | mleté biele korenie | korenie | 0 |
+štipka cukru, dá sa vynechať | cukor | cukor | 1 | stipka
+[postup]
+Očistenú sliepku vložte do väčšieho hrnca a zalejte studenou vodou tak, aby bola celá ponorená. Pridajte očistenú a pokrájanú koreňovú zeleninu, guľôčky korenia a bobkový list.
+Osoľte a priveďte do varu. Potom plameň znížte a mierne varte zhruba hodinu a pol, kým nie je mäso mäkké a ľahko sa oddeľuje od kostí. Vpichom ihly do hrubej časti stehna sa presvedčte, že už nevyteká ružovkastá šťava.
+Nechajte sliepku vo vývare vychladnúť. Potom ju vyberte, stiahnite kožu a oddeľte mäso od kostí. Mäso nakrájajte na úhľadné kúsky.
+V kastróli na masle osmažte cibuľu, dôkladne premiešajte. Päť minút smažte na strednom plameni, potom prisypte mäso, zasypte paprikou a znova premiešajte.
+Podlejte vývarom, mierne osoľte, prikryte pokrievkou a zhruba desať minút poduste, aby cibuľa pekne zmäkla.
+Dierovanou naberačkou vyberte mäso, zvýšte plameň a šťavu nechajte trochu vysmažiť.
+Poprášte múkou, osmažte ju, zalejte dvoma lyžicami studenej vody a rozmiešajte na hladkú zápražku.
+Prilejte smotanu, premiešajte, vráťte mäso, krátko povarte, aby bola omáčka jemná a hladká. Potom ju už len ochutnajte a prípadne dotiahnite chuť.
+
+=== pomaly_pecena_kacica
+nazov: Pomaly pečená kačica
+pod: kacica_hus
+vytazok: 2-4 porcie | porcie: 2 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pomalu-pecena-kachna | Apetit | Redakcia Apetit (Apetit 2008/10) | 4.5 | 424
+jazyk: cs
+[suroviny]
+1 kačica s hmotnosťou cca 2 kg | kačica | kacica | 1 | ks
+5 čajových lyžičiek soli | soľ | sol | 5 | lyzicka
+3 čajové lyžičky rasce | rasca | rasca | 3 | lyzicka
+150 ml medu | med | med | 150 | ml
+[postup]
+Kačicu umyte a osušte. Potom odrežte prebytočný tuk pri biskupe a pri krku a kačicu dôkladne zvnútra aj zvonka osoľte, snažte sa soľ roztrieť do všetkých záhybov.
+Kačicu posypte rascou, vložte do pekáča, mierne podlejte vodou, prikryte a pečte 7 hodín pri 90 °C.
+Po 7 hodinách bude kačica vyzerať, akoby ste ju len zľahka povarili, koža bude mať žltú farbu a mäso ešte nebude úplne mäkké (vidličkou nepopichujte).
+Zvýšte teplotu na 120 °C a pečte zvyšných 6 hodín. Stále pečte prikryté, nepodlievajte, tuk neodoberajte.
+Hodinu pred koncom celého pomalého pečenia pekáč odkryte, do malého hrnčeka si prelejte med a pomocou mäkkého štetca kačicu potrite; k medu môžete pridať aj výpek. Koža krásne zozlatne a bude chrumkavá. Podľa uváženia môžete zvýšiť teplotu rúry alebo dať kačicu pod gril.
+Kačicu naporciujte tak, ako ste zvyknutí. Podávajte s knedľou a kapustou.
+TIP: Tip Apetitu: Snažte sa kačicu naporciovať tak, aby každý zo stravníkov dostal aj kúsok pŕs, tie sú po niekoľkohodinovej úprave obzvlášť fenomenálne! Mäso je lahodné, krásne ružové, chrumkavé, a pritom vláčne.
+
+=== pecena_martinska_hus
+nazov: Pečená martinská hus
+pod: kacica_hus
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pecena-martinska-husa | Apetit | Redakcia Apetit (Apetit 2005/11) | 4.3 | 124
+jazyk: cs
+[suroviny]
+1 hus – najlepšie do hmotnosti 4 kg | hus | hus | 1 | ks
+soľ | soľ | sol | 0 |
+rasca | rasca | rasca | 0 |
+voda – horúca, na podlievanie | voda | voda | 0 |
+2 jablká | jablká | jablko | 2 | ks
+2 hrušky (nemusia byť) | hrušky | hrusky | 2 | ks
+2 slivky (nemusia byť) | slivky | slivky | 2 | ks
+1 vetvička levandule | levanduľa | jedle_kvety | 1 | ks
+[postup]
+Hus očistite, prípadne odstráňte zvyšky peria a dôkladne ju osušte. Zo všetkých strán aj vnútri ju osoľte a posypte rascou. Ideálne ju takto pripravte deň vopred a nechajte cez noc odležať v chladničke. Pred pečením ju nechajte približne 30–60 minút pri izbovej teplote.
+Rúru predhrejte na 200 °C, teplovzdušnú na 180 °C.
+Hus vložte do pekáča pŕskami nadol a podlejte horúcou vodou tak, aby siahala približne do štvrtiny výšky pekáča. Väčšiu alebo staršiu hus prikryte.
+Jablká zbavte jadrovníkov a nakrájajte na väčšie kusy. Časť vložte do brušnej dutiny husi a zvyšok rozložte okolo nej. Pridajte aj vetvičku levandule.
+Hus vložte do rúry. Hneď ako začne púšťať tuk, opatrne popichajte kožu na najtučnejších miestach, najmä medzi stehnami a trupom a medzi krídlami a trupom. Popichajte len kožu, nie mäso, aby vytekala masť, nie mäsová šťava.
+Aby sa masť neprepaľovala, postupne ju odoberajte naberačkou do čistej, najlepšie porcelánovej nádoby. Začnite, až keď je masť dobre vyškvarená a číra; dovtedy hus znova nepodlievajte.
+TIP: Ľahšie je vybrať pekáč z rúry, počkať, kým masť prestane vrieť, a odobrať ju. Potom hus podlejte horúcou vodou a vráťte do rúry. Počas pečenia ju občas prelievajte vyškvarenou masťou.
+Keď je hus na chrbte zlatá, otočte ju a pokračujte v pečení a zbieraní masti, kým nebude upečená dozlatista; trvá to asi 1–1,5 hodiny.
+Mäkkú hus potom vyberte na misu a prikryte alobalom. Z pekáča zoberte zvyšnú masť a prilejte horúcu vodu, aby bolo dosť šťavy.
+Usadeniny zo dna a stien zoškrabte do šťavy a nechajte chvíľu povariť. Týmto postupom získate klasickú hus, ku ktorej neodmysliteľne patrí dusená kapusta a knedle. Ak sa vám zapáčila verzia s ovocím, na posledných 20 minút pečenia pridajte hrušky a slivky. Ako príloha je ideálna napríklad zemiaková knedľa.
+Hus naporciujte, vložte do pekáča a nechajte ju v otvorenej rúre ešte chvíľu odpočinúť. Pri podávaní prelejte každú porciu troškou šťavy; zvyšnú môžete podávať v omáčniku.
+
+=== konfitovane_kacacie_stehno_s_jablkovou_kapustou
+nazov: Konfitované kačacie stehno s jablkovou kapustou a perníkovými knedľami
+pod: kacica_hus
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=3
+zdroj: https://www.apetitonline.cz/recept/konfitovane-kachni-stehno-s-jablecnym-zelim-s-pernikovymi-knedliky | Apetit | Redakcia Apetit (Apetit 2011/10) | 4.3 | 53
+jazyk: cs
+[suroviny]
+4 kačacie stehná | kačacie stehná | kacica | 4 | ks
+1 kg masti (kačacej alebo bravčovej) | masť | mast | 1000 | g
+1 cibuľa (nakrájaná na štvrtiny) | cibuľa | cibula | 1 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 vetvička tymianu (čerstvého) | tymian | tymian | 1 | ks
+soľ | soľ | sol | 0 |
+500 ml kuracieho vývaru | kurací vývar | vyvar | 500 | ml
+1/2 polievkovej lyžice hladkej pšeničnej múky | hladká múka | muka | 0.5 | lyzica
+## Na kapustu
+biela kapusta (polovica menšej hlávky) | biela kapusta | kapusta_biela | 0.5 | ks
+soľ (podľa potreby) | soľ | sol | 0 |
+1 polievková lyžica kryštálového cukru | kryštálový cukor | cukor | 1 | lyzica
+1 čajová lyžička rasce | rasca | rasca | 1 | lyzicka
+200 g jablka (červeného, nakrájaného na rezančeky alebo plátky) | jablko | jablko | 200 | g
+citrónová šťava (na dochutenie) | citrónová šťava | citron | 0 |
+## Na knedle
+200 g žemlí (starších) | žemle | zemla | 200 | g
+200 g perníka (na strúhanie) | perník | pernik | 200 | g
+250 ml mlieka | mlieko | mlieko | 250 | ml
+40 g hrubej pšeničnej múky | hrubá múka | muka_hruba | 40 | g
+2 vajcia (žĺtky a bielky zvlášť) | vajcia | vajce | 2 | ks
+20 g masla | maslo | maslo | 20 | g
+[postup]
+V menšom pekáči rozpustite masť, vložte celé očistené a osolené kačacie stehná, pridajte cibuľu, strúčik zľahka roztlačeného cesnaku a tymian.
+Vložte do rúry predhriatej na 120 ºC asi na 4 hodiny; masť musí zľahka prebublávať. Keď je mäso mäkké (musí sa takmer rozpadávať), opatrne ho vyberte a masť preceďte.
+Precedenú cibuľu s cesnakom dajte do hrnca a postavte ju na oheň. Poprášte hladkou múkou, osmažte, zalejte vývarom, rozmiešajte a prevarte asi 30 minút.
+Potom vzniknutú šťavu preceďte cez jemné sitko a dochuťte soľou.
+[Na kapustu] Kapustu nakrájajte nadrobno, dajte do kastróla, osoľte, posypte cukrom a rascou. Mierne podlejte vodou a duste domäkka. Vmiešajte jablká, už len prehrejte a dochuťte citrónovou šťavou.
+[Na knedle] Na knedle rozkrájajte žemle a perník na kocky. Navlhčite ich mliekom rozšľahaným so žĺtkami, rozohriatym maslom a soľou a nechajte nasiaknuť; trvá to asi 20 minút.
+[Na knedle] Potom vmiešajte múku a sneh vyšľahaný z bielkov. Cesto naneste na navlhčený obrúsok a vytvarujte do šišky. Obrúsok zabaľte a na oboch koncoch zaviažte niťou – najprv tesne pri ceste, potom ešte o 1 cm ďalej.
+[Na knedle] Knedľu v obrúsku vložte do vriacej osolenej vody, potom stlmte oheň a varte pomaly 5 minút. Potom rozstrihnite nite bližšie pri ceste, knedľu obráťte a varte ešte 20 minút.
+Kačacie stehná podávajte s kapustou a knedľou, preliate šťavou.
+
+=== pecene_morcacie_stehno_na_rozmarine
+nazov: Pečené morčacie stehno na rozmaríne a cesnaku
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pecene-kruti-stehno-na-rozmarynu-cesneku | Apetit | Redakcia Apetit (Apetit 2006/3) | 4.5 | 208
+jazyk: cs
+[suroviny]
+2 morčacie stehná, cca 1 kg | morčacie stehná | morcacie_stehno | 1000 | g
+3 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+2 vetvičky rozmarínu | rozmarín | rozmarin | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+varená dlhozrnná ryža, na podávanie | varená ryža | ryza_varena | 0 |
+varená divoká ryža, na podávanie | divoká ryža | ryza_varena | 0 |
+[postup]
+Kožu na stehnách na niekoľkých miestach narežte a do zárezov vložte kúsky cesnaku. Aj ihličky rozmarínu môžete zapichnúť pod kožu, aby lepšie držali a pri pečení nevypadávali.
+Mäso potrite olejom, zľahka a rovnomerne osoľte a okoreňte a dajte do chladničky aspoň na 30 minút odležať.
+Rúru predhrejte na 200 °C, teplovzdušnú na 180 °C.
+Mäso vložte do pekáča, prikryte alobalom a vložte do rúry.
+Po 10 minútach znížte teplotu o 20 °C a pečte najmenej 45 minút. Čas pečenia závisí od hmotnosti mäsa. Stehná podlejte vodou, aby sa nepripaľovali.
+Po 45 minútach vpichnite do hrubej časti pri kosti grilovaciu ihlu alebo špajľu, aby ste zistili, či ešte vyteká ružová šťava. Ak áno, pokračujte v pečení.
+Na posledných 10 minút teplotu opäť o 20 °C zvýšte, zložte alobal a pečte odkryté.
+Hotové mäso nechajte asi 10 minút odpočívať, potom nakrájajte na porcie a podávajte. Skvelou prílohou je kombinácia dlhozrnnej a divokej ryže.
+
+=== morcacie_stehna_na_horcici
+nazov: Morčacie stehná na horčici
+pod: morka
+vytazok: 4–6 osôb | porcie: 4 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kruti-stehna-na-horcici | Apetit | Redakcia Apetit (Apetit 2014/8) | 3.9 | 50
+jazyk: cs
+[suroviny]
+1,5 polievkovej lyžice medu | med | med | 1.5 | lyzica
+3 polievkové lyžice dijonskej horčice | dijonská horčica | horcica | 3 | lyzica
+3 morčacie stehná – paličky | morčacie stehná | morcacie_stehno | 3 | ks
+soľ | soľ | sol | 0 |
+čerstvo drvené korenie | drvené čierne korenie | korenie | 0 |
+2 cibule nakrájané na plátky | cibuľa | cibula | 2 | ks
+3 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+2 hrste rukoly na podávanie | rukola | rukola | 2 | hrst
+[postup]
+Zmiešajte med a horčicu, potrite stehná, osoľte a okoreňte a položte do pekáča na nakrájanú cibuľu. Pokvapkajte olejom, pridajte bobkový list, prikryte a pečte pomaly pri nízkej teplote (120 °C) 3–4 hodiny domäkka. Počas pečenia priebežne prelievajte vypečenou šťavou.
+Na posledných 20 minút zvýšte teplotu na 200 °C, odkryte a dopečte dozlatista. Podávajte s rukolou, preliate výpekom.

@@ -1,0 +1,109 @@
+=== kohut_na_vine
+nazov: Kohút na víne
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=150 min; narocnost=2
+zdroj: https://www.recepty.cz/recept/kohout-na-vine-164942 | Recepty.cz | Redakce | 4.8 | 446
+jazyk: cs
+[suroviny]
+3 kg hydinového mäsa – kohút | kohút | kurca | 3000 | g
+700 ml kvalitného červeného vína | červené víno | vino_cervene | 700 | ml
+3 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 3 | lyzica
+soľ podľa chuti | soľ | sol | 0 |
+mleté korenie podľa chuti | mleté čierne korenie | korenie | 0 |
+150 g slaniny | slanina | slanina | 150 | g
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+0,50 lyžičky tymianu | tymian | tymian | 0.5 | lyzicka
+100 ml koňaku | koňak | brandy | 100 | ml
+150 g masla | maslo | maslo | 150 | g
+olivový olej | olivový olej | olivovy_olej | 0 |
+150 g šampiňónov, môžu byť aj konzervované | šampiňóny | sampinony | 150 | g
+50 ml kuracieho vývaru, aby bolo mäso takmer celé ponorené | kurací vývar | vyvar | 50 | ml
+2 strúčiky cesnaku, prelisované | cesnak | cesnak | 2 | ks
+čierne korenie – pár guľôčok + nové korenie | celé čierne korenie | korenie_cele | 0 |
+3 šalotky nakrájané nadrobno | šalotka | salotka | 3 | ks
+2 mrkvy nakrájané nahrubo | mrkva | mrkva | 2 | ks
+0,25 zeleru nakrájaného nahrubo | zeler | zeler | 0.25 | ks
+1 stonkový zeler | stonkový zeler | zeler_stopkovy | 1 | ks
+karotka na ozdobu | mrkva | mrkva | 0 |
+šampiňóny na ozdobu | šampiňóny | sampinony | 0 |
+bazalka na ozdobu | bazalka | bazalka | 0 |
+[postup]
+Pre lepšiu chuť si pripravte kohúta deň vopred nasledujúcim spôsobom. Mäso osoľte a okoreňte.
+V hrnci rozohrejte maslo a osmažte šalotku, cesnak a slaninu, po cca 2 minútach pridajte olej, cca 350 ml červeného vína, 2 lyžice pretlaku a tymian. Všetko slabo poduste a pridajte kohúta. Nechajte vychladnúť, prikryte fóliou a cez noc dajte do chladničky.
+Na druhý deň mäso vyberte a na masle po častiach opekajte, aby sa zatiahlo. Pridajte koňak a priveďte do varu, alkohol sa tak odparí.
+Zmiešajte so zmesou, v ktorej ste mäso mali naložené, a duste pár minút. Mrkvu a zeler si nakrájajte a osmažte na masle. Hneď ako zelenina získa farbu, pridajte 1 lyžicu pretlaku a premiešajte.
+Všetko spolu preložte do zapekacej misy, dolejte zvyšných 350 ml vína, podľa potreby dolejte vývarom, aby bolo mäso takmer ponorené. Pridajte nové korenie, čierne korenie a bobkový list. Prikryte, dajte do rúry a pečte pri 170° cca 2 hodiny. Mäso podľa potreby priebežne podlievajte.
+Na posledných pár minút pridajte pokrájané šampiňóny. Ozdobte zeleninou a bylinkami. Podávajte so zemiakmi či zemiakovou kašou.
+
+=== vyprazane_morcacie_rezne
+nazov: Vyprážané morčacie rezne
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://www.recepty.cz/recept/smazene-kruti-rizky-167365 | Recepty.cz | F.O.O.D. | 4.7 | 445
+jazyk: cs
+[suroviny]
+800 g morčacích pŕs vcelku | morčacie prsia | morcacie_prsia | 800 | g
+1 lyžica plnotučnej horčice | horčica | horcica | 1 | lyzica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+hladká múka na obalenie | hladká múka | muka | 0 |
+2 vajcia na obalenie | vajcia | vajce | 2 | ks
+čerstvá strúhanka, na obalenie | strúhanka | struhanka | 0 |
+olej na vyprážanie | olej | olej | 0 |
+1 citrón na podávanie | citrón | citron | 1 | ks
+soľ | soľ | sol | 0 |
+[postup]
+Morčacie prsia pokrájajte na plátky asi 1,5 cm hrubé. Rozložte ich na dosku, prikryte mikroténovou fóliou a naklepte. Rezne osoľte, potrite horčicou a rozdrveným cesnakom a nechajte asi hodinu odležať.
+Do širších plochých misiek si pripravte múku, rozšľahané vajcia a strúhanku. Rezne postupne obaľte v múke, vajciach a strúhanke.
+Na panvici rozpáľte asi 1 cm vysokú vrstvu oleja. Rezne vyprážajte z oboch strán dozlatista a odkladajte na papierovú utierku. Podávajte ich s citrónom na pokvapkanie a ľahkým zemiakovým šalátom.
+
+=== kuracie_prsia_na_kari_so_smotanou
+nazov: Kuracie prsia na kari so smotanou
+pod: kuracie
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=50 min; narocnost=1
+zdroj: https://www.recepty.cz/recept/kureci-prsa-na-kari-se-smetanou-2255 | Recepty.cz | Recepty | 4.0 | 1221
+jazyk: cs
+[suroviny]
+600 g kuracích pŕs | kuracie prsia | kuracie_prsia | 600 | g
+soľ | soľ | sol | 0 |
+1 lyžica kari | kari korenie | kari_korenie | 1 | lyzica
+1 lyžica solamylu (zemiakový škrob) | zemiakový škrob | skrob | 1 | lyzica
+4 lyžice rastlinného oleja | olej | olej | 4 | lyzica
+2 väčšie cibule | cibuľa | cibula | 2 | ks
+1 lyžica sójovej omáčky | sójová omáčka | sojova_omacka | 1 | lyzica
+1 téglik smotany na šľahanie | smotana na šľahanie | smotana_sladka | 1 | pack
+[postup]
+Kuracie prsia nakrájame na rovnako veľké rezančeky, aby sa kúsky prepiekli rovnomerne. Osolíme lyžičkou soli, premiešame s kari korením a solamylom.
+Na väčšej panvici rozohrejte na stredne silnom plameni 2 lyžice oleja. Hneď ako je olej rozpálený, vložíme do panvice pripravené kúsky kuraťa. Opekáme prudko približne 2-3 minúty z každej strany, kým povrch nezozlatne.
+Pridáme nahrubo nakrájanú cibuľu, sójovú omáčku a opekáme, kým cibuľka nezosklovatie.
+Zalejeme smotanou a na miernom ohni povaríme, kým omáčka nezhustne. Podľa chuti dosolíme.
+Ako prílohu podávame ryžu alebo cestoviny.
+TIP: Najčastejšie chyby pri príprave kuracích pŕs na kari: Namiesto toho, aby sa mäso na panvici opieklo dozlatista, začne púšťať vodu a vo výsledku sa skôr dusí. Kým mäso nakrájate, dôkladne ho preto osušte papierovou utierkou. Vlhký povrch bráni vytvoreniu kôrky. Panvica s olejom musí byť naozaj dobre rozpálená, kým do nej mäso vložíte. Ďalšou častou chybou je zrazená alebo príliš riedka omáčka. Je to tým, že ju varíte príliš prudko. Hneď ako teda do jedla pridáte smotanu, už ho nevarte prudkým varom. Stiahnite plameň a nechajte omáčku len mierne prebublávať. Vyberajte ideálne smotanu na šľahanie (33 %), je stabilnejšia a vytvorí krémovejšiu omáčku. Smotana na varenie (12 %) je redšia a náchylnejšia na zrazenie.
+TIP: Tipy pre dokonalý výsledok: Nesypte kari korenie rovno do smotany. Pridajte ho na panvicu k opečenému mäsu a približne 30 až 60 sekúnd ho za stáleho miešania restujte. Korenie sa teplom „prebudí“ a stratí prachovú pachuť. Jeho aróma a chuť budú neporovnateľne intenzívnejšie. Hotové jedlo na tanieri posypte nasekanou hladkolistou petržlenovou vňaťou alebo, pre autentickejší nádych, čerstvým koriandrom. Dodá to jedlu nielen farbu, ale aj ďalšiu vrstvu chuti a vône.
+
+=== maminkino_kura_na_paprike
+nazov: Mamičkino kura na paprike
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://www.recepty.cz/recept/mamincino-kure-na-paprice-153971 | Recepty.cz | Recepty | 4.8 | 449
+jazyk: cs
+[suroviny]
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 lyžičky soli | soľ | sol | 3 | lyzicka
+4 lyžičky hladkej múky | hladká múka | muka | 4 | lyzicka
+1 l kuracieho vývaru | kurací vývar | vyvar | 1000 | ml
+1 štipka citróna | citrón | citron | 1 | stipka
+1 smotana na šľahanie | smotana na šľahanie | smotana_sladka | 1 | pack
+500 g kuracieho mäsa | kuracie mäso | kuracie_prsia | 500 | g
+4 lyžičky oleja | olej | olej | 4 | lyzicka
+3 lyžičky mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 3 | lyzicka
+[postup]
+Cibuľu olúpte a nasekajte najemno. Kuracie mäso očistite a nakrájajte na stredne veľké kocky.
+V hlbšom hrnci rozohrejte olej a cibuľu na ňom orestujte dozlatista. Pridajte kuracie mäso, osoľte, okoreňte a prudko opekajte asi 5 minút, kým sa mäso zo všetkých strán nezatiahne.
+Základ zasypte mletou sladkou paprikou, krátko zamiešajte (len pár sekúnd, aby paprika na horúcom tuku nezhorkla) a ihneď zalejte kuracím vývarom. Hrniec prikryte a mäso duste na miernom ohni zhruba 20 minút domäkka.
+Mäkké mäso vyberte dierovanou naberačkou z hrnca a dajte bokom. V miske starostlivo rozmiešajte hladkú múku s troškou studenej vody (alebo vývaru) a vlejte do omáčky. Metličkou dôkladne prešľahajte a nechajte omáčku na miernom ohni aspoň 15 minút prevariť.
+Do prevarenej omáčky vlejte smotanu na šľahanie, nechajte ju už len veľmi krátko prehriať a hrniec stiahnite z ohňa. Podľa chuti omáčku dolaďte soľou, mletým korením a kvapkou citrónovej šťavy. Pre extra jemnú a hladkú konzistenciu môžete omáčku ešte preceďiť cez jemné sitko.
+Mäso vráťte do hotovej omáčky, nechajte ho chvíľu prehriať a podávajte s uvarenými cestovinami, ryžou alebo plátkami žemľovej knedle.

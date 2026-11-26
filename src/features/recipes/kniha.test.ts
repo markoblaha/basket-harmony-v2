@@ -173,6 +173,11 @@ describe("množstvá priamo v postupe", () => {
   const ing = (food: string, qty: number, unit: string, label: string, orig: string, group?: string) => ({ food, qty, unit, label, orig, ...(group ? { group } : {}) });
   const amountOf = (x: { orig?: string }) => leadAmount(x.orig ?? "");
   const show = (segs: { text: string; amt?: string; part?: boolean }[]) => segs.map((x) => x.text + (x.amt ? ` (${x.part ? "z " : ""}${x.amt})` : "")).join("");
+  it("prsia nie sú „prstom“, ale „pŕs“ áno", () => {
+    const s = [ing("kuracie_prsia", 4, "ks", "kuracie prsia", "4 kuracie prsia")];
+    expect(show(stepAmounts([{ text: "Uvoľnite prstom kožu na prsiach." }], s as never, amountOf)[0]!)).not.toContain("prstom (");
+    expect(show(stepAmounts([{ text: "Kuracie prsia osoľte." }], s as never, amountOf)[0]!)).toBe("Kuracie prsia (4 ks) osoľte.");
+  });
   it("pečivo nie je sloveso „pečieme“", () => {
     const s = [ing("chlieb", 0.5, "ks", "pečivo", "1/2 bieleho chleba alebo iného pečiva")];
     expect(stepAmounts([{ text: "Pečieme bez pokrievky. Podávame s pečivom." }], s as never, amountOf).map(show)).toEqual(["Pečieme bez pokrievky. Podávame s pečivom (1/2 ks)."]);

@@ -1,0 +1,215 @@
+=== kuracie_pecienky_na_smotane
+nazov: Kuracie pečienky na smotane
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-pecienky-na-smotane | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g kuracích pečienok | kuracie pečienky | kuracia_pecen | 800 | g
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+4 lyžice rastlinného oleja | olej | olej | 4 | lyzica
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+2 cibule | cibuľa | cibula | 2 | ks
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+100 g červenej papriky | červená paprika | paprika_cervena | 100 | g
+1 vetvička čerstvého tymianu | tymian | tymian | 1 | ks
+100 ml brandy | brandy | brandy | 100 | ml
+250 ml čerstvej smotany (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+1 vetvička petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+## Hrnčeková knedľa
+4 žemle | žemle | zemla | 4 | ks | Hrnčeková knedľa
+50 g masla | maslo | maslo | 50 | g | Hrnčeková knedľa
+50 g delikatesnej šunky | šunka | sunka | 50 | g | Hrnčeková knedľa
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Hrnčeková knedľa
+soľ | soľ | sol | 0 |  | Hrnčeková knedľa
+2 hrnčeky hrubej múky + na vysypanie hrnčekov | hrubá múka | muka_hruba | 2 | hrncek | Hrnčeková knedľa
+2 hrnčeky čerstvého plnotučného mlieka | mlieko polotučné | mlieko | 2 | hrncek | Hrnčeková knedľa
+2 vajcia | vajcia | vajce | 2 | ks | Hrnčeková knedľa
+50 g šampiňónov | šampiňóny | sampinony | 50 | g | Hrnčeková knedľa
+½ lyžice bravčovej masti | bravčová masť | mast | 0.5 | lyzica | Hrnčeková knedľa
+[postup]
+Pečienky s hladkou múkou opečieme v rozpálenej panvici s olejom. Následne osolíme, okoreníme a vyberieme z panvice. V panvici vo výpeku orestujeme najemno nakrájanú cibuľu. Pridáme štvrtinky šampiňónov, najemno nasekaný cesnak a kúsky červenej papriky. Ochutíme nasekaným tymianom. Do panvice pridáme pečienky, prilejeme brandy a oflambujeme. Následne prilejeme smotanu a necháme zredukovať. Na záver ochutíme nasekanou petržlenovou vňaťou, soľou a korením.
+### Hrnčeková knedľa
+[Hrnčeková knedľa] Žemle nakrájame na menšie kocky, osmažíme na masle a preložíme do misy. K žemli pridáme šunku nakrájanú na kocky, nasekanú petržlenovú vňať a osolíme. Múku, mlieko a maslo spracujeme na hladké cesto. Z bielkov vyšľaháme sneh, ktorý pridáme do cesta. Hrnčeky vymažeme masťou, vysypeme hrubou múkou a naplníme pripraveným cestom asi 2 cm pod okraj. Vložíme do hrnca s vriacou vodou a varíme pod pokrievkou cca 25 minút. Knedle vyklopíme z hrnčeka a nakrájame na plátky.
+### Servírovanie
+Kuracie pečienky podávame s knedľou a na záver posypeme petržlenovou vňaťou.
+
+=== kuracie_kridelka_buffalo_wings
+nazov: Kuracie krídelká Buffalo wings
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-kridelka-buffalo-wings | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+28 kuracích krídeliek | kuracie krídla | kuracie_kridla | 28 | ks
+rastlinný olej na vyprážanie | olej | olej | 0 | 
+## Omáčka
+50 g jemného kečupu | kečup | kecup | 50 | g | Omáčka
+1 lyžica octu | ocot | ocot | 1 | lyzica | Omáčka
+1 lyžica kryštálového cukru | cukor | cukor | 1 | lyzica | Omáčka
+100 ml pikantnej omáčky | pikantná omáčka | chilli_omacka | 100 | ml | Omáčka
+50 g masla | maslo | maslo | 50 | g | Omáčka
+## Omáčka zo syra s modrou plesňou
+10 g syra s modrou plesňou | plesňový syr | syr_plesnivy | 10 | g | Omáčka zo syra s modrou plesňou
+1 lyžička dijonskej horčice | horčica | horcica | 1 | lyzicka | Omáčka zo syra s modrou plesňou
+100 g majonézy premium | majonéza | majoneza | 100 | g | Omáčka zo syra s modrou plesňou
+50 g kyslej smotany (18 % tuku) | kyslá smotana | kysla_smotana | 50 | g | Omáčka zo syra s modrou plesňou
+30 g cmaru | cmar (podmaslie) | cmar | 30 | g | Omáčka zo syra s modrou plesňou
+## Na podávanie
+hranolčeky stonkového zeleru | stonkový zeler | zeler_stopkovy | 0 |  | Na podávanie
+hranolčeky mrkvy | mrkva | mrkva | 0 |  | Na podávanie
+[postup]
+Kuracie krídelká naporciujeme na 3 časti, z končekov krídel pripravíme vývar a na prípravu krídeliek použijeme iba strednú časť a časť, ktorá sa oddeľuje od pŕs. Krídelká dobre osušíme a vypražíme v rozohriatom oleji dozlatista a dokrumkava. Vyprážané krídelká vložíme do väčšej misy.
+### Omáčka
+[Omáčka] Do hrnca vložíme kečup, ocot, cukor, pikantnú omáčku a maslo, premiešame a dobre prevaríme.
+TIP: “Cukor môžete nahradiť javorovým sirupom.”
+[Omáčka] Pripravenou omáčkou prelejeme čerstvo vypražené krídelká a dobre premiešame. Omáčka zo syra s modrou plesňou: Do vyššej nádoby vložíme nahrubo nastrúhaný syr Rival s modrou plesňou, horčicu, majonézu, kyslú smotanu a cmar a rozmixujeme tyčovým mixérom. Hotové krídelká podávame so syrovým dipom a hranolčekmi stonkového zeleru a mrkvy.
+
+=== grecky_kuraci_gyros
+nazov: Grécky kurací gyros
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/grecky-kuraci-gyros | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Mäso
+600 g kuracích prsných rezňov | kuracie prsia | kuracie_prsia | 600 | g | Mäso
+23 g korenia na gyros | mleté čierne korenie | korenie | 23 | g | Mäso
+čierne mleté korenie (4 druhy) | mleté čierne korenie | korenie | 0 |  | Mäso
+soľ | soľ | sol | 0 |  | Mäso
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica | Mäso
+## Tzatziki
+140 g uhoriek | uhorka | uhorka | 140 | g | Tzatziki
+soľ | soľ | sol | 0 |  | Tzatziki
+250 g jogurtu gréckeho typu | grécky jogurt | jogurt_grecky | 250 | g | Tzatziki
+čierne korenie | mleté čierne korenie | korenie | 0 |  | Tzatziki
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Tzatziki
+1 lyžica citrónovej šťavy | citrón | citron | 1 | lyzica | Tzatziki
+1 vetvička čerstvého kôpru | kôpor | kopor | 1 | ks | Tzatziki
+## Ešte budeme potrebovať
+pita chlieb | pita | chlieb | 0 |  | Ešte budeme potrebovať
+200 g ľadového šalátu | ľadový šalát | salat_ladovy | 200 | g | Ešte budeme potrebovať
+4 lyžice bylinkovej majonézy | majonéza | majoneza | 4 | lyzica | Ešte budeme potrebovať
+4 lyžice chilli majonézy | majonéza | majoneza | 4 | lyzica | Ešte budeme potrebovať
+opraženú cibuľku na posypanie | cibuľa | cibula | 0 |  | Ešte budeme potrebovať
+[postup]
+### Gyros
+Mäso okoreníme, osolíme, pokvapkáme olejom a marinujeme 120 minút v chladničke.
+TIP: Gyros môžete pripraviť aj z morčacích pŕs, potom ich ale pred marinovaním rozrežte na dva hrubšie plátky.
+Marinované mäso opečieme na grile z oboch strán a následne nakrájame na tenké plátky.
+### Tzatziky
+Uhorku ošúpeme, nastrúhame nahrubo, osolíme a necháme odkvapkať na sitku. Lyžicou vytlačíme vodu z uhorky. Takto pripravenú uhorku zmiešame s jogurtom, soľou, korením, strúhaným cesnakom. Pridáme citrónovú šťavu, nasekaný kôpor a premiešame. Pita chlieb necháme chvíľu rozpiecť na grile
+### Servírovanie
+Na tanier uložíme ľadový šalát nakrájaný na rezančeky, následne tzatziki, pridáme plátky mäsa, bylinkovú a chilli majonézu a posypeme opraženou cibuľkou. Podávame s opečeným pita chlebom nakrájaným na menšie kúsky.
+
+=== vyprazany_kuraci_rezen_plneny_makkym_zrejuci
+nazov: Vyprážaný kurací rezeň plnený mäkkým zrejúcim syrom, slaninou a cibuľou
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/vyprazany-kuraci-rezen-plneny-makkym-zrejucim-syrom-slaninou-cibulou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+600 g kuracích prsných rezňov | kuracie prsia | kuracie_prsia | 600 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s čiernym korením | mleté čierne korenie | korenie | 0 | 
+110 g plátkov slaniny | slanina | slanina | 110 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+150 g mäkkého zrejúceho syra | mäkký zrejúci syr | brie | 150 | g
+hladká múka na obaľovanie | hladká múka | muka | 0 | 
+1 vajce | vajcia | vajce | 1 | ks
+strúhanka na obaľovanie | strúhanka | struhanka | 0 | 
+prepustené maslo na vyprážanie | maslo | maslo | 0 | 
+## Zemiaková kaša
+350 g zemiakov | zemiaky | zemiaky | 350 | g | Zemiaková kaša
+50 ml mlieka | mlieko polotučné | mlieko | 50 | ml | Zemiaková kaša
+50 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 50 | ml | Zemiaková kaša
+2 lyžice masla | maslo | maslo | 2 | lyzica | Zemiaková kaša
+soľ | soľ | sol | 0 |  | Zemiaková kaša
+## Ešte budeme potrebovať
+40 g čerstvej rukoly | rukola | rukola | 40 | g | Ešte budeme potrebovať
+1 citrón | citrón | citron | 1 | ks | Ešte budeme potrebovať
+[postup]
+Kuracie prsia rozkrojíme, na mäso položíme potravinársku fóliu a naklepeme. Okoreníme, osolíme a naplníme plátkom slaniny, cibuľou nakrájanou na pásiky a mäkkým zrejúcim syrom. Mäso zatvoríme špajdľou a obalíme v trojobale. Ak sa nám zdá, že na niektorých miestach by syr mohol vytekať, obalíme ho dvakrát. Mäso vyprážame na prepustenom masle dozlatista.
+### Zemiaková kaša
+[Zemiaková kaša] Zemiaky umyjeme, ošúpeme a uvaríme vo vriacej osolenej vode domäkka. Ešte teplé ich scedíme a prepasírujeme. Do menšieho hrnca pridáme mlieko, smotanu, prepasírované zemiaky a maslo. Osolíme a vymiešame na hladkú kašu.
+### Servírovanie
+Z hotových rezňov vytiahneme špajdle a podávame ich s mesiačikmi citróna a zemiakovou kašou, do ktorej pred dokončením primiešame rukolu.
+
+=== kuracie_souvlaki
+nazov: Kuracie souvlaki
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 45 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-souvlaki | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+600 g kuracích stehenných rezňov | kuracie stehná | kuracie_stehna | 600 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+½ lyžičky mletej škorice | škorica mletá | skorica | 0.5 | lyzicka
+šťava z 1 citróna | citrón | citron | 1 | ks
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+2 lyžice sušeného oregana | oregano | oregano | 2 | lyzica
+1 lyžičku mletej rasce | rasca | rasca | 1 | lyzicka
+1 lyžičku mletého koriandra | koriander | koriander | 1 | lyzicka
+1 lyžičku sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+soľ | soľ | sol | 0 | 
+## Tzatziki
+140 g šalátovej uhorky | šalátová uhorka | uhorka | 140 | g | Tzatziki
+soľ | soľ | sol | 0 |  | Tzatziki
+250 g gréckeho jogurtu | grécky jogurt | jogurt_grecky | 250 | g | Tzatziki
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Tzatziki
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Tzatziki
+1 lyžica citrónovej šťavy | citrón | citron | 1 | lyzica | Tzatziki
+čerstvý kôpor | kôpor | kopor | 0 |  | Tzatziki
+## Ešte potrebujeme
+1 hlávku ľadového šalátu | ľadový šalát | salat_ladovy | 1 | ks | Ešte potrebujeme
+180 g paradajok | paradajky | paradajky | 180 | g | Ešte potrebujeme
+130 g červenej cibule | červená cibuľa | cervena_cibula | 130 | g | Ešte potrebujeme
+4 pita chleby | pita | chlieb | 4 | ks | Ešte potrebujeme
+[postup]
+Kuracie stehenné rezne nakrájame na kocky, v mise premiešame s pretlačeným cesnakom, mletou škoricou, citrónovou šťavou, nastrúhanou citrónovou kôrou, sušeným oreganom, mletou rascou, mletým koriandrom a sladkou paprikou. Zmes pokvapkáme olivovým olejom, dôkladne premiešame a necháme marinovať 180 minút v chladničke. Po marinovaní mäso osolíme a napichneme na špajdle, alebo ihly, aby sa dali dobre otáčať. Grilujeme z oboch strán – najskôr prudko, aby sa mäso zatiahlo, potom dopekáme pri miernejšej teplotnej zóne grilu.
+### Tzatziki
+[Tzatziki] Uhorku ošúpeme, nastrúhame nahrubo, osolíme a necháme odkvapkať na site. Lyžicou vytlačíme vodu z uhorky. Takto pripravenú uhorku zmiešame s jogurtom, soľou, korením, strúhaným cesnakom. Pridáme citrónovú šťavu, nasekaný kôpor a premiešame.
+### Servírovanie
+Kuracie souvlaki podávame s tzatziki, nakrájaným ľadovým šalátom, plátkami paradajok, na prúžky nakrájanou červenou cibuľou a pita chlebom.
+
+=== kuraci_satay_s_mangovym_dipom
+nazov: Kurací satay s mangovým dipom
+pod: kuracie
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kuraci-satay-s-mangovym-dipom | Kuchyňa Lidla | Beautifood |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+400 g kuracích pŕs | kuracie prsia | kuracie_prsia | 400 | g
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+2 lyžičky curry korenia | mleté čierne korenie | korenie | 2 | lyzicka
+1 lyžička kurkumy | kurkuma | kurkuma | 1 | lyzicka
+½ lyžičky soli | soľ | sol | 0.5 | lyzicka
+3 lyžice majonézy | majonéza | majoneza | 3 | lyzica
+½ manga | mango | mango | 0.5 | ks
+2 ½ lyžice majonézy | majonéza | majoneza | 2 | ks
+1 lyžica horčice | horčica | horcica | 1 | lyzica
+štipka soli | soľ | sol | 1 | stipka
+1 lyžička citrónovej šťavy | citrón | citron | 1 | lyzicka
+## Servírovanie
+mladý špenát | mladý špenát | spenat | 0 |  | Servírovanie
+1 hrsť korenených ochutených arašidov | arašidy | arasidy | 1 | hrst | Servírovanie
+[postup]
+V mise zmiešame kuracie prsia nakrájané na kocky, olej, curry korenie, kurkumu, soľ a majonézu. Necháme marinovať približne 2 hodiny.
+Namarinované kuracie kúsky napichneme na špajdle a na oleji orestujeme z oboch strán cca 15 minút.
+V miske rozmixujeme očistené mango, ktoré ešte prepasírujeme cez sitko. Pridáme majonézu, horčicu, soľ a citrónovú šťavu. Dôkladne premiešame.
+### Servírovanie
+[Servírovanie] Hotový kurací satay servírujeme na listoch mladého špenátu. Na záver posypeme rozdrvenými arašidmi a prelejeme dipom.

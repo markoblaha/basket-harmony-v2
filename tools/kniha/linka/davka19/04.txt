@@ -1,0 +1,422 @@
+=== zapekane_kuracie_prsia_s_bryndzou_sunkou_a_p
+nazov: Zapekané kuracie prsia s bryndzou, šunkou a paprikou
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/zapekane-kuracie-prsia-s-bryndzou--sunkou-a-paprikou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+125 g bryndze | bryndza | bryndza | 125 | g
+100 g delikatesnej varenej šunky | šunka | sunka | 100 | g
+2 kusy kuracích pŕs | kuracie prsia | kuracie_prsia | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+farebné papriky (1/2 červenej, 1/2 žltej, 1/2 zelenej) | červená paprika | paprika_cervena | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+6 stredne veľkých zemiakov | zemiaky | zemiaky | 6 | ks
+1 cuketa | cuketa | cuketa | 1 | ks
+[postup]
+Kuracie prsia opláchneme studenou vodou a dôkladne osušíme. Rozrežeme ich na ploché rezne, prikryjeme potravinovou fóliou a zľahka naklepeme. Každý kus mäsa prekrojíme na 2 časti, aby nám vznikli 4 rezne. Osolíme ich, okoreníme a opečieme na panvici na rozpálenom olivovom oleji približne 4 minúty z každej strany do zlatohneda.
+### Paprikovo-šunková zmes
+Šunku a papriku nakrájame na malé štvorčeky, 2 strúčiky cesnaku nadrobno. Všetko spolu orestujeme na panvici na olivovom oleji dozlatista. Ochutíme soľou a mletým čiernym korením. Na každý opečený kurací plátok naložíme pripravenú paprikovo-šunkovú zmes a niekoľko menších kúskov bryndze. Takto pripravené kuracie plátky preložíme do zapekacej misy a dáme zapiecť do rúry pod gril na maximálnu možnú teplotu na 1 – 2 minúty.
+### Zemiaky s cuketou
+Zemiaky ošúpeme, nakrájame na tenšie polkolieska, osolíme a opečieme na olivovom oleji do zlatohneda. K polomäkkým zemiakom pridáme približne na rovnaké kúsky nakrájanú cuketu. Osolíme, okoreníme a ďalej restujeme, až kým nebudú zlatohnedé a chrumkavé. Podľa potreby môžeme pridať olivový olej. Tesne pred koncom pridáme 2 nadrobno nakrájané strúčiky cesnaku a premiešame.
+### SERVÍROVANIE
+Na tanier naložíme zemiaky s cuketou a pridáme zapečené kuracie prsia s paprikou a šunkou.
+
+=== pecene_kurca_s_jablkami_a_hrozienkami
+nazov: Pečené kurča s jablkami a hrozienkami
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 50 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-kurca-s-jablkami-a-hrozienkami | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 veľké kurča (cca 1,5 kg) | kurča | kurca | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ | soľ | sol | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+4 lyžice medu | med | med | 4 | lyzica
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1 lyžička sušenej majoránky | majorán | majoran | 1 | lyzicka
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+4 tvrdšie jablká | jablká | jablko | 4 | ks
+hrsť hrozienok | hrozienka | hrozienka | 0 | 
+200 ml jablkovej šťavy | jablková šťava | dzus_jablkovy | 200 | ml
+[postup]
+Kurča umyjeme a osušíme. Potrieme ho marinádou, ktorú si pripravíme zmiešaním olivového oleja, soli, prelisovaného cesnaku, 2 lyžíc medu, sladkej mletej papriky, nasekaného rozmarínu a sušenej majoránky.
+Jablká ošúpeme a zbavíme jadrovníka a nakrájame na štvrťky (10 kúskov si odložíme na neskôr). Jablká zmiešame s hrozienkami a 2 lyžicami medu.
+Kurča vložíme do zapekacej nádoby, do vnútra kurčaťa dáme jablká s medom a hrozienkami. Zvyšné jabĺčka poukladáme okolo kurčaťa a podlejeme ho jablkovou šťavou.
+Kurča vložíme do vopred vyhriatej rúry a pečieme približne 1,5 hodiny (tzn. cca 1 hodinu na 1 kilogram kurčaťa) pri teplote 190°C.
+
+=== kuracie_stvrte_s_jablkami_a_brusnicovou_omac
+nazov: Kuracie štvrte s jablkami a brusnicovou omáčkou
+pod: kuracie
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-stvrte-s-jablkami-a-brusnicovou-omackou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+2 kuracie štvrte | kuracie štvrte | kuracie_stehna | 2 | ks
+50 g sušených brusníc | brusnice | brusnice | 50 | g
+asi 50 ml vínneho destilátu | vínny destilát | brandy | 50 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 jablko | jablká | jablko | 1 | ks
+2 pomaranče | pomaranč | pomaranc | 2 | ks
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+kúsok čerstvého zázvoru | zázvor | zazvor | 0 | 
+2 lyžice masla | maslo | maslo | 2 | lyzica
+4 väčšie zemiaky | zemiaky | zemiaky | 4 | ks
+1 veľký petržlen | petržlen | petrzlen | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+### Mäso
+Brusnice namočíme do vínneho destilátu a necháme trochu napučať.
+Kuracie štvrte vykostíme, opláchneme, dôkladne osušíme, osolíme a okoreníme. Stranou s kožou položíme na rozpálenú panvicu s trochou olivového oleja, na mäso položíme väčší kus papiera na pečenie a zaťažíme druhou panvicou, aby sa koža opiekla rovnomerne. Opekáme asi 5 minút, kým koža nie je chrumkavá. Potom mäso obrátime, pridáme jablko nakrájané na tenšie mesiačiky a opečieme ho z oboch strán do zlatohneda. K mäsu pridáme brusnice aj s trochou vínneho destilátu, v ktorom sa marinovali, scedenú šťavu z 2 pomarančov, lyžicu trstinového cukru a kúsok nastrúhaného čerstvého zázvoru. Premiešame a na miernom ohni necháme omáčku zredukovať. Na záver pridáme maslo, ktoré v omáčke necháme rozpustiť.
+### Opekané zemiaky s petržlenom
+Zemiaky a petržlen ošúpeme a umyjeme. Zemiaky nakrájame na polkolieska a petržlen na kolieska. Opekáme na rozpálenej panvici na olivovom oleji. Ochutíme soľou, mletým čiernym korením a pridáme cesnak nasekaný nadrobno. Za občasného premiešania opekáme do zlatohneda. Na záver pridáme nadrobno nasekanú petržlenovú vňať a zľahka premiešame.
+### SERVÍROVANIE
+Na tanier naložíme opekané zemiaky s petržlenom a pridáme opečené kuracie mäso s jablkami a brusnicovou omáčkou.
+
+=== sladkokysle_kuracie_prsia
+nazov: Sladkokyslé kuracie prsia
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/sladkokysle-kuracie-prsia | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+600 g kuracích prsných rezňov | kuracie prsia | kuracie_prsia | 600 | g
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+4 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 4 | lyzica
+1 vajce | vajcia | vajce | 1 | ks
+4 lyžice zemiakového škrobu | zemiakový škrob | skrob | 4 | lyzica
+asi 500 ml rastlinného oleja | olej | olej | 500 | ml
+300 ml ananásovej šťavy | ananásovej šťavy | ovocie | 300 | ml
+80 g paradajkového pretlaku | paradajkový pretlak | pretlak | 80 | g
+1 lyžica jemného kečupu | kečup | kecup | 1 | lyzica
+30 g kryštálového cukru | cukor | cukor | 30 | g
+50 ml červeného vínneho octu | červené víno | vino_cervene | 50 | ml
+100 ml vody | voda | voda | 100 | ml
+1 cibuľa | cibuľa | cibula | 1 | ks
+300 g papriky mix (červená, žltá, zelená) | červená paprika | paprika_cervena | 300 | g
+1 mrkva | mrkva | mrkva | 1 | ks
+150 g ananásu z konzervy (kúsky) | ananásu z konzervy | ovocie | 150 | g
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+200 g dlhozrnnej ryže | ryža | ryza | 200 | g
+[postup]
+Kuracie prsia umyjeme, osušíme a nakrájame na rezance. Preložíme do misky, pridáme najemno nakrájanú feferónku a cesnak. Prilejeme sójovú omáčku a premiešame. Pridáme vajce a 3 lyžice zemiakového škrobu. Dôkladne premiešame a necháme marinovať asi 10 minút.
+V hrnci rozpálime väčšie množstvo oleja, v ktorom kuracie rezance vypražíme dochrumkava. Občas ich premiešame, aby sa nezlepili. Prebytočný tuk odstránime pomocou papierových utierok.
+### Omáčka
+V hrnci privedieme do varu ananásovú šťavu spolu s paradajkovým pretlakom, kečupom, cukrom a červeným vínnym octom. Omáčku zahustíme 1 lyžicou zemiakového škrobu, ktorý si rozmiešame v 100 ml studenej vody.
+### Restovaná zelenina
+Čerstvú zeleninu (cibuľu, farebné papriky, mrkvu) očistíme a umyjeme. Cibuľu nakrájame na mesiačiky, farebné papriky na väčšie kúsky. Mrkvu prekrojíme na polovice a zošikma nakrájame na tenké plátky. Zeleninu krátko orestujeme na rozpálenej panvici na troche oleja. Nakoniec pridáme scedený ananás a ešte chvíľu restujeme.
+### Servírovanie
+Na tanier servírujeme najskôr chrumkavé kuracie rezance, navrch pridáme restovanú zeleninu a prelejeme sladkokyslou omáčkou. Nakoniec posypeme nasekanou lahôdkovou cibuľkou. Podávame s dusenou ryžou.
+
+=== kuracie_prsia_plnene_balkanskym_syrom
+nazov: Kuracie prsia plnené balkánskym syrom
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-prsia-plnene-balkanskym-syrom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+asi 100 g balkánskeho syra | balkánsky syr | balkansky_syr | 100 | g
+4 kuracie prsia s kožou | kuracie prsia | kuracie_prsia | 4 | ks
+8 sušených paradajok v oleji | sušené paradajky | susene_paradajky | 8 | ks
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 vetvičky čerstvého rozmarínu | rozmarín | rozmarin | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+100 g stopkového zeleru | stonkový zeler | zeler_stopkovy | 100 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+100 g cukety | cuketa | cuketa | 100 | g
+100 g červenej papriky | červená paprika | paprika_cervena | 100 | g
+[postup]
+Umyté kuracie prsia zbavíme kostí. Balkánsky syr prekrojíme na 4 časti. Na každý kus syra položíme 1 sušenú paradajku a 1 lístok bazalky. Kuracie prsia narežeme v hrubšej hornej časti, aby vznikli kapsy, ktoré naplníme syrom, sušenou paradajkou a bazalkou. Kapsy uzatvoríme špajľou. Kuracie prsia osolíme a okoreníme z oboch strán. Opečieme ich dozlatista na rozpálenej panvici na olivovom oleji najskôr na strane s kožou. Mäso posypeme lístkami rozmarínu. Keď je koža opečená dozlatista, kuracie prsia otočíme a pridáme 2 roztlačené strúčiky cesnaku. Opečené kuracie prsia aj s výpekom preložíme do pekáča a necháme zapiecť v rúre 8 – 10 minút pri teplote 160 °C.
+### Restovaná zelenina
+Zo stopkového zeleru vytiahneme vlákna. Väčšie stopky aj ošúpeme. Všetku umytú a očistenú zeleninu nakrájame na rôzne tvary – cibuľu na mesiačiky, cuketu na pásiky, 2 strúčiky cesnaku na plátky, červenú papriku, stopkový zeler a 4 sušené paradajky na kúsky. Zeleninu restujeme na rozpálenej panvici na olivovom oleji asi 2 minúty. Potom pridáme na panvicu výpek z pekáča, ktorý sme zriedili trochou vody (2 – 3 lyžice). Na záver dochutíme nasekanou bazalkou.
+### Servírovanie
+Na tanier naservírujeme zeleninu. Z kuracích pŕs vyberieme špajle a prekrojíme ich na polovice. Položíme ich na zeleninu, ozdobíme lístkami čerstvej bazalky a pokvapkáme olivovým olejom.
+
+=== kuracie_prsia_s_gratinovanymi_zemiakmi_s_cam
+nazov: Kuracie prsia s gratinovanými zemiakmi s Camembertom
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-prsia-s-gratinovanymi-zemiakmi-s-camembertom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+250 g camembertu | camembert | brie | 250 | g
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+8 vetvičiek čerstvého tymianu | tymian | tymian | 8 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+400 g zemiakov | zemiaky | zemiaky | 400 | g
+4 kuracie prsia | kuracie prsia | kuracie_prsia | 4 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+8 plátkov anglickej slaniny | slanina | slanina | 8 | ks
+rastlinný olej | olej | olej | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+120 g mrkvy | mrkva | mrkva | 120 | g
+1/2 cibule | cibuľa | cibula | 0.5 | ks
+120 g stopkového zeleru | stonkový zeler | zeler_stopkovy | 120 | g
+120 g brokolice | brokolica | brokolica | 120 | g
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+[postup]
+V hrnci zmiešame smotanu, najemno nasekané 2 strúčiky cesnaku a 4 vetvičky tymianu. Podľa chuti osolíme. Ošúpané zemiaky nakrájame na tenké plátky a pridáme do hrnca. Varíme do polomäkka, kým smotana nezhustne. Potom preložíme zemiaky do zapekacej misy (časť smotany si odložíme na neskôr). Na zemiaky poukladáme na plátky nakrájaný camembert a prelejeme zvyšnou smotanou. Pečieme v rozohriatej rúre pri 160 °C asi 30 – 35 minút, kým zemiaky nezmäknú.
+### Opekané kuracie prsia
+Umyté kuracie prsia osolíme a okoreníme z oboch strán. Každý kus zabalíme do dvoch plátkov slaniny, ktoré k mäsu prichytíme špajľou. Mäso sprudka opečieme z oboch strán na panvici na rozpálenom rastlinnom oleji. Keď kuracie prsia otočíme, pridáme 4 vetvičky tymianu. Opečené mäso preložíme na pekáč. Podlejeme výpekom z panvice a dopečieme v rúre (podľa veľkosti mäsa) približne 10 minút pri 160 °C.
+### Restovaná zelenina
+Očistenú mrkvu, stopkový zeler a brokolicu umyjeme, nakrájame na rôzne tvary a krátko oblanšírujeme – krátko povaríme v osolenej vriacej vode. Cibuľu nakrájame na polkolieska, 2 strúčiky cesnaku na plátky a orestujeme na rozpálenej panvici na olivovom oleji. Pridáme mrkvu, stopkový zeler a krátko restujeme. Osolíme, okoreníme, pridáme brokolicu a premiešame. Nakoniec pridáme najemno nasekanú čerstvú bazalku.
+### Servírovanie
+Na tanier najskôr naložíme zeleninu. Na ňu položíme kuracie mäso obalené v slaninke a ozdobíme lístkami bazalky. Na záver pokvapkáme olivovým olejom. Gratinované zemiaky podávame samostatne.
+
+=== kuraci_perkelt_so_smotanou_a_haluskami
+nazov: Kurací perkelt so smotanou a haluškami
+pod: kuracie
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/kuraci-perkelt-so-smotanou-a-haluskami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 kurča | kurča | kurca | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+hladká múka | hladká múka | muka | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+5 - 6 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+1 lyžica sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+1 lyžička karí korenia | karí korenie | kari_korenie | 1 | lyzicka
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+nové korenie | nové korenie | nove_korenie | 0 | 
+celé čierne korenie | celé čierne korenie | korenie_cele | 0 | 
+150 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml
+1 hrsť nasekaných čerstvých byliniek (petržlenová vňať, pažítka, bazalka) | bazalka | bazalka | 1 | hrst
+2 vajíčka | vajcia | vajce | 2 | ks
+1 lyžica masla | maslo | maslo | 1 | lyzica
+[postup]
+Z umytého a osušeného kurčaťa odstránime chrbtovú kosť. Rozdelíme ho na menšie kúsky, osolíme, okoreníme a obalíme v hladkej múke (asi 2 lyžiciach). Kuracie kúsky opečieme na rozohriatej panvici s olivovým olejom po všetkých stranách dozlatohneda.
+Počas opekania pridáme nasekanú cibuľu a 4 – 5 strúčikov cesnaku nadrobno. Keď mäso, cibuľa a cesnak získajú zlatohnedú farbu, pridáme 2 lyžice hladkej múky, mletú papriku a karí korenie. Podlejeme horúcou vodou tak, aby bolo mäso skoro úplne zaliate. Ochutíme bobkovými listami, guľôčkami nového a čierneho korenia. Dusíme pod pokrievkou na miernom ohni domäkka.
+TIP: Ak sa nám zdá šťava príliš riedka, môžeme perkelt zahustiť svetlou zápražkou, ktorú pripravíme z 2 lyžíc hladkej múky.
+Na záver pridáme do perkeltu smotanu a varíme ďalej ešte 5 minút.
+### Bylinkové halušky
+V miske zmiešame 500 g hladkej múky, nadrobno nasekané bylinky, vajíčka, 1 nastrúhaný strúčik cesnaku, soľ a korenie. Vodu prilievame postupne, kým nevznikne hladké cesto. Vo väčšom hrnci necháme zovrieť vodu, ktorú osolíme. Pomocou sitka a stierky na halušky do nej pretláčame cesto na halušky. Dôkladne premiešame, aby sa nezlepili. Halušky varíme asi 2- 3 minúty.
+Uvarené halušky scedíme a pridáme k nim maslo.
+### Servírovanie
+Na tanier naservírujeme porciu halušiek, kúsok mäsa a prelejeme šťavou. Môžeme dozdobiť nasekanými bylinkami podľa chuti.
+
+=== kuracie_prsia_plnene_bryndzou_a_slaninou
+nazov: Kuracie prsia plnené bryndzou a slaninou
+pod: kuracie
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-prsia-plnene-bryndzou-a-slaninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 kg kuracích pŕs | kuracie prsia | kuracie_prsia | 1000 | g
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+250 g bryndze | bryndza | bryndza | 250 | g
+1 hrsť čerstvej pažítky | pažítka | pazitka | 1 | hrst
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+100 g Schwarzwaldskej šunky alebo slaniny | šunka | sunka | 100 | g
+2 lyžice masla | maslo | maslo | 2 | lyzica
+šťava z citróna | citrón | citron | 0 | 
+[postup]
+Očistené zemiaky nakrájame na menšie kúsky a uvaríme v osolenej vode domäkka. Scedíme, pridáme dozlatista osmažené biele časti lahôdkovej cibuľky a popučíme. Podľa potreby dosolíme.
+### Kuracie prsia plnené bryndzou
+Bryndzu dôkladne zmiešame s nasekanou pažítkou. Mierne ochutíme soľou a čiernym korením. Kuracie prsia opláchneme, osušíme a očistíme. Rozrežeme tak, aby vznikli tenké plátky a pod fóliou ich naklepeme. Osolíme a okoreníme. Na každý uložíme plátky šunky alebo slaniny a pridáme lyžicu bryndzovej plnky. Preložíme tak, aby vznikli kapsy, ktoré opečieme na rozohriatom olivovom oleji po celom obvode do zlatohneda. Potom ich ešte vložíme na 5 minút do rúry rozohriatej na 200 °C.
+Do výpeku pridáme lyžicu masla a trochu citrónovej šťavy, jednoducho tak vytvoríme omáčku.
+### Servírovanie
+Kuracie prsia plnené bryndzou podávame s pučenými zemiakmi. Na záver prelejeme omáčkou a dozdobíme nasekanou zelenou časťou lahôdkovej cibuľky.
+
+=== pecene_kuracie_stehna_s_paprikami_a_bylinkam
+nazov: Pečené kuracie stehná s paprikami a bylinkami
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-kuracie-stehna-s-paprikami-a-bylinkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+4 celé kuracie stehná | kuracie stehná | kuracie_stehna | 4 | ks
+2 žlté papriky | červená paprika | paprika_cervena | 2 | ks
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+2 lyžice trstinového cukru | cukor | cukor | 2 | lyzica
+100 ml bieleho vínneho octu | biele suché víno | vino_biele | 100 | ml
+1 hrsť zelených a čiernych olív bez kôstok | olivy | olivy | 1 | hrst
+čerstvý tymian | tymian | tymian | 0 | 
+1 lyžica masla | maslo | maslo | 1 | lyzica
+200 g ryže Basmati | ryža | ryza | 200 | g
+1 hrsť čerstvých byliniek (oregano petržlenová vňať a bazalka) | bazalka | bazalka | 1 | hrst
+[postup]
+### Pečené kuracie stehná
+Umyté a osušené žlté a červené papriky zbavíme jadierok a nakrájame ich na pásiky. Cibuľu prerežeme na polovicu a nakrájame ju na tenké pásiky. Nakrájané papriky aj cibuľu prudko orestujeme na rozpálenej panvici na troche olivového oleja. Ochutíme soľou a čiernym korením. Po chvíli pridáme trstinový cukor. Podlejeme bielym vínnym octom a dusíme, kým sa neodparí.
+Medzitým, ako sa restuje zelenina, si pripravíme kuracie stehná. Umyté a osušené stehná zľahka narežeme na koži, osolíme a okoreníme. Pokvapkáme ich olivovým olejom a necháme chvíľu odpočívať.
+Na dno zapekacej misy alebo pekáča rozprestrieme orestované papriky s cibuľou, na ne položíme kuracie stehná. Pridáme čierne a zelené olivy a posypeme lístkami čerstvého tymianu. Kuracie stehná pečieme v predhriatej rúre pri 200 °C asi hodinu.
+Pár minút pred dopečením položíme na každé kuracie stehno plátok masla a necháme rozpustiť.
+### Basmati ryža
+Basmati ryžu varíme vo vriacej osolenej vode asi 10 minút domäkka. Potom ju scedíme a preložíme do väčšej misky.
+### Servírovanie
+Pečené kuracie stehná servírujeme v zapekacej mise, Basmati ryžu vo väčšej miske. Pred podávaním posypeme stehná aj ryžu nasekanými čerstvými bylinkami (oreganom, petržlenovou vňaťou a bazalkou).
+
+=== kuraci_steak_s_citrusovou_omackou_sparglou_a
+nazov: Kurací steak s citrusovou omáčkou, špargľou a feniklom
+pod: kuracie
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/kuraci-steak-s-citrusovou-omackou--sparglou-a-feniklom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 kg kuracích pŕs | kuracie prsia | kuracie_prsia | 1000 | g
+500 g zelenej špargle | špargľa | sparga | 500 | g
+2 fenikle | fenikel | fenikel | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+bio olivový olej | olivový olej | olivovy_olej | 0 | 
+2 lyžice masla | maslo | maslo | 2 | lyzica
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+1 – 2 štipľavé papričky | štipľavá paprička | chilli_paprika | 1 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+1 citrón | citrón | citron | 1 | ks
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+šťava z 2 pomarančov | pomarančová šťava | pomaranc | 2 | ks
+50 g syra grana padano | grana padano | parmezan | 50 | g
+1 lyžička nastrúhaného zázvoru | zázvor | zazvor | 1 | lyzicka
+[postup]
+### Restovaný fenikel so špargľou
+Zo špargle odrežeme drevnaté konce (približne 2 cm). Pomocou škrabky ju očistíme do 2/3 (hlavičky nešúpeme) a umyjeme.
+Z fenikla odrežeme vňať (odložíme si ju na neskôr) a odstránime vonkajšie listy. Fenikel nakrájame na hrubšie plátky a dôkladne umyjeme. Oblanšírujeme ho vo vriacej osolenej vode približne 2 – 3 minúty. Vyberieme a v tom istom hrnci oblanšírujeme špargľu (hlavičky nemusia byť ponorené vo vode). Zeleninu necháme odkvapkať.
+Na rozohriatu panvicu pridáme olivový olej, 1 lyžicu masla, cesnak a štipľavé papričky nakrájané na väčšie kúsky. Potom pridáme oblanšírovaný fenikel a špargľu. Ochutíme soľou, čiernym korením, lístkami tymianu a nastrúhanou kôrou z 1 citróna. Restujeme na miernom ohni dozlatista.
+### Kurací steak s citrusovou omáčkou
+Z umytých a osušených kuracích pŕs odstránime krvavé stopy. Narežeme ich pozdĺžne tak, aby nám vznikli ploché rezne. Ochutíme ich čiernym korením a soľou. Kuracie steaky orestujeme na rozpálenej panvici na troche olivového oleja z oboch strán do zlatohneda. Potom pridáme na panvicu 1 lyžicu masla a trstinový cukor. Keď cukor skaramelizuje, prilejeme šťavu z 2 pomarančov a 1 citróna, nastrúhaný syr grana padano a zázvor. Necháme prejsť varom a podľa potreby dosolíme.
+### Servírovanie
+Na tanier naservírujeme restovaný fenikel a špargľu. Na ne položíme kurací steak a všetko pokvapkáme citrusovou omáčkou. Na záver dozdobíme feniklovou vňaťou.
+
+=== zapecene_kuracie_prsia_s_kozim_syrom_a_parad
+nazov: Zapečené kuracie prsia s kozím syrom a paradajkami
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/zapecene-kuracie-prsia-s-kozim-syrom-a-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+4 kuracie prsia | kuracie prsia | kuracie_prsia | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+4 plátky Schwarzwaldskej šunky | šunka | sunka | 4 | ks
+2 menšie paradajky | paradajky | paradajky | 2 | ks
+200 g kozieho syra | kozí syr | kozi_syr | 200 | g
+1 brokolica | brokolica | brokolica | 1 | ks
+2 lyžice masla | maslo | maslo | 2 | lyzica
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+čerstvá bazalka | bazalka | bazalka | 0 | 
+[postup]
+Umyté a osušené kuracie prsia narežeme pozdĺžne, aby nám vznikli ploché rezne. Ochutíme ich soľou a čiernym korením. Kuracie plátky orestujeme na rozpálenej panvici na troche olivového oleja z oboch strán dozlatista. Potom pridáme na panvicu plátky Schwarzwaldskej šunky rozdelené na polovice a orestujeme. Na každý kurací plátok položíme paradajky nakrájané na kolieska, opečenú Schwarzwaldskú šunku a 1 - 2 lyžice kozieho syra. Preložíme do zapekacej misy alebo na plech a dáme zapiecť na 5 minút do rúry pod gril na 250 °C.
+### Restovaná brokolica s cesnakom
+Brokolicu rozdelíme na menšie ružičky a dôkladne ju umyjeme pod studenou tečúcou vodou. Brokolicu varíme v osolenej vriacej vode do polomäkka. Potom ju scedíme a necháme odkvapkať. Medzitým si na väčšej panvici na olivovom oleji a masle dozlatista orestujeme cesnak nakrájaný na plátky. Potom pridáme odkvapkanú brokolicu, okoreníme, osolíme a chvíľu spolu restujeme.
+### Servírovanie
+Na plytký tanier naservírujeme restovanú brokolicu a na ňu plátok zapečených kuracích pŕs. Celé jedlo pokvapkáme olivovým olejom a ozdobíme lístkami čerstvej bazalky.
+
+=== kuracie_stvrte_s_rozmarinom_a_slaninou
+nazov: Kuracie štvrte s rozmarínom a slaninou
+pod: kuracie
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-stvrte-s-rozmarinom-a-slaninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+2 kuracie štvrte | kuracie štvrte | kuracie_stehna | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+150 ml suchého bieleho vína | biele suché víno | vino_biele | 150 | ml
+50 g slaniny na kocky | slanina | slanina | 50 | g
+4 – 5 strúčikov cesnaku | cesnak | cesnak | 4 | ks
+1 cuketa | cuketa | cuketa | 1 | ks
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+300 g nových zemiakov | zemiaky | zemiaky | 300 | g
+1 lyžica masla | maslo | maslo | 1 | lyzica
+[postup]
+Umyté a osušené kuracie štvrte rozdelíme na menšie časti. Odrežeme z nich prebytočnú kožu a preložíme do zapekacej misy. Osolíme, okoreníme, pokvapkáme olivovým olejom a posypeme nadrobno nasekaným rozmarínom. Podlejeme približne 80 ml bieleho vína a pečieme vo vyhriatej rúre pri 200 °C asi 10 minút.
+Medzitým si pripravíme restovanú zeleninu so šampiňónmi. Na väčšej panvici rozohrejeme trochu olivového oleja, pridáme na kocky nakrájanú slaninu a nadrobno nasekané strúčiky cesnaku. Premiešame a chvíľu spolu restujeme. Cuketu, šampiňóny a vopred uvarené zemiaky nakrájané na približne rovnako veľké kúsky pridáme restovať na panvicu. Pridáme maslo, ochutíme soľou, čiernym korením a nasekaným rozmarínom. Orestovanú zeleninu preložíme ku kuracím štvrtiam do zapekacej misy, prilejeme zvyšné biele víno a pečieme pri 200 °C ďalších 45 minút.
+### Servírovanie
+Pečené kuracie štvrte podávame s pečenou zeleninou a šampiňónmi.
+
+=== kuracie_kari_s_basmati_ryzou
+nazov: Kuracie karí s Basmati ryžou
+pod: kuracie
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/kuracie-kari-s-basmati-ryzou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g kuracích pŕs | kuracie prsia | kuracie_prsia | 500 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 -2 štipľavé papričky | štipľavá paprička | chilli_paprika | 1 | ks
+6 -7 cm kúsok zázvoru | zázvor | zazvor | 6 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1/3 ananásu | ananásu | ovocie | 0.333 | ks
+1 cuketa | cuketa | cuketa | 1 | ks
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+1 lyžica karí korenia | karí korenie | kari_korenie | 1 | lyzica
+1 lyžica masla | maslo | maslo | 1 | lyzica
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml
+limetková alebo citrónová šťava podľa chuti | citrón | citron | 0 | 
+250 g Basmati ryže | ryža | ryza | 250 | g
+1 hrsť nasekanej čerstvej pažítky | pažítka | pazitka | 1 | hrst
+[postup]
+Cibuľu, štipľavú papričku zbavenú semienok a očistený zázvor nasekáme nadrobno. Orestujeme ich na rozohriatej panvici s olivovým olejom. Po chvíli pridáme umyté a osušené kuracie prsia nakrájané na menšie kocky. Ochutíme soľou a korením.
+Očistený ananás a cuketu nakrájame na približne rovnako veľké kúsky ako kuracie prsia a pridáme na panvicu restovať. Po chvíli prisypeme trstinový cukor a karí korenie. Keď sa cukor rozpustí, pridáme maslo. Počkáme, kým sa rozpustí a podlejeme smotanou.
+Karí varíme na miernom ohni asi 5 minút, kým omáčka trochu nezhustne. Dochutíme limetkovou alebo citrónovou šťavou.
+Ryžu varíme vo vriacej osolenej vode asi 10 minút. Potom scedíme a necháme odkvapkať. Na záver k nej primiešame najemno nasekanú pažítku.
+### Servírovanie
+Ryžu a kuracie karí servírujeme v samostatných miskách.
+
+=== pecene_kurca_s_rukolovym_pestom_a_zemiakovym
+nazov: Pečené kurča s rukolovým pestom a zemiakovým pyré
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecene-kurca-s-rukolovym-pestom-a-zemiakovym-pyre | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 celé kurča | kurča | kurca | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+250 ml suchého bieleho vína | biele suché víno | vino_biele | 250 | ml
+125 g rukoly | rukola | rukola | 125 | g
+1 hrsť vlašských orechov | vlašské orechy | orechy | 1 | hrst
+50 g syra Grana Padano | grana padano | parmezan | 50 | g
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+100 g masla | maslo | maslo | 100 | g
+[postup]
+### Pečené kurča s pestom
+Umyté a osušené kurča rozdelíme na 4 časti a vložíme do pekáča. Osolíme, okoreníme a podlejeme bielym vínom. Pečieme v rúre pri teplote 200 °C asi 45 minút.
+Medzitým pripravíme rukolové pesto. Rukolu umyjeme a osušíme. Vložíme do sekacieho mixéra, pridáme vlašské orechy, nastrúhaný syr Grana Padano, 1 roztlačený strúčik cesnaku, olivový olej (asi 75 ml), soľ a mleté čierne korenie. Dôkladne rozmixujeme na hustejšiu hladkú pastu. Podľa potreby môžeme pridať olivový olej. Rukolovým pestom potrieme predpečené kurča a dáme do rúry ešte na 5 minút zapiecť.
+### Zemiakové pyré
+Zemiaky ošúpeme a uvaríme domäkka v osolenej vode. Na panvici rozpustíme 100 g masla a 100 ml olivového oleja.
+V šľahacom mixéri rozmixujeme scedené uvarené zemiaky a rozpustené maslo s olivovým olejom na hladkú kašu. Podľa chuti dosolíme.
+### Servírovanie
+Na tanier naložíme zemiakové pyré, polejeme ho výpekom z kurčaťa a pridáme upečené kurča s rukolovým pestom.

@@ -108,3 +108,6 @@ EQ += [("vaz","hmotnost"),("utren","roztlac"),("skroj","mesiac"),("zavaren","kom
        ("spek","slanin"),("naklad","steriliz"),("podeln","pozdlz"),("libov","chud"),("prorost","preraste"),("okurk","uhoriek"),("drobno","nadrobno"),("nov","nov")]
 EQ += [("svazan","zviazan"),("stouchan","stlacen"),("tence","tenko"),("kapustic","ruzick"),("kapustic","kel"),("obou","oboch"),("kren","chren"),("zapras","popras")]
 EQ += [("jalov","boriev"),("husi","husac"),("plecko","pliecko")]
+EQ += [("kohout","kohut"),("rajsk","paradaj"),("muzou","mozu"),("temer","takmer"),("kachn","kacac"),("kachn","kacic"),("housk","zeml"),("rizk","rezn"),("rizk","rezan"),
+       ("narad","nahrad"),("krut","morcac"),("dlouhozrn","dlhozrn"),("popr","prip"),("stejnomern","rovnak"),("napric","priecn"),("vyhonk","klick"),("chene","")]
+EQ += [("prsa","prsn"),("lzick","lyzick"),("popr","prip")]

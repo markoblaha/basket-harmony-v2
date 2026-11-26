@@ -1319,6 +1319,22 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     hovädzie kocky priradené ako bravčové, jahňacie kolená ako bravčové, prášok do pečiva ako pečivo, žltý hrach
     ako hrášok (pravidlá doplnené do mapovania). Nové potraviny: tortilla, teľacia pečeň, borievky. Zajac = zverina
     (potravina jelenie – zverina vo filtri).
+    **Hydina – celá kategória (26. 11., `davka19` Kuchyňa Lidla 90 + `davka20` Apetit/Recepty.cz 18, batch 48):**
+    kuracie 63 (paprikáš, perkelt, pečené kurča so žemľovou plnkou, kura na zemiakoch, plnené prsia, štvrte na víne,
+    kung pao, teriyaki, kari, madrás, zelené kari, fajitas, gyros, souvlaki, satay, buffalo krídelka, pečienky na
+    cibuľke, kohút na víne, mamičkino kura na paprike, sliepka na paprike s nokmi…), kačica a hus 23 (pečená kačica
+    s lokšami, kačica s kapustou a špeclami, pomaly pečená kačica, konfitované kačacie a husacie stehná, martinská
+    hus…), morka 22 (plnené prsia s camembertom, stehná na víne, morčací guláš, pečená plnená morka, vyprážané
+    morčacie rezne…). **Hydina: 109 receptov.** Vyradené: fotka z fotobanky (Apetit: kura na paprike – Shutterstock,
+    pečené kura s rozmarínom – Unsplash, kačica na pomarančoch – Stockvault, pikantné krídelká – Pexels), fotka pod
+    600 px (konfitovaná kačica, morčací segedín), bez porcií (kura na citróne, KFC kura), bez fotky (kuracie
+    rezančeky), bez množstiev (pečené krídla). 17 receptov s menšou fotkou (600–880 px). Kontroly: 0 chýb okrem
+    posúdených (vynechané odkazy „Pozri si aj…“, odkaz na článok „35 najlepších príloh“, kurací paprikáš – stránka
+    má suroviny ako odrážky, štruktúra ich nečíta, ručne sedí). Opravy: nadpis „Varené zemiaky…“ omylom ako krok,
+    rozdelený odsek pri sliepke, podnadpisy medzi surovinami pri buffalo krídelkach → skupiny, kačací vývar a masť
+    priradené ako kačica, značky Lidla (Biotrend, Majestät, Chêne d´Argent, Marlene…). Nové potraviny: morčacie
+    prsia, kuracie krídla, hus, lokše, šúľance, ajvar, chilli omáčka, ustricová omáčka, šalvia, šafran, kari listy,
+    píniové oriešky. Množstvá v postupe: „prsia“ už nezachytia „prstom“.
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)
