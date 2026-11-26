@@ -82,10 +82,18 @@ def timer(t):
     if re.search(r"pred začatím|pred začiatkom", t): return None
     # čas v podmienke („Ak šľaháte ručne, trvá to asi 40 minút“) nie je časovač kroku
     if re.search(r"(^|[.!?]\s+)(Ak|Pokiaľ|Keby)\b[^.]*\d+\s*(minút|minúty|hodín|hodiny)", t): return None
-    m = re.findall(r"(\d+)(?:\s*[–-]\s*\d+)?\s*(minút|minúty|minútu|min\b|hodín|hodiny|hodinu)", t)
-    if len(m) != 1: return None
-    v = int(m[0][0]) * (60 if m[0][1].startswith("hod") else 1)
-    return v if v <= 180 else None
+    # číslo aj so zlomkom („1 a 1/2 hodiny“, „1,5 hodiny“, „1/2 hodiny“); čas slovom („pol hodiny“, „štvrťhodinu“, „hodinu“)
+    # sa ráta ako ďalší čas – pri dvoch časoch v kroku nie je jasné, ktorý je časovač
+    num = r"(?<![\d/,.])(\d+ a \d/\d|\d+/\d+|\d+(?:[,.]\d+)?)"
+    m = re.findall(num + r"(?:\s*[–-]\s*\d+(?:[,.]\d+)?)?\s*(minút|minúty|minútu|min\b|hodín|hodiny|hodinu)", t)
+    slovom = re.findall(r"(?<!\d )(?<![\d\w])(pol\s*hodin\w*|polhodin\w*|štvrť\s*hodin\w*|štvrťhodin\w*|trištvrte\s*hodin\w*|hodinu|hodinku|minútku|pol minúty)", t)
+    if len(m) + len(slovom) != 1 or not m: return None
+    x = m[0][0]
+    if " a " in x: a, f = x.split(" a "); v = int(a) + int(f.split("/")[0]) / int(f.split("/")[1])
+    elif "/" in x: v = int(x.split("/")[0]) / int(x.split("/")[1])
+    else: v = float(x.replace(",", "."))
+    v = round(v * (60 if m[0][1].startswith("hod") else 1))
+    return v if 0 < v <= 180 else None
 
 def nums(s):
     return {x.replace(",", ".") for x in re.findall(r"\d+(?:[.,]\d+)?", s)}

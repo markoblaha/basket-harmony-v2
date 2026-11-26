@@ -1280,6 +1280,10 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     krokmi skupiny berie surovinu z hlavného zoznamu („krkovičku osoľte“ nie je soľ do knedlí), worcester ≠ „pripravená
     omáčka“, jednotka „hláv“; porovnanie 2 815 krokov 577 receptov – ~35 zmien, všetky ručne prejdené ako zlepšenie
     (doplnené množstvá, kde sa doteraz pre dve rovnaké potraviny v rôznych skupinách nezobrazilo nič).
+    Časovač kroku (`linka.py timer`): „1 a 1/2 hodiny“ dávalo 120 min (čítalo „2 hodiny“) – teraz 90; rozumie aj „1,5 hodiny“
+    a čas slovom („pol hodiny“, „štvrť hodiny“, „hodinu“) ráta ako ďalší čas (dva časy v kroku = bez časovača). V DB opravené
+    3 kroky dávky 45; staršie recepty majú časovače z predchádzajúcej logiky a ostali (~50 rozdielov, väčšinou kroky s dvoma
+    časmi – na prípadné rozhodnutie, či ich zjednotiť).
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)
