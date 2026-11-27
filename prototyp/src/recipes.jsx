@@ -94,21 +94,22 @@ export function PlanSheet({ open, close, day, rid }) {
 }
 
 // Pridanie surovín receptu: kúpi sa všetko, čo v recepte nie je označené „mám doma“.
-// Predvolene vznikne nový zoznam „Nákup k receptu“ (názov sa dá zmeniť); názov receptu je v bubline na karte zoznamu.
+// Predvolene vznikne nový zoznam s názvom receptu (názov sa dá zmeniť).
 const RECIPE_LIST = 'Nákup k receptu';
 export function AddRecipeSheet({ open, close, rid, por }) {
   const { S, act, toast, jump } = useApp();
   const r = recipeById(rid, S);
   const lists = S.lists.filter((l) => !l.live);
   const [lid, setLid] = useState(null); // null = nový zoznam
-  const [name, setName] = useState(RECIPE_LIST);
+  const [name, setName] = useState((r && r.n) || RECIPE_LIST);
+  useEffect(() => { if (open && r) setName(r.n); }, [open, rid]);
   const [day, setDay] = useState(null);
   const L = lists.find((l) => l.id === lid);
   const k = (por || r.por) / r.por;
   const cand = r.ing.filter((x) => PRODUCTS[x[0]] && !hasHome(S, rid, x[0], x[3])).map(([pid, use]) => ({ pid, q: buyQty(pid, use * k) }));
   const today = new Date();
   const total = cand.reduce((a, x) => { const u = unitPrice(x.pid, S, L && L.store); return a + (u ? u.up * x.q : 0); }, 0);
-  const title = name.trim() || RECIPE_LIST;
+  const title = name.trim() || (r && r.n) || RECIPE_LIST;
   const add = () => {
     const grp = { rid, label: `Na ${r.n.charAt(0).toLowerCase() + r.n.slice(1)}` + (day ? ` · ${dayName(new Date(day)).toLowerCase()}` : ''), day };
     const items = cand.map((x) => ({ pid: x.pid, q: x.q, u: PRODUCTS[x.pid].u === 'kg' || PRODUCTS[x.pid].u === 'l' ? PRODUCTS[x.pid].u : 'ks', grp }));

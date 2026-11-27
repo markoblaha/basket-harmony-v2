@@ -84,7 +84,7 @@ export const CHAPTERS = [
       base: (S) => sig(S.recipeHave), done: (S, w, b) => sig(S.recipeHave) !== b },
     { kind: 'task', at: 'recipe', sel: '.scr.top .dock .btn.pri', hand: [.5, .5], pos: 'top', t: 'Suroviny do nákupu', x: 'Ťukni „Pridať“. Appka sa opýta, do ktorého zoznamu.',
       done: (S, w) => w.sheet === 'addRecipe' },
-    { kind: 'task', at: 's-addRecipe', sel: (r) => [...r.querySelectorAll('.sheet .btn.pri')].pop(), hand: [.5, .5], pos: 'top', t: 'Potvrď', x: 'Predvolene vznikne nový zoznam „Nákup k receptu“. Ťukni na tlačidlo dole.',
+    { kind: 'task', at: 's-addRecipe', sel: (r) => [...r.querySelectorAll('.sheet .btn.pri')].pop(), hand: [.5, .5], pos: 'top', t: 'Potvrď', x: 'Predvolene vznikne nový zoznam s názvom receptu. Ťukni na tlačidlo dole.',
       base: (S) => sig(S.lists.map((l) => l.items.length)), done: (S, w, b) => !w.sheet && sig(S.lists.map((l) => l.items.length)) !== b,
       ok: 'Suroviny sú v nákupe. Na karte zoznamu vidno, ku ktorému receptu patria.' },
   ] },

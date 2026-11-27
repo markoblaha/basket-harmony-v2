@@ -197,7 +197,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
   );
 }
 
-/** Pridanie surovín receptu do zoznamu (nový „Nákup k receptu“ alebo existujúci) a voliteľne deň v pláne. */
+/** Pridanie surovín receptu do zoznamu (nový – predvolene s názvom receptu – alebo existujúci) a voliteľne deň v pláne. */
 export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; onClose: () => void; r: Recipe; portions: number }) {
   const { household } = useHousehold();
   const toast = useToast();
@@ -208,12 +208,16 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const est = useEstimator(household.id);
   const { isHome } = useHave();
   const [lid, setLid] = useState<string | null>(null);
-  const [name, setName] = useState(t("rk.recipeList"));
+  // nový zoznam sa predvolene volá ako recept (dá sa prepísať)
+  const [name, setName] = useState(r.name || t("rk.recipeList"));
+  useEffect(() => {
+    if (open) setName(r.name || t("rk.recipeList"));
+  }, [open, r.name]);
   const [day, setDay] = useState<string | null>(null);
   const L = lists.find((l) => l.id === lid);
   const cand = recipeRows(r, portions, recipes.find, est, isHome).filter((x) => !x.home);
   const total = fullCost(cand);
-  const title = name.trim() || t("rk.recipeList");
+  const title = name.trim() || r.name || t("rk.recipeList");
   const a = art(r);
   const today = new Date();
 

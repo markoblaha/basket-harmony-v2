@@ -344,6 +344,10 @@ nepreskočí; `napovedy.cjs` a celá ukážka `sprievodca.cjs FLOW=all` (37 krok
 
 ## Otvorené (návrhy čakajú na rozhodnutie majiteľa)
 
+- **Zoznam z receptu má názov receptu (27. 11., pokyn majiteľa):** v paneli Pridať suroviny (`AddRecipeSheet` v
+  `features/recipes/sheets.tsx`) je predvolený názov nového zoznamu názov receptu (predtým „Nákup k receptu“), dá sa
+  prepísať; rovnako v ukážke (`prototyp/src/recipes.jsx`, text sprievodcu). Overené v appke s testovacím účtom.
+
 - **Pridávanie do zoznamu – IMPLEMENTOVANÉ v testovacej appke (13. 11. 2026, pokyn „implementuj to do testovacej aplikácie“,
   čaká na skúšku na iPhone):** podľa odporúčaní návrhu (klávesnica pri posúvaní ostáva, potvrdenie v zozname bez hlášok,
   vodorovné bubliny, pridanie hneď). `Composer` v `ListParts.tsx`: okno nad klávesnicou má hlavičku (‹ · názov · „N položiek
