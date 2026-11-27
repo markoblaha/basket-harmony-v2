@@ -429,6 +429,31 @@ Object.assign(FOODS, {
   safran: f("Šafran", "pantry", [310, 11.4, 65, 0, 5.9, 1.6, 3.9, 0.4], { pack: { g: 1 }, al: [] }), // fdc 170934
   kari_listy: f("Kari listy", "produce", [108, 6, 18.7, 0, 1, 0.1, 6.4, 0.01], { loose: true, al: [] }), // čerstvé listy kari (curry leaves)
   piniove_oriesky: f("Píniové oriešky", "pantry", [673, 13.7, 13.1, 3.6, 68.4, 4.9, 3.7, 0.01], { lyz: 9, pack: { g: 50 }, al: ["orechy"] }), // fdc 170591
+  treska: f("Treska", "meat_fish", [82, 17.8, 0, 0, 0.7, 0.1, 0, 0.14], { loose: true, al: ["ryby"] }), // fdc 171955
+  tuniak: f("Tuniak (steak)", "meat_fish", [109, 24.4, 0, 0, 0.5, 0.2, 0, 0.11], { loose: true, al: ["ryby"] }), // fdc 175159
+  tuniak_konzerva: f("Tuniak vo vlastnej šťave", "pantry", [116, 25.5, 0, 0, 0.8, 0.2, 0, 0.85], { pack: { g: 160 }, al: ["ryby"] }), // fdc 175158
+  morsky_vlk: f("Morský vlk", "meat_fish", [97, 18.4, 0, 0, 2, 0.5, 0, 0.17], { loose: true, edible: 0.5, al: ["ryby"] }), // fdc 175139
+  zubac: f("Zubáč", "meat_fish", [84, 19.1, 0, 0, 0.7, 0.1, 0, 0.13], { loose: true, al: ["ryby"] }), // fdc 175160 (walleye)
+  prazma: f("Pražma", "meat_fish", [105, 19.6, 0, 0, 2.9, 0.6, 0, 0.18], { loose: true, edible: 0.5, al: ["ryby"] }), // fdc 175128 (porgy)
+  stuka: f("Šťuka", "meat_fish", [88, 19.3, 0, 0, 0.7, 0.1, 0, 0.1], { loose: true, al: ["ryby"] }), // fdc 175150
+  sumec: f("Sumček africký", "meat_fish", [105, 16.4, 0, 0, 4.4, 1, 0, 0.11], { loose: true, al: ["ryby"] }), // fdc 175133 (catfish)
+  makrela: f("Makrela", "meat_fish", [205, 18.6, 0, 0, 13.9, 3.3, 0, 0.23], { loose: true, al: ["ryby"] }), // fdc 175119
+  sardinky: f("Sardinky v oleji", "pantry", [208, 24.6, 0, 0, 11.5, 1.5, 0, 0.77], { pack: { g: 125 }, al: ["ryby"] }), // fdc 175139
+  kalmare: f("Kalmáre", "meat_fish", [92, 15.6, 3.1, 0, 1.4, 0.4, 0, 0.11], { loose: true, al: ["makkyse"] }), // fdc 174220
+  kaviar: f("Kaviár", "pantry", [264, 24.6, 4, 0, 17.9, 4.1, 0, 3.7], { pack: { g: 50 }, al: ["ryby"] }), // fdc 173678
+  quinoa: f("Quinoa", "pantry", [368, 14.1, 64.2, 0, 6.1, 0.7, 7, 0.01], { pack: { g: 500 }, al: [] }), // fdc 168874
+  polenta: f("Polenta (kukuričná krupica)", "pantry", [370, 8.1, 79, 0.6, 1.7, 0.2, 3.9, 0.01], { pack: { g: 500 }, al: [] }), // fdc 168888
+  halloumi: f("Halloumi", "dairy_eggs", [321, 21, 2.2, 2.2, 25, 17, 0, 2.7], { pack: { g: 225 }, al: ["mlieko"] }), // priemer
+  udeny_syr: f("Údený syr (oštiepok, scamorza)", "dairy_eggs", [330, 24, 1, 1, 26, 16, 0, 2], { pack: { g: 150 }, al: ["mlieko"] }), // priemer
+  tvarozky: f("Olomoucké tvarôžky", "dairy_eggs", [123, 28, 0.2, 0.2, 0.6, 0.4, 0, 5.4], { pack: { g: 125 }, al: ["mlieko"] }), // priemer
+  wasabi: f("Wasabi pasta", "pantry", [292, 2.2, 47, 0, 11, 1, 6, 6], { lyz: 10, pack: { g: 43 }, al: ["horcica"] }), // priemer (chren, horčica)
+  bbq_omacka: f("BBQ omáčka", "pantry", [172, 0.8, 40.8, 33, 0.6, 0.1, 0.9, 1.03], { lyz: 17, pack: { ml: 500 }, al: [] }), // fdc 174524
+  bambusove_vyhonky: f("Bambusové výhonky (konzerva)", "pantry", [19, 1.8, 3.2, 1.1, 0.4, 0.1, 1.4, 0.01], { pack: { g: 225 }, al: [] }), // fdc 169211
+  bechamel: f("Bešamelová omáčka", "dairy_eggs", [100, 3, 8, 4, 6, 3.5, 0.2, 0.4], { pack: { ml: 500 }, al: ["lepok", "mlieko"] }), // priemer
+  holandska_omacka: f("Holandská omáčka", "dairy_eggs", [486, 3, 2, 1, 52, 30, 0, 1], { lyz: 15, pack: { ml: 250 }, al: ["vajcia", "mlieko"] }), // priemer
+  krevetove_lupienky: f("Krevetové lupienky", "pantry", [530, 3, 62, 3, 30, 3, 1, 1.5], { pack: { g: 100 }, al: ["korysovce"] }), // priemer
+  lad: f("Ľad (kocky)", "frozen", [0, 0, 0, 0, 0, 0, 0, 0], { pack: { g: 1000 }, al: [] }),
+  cakanka: f("Čakanka (puky)", "produce", [17, 0.9, 4, 0.3, 0.1, 0, 3.1, 0.01], { g: 125, loose: true, al: [] }), // fdc 169988
   morcacie_prsia: f("Morčacie prsia", "meat_fish", [114, 23.7, 0.1, 0, 1.5, 0.4, 0, 0.15], { loose: true, al: [] }), // fdc 171479
   kuracie_kridla: f("Kuracie krídla", "meat_fish", [191, 17.5, 0, 0, 12.9, 3.7, 0, 0.2], { loose: true, edible: 0.7, al: [] }), // fdc 171458
   hus: f("Husacie mäso", "meat_fish", [371, 15.9, 0, 0, 33.6, 9.8, 0, 0.18], { loose: true, al: [] }), // fdc 172411

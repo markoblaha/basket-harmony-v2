@@ -1,0 +1,439 @@
+=== cuketove_placky_s_lososom
+nazov: Cuketové placky s lososom
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/cuketove-placky-s-lososom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 filety lososa | losos | losos | 2 | ks
+1 cuketa | cuketa | cuketa | 1 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 vajce | vajcia | vajce | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica
+olivový olej | olivový olej | olivovy_olej | 0 | 
+šťava z 1 citróna | citrón | citron | 1 | ks
+1 hrsť šalátu mix | listový šalát | salat_ladovy | 1 | hrst
+1 hrsť cherry paradajok | paradajky | paradajky | 1 | hrst
+[postup]
+V mise zmiešame umytú cuketu nastrúhanú na jemno, jednu bielu časť lahôdkovej cibuľky a cesnak nasekané na drobno, vajce, soľ, korenie a múku. Z pripraveného cesta na rozohriatej panvici s olejom opekáme menšie placky z obidvoch strán do zlatista. Filety lososa stiahneme z kože, osolíme, okoreníme a opekáme na rozohriatej panvici s olejom z obidvoch strán do zlatohneda. Tesne pred dokončením pokvapkáme šťavou z ½ citróna. V mise zmiešame šalát, paradajky nakrájané na menšie kúsky a cibuľku na tenké rezance. Ochutíme olejom, šťavou z ½ citróna, soľou a korením.
+### Servírovanie
+Na tanier naservírujeme porciu placiek, na ne položíme lososa a dozdobíme šalátom.
+
+=== krevetovy_koktail
+nazov: Krevetový koktail
+pod: morske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/krevetovy-koktail | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 uhorka | šalátová uhorka | uhorka | 1 | ks
+1 hrsť cherry paradajok | paradajky | paradajky | 1 | hrst
+1 avokádo | avokádo | avokado | 1 | ks
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1,5 limetky (šťava z 1 limetky + šťava z ½ limetky) | limetková šťava | limetka | 1.5 | ks
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+400 g smotanového jogurtu gréckeho typu | grécky jogurt | jogurt_grecky | 400 | g
+2 lyžice majonézy | majonéza | majoneza | 2 | lyzica
+2 lyžice kečupu | kečup | kecup | 2 | lyzica
+2 stredne veľké bagety | bageta | bageta | 2 | ks
+500 g varených lúpaných kreviet | krevety | krevety | 500 | g
+½ ľadového šalátu | ľadový šalát | salat_ladovy | 0.5 | ks
+[postup]
+Očistenú uhorku pozdĺžne prekrojíme. Pomocou lyžičky z nej vydlabeme jadierka a nakrájame ju na malé kocky. Pridáme do misy spolu s nakrájanými paradajkami a avokádom. Dochutíme soľou, korením, olejom, šťavou z jednej limetky a nasekaným koriandrom.
+V druhej miske zmiešame jogurt, majonézu a kečup. Osolíme, okoreníme, pridáme šťavu z polovice limetky a umyté a dôkladne osušené krevety.
+Na grile opečieme bagety.
+### Servírovanie
+Na spodok taniera naservírujeme na rezance nasekaný ľadový šalát, naň uložíme pripravenú zeleninovú zmes a na vrch dáme dresing s krevetami. Dozdobíme lístkami koriandra a podávame s opečenými bagetami, ktoré ešte pokvapkáme olejom.
+
+=== rybie_prsty_s_domacou_tatarskou_omackou
+nazov: Rybie prsty s domácou tatárskou omáčkou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/rybie-prsty-s-domacou-tatarskou-omackou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+## Rybie prsty
+2 vajcia | vajcia | vajce | 2 | ks | Rybie prsty
+1 lyžica horčice | horčica | horcica | 1 | lyzica | Rybie prsty
+šťava z 1 citróna | citrón | citron | 1 | ks | Rybie prsty
+soľ | soľ | sol | 0 |  | Rybie prsty
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Rybie prsty
+500 g tmavej tresky | treska | treska | 500 | g | Rybie prsty
+1 pohár hladkej múky | hladká múka | muka | 1 | ks | Rybie prsty
+1 pohár strúhanky | strúhanka | struhanka | 1 | ks | Rybie prsty
+1 pohár slnečnicového oleja | olej | olej | 1 | ks | Rybie prsty
+## Tatárska omáčka
+3 zavárané uhorky | šalátová uhorka | uhorka | 3 | ks | Tatárska omáčka
+10 kusov celých marinovaných šampiňónov | šampiňóny | sampinony | 10 | ks | Tatárska omáčka
+2 lyžice pažítky | pažítka | pazitka | 2 | lyzica | Tatárska omáčka
+1/2 pohára majonézy | majonéza | majoneza | 0.5 | ks | Tatárska omáčka
+1/2 pohára bieleho jogurtu | biely jogurt | jogurt_biely | 0.5 | ks | Tatárska omáčka
+2 lyžice horčice | horčica | horcica | 2 | lyzica | Tatárska omáčka
+1 lyžica citrónovej šťavy | citrón | citron | 1 | lyzica | Tatárska omáčka
+soľ | soľ | sol | 0 |  | Tatárska omáčka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Tatárska omáčka
+[postup]
+### Rybie prsty
+[Rybie prsty] Vajíčka rozšľaháme a ochutíme horčicou, šťavou z citróna, soľou a korením. Dôkladne premiešame, aby sa všetky suroviny spojili. Filety tresky nakrájame sa pásiky a obalíme najskôr v múke, potom v ochutených vajíčkach a nakoniec v strúhanke.
+[Rybie prsty] Na panvici zohrejeme olej a rybie prsty v ňom vypražíme do zlatohneda.
+### Tatárska omáčka
+[Tatárska omáčka] Uhorky, hríby a pažítku nasekáme úplne nadrobno. Preložíme do misky a pridáme majonézu, jogurt a horčicu. Pridáme šťavu z citróna, ochutíme soľou, čiernym korením a dôkladne premiešame. Necháme odstáť v chladničke.
+### Servírovanie
+Rybie prsty podávame domácou tatárskou omáčkou.
+
+=== losos_so_spenatom_a_cesnakom
+nazov: Losos so špenátom a cesnakom
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/losos-so-spenatom-a-cesnakom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+300 – 400 g čerstvého špenátu | mladý špenát | spenat | 300 | g
+1 lyžica masla | maslo | maslo | 1 | lyzica
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+150 g slaného gréckeho syra | grécky syr | feta | 150 | g
+4 porcie lososa | losos | losos | 4 | ks
+2 lyžice nasekaných vlašských orechov | vlašské orechy | orechy | 2 | lyzica
+[postup]
+Špenát krátko orestujeme na masle a najemno nasekanom cesnaku. Ochutíme trochou soli a mletého čierneho korenia. Na záver pridáme grécky syr nakrájaný na menšie kocky.
+Lososa osolíme a okoreníme, naložíme naň špenát a posypeme nasekanými vlašskými orechmi. Pečieme v rúre pri teplote 180 °C asi 25 minút.
+
+=== zavitky_zo_pstruha_s_tvarohovymi_gnocchmi
+nazov: Závitky zo pstruha s tvarohovými gnocchmi
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 50 min
+zdroj: https://kuchynalidla.sk/recepty/zavitky-zo-pstruha-s-tvarohovymi-gnocchmi | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1 kg pstruha dúhového alebo pstruha lososovitého | pstruh | pstruh | 1000 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+200 g zeleniny (mrkva, zeler, pór) | mrkva | mrkva | 200 | g
+100 g koreňovej zeleniny na prípravu vývaru | vývar | vyvar | 100 | g
+10 guľôčok nového korenie | nové korenie | nove_korenie | 10 | ks
+10 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 10 | ks
+10 bobkových listov | bobkové listy | bobkovy_list | 10 | ks
+1 a ½ cibule | cibuľa | cibula | 1.5 | ks
+soľ s jódom | soľ | sol | 0 | 
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml
+300 g mäkkého tučného tvarohu | tvaroh | tvaroh | 300 | g
+100 g syra grana padano | grana padano | parmezan | 100 | g
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks
+110 g hladkej múky | hladká múka | muka | 110 | g
+4 lyžice masla | maslo | maslo | 4 | lyzica
+zelená časť lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 0 | 
+250 ml rybieho vývaru | vývar | vyvar | 250 | ml
+50 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 50 | ml
+100 ml mlieka | mlieko polotučné | mlieko | 100 | ml
+[postup]
+### Zelenina
+Pór rozrežeme na polovicu a nakrájame na tenké dlhé pásiky. Zopár pásikov odoberieme a krátko oblanšírujeme vo vriacej osolenej vode. Scedíme a osušíme. Zvyšný pór, spolu s mrkvou a zelerom nakrájanými na tenké pásiky, uvaríme vo vriacej osolenej vode domäkka. Potom scedíme a necháme odkvapkať.
+### Závitky zo pstruha
+Z umytých a osušených pstruhov pripravíme filety, ktoré dôkladne očistíme od kostí. Z každej odstránime kožu, okoreníme a osolíme. Na každý filet položíme uvarenú zeleninu a zvinieme. Závitky zviažeme tenkým pásikom oblanšírovaného póru.
+Do väčšieho hrnca pridáme 50 ml vína, 50 ml rybieho vývaru, 5 guľôčok nového, 5 guľôčok čierneho korenia, 5 bobkových listov a 1 cibuľu. Osolíme a privedieme pod bod varu. Do hrnca vložíme závitky, prikryjeme pokrievkou a pošírujeme 5 – 6 minút.
+### Rybí vývar
+Do hrnca s 1 l vody vložíme kosti a odrezky zo pstruhov a 100 g koreňovej zeleniny (40 g mrkvy, 30 g petržlenu, 30 g zeleru). Pridáme zvyšné bobkové listy, guľôčky nového a čierneho korenia. Vývar varíme približne 1 hodinu. Potom scedíme a použijeme na prípravu omáčky.
+### Tvarohové gnocchi
+V miske zmiešame tvaroh, nastrúhaný syr grana padano, žĺtky a 100 g múky. Vypracujeme cesto, ktoré odložíme na 30 minút do chladničky. Cesto preložíme na pomúčenú pracovnú plochu a vytvarujeme z neho rukami valček hrubý približne 2 cm. Z valčeka odkrajujeme gnocchi (dlhé asi 3 cm). Varíme ich vo vriacej vode približne 3 - 4 minúty. Uvarené gnocchi scedíme (trošku vody, v ktorej sa varili, odložíme na neskôr). Gnocchi preložíme do panvice, pridáme zachytenú tekutinu a 1 lyžicu masla. Ochutíme najemno nasekanou lahôdkovou cibuľkou, čiernym korením a zľahka prehodíme.
+### Omáčka
+½ cibule nakrájame najemno a orestujeme ju v hrnci na 3 lyžiciach masla. Pridáme 1 lyžicu múky a rozmiešame. Podlejeme zvyšným vínom a počkáme, kým základ na omáčku trochu zhustne. Potom prilejeme 200 ml rybieho vývaru a varíme približne 10 minút. Na záver do omáčky prilejeme smotanu a necháme prejsť varom. Stiahneme z ohňa, pridáme studené mlieko a mixujeme tyčovým mixérom do peny.
+### Servírovanie
+Závitky zo pstruha servírujeme v hlbokom tanieri spolu s tvarohovými gnocchmi a omáčkou.
+
+=== restovany_pstruh_s_paprikovym_catni
+nazov: Restovaný pstruh s paprikovým čatní
+pod: ryby
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/restovany-pstruh-s-paprikovym-catni | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 kg pstruha dúhového alebo pstruha lososovitého | pstruh | pstruh | 1000 | g
+1 menšia cibuľa | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+bio olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+1 lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+1 - 2 štipľavé papričky | štipľavá paprička | chilli_paprika | 1 | ks
+80 ml bieleho suchého vína | biele suché víno | vino_biele | 80 | ml
+čerstvý tymian | tymian | tymian | 0 | 
+1 limetka | limetka | limetka | 1 | ks
+1 francúzska bageta (z predchádzajúceho dňa) | bageta | bageta | 1 | ks
+100 g prosciutta | prosciutto | sunka_serrano | 100 | g
+300 g listového šalátu (poľníček, rukola, farebný mix šalátov) | rukola | rukola | 300 | g
+2 citróny | citrón | citron | 2 | ks
+50 g syra grana padano | grana padano | parmezan | 50 | g
+2 lyžice masla | maslo | maslo | 2 | lyzica
+feniklová vňať na ozdobu | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+### Paprikové čatní
+Cibuľu a cesnak nasekáme nadrobno a orestujeme v menšom hrnci na troche olivového oleja. Osolíme, okoreníme, pridáme bobkové listy a restujeme dozlatista. Potom pridáme paradajkový pretlak a trstinový cukor. Keď cukor skaramelizuje, pridáme na malé kocky nakrájané červené papriky a štipľavé papričky, z ktorých sme odstránili semienka. Podlejeme vínom. Dusíme na miernom ohni pod pokrievkou 20 – 30 minút, kým paprika nezmäkne a čatní nezačne hustnúť. Na záver dochutíme nasekaným tymianom, limetkovou šťavou a podľa potreby soľou a korením.
+### Šalát s chrumkavým prosciuttom a krutónmi
+Z bagety odkrojíme kôrku a striedku nakrájame na menšie kocky. Orestujeme ich na panvici na troche olivového oleja dozlatista. Ochutíme soľou a čiernym korením.
+Prosciutto opečieme na panvici (bez pridania tuku) dochrumkava a necháme trochu vychladnúť.
+Umyté a osušené šalátové listy preložíme do väčšej misky. Pridáme k nim nalámané alebo nakrájané chrumkavé prosciutto a krutóny. Šalát ochutíme citrónovou šťavou, soľou, korením a olivovým olejom. Na záver pridáme hoblinky syra grana padano a zľahka premiešame.
+### Restovaný pstruh
+Umytých a očistených pstruhov zbavíme šupín a pripravíme z nich filety. Ochutíme soľou a čiernym korením. Orestujeme ich na panvici na troche olivového oleja najskôr na strane s kožou. Môžeme jemne pritlačiť, aby sa koža prepiekla rovnomerne. Filety otočíme a pečieme na miernom ohni ďalej. Potom pridáme maslo a počkáme, kým sa rozpustí. Stiahneme z ohňa a pokvapkáme šťavou z druhého citróna. Necháme na panvici dôjsť.
+### Servírovanie
+Filet zo pstruha podávame s paprikovým čatní a chrumkavým šalátom. Jedlo môžeme dozdobiť feniklovou vňaťou.
+### Tip
+Tento recept si môžete pripraviť zo všetkých čerstvých rýb, ktoré nájdete v našej ponuke. Stačí, keď filety umyjeme, osušíme, ochutíme soľou a čiernym korením. Opekáme ich panvici na troche olivového oleja 8 – 12 minút v závislosti od hrúbky ryby najskôr na strane s kožou (2/3 celkového času). Môžeme ich jemne pritlačiť, aby sa koža prepiekla rovnomerne. Potom otočíme, pokvapkáme citrónovou alebo limetkovou šťavou, pridáme kúsok masla a dopekáme na miernom plameni.
+
+=== tuniakova_natierka
+nazov: Tuniaková nátierka
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/tuniakova-natierka | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+## Tuniaková nátierka
+1 konzerva tuniaka v oleji | olej | olej | 1 | ks | Tuniaková nátierka
+4 sušené paradajky v oleji | sušené paradajky | susene_paradajky | 4 | ks | Tuniaková nátierka
+150 g smotanovej nátierky | krémový syr (Lučina, Philadelphia) | kremovy_syr | 150 | g | Tuniaková nátierka
+morská soľ v mlynčeku | soľ | sol | 0 |  | Tuniaková nátierka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Tuniaková nátierka
+## Paradajkový šalát
+200 g červených a žltých datľových paradajok | paradajky | paradajky | 200 | g | Paradajkový šalát
+4 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 4 | ks | Paradajkový šalát
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst | Paradajkový šalát
+morská soľ v mlynčeku | soľ | sol | 0 |  | Paradajkový šalát
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Paradajkový šalát
+citrónová šťava na dochutenie | citrón | citron | 0 |  | Paradajkový šalát
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Paradajkový šalát
+## Ešte budeme potrebovať
+krajce bieleho chleba | chlieb | chlieb | 0 |  | Ešte budeme potrebovať
+[postup]
+### Tuniaková nátierka
+[Tuniaková nátierka] Sušené paradajky nakrájame nadrobno. Tuniaka scedíme a preložíme do misky. Pridáme k nemu nakrájané sušené paradajky, smotanovú nátierku, soľ a korenie. Dôkladne premiešame.
+### Paradajkový šalát
+[Paradajkový šalát] Umyté a osušené paradajky, lahôdkovú cibuľku a bazalku nakrájame. Všetky suroviny preložíme do misky, ochutíme soľou, korením a citrónovou šťavou. Na záver prilejeme olivový olej a zľahka premiešame.
+### Servírovanie
+Krajce chlebíka podávame potrené tuniakovou nátierkou. Paradajkový šalát servírujeme v samostatnej miske.
+TIP: Krajce bieleho chleba môžeme najskôr opiecť na rozohriatej grilovacej panvici s olivovým olejom z oboch strán dozlatista a potom potrieť zľahka cesnakom.
+
+=== rybaci_paprikas
+nazov: Rybací paprikáš
+pod: ryby
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/rybaci-paprikas | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 kg sumčeka afrického | sumček | sumec | 1000 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+celé čierne korenie | celé čierne korenie | korenie_cele | 0 | 
+nové korenie | nové korenie | nove_korenie | 0 | 
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+hladká múka (na obaľovanie) | hladká múka | muka | 0 | 
+1 cuketa | cuketa | cuketa | 1 | ks
+1 lyžica mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+150 ml bieleho suchého vína | biele suché víno | vino_biele | 150 | ml
+horúca voda alebo vývar | vývar | vyvar | 0 | 
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+1 lyžica masla | maslo | maslo | 1 | lyzica
+šťava z ½ citróna | citrón | citron | 0 | 
+4 ciabatty | ciabatta | ciabatta | 4 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Vo väčšom hrnci rozohrejeme olej. Postupne doň vložíme cibuľu a strúčiky cesnaku nasekané nadrobno, celé čierne korenie, nové korenie a bobkové listy. Z umytého a osušeného sumčeka pripravíme filety,  ktoré zbavíme kože, nakrájame na väčšie kúsky a ochutíme soľou a mletým čiernym korením.
+TIP: Ako filetovať rybu, nájdete v kategórii Triky.
+Keď je základ orestovaný, kúsky ryby ešte obalíme v múke a vložíme k základu. Podľa potreby pokvapkáme olejom a restujeme do zlatista. Medzitým cuketu nakrájame na malé kúsky. Opečenú rybu poprášime mletou papriku a na miernom ohni ešte krátko restujeme. Prisypeme cuketu, podlejeme vínom a varíme, kým sa z neho odparí alkohol. Prilejeme horúcu vodu alebo vývar, aby bol paprikáš zaliaty. Tesne pred dokončením pridáme rozmrazený hrášok, smotanu na šľahanie, maslo a citrónovú šťavu. Na rozohriatej panvici s olivovým olejom opečieme na krajce nakrájané ciabatty.
+### Servírovanie
+Rybací paprikáš podávame s opečenou ciabattou a posypaný petržlenovou vňaťou.
+
+=== grilovany_pstruh_plneny_zeleninou
+nazov: Grilovaný pstruh plnený zeleninou
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/grilovany-pstruh-plneny-zeleninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Plnené pstruhy
+2 celé pstruhy | pstruh | pstruh | 2 | ks | Plnené pstruhy
+1 fenikel | fenikel | fenikel | 1 | ks | Plnené pstruhy
+1 šalotka | šalotka | salotka | 1 | ks | Plnené pstruhy
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Plnené pstruhy
+4 menšie paradajky | paradajky | paradajky | 4 | ks | Plnené pstruhy
+morská soľ v mlynčeku | soľ | sol | 0 |  | Plnené pstruhy
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Plnené pstruhy
+čerstvý tymian | tymian | tymian | 0 |  | Plnené pstruhy
+olivový olej | olivový olej | olivovy_olej | 0 |  | Plnené pstruhy
+šťava z 1 citróna | citrón | citron | 1 | ks | Plnené pstruhy
+## Bylinkové pesto
+čerstvé bylinky (bazalka, petržlenová vňať, mäta) | petržlenová vňať | petrzlenova_vnat | 0 |  | Bylinkové pesto
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Bylinkové pesto
+½ šalotky | šalotka | salotka | 0.5 | ks | Bylinkové pesto
+šťava z ½ citróna | citrón | citron | 0 |  | Bylinkové pesto
+[postup]
+### Plnené pstruhy
+[Plnené pstruhy] Očistený fenikel (vňať odložíme na neskôr), šalotku, strúčiky cesnaku a paradajky nakrájame na tenké plátky. Osolíme, okoreníme a posypeme tymianom.
+[Plnené pstruhy] Z umytých a osušených rýb vyberieme kostry tak, že ich po celej dĺžke najprv podoberieme nožíkom až ku chrbtovej kosti a potom celé kostry vyberieme. Ryby ešte očistíme od malých kostičiek. Potom ich zvnútra osolíme, okoreníme, naplníme pripravenou zeleninou, uzatvoríme a stiahneme kuchynských špagátom. Rošt grilu potrieme olejom a grilujeme z obidvoch strán dozlatohneda. Ryby počas grilovania môžeme pokvapkať olejom a tesne pred dokončením aj citrónovou šťavou.
+### Bylinkové pesto
+[Bylinkové pesto] V menšej miske zmiešame najemno nasekané bylinky, strúčik cesnaku a polovicu šalotky. Pokvapkáme citrónovou šťavou, olejom a dochutíme soľou a korením.
+### Servírovanie
+Grilovaných pstruhov prelejeme bylinkovým pestrom a dozdobíme feniklovou vňaťou.
+
+=== pstruh_so_spenatom_porom_a_paradajkami
+nazov: Pstruh so špenátom, pórom a paradajkami
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/pstruh-so-spenatom--porom-a-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 filety zo pstruha dúhového | pstruh | pstruh | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+½ póru | pór | por | 0.5 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+250 g cherry paradajok mix | paradajky | paradajky | 250 | g
+1 hrsť zelených olív bez kôstok | olivy | olivy | 1 | hrst
+2 lyžice masla | maslo | maslo | 2 | lyzica
+1 hrsť mladého špenátu | mladý špenát | spenat | 1 | hrst
+šťava z ½ citróna | citrón | citron | 0 | 
+[postup]
+Očistené filety pstruha prerežeme na polovicu. Na strane s kožou ich osolíme, okoreníme, pokvapkáme olejom a kožou nadol restujeme na rozohriatej panvici. Postupne do panvice pridávame bielu časť póru nasekanú na drobno, cesnak na plátky, paradajky podľa veľkosti na polovice alebo na štvrtiny a olivy. Keď sú filety z jednej strany opečené, obrátime ich, osolíme, okoreníme a ďalej restujeme. Tesne pred dokončením pridáme kúsok masla a necháme roztopiť. Na záver pridáme umytý a osušený špenát, zľahka premiešame a pokvapkáme citrónovou šťavou.
+### Servírovanie
+Do stredu taniera naservírujeme porciu zeleniny, na vrch položíme filety pstruha a prelejeme výpekom.
+
+=== losos_s_omackou_na_toskansky_sposob
+nazov: Losos s omáčkou na toskánsky spôsob
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/losos-s-omackou-na-toskansky-sposob | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+300 g filety z lososa | losos | losos | 300 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 hrsť sušených paradajok | sušené paradajky | susene_paradajky | 1 | hrst
+1 hrsť zelených olív bez kôstky | olivy | olivy | 1 | hrst
+1 hrsť čerstvého tymianu | tymian | tymian | 1 | hrst
+1 lyžica masla | maslo | maslo | 1 | lyzica
+50 ml bieleho suchého vína | biele suché víno | vino_biele | 50 | ml
+150 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 150 | ml
+1 hrsť parmezánu | parmezán | parmezan | 1 | hrst
+1 hrsť mladého špenátu | mladý špenát | spenat | 1 | hrst
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+šťava z ½ citróna | citrón | citron | 0 | 
+1 bageta | bageta | bageta | 1 | ks
+[postup]
+Šupiny na filete z lososa odstránime a nakrájame na plátky. Rybu na koži osolíme, okoreníme a dáme na panvicu s rozpáleným olejom opekať. Prihodíme cesnak nakrájaný na plátky, sušené paradajky na menšie kúsky, olivy na polovice, hrsť tymianu a opekáme dozlatista. Pridáme maslo, a keď sa maslo rozpustí prilejeme víno. Varíme, kým sa z vína odparí alkohol. Prilejeme smotanu, prisypeme najemno nastrúhaný parmezán, špenát aj nakrájanú bazalku. Okoreníme a pokvapkáme šťavou z citróna.
+Bagetu opečieme z oboch strán dochrumkava.
+### Servírovanie
+Lososa s omáčkou na toskánsky spôsob podávame s opečenou bagetou a ozdobíme lístkami bazalky.
+
+=== pecena_prazma_s_cesnakom_paprikou
+nazov: Pečená pražma s cesnakom a paprikou
+pod: ryby
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-prazma-s-cesnakom-paprikou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Pražma zlatá
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica | Pražma zlatá
+2 lyžičky sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 2 | lyzicka | Pražma zlatá
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Pražma zlatá
+1 pražma zlatá | pražma | prazma | 1 | ks | Pražma zlatá
+soľ | soľ | sol | 0 |  | Pražma zlatá
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Pražma zlatá
+¼ citróna | citrón | citron | 0.25 | ks | Pražma zlatá
+čerstvý tymian | tymian | tymian | 0 |  | Pražma zlatá
+olivový olej | olivový olej | olivovy_olej | 0 |  | Pražma zlatá
+## Príloha
+1 menšia brokolica | brokolica | brokolica | 1 | ks | Príloha
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Príloha
+2 lyžice masla | maslo | maslo | 2 | lyzica | Príloha
+100 g cherry paradajok | paradajky | paradajky | 100 | g | Príloha
+čerstvý tymian | tymian | tymian | 0 |  | Príloha
+## Servírovanie
+šťava z ½ citróna | citrón | citron | 0 |  | Servírovanie
+[postup]
+### Pražma zlatá
+[Pražma zlatá] Na väčšom tanieri zmiešame hladkú múku, mletú papriku a strúhaný cesnak.
+[Pražma zlatá] Rybu osolíme, okoreníme, do vnútra dáme ¼ citróna (mesiačik) a čerstvý tymian. Pražmu obalíme v zmesi a preložíme na plech vystlaný papierom na pečenie pokvapkaný olejom. Rybu pokvapkáme olejom aj po povrchu. Pečieme v rúre vyhriatej na 200 °C približne 20 minút.
+### Príloha
+[Príloha] Brokolicu rozobratú na ružičky oblanšírujeme vo vriacej osolenej vode.
+[Príloha] Na rozohriatej panvici s olejom a maslom restujeme nakrájaný cesnak, spolu s prekrojenými cherry paradajkami a tymianom. Následne pridáme scedenú brokolicu, ochutíme soľou a korením. Všetko spolu premiešame a krátko orestujeme.
+### Servírovanie
+[Servírovanie] Pečenú pražmu prelejeme výpekom a servírujeme s orestovanou brokolicou a paradajkami. Na záver pokvapkáme citrónovou šťavou.
+
+=== grilovany_pstruh_s_paprikovo_syrovou_plnkou
+nazov: Grilovaný pstruh s paprikovo-syrovou plnkou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/grilovany-pstruh-s-paprikovo-syrovou-plnkou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+4 čerstvé pstruhy | pstruh | pstruh | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice šťavy z citróna | citrón | citron | 2 | lyzica
+1 žltá paprika | červená paprika | paprika_cervena | 1 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+100 g tvrdého syra | syr | eidam | 100 | g
+1 lyžica sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+lístky čerstvej bazalky | bazalka | bazalka | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+[postup]
+Pstruhy umyjeme, osušíme a zvonku aj zvnútra osolíme, okoreníme a potrieme šťavou z citróna.
+Papriku umyjeme, jadrovník vykrojíme a nakrájame ju na malé kocky. Očistenú cibuľu nakrájame nadrobno. Papriku, cibuľu, nastrúhaný syr a mletú červenú papriku zmiešame s nasekanou bazalkou a petržlenovou vňaťou. Podľa chuti osolíme a okoreníme.
+Pstruhy naplníme plnkou, uzavrieme špajdľami a dôkladne zabalíme do olejom vymasteného alobalu. Vidličkou urobíme do alobalu niekoľko dier. Grilujeme asi 20 minút.
+### Servírovanie
+Podávame s čerstvou bagetkou alebo zemiakmi pečenými v šupke.
+
+=== grilovane_spizy_z_lososa_a_cukety
+nazov: Grilované špízy z lososa a cukety
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/grilovane-spizy-z-lososa-a-cukety | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+300 g čerstvého z lososa | losos | losos | 300 | g
+2 cukety | cuketa | cuketa | 2 | ks
+4 lyžice balsamica | balzamikový ocot | balsamico | 4 | lyzica
+2 lyžice medu | med | med | 2 | lyzica
+1/3 lyžičky mletej štipľavej papriky | mletá štipľavá paprika | paprika_stiplava | 0.333 | lyzicka
+čerstvá bazalka | bazalka | bazalka | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Lososa umyjeme, osušíme a nakrájame na väčšie kocky. Umytú cuketu nakrájame na hrubšie kolieska.
+Zmiešaním balsamica, medu, štipľavej papriky, najemno nasekanej čerstvej bazalky, soli a čierneho mletého korenia vytvoríme marinádu.
+Špajdle namočíme aspoň na jednu hodinu do vody. Potom na ne napichujeme striedavo lososa a cuketu. Pripravené špízy potrieme marinádou. Špízy poukladáme na rozohriaty gril a pečieme cca 5-7 minút z každej strany.

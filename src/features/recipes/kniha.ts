@@ -72,7 +72,7 @@ export const SAID: Record<string, string> = {
   pliecko: "mäs", bocik: "bôčik|mäs", kurca: "kurč|mäs", kuracie_stehna: "steh|mäs|kurať|kurac", kuracie_prsia: "pr[sŕ]s(?!t)|mäs|kurať|kurac", mlete: "mäs", mast: "masť|mast[ií]", cibula: "cibu", cesnak: "cesn", rasca: "rasc",
   paprika_mleta: "papri", paprika_udena: "papri", sol: "soľ|osoľ|osol|soli", korenie: "koren|koreň|okoren|okoreň", gulas_korenie: "koren", tekute_korenie: "tekut\\S* koren",
   vyvar: "vývar", kapusta: "kapust", smotana_sladka: "smotan", smotana: "smotan", kysla_smotana: "smotan", muka: "múk", muka_polohruba: "múk", muka_hruba: "múk",
-  knedla: "knedľ", olej: "olej", voda: "vod(?!n|orov)", vajce: "vajc|vajce|vajíč|žĺt|bielk", zltok: "žĺt", maslo: "masl(?!ov)", zemiaky: "zemiak", sampinony: "hub", kopor: "kôpor", ocot: "oct",
+  lad: "ľad(?!ov|n)", sojova_omacka: "sójov\\S*|wok\\S* omáčk", knedla: "knedľ", olej: "olej", voda: "vod(?!n|orov)", vajce: "vajc|vajce|vajíč|žĺt|bielk", zltok: "žĺt", maslo: "masl(?!ov)", zemiaky: "zemiak", sampinony: "hub", kopor: "kôpor", ocot: "oct",
   tuk: "tuk", cukor: "cukr(?!ár)|cukor|pocukr", cukor_mly: "cukr(?!ár)|cukor|práškov", cukor_vanil: "vanilk", med: "med(om)?\\b", soda: "sód", kondenz: "kondenz\\S* mliek|karamel",
   orechy: "orech(y|mi)\\b", olivovy_olej: "olej", mrkva: "mrkv", zeler_stopkovy: "zeler", pasirovane: "paradaj", muskat: "muškát", lasagne: "lasagn",
   parmezan: "parmez|syr", pecorino: "pecorin|syr", kremovy_syr: "syr", mlieko: "mliek", hovadzie: "mäs|sviečkov", udene: "mäs|údené", klobasa: "klobás",

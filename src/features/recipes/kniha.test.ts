@@ -173,6 +173,14 @@ describe("množstvá priamo v postupe", () => {
   const ing = (food: string, qty: number, unit: string, label: string, orig: string, group?: string) => ({ food, qty, unit, label, orig, ...(group ? { group } : {}) });
   const amountOf = (x: { orig?: string }) => leadAmount(x.orig ?? "");
   const show = (segs: { text: string; amt?: string; part?: boolean }[]) => segs.map((x) => x.text + (x.amt ? ` (${x.part ? "z " : ""}${x.amt})` : "")).join("");
+  it("wok omáčka nie je panvica „wok“ a kocky ľadu nie sú voda", () => {
+    const s = [ing("sojova_omacka", 2, "lyzica", "wok omáčka", "2 lyžice wok omáčky"), ing("lad", 10, "ks", "ľad", "10 kociek ľadu"), ing("voda", 100, "ml", "voda", "100 ml vody")];
+    const out = show(stepAmounts([{ text: "Orestujeme v rozpálenom woku a pridáme wok omáčku. Zalejeme vodou a pridáme ľad." }], s as never, amountOf)[0]!);
+    expect(out).not.toContain("woku (");
+    expect(out).toContain("wok omáčku (2 lyžice)");
+    expect(out).toContain("vodou (100 ml)");
+    expect(out).toContain("ľad (10 kociek)");
+  });
   it("prsia nie sú „prstom“, ale „pŕs“ áno", () => {
     const s = [ing("kuracie_prsia", 4, "ks", "kuracie prsia", "4 kuracie prsia")];
     expect(show(stepAmounts([{ text: "Uvoľnite prstom kožu na prsiach." }], s as never, amountOf)[0]!)).not.toContain("prstom (");

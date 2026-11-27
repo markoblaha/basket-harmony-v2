@@ -1,0 +1,275 @@
+=== ananasove_smoothie_s_avokadom
+nazov: Ananásové smoothie s avokádom
+pod: sladke_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/ananasove-smoothie-s-avokadom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 čerstvý ananás | čerstvý ananás | ovocie | 1 | ks
+1 avokádo | avokádo | avokado | 1 | ks
+hrsť čerstvej mäty | mäta čerstvá | mata | 0 | 
+125 g čerstvého špenátu | mladý špenát | spenat | 125 | g
+400 ml pomarančovej šťavy alebo pomarančového džúsu | pomarančová šťava | pomaranc | 400 | ml
+10 kociek ľadu | ľad | lad | 10 | ks
+[postup]
+Ananás ošúpeme, zbavíme drevnatého stredu a nakrájame na menšie kúsky. Avokádo ošúpeme a odstránime kôstku. Nakrájame ho na kúsky a pridáme k ananásu. K ovociu pridáme čerstvý špenát, mätu, pomarančovú šťavu a kocky ľadu. Všetko dôkladne rozmixujeme, až kým nám nevznikne husté smoothie.
+### Servírovanie
+Smoothie prelejeme do pohárov a ozdobíme lístkami mäty.
+
+=== smoothie_s_cucoriedkami_a_broskynami
+nazov: Smoothie s čučoriedkami a broskyňami
+pod: sladke_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/smoothie-s-cucoriedkami-a-broskynami | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+3 broskyne | broskyne | ovocie | 3 | ks
+1 pohár čučoriedok | čučoriedky | cucoriedky | 1 | ks
+6 kociek ľadu | ľad | lad | 6 | ks
+1 pohár pomarančovej šťavy alebo pomarančového džúsu | pomarančová šťava | pomaranc | 1 | ks
+1 pohár bieleho jogurtu | biely jogurt | jogurt_biely | 1 | ks
+[postup]
+Broskyne ošúpeme, zbavíme kôstky a pokrájame na menšie kúsky. Vložíme do mixéra. Pridáme čučoriedky, kocky ľadu, pomarančový džús a dôkladne rozmixujeme. Potom pridáme biely jogurt a ešte raz krátko zmixujeme. Nalejem do pohárov a podávame.
+
+=== vajicka_zapecene_v_avokade
+nazov: Vajíčka zapečené v avokáde
+pod: slane_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/vajicka-zapecene-v-avokade | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 zrelé avokáda | avokádo | avokado | 2 | ks
+4 vajcia | vajcia | vajce | 4 | ks
+2 plátky údenej slaniny | slanina | slanina | 2 | ks
+čerstvá pažítka | pažítka | pazitka | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Avokádo rozkrojíme na polovice, kôstku vyberieme. Opatrne lyžicou vykrojíme trochu dužiny v mieste, kde bola kôstka, aby sme vytvorili priestor, do ktorého vyklepneme 1 celé vajíčko. Polovice avokáda poukladáme kožou nadol do zapekacej misy vystlanej papierom na pečenie. Osolíme, okoreníme a dáme piecť do rúry vyhriatej na 200 °C na 10-15 minút.
+Na rozohriatej panvici medzitým opražíme slaninu nakrájanú kocky dozlatista.
+### Servírovanie
+Na tanier položíme dva kúsky zapečeného avokáda s vajíčkom, posypeme opraženou slaninkou a nasekanou pažítkou.
+
+=== broskynovo_bazalkove_smoothie
+nazov: Broskyňovo-bazalkové smoothie
+pod: sladke_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/broskynovo-bazalkove-smoothie | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 broskyne | broskyne | ovocie | 2 | ks
+1 šalátová uhorka | šalátová uhorka | uhorka | 1 | ks
+1 limetka | limetka | limetka | 1 | ks
+čerstvá bazalka | bazalka | bazalka | 0 | 
+10 kociek ľadu | ľad | lad | 10 | ks
+[postup]
+Broskyne ošúpeme, zbavíme kôstky a pokrájame na menšie kúsky. Uhorku ošúpeme a nakrájame na menšie kúsky. Kôru z umytej a vodou obarenej limetky postrúhame a z dužiny vytlačíme šťavu. Niekoľko lístkov bazalky opláchneme pod tečúcou vodou. Všetky pripravené suroviny a kocky ľadu vložíme do mixéra a dôkladne rozmixujeme dohladka.
+### Servírovanie
+Nápoj nalejeme do pohárov a ozdobíme lístkom bazalky.
+
+=== cucoriedkove_smoothie_s_vanilkovou_zmrzlinou
+nazov: Čučoriedkové smoothie s vanilkovou zmrzlinou
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/cucoriedkove-smoothie-s-vanilkovou-zmrzlinou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+250 g čučoriedok | čučoriedky | cucoriedky | 250 | g
+500 ml mlieka | mlieko polotučné | mlieko | 500 | ml
+25 g trstinového cukru | cukor | cukor | 25 | g
+šťava a kôra z ½ limetky | limetková šťava | limetka | 0 | 
+120 g vanilkovej zmrzliny | smotanová zmrzlina | zmrzlina | 120 | g
+20 g bielej čokolády | biela čokoláda | cokolada_biela | 20 | g
+[postup]
+Umyté a osušené čučoriedky dôkladne rozmixujeme spolu s mliekom, nastrúhanou limetkovou kôrou, cukrom, vanilkovou zmrzlinou. Na záver dochutíme limetkovou šťavou.
+Smoothie prelejeme do pohárov, posypeme hoblinkami bielej čokolády a čučoriedkami. Ihneď podávame.
+
+=== krupicova_kasa
+nazov: Krupicová kaša
+pod: kase
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/krupicova-kasa | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 l mlieka | mlieko polotučné | mlieko | 1000 | ml
+100 g detskej krupice | detská krupica | krupica | 100 | g
+2 lyžice strúhaného kokosu | strúhaný kokos | kokos | 2 | lyzica
+3 lyžice kryštálového cukru | cukor | cukor | 3 | lyzica
+1 lyžica masla | maslo | maslo | 1 | lyzica
+3 brusnicové cookies s bielou čokoládou | brusnice | brusnice | 3 | ks
+1 väčšia broskyňa alebo 1 hrsť čerstvých čerešní | čerešne | ceresne | 1 | ks
+60 g horkej čokolády | horká čokoláda | cokolada_horka | 60 | g
+[postup]
+Do kastróla nalejeme mlieko a počkáme, kým začne vrieť. Potom k nemu prisypeme krupicu, kokos a cukor. Za stáleho miešania varíme do zhustnutia. Stiahneme z ohňa a primiešame maslo. Brusnicové cookies nalámeme na menšie kúsky, ovocie umyjeme a osušíme. Broskyňu nakrájame na menšie kúsky, čerešne môžeme odkôstkovať.
+### SERVÍROVANIE:
+Na dno každej misky položíme kúsok čokolády a zalejeme horúcou krupicou. Ozdobíme nakrájanou broskyňou alebo čerešňami a kúskami cookies. Necháme trochu vychladnúť a na záver posypeme hoblinkami čokolády.
+
+=== ovsena_kasa
+nazov: Ovsená kaša
+pod: kase
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=5 min
+zdroj: https://kuchynalidla.sk/recepty/ovsena-kasa | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+20 g jemných ovsených vločiek | ovsené vločky | ovsene_vlocky | 20 | g
+150 ml mlieka alebo kokosového mlieka | kokosové mlieko | kokosove_mlieko | 150 | ml
+med | med | med | 0 | 
+čerstvé ovocie podľa chuti (napr. čučoriedky, maliny, jahody) | maliny | maliny | 0 | 
+[postup]
+Ovsené vločky varíme za stáleho miešania v mlieku približne 1 minútu. Stiahneme z ohňa, osladíme podľa chuti medom a necháme napučať. Na záver dozdobíme čerstvým ovocím alebo ovocným pyré.
+
+=== ranajkova_panvica_s_vajickami_shakshuka
+nazov: Raňajková panvica s vajíčkami (shakshuka)
+pod: slane_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/ranajkova-panvica-s-vajickami-shakshuka | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+1 malá cuketa | cuketa | cuketa | 1 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 lyžička kurkumy | kurkuma | kurkuma | 1 | lyzicka
+2 paradajky | paradajky | paradajky | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+4 vajcia | vajcia | vajce | 4 | ks
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+chlieb alebo iné pečivo | pečivo | chlieb | 0 | 
+[postup]
+V panvici na oleji opečieme nahrubo nakrájanú cibuľu. Po troch minútach pridáme plátky cesnaku, štipľavej papričky a na menšie kúsky nakrájanú cuketu. Opekáme a miešame ďalšie tri minúty. Dochutíme štipkou čierneho korenia a lyžičkou kurkumy. Na miernom plameni chvíľu miešame a potom pridáme aj nakrájané paradajky a štipku soli. Premiešame, prikryjeme pokrievkou a dusíme 5 minút.
+Potom vareškou vytvoríme v obsahu panvice štyri jamky, do ktorých vlejeme vajíčka. Povrch posypeme najemno nasekanou lahôdkovou cibuľkou a pečieme ešte 3 - 5 minút podľa toho, akú konzistenciu žĺtok preferujeme.
+Na záver dochutíme korením, soľou, bohato posypeme nasekanou petržlenovou vňaťou a pokvapkáme olivovým olejom.
+### Servírovanie
+Raňajkovú panvicu s vajíčkami servírujeme s chrumkavým chlebom alebo iným pečivom.
+TIP: Môžeme použiť aj papriky, baklažány či sladký zemiak. Na vrch môžeme nastrúhať ovčí syr a pri servírovaní aj posypať sezamom.
+
+=== cibulova_omeleta_s_hraskovym_pyre
+nazov: Cibuľová omeleta s hráškovým pyré
+pod: slane_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/cibulova-omeleta-s-hraskovym-pyre | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+## Hráškové pyré
+350 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 350 | g | Hráškové pyré
+50 g masla | maslo | maslo | 50 | g | Hráškové pyré
+1 hrsť čerstvej mäty | mäta čerstvá | mata | 1 | hrst | Hráškové pyré
+morská soľ v mlynčeku | soľ | sol | 0 |  | Hráškové pyré
+½ citróna | citrón | citron | 0.5 | ks | Hráškové pyré
+2 lyžice kokosového mlieka | kokosové mlieko | kokosove_mlieko | 2 | lyzica | Hráškové pyré
+## Cibuľová omeleta
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica | Cibuľová omeleta
+1 biela cibuľa (110 g) | cibuľa | cibula | 1 | ks | Cibuľová omeleta
+1 červená cibuľa (110 g) | červená cibuľa | cervena_cibula | 1 | ks | Cibuľová omeleta
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Cibuľová omeleta
+morská soľ v mlynčeku | soľ | sol | 0 |  | Cibuľová omeleta
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Cibuľová omeleta
+kurkuma | kurkuma | kurkuma | 0 |  | Cibuľová omeleta
+3 vajcia | vajcia | vajce | 3 | ks | Cibuľová omeleta
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Cibuľová omeleta
+2 hrubšie plátky syra gouda (50 g) | syr | eidam | 2 | ks | Cibuľová omeleta
+[postup]
+### Hrášková pyré
+Hrach zalejeme vodou a varíme 10 minút. Potom ho scedíme a ešte horúci zmiešame s maslom, nasekanou mätou, štipkou soli, lyžičkou citrónovej šťavy a kokosovým mliekom. Rozmixujeme a dochutíme soľou.
+### Cibuľová omeleta
+[Cibuľová omeleta] V panvici na oleji opekáme cibule a strúčiky cesnaku nakrájané na plátky. Po asi 9 minútach, keď sú rovnomerne opečené, ochutíme štipkou soli, mletého čierneho korenia a štipkou kurkumy. Premiešame a zalejeme rozšľahanými vajíčkami so štipkou soli. Povrch posypeme nadrobno posekanou petržlenovou vňaťou, jednu polovicu pokryjeme syrom a panvicu prikryjeme pokrievkou. Na miernom plameni pečieme približne 5 minút. Potom omeletu preložíme na polovicu, rozdelíme na dve časti a už v odkrytej panvici z každej strany pečieme ešte 1 – 2 minúty. Miestami pritlačíme.
+### Servírovanie
+Hráškové pyré rozotrieme na tanier a doplníme porciou omelety. Pridáme aj sušené čili, mleté korenie, lístky mäty na ozdobu a plátok citróna.
+TIP: Hráškové pyré má mierne sladkastú chuť a v kombinácii s omeletou sa skvelo hodí nielen ako raňajky alebo ľahká večera, ale aj ako chuťovka. Môžeme podávať s krajcom čerstvého pečiva.
+
+=== jahodovo_jablkove_smoothie
+nazov: Jahodovo-jablkové smoothie
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/jahodovo-jablkove-smoothie | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 jablká | jablká | jablko | 2 | ks
+400 g jahôd | jahody | jahody | 400 | g
+2 banány | banán | banan | 2 | ks
+2 stonky čerstvej mäty | mäta čerstvá | mata | 2 | ks
+300 ml jablkovej šťavy (100%) | jablková šťava | dzus_jablkovy | 300 | ml
+[postup]
+Jablká ošúpeme, zbavíme jadrovníkov a nakrájame na kocky. Jahody umyjeme (4 odložíme na dekoráciu) a nakrájame na väčšie kúsky. Banány očistíme a nakrájame na plátky.
+Pripravené suroviny rozmixujeme dohladka spolu s lístkami mäty (zopár môžeme odložiť na ozdobu) a jablkovou šťavou.
+Prelejeme do pohárov a ozdobíme zvyšnými jahodami a lístkami mäty.
+
+=== bananove_smoothie
+nazov: Banánové smoothie
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/bananove-smoothie | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 banány | banán | banan | 2 | ks
+2 - 3 lyžice ovsených vločiek | ovsené vločky | ovsene_vlocky | 2 | lyzica
+300 g bieleho jogurtu (3,7%) | biely jogurt | jogurt_biely | 300 | g
+200 ml mlieka | mlieko polotučné | mlieko | 200 | ml
+štipka mletej škorice | škorica mletá | skorica | 1 | stipka
+[postup]
+Do mixéra vložíme ovsené vločky, banán nakrájaný na plátky, jogurt, mlieko a škoricu. Dôkladne rozmixujeme. Prelejeme do pohárov a ihneď servírujeme.
+TIP: Namiesto obyčajného mlieka môžete použiť kokosové mlieko.
+
+=== smoothie_z_lici
+nazov: Smoothie z liči
+pod: sladke_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/smoothie-z-lici | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+10 ks liči | ovocie | ovocie | 10 | ks
+2 banány | banán | banan | 2 | ks
+200 g ananásu | ananásu | ovocie | 200 | g
+300 ml bieleho jogurtu (3,7%) | biely jogurt | jogurt_biely | 300 | ml
+1 pohár ľadovej drte | ľad | lad | 1 | ks
+med (podľa chuti) | med | med | 0 | 
+[postup]
+Liči ošúpeme, odstránime kôstky a dužinu vložíme do mixéra. Pridáme kúsky banánov, ananásu, jogurt a ľadovú drť. Dôkladne rozmixujeme a podľa chuti dosladíme medom.
+Smoothie prelejeme do pohárov, ozdobíme kúskom ananásu alebo liči. Ihneď podávame.
+
+=== smoothie_s_kivi_a_matou
+nazov: Smoothie s kivi a mätou
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/smoothie-s-kivi-a-matou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+8 kivi | ovocie | ovocie | 8 | ks
+1 pomaranč | pomaranč | pomaranc | 1 | ks
+1 limetka | limetka | limetka | 1 | ks
+1 hrsť čerstvej mäty | mäta čerstvá | mata | 1 | hrst
+2 lyžice medu | med | med | 2 | lyzica
+[postup]
+Kivi očistíme, nakrájame na menšie kúsky a vložíme do mixéra. Z pomaranča odrežeme kôru a ostrým nožom z neho vykrojíme segmenty (mesiačiky pomaranča bez šupky). Tie spolu so šťavou zo zvyšku pomaranča, limetkovou šťavou a lístkami mäty pridáme do mixéra ku kivi. Rozmixujeme dohladka. Nakoniec osladíme medom. Podávame v pohároch ozdobené plátkom kivi a lístkom mäty.
+
+=== broskynovo_mrkvove_smoothie
+nazov: Broskyňovo-mrkvové smoothie
+pod: sladke_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/broskynovo-mrkvove-smoothie | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 mrkvy | mrkva | mrkva | 2 | ks
+2 broskyne | broskyne | ovocie | 2 | ks
+3 jablká | jablká | jablko | 3 | ks
+150 ml mlieka | mlieko polotučné | mlieko | 150 | ml
+150 ml bieleho jogurtu (3,7%) | biely jogurt | jogurt_biely | 150 | ml
+[postup]
+Mrkvy, broskyne a jablká ošúpeme. Odstránime jadierka a kôstky. Všetky suroviny nakrájame na menšie kúsky a rozmixujeme. Potom pridáme mlieko a jogurt a rozmixujeme dohladka. Pred podávaním môžeme ozdobiť lístkami mäty, medovky alebo kúskami mrkvy, či broskyne.

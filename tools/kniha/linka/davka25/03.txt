@@ -1,0 +1,403 @@
+=== plnena_paprika_s_paradajkovou_omackou_domaco
+nazov: Plnená paprika s paradajkovou omáčkou a domácou knedľou
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/plnena-paprika-s-paradajkovou-omackou-domacou-knedou | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+150 g dlhozrnnej ryže | ryža | ryza | 150 | g
+rastlinný repkový olej | olej | olej | 0 | 
+2 – 3 lyžice kryštálového cukru | cukor | cukor | 2 | lyzica
+voda | voda | voda | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+15 guľôčok čierneho celého korenia | celé čierne korenie | korenie_cele | 15 | ks
+7 guľôčok nového korenia | nové korenie | nove_korenie | 7 | ks
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+13 g droždia | droždie | drozdie | 13 | g
+400 g polohrubej múky | polohrubá múka | muka_polohruba | 400 | g
+soľ | soľ | sol | 0 | 
+500 g mletého bravčového mäsa | mleté mäso | mlete | 500 | g
+1 lyžička sušeného cesnaku | sušený cesnak | cesnak_suseny | 1 | lyzicka
+1 lyžica majoránu | majorán | majoran | 1 | lyzica
+1 lyžička oregana | oregano | oregano | 1 | lyzicka
+1 lyžička červenej mletej papriky kania | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+2 vajcia | vajcia | vajce | 2 | ks
+8 – 10 paprík | paprika | paprika | 8 | ks
+300 g paradajkového pretlaku | paradajkový pretlak | pretlak | 300 | g
+[postup]
+150 g ryže uvaríme podľa návodu.
+Počas varenia ryže uvaríme vývar na paradajkovú omáčku. V hrnci na oleji necháme skaramelizovať 2 lyžice cukru. Keď karamel zhnedne, zalejeme ho 2 l vody. Prihodíme olúpanú celú cibuľu, 2 strúčiky cesnaku, čierne aj nové korenie a bobkové listy. Osolíme a vývar varíme približne 60 minút.
+Kým sa vývar varí, pripravíme cesto na knedle. V 250 ml teplej vody rozmiešame droždie a štipku cukru. V mise zmiešame múku, 2 lyžice oleja a štipku soli. Prihodíme zmes pripravenú z droždia a v robote s nadstavcom hák vymiesime cesto. Prikryjeme ho utierkou a necháme kysnúť 45 – 60 minút.
+Mäso zmiešame so sušeným cesnakom, majoránom, oreganom, červenou paprikou, korením a soľou. Pridáme uvarenú ryžu a vajcia. Zmes premiešame a podľa potreby ešte dochutíme.
+Papriky umyjeme, vrchy so stopkou odrežeme a očistíme od zrniečok. Každú papriku naplníme mäsovou zmesou.
+Uvarený vývar precedíme a pridáme paradajkový pretlak. Necháme prevrieť a do hrnca vložíme papriky plnené mäsovou zmesou. Varíme ich približne 15 minút.
+Vykysnuté cesto rozdelíme na 2 časti, z ktorých vypracujeme bochníky. Pomúčime a necháme ešte chvíľu pod utierkou podkysnúť. Do väčšieho hrnca nalejeme približne 5 cm vody. Prikryjeme kuchynskou utierkou, ktorú po obvode hrnca zviažeme špagátom. Do utierky vložíme bochník, ktorý potrieme olejom zakryjeme ďalším hrncom a varíme nad parou približne 30 minút.
+### Servírovanie
+Plnenú papriku s omáčkou servírujeme s domácou parenou knedľou.
+
+=== fazulovy_privarok_so_stratenym_vajcom
+nazov: Fazuľový prívarok so strateným vajcom
+pod: strukoviny
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/fazulovy-privarok-so-stratenym-vajcom | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 lyžica masla | maslo | maslo | 1 | lyzica
+450 g mrazených fazuľových strukov | zelená fazuľka | fazulka | 450 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+voda podľa potreby | voda | voda | 0 | 
+## Omáčka
+2 lyžice masla | maslo | maslo | 2 | lyzica | Omáčka
+2 lyžice hladkej múky | hladká múka | muka | 2 | lyzica | Omáčka
+500 ml mlieka | mlieko polotučné | mlieko | 500 | ml | Omáčka
+½ lyžičky octu | ocot | ocot | 0.5 | lyzicka | Omáčka
+štipka kryštálového cukru | cukor | cukor | 1 | stipka | Omáčka
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml | Omáčka
+## Stratené vajíčka
+2 vajcia | vajcia | vajce | 2 | ks | Stratené vajíčka
+2 lyžice octu | ocot | ocot | 2 | lyzica | Stratené vajíčka
+## Servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Servírovanie
+[postup]
+V hrnci na masle orestujeme fazuľové struky. Pridáme 2 pretlačené strúčiky cesnaku, bobkové listy, soľ a korenie. Prilejeme trochu vody a varíme približne 5 – 10 minút.
+Bobkové listy vyberieme a fazule aj s vodou, v ktorej sme ich varili, prelejeme do taniera.
+### Omáčka
+[Omáčka] V hrnci zmiešame maslo a hladkú múku. Premiešame metličkou a postupne prilievame mlieko.
+[Omáčka] Keď omáčka zhustne, prilejeme vodu z fazúľ a postupne pridávame aj fazuľové struky. Ochutíme octom, cukrom a smotanou na šľahanie.
+### Stratené vajíčka
+[Stratené vajíčka] Do vody nalejeme ocot a necháme zovrieť. Pomaly pridávame rozbité vajcia, ktoré varíme iba pár minút.
+### Servírovanie
+[Servírovanie] Fazuľový prívarok servírujeme so strateným vajcom a ozdobíme lístkami petržlenovej vňate.
+
+=== karotkari_a_zelerove_hranolky
+nazov: Karotkarí a zelerové hranolky
+pod: zeleninove_jedla
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/karotkari-a-zelerove-hranolky | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+1 zeler | zeler | zeler | 1 | ks
+sušené oregano | oregano | oregano | 0 | 
+soľ | soľ | sol | 0 | 
+1 citrón | citrón | citron | 1 | ks
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+6 plátkov tortilly | tortilla | tortilla | 6 | ks
+2 lyžice slnečnicového oleja | olej | olej | 2 | lyzica
+1 biela cibuľa | cibuľa | cibula | 1 | ks
+4 mrkvy | mrkva | mrkva | 4 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 lyžička semienok koriandru | koriander | koriander | 1 | lyzicka
+čerstvý tymian | tymian | tymian | 0 | 
+1 lyžička karí korenia | karí korenie | kari_korenie | 1 | lyzicka
+2 lyžice bieleho vína | biele suché víno | vino_biele | 2 | lyzica
+3 lyžice jogurtu | biely jogurt | jogurt_biely | 3 | lyzica
+rukola alebo šalát | rukola | rukola | 0 | 
+[postup]
+Očistený a kôry zbavený zeler nakrájame na hrubé hranolky, ktoré vo väčšej mise zmiešame so sušeným oreganom, štipkou soli, šťavou z ½ citróna a olivovým olejom. Uložíme na plech vystlaný papierom na pečenie a opekáme približne 40 - 45 minút v rúre rozohriatej na 200 °C. Tesne pred dokončením v rúre zohrejeme aj tortilly.
+### Karotkarí
+Na rozohriatej panvici so slnečnicovým olejom restujeme najemno nasekanú cibuľu asi 5 minút. Pridáme na menšie kúsky nakrájané mrkvy a na miernom ohni opekáme za občasného miešania 15 minút, kým mrkvy nezačnú meniť farbu. Potom pridáme posekaný cesnak, drvený koriander, čerstvý tymian, karí korenie, štipku soli, citrónovú kôru a všetko dôkladne premiešame. Keď sa chute teplom prepoja, podlejeme vínom a ešte chvíľu za stáleho miešania restujeme. Mierne vychladnutú zmes premiestnime do užšej a vyššej nádoby, pridáme jogurt a všetko vyšľaháme ponorným mixérom.
+### Servírovanie
+Karotkarí natrieme na plátky tortilly, pridáme rukolu, zelerové hranolky a stočíme do kornúta, prípadne doplníme ďalšou lyžicou jogurtu.
+TIP: Karotkarí je aj skvelá nátierka sýtej chuti na chlieb. Zriedená jogurtom alebo smotanou je vhodná aj ako dip.
+
+=== kritharaki_s_paradajkami_olivami_a_feta_syro
+nazov: Kritharaki s paradajkami, olivami a feta syrom
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/kritharaki-s-paradajkami--olivami-a-feta-syrom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+300 g cestovín kritharaki | cestoviny | cestoviny | 300 | g
+soľ | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 šalotka | šalotka | salotka | 1 | ks
+600 g lúpaných krájaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 600 | g
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+100 g čiernych olív bez kôstky | olivy | olivy | 100 | g
+čerstvá mäta | mäta čerstvá | mata | 0 | 
+½ cukety | cuketa | cuketa | 0.5 | ks
+150 g feta syru | feta | feta | 150 | g
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+[postup]
+Cestoviny vložíme do vriacej osolenej vody a varíme asi 12 minút do polomäkka. Na panvici s rozpáleným olivovým olejem orestujeme cesnak nakrájaný na plátky a šalotku nadrobno. Pridáme paradajky a stiahneme plameň. Podľa chuti osolíme a okoreníme. Pridáme olivy a na menšie kúsky nakrájanú mätu a chvíľu povaríme. Cuketu so šupkou nakrájame na kocky. Osolenú a okorenenú restujeme na panvici s rozpáleným olivovým olejom. Scedené cestoviny pridáme do paradajkovej omáčky a premiešame.
+### Servírovanie
+Hotový pokrm podávame v hlbokom tanieri s cuketou, rozdrobeným feta syrom, mätou a nastrúhanou kôrou z citróna.
+
+=== fazulove_kari
+nazov: Fazuľové karí
+pod: strukoviny
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/fazulove-kari | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+200 g bielej fazule | biela fazuľa | fazula_biela | 200 | g
+1 lyžička sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzicka
+1 lyžička celého čierneho korenia | celé čierne korenie | korenie_cele | 1 | lyzicka
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka
+3 kardamómy | kardamón | kardamon | 3 | ks
+5 klinčekov | klinčeky | klincek | 5 | ks
+1 lyžica semienok horčice | horčica | horcica | 1 | lyzica
+1 lyžička kurkumy | kurkuma | kurkuma | 1 | lyzicka
+25 g nastrúhaného zázvoru | zázvor | zazvor | 25 | g
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+2 cesnaky | cesnak | cesnak | 2 | ks
+1 paradajka | paradajky | paradajky | 1 | ks
+100 ml bieleho vína | biele suché víno | vino_biele | 100 | ml
+soľ | soľ | sol | 0 | 
+15 g bryndze | bryndza | bryndza | 15 | g
+1 lyžica čierneho sezamu | sezam | sezam | 1 | lyzica
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+čerstvá bazalka | bazalka | bazalka | 0 | 
+[postup]
+Fazuľu zalejeme vodou, do ktorej pridáme sódu. Na druhý deň scedíme, prepláchneme, privedieme do varu, lyžicou pozbierame počiatočnú penu a varíme do polomäkka (20 - 45 minút v závislosti od fazule).
+V mažiari spojíme čierne korenie, rascu, kardamón, klinčeky, horčicové semienka a kurkumu. Všetko vypracujeme na zmes, do ktorej nakoniec vmiešame postrúhaný zázvor a citrónovú kôru. V hlbšej panvici na rozohriatom oleji 5 minút opekáme nakrájanú cibuľu. Potom pridáme nasekaný cesnak, chvíľu pomiešame a prisypeme pripravenú zmes korenín.
+Na miernom plameni opečieme a nakoniec pridáme aj pokrájanú paradajku. Keď sa šťava zredukuje podlejeme vínom a pri občasnom miešaní opäť počkáme, kým sa tekutina odparí. Uvarenú fazuľu scedíme a vložíme do panvice s horúcim základom, zalejeme vriacou vodou približne do úrovne samotnej fazule, mierne osolíme (bryndza neskôr pokrm osolí) a pod pokrievkou varíme 10 minút.
+Nakoniec priamo do panvice vmiešame bryndzu, odstavíme od tepelného zdroja a necháme ďalších desať minút postáť, kým sa chute prepoja. Čerstvo posekanú petržlenovú vňať a bazalku vmiešame do hotového jedla tesne pred servírovaním.
+### Servírovanie
+Fazuľové karí ozdobíme sezamom a môžeme podávať s čerstvým chlebom, pečivom alebo ho použiť  ako prílohu.
+
+=== kremovy_spenat_s_pecenymi_zemiakmi
+nazov: Krémový špenát s pečenými zemiakmi
+pod: zeleninove_jedla
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/kremovy-spenat-s-pecenymi-zemiakmi | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+3 zemiaky (530 g) | zemiaky | zemiaky | 3 | ks
+1 lyžica strúhanky | strúhanka | struhanka | 1 | lyzica
+1 lyžica kukuričného škrobu | zemiakový škrob | skrob | 1 | lyzica
+1 lyžička mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+320 g mladého špenátu | mladý špenát | spenat | 320 | g
+140 g syra feta | feta | feta | 140 | g
+2 vajcia | vajcia | vajce | 2 | ks
+[postup]
+Ošúpané zemiaky nakrájame na malé kocky. Posypeme ich strúhankou, škrobom a mletou paprikou.  Premiešame a rozmiestnime na plech vystlaný papierom na pečenie. Pečieme v rúre vyhriatej na 190 °C približne 20 minút. Potom pokropíme olejom, premiešame a vložíme ešte na 5 – 10 minút do rúry. Po dopečení ochutíme soľou.
+TIP: Čas pečenia treba prispôsobiť veľkosti a odrode zemiakov.
+V hrnci na oleji opečieme nasekanú cibuľu. Po 5 minútach ochutíme nakrájaným cesnakom a štipkou mletého korenia. Pridáme pokrájané listy špenátu a miešame, kým sa objem špenátu zredukuje približne na tretinu. Potom prikryjeme pokrievkou a dusíme 8 – 10 minút. K dusenému špenátu pridáme nadrvený syr feta, stiahneme z ohňa, premiešame a necháme ešte 5 minút pod pokrievkou postáť.
+TIP: Feta syr môžeme nahradiť bryndzou.
+Nakoniec všetko spojíme ponorným mixérom.
+TIP: Špenát môžeme po rozmixovaní zriediť priliatím vody a krátko ešte povariť alebo zahustiť väčšou dávkou syra.
+### Servírovanie
+Krémový špenát servírujeme vo forme hustejšieho prívarku s porciou zemiakov a opečeným alebo na mäkko uvareným vajíčkom. Dobre sa kombinuje aj s kyslou smotanou.
+
+=== burek_s_balkanskym_syrom
+nazov: Burek s balkánskym syrom
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/burek-s-balkanskym-syrom | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+450 g hladkej múky | hladká múka | muka | 450 | g
+270 ml vody | voda | voda | 270 | ml
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ | soľ | sol | 0 | 
+2 lyžice kyslej smotany | kyslá smotana | kysla_smotana | 2 | lyzica
+200 g balkánskeho syra | balkánsky syr | balkansky_syr | 200 | g
+50 g masla | maslo | maslo | 50 | g
+[postup]
+Z múky, vody, 3 lyžíc oleja a soli vymiesime hladké cesto.
+TIP: Cesto môžeme miesiť v robote s nadstavcom hák.
+Vytvoríme bochník a aby sa nám ľahšie formoval, polejeme ho zvrchu trochou oleja. Odložíme ho na tanier, prikryjeme fóliou tak, aby sme nemali pod fóliou vzduch a necháme hodinu odstáť v chladničke.
+Na stôl rozložíme látkový obrus alebo plachtu a dôkladne posypeme múkou. Do stredu dáme bochník, ktorý rozťahujeme zo stredu do bokov, aby sme vytvorili čo najväčší obdĺžnik. Hrubé okraje odrežeme. Cesto po celej ploche potrieme smotanou, posypeme rozmrveným syrom a zrolujeme do dlhej rolky. Hrúbka rolky by mala byť cca 3 – 4 cm. Následne rolku preložíme na plech, stočíme do slimáka a povrch potrieme trochou oleja. Pečieme v rúre vyhriatej na 220 °C asi 20 minút. Potom povrch potrieme maslom, vrátime späť do rúry a dopekáme 10 – 15 minút.
+
+=== jackfruit_kari
+nazov: Jackfruit karí
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/jackfruit-kari | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+320 g Basmati ryže | ryža | ryza | 320 | g
+180 g marinovaného tofu | tofu | tofu | 180 | g
+1 – 2 lyžice zemiakového škrobu | zemiakový škrob | skrob | 1 | lyzica
+2 lyžice rastlinného oleja | olej | olej | 2 | lyzica
+1 šalotka | šalotka | salotka | 1 | ks
+30 g kokosového oleja | olej | olej | 30 | g
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+4 paradajky | paradajky | paradajky | 4 | ks
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+4 lyžice karí korenia | karí korenie | kari_korenie | 4 | lyzica
+400 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 400 | ml
+2 plechovky jackfruitu v náleve | jackfruit | zelenina_sezonna | 2 | ks
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+1 limetka | limetka | limetka | 1 | ks
+[postup]
+Ryžu uvaríme podľa návodu na obale.
+Tofu nakrájame na kocky, obalíme v zemiakovom škrobe a opražíme na rozpálenom oleji dochrumkava. Šalotku nakrájame na pásiky, orestujeme a necháme odkvapkať na papierovej utierke. V hrnci rozohrejeme kokosový olej. Červenú cibuľu nakrájame na pásiky, strúčiky cesnaku na plátky a spolu ich v hrnci orestujeme dosklovita. Následne pridáme čerstvé paradajky nakrájané na menšie kúsky, osolíme a 3 – 4 minúty dusíme. Základ ochutíme karí korením, krátko orestujeme a následne zjemníme kokosovým mliekom. Stiahneme plameň a pridáme scedený jackfruit. Na záver do karí pridáme čerstvý nasekaný koriander. Servírovanie:
+Jackfruit karí servírujeme v hlbokom tanieri s uvarenou ryžou, vyprážaným tofu, ozdobené vyprážanou šalotkou, limetkou a lístkami koriandra.
+
+=== zeleninova_tempura
+nazov: Zeleninová tempura
+pod: zeleninove_jedla
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninova-tempura | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 cuketa | cuketa | cuketa | 1 | ks
+1 baklažán | baklažán | baklazan | 1 | ks
+1 zväzok jarnej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+150 g malých šampiňónov | šampiňóny | sampinony | 150 | g
+1 vajce | vajcia | vajce | 1 | ks
+250 ml studenej vody | voda | voda | 250 | ml
+100 g hladkej múky | hladká múka | muka | 100 | g
+100 g zemiakového škrobu | zemiakový škrob | skrob | 100 | g
+štipka kypriaceho prášku do pečiva | prášok do pečiva | prasok | 1 | stipka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 l oleja | olej | olej | 1000 | ml
+sójová omáčka | sójová omáčka | sojova_omacka | 0 | 
+[postup]
+Cuketu a baklažán očistíme a nakrájame na hrubšie hranolčeky. Jarnú cibuľku nakrájame na asi 6 cm dlhé kúsky. Šampiňóny očistíme.
+Vajce zmiešame s 250 ml studenej vody. Pridáme múku zmiešanú so zemiakovým škrobom, kypriacim práškom a troškou soli. Zo surovín vymiešame hladké cesto, obalíme v ňom jednotlivé kúsky zeleniny a šampiňónov a vypražíme v oleji v hlbšom hrnci dochrumkava, ale nie dozlatista (asi 3 – 5 minút). Od prebytočného oleja osušíme jednotlivé kúsky na papierových utierkach.
+### Servírovanie
+Zeleninovú tempuru podávame so sójovou omáčkou, do ktorej jednotlivé kúsky pred konzumáciou namáčame.
+
+=== cuketovo__sampinonovy_spiz
+nazov: Cuketovo – šampiňónový špíz
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/cuketovo---sampinonovy-spiz | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+250 g menších šampiňónov | šampiňóny | sampinony | 250 | g
+2 menšie cukety | cuketa | cuketa | 2 | ks
+8 vetvičiek rozmarínu | rozmarín | rozmarin | 8 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+50 ml olivového oleja | olivový olej | olivovy_olej | 50 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Šampiňóny umyje, očistíme a zbavíme nožičiek. Cukety umyjeme a nakrájame na plátky hrubé asi 1,5 cm. Striedavo ich ponapichujeme na kovové ihlice alebo drevené špajdle, ktoré sme predtým namočili do vody.
+Z vetvičiek rozmarínu otrháme lístky a nasekáme ich nadrobno. Strúčiky cesnaku očistíme a nasekáme najemno. Nasekaný cesnak a rozmarín zmiešame s olivovým olejom, soľou a čiernym korením. Špízy potrieme marinádou zo všetkých strán a odložíme marinovať do chladničky asi na 1 hodinu.
+Špízy grilujeme zo všetkých strán 6 - 8 minút. Počas grilovania môžeme potierať zvyšnou marinádou.
+
+=== kaiserky_plnene_restovanaou_zeleninou
+nazov: Kaiserky plnené restovanaou zeleninou
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kaiserky-plnene-restovanaou-zeleninou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+4 kaiserky | kaiserka | zemla | 4 | ks
+1 veľký zemiak | zemiaky | zemiaky | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+1/2 červenej papriky | červená paprika | paprika_cervena | 0.5 | ks
+1 hrsť mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 1 | hrst
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+celá rasca | rasca | rasca | 0 | 
+1 citrón | citrón | citron | 1 | ks
+[postup]
+Očistený a umytý zemiak nakrájame na malé kocky. Varíme ho vo vriacej osolenej vode domäkka. Scedíme a necháme odkvapkať. Na panvici zohrejeme 2 lyžice olivového oleja, na ktorom orestujeme na plátky nakrájaný cesnak a štipľavú papričku. Chvíľu spolu restujeme. Potom pridáme uvarené zemiaky a na kocky nakrájanú červenú papriku. Restujeme, kým nie sú zemiaky zlatohnedé.
+Na záver pridáme rozmrazený hrášok a nadrobno nasekanú lahôdkovú cibuľku. Ochutíme soľou, korením, rascou a citrónovou šťavou. Podľa potreby môžeme pridať ešte lyžicu olivového oleja. Z boku každej kaiserky odrežeme približne 1 cm. Cez otvor vyberieme striedku a kaiserky naplníme restovanou zeleninou.
+Servírujeme teplé.
+### KAISERKA
+Dozlatista upečená chrumkavá žemľa s mäkkou striedkou.
+
+=== grilovane_sampinony_s_cesnakom_a_petrzlenovo
+nazov: Grilované šampiňóny s cesnakom a petržlenovou vňaťou
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/grilovane-sampinony-s-cesnakom-a-petrzlenovou-vnatou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+400 g šampiňónov | šampiňóny | sampinony | 400 | g
+150 g masla | maslo | maslo | 150 | g
+3 – 4 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Umyté a osušené šampiňóny napichujeme vedľa seba na špajdle.
+V menšom hrnci necháme rozpustiť maslo. Stiahneme z ohňa, pridáme k nemu nadrobno nasekaný cesnak a nahrubšie nasekanú petržlenovú vňať. Ochutíme soľou a čiernym korením. Šampiňónové špízy potrieme ochuteným maslom a grilujeme na rozpálenom rošte alebo grilovacej panvici zo všetkých strán 6 – 8 minút.
+
+=== zeleninovy_spiz_s_ananasom
+nazov: Zeleninový špíz s ananásom
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninovy-spiz-s-ananasom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+4 zelené papriky alebo 16 zelených štipľavých papričiek | červená paprika | paprika_cervena | 4 | ks
+16 cherry paradajok | paradajky | paradajky | 16 | ks
+1/2 čerstvého ananásu | čerstvého ananásu | ovocie | 0.5 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+čerstvá bazalka | bazalka | bazalka | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+čerstvá šalvia | šalvia | salvia | 0 | 
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+1 lyžica citrónovej šťavy | citrón | citron | 1 | lyzica
+1 lyžica medu | med | med | 1 | lyzica
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Ananás ošúpeme a nakrájame na 16 približne rovnako veľkých kúskov. Lahôdkové cibuľky rozdelíme na 4 časti. Zelené papriky zbavíme semienok a nakrájame na osminky (štipľavé papričky použijeme celé). Ananás, papriku, cherry paradajky a lahôdkové cibuľky napichujeme striedavo na špajdle.
+Umyté a osušené lístky byliniek nasekáme nadrobno. Preložíme ich do misky a zmiešame s olivovým olejom, citrónovou šťavou, medom, soľou a korením. Takto pripravenou marinádou potrieme ananásovo-zeleninové špízy a necháme 5 minút odpočívať.
+Špízy grilujeme na rozohriatom grile približne 8 – 12 minút. Podľa potreby otáčame a potierame bylinkovou marinádou.
+
+=== slane_tycinky_so_syrom_cheddar
+nazov: Slané tyčinky so syrom cheddar
+pod: syr_vajcia
+vytazok: 20 porcií | porcie: 20 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/slane-tycinky-so-syrom-cheddar | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+150 g syra cheddar | čedar | cedar | 150 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 a 1/2 štipľavej papričky | štipľavá paprička | chilli_paprika | 1.5 | ks
+bio olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 lyžička trstinového cukru | cukor | cukor | 1 | lyzicka
+1 lyžica bieleho vínneho octu | biele suché víno | vino_biele | 1 | lyzica
+1 konzerva krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 1 | ks
+1 zrelé avokádo | avokádo | avokado | 1 | ks
+1 limetka alebo citrón | citrón | citron | 1 | ks
+150 g delaktózovanej kyslej smotany (20%) | kyslá smotana | kysla_smotana | 150 | g
+čerstvá mäta | mäta čerstvá | mata | 0 | 
+2 chladené lístkové cestá | lístkové cesto | listkove_cesto | 2 | ks
+čerstvý tymian a rozmarín | tymian | tymian | 0 | 
+1 vajce na potretie | vajcia | vajce | 1 | ks
+[postup]
+Cibuľu, 2 strúčiky cesnaku a 1 štipľavú papričku zbavenú semienok nasekáme nadrobno. Restujeme ich v hrnci na rozohriatom olivovom oleji. Ochutíme soľou a korením. Keď je základ orestovaný dozlatista, pridáme trstinový cukor a počkáme, kým skaramelizuje. Potom prilejeme vínny ocot, paradajky z konzervy a varíme na miernom plameni približne 20 - 30 minút. Salsu pred servírovaním necháme vychladnúť.
+### Avokádová salsa
+Avokádo rozdelíme na polovice, pomocou lyžice vyberieme dužinu a preložíme ju do väčšej misky. Pridáme 1 nastrúhaný strúčik cesnaku, šťavu z limetky alebo citróna a kyslú smotanu. Osolíme, okoreníme a rozmixujeme ponorným mixérom. Na záver pridáme nasekané lístky mäty a 1/2 štipľavej papričky zbavenej semienok. Premiešame a necháme odležať, aby sa všetky chute spojili.
+### Slané tyčinky
+Lístkové cestá nakrájame na 5 cm široké pásiky. Posypeme ich hoblinkami syra cheddar, čerstvým tymianom a rozmarínom. Z pásikov vytvarujeme špirály, ktoré ukladáme na plech vystlaný papierom na pečenie. Slané tyčinky potrieme rozšľahaným vajíčkom, posypeme hoblinkami syra a lístkami tymianu. Zľahka osolíme a okoreníme. Tyčinky pečieme vo vyhriatej rúre pri 220 °C približne 7 - 10 minút dozlatista.
+### Servírovanie
+Vychladnuté syrové tyčinky podávame s paradajkovou a avokádovou salsou.

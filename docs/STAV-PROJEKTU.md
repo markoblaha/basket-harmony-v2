@@ -1335,6 +1335,25 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     priradené ako kačica, značky Lidla (Biotrend, Majestät, Chêne d´Argent, Marlene…). Nové potraviny: morčacie
     prsia, kuracie krídla, hus, lokše, šúľance, ajvar, chilli omáčka, ustricová omáčka, šalvia, šafran, kari listy,
     píniové oriešky. Množstvá v postupe: „prsia“ už nezachytia „prstom“.
+    **Zvyšné hlavné kategórie (27. 11., `davka21`–`davka29`, batch 49–57, Kuchyňa Lidla + Apetit raňajky):**
+    Ryby 76 (ryby 67, morské 9), Cestoviny 70 (paradajkové 42, smotanové 13, zapekané 6, ázijské 9), Ryža a obilniny 35
+    (rizotá 18, ryžové 8, obilniny 9), Múčne a zemiakové 47 (zemiakové 31, halušky 7, knedle 6, pirohy 3), Bez mäsa 58
+    (zeleninové 33, syr a vajcia 14, strukoviny 11), Šaláty 52, Pizza a pečivo 52 (pečivo 38, pizza 10, slané koláče 4),
+    Raňajky 39 (sladké 19, slané 14, kaše 6). Recepty s mäsom z výberu „bez mäsa“ presunuté do Mäso/mleté, bravčové,
+    hovädzie (holúbky, plnená cuketa, fašírky s baklažánom, cassoulet…, spolu 10 → Mäso 180), duplicity (plnené
+    papriky, francúzske zemiaky) a prepelica vyradené. Druh mäsa sa počíta zo surovín (podľa hmotnosti), kuchyňa podľa
+    názvu (kľúčové slová + ručné výnimky). Vyradené: stránka „0 porcií“ (zapekaná zelenina, ovsená kaša s jablkom),
+    neúplná stránka (špenátové palacinky – „2 lyžice“ bez suroviny), fotka nevyhovuje (karotkari, vyprážané šampiňóny).
+    Krupicová kaša z Lidla je `krupicova_kasa_ranajky` (Apetit verzia ostáva v Sladkom). Opravy pri kontrole: značky
+    (Nautica, Nixe, Icefield, Valley Spire, Laschinger, Danieli, DeVito, Grill & Fun, Palouček…), podnadpisy medzi
+    surovinami → skupiny (ňoky, cícerové placky, ratatouille, farfalle), reklamné odkazy „Video/Trik … nájdete na
+    kuchynalidla.sk“ vynechané, údený syr vs. neúdený, sušená šunka, „420 hladkej múky“ (stránka bez jednotky, vnútorne
+    gramy). Nové potraviny: treska, tuniak (steak aj konzerva), morský vlk, zubáč, pražma, šťuka, sumček, makrela,
+    sardinky, kalmáre, kaviár, quinoa, polenta, halloumi, údený syr, tvarôžky, wasabi, BBQ omáčka, bambusové výhonky,
+    bešamel, holandská omáčka, krevetové lupienky, ľad. Množstvá v postupe: „woku“ (panvica) už nedostane množstvo wok
+    omáčky, kocky ľadu nie sú voda. Fotky skontrolované na kontaktných hárkoch (pár Lidl fotiek má vianočnú stužku).
+    **Spolu 1207 receptov** (Sladké 348, Polievky 141, Mäso 180, Hydina 109 + kategórie vyššie). Tenké podkategórie:
+    pirohy 3, slané koláče 4, knedle 6, kaše 6, zapekané cestoviny 6, halušky 7 – Lidl ich viac nemá, doplniť z Apetitu.
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)

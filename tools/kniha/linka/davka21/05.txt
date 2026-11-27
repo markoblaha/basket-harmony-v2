@@ -1,0 +1,405 @@
+=== grilovana_prazma_so_salsou_so_susenymi_parad
+nazov: Grilovaná pražma so salsou so sušenými paradajkami
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/grilovana-prazma-so-salsou-so-susenymi-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+2 čerstvé pražmy | pražma | prazma | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 a 1/2 citróna | citrón | citron | 1.5 | ks
+čerstvé oregano | oregano | oregano | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+100 g sušených paradajok v oleji | sušené paradajky | susene_paradajky | 100 | g
+hrsť striedky bieleho chleba | chlieb | chlieb | 0 | 
+2 lyžice červeného vínneho octu | červené víno | vino_cervene | 2 | lyzica
+hrsť kapár alebo 2 menšie sterilizované uhorky | kapary | kapary | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+### Grilovaná pražma
+Umyté a osušené ryby z oboch strán osolíme a okoreníme. Citrón nakrájame na mesiačiky a spolu s niekoľkými vetvičkami oregana vložíme do vnútra pražmy. Z oboch strán pokvapkáme olivovým olejom, ktorý po rybe rozotrieme a grilujeme na rozpálenom grile z každej strany asi 6 minút.
+### Salsa
+Cibuľu nasekáme nadrobno a preložíme ju do väčšej misy. Pridáme sušené paradajky a striedku chleba nakrájané na kocky. Prilejeme väčšie množstvo olivového oleja, červený vínny ocot a dôkladne premiešame. Ďalej pridáme kapary nakrájané na menšie kúsky alebo nastrúhané sterilizované uhorky. Ochutíme soľou, mletým čiernym korením a šťavou z 1/2 citróna. Na záver pridáme hrsť nadrobno nasekaných byliniek (oregana a petržlenovej vňate) a ešte raz dôkladne premiešame. Podľa potreby môžeme pridať ešte trochu olivového oleja.
+### Servírovanie
+Grilované pražmy naservírujeme na tanier a na vrch každej ryby naložíme pripravenú salsu.
+
+=== krevety_v_cesticku
+nazov: Krevety v cestíčku
+pod: morske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/krevety-v-cesticku | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+250 g kreviet | krevety | krevety | 250 | g
+3 lyžice hladkej múky | hladká múka | muka | 3 | lyzica
+2-3 lyžice strúhaného kokosu | strúhaný kokos | kokos | 2 | lyzica
+1 vajce | vajcia | vajce | 1 | ks
+5 lyžíc plnotučného mlieka | mlieko polotučné | mlieko | 5 | lyzica
+1/2 štipľavej papričky | štipľavá paprička | chilli_paprika | 0.5 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+rastlinný olej | olej | olej | 0 | 
+1 citrón | citrón | citron | 1 | ks
+[postup]
+Z múky, kokosu, vajíčka, mlieka, korenín a soli vypracujeme hladké cestíčko, v ktorom obalíme krevety. Krevety vypražíme vo väčšom množstve oleja dozlatista.
+### Servírovanie
+Krevety podávame s mesiačikmi citróna.
+
+=== losos_v_sojovo_zazvorovej_marinade
+nazov: Losos v sójovo-zázvorovej marináde
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/losos-v-sojovo-zazvorovej-marinade | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+6 lyžíc sójovej omáčky | sójová omáčka | sojova_omacka | 6 | lyzica
+2 lyžice medu | med | med | 2 | lyzica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 cm zázvoru | zázvor | zazvor | 2 | ks
+1 lyžica limetkovej šťavy | limetková šťava | limetka | 1 | lyzica
+4 porcie lososa | losos | losos | 4 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+[postup]
+Zo sójovej omáčky, medu, najemno nasekaného cesnaku, nastrúhaného zázvoru a limetkovej šťavy vymiešame marinádu.
+Filety lososa z oboch strán osolíme, okoreníme a potrieme marinádou. Necháme v chladničke marinovať aspoň 30 minút. Potom filety rozložíme na plech vystlaný papierom na pečenie a pečieme v rúre pri teplote 180 °C asi 15 – 20 minút.
+
+=== grilovany_pstruh_v_schwarzwaldskej_sunke
+nazov: Grilovaný pstruh v Schwarzwaldskej šunke
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/grilovany-pstruh-v-schwarzwaldskej-sunke | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+4 čerstvé pstruhy | pstruh | pstruh | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 citróny | citrón | citron | 2 | ks
+hrsť čerstvej šalvie | šalvia | salvia | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+12 plátkov Schwarzwaldskej šunky | šunka | sunka | 12 | ks
+[postup]
+Pstruhy očistíme, umyjeme a osušíme. Vnútro rýb osolíme a okoreníme. Jeden umytý citrón nakrájame na plátky a spolu s lístkami šalvie vložíme do vnútra pstruhov. Z oboch strán ich potrieme trochou olivového oleja.
+Na dosku položíme 3 plátky Schwarzwaldskej šunky tak, aby sa trochu prekrývali a zabalíme do nej pstruha. Postup zopakujeme s každým pstruhom.
+Pstruhy grilujeme z každej strany niekoľko minút a potom ich preložíme na tanier. Podávame posypané lístkami čerstvej šalvie a mesiačikmi citróna.
+
+=== kapor_s_cesnakom_a_cervenym_vinom
+nazov: Kapor s cesnakom a červeným vínom
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kapor-s-cesnakom-a-cervenym-vinom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+800 g čerstvého kapra (podkovičiek) | kapor | kapor | 800 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+čerstvý tymian | tymian | tymian | 0 | 
+500 ml suchého červeného vína | červené víno | vino_cervene | 500 | ml
+2 lyžice masla | maslo | maslo | 2 | lyzica
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g
+250 g polohrubej múky | polohrubá múka | muka_polohruba | 250 | g
+[postup]
+Umytého a očisteného kapra ochutíme čiernym korením a soľou. Kapra opekáme na rozpálenej panvici na troche olivového oleja po všetkých stranách dozlatista. Strúčiky cesnaku a červené cibule nakrájame na tenké plátky a pridáme na panvicu ku kaprovi. Ochutíme lístkami čerstvého tymianu a podlejeme červeným vínom. Keď sa odparí alkohol pridáme maslo a stiahneme z ohňa. Kapra dopekáme v rozohriatej rúre pri 200 °C.
+Pred podávaním posypeme nadrobno nasekanou lahôdkovou cibuľkou.
+### Zemiakové placky
+Očistené a umyté zemiaky uvaríme vo vriacej osolenej vode domäkka. Scedíme a necháme odkvapkať. Ešte horúce ich zasypeme múkou a roztlačíme. Zakryjeme pokrievkou a necháme chvíľu odpočívať. Zo zemiakovej zmesi tvarujeme rukami placky, ktoré opekáme z oboch strán na rozohriatej panvici na troche olivového oleja do zlatohneda.
+### Servírovanie
+Na plytký tanier naservírujeme 3 zemiakové placky, vedľa opečeného kapra a polejeme vínovou omáčkou.
+
+=== domace_gnocchi_s_lososom_a_hraskom
+nazov: Domáce gnocchi s lososom a hráškom
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/domace-gnocchi-s-lososom-a-hraskom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g čerstvého lososa | losos | losos | 500 | g
+1,5 kg zemiakov | zemiaky | zemiaky | 1500 | g
+300 g hladkej múky | hladká múka | muka | 300 | g
+2 vajcia | vajcia | vajce | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml
+500 ml teplého zeleninového vývaru | zeleninový vývar | vyvar | 500 | ml
+200 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 200 | g
+150 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 150 | ml
+čerstvá bazalka | bazalka | bazalka | 0 | 
+1 citrón | citrón | citron | 1 | ks
+[postup]
+Dôkladne umyté neošúpané zemiaky varíme v osolenej vode domäkka. Scedíme a necháme trochu vychladnúť. Potom ich ošúpeme a prepasírujeme. Pridáme k nim múku, celé vajcia a štipku soli. Na doske vypracujeme vláčne cesto, ktoré rozdelíme na približne rovnako veľké časti. Z každej časti vytvarujeme rukami valček hrubý približne 2 cm. Z valčekov krájame gnocchi (dlhé asi 3 cm). Varíme ich vo vriacej osolenej vode približne 5 minút.
+### Krémová omáčka s lososom a hráškom
+Z umytého a osušeného lososa odstránime kožu a nakrájame ho na malé kúsky. Orestujeme ho na rozohriatej panvici na troche olivového oleja. Po chvíli pridáme nadrobno nasekanú cibuľu a cesnak. Ochutíme soľou a čiernym korením. Keď sú suroviny orestované dozlatista, prilejeme víno a počkáme, kým sa z neho odparí alkohol. Potom podlejeme teplým vývarom, pridáme rozmrazený hrášok a chvíľu spolu varíme. Pridáme uvarené gnocchi, smotanu a necháme prejsť varom. Na záver ochutíme nasekanou bazalkou a pár kvapkami citrónovej šťavy.
+### Servírovanie
+Gnocchi s lososom a hráškom servírujeme v hlbokom tanieri pokvapkané olivovým olejom a ozdobené lístkami bazalky.
+TIP: Gnocchi si môžete pripraviť aj z upečených zemiakov, z ktorých lyžicou vyberiete vnútro a prepasírujete.
+
+=== losos_so_zeleninou_a_paradajkovou_salsou
+nazov: Losos so zeleninou a paradajkovou salsou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/losos-so-zeleninou-a-paradajkovou-salsou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+600 g čerstvého lososa | losos | losos | 600 | g
+100 g veľkých paradajok | paradajky | paradajky | 100 | g
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+čerstvá bazalka | bazalka | bazalka | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+30 ml červeného vínneho octu | červené víno | vino_cervene | 30 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+100 g malých zemiakov uvarených v šupke | zemiaky | zemiaky | 100 | g
+50 g cukety | cuketa | cuketa | 50 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+100 g mrazených fazuľových strukov | zelená fazuľka | fazulka | 100 | g
+30 g čiernych olív bez kôstok | olivy | olivy | 30 | g
+50 g cherry paradajok | paradajky | paradajky | 50 | g
+[postup]
+Paradajky zbavíme jadierok, dužinu nakrájame na malé kocky a preložíme do misky. Pridáme 1 červenú cibuľu a lístky bazalky nasekané nadrobno. Prilejeme 100 ml olivového oleja a červený vínny ocot. Osolíme a okoreníme. Dôkladne premiešame a necháme odstáť.
+### Opekaná zelenina
+Na panvici rozohrejeme olivový olej. Pridáme uvarené neošúpané zemiaky nakrájané na štvrtiny a opečieme ich dozlatista. Potom pridáme cuketu, druhú červenú cibuľu a 2 strúčiky cesnaku nakrájané na plátky. Okoreníme a pridáme rozmrazené fazuľové struky a prepolené olivy. Chvíľu spolu restujeme. Na záver pridáme cherry paradajky rozdelené na polovice a stiahneme z ohňa.
+### Filety z lososa
+Z umytého, osušeného lososa odstránime kožu a naporciujeme na filety. Osolíme, okoreníme z oboch strán. Na panvici rozpálime olivový olej a lososa opečieme z jednej strany. Pridáme nahrubo natrhané lístky bazalky a zvyšné 2 strúčiky cesnaku. Nemusíme ich ani šúpať, stačí ich iba roztlačiť. Potom filety otočíme a krátko opečieme z druhej strany. Panvicu stiahneme z ohňa a filety necháme ešte pomaly dopiecť.
+### Servírovanie
+Do stredu taniera neservírujeme porciu restovanej zeleniny a na ňu filet z lososa. Dochutíme paradajkovou salsou a dozdobíme lístkami bazalky.
+
+=== losos_s_chrumkavou_krustou_a_spenatom
+nazov: Losos s chrumkavou krustou a špenátom
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/losos-s-chrumkavou-krustou-a-spenatom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g čerstvého lososa | losos | losos | 800 | g
+12 cherry paradajok | paradajky | paradajky | 12 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+200 g toastového chleba | toastový chlieb | toastovy_chlieb | 200 | g
+50 ml suchého bieleho vína | biele suché víno | vino_biele | 50 | ml
+3 guľôčky celého čierneho korenia | celé čierne korenie | korenie_cele | 3 | ks
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+1 a 1/2 cibule | cibuľa | cibula | 1.5 | ks
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks
+100 ml prepusteného masla | maslo | maslo | 100 | ml
+šťava z 1/2 citróna | citrón | citron | 1 | ks
+čerstvé bylinky - petržlenová vňať, pažítka, bazalka | petržlenová vňať | petrzlenova_vnat | 0 | 
+rastlinný olej | olej | olej | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+400 g čerstvého špenátu | mladý špenát | spenat | 400 | g
+100 g kešu orieškov | kešu orechy | kesu | 100 | g
+[postup]
+Umyté a osušené cherry paradajky rozkrojíme na polovice a poukladáme na plech (reznou stranou nahor). Osolíme, okoreníme a pokvapkáme olivový olejom. Sušíme vo vyhriatej rúre pri 120 °C približne 5 minút.
+### Holandská omáčka
+Z toastového chleba odrežeme kôrku a striedku nakrájame na menšie kocky. Rovnomerne ich rozložíme na plech a sušíme vo vyhriatej rúre pri 120 °C dochrumkava. Medzitým si v kastróliku z bieleho vína, guľôčok celého čierneho korenia, bobkových listov a ½ nadrobno nasekanej cibule pripravíme redukciu (mala by sa zredukovať na 1/3 pôvodného množstva). Scedíme a necháme trochu vychladnúť.
+V miske vyšľaháme žĺtky s vychladnutou redukciou. Misku preložíme nad paru a žĺtky vyšľaháme do hustej peny. Stiahneme z ohňa a za stáleho šľahania postupne prilievame prepustené maslo (malo by mať podobnú teplotu ako vyšľahané žĺtky). Ochutíme citrónovou šťavou, korením a soľou. Do omáčky pridáme kúsky usušeného chleba a nadrobno nasekané bylinky - pažítku, lístky petržlenovej vňate a bazalky. Podľa potreby dochutíme soľou a čiernym korením.
+### Losos s chrumkavou bylinkovou krustou:
+Umytého a osušeného lososa stiahneme z kože. Okoreníme a osolíme. Lososa opečieme na rozpálenej panvici na troche rastlinného oleja iba z jednej strany. Preložíme ho na plech opečenou stranou nadol. Na lososa navrstvíme holandskú omáčku s chlebom a bylinkami. Pečieme ho 3 minúty pod grilom pri teplote 215 °C dochrumkava. Potom rúru vypneme a lososa v nej necháme ešte približne 4 minúty dôjsť.
+### Špenát
+Nadrobno nasekaný cesnak a cibuľu orestujeme na panvici na troche olivového oleja. Pridáme umytý a usušený špenát. Ochutíme soľou a čiernym korením. Restujeme, kým špenát trochu nezmäkne. Od prebytočnej vody ho osušíme na kuchynských utierkach.
+### Servírovanie
+Na tanier naservírujeme porciu špenátu a naň položíme lososa. Dozdobíme kešu orieškami orestovanými na suchej panvici, sušenými cherry paradajkami a lístkami čerstvej bazalky.
+
+=== posirovany_losos_s_kokosovym_mliekom_a_zelen
+nazov: Pošírovaný losos s kokosovým mliekom a zeleninou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/posirovany-losos-s-kokosovym-mliekom-a-zeleninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+600 g čerstvého lososa | losos | losos | 600 | g
+100 g masla | maslo | maslo | 100 | g
+1 mrkva | mrkva | mrkva | 1 | ks
+4 zemiaky | zemiaky | zemiaky | 4 | ks
+1/3 pekinskej kapusty | kapusta | kapusta_biela | 0.333 | ks
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+5 cm kúsok zázvoru | zázvor | zazvor | 5 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 konzerva kokosového mlieka | kokosové mlieko | kokosove_mlieko | 1 | ks
+500 ml zeleninového alebo rybieho vývaru | vývar | vyvar | 500 | ml
+2 limetky | limetka | limetka | 2 | ks
+čerstvý koriander | koriander | koriander | 0 | 
+[postup]
+Vo väčšom hrnci rozpálime maslo, na ktorom orestujeme zeleninu (mrkvu, zemiaky, bielu časť pekinskej kapusty, bielu časť lahôdkovej cibuľky) nakrájanú na približne rovnako veľké rezance. Po chvíli pridáme nadrobno nasekaný cesnak, štipľavú papričku zbavenú semienok a najemno nastrúhaný zázvor. Ochutíme soľou a čiernym korením. Podlejeme kokosovým mliekom a vývarom. Premiešame a pošírovaciu zmes necháme prejsť varom.
+Medzitým si pripravíme lososa. Umytého a osušeného lososa stiahneme z kože a nakrájame ho na plátky široké 4 – 5 cm. Z oboch strán ich osolíme, okoreníme a posypeme nastrúhanou limetkovou kôrou.
+Plátky lososa vložíme do pošírovacej zmesi, prikryjeme pokrievkou a pošírujeme na miernom ohni približne 10 – 15 minút. Na záver pridáme na tenké rezance nakrájané zelené časti pekinskej kapusty a nadrobno nasekaný koriander. Ochutíme limetkovou šťavou.
+### Servírovanie
+Lososa servírujeme v hlbokých tanieroch spolu so zeleninou a zmesou, v ktorej sa pošíroval. Môžeme ozdobiť nakrájanou zelenou časťou lahôdkovej cibuľky.
+
+=== tapas_s_morskymi_plodmi
+nazov: Tapas s morskými plodmi
+pod: morske
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/tapas-s-morskymi-plodmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+400 g celých uvarených kreviet | krevety | krevety | 400 | g
+400 g mušlí s provensálskou omáčkou | provensálske korenie | provensalske_bylinky | 400 | g
+300 g delaktózovanej kyslej smotany (20%) | kyslá smotana | kysla_smotana | 300 | g
+1 lyžička nastrúhaného zázvoru | zázvor | zazvor | 1 | lyzicka
+1 lyžica medu | med | med | 1 | lyzica
+2 citróny | citrón | citron | 2 | ks
+1 hrsť čerstvých byliniek (mäta, bazalka, petržlenová vňať) + zopár lístkov na ozdobu | bazalka | bazalka | 1 | hrst
+½ štipľavej papričky | štipľavá paprička | chilli_paprika | 0.5 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 francúzske bagety | bageta | bageta | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+250 g majonézy | majonéza | majoneza | 250 | g
+štipka štipľavej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | stipka
+štipka karí korenia | karí korenie | kari_korenie | 1 | stipka
+½ hrste čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 0.5 | hrst
+[postup]
+### Marinované krevety
+Z kreviet odstránime hlavu a ošúpeme ich z panciera (chvostík môžeme nechať). Vo väčšej miske zmiešame kyslú smotanu, nastrúhaný zázvor, med, šťavu a kôru z 1 citróna, nadrobno nasekanú mätu, bazalku, petržlenovú vňať a nadrobno nasekanú štipľavú papričku zbavenú semienok. Ochutíme soľou, čiernym korením a dôkladne premiešame. Ošúpané krevety prelejeme marinádou a necháme marinovať v chladničke 30 minút.
+Bagety nakrájame na plátky a opečieme ich na grilovacej panvici na troche olivového oleja dozlatista. Na záver potrieme každý plátok bagety zľahka cesnakom.
+### Mušle s pikantnou omáčkou
+V miske zmiešame majonézu, mletú štipľavú papriku, karí korenie, 1 najemno nastrúhaný cesnak a šťavu z ½ citróna. Osolíme a okoreníme. Premiešame a odložíme stranou. Medzitým si pripravíme mušle. Obsah balenia preložíme na rozpálenú panvicu a ohrievame 5 – 7 minút. Na záver pridáme nasekanú petržlenovú vňať, šťavu z druhej polovice citróna a pár kvapiek olivového oleja.
+### Servírovanie
+Marinované krevety servírujeme na chrumkavých bagetkách. Na záver ozdobíme lístkami čerstvých byliniek.
+Mušle podávame v hlbokej miske posypané bylinkami. Pikantnú omáčku servírujeme v samostatnej miske.
+
+=== peceny_kapor_s_porom_a_zemiakmi
+nazov: Pečený kapor s pórom a zemiakmi
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/peceny-kapor-s-porom-a-zemiakmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+4 podkovičky z kapra | kapor | kapor | 4 | ks
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+bio olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 – 2 póry | pór | por | 1 | ks
+3 – 4 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+čerstvý tymian alebo sušený majorán | majorán | majoran | 0 | 
+50 ml suchého bieleho vína | biele suché víno | vino_biele | 50 | ml
+250 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 250 | ml
+[postup]
+Zemiaky očistíme a nakrájame na tenké plátky. Pridáme ich na rozohriatu panvicu s olivovým olejom a ochutíme soľou a korením. Umytý a osušený pór nakrájame na hrubšie kolieska, cesnak na plátky a pridáme k zemiakom. Ochutíme lístkami čerstvého tymianu alebo sušeným majoránom. Všetko spolu opekáme, kým zemiaky trochu nezmäknú. Potom preložíme do zapekacej misy.
+Na rozohriatu panvicu pridáme olivový olej, osolené a okorenené podkovičky a opekáme ich z každej strany približne 2 minúty. Potom ich podlejeme vínom a počkáme, kým sa z neho odparí alkohol.
+Podlejeme smotanou a necháme prejsť varom. Podkovičky preložíme do zapekacej misy (na zemiaky) a prelejeme smotanovo-vínovou omáčkou. Pečieme vo vyhriatej rúre pri 200 °C približne 15 minút.
+Pred servírovaním môžeme posypať nasekaným čerstvým kôprom a pokvapkať citrónovou šťavou.
+TIP: K zemiakom môžeme počas restovania pridať aj Schwarzwaldskú šunku nakrájanú na menšie kúsky.
+
+=== zubac_so_zemiakovo_porovym_ragu
+nazov: Zubáč so zemiakovo-pórovým ragú
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/zubac-so-zemiakovo-porovym-ragu | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+300 g zemiakov | zemiaky | zemiaky | 300 | g
+150 g póru (iba biela časť) | pór | por | 150 | g
+3 lyžice masla | maslo | maslo | 3 | lyzica
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+100 g kyslej smotany (18%) | kyslá smotana | kysla_smotana | 100 | g
+600 g zubáča | zubáč | zubac | 600 | g
+rastlinný olej | olej | olej | 0 | 
+hladká múka (na pomúčenie) | hladká múka | muka | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+[postup]
+Zemiaky ošúpeme, nakrájame na malé kocky a uvaríme v osolenej vode domäkka. Pór nakrájame na menšie kúsky a restujeme v hrnci s 2 rozpustenými lyžicami masla. Osolíme, okoreníme a pridáme uvarené scedené zemiaky. Premiešame a necháme trochu vychladnúť. K vychladnutej zmesi primiešame kyslú smotanu a nasekanú petržlenovú vňať.
+### Zubáč
+Filety zo zubáča opatrne narežeme na strane s kožou na niekoľkých miestach. Osolíme po oboch stranách a okoreníme iba na strane bez kože. Stranu s kožou zľahka posypeme múkou. Opekáme ich na rozpálenej panvici s trochou oleja najskôr kožou nadol. Môžeme jemne pritlačiť obracačkou, aby sa koža opiekla rovnomerne. Keď je koža chrumkavá, zubáča otočíme a pridáme k nemu roztlačené strúčiky cesnaku, 1 lyžicu masla a trochu petržlenovej vňate.
+### Servírovanie
+Zubáča servírujeme so zemiakovo-pórovým ragú. Jedlo môžeme na záver pokvapkať trochou výpeku.
+
+=== sumcek_africky_so_spenatom_a_zemiakovou_kaso
+nazov: Sumček africký so špenátom a zemiakovou kašou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/sumcek-africky-so-spenatom-a-zemiakovou-kasou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Sumček
+200 g paradajok | paradajky | paradajky | 200 | g | Sumček
+50 g strúhaného syra grana padano | grana padano | parmezan | 50 | g | Sumček
+50 g strúhanky | strúhanka | struhanka | 50 | g | Sumček
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks | Sumček
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst | Sumček
+olivový olej | olivový olej | olivovy_olej | 0 |  | Sumček
+morská soľ v mlynčeku | soľ | sol | 0 |  | Sumček
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Sumček
+4 filety sumčeka afrického | sumček | sumec | 4 | ks | Sumček
+## Zemiaková kaša
+asi 100 ml smotany na šlahanie (33%) | smotana | smotana_sladka | 100 | ml | Zemiaková kaša
+asi 100 ml plnotučného mlieka | mlieko polotučné | mlieko | 100 | ml | Zemiaková kaša
+400 g zemiakov | zemiaky | zemiaky | 400 | g | Zemiaková kaša
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Zemiaková kaša
+## Špenát
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Špenát
+200 g mrazeného listového špenátu | mladý špenát | spenat | 200 | g | Špenát
+[postup]
+Paradajky krátko sparíme, ošúpeme, zbavíme zrniečok a nakrájame na menšie kocky. Zmiešame so syrom, strúhankou, nadrobno nakrájaným cesnakom a bazalkou. Prilejeme trochu olivového oleja, osolíme a okoreníme.
+Filety sumčeka osolíme a okoreníme po oboch stranách. Preložíme ich na plech potretý olivovým olejom  a navrstvíme pripravenú zmes. Vložíme do rúry vyhriatej na 200 °C a pečieme 10-12 minút (podľa výšky filiet).
+### Zemiaková kaša
+[Zemiaková kaša] Očistené zemiaky nakrájame na menšie kúsky a uvaríme v osolenej vode domäkka. Scedíme a prepasírujeme. V hrnci uvaríme smotanu s mliekom. Pridáme ešte teplé prepasírované zemiaky, prilejeme trochu olivového oleja, osolíme a zamiešame.
+### Špenát
+[Špenát] Na rozohriatom oleji speníme cesnak nakrájaný nadrobno. Po chvíli pridáme rozmrazený listový špenát, osolíme, okoreníme a zohrejeme ho.
+### Servírovanie
+Zapečeného sumčeka podávame s redšou krémovou zemiakovou kašou a listovým špenátom. Dozdobíme lístkom bazalky a pokvapkáme olivovým olejom.
+
+=== zubac_s_korenovou_zeleninou_a_citronovou_oma
+nazov: Zubáč s koreňovou zeleninou a citrónovou omáčkou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/zubac-s-korenovou-zeleninou-a-citronovou-omackou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+100 g mrkvy | mrkva | mrkva | 100 | g
+100 g zeleru | zeler | zeler | 100 | g
+100 g petržlenu | petržlen | petrzlen | 100 | g
+100 g stonkového zeleru | stonkový zeler | zeler_stopkovy | 100 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+200 g uvarených malých zemiakov | zemiaky | zemiaky | 200 | g
+rastlinný olej | olej | olej | 0 | 
+2 lyžice masla | maslo | maslo | 2 | lyzica
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+4 filety zo zubáča | zubáč | zubac | 4 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+[postup]
+### Citrónová máčka
+Cibuľu nakrájame najemno a vložíme do rozpáleného hrnca. Pridáme víno a citrónovú šťavu.  Privedieme k varu a redukujeme asi 5 minút, približne na polovicu objemu.
+Škrob rozpustíme v studenej vode a zahustíme ním základ. Potom vmiešame studené maslo, štipľavú papriku a osolíme.
+### Zubáč s prílohou
+Koreňovú zeleninu a stonkový zeler nakrájame na rezance, krátko orestujeme v rozohriatej panvici s olivovým olejem, podlejeme trochou vody, osolíme, okoreníme a 2 - 3 minúty dusíme pod pokrievkou. Stiahneme z plameňa a necháme dôjsť.
+Zemiaky uvarené v šupke krátko orestujeme na panvici s rastlinným olejom. Tesne pred dokončením pridáme lyžicu masla, soľ a nasekanú petržlenovú vňať.
+Na filetách narežeme kožu, ktorú ešte osolíme. Stranu s mäsom osolíme a okoreníme. Pečieme v rozpálenej panvici s olejom na strane s kožou. Pred dokončením pridáme lyžicu masla a 2 strúčiky cesnaku. Vypneme plameň, rybu otočíme kožou nahor a necháme dôjsť.
+### Servírovanie
+Podávame v hlbokom tanieri. Porciu zeleniny so zemiakmi prelejeme trochou omáčky (zvyšok servírujeme v samostatnej miske). Navrch položíme opečené filety, ktoré pokvapkáme výpekom z ryby a dozdobíme petržlenovou vňaťou.

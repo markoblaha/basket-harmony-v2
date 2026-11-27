@@ -1,0 +1,409 @@
+=== pecena_cvikla
+nazov: Pečená cvikla
+pod: zeleninove_jedla
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-cvikla | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+3 – 4 menšie čerstvé cvikly | červená repa | cvikla | 3 | ks
+3 – 4 mrkvy | mrkva | mrkva | 3 | ks
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 lyžica medu | med | med | 1 | lyzica
+1 lyžica octu | ocot | ocot | 1 | lyzica
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 lyžička sušeného oregana | oregano | oregano | 1 | lyzicka
+šťava z ½ citróna | citrón | citron | 0 | 
+## Servírovanie
+biely smotanový jogurt | biely jogurt | jogurt_biely | 0 |  | Servírovanie
+pečivo | pečivo | chlieb | 0 |  | Servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Servírovanie
+[postup]
+Koreňové časti cvikiel oddelíme od listov (odložíme na neskôr). Pod tečúcou vodou dôkladne vyčistíme kefou na zeleninu. Prekrojíme na štvrtiny a preložíme do zapekacej misy alebo na plech. Pridáme mrkvy a lahôdkové cibuľky nakrájané na tenšie tyčinky, cibuľu na mesiačiky a tri strúčiky cesnaku. Ochutíme medom, octom, tromi lyžicami oleja, soľou, korením a oreganom. Dôkladne premiešame a pečieme v rúre vyhriatej na 210 °C približne 40 - 45 minút. Po dopečení necháme chvíľu odpočinúť, dochutíme hrubou soľou a pokvapkáme olejom.
+Listy aj stonky cvikiel dôkladne umyjeme. Na oleji krátko opečieme nasekaný strúčik cesnaku. Pridáme stonky nakrájané na menšie kúsky a opekáme 5 minút. Následne dochutíme soľou a štipkou čierneho korenia. Potom do panvice vložíme aj pokrájané listy a celý obsah miešame ďalších 5 minút. V závere dochutíme citrónovou šťavou, odstavíme a necháme pár minút pod pokrievkou odpočinúť.
+### Servírovanie
+[Servírovanie] Pečenú cviklu s ešte teplým šalátom servírujeme so smotanovým jogurtom, prípadne s kyslou smotanou a pečivom. Dozdobíme petržlenovou vňaťou.
+TIP: Šalát z listovej časti cvikly môžeme použiť aj samostatne ako prílohu k iným jedlám, či dokonca ním plniť rôzne slané koláče a štrúdle. Výborne chutí aj s cestovinami a ázijskými omáčkami.
+[Servírovanie] K pečenej cvikle sa skvelo hodí aj ovčí alebo kozí syr, či vlašské orechy.
+
+=== syr_brie_zapeceny_s_orechami_a_hroznom
+nazov: Syr Brie zapečený s orechami a hroznom
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/syr-brie-zapeceny-s-orechami-a-hroznom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g syra Brie vcelku | brie | brie | 500 | g
+2 lyžice trstinového cukru | cukor | cukor | 2 | lyzica
+150 g ružového hrozna | ružového hrozna | ovocie | 150 | g
+2 lyžice balsamica | balzamikový ocot | balsamico | 2 | lyzica
+1 hrsť mix orechov | vlašské orechy | orechy | 1 | hrst
+čerstvý tymian | tymian | tymian | 0 | 
+1 francúzska bageta | bageta | bageta | 1 | ks
+[postup]
+### Zapečený syr Brie
+Na panvicu nasypeme trstinový cukor. Keď skaramelizuje, pridáme bobule hrozna nakrájané na polovice a krátko opečieme, aby hrozno trochu zmäklo. Potom prilejeme balsamico, ktoré necháme zredukovať. Zo syra opatrne odstránime vrchnú kôrku a syr položíme do pekáča vystlaného alobalom. Na odkrojenú časť syra navrstvíme nasekané orechy a trochu čerstvého tymianu. Navrch dáme opečené hrozno a dáme zapiecť do rúry pod gril pri 250 °C asi na 5 minút, aby sa syr trochu rozpustil.
+### Grilované kúsky bagety
+Bagetu nakrájame na kolieska a opečieme na grilovacej panvici na troche olivového oleja z oboch strán dozlatista.
+### Servírovanie
+Na bagetky natrieme zmäknutý syr a ozdobíme opečeným hroznom.
+
+=== falafel_peceny_v_rure
+nazov: Falafel pečený v rúre
+pod: strukoviny
+vytazok: 45 porcií | porcie: 45 | scale: free
+stranka: cas=55 min
+zdroj: https://kuchynalidla.sk/recepty/falafel-peceny-v-rure | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+200 g sušeného cícera | cícer | cicer | 200 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+1 hrsť petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 lyžica dijonskej horčice | horčica | horcica | 1 | lyzica
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 lyžica rasce alebo rímskej rasce | rímska rasca | rimska_rasca | 1 | lyzica
+štipka čierneho korenia | mleté čierne korenie | korenie | 1 | stipka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+2 lyžice citrónovej šťavy | citrón | citron | 2 | lyzica
+7 – 8 lyžíc strúhanky | strúhanka | struhanka | 7 | lyzica
+1 lyžica sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzica
+## Servírovanie
+pečivo/pita/tortilla | pita | chlieb | 0 |  | Servírovanie
+šalát | listový šalát | salat_ladovy | 0 |  | Servírovanie
+hummus/jogurtový dresing/majonéza/dip | majonéza | majoneza | 0 |  | Servírovanie
+sezamová pasta - tahini | sezam | sezam | 0 |  | Servírovanie
+[postup]
+Sušený cícer cez noc (minimálne na 7 – 8 hodín) necháme namočený vo väčšom množstve vody.
+Na druhý deň ho precedíme, dôkladne prepláchneme pod tečúcou vodou a premiestnime do mixéra. Pridáme na jemno nakrájanú cibuľu, nasekané strúčiky cesnaku, lahôdkové cibuľky, petržlenovú vňať bez stoniek, horčicu, lyžicu oleja, mletú rascu, štipku mletého čierneho korenia, soľ a citrónovú šťavu.
+TIP: Môžeme pridať aj mladý špenát alebo zrnká maku.
+Opakovane mixujeme do kompaktnej masy, nie však na jemnú kašu.
+Strúhanku zmiešame so sódou bikarbónou a zapracujeme do rozmixovaného cesta. Pripravenú zmes premiestnime do misky, prikryjeme fóliou a necháme aspoň polhodinu odstáť v chladničke.
+Z cesta ručne tvarujeme malé guľôčky (na každý kus použijeme len polievkovú lyžicu cesta).
+TIP: Ak je cesto aj po odležaní vďaka cíceru vlhké, dodatočne primiešame strúhanku.
+Guľky potrieme olejom a rozmiestnime na plech vystlaný papierom na pečenie. Pečieme v rúre vyhriatej na 210 °C približne 10 minút. Potom guľky otočíme, potrieme olejom a pečieme ďalších 10 minút.
+TIP: Z cesta môžeme tvarovať aj oválne fašírky a opekať ich na panvici potretej olejom alebo vyprážať vo vysokej vrstve tuku, fritéze.
+### Servírovanie
+[Servírovanie] Falafel môžeme podávať s pečivom, pitou, tortillou a šalátom. Doplniť ho môžeme o cícerový hummus, jogurtový dresing, majonézu či dip. Skvelo sa hodí aj do sendvičov, tortilla placiek či wrapu.
+
+=== kosicky_plnene_hubovym_ragu
+nazov: Košíčky plnené hubovým ragú
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kosicky-plnene-hubovym-ragu | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 chladené lístkové cesto | lístkové cesto | listkove_cesto | 1 | ks
+4 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 4 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+100 g hlivy ustricovej | hliva ustricová | hliva | 100 | g
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+50 ml suchého bieleho vína | biele suché víno | vino_biele | 50 | ml
+asi 100 ml vody alebo vývaru na podliatie | vývar | vyvar | 100 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+50 g syra Grana Padano | grana padano | parmezan | 50 | g
+1 lyžica masla | maslo | maslo | 1 | lyzica
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Z lístkového cesta vykrojíme pohárom kolieska a vystelieme nimi formičky v tvare košíčkov. Vnútro popicháme vidličkou a v rozohriatej rúre pri teplote 200 °C pečieme asi 15 minút do zlatohneda.
+Bielu časť lahôdkovej cibuľky a cesnak nasekáme nadrobno a na panvici na troche olivového oleja spolu s trochou tymianu začneme restovať. Hlivu a šampiňóny nakrájame na menšie kúsky, pridáme na panvicu a orestujeme dozlatista. Potom podlejeme vínom a alkohol necháme zredukovať. Podlejeme vývarom, osolíme, okoreníme a asi 5 minút povaríme domäkka. Na záver do hubovej zmesi nastrúhame syr Grana Padano, pridáme maslo a asi 2 lyžice nasekanej petržlenovej vňate. Krátko povaríme, aby sa syr a maslo rozpustili.
+Vychladnutou zmesou naplníme upečené košíčky z lístkového cesta. Vrch ozdobíme nasekanou zelenou časťou lahôdkovej cibuľky a nahrubo nastrúhaným syrom Grana Padano.
+
+=== hraskova_natierka_so_syrom_grana_padano
+nazov: Hrášková nátierka so syrom grana padano
+pod: syr_vajcia
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=25 min
+zdroj: https://kuchynalidla.sk/recepty/hraskova-natierka-so-syrom-grana-padano | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 kornbagety | bageta | bageta | 2 | ks
+300 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 300 | g
+250 g smotanovej nátierky | krémový syr (Lučina, Philadelphia) | kremovy_syr | 250 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+čerstvá mäta | mäta čerstvá | mata | 0 | 
+50 g syra grana padano | grana padano | parmezan | 50 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 citrón | citrón | citron | 1 | ks
+1 – 2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+čerstvá bazalka | bazalka | bazalka | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+[postup]
+Hrášok krátko povaríme vo vriacej osolenej vode. Scedíme a necháme odkvapkať. Rozmixujeme ho spolu so smotanovou nátierkou, nasekaným cesnakom, lístkami mäty a nastrúhaným syrom grana padano dohladka. Ochutíme soľou, čiernym korením a citrónovou šťavou.
+Hotovú nátierku vložíme na 2 hodiny do chladničky, aby sa všetky chute prepojili.
+Vychladenú nátierku natrieme na bagety nakrájané na kolieska. Ozdobíme nasekanou lahôdkovou cibuľkou, hoblinami syra grana padano a malými lístkami bazalky. Na záver môžeme pokvapkať olivovým olejom.
+### KORNBAGETA
+Výborná chuť mäkkej striedky a chrumkavej kôrky so semiačkami.
+
+=== cuketove_leco
+nazov: Cuketové lečo
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/cuketove-leco | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+50 ml slnečnicového oleja | olej | olej | 50 | ml
+2 cibule | cibuľa | cibula | 2 | ks
+1 veľká cuketa | cuketa | cuketa | 1 | ks
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+2 konzervy lúpaných krájaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 2 | ks
+pohár vody | voda | voda | 0 | 
+soľ | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1/2 lyžičky štipľavej mletej papriky | mletá sladká paprika | paprika_mleta | 0.5 | lyzicka
+[postup]
+Na panvici zohrejeme olej a opražíme na ňom na kocky nakrájanú cibuľu. Cuketu ošúpeme, pozdĺžne prekrojíme na dve polovice, vyberieme semienka a nakrájame ju na plátky. Z papriky vyberieme jadrovník a nakrájame ju na kocky. Cuketu a papriku pridáme restovať k cibuli. Keď trochu zmäknú, pridáme paradajky z konzervy a podlejeme pohárom vody. Prikryjeme a varíme, kým zelenina nezmäkne. Ochutíme soľou, korením a štipľavou paprikou.
+Podávame s čerstvým bielym chlebom.
+
+=== pecena_tekvica_s_bylinkami
+nazov: Pečená tekvica s bylinkami
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-tekvica-s-bylinkami | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 kg tekvice Hokkaido | tekvica Hokkaido | tekvica | 1000 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+čerstvé oregano | oregano | oregano | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Tekvicu ošúpeme, vyrežeme semienka a nakrájame na kocky. Preložíme do zapekacej misy. Polejeme olivovým olejom, posypeme bylinkami a dochutíme soľou a čiernym mletým korením. Všetko dôkladne premiešame. Pečieme vo vyhriatej rúre pri teplote 220°C asi 40 minút.
+
+=== chutovky_s_cibulovou_remuladou_a_syrom
+nazov: Chuťovky s cibuľovou remuládou a syrom
+pod: syr_vajcia
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/chutovky-s-cibulovou-remuladou-a-syrom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+3 veľké červené cibule | červená cibuľa | cervena_cibula | 3 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+zväzok čerstvého tymianu | tymian | tymian | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+150 g medu | med | med | 150 | g
+150 ml suchého červeného vína | červené víno | vino_cervene | 150 | ml
+1 balenie chladeného lístkového cesta | lístkové cesto | listkove_cesto | 1 | pack
+1 vajce | vajcia | vajce | 1 | ks
+kozí syr | kozí syr | kozi_syr | 0 | 
+syr Gorgonzola | plesňový syr | syr_plesnivy | 0 | 
+[postup]
+Cibuľu ošúpeme a nakrájame na pásiky. Na panvici zohrejeme olivový olej, pridáme nakrájanú cibuľu, trochu čerstvého tymianu, okoreníme a osolíme. Keď sa cibuľa opraží dosklovita, pridáme med a červené víno. Povaríme, kým cibuľa nezmäkne. Potom ju scedíme a rozmixujeme dohladka.
+Z lístkového cesta vykrojíme kolieska (s priemerom 6 – 7 cm). Na plech vystlaný papierom na pečenie poukladáme kolieska z lístkového cesta. Potrieme rozšľahaným vajíčkom, položíme na ne druhý list papiera na pečenie a zaťažíme druhým plechom. Pečieme vo vyhriatej rúre pri 200 °C asi 7 minút. Potom vrchný plech odkryjeme, papier na pečenie stiahneme a kolieska necháme dopiecť približne 3 minúty dozlatista.
+Syry natrháme alebo nakrájame na malé kúsky. Na upečené kolieska z lístkového cesta naložíme udusenú cibuľu a kúsok syra (na každé koliesko položíme iný druh syra). Vrch ozdobíme lístkami čerstvého tymianu.
+
+=== fasirky_s_baklazanom_a_paradajkovou_salsou
+nazov: Fašírky s baklažánom a paradajkovou salsou
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/fasirky-s-baklazanom-a-paradajkovou-salsou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+500 g mletého bravčového mäsa | mleté mäso | mlete | 500 | g
+600 g baklažánu | baklažán | baklazan | 600 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+100 g póru | pór | por | 100 | g
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+balsamico | balzamikový ocot | balsamico | 0 | 
+2 vajcia | vajcia | vajce | 2 | ks
+štipka mletej štipľavej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | stipka
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+1 malá cibuľa | cibuľa | cibula | 1 | ks
+hladká múka | hladká múka | muka | 0 | 
+rastlinný olej | olej | olej | 0 | 
+1 tortilla placka | tortilla | tortilla | 1 | ks
+200 g paradajok | paradajky | paradajky | 200 | g
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+1 limetka | limetka | limetka | 1 | ks
+čerstvý koriander alebo bazalka | koriander | koriander | 0 | 
+[postup]
+Baklažán nakrájame na menšie kúsky, osolíme a necháme 30 minút odstáť. Potom ho osušíme papierovými utierkami. Baklažán okoreníme a orestujeme na rozpálenej panvici na troche olivového oleja dozlatista. Na záver pridáme na panvicu 1 menší strúčik cesnaku nasekaný najemno. Orestovaný baklažán preložíme do misky, pridáme pór nakrájaný na tenké pásiky a ochutíme balsamicom. Premiešame a necháme marinovať 20 - 30 minút.
+### Fašírky:
+Mleté mäso preložíme do misky, pridáme 2 celé vajíčka, ochutíme soľou, čiernym korením, mletou štipľavou paprikou a najemno nasekanou petržlenovou vňaťou. Pridáme cibuľu, 4 strúčiky cesnaku nasekané nadrobno a dôkladne premiešame. Z masy tvarujeme fašírky, ktoré obalíme v hladkej múke. Opekáme na miernom ohni na rozpálenej panvici s rastlinným olejom z oboch strán dozlatista.
+### Chrumkavé tortilla placky:
+Tortilla placku rozdelíme na 12 približne rovnako veľkých trojuholníkov. Trojuholníky vyprážame dozlatista v hrnci, v ktorom sme rozohriali 200 ml rastlinného oleja. Na záver ich osušíme od prebytočného oleja na papierových utierkach.
+### Paradajková salsa:
+V miske zmiešame na malé kocky nakrájané paradajky, ktoré sme predtým ošúpali a zbavili jadierok. Pridáme najemno nasekanú štipľavú papričku, limetkovú šťavu, pár kvapiek olivového oleja a nasekaný čerstvý koriander alebo bazalku. Okoreníme, osolíme a premiešame.
+### Servírovanie:
+Do stredu plytkého taniera naservírujeme marinovaný baklažán, naň 3 fašírky a paradajkovú salsu.
+Dozdobíme chrumkavou tortillou a čerstvým koriandrom, prípadne bazalkou.
+
+=== cervena_sosovica_so_syrom_feta_a_bylinkami
+nazov: Červená šošovica so syrom feta a bylinkami
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/cervena-sosovica-so-syrom-feta-a-bylinkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+200 g syra feta | feta | feta | 200 | g
+250 g červenej šošovice | šošovica | sosovica | 250 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+2 - 3 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 papriky (žltá a červená) | červená paprika | paprika_cervena | 2 | ks
+4 – 5 stopiek stopkového zeleru | stonkový zeler | zeler_stopkovy | 4 | ks
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+150 g cherry paradajok | paradajky | paradajky | 150 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+bio olivový olej | olivový olej | olivovy_olej | 0 | 
+biely vínny ocot (podľa chuti) | ocot | ocot | 0 | 
+1 hrsť čerstvých byliniek (bazalka, petržlenová vňať, mäta) | bazalka | bazalka | 1 | hrst
+125 g rukoly | rukola | rukola | 125 | g
+[postup]
+Červenú šošovicu varíme vo vriacej osolenej vode spolu s bobkovými listami a cesnakom približne 4 – 5 minút. Dávame pozor, aby sa šošovica nerozvarila. Potom ju scedíme, prepláchneme studenou vodou a necháme odkvapkať.
+Medzitým očistíme a umyjeme všetku zeleninu. Papriky, stopkový zeler a lahôdkovú cibuľku nakrájame na menšie kúsky. Cherry paradajky nakrájame podľa veľkosti na ¼ alebo ½. Nakrájanú zeleninu preložíme do väčšej misy, pridáme scedenú šošovicu, z ktorej sme vybrali bobkové listy a cesnak. Ochutíme soľou, korením, olivovým olejom a vínnym octom. Zľahka premiešame.
+TIP: Vínny ocot môžeme nahradiť citrónovou šťavou.
+Potom pridáme nadrobno nasekané bylinky a na väčšie kúsky nakrájanú fetu. Premiešame a podľa potreby dochutíme soľou, korením a vínnym octom.
+### Servírovanie
+Šalát servírujeme za studena, ozdobený lístkami rukoly a pokvapkaný olivovým olejom. Môžeme ho podávať ako vegetariánske jedlo alebo ako prílohu ku grilovanému mäsu alebo rybe.
+
+=== zapekana_zelenina
+nazov: Zapekaná zelenina
+pod: zeleninove_jedla
+vytazok: 0 porcií | porcie: 0 | scale: free
+stranka: cas=0 min
+zdroj: https://kuchynalidla.sk/recepty/zapekana-zelenina | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+800 g zemiakov | zemiaky | zemiaky | 800 | g
+260 g mrkvy | mrkva | mrkva | 260 | g
+540 g cukety | cuketa | cuketa | 540 | g
+soľ | soľ | sol | 0 | 
+1 lyžička sušeného oregana | oregano | oregano | 1 | lyzicka
+1 lyžička mletého čierneho korenia | mleté čierne korenie | korenie | 1 | lyzicka
+olivový olej | olivový olej | olivovy_olej | 0 | 
+100 g mladého špenátu | mladý špenát | spenat | 100 | g
+200 g smotany na šľahanie | smotana na šľahanie | smotana_sladka | 200 | g
+200 g bieleho jogurtu | biely jogurt | jogurt_biely | 200 | g
+90 g parmezánu | parmezán | parmezan | 90 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Očistené zemiaky, mrkvu a umyté cukety nakrájame na kolieska (zemiaky na tenko, mrkvu o čosi hrubšie a cuketu ešte robustnejšie). Nakrájanú zeleninu zmiešame v hlbšej mise s lyžičkou soli, oregana, čierneho korenia a lyžicou olivového oleja. Olejom vymastíme zapekaciu misu, do ktorej ukladáme plátky zemiakov, mrkvy, cukety a umytých listov špenátu v radoch tesne vedľa seba. Pečieme v rúre vyhriatej na 190 °C asi 30 minút (režim horúceho vzduchu). Smotanu vymiešame s jogurtom a lyžičkou soli. Zmesou prelejeme predpečenú zeleninu, povrch posypeme nastrúhaným parmezánom a na 25 minút vložíme naspäť do rúry vyhriatej na 190 °C, avšak už bez režimu horúceho vzduchu. Vhodné je pekáč vložiť do dolnej časti rúry alebo použiť režim pečenia zdola. Po dopečení necháme ešte minimálne 15 minút postáť.
+### Servírovanie
+Podávame ozdobené nasekanou petržlenovou vňaťou.
+
+=== karfiol_v_panvici
+nazov: Karfiol v panvici
+pod: zeleninove_jedla
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=25 min
+zdroj: https://kuchynalidla.sk/recepty/karfiol-v-panvici | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+1 menší karfiol (do 500 g) | karfiol | karfiol | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 lyžica octu | ocot | ocot | 1 | lyzica
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka
+1 lyžička celého čierneho korenia | celé čierne korenie | korenie_cele | 1 | lyzicka
+1 lyžička kurkumy | kurkuma | kurkuma | 1 | lyzicka
+1 lyžička mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+40 g masla | maslo | maslo | 40 | g
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+šťava z ½ citróna | citrón | citron | 0 | 
+60 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 60 | g
+3 lyžice strúhanky | strúhanka | struhanka | 3 | lyzica
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+## Príloha
+zemiakové pyré | zemiaky | zemiaky | 0 |  | Príloha
+[postup]
+Karfiol zbavíme vonkajších hrubších listov. Tie menšie a jemnejšie spolu s hrubšími stredovými časťami karfiolu pokrájame na menšie kúsky. Zvyšok karfiolu ručne rozoberieme na menšie ružičky. Dôkladne prepláchneme pod tečúcou vodou. V hrnci privedieme do varu vodu s lyžicou soli a octu. Najskôr do vriacej vody vložíme pokrájané hrubšie časti a listy. Varíme 4 minúty. Potom pridáme aj menšie ružičky karfiolu a všetko spolu varíme ďalšie 3 minúty. Precedíme.
+V malej panvici nasucho 3 - 4 minúty opečieme rascu a čierne korenie. Koreniny presypeme do kamenného mažiara a rozdrvíme na prášok. Pridáme soľ, kurkumu, mletú papriku a premiešame.
+V hlbokej panvici roztopíme maslo a 3 minúty na ňom opekáme na plátky nakrájané cibuľky a nasekaný cesnak. Poprášime pripravenou zmesou korenín, krátko opečieme a ihneď pridáme precedený karfiol aj s listami. Priebežne miešame a opekáme 7 – 8 minút.
+Na záver pokvapkáme citrónovou šťavou, posypeme dvoma lyžicami najemno nastrúhaného parmezánu a strúhankou. Dôkladne premiešame, aby vsiakla všetka tekutina a primiešame nakrájanú petržlenovú vňať.
+### Servírovanie
+Karfiol z panvice servírujeme so zemiakovým pyré, pokvapkaný olejom a posypaný zvyšným strúhaným parmezánom.
+TIP: Doplniť ho môžeme aj lyžicou jogurtu, čerstvými bylinkami či fermentovanou zeleninou, alebo kyslými uhorkami.
+
+=== plnena_paprika
+nazov: Plnená paprika
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/plnena-paprika | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g mletého bravčového mäsa | mleté mäso | mlete | 500 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 mrkvy | mrkva | mrkva | 2 | ks
+2 petržleny | petržlen | petrzlen | 2 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+2 lyžice strúhanky | strúhanka | struhanka | 2 | lyzica
+čerstvý tymian | tymian | tymian | 0 | 
+1 vajce | vajcia | vajce | 1 | ks
+3 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 3 | lyzica
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+6 špicatých paprík (zelené, červené) | paprika | paprika | 6 | ks
+1 drevorubačský chlieb | chlieb | chlieb | 1 | ks
+100 g listového šalátu (Lollo Biondo, Lollo Roso) | listový šalát | salat_ladovy | 100 | g
+šťava z ½ citróna | citrón | citron | 0 | 
+[postup]
+V rozohriatej panvici s olejom restujeme nakrájanú koreňovú zeleninu (mrkvy, petržleny, cibuľu) a stonky zeleru. Ochutíme soľou, korením a nasekanými tromi strúčikmi cesnaku.
+Kým sa zelenina restuje, k mäsu pridáme strúhanku, soľ, korenie, najemno nasekaný strúčik cesnaku, tymian, vajce a dôkladne premiešame.
+Keď zelenina získa zlatohnedú farbu, pridáme pretlak, bobkové listy a chvíľu opečieme. Podlejeme horúcou vodou a na miernom ohni varíme.
+Papriky umyjeme, vrchy so stopkou odrežeme a očistíme od zrniečok. Každú papriku naplníme mäsovou zmesou a preložíme do zapekacej misy. Prelejeme paradajkovou omáčkou a pečieme v rúre vyhriatej na 200 °C približne 30 minút.
+Tesne pred dokončením na rozohriatej panvici s olejom opečieme krajce chleba dochrumkava. Zľahka ich potrieme cesnakom.
+V miske pripravíme šalát zmiešaním nasekaného šalátu, soli, korenia, citrónovej šťavy a oleja.
+### Servírovanie
+Plnenú papriku servírujeme s omáčkou, šalátom a opečenými krajcami chleba.
+
+=== sosovicove_gulky
+nazov: Šošovicové guľky
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/sosovicove-gulky | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+1 cibuľa | cibuľa | cibula | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+120 g mrkvy | mrkva | mrkva | 120 | g
+1 batat (cca 250 g) | batat | batat | 1 | ks
+1 lyžica plnotučnej horčice | horčica | horcica | 1 | lyzica
+180 g červenej šošovice | šošovica | sosovica | 180 | g
+330 ml vody | voda | voda | 330 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 lyžica mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+1 lyžička citrónovej šťavy | citrón | citron | 1 | lyzicka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+140 g ovsených vločiek | ovsené vločky | ovsene_vlocky | 140 | g
+1 hrsť petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+1 stonka čerstvej bazalky | bazalka | bazalka | 1 | ks
+1 väčšia mäkká paradajka | paradajky | paradajky | 1 | ks
+[postup]
+Nakrájanú cibuľu opečieme na oleji. Potom pridáme nasekané dva strúčiky cesnaku, na malé kocky nakrájanú mrkvu a batat. Opekáme a miešame ďalších 12 – 15 minút. Ochutíme horčicou, prisypeme červenú šošovicu a dôkladne premiešame. Zalejeme vodou a za stáleho miešania varíme približne 7 – 8 minút, kým sa zredukuje všetka tekutina. Dávame pozor, aby sa šošovica nerozvarila.
+Ešte horúcu zmes zjemníme pučidlom na zemiaky. Dochutíme soľou, mletou paprikou, citrónovou šťavou a štipkou čierneho korenia. Zmes necháme vychladnúť.
+Ovsené vločky rozmixujeme. Asi 30 g odložíme na záverečné obaľovanie. Zvyšok zapracujeme do vychladnutej zmesi spolu s najemno posekanou petržlenovou vňaťou. Hotové cesto vložíme aspoň na polhodinu do chladničky.
+Z cesta vytvarujeme pomocou navlhčených rúk menšie guľôčky, ktoré obalíme v pomletých zvyšných vločkách. Opekáme 5 – 6 minút na panvici s dvoma lyžicami oleja. V prípade potreby dodatočne podlejeme olejom.
+V druhej panvici s rozohriatym olejom opečieme dva celé strúčiky cesnaku, pozdĺžne prekrojenú štipľavú papričku zbavenú jadierok a celú stonku bazalky. Necháme 2 – 3 minúty pôsobiť na miernom plameni, kým všetky suroviny ochutia a rozvoňajú olej. Potom zalejeme rozmixovanou paradajkou, ochutíme štipkou soli, čierneho korenia a po chvíli vložíme aj opečené guľky. Opatrne ich poobraciame, prikryjeme pokrievkou, odstavíme od tepelného zdroja a necháme ešte aspoň 10 minút postáť.
+### Servírovanie
+Šošovicové guľky môžeme podávať posypané čerstvou bazalkou s cestovinami, ryžou, šalátom, pitou alebo pečivom. Majú výraznú aromatickú chuť a dobre sa kombinujú aj ako plnka do sendvičov alebo samostatný studený snack.

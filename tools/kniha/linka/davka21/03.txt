@@ -1,0 +1,410 @@
+=== kapor_na_mediteransky_sposob
+nazov: Kapor na mediteránsky spôsob
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kapor-na-mediteransky-sposob | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 celý kapor | kapor | kapor | 1 | ks
+1 citrón | citrón | citron | 1 | ks
+1 pomaranč | pomaranč | pomaranc | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 kg malých zemiakov | zemiaky | zemiaky | 1000 | g
+4 šalotky | šalotka | salotka | 4 | ks
+500 g cherry paradajok | paradajky | paradajky | 500 | g
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+## Gremolata
+1 šalotka | šalotka | salotka | 1 | ks | Gremolata
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Gremolata
+čerstvá mäta | mäta čerstvá | mata | 0 |  | Gremolata
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Gremolata
+kôra z 1 pomaranča | pomarančová kôra | pomarancova_kora | 1 | ks | Gremolata
+1 citrón | citrón | citron | 1 | ks | Gremolata
+morská soľ v mlynčeku | soľ | sol | 0 |  | Gremolata
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Gremolata
+[postup]
+Očistenú rybu umyjeme a osušíme. Preložíme na plech, naplníme mesiačikmi celého citróna a polovice pomaranča. Z obidvoch strán osolíme, okoreníme a pokvapkáme olejom.
+TIP: Rovnakým spôsobom môžeme pripraviť aj pstruha či inú rybu.
+Vo veľkej mise zmiešame umyté zemiaky nakrájané na štvrtiny, šalotky na mesiačiky, cherry paradajky, rozpučené strúčiky cesnaku, natrhaný rozmarín, soľ, korenie a olej. Zmes rovnomerne rozvrstvíme na plech okolo ryby. Pridáme na mesiačiky nakrájanú polovicu pomaranča a pečieme v rúre vyhriatej na 200 °C približne 45 minút (podľa veľkosti ryby).
+### Gremolata
+[Gremolata] V menšej miske zmiešame nadrobno nakrájané šalotku, cesnak, lístky mäty, petržlenovú vňať, nastrúhanú kôru z umytého pomaranča a citróna, soľ a korenie. Pokvapkáme pár kvapkami citróna tak, aby gremolata zostala sypká.
+### Servírovanie
+Upečeného kapra posypeme gremolatou a pokvapkáme olejom. Podávame s pečenou zemiakovou prílohou.
+
+=== losos_udeny_teplym_dymom_s_horcicovou_omacko
+nazov: Losos údený teplým dymom s horčicovou omáčkou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/losos-udeny-teplym-dymom-s-horcicovou-omackou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+400 g čerstvého lososa | losos | losos | 400 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 lyžice hrubozrnnej horčice | horčica | horcica | 2 | lyzica
+2 lyžice dijonskej horčice | horčica | horcica | 2 | lyzica
+1 hrsť čerstvého kôpru | kôpor | kopor | 1 | hrst
+rastlinný olej | olej | olej | 0 | 
+2 bagety s bylinkovým maslom | maslo | maslo | 2 | ks
+2 lyžice medu | med | med | 2 | lyzica
+pár kvapiek citrónovej šťavy | citrón | citron | 0 | 
+200 g listového šalátu (rukola, poľníček, insalatina) | rukola | rukola | 200 | g
+1 lyžica balsamica | balzamikový ocot | balsamico | 1 | lyzica
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+[postup]
+### Údený losos
+Umytého a očisteného lososa osolíme a okoreníme. V malej miske zmiešame lyžicu hrubozrnnej a lyžicu dijonskej horčice s polovicou najemno nasekaného kôpru. Pripravenou marinádou potrieme lososa a necháme 2 hodiny odstáť v chladničke.
+Triesky tvrdého dreva namočíme do vody a necháme odležať aspoň 1 hodinu. Potom ich vyberieme a poukladáme na rozžhavené uhlíky v grile, aby sme získali dym na údenie lososa. Na chladnejšiu časť roštu dáme kus alobalu, ktorý pokvapkáme rastlinným olejom a položíme naň marinovaného lososa. Gril priklopíme poklopom a lososa necháme údiť asi 10 až 15 minút.
+### Bagety
+Bagety s bylinkovým maslom zabalíme do alobalu a grilujeme spolu s lososom asi 8 až 10 minút dochrumkava.
+### Omáčka
+V malej miske zmiešame lyžicu hrubozrnnej horčice a lyžicu dijónskej horčice spolu s medom. Ochutíme niekoľkými kvapkami citrónovej šťavy, soľou a mletým čiernym korením. Nakoniec pridáme aj zvyšný najemno nasekaný kôpor a postupne zašľaháme 2 lyžice rastlinného oleja.
+### Šalát
+Listový šalát umyjeme, osušíme a ochutíme balsamicom, olivovým olejom, soľou a mletým čiernym korením.
+### Servírovanie
+Lososa podávame bez kože s horčicovou omáčkou, chrumkavou bagetou a bylinkovým maslom.
+
+=== udeny_losos_s_chrenovou_smotanou_a_ciernym_k
+nazov: Údený losos s chrenovou smotanou a čiernym kaviárom
+pod: ryby
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/udeny-losos-s-chrenovou-smotanou-a-ciernym-kaviarom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+250 g kyslej smotany | kyslá smotana | kysla_smotana | 250 | g
+1 lyžica čerstvého nastrúhaného alebo sterilizovaného chrenu | chren | chren | 1 | lyzica
+1 citrón | citrón | citron | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+tmavý toastový chlieb | toastový chlieb | toastovy_chlieb | 0 | 
+150 g údeného lososa | údený losos | losos_udeny | 150 | g
+čierny kaviár | kaviár | kaviar | 0 | 
+[postup]
+Kyslú smotanu zmiešame s chrenom, preložíme do sitka vystlaného gázou a prebytočnú tekutinu necháme stiecť (najlepšie cez noc v chladničke). Odstredenú smotanu zmiešame s nastrúhanou citrónovou kôrou a ochutíme morskou soľou.
+Z toastového chleba vykrojíme kolieska s priemerom asi 3 cm. Opečieme ich na suchej panvici dochrumkava. Na každé koliesko položíme kúsok údeného lososa zvinutého do kornútika. Takto pripravený kornútik naplníme ochutenou odstredenou smotanou. Na záver ozdobíme čiernym kaviárom.
+
+=== restovany_losos_s_cervenou_repou
+nazov: Restovaný losos s červenou repou
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/restovany-losos-s-cervenou-repou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+400 g čerstvého lososa | losos | losos | 400 | g
+500 g čerstvej červenej repy | červená repa | cvikla | 500 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+zväzok čerstvých byliniek (napr. tymian, rozmarín, petržlenová vňať) | petržlenová vňať | petrzlenova_vnat | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+50 g masla | maslo | maslo | 50 | g
+1 citrón | citrón | citron | 1 | ks
+250 g kyslej smotany (18%) | kyslá smotana | kysla_smotana | 250 | g
+1 lyžica medu | med | med | 1 | lyzica
+čerstvá pažítka | pažítka | pazitka | 0 | 
+čerstvá mäta | mäta čerstvá | mata | 0 | 
+1 hrsť poľného šalátu | poľníček | polnicek | 1 | hrst
+[postup]
+### Červená repa
+Červenú repu umyjeme a varíme v šupke spolu s cesnakom a zväzkom byliniek (tymianom, rozmarínom a petržlenovou vňaťou) v osolenej vode asi 1 hodinu domäkka. Potom ju ešte teplú ošúpeme a nakrájame na väčšie kúsky. Nakrájanú červenú repu orestujeme na rozpálenej panvici na troche olivového oleja. Na záver ochutíme soľou a čiernym korením.
+### Restovaný losos
+Z umytého a osušeného lososa odstránime šupiny. Ochutíme ho čiernym korením a soľou. Lososa opekáme na panvici na troche olivového oleja najskôr kožou nadol. Keď je koža chrumkavá, lososa otočíme, pridáme lahôdkové cibuľky rozrezané na polovice, osolíme a okoreníme. Restujeme, kým nie je cibuľka opečená dozlatista. Na záver pridáme na panvicu maslo a necháme ho rozpustiť. Odstavíme z plameňa a lososa pokvapkáme šťavou z polovice citróna. Panvicu prikryjeme alobalom a necháme chvíľu odpočívať.
+### Smotanový dresing
+Ku kyslej smotane primiešame med, šťavu z druhej polovice citróna, čierne korenie, soľ a nadrobno nasekané čerstvé bylinky – pažítku a mätu. Dôkladne premiešame.
+### Servírovanie
+Na plytký tanier naservírujeme najskôr orestovanú červenú repu a lahôdkovú cibuľku. Na ne položíme porciu lososa, prelejeme dresingom a dozdobíme čerstvým poľníčkom.
+
+=== tuniak_so_spargou_s_paradajkami
+nazov: Tuniak so špargľou a s paradajkami
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/tuniak-so-spargou-s-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g filety z tuniaka | tuniak | tuniak | 500 | g
+200 g zelenej špargle | špargľa | sparga | 200 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+200 g cherry paradajok (mix farieb) | paradajky | paradajky | 200 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+šťava z 1 citróna | citrón | citron | 1 | ks
+3 plátky masla | maslo | maslo | 3 | ks
+1 hrsť zelených olív bez kôstok | olivy | olivy | 1 | hrst
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+[postup]
+Špargle očistíme škrabkou do 2/3 dĺžky (hlavičky nešúpeme), prekrojíme na tretiny a restujeme na rozohriatej panvici s olejom. Po chvíli pridáme paradajky nakrájané na polovice, ochutíme soľou, korením a na plátky nasekaným cesnakom. Keď je zelenina opečená, stiahneme z ohňa, pokvapkáme šťavou z polovice citróna, pridáme jeden plátok masla, natrhané olivy, nasekanú bazalku a premiešame.
+Filetu z tuniaka prekrojíme na porcie, z obidvoch strán osolíme, okoreníme a restujeme na panvici s olejom dozlatohneda. Pred dokončením na obidva kúsky tuniaka položíme plátok masla a pokvapkáme šťavou z polovice citróna.
+### Servírovanie
+Na porciu opečenej špargle s paradajkami položíme filetu z tuniaka a prelejeme výpekom.
+
+=== tuniakove_karbonatky_so_salsou
+nazov: Tuniakové karbonátky so salsou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/tuniakove-karbonatky-so-salsou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+čerstvá pažítka | pažítka | pazitka | 0 | 
+450 g tuniaka vo vlastnej šťave | tuniak v konzerve | tuniak_konzerva | 450 | g
+3 vajcia | vajcia | vajce | 3 | ks
+3 lyžice hladkej múky | hladká múka | muka | 3 | lyzica
+soľ | soľ | sol | 0 | 
+1/2 lyžičky štipľavej mletej papriky | mletá sladká paprika | paprika_mleta | 0.5 | lyzicka
+1/2 lyžičky sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 0.5 | lyzicka
+slnečnicový olej | olej | olej | 0 | 
+1 avokádo | avokádo | avokado | 1 | ks
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+2 paradajky | paradajky | paradajky | 2 | ks
+šťava z 1/2 citróna | citrón | citron | 1 | ks
+2 lyžice čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+[postup]
+Pažítku nasekáme nadrobno. Tuniaka scedíme. V miske spolu zmiešame obe suroviny. Pridáme vajcia a múku. Dochutíme soľou, štipľavou a sladkou mletou paprikou. Ak je zmes príliš riedka, pridáme viac múky.
+Na panvici zohrejeme olej. Zo zmesi vytvarujeme karbonátky, ktoré vypražíme z oboch strán do zlatohneda.
+Avokádo, cibuľu a paradajky nakrájame na kocky. Ochutíme soľou, štipľavou mletou paprikou, šťavou z 1/2 citróna a nasekanou petržlenovou vňaťou. Dôkladne premiešame.
+Karbonátky z tuniaka podávame s pripravenou salsou.
+
+=== treska_s_cesnakovo_citronovym_maslom
+nazov: Treska s cesnakovo-citrónovým maslom
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/treska-s-cesnakovo-citronovym-maslom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+čerstvá bazalka | bazalka | bazalka | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+100 g masla | maslo | maslo | 100 | g
+syr Grana Padano | grana padano | parmezan | 0 | 
+1 lyžička dijónskej horčice | horčica | horcica | 1 | lyzicka
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica
+2 citróny | citrón | citron | 2 | ks
+500 g tmavej tresky | treska | treska | 500 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+[postup]
+Bazalku a cesnak nasekáme nadrobno a preložíme do misy. Pridáme zmäknuté maslo, 1 lyžicu nastrúhaného syra Grana Padano, horčicu a múku. Pridáme šťavu z jedného citróna a celé dôkladne premiešame.
+Tresku nakrájame na menšie kúsky, osolíme a okoreníme.
+Druhý citrón nakrájame na plátky, ktoré poukladáme na panvicu, pridáme olivový olej a zohrejeme. Na panvicu pridáme rybu a smažíme z jednej strany niekoľko minút, kým nie je zlatistá. Potom ju otočíme a na každý kúsok položíme lyžicu pripraveného citrónového masla. Opekáme ešte niekoľko minút, kým nie je aj druhá strana opečená dozlatista.
+Pred podávaním posypeme kúsky ryby citrónovou kôrou.
+
+=== grilovane_mexicke_spizy_z_lososa
+nazov: Grilované mexické špízy z lososa
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/grilovane-mexicke-spizy-z-lososa | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+700 g čerstvého lososa | losos | losos | 700 | g
+4 lyžice ananásovej šťavy | ananásovej šťavy | ovocie | 4 | lyzica
+7 limetiek | limetka | limetka | 7 | ks
+1 lyžica tequily | liehovina | brandy | 1 | lyzica
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+2 červené feferónky alebo čili papričky | štipľavá paprička | chilli_paprika | 2 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Z ananásovej šťavy, šťavy z 1 limetky, tequily, roztlačeného cesnaku, olivového oleja, nadrobno nakrájaných feferóniek a 2 lyžíc nadrobno nasekanej petržlenovej vňate si pripravíme marinádu.
+Lososa nakrájame na väčšie kocky, zalejeme marinádou a dáme do chladničky približne na 30 minút odstáť.
+6 limetiek nakrájame na mesiačiky. Kocky lososa napichujeme na špajdle striedavo s kúskami limetky.
+Grilujeme 3 minúty z každej strany.
+
+=== losos_s_citronovou_omackou
+nazov: Losos s citrónovou omáčkou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/losos-s-citronovou-omackou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 poháre dlhozrnnej ryže | ryža | ryza | 2 | ks
+4 filety čerstvého lososa | losos | losos | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+60 ml olivového oleja | olivový olej | olivovy_olej | 60 | ml
+1 citrón | citrón | citron | 1 | ks
+1 lyžica bieleho jogurtu | biely jogurt | jogurt_biely | 1 | lyzica
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 lyžica francúzskej horčice | horčica | horcica | 1 | lyzica
+2 vetvičky čerstvého rozmarínu | rozmarín | rozmarin | 2 | ks
+[postup]
+Do vriacej osolenej vode dáme variť dlhozrnnú ryžu. Varíme ju do zmäknutia, potom ju scedíme.
+Filety z lososa osolíme a okoreníme. Na panvici zohrejeme 1 lyžicu olivového oleja a lososa opekáme 5 minút z každej strany.
+Kôru z obareného citróna postrúhame a zmiešane so šťavou z 1/2 citróna. Pridáme biely jogurt, nasekaný strúčik cesnaku, francúzsku horčicu a všetko spolu zmixujeme. Postupne pridávame olivový olej, až kým sa všetky prísady nespoja. Nakoniec pridáme nadrobno posekaný rozmarín. Dochutíme morskou soľou a čiernym korením.
+### Servírovanie
+Uvarenú ryžu naložíme na tanier. Na vrch položíme filety z lososa. Celé polejeme pripravenou omáčkou.
+
+=== morsky_vlk_s_baklazanovym_kaviarom
+nazov: Morský vlk s baklažánovým kaviárom
+pod: morske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/morsky-vlk-s-baklazanovym-kaviarom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+2 kusy morského vlka | morský vlk | morsky_vlk | 2 | ks
+2 baklažány | baklažán | baklazan | 2 | ks
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+5 vetvičiek čerstvého rozmarínu | rozmarín | rozmarin | 5 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+100 g rukoly | rukola | rukola | 100 | g
+1 lyžica balsamica | balzamikový ocot | balsamico | 1 | lyzica
+[postup]
+Umyté baklažány rozrežeme pozdĺžne na polovice a poukladáme na plech rozkrojenou stranou nadol. K baklažánu položíme celé umyté červené papriky. Všetko pokvapkáme olivovým olejom, osolíme, okoreníme a pridáme lístky z 3 vetvičiek rozmarínu. Vložíme do rúry vyhriatej na 170 °C a pečieme asi 30 – 35 minút. Horúce upečené papriky preložíme z plechu do misky, dôkladne prikryjeme potravinovou fóliou a necháme spariť, aby sa paprika ľahšie šúpala. Baklažán aj papriku necháme vychladnúť, zbavíme ich kože (papriku aj semienok) a nakrájame na kocky.
+Na panvici na rozpálenom olivovom oleji orestujeme 1 strúčik cesnaku nakrájaný na plátky. Pridáme nakrájaný baklažán a papriku. Krátko restujeme, aby sa odparila prebytočná tekutina. Potom prisypeme 1 hrsť nadrobno nasekanej petržlenovej vňate, zamiešame a podľa chuti osolíme.
+### Morský vlk
+Morského vlka umyjeme, osušíme, zbavíme šupín, kostí a naporciujeme na filety. Stranu s kožou na niekoľkých miestach zľahka narežeme. Osolíme, okoreníme z oboch strán a opečieme na rozohriatej panvici na troche olivového oleja najskôr na strane s kožou. Pritlačíme obracačkou, aby sa koža opiekla rovnomerne. Po chvíli pridáme na panvicu asi 2 vetvičky rozmarínu a 2 roztlačené strúčiky cesnaku. Rybu otočíme, stiahneme z plameňa a necháme na panvici dôjsť.
+### Rukolový šalát
+Umytú rukolu vložíme do misky. Pokvapkáme olivovým olejom a balsamicom, osolíme a okoreníme. Zľahka premiešame.
+### Servírovanie
+Na tanier naložíme baklažánový kaviár, naň položíme filety morského vlka a vedľa rukolový šalát. Na záver pokvapkáme olivovým olejom.
+
+=== pate_z_udenej_makrely
+nazov: Paté z údenej makrely
+pod: ryby
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/pate-z-udenej-makrely | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 údená makrela | mak | mak | 1 | ks
+250 g mascarpone | mascarpone | mascarpone | 250 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 limetka alebo citrón | citrón | citron | 1 | ks
+čerstvá pažítka | pažítka | pazitka | 0 | 
+toastový chlieb | toastový chlieb | toastovy_chlieb | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 jablko | jablká | jablko | 1 | ks
+[postup]
+Z markely oberieme mäso a preložíme ho do misy. Pridáme mascarpone, ochutíme soľou, mletým čiernym korením a dôkladne dohladka vymiešame. Nakoniec zľahka vmiešame šťavu z limetky alebo citróna a nasekanú pažítku.
+Z toastového chleba vykrojíme kolieska, ktoré z oboch strán opečieme do zlatohneda na panvici na troche olivového oleja. Hotové potrieme strúčikom cesnaku.
+Na pripravené kolieska natrieme paté z makrely a ozdobíme čerstvo nakrájanými plátkami jablka. Pred podávaním pokvapkáme olivovým olejom a ozdobíme čerstvými bylinkami.
+
+=== kapor_s_paprikovou_omackou
+nazov: Kapor s paprikovou omáčkou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/kapor-s-paprikovou-omackou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g kapra | kapor | kapor | 800 | g
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 lyžica mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+hladká múka na obaľovanie | hladká múka | muka | 0 | 
+slnečnicový olej | olej | olej | 0 | 
+350 g zemiakov | zemiaky | zemiaky | 350 | g
+100 ml plnotučného mlieka | mlieko polotučné | mlieko | 100 | ml
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+[postup]
+### Marináda
+4 strúčiky cesnaku a 2 lyžice petržlenovej vňate najemno nasekáme a dáme do mažiara. Ochutíme štipkou soli, mletou paprikou a spolu roztlačíme.
+### Kapor
+Kapra očistíme a umyjeme. Mäso narežeme na tenké prúžky, pričom dávame pozor, aby sme neprerezali kožu. Týmto spôsobom narušíme drobné kostičky v mäse a pri jedení nám nebudú prekážať. Filety naporciujeme, okoreníme a iba zľahka osolíme. Potom dôkladne potrieme pripravenou marinádou. Môžeme ju votrieť aj do zárezov. Necháme marinovať (najlepšie cez noc).
+Namarinovaného kapra obalíme v múke a vypražíme z oboch strán vo väčšom množstve rozpáleného slnečnicového oleja. Potom ho osušíme od prebytočného tuku na papierových utierkach.
+### Zemiaky
+Zemiaky ošúpeme a varíme v mierne osolenej vode domäkka (asi 20 minút). Potom 300 g z nich scedíme a popučíme (zvyšné zemiaky použijeme na prípravu paprikovej omáčky). Prilejeme teplé mlieko a asi 50 ml olivového oleja. Nakoniec pridáme najemno nakrájanú lahôdkovú cibuľku, osolíme a dôkladne premiešame.
+### Papriková omáčka
+Zvyšné zemiaky prepasírujeme cez sitko. Papriky umyjeme a osušíme. Dáme ich do zapekacej misy a pri teplote 220 °C pečieme asi 20 minút. Akonáhle sú papriky upečené, ešte teplé ich vložíme do misy, ktorú prikryjeme potravinovou fóliou. Papriky necháme spariť (asi na 20 minút). Potom papriky ošúpeme, zbavíme jadierok a nakrájame na prúžky. Prepasírované zemiaky, prúžky papriky a najemno nasekaný strúčik cesnaku dáme do vyššej misy. Prilejeme asi 100 ml vody, osolíme, okoreníme a rozmixujeme. Potom za stáleho mixovania postupne prilievame asi 50 ml olivového oleja.
+
+=== restovany_losos_so_zeleninou
+nazov: Restovaný losos so zeleninou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/restovany-losos-so-zeleninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+400 g lososa | losos | losos | 400 | g
+120 g masla | maslo | maslo | 120 | g
+1 zväzok lahôdkovej cibuľky (iba biela časť) | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica
+50 ml suchého bieleho vína | biele suché víno | vino_biele | 50 | ml
+200 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 200 | ml
+200 ml mlieka | mlieko polotučné | mlieko | 200 | ml
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 hrsť nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 citrón | citrón | citron | 1 | ks
+2 fenikle s vňaťou | petržlenová vňať | petrzlenova_vnat | 2 | ks
+1 zväzok mrkvy s vňaťou | mrkva | mrkva | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+[postup]
+V menšom kastróliku necháme rozpustiť 70 g masla. Bielu časť lahôdkovej cibuľky nakrájame nadrobno a začneme restovať na masle. Po chvíli pridáme 1 lyžicu hladkej múky, premiešame a spolu orestujeme. Prilejeme suché biele víno, smotanu, mlieko a pomocou metličky na šľahanie dobre premiešame. Ochutíme čiernym korením a soľou. Omáčku varíme na miernom ohni za občasného miešania približne 15 minút. Na záver pridáme nadrobno nasekanú petržlenovú vňať, premiešame a ochutíme šťavou z polovice citróna.
+### Restovaný losos so zeleninou
+Z fenikla odrežeme vňať a odložíme ju na ozdobenie. Odstránime vonkajšie listy a rozkrojíme ho na menšie časti. Mrkvu očistíme a necháme asi 5 cm dlhú vňať. Očistenú zeleninu dôkladne umyjeme a varíme v osolenej vriacej vode do polomäkka. Potom ju vyberieme do väčšej misky. Na rozpálenú panvicu pridáme trochu olivového oleja. Z umytého a osušeného lososa odstránime šupiny. Ochutíme ho soľou a čiernym korením. Lososa opekáme najskôr kožou nadol, kým nie je chrumkavá. Potom ho otočíme a pridáme predvarenú zeleninu. Podľa potreby pridáme trochu olivového oleja a spolu chvíľu restujeme. Ochutíme šťavou z druhej polovice citróna. Na záver pridáme na panvicu zvyšné maslo a počkáme, kým sa rozpustí.
+### Servírovanie
+Na tanier naservírujeme orestovanú zeleninu. Na ňu položíme porciu lososa, prelejeme omáčkou s petržlenovou vňaťou a ozdobíme feniklovou vňaťou natrhanou na menšie kúsky.
+
+=== ratatouille_so_steakom_z_tuniaka
+nazov: Ratatouille so steakom z tuniaka
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/ratatouille-so-steakom-z-tuniaka | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Zelenina
+olivový olej | olivový olej | olivovy_olej | 0 |  | Zelenina
+50 g cibule | cibuľa | cibula | 50 | g | Zelenina
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Zelenina
+500 g zeleniny (paprika, baklažán, cuketa) | baklažán | baklazan | 500 | g | Zelenina
+morská soľ v mlynčeku | soľ | sol | 0 |  | Zelenina
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Zelenina
+2 lyžice suchého bieleho vína | biele suché víno | vino_biele | 2 | lyzica | Zelenina
+6 lyžíc krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 6 | lyzica | Zelenina
+čerstvá bazalka | bazalka | bazalka | 0 |  | Zelenina
+## Zemiaky
+rastlinný olej | olej | olej | 0 |  | Zemiaky
+400 g menších zemiakov | zemiaky | zemiaky | 400 | g | Zemiaky
+## Tuniak
+4 steaky z tuniaka | tuniak | tuniak | 4 | ks | Tuniak
+## Bylinkové maslo
+4 lyžice masla | maslo | maslo | 4 | lyzica | Bylinkové maslo
+1 lyžička worcesterskej omáčky | worcestrová omáčka | worcester | 1 | lyzicka | Bylinkové maslo
+morská soľ v mlynčeku | soľ | sol | 0 |  | Bylinkové maslo
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Bylinkové maslo
+2 lyžičky dijonskej horčice | horčica | horcica | 2 | lyzicka | Bylinkové maslo
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Bylinkové maslo
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Bylinkové maslo
+citrónová šťava podľa chuti | citrón | citron | 0 |  | Bylinkové maslo
+## Tapenáda
+50 g čiernych olív bez kôstok | olivy | olivy | 50 | g | Tapenáda
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Tapenáda
+1 lyžice petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | lyzica | Tapenáda
+olivový olej | olivový olej | olivovy_olej | 0 |  | Tapenáda
+[postup]
+### Zelenina
+[Zelenina] V rozohriatej panvici s olivovým olejom orestujeme cibuľu nakrájanú najemno a cesnak na plátky.
+[Zelenina] Pridáme baklažán a papriku nakrájanú na kocky, osolíme a okoreníme. Potom pridáme cuketu na kocky. Podlejeme víno a necháme prejsť varom. Prilejeme paradajky z konzervy a dusíme, kým zelenina nezmäkne. Tesne pred dokončením pridáme nakrájanú bazalku.
+### Zemiaky
+[Zemiaky] Zemiaky uvarené v šupke rozdelíme na polovice a opečieme na panvici na troche oleja do zlatista. Na záver ochutíme soľou.
+### Tuniak
+[Tuniak] Steaky z tuniaka po oboch stranách osolíme, okoreníme a potrieme olivovým olejom. Opečieme ich po oboch stranách na grilovacej panvici tak, aby bol stredne prepečený.
+[Tuniak] Na každý steak položíme plátok bylinkového masla a preložíme ich na tanier. Prikryjeme alobalom a necháme krátko odpočívať.
+### Olivová tapenáda
+Čierne olivy, cesnak, lyžicu nasekanej petržlenovej vňate a olivový olej rozmixujeme na jemnú pastu (tapenádu).
+### Servírovanie
+Steak podávame rozdelený na polovicu so zeleninou ratatouille, zemiakmi a olivovou tapenádou. Môžeme dozdobiť lístkami bazalky.

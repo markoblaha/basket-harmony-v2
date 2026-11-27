@@ -1,0 +1,243 @@
+=== slnecnicovy_chlieb_s_tvarohom_a_vajickom
+nazov: Slnečnicový chlieb s tvarohom a vajíčkom
+pod: chlieb
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/slnecnicovy-chlieb-s-tvarohom-a-vajickom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+slnečnicový chlieb | chlieb | chlieb | 0 | 
+maslo | maslo | maslo | 0 | 
+odtučnený tvaroh | tvaroh | tvaroh | 0 | 
+pažítka | pažítka | pazitka | 0 | 
+2 vajcia | vajcia | vajce | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Slnečnicový chlieb nakrájame na krajce. Každý potrieme jemne maslom. Pridáme tvaroh a posypeme ho nadrobno nasekanou pažítkou. Natvrdo uvarené vajíčka nakrájame na plátky. Na každý krajec chleba položíme 4 plátky vajíčka tak, aby tvarom pripomínali motýlie krídla. Medzi plátky vajíčka položíme 2 vňate pažítky. Na záver môžeme dochutiť soľou a čiernym korením.
+### SLNEČNICOVÝ CHLIEB
+Slnečnicové semiačka a ražná múka – chutný a zdravý chlieb plný semiačok.
+
+=== sendvic_s_trhanym_bravcovym_masom
+nazov: Sendvič s trhaným bravčovým mäsom
+pod: chlieb
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/sendvic-s-trhanym-bravcovym-masom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+600 g bravčového pliecka bez kosti | bravčové pliecko | pliecko | 600 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+4 mrkvy | mrkva | mrkva | 4 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+150 ml balsamica | balzamikový ocot | balsamico | 150 | ml
+125 g nátierky z čerstvého syra | krémový syr (Lučina, Philadelphia) | kremovy_syr | 125 | g
+čerstvé bylinky (pažítka, petržlenová vňať) | petržlenová vňať | petrzlenova_vnat | 0 | 
+1 citrón | citrón | citron | 1 | ks
+2 zelené papriky | červená paprika | paprika_cervena | 2 | ks
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+100 g rukoly | rukola | rukola | 100 | g
+1 balenie toastového chleba | toastový chlieb | toastovy_chlieb | 1 | pack
+[postup]
+Mäso rozdelíme na menšie kúsky a prešpikujeme cesnakom. Osolíme a okoreníme. Preložíme na plech, pridáme 2 očistené mrkvy nakrájané na hranolčeky a očistenú cibuľu nakrájanú na mesiačiky. Pridáme čerstvý rozmarín, podlejeme vodou a ochutíme balsamicom. Pečieme prikryté alobalom domäkka v rúre rozohriatej na 200 °C približne 2 hodiny. V polovici pečenia odokryjeme. Upečené mäso, necháme mierne vychladnúť a potom ho rukami natrháme na kúsky.
+### Nátierka
+Do nátierky z čerstvého syra primiešame nasekané bylinky, napr. pažítku a petržlenovú vňať. Ochutíme soľou, korením, citrónovou šťavou a dôkladne premiešame.
+### Šalát
+Zvyšné mrkvy, červené cibule a papriky nakrájame na tenké prúžky. Pridáme tiež nadrobno nasekanú štipľavú papričku bez zrniečok. Ochutíme olivovým olejom, citrónovou šťavou, soľou a korením. Zľahka premiešame a na záver pridáme umytú a osušenú rukolu.
+### Servírovanie
+Toastový chlieb natrieme bylinkovou nátierkou, pridáme zeleninový šalát a trhané mäso. Jemne pokvapkáme výpekom a prikryjeme druhým toastovým chlebom natretým nátierkou.
+
+=== toasty_so_sunkou_a_syrom
+nazov: Toasty so šunkou a syrom
+pod: chlieb
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/toasty-so-sunkou-a-syrom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 paradajka | paradajky | paradajky | 1 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+100 g syra cheddar | čedar | cedar | 100 | g
+8 krajcov toastového chleba | toastový chlieb | toastovy_chlieb | 8 | ks
+maslo na potrenie | maslo | maslo | 0 | 
+8 plátkov detskej bravčovej šunky | šunka | sunka | 8 | ks
+1 hrsť mladého špenátu alebo lísty ľadového šalátu | ľadový šalát | salat_ladovy | 1 | hrst
+[postup]
+Najskôr umyjeme a osušíme zeleninu. Paradajku nakrájame na plátky a lahôdkovú cibuľku nadrobno.
+Cheddar nastrúhame na hrubšom strúhadle. Každý krajec toastového chleba potrieme zľahka maslom. Na 4 z nich položíme po 2 plátky šunky, plátok paradajky, posypeme nasekanou lahôdkovou cibuľkou a nastrúhaným syrom. Na vrch položíme pár lístkov špenátu alebo list ľadového šalátu a prikryjeme zvyšnými krajcami toastu. Takto pripravené toasty zapekáme v toastovači asi 5 minút.
+TIP: Ak nemáme toastovač, môžeme toasty opiecť na rozpálenej panvici po oboch stranách dozlatista.
+### Servírovanie
+Toasty pred servírovaním prerežeme na polovice.
+
+=== francuzsky_toast_naslano
+nazov: Francúzsky toast naslano
+pod: chlieb
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/francuzsky-toast-naslano | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+2 vajíčka | vajcia | vajce | 2 | ks
+2 lyžice mlieka | mlieko polotučné | mlieko | 2 | lyzica
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 lyžica nasekanej čerstvej pažítky | pažítka | pazitka | 1 | lyzica
+4 krajce toastového chleba | toastový chlieb | toastovy_chlieb | 4 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 hrsť poľníčka | listový šalát | salat_ladovy | 1 | hrst
+2 lyžice smotanovej nátierky | krémový syr (Lučina, Philadelphia) | kremovy_syr | 2 | lyzica
+2 plátky vidieckej šunky | šunka | sunka | 2 | ks
+[postup]
+Vo väčšej miske vyšľaháme vajíčka spolu s mliekom, štipkou soli a nasekanou pažítkou.
+Každý krajec toastového chlebíka rozrežeme tak, aby vznikli 2 trojuholníky. Obalíme ich vo vajíčkovo-pažítkovej zmesi a preložíme na panvicu s rozohriatym olivovým olejom. Opečieme ich na miernom plameni po oboch stranách dozlatista. Opečené chlebíky preložíme na tanier s papierovou utierkou, aby sme ich zbavili prebytočného tuku.
+Medzitým umyjeme a osušíme čerstvý poľníček, ktorým budeme chlebíky ozdobovať.
+### SERVÍROVANIE
+Každý toast potrieme smotanovou nátierkou, na ňu položíme kúsok šunky a lístky čerstvého poľníčka.
+TIP: Pred podávaním ešte môžeme pokvapkať citrónovou šťavou a olivovým olejom.
+
+=== domaca_pizza_4_druhy_syra
+nazov: Domáca pizza 4 druhy syra
+pod: pizza
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 28 min
+zdroj: https://kuchynalidla.sk/recepty/domaca-pizza-4-druhy-syra | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+300 g hladkej múky | hladká múka | muka | 300 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+21 g droždia | droždie | drozdie | 21 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+250 g krájaných lúpaných paradajok z konzervy | krájané paradajky v konzerve | paradajky_kraj | 250 | g
+1 lyžička sušeného oregana | oregano | oregano | 1 | lyzicka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+kryštálový cukor | cukor | cukor | 0 | 
+80 g parmezánu | parmezán | parmezan | 80 | g
+250 g mozzarelly | mozzarella | mozzarella | 250 | g
+100 g zelených olív bez kôstok | olivy | olivy | 100 | g
+100 g ementálu | ementál | ementaler | 100 | g
+100 g kozieho syra | kozí syr | kozi_syr | 100 | g
+[postup]
+Múku, ¼ lyžičky soli a 4 lyžice olivového oleja zmiešame vo väčšej miske. Droždie rozdrobíme, rozmiešame v 150 ml vlažnej vody a prilejeme k múke. Vypracujeme hladké cesto, ktoré sa odliepa od stien misky. Prikryjeme čistou utierkou a necháme na teplom mieste podkysnúť približne 1 hodinu (cesto by malo zdvojnásobiť svoj objem).
+Vykysnuté cesto preložíme na pomúčenú pracovnú dosku a rozdelíme ho na 4 časti. Z každej vyformujeme bochník, ktorý necháme ešte chvíľu podkysnúť.
+### Paradajkový základ
+Očistenú cibuľu a cesnak nasekáme nadrobno. Restujeme ich na rozohriatej panvici s trochou olivového oleja dosklovita. Pridáme paradajky z konzervy. Ochutíme oreganom, soľou, korením a cukrom. Základ dusíme za občasného miešania 5 – 7 minút. Medzitým nastrúhame parmezán a mozzarellu s ementálom nakrájame na plátky. Olivy rozrežeme na polovice.
+### Pizza
+Podkysnuté bochníky cesta vyvaľkáme natenko do tvaru kruhu. Každé cesto preložíme na plech vymastený olejom. Cesto potrieme tenkou vrstvou paradajkového základu, posypeme nastrúhaným parmezánom, obložíme plátkami mozzarelly a ementálu. Na záver pridáme kúsky kozieho syra a polovice olív. Pizzu pečieme vo vyhriatej rúre pri 225 – 230 °C približne 15 – 20 minút (spodok pizze by mal byť chrumkavý a zlatohnedý).
+
+=== hovadzi_sendvic_so_zeleninovym_crudites
+nazov: Hovädzí sendvič so zeleninovým crudités
+pod: chlieb
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/hovadzi-sendvic-so-zeleninovym-crudites | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Grilovaný steak
+600 g írskych Rib Eye steakov | hovädzí steak | hovadzie_svieckovica | 600 | g | Grilovaný steak
+soľ | soľ | sol | 0 |  | Grilovaný steak
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Grilovaný steak
+grilovacie korenie | mleté čierne korenie | korenie | 0 |  | Grilovaný steak
+## Batatové hranolčeky
+1 kg batatov | batat | batat | 1000 | g | Batatové hranolčeky
+rastlinný olej | olej | olej | 0 |  | Batatové hranolčeky
+grilovacie korenie | mleté čierne korenie | korenie | 0 |  | Batatové hranolčeky
+## Sendvič
+4 francúzske bagety | bageta | bageta | 4 | ks | Sendvič
+100 g syra Mature Cheddar | čedar | cedar | 100 | g | Sendvič
+100 g kyslej kapusty stánok | kyslá kapusta | kapusta | 100 | g | Sendvič
+1 mrkva | mrkva | mrkva | 1 | ks | Sendvič
+1 cibuľa | cibuľa | cibula | 1 | ks | Sendvič
+80 g rukoly | rukola | rukola | 80 | g | Sendvič
+korenené uhorky Cornichons | kyslé uhorky | uhorky_kysle | 0 |  | Sendvič
+na hranolčeky nakrájanú zeleninu (stopkový zeler, uhorka, reďkovka mrkva) | reďkovky | redkovka | 0 |  | Sendvič
+## Horčicová majonéza
+4 žĺtky | vaječný žĺtok | zltok | 4 | ks | Horčicová majonéza
+1 lyžica francúzskej hrubozrnnej horčice | horčica | horcica | 1 | lyzica | Horčicová majonéza
+1 lyžica francúzskej dijonskej horčice | horčica | horcica | 1 | lyzica | Horčicová majonéza
+šťava z 1 citróna | citrón | citron | 1 | ks | Horčicová majonéza
+500 ml rastlinného oleja | olej | olej | 500 | ml | Horčicová majonéza
+[postup]
+### Grilovaný steak
+[Grilovaný steak] Steaky ochutíme soľou, čiernym a grilovacím korením a opečieme na rozpálenej grilovacej panvici po obidvoch stranách, tak aby bol steak stredne prepečený (medium rare). Steaky preložíme na tanier, prikryjeme alobalom a necháme odpočinúť. Potom ho nakrájame na plátky a osušíme na utierke.
+### Batatové hranolčeky
+[Batatové hranolčeky] Bataty ošúpeme, nakrájame na rovnako veľké hranolčeky a pomaly smažíme v rozohriatom oleji dochrumkava. Vysmážané hranolčeky položíme na papierové utierky, aby sme ich zbavili prebytočného oleja. Dochutíme grilovacím korením.
+### Sendvič
+[Sendvič] Bagetu pozdĺžne prekrojíme, spodnú polovicu posypeme nastrúhaným syrom a vložíme do rozohriatej rúry nastavenej na funkciu horný gril. Kyslú kapustu zmiešame s nastrúhanou mrkvou a najemno nakrájanou cibuľou a rozložíme na spodnú polovicu bagety so syrom. Pridáme plátky mäsa, čerstvú rukolu a prikryjeme druhou polovicou pečiva.
+### Horčicová majonéza
+[Horčicová majonéza] Žĺtky zmiešame s oboma druhmi horčice, osolíme, okoreníme a pokvapkáme citrónovou šťavou. Za stáleho šľahania postupne prilievame olej, pokým nevznikne jemná majonéza.
+### Na servírovanie
+Sendvič podávame s korenenými uhorkami, zeleninovým crudités (hranolčeky z čerstvej zeleniny), hranolčekmi z batatov a horčicovou majonézou.
+
+=== focaccia_s_rozmarinom
+nazov: Focaccia s rozmarínom
+pod: chlieb
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/focaccia-s-rozmarinom | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 vetvička rozmarínu | rozmarín | rozmarin | 1 | ks
+6 lyžíc olivového oleja | olivový olej | olivovy_olej | 6 | lyzica
+450 g hladkej múky | hladká múka | muka | 450 | g
+15 g droždia | droždie | drozdie | 15 | g
+soľ | soľ | sol | 0 | 
+300 ml vody | voda | voda | 300 | ml
+[postup]
+Rozmarín zbavíme drevnatej časti, nasekáme nadrobno a v menšej panvici s olivovým olejom ho krátko ohrejeme. Olej tak získa bylinkovú arómu. Necháme ho marinovať a vychladnúť. Preosiatu múku zmiešame s droždím, štipkou soli a 2 lyžicami vychladnutého olivového oleja s rozmarínom. Postupne počas miesenia prilievame vodu izbovej teploty. Vypracujeme nadýchané, nelepivé elastické cesto, ktoré prikryjeme navlhčenou plátennou utierkou a necháme minimálne hodinu podkysnúť resp., kým získa dvojnásobný objem. Potom cesto premiestnime do zapekacej misy alebo pekáča potretého olivovým olejom. Naolejovanými prstami vytvoríme na povrchu jamky, potrieme rozmarínovým olejom, prikryjeme vlhkou utierkou a v teple necháme aspoň 30 minút podkysnúť. Posypeme hrubšou soľou a pečieme 25 - 30 minút pri teplote 200 °C.
+### Servírovanie
+Ihneď po upečení potrieme povrch zvyškom olivového oleja a pred krájaním necháme aspoň čiastočne vychladnúť.
+
+=== vegetarianska_pizza_s_rukolou_a_baklazanovym
+nazov: Vegetariánska pizza s rukolou a baklažánovým kaviárom
+pod: pizza
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/vegetarianska-pizza-s-rukolou-a-baklazanovym-kaviarom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Cesto
+550 g hladkej múky | hladká múka | muka | 550 | g | Cesto
+15 g soli | soľ | sol | 15 | g | Cesto
+1 lyžica kryštálového cukru | cukor | cukor | 1 | lyzica | Cesto
+22 g čerstvého droždia | droždie | drozdie | 22 | g | Cesto
+260 ml vlažnej vody | voda | voda | 260 | ml | Cesto
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Cesto
+hrubá múka (na vaľkanie) | hrubá múka | muka_hruba | 0 |  | Cesto
+## Obloha
+425 ml krájaných paradajok s bazalkou z konzervy | krájané paradajky v konzerve | paradajky_kraj | 425 | ml | Obloha
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Obloha
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Obloha
+morská soľ v mlynčeku | soľ | sol | 0 |  | Obloha
+135 g baklažánového kaviáru | baklažán | baklazan | 135 | g | Obloha
+200 g cukety | cuketa | cuketa | 200 | g | Obloha
+12 polovíc sušených paradajok | sušené paradajky | susene_paradajky | 12 | ks | Obloha
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst | Obloha
+100 g balkánskeho syra | balkánsky syr | balkansky_syr | 100 | g | Obloha
+čerstvá rukola | rukola | rukola | 0 |  | Obloha
+## Baklažánový kaviár
+2 baklažány | baklažán | baklazan | 2 | ks | Baklažánový kaviár
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks | Baklažánový kaviár
+olivový olej | olivový olej | olivovy_olej | 0 |  | Baklažánový kaviár
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Baklažánový kaviár
+čerstvý tymian | tymian | tymian | 0 |  | Baklažánový kaviár
+čerstvý koriander | koriander | koriander | 0 |  | Baklažánový kaviár
+píniové oriešky | vlašské orechy | orechy | 0 |  | Baklažánový kaviár
+[postup]
+### Cesto
+[Cesto] Všetky suroviny spolu s rozdrobeným droždím zmiešame a vypracujeme hladké cesto. Cez noc ho necháme na chladnom mieste vykysnúť. Na druhý deň ho vytvarujeme do 4 bochníkov a necháme znovu vykysnúť. Potom bochníky vyvaľkáme do tvaru pizze.
+### Obloha
+[Obloha] Cesto potrieme paradajkami zmiešanými so soľou, korením a olivovým olejom. Navrch postupne rozložíme baklažánový kaviár (celý postup nájdeš nižšie), krátko orestované kolieska cukety a sušené paradajky nakrájané na rezance. Nakoniec posypeme bazalkou a rozdrobeným balkánskym syrom. Takto pripravenú pizzu preložíme na plech vymazaný  olejom a pečieme v rúre rozpálenej na najvyššiu teplotu asi 10 minút do chrumkava.
+### Baklažánový kaviár
+[Baklažánový kaviár] Baklažány pozdĺžne prekrojíme na polovice a spolu s paprikou preložíme na plech vystlaný papierom na pečenie. Zeleninu dôkladne potrieme olejom, baklažán aj osolíme, okoreníme a na vrch poukladáme lístky tymianu. Pečieme v rúre vyhriatej na 180 °C asi 40 – 45 minút. Upečené papriky preložíme do misky, prikryjeme fóliou a necháme asi 10 minút zapariť. Potom ich ošúpeme, zbavíme jadierok a nakrájame na kúsky. Z vychladnutých baklažánov vydlabeme dužinu. V panvici s rozohriatym olejom restujeme nadrobno nakrájaný cesnak, pridáme upečený baklažán a papriku. Ochutíme soľou, korením a koriandrom. Pokvapkáme olejom a posypeme praženými píniovými orieškami.
+### Servírovanie
+Pred podávaním pizzu dozdobíme rukolou a pokvapkáme olivovým olejom.

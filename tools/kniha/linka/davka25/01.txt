@@ -1,0 +1,350 @@
+=== gratinovana_tekvica_s_tymianom_a_syrom_ement
+nazov: Gratinovaná tekvica s tymianom a syrom Ementál
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/gratinovana-tekvica-s-tymianom-a-syrom-emental | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 tekvica Hokkaido | tekvica Hokkaido | tekvica | 1 | ks
+200 g syra ementál | ementál | ementaler | 200 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+400 ml smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 400 | ml
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 hrsť čerstvého tymianu | tymian | tymian | 1 | hrst
+[postup]
+Tekvicu ošúpeme škrabkou, prekrojíme na polovicu a lyžicou z nej vydlabeme jadierka. Nakrájame ju na tenké plátky, ktoré preložíme do veľkej misy, osolíme, okoreníme a zľahka premiešame.
+Do menšieho hrnca nalejeme smotanu, pridáme roztlačené strúčiky cesnaku, hrsť tymianu, osolíme a okoreníme. Krém varíme 5 – 7 minút.
+Tekvicu preložíme do zapekacej misy, zalejeme ju scedeným krémom a navrch poukladáme čerstvý tymian. Tekvicu zasypeme nahrubo nastrúhaným syrom ementál a rukami ho poriadne zatlačíme, aby počas pečenia nevytiekol. Pečieme vo vyhriatej rúre pri teplote 200 °C asi 30 minút.
+### SERVÍROVANIE
+Podávame horúce, najlepšie s hlávkovým šalátom a omáčkou vinaigrette. Jedlo tiež možno upiecť v 4 menších zapekacích nádobách a servírovať každému samostatnú porciu.
+
+=== plnene_papriky_v_paradajkovej_omacke
+nazov: Plnené papriky v paradajkovej omáčke
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/plnene-papriky-v-paradajkovej-omacke | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+500 g mletého mäsa mix | mleté mäso | mlete | 500 | g
+2 kusy staršieho pečiva (žemle alebo rožky) | rožok | rozok | 2 | ks
+asi 200 ml mlieka | mlieko polotučné | mlieko | 200 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+štipka sušeného majoránu | majorán | majoran | 1 | stipka
+štipka mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | stipka
+1 vajce | vajcia | vajce | 1 | ks
+6 – 8 paprík mix (červená, žltá, zelená) | vaječný žĺtok | zltok | 6 | ks
+2 lyžice rastlinného oleja | olej | olej | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks
+5 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 5 | ks
+450 g paradajok | paradajky | paradajky | 450 | g
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+asi 1 l slepačieho vývaru | vývar | vyvar | 1000 | ml
+[postup]
+Nakrájané pečivo namočíme do mlieka. Potom ho vyžmýkame a zmiešame vo väčšej mise s mletým mäsom. Zmes osolíme, okoreníme a pridáme najemno nakrájané 2 strúčiky cesnaku, majorán, sladkú mletú papriku a 1 vajce. Všetko dôkladne premiešame.
+Papriky umyjeme, vrchy so stopkou odrežeme a očistíme od zrniečok. Každú papriku naplníme mäsovou zmesou a prikryjeme odrezaným vrchom.
+### Paradajková omáčka
+V hrnci rozpálime olej a orestujeme najemno nakrájanú cibuľu a zvyšné 2 strúčiky cesnaku. Pridáme bobkový list, guľôčky celého čierneho a nového korenia. Premiešame a pridáme na kocky nakrájané olúpané paradajky. Osolíme, okoreníme a pridáme paradajkový pretlak. Podlejeme vývarom a krátko dusíme.
+Do omáčky vložíme pripravené plnené papriky. Pečieme v nezakrytom hrnci v predhriatej rúre pri 180 °C asi 45 minút. Potom papriky vyberieme z hrnca a omáčku prepasírujeme cez sitko.
+### Servírovanie
+Papriky poukladáme na tanier a prelejeme omáčkou. Môžeme podávať s ryžou, knedľou alebo haluškami.
+
+=== grilovane_sampinony_s_gorgonzozlou_a_pestom
+nazov: Grilované šampiňóny s gorgonzozlou a pestom
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/grilovane-sampinony-s-gorgonzozlou-a-pestom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+20 väčších šampiňónov | šampiňóny | sampinony | 20 | ks
+1/2 pohára zeleného pesta | pesto | pesto | 0.5 | ks
+1/2 gorgonzoly | plesňový syr | syr_plesnivy | 0.5 | ks
+2 lyžice nasekanej čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+1 balenie rukoly | rukola | rukola | 1 | pack
+balsamico | balzamikový ocot | balsamico | 0 | 
+[postup]
+Šampiňóny umyjeme, osušíme a odstránime im nožičky. Syr rozdrobíme a zmiešame s pestom.
+Asi 3 minúty opekáme šampiňóny klobúčikom nahor, potom ich obrátime, naplníme zmesou syra a pesta a grilujeme ďalších 5 minút.
+Rukolu pokvapkáme balsamicom, naservírujeme na ňu šampiňóny a posypeme petržlenovou vňaťou.
+
+=== plnena_cuketa
+nazov: Plnená cuketa
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/plnena-cuketa | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 stredne veľké cukety | cuketa | cuketa | 2 | ks
+500 g sekanej mix (50 % mletého hovädzieho a 50 % bravčového mäsa) | mleté hovädzie mäso | mlete_hovadzie | 500 | g
+1 žltá paprika | červená paprika | paprika_cervena | 1 | ks
+1 mrkva | mrkva | mrkva | 1 | ks
+1 pór | pór | por | 1 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+čerstvý tymian | tymian | tymian | 0 | 
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+2 lyžice kyslej smotany | kyslá smotana | kysla_smotana | 2 | lyzica
+100 g strúhaného syra Eidam | eidam | eidam | 100 | g
+slnečnicový olej | olej | olej | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Cuketu umyjeme, osušíme a pozdĺžne rozrežeme na polovice. Lyžičkou vydlabeme semiačka, ale snažíme sa nechať čo najviac dužiny.
+Na kocky nakrájanú cibuľu osmažíme dosklovita na rozohriatom oleji, pridáme na kocky nakrájanú papriku, na plátky nakrájaný pór a strúhanú mrkvu. Smažíme asi 5 minút. Pridáme mleté mäso a dôkladne premiešame. Ochutíme soľou a čiernym korením, tymianom a mletou paprikou. Pridáme pretlak. Restujeme, až kým mäso nezmäkne. Odstavíme z ohňa a primiešame kyslú smotanu.
+Zmesou naplníme cukety, posypeme strúhaným syrom a dáme zapiecť do rúry asi na 40 minút pri teplote 180°C.
+Pred podávaním posypeme petržlenovou vňaťou.
+
+=== plnene_sampinony_so_smotanovym_dressingom_a
+nazov: Plnené šampiňóny so smotanovým dresingom a zemiakmi
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/plnene-sampinony-so-smotanovym-dressingom-a-zemiakmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g šampiňónov | šampiňóny | sampinony | 500 | g
+200 g kyslej smotany | kyslá smotana | kysla_smotana | 200 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+150 g gorgonzoly | plesňový syr | syr_plesnivy | 150 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+50 g syra Grana Padano vcelku | grana padano | parmezan | 50 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 lyžica medu | med | med | 1 | lyzica
+1/2 citróna | citrón | citron | 0.5 | ks
+zelená vňať lahôdkovej cibuľky | petržlenová vňať | petrzlenova_vnat | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g
+3 lyžice masla | maslo | maslo | 3 | lyzica
+[postup]
+Zo šampiňónov odstránime nožičky, ktoré nakrájame na malé kúsky. Cesnak nakrájame nadrobno. V miske zmiešame nakrájané nožičky zo šampiňónov s cesnakom a syrom gorgonzola. Osolíme, okoreníme, pridáme trochu nasekaného rozmarínu a vymiešame dohladka.
+Hlavičky šampiňónov poukladáme na plech vystlaný papierom na pečenie a naplníme ich pripravenou zmesou. Navrch nastrúhame syr Grana Padano a pokvapkáme olivovým olejom. Dáme piecť do rúry vyhriatej na 220 °C na 10 – 15 minút.
+### Smotanový dresing
+V miske zmiešame kyslú smotanu, med, kôru a šťavu z 1/2 citróna. Ochutíme soľou a mletým čiernym korením. Trochu petržlenovej vňate a zelenej vňate lahôdkovej cibuľky nakrájame nadrobno a pridáme do misky. Celé dôkladne zmiešame a necháme odstáť.
+### Zemiaky
+Zemiaky ošúpeme a uvaríme v osolenej vode domäkka (asi 20 minút). Uvarené zemiaky scedíme a necháme odkvapkať. Potom ich pozdĺžne prekrojíme na polovice. Pripravíme si prepustené maslo (vypražíme ho, až kým nezmizne z povrchu pena) a ochutíme ho mletým čiernym korením, morskou soľou a celou vetvičkou rozmarínu. Pridáme zemiaky, ktoré na masle krátko opečieme.
+### SERVÍROVANIE
+Na tanier naložíme zemiaky, vedľa nich naservírujeme smotanový dresing, na ktorý poukladáme upečené šampiňóny. Na záver posypeme zelenou vňaťou lahôdkovej cibuľky nasekanou nadrobno.
+
+=== grilovane_zeleninove_spizy
+nazov: Grilované zeleninové špízy
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/grilovane-zeleninove-spizy | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+2 červené papriky | červená paprika | paprika_cervena | 2 | ks
+2 zelené papriky | červená paprika | paprika_cervena | 2 | ks
+1 stredne veľká cuketa | cuketa | cuketa | 1 | ks
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+2 lyžice balsamica | balzamikový ocot | balsamico | 2 | lyzica
+2 lyžice šťavy z citróna | citrón | citron | 2 | lyzica
+6 lyžíc olivového oleja | olivový olej | olivovy_olej | 6 | lyzica
+čerstvé nasekané bylinky: bazalka, tymian, rozmarín | sušená bazalka | bazalka_susena | 0 | 
+5 nadrobno nasekaných strúčikov cesnaku | cesnak | cesnak | 5 | ks
+soľ z mlynčeka | soľ | sol | 0 | 
+čierne korenie z mlynčeka | mleté čierne korenie | korenie | 0 | 
+[postup]
+Papriku nakrájame na väčšie štvorčeky (asi 3 x 3 cm), cibuľu rozkrojíme na štvrťky a oddelíme jednotlivé vrstvy, cuketu nakrájame na 1 cm hrubé kolieska.
+Marinádu si pripravíme zmiešaním zvyšných surovín a nakrájanú zeleninu v nej necháme marinovať približne na 1 hodinu.
+Špajdle namočíme do vody minimálne na 1 hodinu. Striedavo na ne napichujeme marinovanú zeleninu. Špízy grilujeme 5 -7 minút z každej strany.
+
+=== zapecene_bagetky_so_syrom_brie
+nazov: Zapečené bagetky so syrom Brie
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/zapecene-bagetky-so-syrom-brie | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+200 g syra Brie Chene d´argent | brie | brie | 200 | g
+100 g slaniny vcelku | slanina | slanina | 100 | g
+2 cibule | cibuľa | cibula | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+150 ml jablkovej šťavy (100%) | jablková šťava | dzus_jablkovy | 150 | ml
+čerstva mäta | mäta čerstvá | mata | 0 | 
+2 francúzske bagety | bageta | bageta | 2 | ks
+[postup]
+Slaninu nakrájame na tenké plátky a poukladáme ich vedľa seba na plech vystlaný papierom na pečenie. Pečieme vo vyhriatej rúre pod grilom pri 250 °C približne 10 minút dochrumkava. Cibuľu nakrájame nahrubo, ochutíme lístkami čerstvého tymianu, soľou, čiernym korením a orestujeme na rozpálenom olivovom oleji. Keď je cibuľa orestovaná dozlatista, pridáme trstinový cukor, ktorý necháme rozpustiť. Podlejeme jablkovou šťavou a chvíľu varíme. Medzitým si najemno nasekáme upečenú slaninu a pridáme k čatní. Dôkladne premiešame a ďalej dusíme na miernom ohni približne 15 – 20 minút.
+### Zapečene bagetky
+Francúzske bagety rozrežeme na 4 časti. Grilujeme ich kôrkou nahor na troche olivového oleja na rozpálenej grilovacej panvici dozlatista. Syr Brie nakrájame na tenké plátky. Ugrilovane bagety preložíme na plech, na každú pridáme slaninovo-cibuľové čatní a 2 – 3 plátky syra Brie. Dáme zapiecť do rúry pod gril pri teplote 250 °C asi na 3 minúty, aby sa syr trochu rozpustil.
+### Servírovanie
+Chrumkavé zapečene bagetky so syrom Brie servírujeme ozdobené lístkami čerstvej maty a trochou slaninovo-cibuľového čatní.
+
+=== peceny_karfiol_v_cesticku
+nazov: Pečený karfiol v cestíčku
+pod: zeleninove_jedla
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/peceny-karfiol-v-cesticku | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+1 karfiol | karfiol | karfiol | 1 | ks
+140 g hladkej múky | hladká múka | muka | 140 | g
+1 lyžička sódy bikarbóny | sóda bikarbóna | soda | 1 | lyzicka
+soľ | soľ | sol | 0 | 
+1 lyžička mletej papriky (ideálne kajenskej) | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1 lyžička mletého čierneho korenia | mleté čierne korenie | korenie | 1 | lyzicka
+190 ml vody | voda | voda | 190 | ml
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+1 lyžica sójovej omáčky | sójová omáčka | sojova_omacka | 1 | lyzica
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+2 lyžice sladkej čili omáčky | štipľavá paprička | chilli_paprika | 2 | lyzica
+[postup]
+Umytý karfiol rozoberieme na ružičky veľkosti jedného sústa a väčšie kusy prekrojíme na polovice.
+V hlbokej mise zmiešame múku, lyžičku sódy, soli, mletej papriky a mletého čierneho korenia. Postupne vmiešame vodu. Vypracujeme cesto, ktoré necháme aspoň 10 minút postáť.
+Rúru predhrejeme na 210 °C a veľký plech vystelieme papierom na pečenie.
+Ružičky karfiolu vložíme do misy s cestom a dôkladne premiešame, aby boli všetky kúsky rovnomerne obalené. Každý kúsok krátko odkvapkáme a potom v rozostupoch uložíme na plech. Pečieme v rúre 18 minút pri teplote 210 °C.
+V menšej miske zmiešame olej, sójovú omáčku, dve lyžice sladkej čili omáčky a pretlačený strúčik cesnaku.
+Plech s karfiolom po 18 minútach vyberieme z rúry. Pomocou štetca nanesieme omáčku na všetky kúsky karfiolu a pečieme ďalších 6 – 7 minút.
+### Servírovanie
+Pečený karfiol v cestíčku servírujeme s jogurtovým dipom alebo kyslou smotanou.
+TIP: Doplňte ho môžeme aj čerstvými bylinkami, tatárskou omáčkou alebo paradajkovou salsou.
+
+=== zapekany_karfiol_so_zemiakmi
+nazov: Zapekaný karfiol so zemiakmi
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/zapekany-karfiol-so-zemiakmi | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+450 g zemiakov | zemiaky | zemiaky | 450 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+3 lyžice strúhanky | strúhanka | struhanka | 3 | lyzica
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 stredne veľký karfiol | karfiol | karfiol | 1 | ks
+3 vajcia | vajcia | vajce | 3 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+450 g gréckeho jogurtu | grécky jogurt | jogurt_grecky | 450 | g
+100 g syra cheddar | čedar | cedar | 100 | g
+1 lyžička mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+[postup]
+Zemiaky ošúpeme a nakrájame na plátky tenké 2 – 3 mm. V mise ich zmiešame s dvoma lyžicami oleja.
+Tortovú formu vymažeme olejom a vysypeme polovicou strúhanky. Potom ju vyložíme plátkami zemiakov tak, že najprv uložíme prelomené plátky zemiakov po obvode formy, aby vytvorili okraje a následne špirálovito pokračujeme smerom do stredy formy. Osolíme, posypeme zvyškom strúhanky a pečieme v rúre vyhriatej na 190 °C približne 25 minút.
+Karfiol rozoberieme na časti, umyjeme a na 10 minút vložíme do hrnca s vriacou vodou a lyžičkou soli. Scedíme a necháme čiastočne vychladnúť.
+Vajcia vymiešame v hlbšej mise spolu s na jemno nastrúhaným alebo pretlačeným cesnakom, so štipkou soli a s mletým čiernym korením. Potom vaječnú zmes spojíme s gréckym jogurtom. Karfiol rozoberieme na menšie ružičky, ktoré ponoríme do vzniknutej masy, pridáme polovicu nastrúhaného syra a zľahka premiešame.
+Do formy s predpečenými zemiakmi rovnomerne uložíme namočené kúsky karfiolu a na záver prelejeme zvyšnou zálievkou z misy. Povrch poprášime mletou paprikou a ozdobíme zvyškom syra. Pečieme v rúre vyhriatej na 190 °C približne 35 – 40 minút. Po upečení necháme asi 20 minút vychladnúť vo forme.
+### Servírovanie
+Zapekaný karfiol so zemiakmi servírujeme s čerstvým šalátom alebo sterilizovanou zeleninou.
+TIP: Roztopený syr cheddar dodá jedlu nielen farbu a chuť, ale aj jemnú konzistenciu. Môžeme ho však alternovať iným syrom, napríklad údeným oštiepkom. Jogurtovú zálievku môžeme dochutiť obľúbenými bylinkami, koreninami či kyslou smotanou. Zapečený karfiol skladujeme vo vzduchotesnej nádobe v chladničke. Výborne chutí aj na studeno a po vychladnutí dobre drží formu.
+
+=== grilovane_syrove_minibagetky
+nazov: Grilované syrové minibagetky
+pod: syr_vajcia
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/grilovane-syrove-minibagetky | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+4 malé bagetky | bageta | bageta | 4 | ks
+čerstvé bylinky: petržlenová vňať, bazalka, tymian | petržlenová vňať | petrzlenova_vnat | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+100 g masla | maslo | maslo | 100 | g
+200 g syra gouda | syr | eidam | 200 | g
+2 balenia mini mozzarelly | mozzarella | mozzarella | 2 | pack
+[postup]
+Nadrobno nasekáme bylinky, cesnak a vymiešame ich so zmäknutým maslom.
+Pečivo prekrojíme a grilujeme z vnútornej prekrojenej strany, až kým nechytí zlahohnedú farbu. Keď bagetky vychladnú, potrieme ich bylinkovým maslom.
+Syr gouda postrúhame a mini mozzarellky prekrojíme na polovice. Pečivo posypeme syrom gouda a na každý kúsok dáme polovicu mini mozzarelly. Bagetky poukladáme na rošt a grilujeme, až kým sa syr nerozpustí.
+
+=== kanapky_s_baklazanom_gorgonzolou_a_susenymi
+nazov: Kanapky s baklažánom, gorgonzolou a sušenými cherry paradajkami
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/kanapky-s-baklazanom--gorgonzolou-a-susenymi-cherry-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 bageta | bageta | bageta | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 baklažán | baklažán | baklazan | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+150 g žltých a oranžových datľových paradajok | paradajky | paradajky | 150 | g
+1 lyžica práškového cukru | cukor | cukor | 1 | lyzica
+čerstvý tymian | tymian | tymian | 0 | 
+150 g gorgonzoly | plesňový syr | syr_plesnivy | 150 | g
+[postup]
+Bagetu nakrájame na kolieska a na troche olivového oleja opečieme dozlatista.
+Baklažán nakrájame na tenké kolieska, dôkladne osolíme a necháme vypotiť (soľ vytiahne z baklažánu horkosť). Potom baklažán opláchneme, osušíme a opečieme dozlatista na panvici na troche olivového oleja.
+Paradajky rozkrojíme na polovice, poukladáme na plech vystlaný papierom na pečenie a posypeme práškovým cukrom. Osolíme, okoreníme, pridáme niekoľko vetvičiek čerstvého tymianu a pokvapkáme olivovým olejom. Pečieme v rúre pri 170°C asi 15 minút. Potom ich necháme vychladnúť.
+Na koliesko bagety položíme baklažán zvinutý do vejárika. Do vejárika vložíme kúsok gorgonzoly a pečenú cherry paradajku.
+
+=== sosovicove_fasirky
+nazov: Šošovicové fašírky
+pod: strukoviny
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/sosovicove-fasirky | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+200 g šošovice | šošovica | sosovica | 200 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+120 g mrkvy | mrkva | mrkva | 120 | g
+120 g šampiňónov | šampiňóny | sampinony | 120 | g
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+1 lyžička červenej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1 lyžička dijonskej horčice | horčica | horcica | 1 | lyzicka
+šťava z ½ citróna | citrón | citron | 0 | 
+80 g strúhanky + na posypanie | strúhanka | struhanka | 80 | g
+1 vajce | vajcia | vajce | 1 | ks
+[postup]
+Šošovicu pod tečúcou vodou dôkladne prepláchneme, presypeme do hrnca s vodou a na miernom plameni varíme približne 20 minút. Precedíme a necháme vychladnúť. Medzitým na panvici s olejom 3 minúty restujeme najemno nakrájanú cibuľu. Potom pridáme nasekaný cesnak, premiešame a do základu vložíme aj pokrájanú očistenú mrkvu. Za občasného miešania opekáme 10 minút. Potom zmes preložíme do inej nádoby a na panvici opekáme 5 minút nakrájané šampiňóny. Do mixéra vložíme polovicu vychladnutej šošovice, zmes a šampiňóny z panvice, petržlenovú vňať, soľ, čierne korenie, mletú papriku, horčicu a citrónovú šťavu. Všetko spolu rozmixujeme. Vzniknutú masu v hlbšej mise ručne zmiešame so zvyšnou uvarenou šošovicou, rozšľahaným vajíčkom a strúhankou. Naolejovanými dlaňami vytvarujeme okrúhle fašírky, ktoré jemne posypeme z obidvoch strán strúhankou. Opekáme na panvici s olivovým olejom 3 - 4 minút z každej strany.
+TIP: Cesto na fašírky môžeme pripraviť vopred a skladovať ho vo vzduchotesnej nádobe 2 - 3 dni v chladničke.
+### Servírovanie
+Šošovicové fašírky môžeme podávať v žemli na spôsob hamburgerov s hlávkovým šalátom, horčicou, cibuľou, paradajkou, avokádom, uhorkou a jogurtom. Servírovať ich môžeme aj sovzemiakmi, zeleninovým šalátom, ale aj samostatne s najrôznejšími dresingami, dipmi  či hummusom.
+
+=== karfiolove_kari
+nazov: Karfiolové karí
+pod: zeleninove_jedla
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/karfiolove-kari | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 karfiol | karfiol | karfiol | 1 | ks
+5 klinčekov | klinčeky | klincek | 5 | ks
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka
+1 lyžička celého čierneho korenia | celé čierne korenie | korenie_cele | 1 | lyzicka
+1 lyžička kurkumy | kurkuma | kurkuma | 1 | lyzicka
+1,5 lyžičky kardamómu | kardamón | kardamon | 1.5 | lyzicka
+1 lyžička soli | soľ | sol | 1 | lyzicka
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka
+1,5 lyžičky kajenského korenia | mleté čierne korenie | korenie | 1.5 | lyzicka
+5 lyžíc olivového oleja | olivový olej | olivovy_olej | 5 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+30 g čerstvého zázvoru | zázvor | zazvor | 30 | g
+1 citrón | citrón | citron | 1 | ks
+250 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 250 | g
+400 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 400 | ml
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+400 g basmati ryže | ryža | ryza | 400 | g
+[postup]
+Umytý karﬁol rozoberieme na ružičky a 7 minút varíme vo vriacej vode. Potom ho precedíme a schladíme prúdom studenej vody. V mažiari rozdrvíme klinčeky, rascu a čierne korenie najemno. Primiešame kurkumu, kardamóm, soľ, škoricu a kajenské korenie. Na rozohriatej hlbšej panvici s olivovým olejom 5 minút opekáme najemno nakrájanú cibuľu. Potom pridáme nasekaný cesnak a opekáme ďalšiu minútu. Do panvice vložíme aj nastrúhaný zázvor a citrónovú kôru. Miešame na miernom plameni ďalšiu minútu. Základ poprášime pripravenou zmesou korenín, krátko opečieme a pridáme rozmrazený hrášok spolu s karﬁolom. Dôkladne premiešame a keď sa chute prepoja, podlejeme kokosovým mliekom. Varíme 15 minút pod pokrievkou. Na záver prisypeme nasekanú petržlenovú vňať, podľa potreby dochutíme soľou, stiahneme z plameňa a necháme aspoň 20 minút postáť. Ryžu varíme 10 minút v dvojnásobnom množstve vody. Potom necháme 10 minút postáť a na záver ochutíme citrónovú šťavu.
+TIP: Karí chutí najlepšie odležané v chlade na druhý deň.
+### Servírovanie
+Karfiolové karí môžeme podávať aj so sladkými zemiakmi, arabskou pitou alebo kuskusom či s bežným pečivom.

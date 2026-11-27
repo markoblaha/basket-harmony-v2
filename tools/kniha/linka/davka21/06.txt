@@ -1,0 +1,153 @@
+=== krevety_na_vine_s_cuketou_paradajkami_a_oliv
+nazov: Krevety na víne s cuketou, paradajkami a olivami
+pod: morske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/krevety-na-vine-s-cuketou--paradajkami-a-olivami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+500 g surových nelúpaných kreviet | krevety | krevety | 500 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 lyžica nasekanej štipľavej papričky | štipľavá paprička | chilli_paprika | 1 | lyzica
+100 ml bieleho vína | biele suché víno | vino_biele | 100 | ml
+4 paradajky | paradajky | paradajky | 4 | ks
+1 malá cuketa | cuketa | cuketa | 1 | ks
+100 g čiernych olív bez kôstok | olivy | olivy | 100 | g
+1 hrsť nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 lyžica masla | maslo | maslo | 1 | lyzica
+2 cesnakové bagety | bageta | bageta | 2 | ks
+[postup]
+Krevety olúpeme, očistíme, osolíme, okoreníme a sprudka opečieme na wok panvici s rozpáleným olejom. Hotové preložíme na tanier a na výpeku s trochou oleja necháme speniť cesnak nasekaný na plátky a štipľavú papričku na jemno. Podlejeme vínom a prevaríme na polovičný objem. Pridáme na kocky nakrájané paradajky, soľ, korenie a pomaly varíme.  V druhej panvici s olejom sprudka pečieme cuketu v šupke nakrájanú na kocky, kým získa zlatistú farbu. Potom ju pridáme do paradajkového základu spoločne s orestovanými krevetami, olivami nakrájanými na polovice, maslom na zjemnenie a nasekanou petržlenovou vňaťou.
+### Servírovanie
+Podávame s opečenou cesnakovou bagetou a ozdobené lístkami petržlenovej vňate.
+
+=== zivanska_z_aljasskej_tresky
+nazov: Živánska z aljašskej tresky
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/zivanska-z-aljasskej-tresky | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+300 g filiet z aljašskej tresky | treska | treska | 300 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 lyžička mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+čerstvý tymian | tymian | tymian | 0 | 
+1 batat | batat | batat | 1 | ks
+2 papriky mix (žltá, červená) | červená paprika | paprika_cervena | 2 | ks
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+4 plátky sušenej šunky | sušená šunka | sunka_serrano | 4 | ks
+1 citrón | citrón | citron | 1 | ks
+[postup]
+Umyté a osušené filety tresky nakrájame na menšie kúsky. V miske ich zmiešame so soľou, korením, olejom, mletou paprikou a lístkami tymianu.
+Batat ošúpeme a nakrájame na menšie kúsky. Zmiešame ich s nakrájanými paprikami, bielymi časťami lahôdkovej cibuľky, soľou, korením, plátkami cesnaku, natrhaným tymianom a olejom.
+Na pracovnú dosku uložíme veľký plát alobalu v dvoch vrstvách. Naň položíme o niečo menší kus papiera na pečenie. Do stredu navrstvíme porciu zeleniny, tresky, natrhané kúsky šunky, plátok citróna a dôkladne zabalíme. Rovnakým spôsobom pripravíme aj druhú porciu.
+Grilujeme v zatvorenom zohriatom grile približne 10 – 12 minút. Potom skontrolujeme, či je batat upečený do chrumkava a ostatné suroviny sú už mäkké.
+TIP: Živánsku môžeme piecť aj v rúre vyhriatej na 180 °C.
+### Servírovanie
+Živánsku podávame pokvapkanú olejom, citrónovou šťavou a ozdobenú nasekanou zelenou časťou lahôdkovej cibuľky.
+
+=== rybacie_krokety_zo_stuky_s_petrzlenovym_pest
+nazov: Rybacie krokety zo šťuky s petržlenovým pestom
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/rybacie-krokety-zo-stuky-s-petrzlenovym-pestom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+300 ml bieleho suchého vína | biele suché víno | vino_biele | 300 | ml
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvé bylinky (rozmarín, pažítka, petržlenová vňať) | petržlenová vňať | petrzlenova_vnat | 0 | 
+1,5 citróna | citrón | citron | 1.5 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+250 g šťuky severnej bez kože a kosti | šťuka | stuka | 250 | g
+2 vajcia | vajcia | vajce | 2 | ks
+repkový olej na vyprážanie | olej | olej | 0 | 
+2 lyžice strúhaného parmezánu Parmigiano Reggiano | parmezán | parmezan | 2 | lyzica
+2 lyžice mletých mandlí | mandle | mandle | 2 | lyzica
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 hrsť šalátu mix | listový šalát | salat_ladovy | 1 | hrst
+1 hrsť sušených paradajok v oleji | sušené paradajky | susene_paradajky | 1 | hrst
+1 hrsť olív bez kôstok (zelené, čierne) | olivy | olivy | 1 | hrst
+[postup]
+### Rybacie krokety
+Očistené zemiaky nakrájame na menšie kúsky a varíme vo vriacej osolenej vode domäkka.
+V druhom hrnci pripravíme vývar zo 700 ml vody, vína, soli, korenia, byliniek, dvoch plátkov citróna a lyžice olivového oleja. Asi 5 minút povaríme.
+Následne do vývaru vložíme kúsky ryby a krátko asi 3 minúty varíme, resp. domäkka.
+Uvarené zemiaky precedíme a popučíme. Pridáme k nim uvarenú a na malé kúsky natrhanú šťuku zbavenú kostí, vajcia, soľ a korenie. Dôkladne premiešame. Krokety tvarujeme pomocou lyžice a vkladáme do rozpáleného repkového oleja. Vyprážame zo všetkých strán dozlatista. Hotové ich vyberieme na tanier s papierom a necháme odkvapkať.
+### Petržlenové pesto
+Hrsť petržlenovej vňate nasekáme nadrobno, zmiešame s najemno nastrúhaným parmezánom, mletými mandľami, soľou, korením, olivovým olejom, šťavou z polovice citróna a nastrúhaným strúčikom cesnaku. Dôkladne premiešame, podľa potreby prilejeme olej tak, aby vzniklo husté pesto, ktoré dochutíme soľou a korením.
+### Miešaný šalát
+Do šalátu pridáme nakrájané sušené paradajky, prepolené olivy, šťavu z polovice citróna, olivový olej, soľ a čierne korenie. Zľahka premiešame.
+### Servírovanie
+Rybacie krokety servírujeme s petržlenovým pestom a šalátom.
+
+=== restovany_tuniak_s_paprikami_olivami_spenato
+nazov: Restovaný tuniak s paprikami, olivami a špenátom
+pod: ryby
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/restovany-tuniak-s-paprikami-olivami-spenatom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+300 g papriky (žltá, červená) | červená paprika | paprika_cervena | 300 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+morská soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+1 hrsť olív bez kôstok (zelené, čierne) | olivy | olivy | 1 | hrst
+1 lyžička trstinového cukru | cukor | cukor | 1 | lyzicka
+2 lyžice masla | maslo | maslo | 2 | lyzica
+100 g mladého špenátu | mladý špenát | spenat | 100 | g
+1 citrón | citrón | citron | 1 | ks
+350 g steaku z tuniaka | tuniak | tuniak | 350 | g
+čerstvá bazalka | bazalka | bazalka | 0 | 
+[postup]
+Papriky nakrájame na prúžky a restujeme na rozohriatej panvici s olejom. Stonkový zeler škrabkou očistíme a spolu s cibuľou nasekáme nadrobno. Prihodíme do panvice a premiešame. Ochutíme najemno nasekaným cesnakom, štipľavou papričkou zbavenou jadierok, soľou a korením. Pridáme na menšie kúsky natrhané alebo nakrájané olivy. Keď je zelenina zlatohnedá, prisypeme cukor a necháme skaramelizovať. Pridáme jednu lyžicu masla a necháme roztopiť. Prihodíme špenát, ochutíme šťavou z polovice citróna, soľou, korením, premiešame a stiahneme z ohňa.
+Tuniaka osolíme a okoreníme. Restujeme ho sprudka na rozpálenej grilovacej panvici z oboch strán približne 30 sekúnd, respektíve podľa hrúbky steaku. Potom naň položíme lyžicu masla a stiahneme z ohňa. Pokvapkáme šťavou z polovice citróna a necháme dôjsť.
+### Servírovanie
+Do stredu taniera naservírujeme zeleninu, na ktorú položíme steak z tuniaka. Prelejeme výpekom a dozdobíme lístkami bazalky.
+
+=== crostini_s_morskymi_plodmi
+nazov: Crostini s morskými plodmi
+pod: morske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/crostini-s-morskymi-plodmi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+500 g morských plodov | morské plody | morske_plody | 500 | g
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+šťava z ½ citróna | citrón | citron | 0 | 
+3 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 3 | ks
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+1 lyžica plnotučnej horčice | horčica | horcica | 1 | lyzica
+200 g kyslej smotany (30 %) | kyslá smotana | kysla_smotana | 200 | g
+2 lyžice majonézy | majonéza | majoneza | 2 | lyzica
+1 hrsť čerstvých byliniek (bazalka, pažítka, petržlenová vňať) | bazalka | bazalka | 1 | hrst
+chlieb alebo iné svetlé pečivo | pečivo | chlieb | 0 | 
+1 hrsť poľného šalátu | poľníček | polnicek | 1 | hrst
+[postup]
+Dva strúčiky cesnaku a papričku zbavenú jadierok nasekáme nadrobno. Restujeme na rozohriatej panvici s olejom. Pridáme umyté a osušené morské plody, osolíme a okoreníme. Krátko opečieme a hotové pokvapkáme citrónovou šťavou. Necháme najprv vychladnúť pri izbovej teplote a potom odložíme do chladničky.
+Zeler a cibuľu nasekáme nadrobno a preložíme do misky.
+TIP: Vonkajšie stonky zeleru musíme vopred očistiť škrabkou.
+Pridáme horčicu, smotanu, majonézu, nadrobno nasekané bylinky, soľ a korenie. Dôkladne premiešame a na záver pridáme vychladnuté morské plody.
+Krajce chleba opečieme na rozohriatej panvici s olejom z oboch strán.
+### Servírovanie
+Chrumkavé pečivo zľahka potrieme cesnakom a navrch nanesieme zmes z morských plodov. Dozdobíme lístkami poľného šalátu.

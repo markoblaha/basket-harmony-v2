@@ -1,0 +1,375 @@
+=== gnocchi_s_prosciuttom_a_syrom_grana_padano
+nazov: Gnocchi s prosciuttom a syrom Grana Padano
+pod: zemiakove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=25 min
+zdroj: https://kuchynalidla.sk/recepty/gnocchi-s-prosciuttom-a-syrom-grana-padano | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+100 g syra Grana Padano vcelku | grana padano | parmezan | 100 | g
+300 g chladených zemiakových gnocchi | zemiaky | zemiaky | 300 | g
+soľ | soľ | sol | 0 | 
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+60 g Prosciutto Crudo vcelku | prosciutto | sunka_serrano | 60 | g
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+2 lyžice masla | maslo | maslo | 2 | lyzica
+50 ml suchého bieleho vína | biele suché víno | vino_biele | 50 | ml
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+150 ml teplého vývaru | vývar | vyvar | 150 | ml
+[postup]
+Vo vriacej osolenej vode uvaríme gnocchi, kým nevyplávajú na povrch (asi 1 minútu). Potom ich scedíme.
+Strúčiky cesnaku očistíme a nasekáme nadrobno. Bielu časť lahôdkovej cibuľky nakrájame tiež nadrobno. Prosciutto nakrájame na plátky a potom na malé kocky.
+Na veľkú rozohriatu panvicu dáme nakrájané prosciutto spolu s nasekaným cesnakom a lahôdkovou cibuľkou. Pridáme asi 2 lyžice olivového oleja a 1 lyžicu masla. Krátko spolu orestujeme. Potom prilejeme 50 ml bieleho vína a alkohol necháme odpariť. Ochutíme mletým čiernym korením a trochou soli. Keď sa víno odparí, prilejeme teplý vývar a nastrúhaný syr Grana Padano. Za občasného miešania krátko povaríme, kým sa syr Grana Padano rozpustí, a tým omáčku zahustí.
+Do omáčky pridáme uvarené gnocchi a zamiešame. Na záver pridáme 1 lyžicu masla, ktoré necháme rozpustiť a hrsť nasekanej zelenej vňate lahôdkovej cibuľky. Zľahka premiešame.
+### SERVÍROVANIE
+Gnocchi podávame v hlbokých tanieroch ozdobené hoblinkami syra Grana Padano a trochou nasekanej zelenej vňate lahôdkovej cibuľky.
+
+=== gnocchi_so_susenymi_paradajkami_a_mascarpone
+nazov: Gnocchi so sušenými paradajkami a mascarpone
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/gnocchi-so-susenymi-paradajkami-a-mascarpone | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+100 g sušených paradajok v oleji | sušené paradajky | susene_paradajky | 100 | g
+2 veľké lyžice mascarpone | mascarpone | mascarpone | 2 | ks
+500 g chladených gnocchi | gnocchi | gnocchi | 500 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 citrón | citrón | citron | 1 | ks
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+[postup]
+### Gnocchi
+Vo vriacej osolenej vode krátko povaríme gnocchi, kým nevyplávajú na hladinu. Potom ich scedíme (trochu vody zachytíme – použijeme ju neskôr na omáčku).
+### Omáčka
+Cesnak a sušené paradajky nasekáme nadrobno. Na veľkej panvici rozohrejeme trochu olivového oleja a začneme restovať cesnak. Po chvíli pridáme nakrájane sušené paradajky a tiež krátko orestujeme. Ochutíme soľou a mletým čiernym korením. Základ podlejeme asi 100 ml vody, v ktorej sa varili gnocchi, a povaríme, kým sa tekutina trochu zredukuje na hustejšiu omáčku. Stiahneme zo sporáka, pridáme 2 veľké lyžice mascarpone, najemno nastrúhanú citrónovú kôru z obareného citróna a scedené gnocchi. Premiešame, ochutíme šťavou z ½ citróna a na miernom ohni ešte krátko prevaríme, aby sa všetky chute prepojili. Podľa potreby môžeme omáčku zriediť vodou, v ktorej sa varili gnocchi. Na zaver pridáme nasekanú čerstvú bazalku a premiešame.
+### Servírovanie
+Gnocchi so sušenými paradajkami a mascarpone podávame teplé, ozdobené lístkami čerstvej bazalky.
+
+=== cuketove_placky_s_udenou_slaninkou
+nazov: Cuketové placky s údenou slaninkou
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/cuketove-placky-s-udenou-slaninkou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 kg cukety | cuketa | cuketa | 1000 | g
+soľ | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+150 g údenej slaniny (plátky) | slanina | slanina | 150 | g
+2 cibule | cibuľa | cibula | 2 | ks
+slnečnicový olej | olej | olej | 0 | 
+6 lyžíc hladkej múky | hladká múka | muka | 6 | lyzica
+3 vajcia | vajcia | vajce | 3 | ks
+[postup]
+Cuketu ošúpeme, prekrojíme pozdĺžne na polovice a zbavíme jadierok. Nastrúhame nahrubo, osolíme a necháme asi 15 minút odstáť. Potom cuketu dôkladne vyžmýkame.
+Slaninu a cibuľu nakrájame na malé kocky. Opražíme ich na panvici na troche oleja dozlatista. Potom ich zmiešame s cuketou. Pridáme múku a vajcia. Zmes dôkladne premiešame, ochutíme soľou a čiernym korením.
+Na panvicu s rozohriatym olejom naložíme lyžicou menšie placky. Vypražíme ich z oboch strán do zlatohneda.
+
+=== spenatove_halusky_s_nivovou_omackou
+nazov: Špenátové halušky s nivovou omáčkou
+pod: halusky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/spenatove-halusky-s-nivovou-omackou | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+450 g mrazeného špenátového pretlaku | mladý špenát | spenat | 450 | g
+150 g polohrubej múky | polohrubá múka | muka_polohruba | 150 | g
+150 g hladkej múky | hladká múka | muka | 150 | g
+10 g soli | soľ | sol | 10 | g
+2 vajcia | vajcia | vajce | 2 | ks
+rastlinný olej | olej | olej | 0 | 
+120 g syra Niva | plesňový syr | syr_plesnivy | 120 | g
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+čerstvá pažítka | pažítka | pazitka | 0 | 
+[postup]
+### Cesto
+Rozmrazený špenát precedíme cez sitko, aby sme ho zbavili prebytočnej vody. Z oboch druhov múky, soli, vajec a špenátu vymiešame cesto.
+Vo väčšom hrnci necháme zovrieť vodu, ktorú osolíme.
+Pomocou sitka a stierky na halušky do nej pretláčame pripravené cesto. Varíme 3 - 4 minúty, kým vyplávajú na povrch a voda začne vrieť. Vyberieme do misy a zmiešame s trochou oleja, aby sa nelepili.
+### Omáčka
+Do kastróla dáme syr s trochou smotany a zohrievame, kým sa syr roztopí. Prilejeme zvyšok smotany, pridáme štipku čierneho korenia a privedieme k varu pri stálom miešaní. Keď omáčka zovrie, okamžite ju odstavíme.
+### Servírujeme
+Halušky servírujeme preliate nivovou omáčkou a dozdobené pažítkou.
+
+=== zemiakove_gnocchi_s_bryndzou_a_sunkou
+nazov: Zemiakové gnocchi s bryndzou a šunkou
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakove-gnocchi-s-bryndzou-a-sunkou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+125 g bryndze | bryndza | bryndza | 125 | g
+100 g delikatesnej varenej šunky | šunka | sunka | 100 | g
+300 g zemiakov (najlepšie múčnych) | zemiaky | zemiaky | 300 | g
+soľ | soľ | sol | 0 | 
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks
+1 vajce | vajcia | vajce | 1 | ks
+100 g hrubej múky | hrubá múka | muka_hruba | 100 | g
+200 g čerstvej červenej repy | červená repa | cvikla | 200 | g
+1 malá cibuľa | cibuľa | cibula | 1 | ks
+rastlinný olej | olej | olej | 0 | 
+2 lyžičky červeného vínneho octu | červené víno | vino_cervene | 2 | lyzicka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvá pažítka | pažítka | pazitka | 0 | 
+[postup]
+Zemiaky uvaríme v šupke v osolenej vode domäkka, scedíme a necháme trochu vychladnúť. Potom ich ošúpeme, prepasírujeme (alebo najemno postrúhame) do misky. Osolíme, pridáme 1 žĺtok a 1 celé vajce. Hmotu premiešame a podľa potreby prisypeme hrubú múku. Znova zamiešame a vzniknuté cesto vypracujeme rukami na pomúčenej doske. Cesto je potrebné vypracovať rýchlo, aby príliš nezmäklo. Rozdelíme ho na polovicu a vytvarujeme tenké valce, ktoré nakrájame na menšie kúsky. Z nich vytvoríme guľôčky s priemerom asi 2 cm. Pomocou vidličky tvarujeme gnocchi – guľôčku zľahka pritlačíme na koniec vidličky a zrolujeme do tvaru gnocchi. Takto pripravené gnocchi varíme v osolenej vriacej vode asi 3 – 4 minúty. Potom scedíme (trochu vody si odložíme na omáčku).
+### Marinovaná červená repa
+Čerstvú červenú repu varíme v šupke v osolenej vode asi 30 – 40 minút domäkka. Necháme vychladnúť, ošúpeme a nakrájame na menšie kocky. Najemno nakrájanú cibuľu orestujeme na panvici na rozpálenom rastlinnom oleji. Pridáme nakrájanú červenú repu a polejeme trochou červeného vínneho octu. Osolíme, okoreníme a ocot necháme zredukovať.
+### Gnocchi s bryndzou a šunkou
+Vo veľkej hlbokej panvici rozpustíme bryndzu v troche vody z gnocchi (asi 2 lyžice). Pridáme scedené gnocchi. Keď sa gnocchi s bryndzou spoja, pridáme na kocky nakrájanú šunku. Ak omáčka príliš zhustne, zriedime ju podľa potreby vodou, v ktorej sa varili gnocchi.
+### Servírovanie
+Na hlboký tanier naservírujeme zemiakové gnocchi s bryndzou a šunkou. Navrch dáme červenú repu a posypeme najemno nasekanou pažítkou.
+
+=== bryndzove_halusky_s_cibulkou_a_slaninou
+nazov: Bryndzové halušky s cibuľkou a slaninou
+pod: halusky
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/bryndzove-halusky-s-cibulkou-a-slaninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+150 g slaniny z mangalice | slanina | slanina | 150 | g
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+250 g hladkej múky | hladká múka | muka | 250 | g
+1 vajíčko | vajcia | vajce | 1 | ks
+soľ | soľ | sol | 0 | 
+200 g bryndze | bryndza | bryndza | 200 | g
+200 g kyslej smotany (18 %) | kyslá smotana | kysla_smotana | 200 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+[postup]
+Slaninu nakrájame na menšie kocky a opečieme v kastróle dochrumkava.
+Zemiaky očistíme, umyjeme a nastrúhame najemno. Pridáme múku a vajíčko. Dôkladne premiešame.
+Vo väčšom hrnci necháme zovrieť vodu, ktorú osolíme. Pomocou sitka a stierky na halušky do nej pretláčame pripravené cesto. Dôkladne premiešame, aby sa nezlepili.
+Halušky varíme, kým vyplávajú na hladinu (približne 3 minúty). Vo väčšej miske zmiešame bryndzu s kyslou smotanou. Pridáme halušky a zľahka premiešame.
+### Servírovanie
+Halušky podávame posypané slaninou a nakrájanou zelenou časťou lahôdkovej cibuľky.
+
+=== bylinkovo_zemiakove_placky_s_kyslou_smotanou
+nazov: Bylinkovo-zemiakové placky s kyslou smotanou
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/bylinkovo-zemiakove-placky-s-kyslou-smotanou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g
+2 cibule | cibuľa | cibula | 2 | ks
+6 lyžíc hladkej múky | hladká múka | muka | 6 | lyzica
+2 vajcia | vajcia | vajce | 2 | ks
+soľ | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+rastlinný olej | olej | olej | 0 | 
+200 ml kyslej smotany (18 %) | kyslá smotana | kysla_smotana | 200 | ml
+čerstvá pažítka | pažítka | pazitka | 0 | 
+[postup]
+Zemiaky ošúpeme a spolu s cibuľou nastrúhame najemno. Pridáme múku, vajcia a všetko spolu zmiešame. Dochutíme soľou, čiernym mletým korením a bylinkami.
+Na panvici zohrejeme olej. Lyžicou naložíme na panvicu zemiakové cesto a vytvarujeme malé placky. Smažíme z oboch strán do zlatohneda.
+Hotové placky servírujeme na tanieri spolu s kyslou smotanou a nasekanou pažítkou.
+
+=== zemiakove_placky
+nazov: Zemiakové placky
+pod: zemiakove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakove-placky | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+rastlinný olej | olej | olej | 0 | 
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+1 vajce | vajcia | vajce | 1 | ks
+1 lyžica hladkej múky | hladká múka | muka | 1 | lyzica
+1–2 lyžice kyslej smotany 14 % | kyslá smotana | kysla_smotana | 1 | lyzica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 lyžičky majoránky | majorán | majoran | 2 | lyzicka
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+## Servírovanie
+acidofilné mlieko | mlieko polotučné | mlieko | 0 |  | Servírovanie
+[postup]
+Očistené zemiaky nastrúhame nahrubo. Zmiešame ich s vajcom, múkou a kyslou smotanou. Pridáme pretlačené strúčiky cesnaku, majoránku, soľ a korenie. Premiešame, tak aby nám vzniklo polohusté cesto.
+Na rozpálenom oleji placky opekáme dozlatohneda. Po vybratí z panvice ich preložíme na papierové utierky, aby stiekol prebytočný olej.
+### Servírovanie
+[Servírovanie] Zemiakové placky podávame s acidofilným mliekom.
+
+=== mrkvove_gnocchi
+nazov: Mrkvové gnocchi
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/mrkvove-gnocchi | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+250 g zemiakov | zemiaky | zemiaky | 250 | g
+soľ | soľ | sol | 0 | 
+300 g mrkvy | mrkva | mrkva | 300 | g
+400 g polohrubá múky + na pomúčenie | polohrubá múka | muka_polohruba | 400 | g
+2 lyžičky kurkumy | kurkuma | kurkuma | 2 | lyzicka
+1 vajce | vajcia | vajce | 1 | ks
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+čerstvá bazalka | bazalka | bazalka | 0 | 
+200 ml smotany na šľahanie (bez cukru) | smotana na šľahanie | smotana_sladka | 200 | ml
+parmezán | parmezán | parmezan | 0 | 
+[postup]
+Umyté zemiaky v šupke varíme v osolenej vode asi 20 minút domäkka. V druhom hrnci varíme vo vode očistené a pokrájané mrkvy približne 15 minút. Vychladnuté a ošúpané zemiaky spolu s mrkvou rozmixujeme do hladkej kaši. Zmes spojíme s preosiatou polohrubou múkou, lyžičkou kurkumy, soli a vajíčkom. Vypracujeme cesto. Na pomúčenej doske z cesta prstami vyvaľkáme dlhé šúľance s hrúbkou cca 1,5 cm. Potom ich nakrájame na malé štvorce a dôkladne pomúčime, vďaka čomu zabránime ich ďalšiemu lepeniu.
+TIP: Gnocchi môžeme variť už v tejto forme. Pokiaľ si však potrpíte na tradičnejší dizajn s vrúbkami, každý kúsok kĺzavým pohybom po zadnej časti hrotu vidličky stočte smerom dole.
+Cestoviny vložíme do vriacej osolenej vody a za občasného miešania varíme približne 7 minút. Potom scedíme. Na väčšej panvici s olivovým olejom krátko opečieme nasekaný cesnak. Posypeme lyžičkou kurkumy,  premiešame a ihneď do základu vložíme uvarené gnocchi. Opekáme za stáleho miešania asi 5 minút. Pridáme hrsť nasekanej bazalky a po ďalších 2 minútach podlejeme smotanou. Občas premiešame a varíme ešte 3 minúty.
+### Servírovanie
+Mrkvové gnocchi servírujeme posypané strúhaným parmezánom a lístkami bazalky.
+TIP: Namiesto smotany môžeme použiť paradajkovú omáčku. Uvarené cestoviny môžeme krátko zapiecť v rúre. Vtedy pridáme parmezán ešte pred vložením panvice do rúry.
+
+=== halusky_s_kyslou_kapustou_so_slaninou
+nazov: Halušky s kyslou kapustou a so slaninou
+pod: halusky
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/halusky-s-kyslou-kapustou-so-slaninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+olivový olej alebo bravčová masť | olivový olej | olivovy_olej | 0 | 
+2 cibule | cibuľa | cibula | 2 | ks
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 kg kyslej kapusty | kyslá kapusta | kapusta | 1000 | g
+200 g slaniny | slanina | slanina | 200 | g
+200 g zemiakov | zemiaky | zemiaky | 200 | g
+2 vajcia | vajcia | vajce | 2 | ks
+200 g hladkej múky | hladká múka | muka | 200 | g
+200 g polohrubej múky | polohrubá múka | muka_polohruba | 200 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+[postup]
+V hrnci na oleji alebo masti dozlatista orestujeme nadrobno nasekané cibule. Prihodíme rascu, soľ a korenie.
+Kapustu presekneme na menšie časti a preložíme do misy.
+Zo slaniny odkrojíme kožu a nakrájame ju na malé kúsky. Preložíme do kastróla s rozpáleným olejom alebo masťou a restujeme dozlatohneda, kým bude slanina chrumkavá.
+Kapustu prihodíme k orestovanej cibuli, podlejeme vodou a ochutíme soľou a korením. Premiešame, zakryjeme pokrievkou a dusíme približne pol hodiny.
+Vodu na halušky osolíme a necháme zovrieť.
+Do misy najemno nastrúhame zemiaky, pridáme vajcia, obe múky, trochu soli a cesto premiešame.
+Do osolenej vriacej vody pomocou sitka so stierkou na halušky pretlačíme cesto. Dôkladne premiešame, aby sa halušky nelepili a varíme približne 2 minúty, kým halušky vyplávajú na povrch.
+Uvarené halušky scedíme, prepláchneme a pridáme do kapusty.
+### Servírovanie
+Halušky s kyslou kapustou servírujeme posypané kúskami slaniny a nadrobno nakrájanou lahôdkovou cibuľkou.
+
+=== zemiakovy_jezko_z_grilu
+nazov: Zemiakový ježko z grilu
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakovy-jezko-z-grilu | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+10 zemiakov strednej veľkosti | zemiaky | zemiaky | 10 | ks
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+celá rasca | rasca | rasca | 0 | 
+sladká mletá paprika | červená paprika | paprika_cervena | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Zemiaky ošúpeme, umyjeme a varíme vo vriacej vode približne 10 minút do polomäkka. Scedíme ich, osušíme a narežeme do 2/3 na tenké pásiky tak, aby sme zemiak neprerezali úplne, ale aby držal pohromade a pripomínal ježka. Cesnak nakrájame na plátky a niekoľko plátkov vložíme do zárezov každého zemiaka. Pokvapkáme olivovým olejom a posypeme lístkami rozmarínu, rascou, sladkou paprikou, osolíme a okoreníme. Každý zemiak zabalíme do alobalu. Grilujeme asi 30 minút.
+### Servírovanie
+Podávame k mäsitým, vegetariánskym jedlám alebo aj samostatne s jogurtovým dipom.
+
+=== domace_halusky_so_syrom_brie
+nazov: Domáce halušky so syrom Brie
+pod: halusky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/domace-halusky-so-syrom-brie | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+250 g syra Brie | brie | brie | 250 | g
+500 g hrubej múky | hrubá múka | muka_hruba | 500 | g
+8 vajec | vajcia | vajce | 8 | ks
+100 ml plnotučného mlieka | mlieko polotučné | mlieko | 100 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+200 g syra | syr | eidam | 200 | g
+50 ml kuracieho vývaru | kurací vývar | vyvar | 50 | ml
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 menšie cibule | cibuľa | cibula | 2 | ks
+50 ml rastlinného oleja | olej | olej | 50 | ml
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+[postup]
+Vo väčšej miske zmiešame múku a vajcia. Prilejeme mlieko, ochutíme soľou a vypracujeme hladké cesto, ktoré necháme chvíľu odležať. Vo väčšom hrnci necháme zovrieť 1 l vody, ktorú osolíme. Pomocou sitka a stierky na halušky do nej pretláčame cesto na halušky. Dôkladne premiešame, aby sa nezlepili. Počkáme, kým vyplávajú na hladinu, a varíme ďalej ešte približne 2 minúty. Uvarené halušky scedíme.
+### Syrová omáčka
+Do vyššej panvice nalejeme vývar a pridáme nahrubo nastrúhané syry Brie a Rival. Miešame, kým sa oba syry nerozpustia.
+### Servírovanie
+2 cibule nasekáme najemno a orestujeme na panvici na troche rastlinného oleja dozlatista. Scedené halušky pridáme k syrovej omáčke, dôkladne premiešame a podľa potreby ochutíme soľou a čiernym korením.
+Do hlbokého taniera naservírujeme halušky so syrovou omáčkou. Ozdobíme orestovanou cibuľou a nahrubo nasekanou zelenou časťou lahôdkovej cibuľky.
+
+=== bryndzove_pirohy_s_cibulkou_a_slaninou
+nazov: Bryndzové pirohy s cibuľkou a slaninou
+pod: pirohy
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/bryndzove-pirohy-s-cibulkou-a-slaninou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+500 g zemiakov (ideálne typ C) | zemiaky | zemiaky | 500 | g
+300 g polohrubej múky | polohrubá múka | muka_polohruba | 300 | g
+2 vajcia | vajcia | vajce | 2 | ks
+375 g plnotučnej bryndze | bryndza | bryndza | 375 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+100 g slaniny z mangalice bez E Pure | slanina | slanina | 100 | g
+300 g kyslej smotany (16 %) | kyslá smotana | kysla_smotana | 300 | g
+[postup]
+Prípravu cesta začneme ideálne deň vopred. Zemiaky uvaríme v šupke a necháme vychladnúť najprv pri izbovej teplote a potom v chladničke. Na druhý deň zemiaky ošúpeme a nastrúhame najemno. Z polovice nastrúhaných zemiakov primiešavaním asi 200 g múky a 2 vajec vypracujeme cesto.
+TIP: Množstvo múky závisí od typu zemiakov. S cestom pracujeme rýchlo, keď príliš dlho stojí, zemiaky začnú púšťať vodu.
+Cesto vyformujeme do tvaru valca a prikryjeme kuchynskou utierkou. Z druhej polovice zemiakov, zmiešaním s 250 g bryndze, korením, so soľou a s 1 najemno nasekanou bielou časťou lahôdkovej cibuľky, pripravíme plnku. Zvyšnou múkou posypeme pracovnú dosku a postupne ju zapracujeme do cesta.
+TIP: Cesto je lepšie, keď je v ňom menej múky.
+Cesto rozvaľkáme na hrúbku asi 2 mm. Vykrajujeme z neho pomocou formy alebo pohára kolieska. Každý naplníme 1 lyžicou plnky. Okraje cesta navlhčíme a formu uzavrieme.
+TIP: Ak nemáme formu na pirohy, kolieska s navlhčenými okrajmi preložíme na polovicu a dôkladne uzavrieme najprv prstami a potom vidličkou.
+Pirohy varíme vo vriacej osolenej vode asi 10 minút, kým vyplávajú na hladinu. Hneď po vložení do vody ich opatrne premiešame, aby sa neprilepili. Slaninu nakrájame na menšie kocky a opečieme v kastróle do chrumkava. Podľa potreby môžeme pridať bravčovú masť. V miske zmiešame zvyšnú bryndzu a kyslú smotanu.
+### Servírovanie
+Pirohy servírujeme s kyslou smotanou zmiešanou s bryndzou, posypané opečenou slaninkou, pokvapkané výpekom a dozdobené nasekanou zelenenou časťou lahôdkovej cibuľky.
+
+=== zapecene_masove_sisky_so_zemiakmi_a_syrom_fe
+nazov: Zapečené mäsové šišky so zemiakmi a syrom feta
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/zapecene-masove-sisky-so-zemiakmi-a-syrom-feta | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+800 g mletého mäsa mix | mleté mäso | mlete | 800 | g
+bio olivový olej | olivový olej | olivovy_olej | 0 | 
+1 a 1/2 cibule | cibuľa | cibula | 1.5 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+čerstvá bazalka | bazalka | bazalka | 0 | 
+400 g krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+100 ml zeleninového vývaru | zeleninový vývar | vyvar | 100 | ml
+mletá štipľavá paprika | mletá štipľavá paprika | paprika_stiplava | 0 | 
+sušené oregano | oregano | oregano | 0 | 
+čerstvý tymian alebo šalvia | tymian | tymian | 0 | 
+1 lyžica hrubozrnnej horčice | horčica | horcica | 1 | lyzica
+400 g zemiakov | zemiaky | zemiaky | 400 | g
+300 g cukety | cuketa | cuketa | 300 | g
+200 g syra feta | feta | feta | 200 | g
+[postup]
+### Paradajková omáčka
+1 nadrobno nasekanú cibuľu a 2 strúčiky cesnaku orestujeme v hrnci na troche olivového oleja. Pridáme stonky bazalky, paradajky z konzervy, osolíme a okoreníme. Podlejeme vývarom a varíme na miernom plameni približne 20 minút. Na záver pridáme nasekané lístky bazalky, premiešame a stiahneme z ohňa.
+### Mäsové šišky
+Mleté mäso ochutíme mletou paprikou, oreganom, nasekanou šalviou alebo tymianom. Ďalej pridáme hrubozrnnú horčicu, soľ, korenie, 2 prelisované strúčiky cesnaku a nadrobno nasekanú 1/2 cibule. Dôkladne premiešame a z mäsovej masy vytvarujeme rukou približne 10 cm dlhé šišky.
+### Zapečené mäsové šišky
+Umyté a očistené surové zemiaky nakrájame na približne rovnako široké plátky a vyložíme nimi dno zapekacej misy. Na ne poukladáme vedľa seba mäsové šišky. Medzi mäsové šišky vložíme kolieska cukety. Všetko rovnomerne prelejeme paradajkovou omáčkou. Syr feta nakrájame na kocky a poukladáme na vrch zapekacej misy. Prikryjeme alobalom a pečieme vo vyhriatej rúre pri 180 °C. Po 30 minútach odstránime alobal a pečieme pri rovnakej teplote ešte 20 minút dozlatista.
+### Servírovanie
+Zapečené mäsové šišky necháme pred podávaním asi 15 minút odpočívať.

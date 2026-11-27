@@ -1,0 +1,393 @@
+=== stredomorsky_salat_so_syrom_a_olivami
+nazov: Stredomorský šalát so syrom a olivami
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/stredomorsky-salat-so-syrom-a-olivami | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1/3 multicerálneho chleba | chlieb | chlieb | 0.333 | ks
+1/2 hlávky ľadového šalátu | ľadový šalát | salat_ladovy | 0.5 | ks
+250 g cherry paradajok | paradajky | paradajky | 250 | g
+1 uhorka | šalátová uhorka | uhorka | 1 | ks
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+1/2 pohára čiernych olív bez kôstky | olivy | olivy | 0.5 | ks
+100 g balkánskeho syra | balkánsky syr | balkansky_syr | 100 | g
+čerstvé bylinky (tymian, rozmarín, bazalka) | sušená bazalka | bazalka_susena | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+[postup]
+Chlieb nakrájame na kocky, dáme ho do misky, pokvapkáme olivovým olejom a dôkladne premiešame. Opečieme ho na suchej panvici dozlatohneda.
+Hlávku šalátu rozoberieme na listy, umyjeme, osušíme a rukami natrháme na menšie kúsky. Preložíme ho do väčšej misy a pridáme nakrájanú zeleninu - olivy na polovice, uhorku na kocky, cibuľu na tenké plátky a  koktailové paradajky na štvrtiny. Balkánsky syr rozdrobíme v rukách a pridáme do šalátu.
+Nasekané byliny zmiešame so 4 lyžicami olivového oleja. Pripraveným dresingom polejeme šalát. Dochutíme soľou a čiernym korením. Nakoniec pridáme kúsky opečeného multicereálneho chleba.
+
+=== salat_z_polnicka_a_cherry_paradajok
+nazov: Šalát z poľníčka a cherry paradajok
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min
+zdroj: https://kuchynalidla.sk/recepty/salat-z-polnicka-a-cherry-paradajok | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1/2 pohára lúpaných slnečnicových semienok | slnečnicové semienka | slnecnicove_semienka | 0.5 | ks
+4 lyžice kečupu | kečup | kecup | 4 | lyzica
+1 lyžica horčice | horčica | horcica | 1 | lyzica
+2 lyžice bieleho vínneho octu | biele suché víno | vino_biele | 2 | lyzica
+6 lyžíc olivového oleja | olivový olej | olivovy_olej | 6 | lyzica
+2 poháre na kocky nakrájaného chleba bez kôrky | chlieb | chlieb | 2 | ks
+4 lyžice strúhaného syra Grana Padano | grana padano | parmezan | 4 | lyzica
+300 g poľného šalátu | poľníček | polnicek | 300 | g
+6 kusov cherry paradajok | paradajky | paradajky | 6 | ks
+150 g balkánskeho syra | balkánsky syr | balkansky_syr | 150 | g
+[postup]
+Na suchej panvici opražíme slnečnicové semienka a preložíme ich do misky.
+Zmiešaním kečupu, horčice, bieleho vínneho octu a 2 lyžíc olivového oleja pripravíme dresing.
+Kocky nakrájaného chleba bez kôrky preložíme do väčšej misy. Pokropíme ich zvyšným olivovým olejom, pridáme nastrúhaný syr Grana Padano a celé dôkladne premiešame. Kocky chleba opražíme na rozohriatej panvici, kým nezhnednú.
+Umytý a osušený poľný šalát vložíme do misy, pridáme cherry paradajky nakrájané na menšie kúsky a nahrubo nastrúhaný balkánsky syr. Pridáme opražené kocky chleba a opražené slnečnicové semienka. Na záver polejeme dresingom.
+
+=== salat_s_tuniakom_a_avokadom
+nazov: Šalát s tuniakom a avokádom
+pod: masove_salaty
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/salat-s-tuniakom-a-avokadom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+1 zrelé avokádo | avokádo | avokado | 1 | ks
+šťava z 1 citróna | citrón | citron | 1 | ks
+150 g tuniaka vo vlastnej šťave | tuniak v konzerve | tuniak_konzerva | 150 | g
+200 g cherry paradajok | paradajky | paradajky | 200 | g
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+čerstvá pažítka | pažítka | pazitka | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+[postup]
+Avokádo ošúpeme, nakrájame na kocky a preložíme do misy. Pokvapkáme ho šťavou z citróna. Pridáme scedeného tuniaka a cherry paradajky nakrájané na štvrtinky. Petržlenovú vňať a pažítku nasekáme nadrobno a pridáme do misy. Šalát zľahka premiešame a podľa chuti osolíme a okoreníme.
+### Servírovanie
+Tuniakový šalát s avokádom a cherry padajkami môžeme podávať s čerstvým tmavým pečivom.
+
+=== lahky_salat_s_pecenym_kacacim_masom
+nazov: Ľahký šalát s pečeným kačacím mäsom
+pod: masove_salaty
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=3 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/lahky-salat-s-pecenym-kacacim-masom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 kačica | kačica | kacica | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+celá rasca | rasca | rasca | 0 | 
+1 cuketa | cuketa | cuketa | 1 | ks
+1 fenikel | fenikel | fenikel | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+200 g cherry paradajok | paradajky | paradajky | 200 | g
+200 g ružového hrozna | ružového hrozna | ovocie | 200 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 hrsť orechov mix | vlašské orechy | orechy | 1 | hrst
+1 lyžička hrubozrnnej horčice | horčica | horcica | 1 | lyzicka
+1 lyžica medu | med | med | 1 | lyzica
+šťava z 1/2 citróna | citrón | citron | 1 | ks
+100 g rukoly | rukola | rukola | 100 | g
+[postup]
+Kačicu deň vopred dôkladne nasolíme a necháme ju odležať v chladničke. Potom ju opláchneme a osušíme. Ochutíme čiernym korením a celou rascou. Podlejeme trochou vody a pečieme vo vyhriatej rúre pri 160 °C približne 2,5 – 3 hodiny. Kačicu počas pečenia polievame výpekom. Upečenú kačicu necháme trochu vychladnúť a mäso oberieme od kostí. Prsia vyrežeme, stiahneme z kože a nakrájame na plátky.
+### Šalát s kačacím mäsom
+Umytú a osušenú cuketu a fenikel nakrájame na približne rovnako veľké kocky a orestujeme na rozohriatej panvici na troche olivového oleja. Medzitým nakrájame cherry paradajky a ružové hrozno na polovice a lahôdkovú cibuľku na väčšie kúsky. Pridáme na panvicu, ochutíme soľou a čiernym korením. Keď je zelenina aj hrozno orestované, pridáme kúsky kačacieho mäsa a orechy, ktoré sme opiekli nasucho na panvici.
+### Horčicovo-medový dresing
+V miske zmiešame hrubozrnnú horčicu, med a šťavu z polovice citróna. Za stáleho miešania prilievame približne 100 ml olivového oleja. Na záver osolíme a okoreníme.
+### Servírovanie
+Na plytký tanier naservírujeme porciu šalátu s kačacím mäsom, pridáme listy umytej a osušenej rukoly a celé jedlo pokvapkáme horčicovo-medovým dresingom.
+
+=== salat_s_bulgurom
+nazov: Šalát s bulgurom
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/salat-s-bulgurom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+250 g bulguru | bulgur | bulgur | 250 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 hrsť mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 1 | hrst
+1 hrsť mrazenej kukurice | kukurica | kukurica | 1 | hrst
+4 plátky prosciutta | prosciutto | sunka_serrano | 4 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 mrkva | mrkva | mrkva | 1 | ks
+1 cuketa | cuketa | cuketa | 1 | ks
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+125 g mini mozzarelly | mozzarella | mozzarella | 125 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+biely vínny ocot podľa chuti | ocot | ocot | 0 | 
+lístky čerstvej bazalky | bazalka | bazalka | 0 | 
+[postup]
+Bulgur prepláchneme v studenej vode a uvaríme za občasného miešania v osolenej vode domäkka (približne 15 minút). Potom ho scedíme a necháme odkvapkať. Hrášok a kukuricu rozmrazíme.
+Prosciutto opečieme na rozohriatej panvici s pár kvapkami olivového oleja dochrumkava.
+Necháme ho vychladnúť a potom ho rukami nalámeme na menšie kúsky.
+Medzitým nakrájame umytú a osušenú mrkvu, cuketu a lahôdkovú cibuľku nadrobno.
+Restujeme ich na druhej panvici s trochou olivového oleja, kým trochu zmäknú. K orestovanej zelenine primiešame rozmrazený hrášok, kukuricu, odkvapkaný bulgur a na menšie kúsky nakrájané mini mozzarelly.
+Šalát dochutíme soľou, korením, bielym vínnym octom a nasekanou bazalkou. Úplne na záver pridáme kúsky chrumkavého prosciutta.
+TIP: Namiesto bieleho vínneho octu môžeme použiť citrónovú šťavu.
+### Servírovanie
+Šalát servírujeme v miskách ozdobený lístkami bazalky.
+
+=== kuskusovy_salat_s_ananasom_a_lososom
+nazov: Kuskusový šalát s ananásom a lososom
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/kuskusovy-salat-s-ananasom-a-lososom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+600 g čerstvého lososa | losos | losos | 600 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+100 g kuskusu | kuskus | kuskus | 100 | g
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+200 ml vriaceho zeleninového vývaru | zeleninový vývar | vyvar | 200 | ml
+1 uhorka | šalátová uhorka | uhorka | 1 | ks
+2 stopky stopkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+1/2 čerstvého ananásu | čerstvého ananásu | ovocie | 0.5 | ks
+šťava z 1 citróna | citrón | citron | 1 | ks
+1 hrsť nasekaných čerstvých byliniek (bazalka, mäta) | bazalka | bazalka | 1 | hrst
+1 hrsť šalátového mixu | listový šalát | salat_ladovy | 1 | hrst
+[postup]
+V kastróle zohrejeme olivový olej, na ktorom krátko restujeme kuskus. Ochutíme soľou, čiernym korením a tymianom. Stiahneme z ohňa, zalejeme vriacim vývarom, premiešame a pod pokrievkou necháme odstáť približne 10 minút. Očistenú uhorku pozdĺžne prekrojíme na polovicu a pomocou lyžičky z nej odstránime jadierka. Potom spolu s očisteným zelerom nakrájame na plátky a preložíme do väčšej misky. Pridáme ananás zbavený šupky a vlásočnatého stredu nakrájaný na menšie kúsky. Primiešame uvarený kuskus, ochutíme soľou, čiernym korením, nasekanými bylinkami, olejom a šťavou z 1/2 citróna. Tesne pred podávaním pridáme šalát a zľahka premiešame.
+Lososa zbavíme kože a nakrájame na menšie kúsky. Ochutíme soľou, čiernym korením a tymianom. Pokvapkáme olivovým olejom a restujeme na rozohriatej panvici s olejom zo všetkých strán. Na záver pokvapkáme šťavou z 1/2 citróna.
+### Servírovanie
+Na tanier naservírujeme kuskusový šalát, naň položíme kúsky lososa a pokvapkáme výpekom.
+
+=== cuketovy_salat
+nazov: Cuketový šalát
+pod: zeleninove_salaty
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=10 min
+zdroj: https://kuchynalidla.sk/recepty/cuketovy-salat | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+5 lyžíc olivového oleja | olivový olej | olivovy_olej | 5 | lyzica
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+čierne korenie | mleté čierne korenie | korenie | 0 | 
+4 cukety | cuketa | cuketa | 4 | ks
+soľ | soľ | sol | 0 | 
+šťava z 1 citróna | citrón | citron | 1 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+120 g syra Grana Padano | grana padano | parmezan | 120 | g
+[postup]
+Najemno nasekaný cesnak opekáme na zohriatom olivovom oleji asi 2 minúty. Potom pridáme posekanú papričku a štipku čerstvo pomletého čierneho korenia. Po ďalšej minúte stiahneme z plameňa a zmes necháme vychladnúť. Umyté cukety zbavíme šupky.
+TIP: Šupky cukiet môžeme použiť do polievky, rizota alebo pesta.
+Cukety nakrájame na tenké špagety alebo postrúhame na špirály či pásiky, ktoré by nemali byť hrubšie ako makaróny. Jemne osolíme, pokvapkáme šťavou z citróna, prelejeme zmesou z panvice a nakoniec pridáme aj nasekanú petržlenovú vňať a zľahka premiešame.
+### Servírovanie
+Šalát podávame posypaný strúhaným syrom ako ľahký samostatný chod alebo ako prílohu.
+
+=== pohankovy_salat_s_cervenou_repou_a_kozim_syr
+nazov: Pohánkový šalát s červenou repou a kozím syrom
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/pohankovy-salat-s-cervenou-repou-a-kozim-syrom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+200 g varenej pohánky | pohánka | pohanka | 200 | g
+200 g varenej červenej repy | červená repa | cvikla | 200 | g
+1 lyžica medu | med | med | 1 | lyzica
+ocot podľa chuti | ocot | ocot | 0 | 
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+½ francúzskej bagety | bageta | bageta | 0.5 | ks
+1 lyžica grilovacieho korenia | mleté čierne korenie | korenie | 1 | lyzica
+2 rolky kozieho syra s plesňou | plesňový syr | syr_plesnivy | 2 | ks
+1 vanička miešaných listových šalátov | listový šalát | salat_ladovy | 1 | ks
+4 lyžice pražených solených slnečnicových semienok | slnečnicové semienka | slnecnicove_semienka | 4 | lyzica
+[postup]
+Pohánku uvaríme podľa návodu na obale. Červenú repu nakrájame na kocky. Oboje zmiešame v mise, ochutíme medom, octom, soľou, korením, pokvapkáme olivovým olejom a necháme odležať.
+V panvici rozohrejeme olivový olej, na ktorom opražíme na kocky nakrájané pečivo do chrumkava. Po vypnutí plameňa posypeme grilovacím korením, premiešame a pridáme k pohánke s repou. Kozí syr nakrájame na plátky a flambovacou pištoľou zvrchu opečieme.
+### Servírovanie
+Na tanier dáme mix šalátov, na ne ochutenú pohánku s repou. Ešte teplé plátky syra poukladáme na šalát, ktorý ozdobíme opraženými kockami pečiva a slnečnicovými semienkami.
+
+=== cicerovy_salat_s_restovanym_lososom
+nazov: Cícerový šalát s restovaným lososom
+pod: masove_salaty
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/cicerovy-salat-s-restovanym-lososom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 filety z lososa | losos | losos | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+30 g masla | maslo | maslo | 30 | g
+šťava z ½ citróna | citrón | citron | 0 | 
+240 g cícera v náleve | cícer | cicer | 240 | g
+1 šalotka | šalotka | salotka | 1 | ks
+2 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks
+100 g cherry paradajok | paradajky | paradajky | 100 | g
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+čerstvá bazalka | bazalka | bazalka | 0 | 
+100 g kyslej smotany (16 %) | kyslá smotana | kysla_smotana | 100 | g
+[postup]
+Umyté a osušené filety lososa stiahneme z kože, ochutíme soľou, korením a opekáme na rozohriatej panvici s olivovým olejom zo všetkých strán do zlatohneda. Stiahneme z ohňa, na obidve filety položíme plátok masla, pokvapkáme šťavou z ½ citróna a necháme odpočinúť. Cícer precedíme, opláchneme pod tečúcou vodou a necháme odkvapkať. V miske ho zmiešame s očistenou zeleninou (šalotkou, zelerom, paprikou, paradajkami) nakrájanou na drobno, nastrúhaným strúčikom cesnaku, soľou, korením, olivovým olejom a nasekanými čerstvými bylinkami.
+TIP: Môžeme použiť aj iné druhy čerstvých byliniek - mätu alebo pažítku.
+### Servírovanie
+Do stredu taniera naservírujeme porciu šalátu, naň položíme filetu lososa, dozdobíme smotanou a lístkami bazalky.
+
+=== psenovy_salat_s_restovanym_zubacom
+nazov: Pšenový šalát s restovaným zubáčom
+pod: cestovinove_salaty
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/psenovy-salat-s-restovanym-zubacom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+## Pšenový šalát
+50 g pšena | pšeno | pseno | 50 | g | Pšenový šalát
+morská soľ v mlynčeku | soľ | sol | 0 |  | Pšenový šalát
+1 hrsť mandlí | mandle | mandle | 1 | hrst | Pšenový šalát
+100 g brokolice | brokolica | brokolica | 100 | g | Pšenový šalát
+1 hrsť reďkoviek | reďkovky | redkovka | 1 | hrst | Pšenový šalát
+2 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks | Pšenový šalát
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks | Pšenový šalát
+1 zelené jablko | jablká | jablko | 1 | ks | Pšenový šalát
+1 pomaranč | pomaranč | pomaranc | 1 | ks | Pšenový šalát
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Pšenový šalát
+olivový olej | olivový olej | olivovy_olej | 0 |  | Pšenový šalát
+čerstvá bazalka | bazalka | bazalka | 0 |  | Pšenový šalát
+## Restovaný zubáč
+2 filety zubáča | zubáč | zubac | 2 | ks | Restovaný zubáč
+morská soľ v mlynčeku | soľ | sol | 0 |  | Restovaný zubáč
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Restovaný zubáč
+olivový olej | olivový olej | olivovy_olej | 0 |  | Restovaný zubáč
+2 lyžice masla | maslo | maslo | 2 | lyzica | Restovaný zubáč
+šťava z ½ pomaranča | pomarančová šťava | pomaranc | 0 |  | Restovaný zubáč
+[postup]
+### Pšenový šalát
+[Pšenový šalát] Pšeno prepláchneme horúcou vodou a varíme v osolenej vode za občasného miešania podľa návodu na obale. Potom ho precedíme a necháme mierne vychladnúť. Na suchej panvici orestujeme mandle. Brokolicu rozoberieme na menšie ružičky a krátko povaríme v osolenej vode tak, aby zostala chrumkavá. Potom ju precedíme a necháme odkvapkať. Zeleninu (reďkovky, stonky zeleru, lahôdkovú cibuľku) očistíme, nakrájame na menšie kúsky a zmiešame vo väčšej miske. Pridáme nadrobno nakrájané jablko. Kôru z pomaranča odkrojíme a ostrým nožom vykrojíme segmenty - mesiačiky pomaranča bez šupky. Segmenty pomaranča pridáme do misy a zo zvyšku pomaranča do šalátu vytlačíme šťavu. Potom pridáme uvarenú brokolicu, pšeno, nasekané mandle, soľ, korenie, olej, nahrubo nasekanú bazalku a zľahka premiešame.
+### Restovaný zubáč
+[Restovaný zubáč] Umyté a osušené filety prekrojíme na polovice a ochutíme soľou a korením iba na strane s kožou. Opečieme ich na rozohriatej panvici s olivovým olejom najskôr na strane s kožou. Môžeme ich jemne pritlačiť obracačkou, aby sa koža opiekla rovnomerne. Keď je koža chrumkavá, zubáča otočíme, pridáme na panvicu maslo, stiahneme z ohňa a pokvapkáme pomarančovou šťavou. Necháme chvíľu dôjsť na panvici.
+### Servírovanie
+Do stredu taniera naservírujeme pšenový šalát, naň uložíme restovaného zubáča a prelejeme výpekom.
+
+=== salat_na_francuzsky_sposob
+nazov: Šalát na francúzsky spôsob
+pod: zeleninove_salaty
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/salat-na-francuzsky-sposob | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Šalát
+1 hlávka ľadového šalátu | ľadový šalát | salat_ladovy | 1 | ks | Šalát
+60 g mladého špenátu | mladý špenát | spenat | 60 | g | Šalát
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks | Šalát
+⅓ uhorky | šalátová uhorka | uhorka | 0.33 | ks | Šalát
+250 g cherry paradajok (mix farieb) | paradajky | paradajky | 250 | g | Šalát
+## Dresing
+150 g bieleho jogurtu | biely jogurt | jogurt_biely | 150 | g | Dresing
+2 lyžice majonézy | majonéza | majoneza | 2 | lyzica | Dresing
+soľ | soľ | sol | 0 |  | Dresing
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Dresing
+šťava z ½ citróna | citrón | citron | 0 |  | Dresing
+1 lyžička sušenej bazalky | sušená bazalka | bazalka_susena | 1 | lyzicka | Dresing
+1 lyžička sušeného cesnaku | sušený cesnak | cesnak_suseny | 1 | lyzicka | Dresing
+## Ešte budeme potrebovať
+100 g slaniny | slanina | slanina | 100 | g | Ešte budeme potrebovať
+450 g kuracích prsných rezňov | kuracie prsia | kuracie_prsia | 450 | g | Ešte budeme potrebovať
+krutóny | krutóny | krutony | 0 |  | Ešte budeme potrebovať
+[postup]
+### Šalát
+[Šalát] Umytý a osušený ľadový šalát natrháme do misy, prihodíme mladý špenát, kolieska lahôdkovej cibuľky, uhorky a prekrojené cherry paradajky. Hotový šalát dôkladne premiešame.
+### Dresing
+[Dresing] Jogurt, majonézu, soľ, korenie, citrónovú šťavu, sušenú bazalku a cesnak zmiešame v menšej miske.
+[Dresing] Slaninu opražíme dochrumkava na suchej panvici. Kuracie prsia nakrájame na tenšie plátky a opražíme v panvici vo výpeku zo slaniny. Ochutíme soľou a korením.
+### Servírovanie
+Šalát na francúzsky spôsob posypeme krutónmi, prelejeme dresingom a podávame s kúskami opečenej slaniny a mäsa.
+
+=== sparglovy_salat
+nazov: Špargľový šalát
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/sparglovy-salat | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+300 g bielej špargle | špargľa | sparga | 300 | g
+300 g zelenej špargle | špargľa | sparga | 300 | g
+soľ | soľ | sol | 0 | 
+1 a 1/2 lyžičky kryštálového cukru | cukor | cukor | 1.5 | lyzicka
+4 lyžice slnečnicového oleja | olej | olej | 4 | lyzica
+2 lyžice balsamica | balzamikový ocot | balsamico | 2 | lyzica
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+250 g cherry paradajok | paradajky | paradajky | 250 | g
+4 malé svetlé bagetky | bageta | bageta | 4 | ks
+[postup]
+Špargľu umyjeme a očistíme. Bielu špargľu varíme vo vriacej vode, do ktorej sme pridali 1 lyžičku soli a cukru, približne 15 minút. Zelenú špargľu pridáme do hrnca na posledných 8 minút.
+Medzitým si v miske zmiešame olej s 1 lyžicou vody, balsamicom, čiernym korením, ½ lyžičkou soli a zvyšným cukrom. Na záver môžeme k dresingu pridať najemno nasekanú kôprovú alebo feniklovú vňať. Bagetky pečieme vo vyhriatej rúre pri 200°C asi 8 – 10 minút.
+Uverenú špargľu vyberieme, opláchneme studenou vodou a osušíme. Poukladáme ju na tanier, posypeme paradajkami nakrájanými na štvrtinky a pokvapkáme dresingom. Podávame s bagetkami.
+
+=== grecky_salat_so_sparglou_a_syrom_halloumi
+nazov: Grécky šalát so špargľou a syrom halloumi
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=25 min
+zdroj: https://kuchynalidla.sk/recepty/grecky-salat-so-sparglou-a-syrom-halloumi | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+225 g syra halloumi | halloumi | halloumi | 225 | g
+1 lyžička dĳonskej horčice | horčica | horcica | 1 | lyzicka
+1 lyžica medu | med | med | 1 | lyzica
+50 ml balsamica | balzamikový ocot | balsamico | 50 | ml
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 zväzok zelenej špargle | špargľa | sparga | 1 | ks
+1 uhorka | šalátová uhorka | uhorka | 1 | ks
+½ zväzku reďkovky | reďkovky | redkovka | 0.5 | ks
+250 g cherry paradajok | paradajky | paradajky | 250 | g
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 hrsť rukoly | rukola | rukola | 1 | hrst
+1 hrsť poľníčka | listový šalát | salat_ladovy | 1 | hrst
+[postup]
+Do misky pridáme dĳonskú horčicu, med a balsamico. Za stáleho miešania prilejeme asi 100 ml olivového oleja. Osolíme, okoreníme a pridáme 1 rozpučený strúčik cesnaku. Ešte raz premiešame a necháme odpočívať, kým pripravíme ostatné suroviny.
+### Šalát
+Špargľu pomocou škrabky očistíme do 2/3 (hlavičky nešúpeme) a umyjeme. Odrežeme z nej drevnaté konce (približne 1 - 2 cm) a oblanšírujeme ju vo vriacej osolenej vode. Scedíme, pokvapkáme olivovým olejom a necháme trochu vychladnúť.
+Očistenú uhorku rozrežeme na polovice. Pomocou lyžičky z nej vydlabeme jadierka a nakrájame ju na menšie kúsky. Preložíme do misky a postupne pridávame ostatnú zeleninu – na menšie kúsky nakrájanú reďkovku, cherry paradajky na štvrtiny, štipľavú papričku zbavenú semienok nakrájanú na prúžky, lahôdkovú cibuľku na kolieska a oblanšírovanú špargľu na menšie kúsky (hlavičky krájať nemusíme). Osolíme, okoreníme a zľahka premiešame. Na záver pridáme umytú a osušenú rukolu a poľníček. Ešte raz zľahka premiešame.
+Syr halloumi rozrežeme na polovice a opečieme ich na rozohriatej panvici s trochou olivového oleja dozlatohneda. Pred servírovaním ho nakrájame na tenšie plátky.
+### Servírovanie
+Na tanier naservírujeme porciu šalátu, naň plátky syra halloumi a na záver pokvapkáme balsamicovým dresingom.
+
+=== zeleninovy_salat_s_avokadom_a_morcacim_masom
+nazov: Zeleninový šalát s avokádom a morčacím mäsom
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninovy-salat-s-avokadom-a-morcacim-masom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+850 g morčacích pŕs v celku | morčacie prsia | morcacie_prsia | 850 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 avokáda | avokádo | avokado | 2 | ks
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks
+3 menšie červené cibule | červená cibuľa | cervena_cibula | 3 | ks
+250 g cherry paradajok | paradajky | paradajky | 250 | g
+1 hrsť sterilizovanej kukurice | kukurica | kukurica | 1 | hrst
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+1 a 1/2 limetky | limetka | limetka | 1.5 | ks
+[postup]
+Umyté a osušené morčacie prsia očistíme od šliach a krvavých stôp. Rozdelíme ich na 4 približne rovnako veľké časti. Ochutíme ich soľou, korením, čerstvým tymianom a opečieme na rozpálenej panvici s olivovým olejom zo všetkých strán do zlatohneda. Na záver ich pokvapkáme limetkovou šťavou, prikryjeme alobalom a necháme niekoľko minút odpočívať. Pred servírovaním ich nakrájame na tenké plátky.
+Medzitým pripravíme avokádový šalát. Avokádo rozdelíme na polovice a pomocou lyžice vyberieme dužinu. Dužinu nakrájame na tenké plátky. Papriku nakrájame na rezance, cibuľu na tenké pásiky a cherry paradajky na polovice, prípadne štvrtiny. Zeleninu aj s avokádom preložíme do misky, pridáme šťavu z 1 a 1/2 limetky, olivový olej, soľ, korenie, kukuricu a nahrubo nasekaný koriander. Zľahka premiešame a necháme chvíľu postáť.
+### Servírovanie
+Na tanier naservírujeme porciu šalátu a naň plátky mäsa. Pokvapkáme olivovým olejom a dozdobíme lístkami koriandra.

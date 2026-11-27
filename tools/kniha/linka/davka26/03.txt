@@ -1,0 +1,442 @@
+=== avokadovy_salat
+nazov: Avokádový šalát
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=25 min
+zdroj: https://kuchynalidla.sk/recepty/avokadovy-salat | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+4 vajíčka uvarené natvrdo | vajcia | vajce | 4 | ks
+2 zrelé avokáda | avokádo | avokado | 2 | ks
+3 lyžice majonézy | majonéza | majoneza | 3 | lyzica
+200 g kyslej smotany | kyslá smotana | kysla_smotana | 200 | g
+šťava z ½ citróna | citrón | citron | 0 | 
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+200 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 200 | g
+4 sedliacke žemle | žemle | zemla | 4 | ks
+[postup]
+Uvarené vajíčka očistíme a nakrájame na menšie kúsky. Avokádo rozdelíme na polovice a odstránime kôstku. Pomocou lyžice vyberieme dužinu, ktorú nakrájame na menšie kocky.
+Vo väčšej miske zmiešame majonézu, kyslú smotanu, citrónovú šťavu, nadrobno nasekanú bazalku, štipku soli a korenia. K zmesi pridáme nakrájané vajíčka, avokádo a rozmrazený hrášok. Šalát zľahka premiešame.
+TIP: Šalát môžeme skladovať v uzatvárateľnej nádobe v chladničke najviac 2 dni. Hodí sa na raňajky, obed či večeru alebo ako príloha k pečenej rybe i kurčaťu.
+### SERVÍROVANIE
+Avokádový šalát servírujeme v miske, ozdobený lístkami bazalky. Podávame so sedliackou žemľou.
+
+=== zemiakovy_salat_bez_majonezy_a_peceny_kapor
+nazov: Zemiakový šalát bez majonézy a pečený kapor
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakovy-salat-bez-majonezy-a-peceny-kapor | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 mrkvy | mrkva | mrkva | 2 | ks
+1 veľký fenikel | fenikel | fenikel | 1 | ks
+1 uhorka | šalátová uhorka | uhorka | 1 | ks
+1/2 zväzku lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 0.5 | ks
+1 kg v šupke uvarených zemiakov | zemiaky | zemiaky | 1000 | g
+2 avokáda | avokádo | avokado | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+400 g smotanového jogurtu (10%) | biely jogurt | jogurt_biely | 400 | g
+1 citrón | citrón | citron | 1 | ks
+4 podkovičky z kapra | kapor | kapor | 4 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+čerstvá pažítka | pažítka | pazitka | 0 | 
+[postup]
+Mrkvu nakrájame na drobné kocky. Z fenikla odstránime vrchné listy, vykrojíme hlúb a nakrájame ho na podobne veľké kúsky ako mrkvu. Nakrájanú zeleninu opláchneme a oblanšírujeme vo vriacej osolenej vode do polomäkka (asi 2 minúty). Precedíme, prepláchneme studenou vodou a necháme odkvapkať.
+Uhorku očistíme, vyberieme z nej semienka a nakrájame na malé kúsky. Pridáme nadrobno nakrájanú cibuľku a na menšie kúsky nakrájané uvarené a ošúpané zemiaky. Avokáda rozdelíme na polovice a odstránime z nich kôstky. Pomocou lyžice vyberieme dužinu a nakrájame ju na približne rovnako veľké kúsky ako uhorku. Pridáme oblanšírovanú a vychladnutú zeleninu. Osolíme, okoreníme, pridáme jogurt, ochutíme citrónovou šťavou a opatrne premiešame.
+TIP: Do šalátu môžeme pridať kapary alebo zavárané uhorky nakrájané na drobné kocky.
+Podkovičky umyjeme, osušíme, z oboch strán ochutíme soľou a čiernym korením. Na rozohriatom olivovom oleji ich opečieme zo všetkých strán do zlatohneda. Potom na ne položíme plátky citróna a dopečieme ich ešte asi 10 minút v rúre rozohriatej na 200 °C.
+### Servírovanie
+Pečeného kapra servírujeme so zemiakovým šalátom.
+
+=== zelerovy_salat
+nazov: Zelerový šalát
+pod: zeleninove_salaty
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/zelerovy-salat | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 zeler | zeler | zeler | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 lyžička soli | soľ | sol | 1 | lyzicka
+1 lyžička sušeného tymianu | tymian | tymian | 1 | lyzicka
+1 šalotka | šalotka | salotka | 1 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+30 g sterilizovaných uhoriek | sterilizované uhorky | uhorky_kysle | 30 | g
+1/2 limetky | limetka | limetka | 0.5 | ks
+1 lyžička farebného korenia | mleté čierne korenie | korenie | 1 | lyzicka
+4 lyžice jogurtu | biely jogurt | jogurt_biely | 4 | lyzica
+[postup]
+Zeler očistíme, nakrájame na kocky a preložíme do zapekacej misy vystlanej alobalom. Ochutíme soľou, tymianom, 4 lyžicami olivového oleja a premiešame. Alobal uzavrieme a zmes pečieme v rúre vyhriatej na 220 °C približne 30 minút. Potom alobal otvoríme a pečieme ďalších 10 minút. Necháme vychladnúť.
+V mixéri rozmixujeme šalotku, strúčik cesnaku, sterilizované uhorky, šťavu z 1/2 limetky, farebné korenie, jogurt a 2 lyžice olivového oleja.
+### Servírovanie
+Porciu upečeného zeleru prelejeme jogurtovou zmesou. Jedlo môžeme podávať s čili papričkou alebo posypané červeným korením.
+
+=== bulgurovy_salat_s_fazulou_a_pecenym_pstruhom
+nazov: Bulgurový šalát s fazuľou a pečeným pstruhom
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/bulgurovy-salat-s-fazulou-a-pecenym-pstruhom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Pstruh
+4 vypitvané pstruhy dúhové | pstruh | pstruh | 4 | ks | Pstruh
+morská soľ v mlynčeku | soľ | sol | 0 |  | Pstruh
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Pstruh
+čerstvý tymian | tymian | tymian | 0 |  | Pstruh
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Pstruh
+olivový olej | olivový olej | olivovy_olej | 0 |  | Pstruh
+4 lyžice masla | maslo | maslo | 4 | lyzica | Pstruh
+čerstvý koriander | koriander | koriander | 0 |  | Pstruh
+čerstvá bazalka | bazalka | bazalka | 0 |  | Pstruh
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Pstruh
+## Dresing
+1 hrsť koriandru a petržlenovej vňate | koriander | koriander | 1 | hrst | Dresing
+štipka mletej ostrej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | stipka | Dresing
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Dresing
+šťava zo 4 limetiek | limetková šťava | limetka | 4 | ks | Dresing
+50 ml olivového oleja | olivový olej | olivovy_olej | 50 | ml | Dresing
+## Bulgurový šalát
+200 g uvareného bulguru | bulgur | bulgur | 200 | g | Bulgurový šalát
+25 g uvarených bielych fazúľ | biela fazuľa | fazula_biela | 25 | g | Bulgurový šalát
+25 g kidney červených fazúľ | červená fazuľa | fazula | 25 | g | Bulgurový šalát
+50 g sterilizovanej kukurice | kukurica | kukurica | 50 | g | Bulgurový šalát
+½ červenej papriky | červená paprika | paprika_cervena | 0.5 | ks | Bulgurový šalát
+½ žltej papriky | červená paprika | paprika_cervena | 0.5 | ks | Bulgurový šalát
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks | Bulgurový šalát
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks | Bulgurový šalát
+1 avokádo | avokádo | avokado | 1 | ks | Bulgurový šalát
+[postup]
+### Pstruh
+[Pstruh] Pstruha osolíme a okoreníme z obidvoch strán, naplníme tymianom a rozpučeným olúpaným strúčikom cesnaku. Pokvapkáme olivovým olejom a z obidvoch strán krátko ugrilujeme. Preložíme do pekáča, na každého pstruha položíme lyžicu masla, dáme do rúry vyhriatej na 160 °C a pečieme 8 – 10 minút. Po vybratí z rúry prelejeme výpekom z pekáča, ozdobíme čerstvými bylinkami a rovno podávame.
+### Dresing
+[Dresing] Všetky suroviny spolu so soľou a korením v mixéri rozmixujeme. Časť dresingu zmiešame s bulgurovým šalátom a zvyšok preložíme do samostatnej misky a servírujeme ako omáčku k rybe.
+### Bulgurový šalát
+[Bulgurový šalát] Bulgur uvaríme podľa návodu na obale. Biele fazule cez noc namočíme a na druhý deň uvaríme podľa návodu. Do misky dáme uvarený bulgur, scedené červené fazule a kukuricu, vychladené biele fazule, na malé kocky nakrájanú červenú i žltú papriku, najemno nasekanú cibuľu, lahôdkovú cibuľku na kolieska, zalejeme pripraveným dresingom, doplníme polovicou avokáda nakrájanou na kocky a dobre premiešame. Druhú polovicu avokáda nakrájame na plátky a ozdobíme ním šalát pri servírovaní.
+
+=== peceny_paradajkovy_salat
+nazov: Pečený paradajkový šalát
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/peceny-paradajkovy-salat | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+70 g quinoa | quinoa | quinoa | 70 | g
+soľ | soľ | sol | 0 | 
+1 avokádo | avokádo | avokado | 1 | ks
+šťava z ½ citróna | citrón | citron | 0 | 
+1 uhorka | šalátová uhorka | uhorka | 1 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+400 g cherry paradajok | paradajky | paradajky | 400 | g
+sušené oregano | oregano | oregano | 0 | 
+2 krajce chleba | chlieb | chlieb | 2 | ks
+220 g syra halloumi | halloumi | halloumi | 220 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Quinou dôkladne prepláchneme a varíme 10 minút v dvojnásobnom množstve vody so štipkou soli. Potom ju necháme vychladnúť.
+Avokádo nakrájame na kocky a ihneď pokvapkáme šťavou z polovice citróna, aby nezhnedlo. Zmiešame ho s uhorkou a cibuľkami nakrájanými na menšie kúsky, soľou, čiernym korením, 2 lyžicami olivového oleja a vychladnutou quinoou. V panvici s rozohriatym olivovým olejom opečieme očistený strúčik cesnaku a cherry paradajky tak, aby zmäkli a viditeľne sa opiekli, avšak zároveň nestratili svoj tvar. Po 8 - 9 minútach pridáme štipku soli a oregano. Paradajky preložíme na tanier a necháme vychladnúť.
+V panvici opečieme na kocky nakrájaný chlieb. Ten najskôr vpije šťavu z paradajok a po 4 - 5 minútach, keď je viditeľne opečený, ho preložíme na tanier a necháme vychladnúť. Panvicu utrieme papierovou servítkou a ihneď v nej nasucho opečieme aj syr halloumi nakrájaný na kocky. Opekáme aspoň z dvoch strán do zlatista, celkovo asi 2 - 3 minúty.
+### Servírovanie
+Servírujeme v samostatných vrstvách alebo môžeme priamo pred podávaním všetko zmiešať. Porcie dozdobíme nasekanou petržlenovou vňaťou.
+TIP: Pokiaľ šalát vrstvíme do obedárov či iných nádob, najskôr vložíme zelenú časť, potom opečený chlieb, paradajky a na záver grilovaný syr.
+
+=== salat_z_chapadiel_peruanskych_kalmarov
+nazov: Šalát z chápadiel peruánskych kalmárov
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/salat-z-chapadiel-peruanskych-kalmarov | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+400 g chápadiel kalmára peruánskeho | kalmáre | kalmare | 400 | g
+2 l vody | voda | voda | 2000 | ml
+1 žltá cibuľa | cibuľa | cibula | 1 | ks
+1 stonka stonkového zeleru | stonkový zeler | zeler_stopkovy | 1 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+3 guľôčky čierneho korenia | celé čierne korenie | korenie_cele | 3 | ks
+3 guľôčky nového korenia | nové korenie | nove_korenie | 3 | ks
+5 stoniek petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 5 | ks
+100 g varených zemiakov | zemiaky | zemiaky | 100 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+200 g červených fazúľ | červená fazuľa | fazula | 200 | g
+100 g žltej papriky | červená paprika | paprika_cervena | 100 | g
+100 g červenej papriky | červená paprika | paprika_cervena | 100 | g
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+10 cherry paradajok | paradajky | paradajky | 10 | ks
+½ hrste čerstvého koriandra | koriander | koriander | 0.5 | hrst
+½ hrste petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 0.5 | hrst
+šťava z 2 citrónov | citrón | citron | 2 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 vanička čerstvej rukoly | rukola | rukola | 1 | ks
+pečivo | pečivo | chlieb | 0 | 
+[postup]
+Chápadlá varíme asi 75 minút vo vode so žltou paprikou, stonkou zeleru, bobkovými listami, guľôčkami čierneho a nového korenia a stonkami petržlenovej vňate. Mäso necháme mierne vychladnúť a ešte teplé ho nakrájame na kúsky.
+Ošúpané a nakrájané zemiaky uvaríme v osolenej vode. V panvici s trochou oleja opečieme uvarené zemiaky dozlatista.
+V mise zmiešame kúsky chápadiel, rezance červenej cibule, precedené a prepláchnuté fazule, na kocky nakrájané papriky, mesiačiky paradajok a nahrubo nasekané bylinky. Dochutíme olejom, citrónovou šťavou, soľou a korením. Nakoniec, tesne pred servírovaním, pridáme i teplé opečené zemiaky.
+### Servírovanie
+Servírujeme s čerstvou rukolou, pokvapkané olejom a s na oleji opečenými krajcami obľúbeného pečiva.
+
+=== zemiakovy_salat_s_bezvajecnou_majonezou
+nazov: Zemiakový šalát s bezvaječnou majonézou
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakovy-salat-s-bezvajecnou-majonezou | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+100 g kešu orechov | kešu orechy | kesu | 100 | g
+650 g zemiakov | zemiaky | zemiaky | 650 | g
+350 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 350 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+30 g sterilizovaných kyslých uhoriek | kyslé uhorky | uhorky_kysle | 30 | g
+1 lyžica dijonskej horčice | horčica | horcica | 1 | lyzica
+1 limetka | limetka | limetka | 1 | ks
+80 ml studenej vody | voda | voda | 80 | ml
+[postup]
+Kešu orechy zalejeme vriacou vodou a necháme 45 minút namočené.
+TIP: Alebo ich deň vopred namočíme na 12 hodín do studenej vody.
+Zemiaky v šupke varíme vo vriacej vode asi 15 – 20 minút do zmäknutia. Potom ich precedíme a vložíme do nádoby so studenou vodou. Po vychladnutí ošúpeme a nakrájame na malé kocky alebo hranolčeky.
+Hrášok varíme 10 minút vo vriacej vode. Následne scedíme a prepláchneme studenou vodou.
+V hlbšej mise zmiešame nakrájané zemiaky, lyžičku soli a štipku korenia. Potom pridáme vychladnutý a scedený hrášok, najemno posekané cibuľky a uhorky.
+Namočené kešu orechy scedíme a dôkladne prepláchneme. Premiestnime do mixéra, pridáme horčicu, soľ a limetkovú šťavu. Mixujeme a zároveň prilievame vodu. Mixér priebežne zastavujeme, stierkou premiešavame a ďalej mixujeme, kým dosiahneme jemnú krémovú konzistenciu. Kešu zmesou prelejeme všetky suroviny a opatrne premiešame. Podľa potreby dochutíme soľou či korením. Vo vzduchotesnej nádobe odložíme do chladničky.
+TIP: Šalát získa finálnu chuť po niekoľkých hodinách, keď sa všetky chute prepoja.
+TIP: Kešu „majonéza“/omáčka je vegánskou náhradou klasickej majonézy. Môžeme ju použiť vo väčšine receptúr vyžadujúcich majonézu alebo ako dip či zálievku do rôznych šalátov.
+
+=== salat_s_krevetami_ryzovymi_rezancami_kacacim
+nazov: Šalát s krevetami, ryžovými rezancami a kačacím mäsom
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/salat-s-krevetami-ryzovymi-rezancami-kacacim-masom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+1 celá kačica bez drobov | kačica | kacica | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 lyžica celej rasce | rasca | rasca | 1 | lyzica
+200 g varených lúpaných kreviet | krevety | krevety | 200 | g
+4 lyžice sladkej chilli omáčky | štipľavá paprička | chilli_paprika | 4 | lyzica
+2 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 2 | lyzica
+400 g varených tenkých ryžových rezancov | ryža | ryza | 400 | g
+šťava z 2 limetiek | limetková šťava | limetka | 2 | ks
+1 lyžička trstinového cukru | cukor | cukor | 1 | lyzicka
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+100 g mrkvy | mrkva | mrkva | 100 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+50 g solených pražených arašidov | arašidy | arasidy | 50 | g
+50 g solených restovaných kešu orechov | kešu orechy | kesu | 50 | g
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+1 hrsť smažených krevetových lupienkov | krevetové lupienky | krevetove_lupienky | 1 | hrst
+[postup]
+Kačicu osolíme a posypeme rascou. Pečieme v rúre vyhriatej na 160 °prvú hodinu pod pokrievkou s väčším množstvom vody. Druhú hodinu ju odokrytú dopečieme.
+Rozmrazené krevety zalejeme sladkou chilli omáčkou a lyžicou sójovej omáčky, premiešame a marinujeme 2 – 3 hodiny.
+Ryžové rezance vložíme do vriacej vody, stiahneme plameň, prikryjeme pokrievkou a necháme 5 minút odstáť. Následne scedíme a prepláchneme studenou vodou.
+Limetkovú šťavu, trstinový cukor a lyžicu sójovej omáčky miešame, kým sa cukor rozpustí.
+Červenú cibuľu a mrkvu nakrájanú na rezance, lahôdkovú cibuľku na kolieska a pásiky štipľavej papričky dobre premiešame s arašidmi a kešu orechmi. Pridáme ochutené krevety a zalejeme marinádou z limetkovej šťavy.
+Hotové sklenené rezance vmiešame do pripraveného šalátu, pridáme nahrubo nasekaný koriander a dobre premiešame.
+### Servírovanie
+Na tanier naservírujeme najprv porciu rezancov s krevetami a zeleninou a potom pridáme chrumkavú kačicu nakrájanú na plátky. Ochutíme nasekanou lahôdkovou cibuľkou, smaženými krevetovými lupienkami a doplníme mesiačikom limetky.
+TIP: Pokiaľ máme práve upečené chrumkavé kačacie prsia, nakrájame ich na plátky. Pokiaľ máme menšie kúsky mäsa zvýšené od včerajšieho obeda, môžeme ich natrhať na kúsky a zamiešať do rezancov.
+
+=== grecky_salat_s_marinovanym_kuracim_masom
+nazov: Grécky šalát s marinovaným kuracím mäsom
+pod: masove_salaty
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/grecky-salat-s-marinovanym-kuracim-masom | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+1– 2 paradajky | paradajky | paradajky | 1 | ks
+⅓ šalátovej uhorky | šalátová uhorka | uhorka | 0.33 | ks
+6 zelených alebo čiernych olív bez kôstok | olivy | olivy | 6 | ks
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+150 g balkánskeho syra | balkánsky syr | balkansky_syr | 150 | g
+1 lyžička oregana | oregano | oregano | 1 | lyzicka
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+morská soľ | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 plátok kuracích pŕs | kuracie prsia | kuracie_prsia | 1 | ks
+šťava z ¼ limetky | limetková šťava | limetka | 0 | 
+1 lyžica bieleho jogurtu gréckeho typu | grécky jogurt | jogurt_grecky | 1 | lyzica
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+1 lyžica grilovacieho korenia | mleté čierne korenie | korenie | 1 | lyzica
+[postup]
+Paradajku a uhorku nakrájame na väčšie kúsky. Pridáme prekrojené olivy, na plátky nasekanú cibuľu a väčšie kocky syra. Dochutíme oreganom, korením, soľou a olejom.
+TIP: Balkánsky syr má výrazne slanú chuť, preto ochucujte už len opatrne.
+Kuracie prsia pozdĺžne prekrojíme na tenšie plátky. Ochutíme ich limetkovou šťavou, jogurtom, pretlačeným cesnakom, soľou, čiernym a grilovacím korením. Nakoniec prilejeme olej. Mäso marinujeme v chladničke ideálne 12 hodín. Potom ho opečieme na panvici dozlatohneda.
+### Servírovanie
+Grécky šalát servírujeme spolu s kuracími prsiami, ktoré ešte nakrájame na rezance.
+
+=== salat_s_tekvicou_prosciuttom_figami_parmezan
+nazov: Šalát s tekvicou, prosciuttom, figami a parmezánom
+pod: masove_salaty
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/salat-s-tekvicou-prosciuttom-figami-parmezanom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+400 g maslovej tekvice | maslová tekvica | tekvica | 400 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 hrsť vlašských orechov | vlašské orechy | orechy | 1 | hrst
+3 figy | figy | ovocie | 3 | ks
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+6 plátkov prosciutta | prosciutto | sunka_serrano | 6 | ks
+1 hrsť šalátu mix | listový šalát | salat_ladovy | 1 | hrst
+2 lyžice masla | maslo | maslo | 2 | lyzica
+šťava z 1 citróna | citrón | citron | 1 | ks
+1 hrsť hoblín parmezánu | parmezán | parmezan | 1 | hrst
+balzamiko | balzamikový ocot | balsamico | 0 | 
+[postup]
+Tekvicu ošúpeme a nakrájame na malé kocky. Opekáme na panvici s olejom. Ochutíme soľou, korením, tymianom a restujeme dozlatista. Prihodíme 1 lyžicu masla a na záver pokvapkáme šťavou z ½ citróna.
+Na suchej panvici orestujeme orechy. Figy nakrájame na štvrtinky a lahôdkovú cibuľku na kolieska. Na panvici s olejom opražíme plátky prosciutta, pridáme nakrájané figy a 1 lyžicu masla.
+V miske zmiešame šalát, nasekanú lahôdkovú cibuľku, olej, šťavu z ½ citróna, soľ a korenie.
+### Servírovanie
+Šalát servírujeme s porciou opečenej tekvice. Pridáme figy, prosciutto, rozdrvené orechy a lahôdkovú cibuľku. Parmezán postrúhame na hobliny a pokvapkáme balzamikom.
+
+=== cestovinovy_salat_s_kuracim_masom_v_prosciut
+nazov: Cestovinový šalát s kuracím mäsom v prosciutte
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/cestovinovy-salat-s-kuracim-masom-v-prosciutte | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+500 g kuracích stehenných rezňov | kuracie stehná | kuracie_stehna | 500 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+1 vetvička čerstvej bazalky | bazalka | bazalka | 1 | ks
+50 g prosciutta | prosciutto | sunka_serrano | 50 | g
+2 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+180 g cestovín maccheroni | cestoviny | cestoviny | 180 | g
+150 g cherry paradajok | paradajky | paradajky | 150 | g
+40 g čiernych olív bez kôstok | olivy | olivy | 40 | g
+60 g červenej papriky | červená paprika | paprika_cervena | 60 | g
+50 g salámy Milano | saláma | salama | 50 | g
+50 g syra Scamorza | údený syr | udeny_syr | 50 | g
+50 g mozzarelly | mozzarella | mozzarella | 50 | g
+20 g čerstvej rukoly | rukola | rukola | 20 | g
+## Taliansky dresing
+1 lyžica nasekaných kapár | kapary | kapary | 1 | lyzica | Taliansky dresing
+štipka štipľavej papričky | štipľavá paprička | chilli_paprika | 1 | stipka | Taliansky dresing
+1 lyžica čerstvého oregana | oregano | oregano | 1 | lyzica | Taliansky dresing
+čerstvý tymian | tymian | tymian | 0 |  | Taliansky dresing
+1 lyžica dijonskej horčice | horčica | horcica | 1 | lyzica | Taliansky dresing
+2 lyžice nastrúhaného parmezánu | parmezán | parmezan | 2 | lyzica | Taliansky dresing
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Taliansky dresing
+1 lyžica citrónovej kôry | citrón | citron | 1 | lyzica | Taliansky dresing
+2 lyžice citrónovej šťavy | citrón | citron | 2 | lyzica | Taliansky dresing
+45 ml červeného vínneho octu | červené víno | vino_cervene | 45 | ml | Taliansky dresing
+1 lyžica medu | med | med | 1 | lyzica | Taliansky dresing
+60 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 60 | ml | Taliansky dresing
+soľ | soľ | sol | 0 |  | Taliansky dresing
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Taliansky dresing
+## Servírovanie
+50 g nepražených solených pistácií | pistácie | pistacie | 50 | g | Servírovanie
+[postup]
+Kuracie mäso osolíme, okoreníme, na každý plátok položíme lístok bazalky, mäso obalíme v prosciutte a zrolujeme. Prepichneme špáradlom, aby sme rolku upevnili. V panvici s rozohriatym olivovým olejom mäso opečieme na miernom plameni dozlatista zo všetkých strán.
+### Taliansky dresing
+[Taliansky dresing] Nasekané kapary, štipľavú papričku, oregano, tymian, horčicu, nastrúhaný parmezán, cesnak a citrónovú kôru zalejeme citrónovou šťavou, vinným octom, medom, olivovým olejom a premiešame. Osolíme, okoreníme a krátko premixujeme tyčovým mixérom.
+[Taliansky dresing] Cestoviny uvaríme podľa návodu na obale. Scedené a mierne vychladnuté cestoviny vložíme do misy a premiešame s prekrojenými cherry paradajkami, nakrájanými olivami, paprikou, pásikmi talianskej salámy a syrov. Ochutíme natrhanými listami bazalky, rukolou a talianskym dresingom.
+### Servírovanie
+[Servírovanie] Porciu cestovinového šalátu servírujeme s opečeným mäsom, z ktorého sme po opečení vybrali špáradlá. Nakoniec posypeme nasekanými pistáciami.
+
+=== zemiakovy_salat_s_vyprazanou_treskou
+nazov: Zemiakový šalát s vyprážanou treskou
+pod: zeleninove_salaty
+vytazok: 7 porcií | porcie: 7 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakovy-salat-s-vyprazanou-treskou | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Zemiakový šalát
+1 kg zemiakov | zemiaky | zemiaky | 1000 | g | Zemiakový šalát
+2 mrkvy | mrkva | mrkva | 2 | ks | Zemiakový šalát
+1 petržlen | petržlen | petrzlen | 1 | ks | Zemiakový šalát
+5 kyslých uhoriek | kyslé uhorky | uhorky_kysle | 5 | ks | Zemiakový šalát
+1 menšie jablko | jablká | jablko | 1 | ks | Zemiakový šalát
+1 menšia cibuľa | cibuľa | cibula | 1 | ks | Zemiakový šalát
+400 g hrášku v náleve | hrášok | hrasok | 400 | g | Zemiakový šalát
+250 ml majonézy | majonéza | majoneza | 250 | ml | Zemiakový šalát
+2 lyžice kyslej smotany | kyslá smotana | kysla_smotana | 2 | lyzica | Zemiakový šalát
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Zemiakový šalát
+soľ | soľ | sol | 0 |  | Zemiakový šalát
+## Vyprážaná treska
+200 g hladkej múky | hladká múka | muka | 200 | g | Vyprážaná treska
+2 vajcia | vajcia | vajce | 2 | ks | Vyprážaná treska
+mlieko | mlieko polotučné | mlieko | 0 |  | Vyprážaná treska
+200 g strúhanky | strúhanka | struhanka | 200 | g | Vyprážaná treska
+6 – 7 filiet z tresky | treska | treska | 6 | ks | Vyprážaná treska
+rastlinný olej na vyprážanie | olej | olej | 0 |  | Vyprážaná treska
+[postup]
+### Zemiakový šalát
+[Zemiakový šalát] Vo vriacej osolenej vode uvaríme zemiaky v šupke domäkka. V ďalšom hrnci uvaríme mrkvu a petržlen domäkka cca 20 – 30 minút. Po uvarení mrkvu a petržlen nakrájame na malé kúsky. Preložíme do misy. Prihodíme na kocky nakrájané kyslé uhorky, ošúpané nadrobno nakrájané jablko a najemno nasekanú cibuľu. Pridáme hrášok, ošúpané a cez krájač pretlačené zemiaky, majonézu a kyslú smotanu. Ochutíme korením a soľou a dôkladne premiešame. Zemiakový šalát necháme odležať v chladničke.
+### Vyprážaná treska
+[Vyprážaná treska] Tresku obalíme v trojobale (najskôr v múke, následne vo vajíčkach s mliekom a na záver v strúhanke). Obalené filety vyprážame na rozpálenej panvici dozlatista.
+### Servírovanie
+Zemiakový šalát servírujeme s vyprážanou treskou.
+
+=== krevetovy_salat_s_limetkovym_dresingom
+nazov: Krevetový šalát s limetkovým dresingom
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=25 min
+zdroj: https://kuchynalidla.sk/recepty/krevetovy-salat-s-limetkovym-dresingom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+20 kreviet | krevety | krevety | 20 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+3 limetky | limetka | limetka | 3 | ks
+1 lyžica strúhaného zázvoru | zázvor | zazvor | 1 | lyzica
+1 lyžička medu | med | med | 1 | lyzicka
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 balenie miešaného šalátu | listový šalát | salat_ladovy | 1 | pack
+[postup]
+Očistené a osušené krevety sprudka orestujeme na panvici na olivovom oleji.
+Z 5 lyžíc olivového oleja, limetkovej kôry, nastrúhaného zázvoru, medu, soli a korenia pripravíme zálievku na šalát. Do väčšej misy vysypeme šalát, zalejeme ho pripravenou zálievkou a premiešame.
+### Servírovanie
+Do misky naložíme ochutený šalát a na vrch naservírujeme opečené krevety. Podávame s chrumkavou bagetkou.
+
+=== melonovy_salat_s_citronovym_dresingom
+nazov: Melónový šalát s citrónovým dresingom
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/melonovy-salat-s-citronovym-dresingom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+75 g šalátových listov mix | listový šalát | salat_ladovy | 75 | g
+500 g červeného melóna | ovocie | ovocie | 500 | g
+60 g malín | maliny | maliny | 60 | g
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+kôra a šťava z ½ citróna | citrón | citron | 0 | 
+1/2 červenej cibule | červená cibuľa | cervena_cibula | 0.5 | ks
+50 ml zeleninového vývaru | zeleninový vývar | vyvar | 50 | ml
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+60 g syra Brie | brie | brie | 60 | g
+[postup]
+Šalátové listy umyjeme, osušíme a natrháme na menšie kúsky. Pomocou lyžičky na melón vykrajujeme z dužiny melóna guľôčky. Všetky semienka odstránime a šťavu si odložíme na prípravu dresingu. Melónové guľôčky preložíme do väčšej misky, pridáme umyté a osušené maliny, natrhané lístky šalátu a bazalky.
+V druhej miske zmiešame nadrobno nasekanú cibuľu, melónovú šťavu, 2 – 3 lyžice citrónovej šťavy, vývar a olivový olej. Ochutíme soľou a čiernym korením. Šalát prelejeme dresingom, pridáme syr Brie nakrájaný na menšie kúsky a nastrúhanú citrónovú kôru. Zľahka premiešame a servírujeme.

@@ -1,0 +1,162 @@
+=== gnocchi_s_cuketou_kaparami_a_parmezanom
+nazov: Gnocchi s cuketou, kaparami a parmezánom
+pod: zemiakove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/gnocchi-s-cuketou-kaparami-a-parmezanom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 cuketa | cuketa | cuketa | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+hrsť kapary | kapary | kapary | 0 | 
+250 g čerstvé gnocchi | gnocchi | gnocchi | 250 | g
+30 g masla | maslo | maslo | 30 | g
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+150 ml vody z uvarených gnocchi | voda | voda | 150 | ml
+150 ml smotany na šľahanie 33 % | smotana na šľahanie | smotana_sladka | 150 | ml
+## Ešte budeme potrebovať
+hrsť rukoly | rukola | rukola | 0 |  | Ešte budeme potrebovať
+50 g parmezánu | parmezán | parmezan | 50 | g | Ešte budeme potrebovať
+[postup]
+Cuketu, cesnak a stonky zeleru nakrájame nadrobno. Do rozpálenej panvice s olivovým olejom prihodíme cuketu a restujeme. Osolíme, okoreníme, pridáme cesnak, kapary a pokračujeme v restovaní. Do hrnca s vriacou vodou vložíme čerstvé gnocchi a varíme, kým vyplávajú na hladinu. Bude to trvať cca 2 minúty. Do zmesi na panvici pridáme maslo a restujeme dozlatista. Následne podlejeme bielym suchým vínom. Po odparení alkoholu pridáme uvarené gnocchi, vodu z hrnca, smotanu a premiešame.
+### Servírovanie
+Gnocchi s cuketou, kaparami dozdobíme čerstvou rukolou a strúhaným parmezánom.
+
+=== alpska_kysnuta_knedla
+nazov: Alpská kysnutá knedľa
+pod: knedle
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/alpska-kysnuta-knedla | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Knedľa
+21 g čerstvého droždia (½ kocky) | droždie | drozdie | 21 | g | Knedľa
+2 lyžice kryštálového cukru | cukor | cukor | 2 | lyzica | Knedľa
+500 g hrubej múky + na pomúčenie | hrubá múka | muka_hruba | 500 | g | Knedľa
+250 ml plnotučného mlieka | mlieko polotučné | mlieko | 250 | ml | Knedľa
+1 vajce | vajcia | vajce | 1 | ks | Knedľa
+štipka soli | soľ | sol | 1 | stipka | Knedľa
+2 lyžice rastlinného oleja | olej | olej | 2 | lyzica | Knedľa
+6 lyžíc slivkového lekváru | džem / lekvár | dzem | 6 | lyzica | Knedľa
+## Krém
+40 g Zlatého Stebla | kukuričný / zemiakový škrob | skrob | 40 | g | Krém
+1 vanilínový cukor | cukor | cukor | 1 | pack | Krém
+600 ml mlieka (1,5 %) | mlieko polotučné | mlieko | 600 | ml | Krém
+2 lyžice kryštálového cukru | cukor | cukor | 2 | lyzica | Krém
+1 lyžica rumu | rum | rum | 1 | lyzica | Krém
+## Ešte budeme potrebovať
+vanilkovú omáčku | vanilková omáčka | vanilkova_omacka | 0 |  | Ešte budeme potrebovať
+práškový cukor | cukor | cukor | 0 |  | Ešte budeme potrebovať
+mletý mak | mak | mak | 0 |  | Ešte budeme potrebovať
+[postup]
+### Knedľa
+[Knedľa] Z rozdrobeného droždia, cukru, trochu múky a časti vlažného mlieka pripravíme kvások, ktorý prikryjeme utierkou a necháme na teplom mieste napučať. Do mixovacej nádoby vložíme zvyšnú múku, vajce, soľ, zvyšné vlažné mlieko, 1 lyžicu oleja, kvások a zapracujeme hladké cesto. Na kuchynskom robote zvolíme program miesenia pre mäkké cesto a spustíme na 45 sekúnd. Vypracované cesto premiestnime do misy, prikryjeme utierkou a necháme na teplom mieste kysnúť, až zdvojnásobí svoj objem. Vykysnuté cesto premiestnime na pomúčenú pracovnú plochu a vyvaľkáme na hrúbku 2 – 2,5 cm. Rozrežeme na 6 obdĺžnikov (každý s hmotnosťou asi 150 g), naplníme lekvárom a uzatvoríme. Plnené knedle necháme ešte raz krátko nakysnúť (30 minút). Nakysnuté knedle uvaríme v pare. Ak používame kuchynský robot, namažeme naparovací nástavec olejom, vložíme do neho knedľu, robot nastavíme na 130 °C, stupeň 3 spätný chod a varíme asi 10 minút.
+### Krém
+[Krém] Zlaté Steblo a vanilínový cukor rozmiešame v 100 ml mlieka. Zvyšné mlieko necháme zovrieť. Keď je už horúce, prilejeme k nemu rozmiešaný Zlatý klas a za stáleho miešania varíme do zhustnutia. Na záver dochutíme kryštálovým cukrom a rumom.
+### Servírovanie
+Po uvarení knedle prepichneme špajdľou alebo vidličkou, aby sa nezrazili. Podávame s vanilkovou omáčkou a posypeme práškovým cukrom zmiešaným s makom.
+
+=== holandske_krokety
+nazov: Holandské krokety
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/holandske-krokety | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+rastlinný olej | olej | olej | 0 | 
+100 g koreňovej zeleniny (mrkva, zeler, petržlen) | mrkva | mrkva | 100 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+400 g hovädzieho mäsa na guláš | hovädzie mäso | hovadzie | 400 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+500 ml vody | voda | voda | 500 | ml
+4 bobkové listy | bobkové listy | bobkovy_list | 4 | ks
+1 lyžička nového korenia | nové korenie | nove_korenie | 1 | lyzicka
+1 lyžička celého čierneho korenia | celé čierne korenie | korenie_cele | 1 | lyzicka
+## Omáčka
+50 g masla | maslo | maslo | 50 | g | Omáčka
+50 g hladkej múky | hladká múka | muka | 50 | g | Omáčka
+300 ml hovädzieho vývaru | hovädzí vývar | vyvar | 300 | ml | Omáčka
+muškátový oriešok | muškátový oriešok | muskat | 0 |  | Omáčka
+## Krokety
+100 g hladkej múky | hladká múka | muka | 100 | g | Krokety
+2 vajcia | vajcia | vajce | 2 | ks | Krokety
+100 g strúhanky | strúhanka | struhanka | 100 | g | Krokety
+na podávanie horčicová majonéza | horčica | horcica | 0 |  | Krokety
+[postup]
+V rozohriatom hrnci s olejom orestujeme koreňovú zeleninu nakrájanú na kocky. Po chvíli pridáme cibuľu nakrájanú na väčšie kusy a restujeme dozlatista. Pridáme mäso a restujeme, dokým nie je mäso zo všetkých strán opečené. Osolíme, okoreníme, podlejeme vodou, pridáme korenie zviazané do sáčku, a dusíme na miernom plameni pod pokrievkou domäkka. Po uvarení odstránime korenie a mäso rozštucháme štúchadlom na zemiaky.
+### Omáčka
+[Omáčka] V menšom hrnci rozpustíme maslo, pridáme múku, premiešame a pripravíme tmavšiu zápražku. Podlejeme hovädzím vývarom , ochutíme muškátovým orieškom a prevaríme. Hotovú omáčku prilejeme k rozštuchanému mäsu, premiešame, premiestnime zmes do misy a necháme chladiť v chladničke, najlepšie cez noc.
+### Krokety
+[Krokety] Druhý deň zo zmesi vytvarujeme guľaté krokety, ktoré obalíme v trojobale – v hladkej múke, rozšľahaných vajciach a strúhanke. Obalené krokety smažíme v rozohriatom hrnci s olejom dozlatista.
+TIP: „Krokety môžete usmažiť tiež aj v teplovzdušnej fritéze.“
+[Krokety] Podávame napríklad s hrubozrnnou horčicou alebo horčicovou majonézou.
+
+=== gnocchi_s_hubami_porom_a_parmezanom
+nazov: Gnocchi s hubami, pórom a parmezánom
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/gnocchi-s-hubami-porom-a-parmezanom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+150 g hlivy | hliva ustricová | hliva | 150 | g
+soľ | soľ | sol | 0 | 
+150 g šampiňónov | šampiňóny | sampinony | 150 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+1 pór | pór | por | 1 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+hrsť čerstvého tymianu | tymian | tymian | 0 | 
+50 ml bieleho suchého vína | biele suché víno | vino_biele | 50 | ml
+50 g masla | maslo | maslo | 50 | g
+500 g čerstvých zemiakových gnocchi | zemiaky | zemiaky | 500 | g
+100 g parmezánu | parmezán | parmezan | 100 | g
+hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 0 | 
+## Ešte budeme potrebovať
+50 g parmezánu | parmezán | parmezan | 50 | g | Ešte budeme potrebovať
+[postup]
+Hlivu a šampiňóny nakrájame na kúsky. Medzitým dáme variť vodu na gnocchi a osolíme. Do rozpálenej panvice s olivovým olejom prihodíme nakrájané huby a restujeme. Následne pridáme nadrobno nakrájaný cesnak, bielu časť póru, štipľavú papričku, tymian, podlejeme vínom, vodou a restujeme. Gnocchi vložíme do vriacej vody a varíme cca 2 minúty. Panvicu stiahneme na menší oheň, prihodíme maslo, prilejeme vodu, nastrúhaný parmezán a premiešame. Prihodíme uvarené gnocchi, vodu, nasekanú petržlenovú vňať a stiahneme z ohňa.
+### Servírovanie
+Naservírované gnocchi posypeme strúhaným parmezánom.
+
+=== zemiakove_pirohy_plnene_trhanym_bravcovym_pl
+nazov: Zemiakové pirohy plnené trhaným bravčovým plecom
+pod: pirohy
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=5 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/zemiakove-pirohy-plnene-trhanym-bravcovym-plecom | Kuchyňa Lidla | Šimon Kán |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 200 g bravčového pleca | bravčové pliecko | pliecko | 1 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+5 lyžíc bravčovej masti | bravčová masť | mast | 5 | lyzica
+4 cibule | cibuľa | cibula | 4 | ks
+4 strúčiky Cesnak | cesnak | cesnak | 4 | ks
+½ lyžičky mletej race | rasca | rasca | 0.5 | lyzicka
+½ lyžičky červenej mletej papriky | mletá sladká paprika | paprika_mleta | 0.5 | lyzicka
+2 lyžičky plnotučnej horčice | horčica | horcica | 2 | lyzicka
+1 bobkový list | bobkové listy | bobkovy_list | 1 | ks
+1 lyžička majoránky | majorán | majoran | 1 | lyzicka
+600 ml vývaru alebo vody | vývar | vyvar | 600 | ml
+1 000 g zemiakov typu C | zemiaky | zemiaky | 1 | ks
+2 vajcia | vajcia | vajce | 2 | ks
+260 g - 320 g polohrubej múky | polohrubá múka | muka_polohruba | 260 | g
+ocot | ocot | ocot | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Bravčové plece nakrájame na väčšie kusy, osolíme a dáme na polhodinu bokom. Mäso osušíme a na masti ho zo všetkých strán poriadne opečieme dozlatista. Vyberieme z hrnca, vložíme cibule nakrájané na pásiky a trochu osolíme. Opekáme na strednom plameni, kým nebude cibuľa zlatohnedá, približne 15 minút. Pridáme nasekaný cesnak, rascu, sladkú papriku, horčicu, majoránku, krátko premiešame a vrátime mäso späť spolu so šťavou. Podlejeme vývarom, prikryjeme a dusíme v rúre vyhriatej na 150 °C približne 3 hodiny domäkka. Po upečení mäso vyberieme a bokom. Omáčku scedíme a odstránime prebytočný tuk z povrchu. Tuhú časť (bez bobkového listu) rozmixujeme a polovicu prepasírujeme do omáčky. Omáčku zredukujeme na zhruba tretinu do hustejšej konzistencie a dochutíme kvapkou jemného octu. Zemiaky na cesto uvaríme v šupke domäkka, zlejeme, necháme chvíľu odpariť, ošúpeme a prelisujeme, alebo dobre popučíme. Dve lyžice zemiakov si odložíme. Pridáme vajcia, soľ, múku a vypracujeme cesto. Podľa potreby prisypeme múku. Cesto nepremiesime, iba s ním jemne pracujeme, kým sa nezačne spájať a následne spojíme. Necháme prikryté 20 - 30 minút oddychovať.  Vychladnuté mäso nahrubo natrháme. Primiešame zvyšok rozmixovanej cibule, odložené uvarené a prelisované zemiaky, majoránku a štipku čierneho korenia. Plnka má byť šťavnatá a kompaktná, ale nie mokrá. Necháme úplne vychladnúť. Na pomúčenej doske cesto rozvaľkáme na hrúbku asi 3 mm a vykrojíme kolieska s priemerom približne 8 - 9 cm. Do stredu pridáme plnku, jemne potrieme vodou, spojíme a popritláčame vidličkou. Hotové pirohy ukladáme na pomúčenú plochu. Na bravčovej masti si opražíme cibuľu dochrumkav, osolíme a dáme nabok. Pirohy varíme po dávkach v slabo vriacej osolenej vode. Keď vyplávajú, varíme ich ešte asi 2 - 3 minúty. Následne Na rozpálenej panvici s masťou pirohy zo spodnej strany opražíme dozlatista.
+### Servírovanie
+Na tanier uložíme pirohy, polejeme zredukovanou omáčkou, posypeme opraženou cibuľou a dozdobíme petržlenovou vňaťou.

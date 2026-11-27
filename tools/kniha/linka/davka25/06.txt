@@ -1,0 +1,268 @@
+=== vyprazane_sampinony_so_zemiakovou_kasou_tata
+nazov: Vyprážané šampiňóny so zemiakovou kašou a tatárskou omáčkou
+pod: zeleninove_jedla
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/vyprazane-sampinony-so-zemiakovou-kasou-tatarskou-omackou | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+soľ | soľ | sol | 0 | 
+3 lyžice majonézy | majonéza | majoneza | 3 | lyzica
+½ cibule | cibuľa | cibula | 0.5 | ks
+1 kyslá uhorka + nálev z uhoriek | kyslé uhorky | uhorky_kysle | 1 | ks
+1 lyžička plnotučnej horčice | horčica | horcica | 1 | lyzicka
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+50 g masla | maslo | maslo | 50 | g
+50 – 100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 50 | ml
+400 g šampiňónov | šampiňóny | sampinony | 400 | g
+100 g hladkej múky | hladká múka | muka | 100 | g
+1 vajce | vajcia | vajce | 1 | ks
+50 ml mlieka | mlieko polotučné | mlieko | 50 | ml
+150 g strúhanky | strúhanka | struhanka | 150 | g
+rastlinný olej (na vyprážanie) | olej | olej | 0 | 
+[postup]
+### Zemiaková kaša
+Zemiaky ošúpeme, nakrájame na kocky a uvaríme v osolenej vode. Precedíme a rozmixujeme v robote s maslom a smotanou na šľahanie.
+### Tatárska omáčka
+Majonézu zmiešame s najemno nakrájanou cibuľou, uhorkami a trochou uhorkového nálevu. Pridáme horčicu, soľ, korenie a dôkladne premiešame.
+### Vyprážané šampiňóny
+Šampiňóny očistíme a obalíme v trojobale (najskôr v múke, po v rozmiešanom vajci s mliekom a na záver v strúhanke). Vypražíme v panvici s olejom dozlatohneda.
+### Servírovanie
+Vyprážané šampiňóny servírujeme so zemiakovou kašou a domácou tatárskou omáčkou.
+
+=== revety_s_kritharaki_cuketou
+nazov: Krevety s kritharaki a cuketou
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/revety-s-kritharaki-cuketou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+300 g cestovín kritharaki | cestoviny | cestoviny | 300 | g
+5 lyžíc extra panenského olivového oleja | olivový olej | olivovy_olej | 5 | lyzica
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+1 šalotka | šalotka | salotka | 1 | ks
+1 cuketa | cuketa | cuketa | 1 | ks
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+keramický mlynček s čili | sušené čili | chilli | 0 | 
+300 g lúpaných krájaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 300 | g
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+1 vetvička čerstvej mäty | mäta čerstvá | mata | 1 | ks
+30 g kapár | kapary | kapary | 30 | g
+300 g surových celých kreviet | krevety | krevety | 300 | g
+1 vetvička tymianu | tymian | tymian | 1 | ks
+50 ml suchého bieleho vína | biele suché víno | vino_biele | 50 | ml
+50 g čiernych olív bez kôstok | olivy | olivy | 50 | g
+[postup]
+Cestoviny vložíme do vriacej osolenej vody a varíme 12 – 13 minút dopolomäkka.
+V panvici s 3 lyžicami rozpáleného olivového oleja orestujeme na plátky nakrájané 2 strúčiky cesnaku, šalotku nakrájanú nadrobno a cuketu na kocky. Ochutíme soľou, korením, čili a pridáme paradajky z konzervy. Krátko povaríme, prisypeme nastrúhanú citrónovú kôru, nadrobno nasekanú mätu, nakrájané kapary a stiahneme plameň.
+Krevety očistíme, olúpeme a vyberieme črievko.
+V panvici s 2 lyžicami rozpáleného olivového oleja opečieme krevety. Pridáme 3 celé strúčiky cesnaku, vetvičky čerstvého tymianu, soľ, korenie a podlejeme bielym vínom. Chvíľu podusíme a necháme krátko odležať bokom. Hotové cestoviny scedíme, pridáme k paradajkovej omáčke, prihodíme nakrájané olivy a dôkladne premiešame.
+### Servírovanie
+Krevety s kritharaki a cuketou na záver ozdobíme lístkami mäty.
+
+=== grilovana_zelenina_s_fetou
+nazov: Grilovaná zelenina s fetou
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/grilovana-zelenina-s-fetou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+500 g cherry paradajok | paradajky | paradajky | 500 | g
+400 g syra feta | feta | feta | 400 | g
+200 g cukety | cuketa | cuketa | 200 | g
+50 g čiernych olív bez kôstok | olivy | olivy | 50 | g
+50 g zelených olív bez kôstok | olivy | olivy | 50 | g
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+keramický mlynček s čili | sušené čili | chilli | 0 | 
+110 g bazalkového pesta | sušená bazalka | bazalka_susena | 110 | g
+2 pity | pita | chlieb | 2 | ks
+2 hlávky mladého rímskeho špenátu | mladý špenát | spenat | 2 | ks
+[postup]
+Paradajky nakrájame na polovice, syr na väčšie kocky, cuketu na pol kolieska a olivy na menšie kúsky. V grile rozpálime liatinovú panvicu s olivovým olejom, na ktorom opražíme plátky cesnaku. Postupne pridáme cuketu, osolíme, okoreníme a dochutíme s čili. Prihodíme paradajky, olivy, syr a pesto. Gril uzavrieme pokrievkou a necháme dusiť domäkka. Pred koncom grilovania pridáme na štvrtiny nakrájanú pitu.
+### Servírovanie
+Do stredu stola položíme panvicu, kde si všetci hostia naberú podľa chuti. Podávame s opečenou pitou alebo listami rímskeho šalátu.
+
+=== veganska_pasteta
+nazov: Vegánska paštéta
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/veganska-pasteta | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+100 g šošovice | šošovica | sosovica | 100 | g
+voda (podľa potreby) | voda | voda | 0 | 
+100 g vlašských orechov | vlašské orechy | orechy | 100 | g
+1 šalotka | šalotka | salotka | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+½ lyžičky sušeného tymianu | tymian | tymian | 0.5 | lyzicka
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+šťava z ½ citróna | citrón | citron | 0 | 
+3 francúzske bagety | bageta | bageta | 3 | ks
+[postup]
+Šošovicu opláchneme vo vode. Zalejeme vodou po povrch šošovice a varíme cca 20 – 25 minút. Po uvarení precedíme.
+Orechy orestujeme na suchej panvici približne 5 minút. Po orestovaní a vychladnutí ich rozmixujeme najemno.
+Šalotku nakrájame nadrobno. Do panvice, v ktorej sme restovali orechy, prilejeme olej, pridáme šalotku a restujeme dozlatista. Ochutíme pretlačeným cesnakom a sušeným tymianom. Do mixéra k orechom pridáme šalotku a uvarenú šošovicu. Ochutíme korením, soľou, šťavou z citróna a výpekom z panvice, ktorý sme si pripravili v panvici, v ktorej sme restovali šalotku. Rozmixujeme na krémovú konzistenciu.
+### Servírovanie
+Vegánsku nátierku podávame s francúzskou bagetou.
+
+=== cicerove_kari
+nazov: Cícerové karí
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/cicerove-kari | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+30 g zázvoru | zázvor | zazvor | 30 | g
+100 g cibule | cibuľa | cibula | 100 | g
+100 g červenej papriky | červená paprika | paprika_cervena | 100 | g
+keramický mlynček s čili | sušené čili | chilli | 0 | 
+2 lyžice bio kokosového oleja | olej | olej | 2 | lyzica
+100 g mrkvy | mrkva | mrkva | 100 | g
+2 paradajky | paradajky | paradajky | 2 | ks
+4 lyžice karí korenia | karí korenie | kari_korenie | 4 | lyzica
+250 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 250 | ml
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+400 g vareného cícera v náleve | varený cícer | cicer_vareny | 400 | g
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+400 g jazmínovej ryže | ryža | ryza | 400 | g
+## Servírovanie
+1 limetka | limetka | limetka | 1 | ks | Servírovanie
+[postup]
+Cesnak, zázvor, cibuľu, červenú papriku a čili vložíme do krájača a rozmixujeme na jemnú pastu. V hlbokej panvici rozohrejeme kokosový olej a pastu orestujeme. Pridáme mrkvu a paradajky nakrájané na kocky, prisypeme karí korenie a restujeme cca 3 – 4 minúty. Prilejeme kokosové mlieko, premiešame, necháme prevrieť a osolíme. Pridáme cícer aj s nálevom a necháme asi 5 minút variť. Hotové karí ochutíme nahrubo nasekaným koriandrom.
+### Servírovanie
+[Servírovanie] Cícerové karí podávame s jazmínovou ryžou, ktorú sme uvarili podľa návodu na obale. Ozdobíme lístkom koriandra a servírujeme s limetkou.
+
+=== kelovy_privarok_s_camembertom_a_cili_bylinko
+nazov: Kelový prívarok s camembertom a čili-bylinkovou salsou
+pod: syr_vajcia
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/kelovy-privarok-s-camembertom-a-cili-bylinkovou-salsou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+200 g zemiakov | zemiaky | zemiaky | 200 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+5 guľôčok nového korenia | nové korenie | nove_korenie | 5 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+2 lyžice masla | maslo | maslo | 2 | lyzica
+½ hlávky kelu | kel | kel | 0.5 | ks
+zeleninový vývar | vývar | vyvar | 0 | 
+50 g parmezánu | parmezán | parmezan | 50 | g
+3 štipľavé papričky | štipľavá paprička | chilli_paprika | 3 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+čerstvá bazalka | bazalka | bazalka | 0 | 
+čerstvá mäta | mäta čerstvá | mata | 0 | 
+šťava z 1 citróna | citrón | citron | 1 | ks
+6 camembertov | camembert | brie | 6 | ks
+[postup]
+### Kelový prívarok
+Biele časti lahôdkovej cibuľky nakrájame nadrobno. Do rozohriateho hrnca nalejeme olej a prihodíme cibuľku. Zemiaky očistíme a nakrájame na menšie kúsky. Pridáme ich do hrnca k cibuli, osolíme, okoreníme, prihodíme nové korenie a bobkové listy. Premiešame, pridáme maslo a ďalej restujeme. Kel očistíme, hlúb vyberieme a kel nakrájame na tenké pásiky. Preložíme do misky, opláchneme vodou a prihodíme do hrnca k zemiakom. Premiešame a opäť ochutíme soľou a korením. Podlejeme vývarom po povrch kelu a varíme približne 15 minút domäkka. Na záver primiešame nastrúhaný parmezán.
+### Čili-bylinková salsa
+Zo štipľavých papričiek odstránime semienka a nakrájame ich nadrobno. K papričkám prisypeme nadrobno nasekanú petržlenovú vňať, bazalku a mätu. Zalejeme olejom, osolíme, okoreníme, pridáme šťavu z citróna a dôkladne premiešame. Na grilovacej panvici s olejom opečieme camemberty.
+### Servírovanie
+Kelový prívarok podávame s camembertom a na záver prelejeme čili- bylinkovou salsou.
+
+=== burrata_s_baklazanovym_ragu
+nazov: Burrata s baklažánovým ragú
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min
+zdroj: https://kuchynalidla.sk/recepty/burrata-s-baklazanovym-ragu | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 baklažán | baklažán | baklazan | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+rastlinný olej na vyprážanie | olej | olej | 0 | 
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 | 
+50 g červenej cibule | červená cibuľa | cervena_cibula | 50 | g
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+mleté čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+mleté čili korenie v mlynčeku | štipľavá paprička | chilli_paprika | 0 | 
+400 g krájaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+zmes talianskych byliniek | bylinky | talianske_bylinky | 0 | 
+čerstvá bazalka | bazalka | bazalka | 0 | 
+4 krajce horského chleba | chlieb | chlieb | 4 | ks
+4 burraty | burrata | mozzarella | 4 | ks
+[postup]
+Baklažán nakrájame na kocky, osolíme, premiešame a necháme asi hodinu vypotiť. Následne ho vyžmýkame a orestujeme na rozpálenom rastlinnom oleji dozlatista. Po orestovaní necháme odkvapkať prebytočný tuk na papierových utierkach. Na rozohriatej panvici s extra panenským olivovým olejom orestujeme nadrobno nakrájanú červenú cibuľu a cesnak. Ochutíme mletým čiernym korením, soľou a čili. K orestovanej cibuli a cesnaku pridáme krájané paradajky a varíme asi 5 minút. Ochutíme zmesou talianskych byliniek, pridáme baklažán, stiahneme z ohňa, premiešame a pridáme lístky čerstvej bazalky. Na rozohriatej panvici s extra panenským olivovým olejom opečieme z oboch strán krajce horského chleba, aby boli chrumkavé.
+### Servírovanie
+Do hlbokého taniera naservírujeme baklažánové ragú, navrch natrháme kúsky burraty, dochutíme mletým čiernym korením, pokvapkáme extra panenským olivovým olejom, ozdobíme lístkami čerstvej bazalky a podávame s opečeným chrumkavým chlebom.
+
+=== pecena_prepelica_s_bylinkami_a_strukovinovym
+nazov: Pečená prepelica s bylinkami a strukovinovým ragú
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-prepelica-s-bylinkami-a-strukovinovym-ragu | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Strukovinové ragú
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |  | Strukovinové ragú
+200 g šampiňónov | šampiňóny | sampinony | 200 | g | Strukovinové ragú
+50 g cibule | cibuľa | cibula | 50 | g | Strukovinové ragú
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Strukovinové ragú
+keramický mlynček s morskou soľou | soľ | sol | 0 |  | Strukovinové ragú
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 |  | Strukovinové ragú
+250 ml vývaru z prepelice | vývar | vyvar | 250 | ml | Strukovinové ragú
+400 g zmesi obilnín s quinoou a šošovicou | šošovica | sosovica | 400 | g | Strukovinové ragú
+petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Strukovinové ragú
+2 lyžice masla | maslo | maslo | 2 | lyzica | Strukovinové ragú
+## Prepelica
+4 prepelice | prepelica | kurca | 4 | ks | Prepelica
+sušený rozmarín | rozmarín | rozmarin | 0 |  | Prepelica
+rastlinný olej (na opekanie) | olej | olej | 0 |  | Prepelica
+1 lyžica masla | maslo | maslo | 1 | lyzica | Prepelica
+[postup]
+### Strukovinové ragú
+[Strukovinové ragú] V hlbšej panvici rozohrejeme olivový olej a orestujeme na kúsky nakrájané šampiňóny. Tip: Šampiňóny môžeme nahradiť inými hubami v sezóne napríklad lesnými. Pridáme nadrobno nakrájanú cibuľu, cesnak a krátko orestujeme. Osolíme, okoreníme a podlejeme vývarom. Prisypeme zmes obilnín s quinoou a šošovicou a na miernom ohni za občasného miešania varíme. Na záver pridáme nasekanú petržlenovú vňať a maslo na zjemnenie.
+### Prepelica
+[Prepelica] Z prepelíc vykrojíme prsia a stehná. Kostry a odrezky použijeme na prípravu vývaru. Mäso osolíme, okoreníme a stranu bez kože posypeme rozmarínom. Na rozohriatej panvici s olejom opečieme najskôr stranu s kožou, aby bola chrumkavá, potom otočíme a krátko dopečieme aj druhú stranu. Prsia môžu zostať jemne ružové. Na záver pridáme maslo a stiahneme z ohňa.
+### Servírovanie
+Pečenú prepelicu s bylinkami a strukovinové ragú podávame v hlbokom tanieri ozdobené trochou petržlenovej vňate.
+
+=== cicerovy_gulas
+nazov: Cícerový guláš
+pod: strukoviny
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/cicerovy-gulas | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+1 cibuľa | cibuľa | cibula | 1 | ks
+rastlinný olej | olej | olej | 0 | 
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+1 paprika | červená paprika | paprika_cervena | 1 | ks
+2 paradajky | paradajky | paradajky | 2 | ks
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+2 zemiaky | zemiaky | zemiaky | 2 | ks
+1 lyžička drvenej rasce | rasca | rasca | 1 | lyzicka
+1 lyžica sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+voda | voda | voda | 0 | 
+400 g cícera v náleve | cícer | cicer | 400 | g
+1 lyžička sušeného majoránu | majorán | majoran | 1 | lyzicka
+[postup]
+V hrnci alebo v panvici na oleji orestujeme nakrájanú cibuľu. Pridáme pretlačené strúčiky cesnaku, na pásiky nakrájanú papriku a paradajky na mesiačiky. Orestujeme, následne prihodíme šampiňóny nakrájané na hrubšie plátky a zemiaky nakrájané na malé kocky. Podusíme a ochutíme rascou, sladkou mletou paprikou, soľou a korením. Orestujeme, prilejme vodu a necháme variť 10 – 15 minút. Cícer precedíme, prihodíme k zelenine a varíme, kým cícer zmäkne približne ďalších 10 minút.
+Na záver ochutíme sušeným majoránom.

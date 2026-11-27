@@ -1,0 +1,384 @@
+=== kasa_z_ovsenych_vlociek_s_jablkom
+nazov: Kaša z ovsených vločiek s jablkom
+pod: kase
+vytazok: 0 porcií | porcie: 0 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/kasa-z-ovsenych-vlociek-s-jablkom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+500 g sladkých jabĺk | jablko | jablko | 500 | g
+100 ml jablkovej šťavy | jablková šťava | dzus_jablkovy | 100 | ml
+20 g jemných ovsených vločiek | ovsené vločky | ovsene_vlocky | 20 | g
+100 ml mlieka | mlieko polotučné | mlieko | 100 | ml
+[postup]
+Z uvedeného množstva surovín pripravíme približne 10 porcií jablkového pyré a 1 porciu ovsenej kaše.
+Jablká očistíme, zbavíme jadrovníkov a nakrájame na kocky. Preložíme ich do hrnca, prilejeme jablkovú šťavu a varíme pod pokrievkou domäkka. Jablká rozmixujeme ponorným mixérom na hladké pyré. Necháme vychladnúť. Pyré rozdelíme na 10 približne rovnakých porcií. 1 porciu odoberieme a zvyšných 9 môžeme dať zamraziť.
+Ovsené vločky dáme do hrnca, prilejeme mlieko a 50 ml vody. Za stáleho miešania varíme približne 1 minútu. Stiahneme z ohňa a necháme 10 – 15 minút napučať. Ovsenú kašu zmiešame s 1 porciou jablkového pyré a podávame. Podľa chuti môžeme dosladiť medom alebo javorovým sirupom.
+
+=== vafle_s_broskynami_a_kokosom
+nazov: Vafle s broskyňami a kokosom
+pod: sladke_ranajky
+vytazok: 10 porcií | porcie: 10 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/vafle-s-broskynami-a-kokosom | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+6 vajíčok | vajcia | vajce | 6 | ks
+60 g smotany na šľahanie (33%) | smotana na šľahanie | smotana_sladka | 60 | g
+2 lyžice mlieka | mlieko polotučné | mlieko | 2 | lyzica
+60 g masla | maslo | maslo | 60 | g
+1 limetka | limetka | limetka | 1 | ks
+štipka soli | soľ | sol | 1 | stipka
+80 g kryštálového cukru | cukor | cukor | 80 | g
+125 g hladkej múky | hladká múka | muka | 125 | g
+475 g broskýň z konzervy | broskýň z konzervy | ovocie | 475 | g
+4 lyžice strúhaného kokosu | strúhaný kokos | kokos | 4 | lyzica
+rastlinný olej | olej | olej | 0 | 
+8 – 10 guľôčok vanilkovej zmrzliny | smotanová zmrzlina | zmrzlina | 8 | ks
+[postup]
+Vajíčka rozdelíme na žĺtky a bielky. Bielky vyšľaháme na tuhý sneh. Smotanu a mlieko zohrejeme.
+Maslo vymiešame s nastrúhanou limetkovou kôrou, soľou a cukrom do peny. Za stáleho miešania pridáme žĺtky, múku, limetkovú šťavu a zohriatu smotanu s mliekom. Opatrne primiešame vyšľahaný sneh z bielkov. Necháme 30 minút odpočívať.
+### Broskyne
+Broskyne scedíme a nakrájame na plátky. Strúhaný  kokos opečieme na panvici bez použitia tuku. Necháme vychladnúť a potom ním posypeme nakrájané broskyne.
+### Vafle
+Odpočinuté cesto premiešame a nalievame po naberačkách do stredu rozohriateho vafľovača (nerozlievame až ku krajom), ktorý sme potreli olejom. Pečieme dozlatista.
+Hotové vafle podávame s kokosovými broskyňami a vanilkovou zmrzlinou.
+
+=== zapekana_omeleta
+nazov: Zapekaná omeleta
+pod: slane_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/zapekana-omeleta | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 menšia brokolica | brokolica | brokolica | 1 | ks
+1 hrnček hrášku | hrášok | hrasok | 1 | hrncek
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+50 g maslo | maslo | maslo | 50 | g
+150 ml smotana | smotana | smotana_sladka | 150 | ml
+1 zelená cibuľka | cibuľa | cibula | 1 | ks
+80 g syra Grana Padano | grana padano | parmezan | 80 | g
+6 vajíčok | vajcia | vajce | 6 | ks
+soľ, čierne korenie, rasca | mleté čierne korenie | korenie | 0 | 
+čerstvé bylinky (petržlenová vňať, bazalka, mäta, oregano, tymián, šalvia…) | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Rúru predhrejeme na 200°C.
+Vo vyššej panvici (s rukoväťou na zapekanie v rúre) rozpustíme maslo a tri minúty na ňom opekáme cibuľku. Potom pridáme pokrájanú papriku, čili (môžeme vynechať), cesnak a po chvíli aj hrášok a nadrobno rozobratú brokolicu. Občas premiešame a opekáme približne osem minút. V mažiari rozdrvíme lyžičku soli, štipku čierneho korenia a rasce. Zmes pridáme do vajec vyšľahaných so smotanou a odložíme bokom.
+Pridáme posekané bylinky (použite akékoľvek máte po ruke, isto však nešetrite), nastrúhaný syr, zľahka premiešame, zalejeme zmesou vajec, smotany a korenín. Panvicu prikryjeme pokrievkou a necháme 5 minút na miernom plameni, kým vaječná zmes začne tuhnúť. Potom otvorenú panvicu vložíme na 15 minút do rúry pri teplote 200^C.
+Po upečení necháme omeletu 10 minút postáť a môžeme krájať.
+
+=== grecky_jogurt_s_hruskami
+nazov: Grécky jogurt s hruškami
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/grecky-jogurt-s-hruskami | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+4 hrušky | ovocie | ovocie | 4 | ks
+30 g masla | maslo | maslo | 30 | g
+40 g čerstvého zázvoru | zázvor | zazvor | 40 | g
+90 g medu | med | med | 90 | g
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka
+700 g gréckeho jogurtu | grécky jogurt | jogurt_grecky | 700 | g
+15 g kešu orechov | kešu orechy | kesu | 15 | g
+[postup]
+Hrušky zbavené stopky a jadrovníka pokrájame na menšie kocky. V panvici roztopíme maslo a pridáme očistený a najemno nastrúhaný zázvor. Miešame pri miernej intenzite približne 3 minúty. Zázvor sa zohreje, zmäkne a uvoľní do masla vôňu aj chuť. Pridáme med a miešame ďalšie 2 – 3 minúty, až kým sa celý základ zmení na zlatistú bublajúcu penu.
+TIP: Je dôležité vyvarovať sa príliš prudkému ohrievaniu.
+Základ posypeme škoricou, premiešame a ihneď pridáme do panvice aj pokrájané hrušky. Dôkladne všetko spolu zmiešame, prikryjeme pokrievkou a dusíme 10 – 20 minút podľa tvrdosti hrušiek. Necháme čiastočne vychladnúť a potom scedíme cez sitko a necháme odtiecť (šťavu odložíme na neskôr).
+TIP: Namiesto hrušiek môžeme použiť aj broskyne, marhule či jablká. Podľa typu ovocia prispôsobíme čas tepelnej úpravy.
+Širšie poháre alebo dezertné misky plníme striedavo vrstvou vychladnutých hrušiek a vrstvou hustého gréckeho jogurtu. Zopár kúskov hrušiek odložíme na záverečné zdobenie. Povrch naplnených pohárov zarovnáme a polejeme vychladnutou a precedenou šťavou. Vložíme ich aspoň na hodinu do chladničky, kde ich aj neskôr skladujeme.
+### Servírovanie
+Poháre servírujeme posypané mletými alebo strúhanými kešu orechmi a dozdobené kúskami hrušiek.
+TIP: Na dno pohárov môžeme pridať aj rozdrvené sušienky a maslo môžeme nahradiť kokosovým olejom.
+
+=== slivkove_lievance_s_omackou
+nazov: Slivkové lievance s omáčkou
+pod: sladke_ranajky
+vytazok: 14 porcií | porcie: 14 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/slivkove-lievance-s-omackou | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+620 g sliviek | ovocie | ovocie | 620 | g
+1 stonka čerstvej bazalky | bazalka | bazalka | 1 | ks
+1 stonka čerstvej mäty | mäta čerstvá | mata | 1 | ks
+šťava z ½ citróna | citrón | citron | 0 | 
+100 g kryštálového cukru | cukor | cukor | 100 | g
+120 ml vody | voda | voda | 120 | ml
+2 vajcia | vajcia | vajce | 2 | ks
+180 g hladkej múky | hladká múka | muka | 180 | g
+1 lyžica kypriaceho prášku do pečiva | prášok do pečiva | prasok | 1 | lyzica
+50 ml mlieka | mlieko polotučné | mlieko | 50 | ml
+štipka soli | soľ | sol | 1 | stipka
+1 lyžica práškového cukru | cukor | cukor | 1 | lyzica
+rastlinný olej alebo maslo (na potretie panvice) | maslo | maslo | 0 | 
+mleté škorica | škorica mletá | skorica | 0 | 
+[postup]
+Odkôstkované slivky pokrájame nadrobno. Na prípravu cesta odložíme 240 g. Ostatné zmiešame v menšom hrnci s posekanými bylinkami, citrónovou šťavou, kryštálovým cukrom a vodou. Varíme približne 15 minút.
+Medzitým odložených 240 g sliviek rozmixujeme do hladka. Pridáme dva žĺtky a tekutú zmes pomaly zapracujeme do preosiatej múky s kypriacim práškom. Potom zriedime mliekom.
+Bielky so štipkou soli a práškovým cukrom vyšľaháme do tuhého snehu, ktorý nakoniec vmiešame do pripraveného cesta.
+Panvicu potrieme olejom alebo maslom a lievance opekáme 2 – 3 minúty z každej strany.
+### Servírovanie
+Slivkové lievance polejeme horúcou alebo vychladnutou omáčkou, posypeme škoricou a môžeme doplniť aj medom, bylinkami, jogurtom či šľahačkou.
+TIP: Slivky môžeme nahradiť aj ringlotami či nektárinkami. Cesto na lievance môžeme skladovať v chladničke aj do nasledujúceho dňa. Pred pečením podľa potreby pridáme sódu, mlieko alebo múku.
+
+=== domaca_ranajkova_granola
+nazov: Domáca raňajková granola
+pod: kase
+vytazok: 10 porcií | porcie: 10 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/domaca-ranajkova-granola | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+250 g ovsených vločiek | ovsené vločky | ovsene_vlocky | 250 | g
+1 lyžica mletej škorice | škorica mletá | skorica | 1 | lyzica
+60 g vlašských orechov | vlašské orechy | orechy | 60 | g
+60 g kalifornských mandlí | mandle | mandle | 60 | g
+60 g lieskových orechov | lieskové oriešky | lieskove_oriesky | 60 | g
+4 lyžice agávového sirupu | agávový sirup | sirup | 4 | lyzica
+4 lyžice javorového sirupu | javorový sirup | javorovy_sirup | 4 | lyzica
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+štipka soli | soľ | sol | 1 | stipka
+60 g sušených hrozienok | hrozienka | hrozienka | 60 | g
+[postup]
+V hlbšej mise zmiešame ovsené vločky, škoricu a na väčšie kusy posekané orechy.
+TIP: Môžeme použiť aj arašidy, píniové alebo pekanové orechy.
+V menšej miske vymiešame agávový a javorový sirup spolu s olivovým olejom dohusta. Prisypeme štipku soli a ešte raz premiešame. Zálievku pridáme k sypkým surovinám a stierkou alebo rukami dôkladne všetko spojíme. Zmes rovnomerne roztlačíme na plech vystlaný papierom na pečenie. Pečieme v rúre vyhriatej na 160 °C. Po 20 minútach granolu premiešame, opäť rozmiestime po celej ploche a dopekáme 5 – 10 minút.
+Po dopečení vypneme rúru, otvoríme dvierka a priamo na plechu necháme dôkladne vychladnúť. Potom primiešame sušené hrozienka.
+TIP: Môžeme použiť aj iné sušené ovocie či kúsky čokolády.
+TIP: Domáca granola získa chrumkavosť až po úplnom vysušení. Skladujeme v uzatvárateľnej vzduchotesnej nádobe.
+### Servírovanie
+Domácu raňajkovú granolu môžeme zaliať mliekom, pridať do jogurtu, polenty, raňajkovej kaše aj ovocného šalátu. Ozdobíme ňou puding, tortu, cheesecake či ďalšie dezerty.
+
+=== pikantne_vajicka_so_psenom
+nazov: Pikantné vajíčka so pšenom
+pod: slane_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=22 min
+zdroj: https://kuchynalidla.sk/recepty/pikantne-vajicka-so-psenom | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+150 g pšena | pšeno | pseno | 150 | g
+350 ml vriacej vody | voda | voda | 350 | ml
+30 g masla | maslo | maslo | 30 | g
+200 g cherry paradajok | paradajky | paradajky | 200 | g
+140 g syra feta | feta | feta | 140 | g
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+1 lyžica ghee alebo prepusteného masla | maslo | maslo | 1 | lyzica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+½ lyžičky kurkumy | kurkuma | kurkuma | 0.5 | lyzicka
+sušené oregano | oregano | oregano | 0 | 
+4 vajcia | vajcia | vajce | 4 | ks
+soľ | soľ | sol | 0 | 
+[postup]
+Pšeno dôkladne prepláchneme pod tečúcou vodou. Varíme vo vriacej vode spolu s maslom pod pokrievkou približne 10 minút.
+Medzitým 150 g paradajok pokrájame na štvrtiny, 100 g syra pretlačíme vidličkou a bazalku posekáme nadrobno. Všetky tri suroviny pridáme po dovarení priamo k pšenu, nemiešame, prikryjeme pokrievkou a necháme ešte 10 minút postáť.
+Na panvici rozohrejeme ghee maslo, na ktorom opekáme 3 minúty cesnak a papričku nasekanú na plátky. Dochutíme štipkou čierneho korenia a kurkumou. Po chvíli pridáme zvyšných 50 g paradajok nakrájaných na polovice, štipku oregana a opekáme ďalšie 3 minúty.
+Napokon do panvice pridáme vajcia, žĺtky posypeme štipkou soli, čierneho korenia, oreganom, zvyškom nadrveného syra a prikryjeme pokrievkou. Varíme 6 – 7 minút, kým vajíčka dosiahnu želanú hustotu.
+### Servírovanie
+Pšeno po sparení premiešame vidličkou a rozotrieme na servírovací tanier. Navrch uložíme pripravené vajíčka a ozdobíme lístkami bazalky. Podávame ešte teplé.
+TIP: Pikantné vajíčka so pšenom sú ideálnymi raňajkami alebo ľahkou večerou a zaobídu sa bez zvyčajného pečiva. Pridaním paradajok a bazalky získa pšeno sviežu farbu a využijete ho ako prílohu alebo aj ľahký samostatný šalát. Roztopená feta mu dodá krémovú konzistenciu.
+
+=== halloweenske_lievance
+nazov: Halloweenske lievance
+pod: sladke_ranajky
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/halloweenske-lievance | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+250 g hladkej múky | hladká múka | muka | 250 | g | Cesto
+240 ml mlieka | mlieko polotučné | mlieko | 240 | ml | Cesto
+1 vajce | vajcia | vajce | 1 | ks | Cesto
+6 g kypriaceho prášku do pečiva | prášok do pečiva | prasok | 6 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+2 lyžice práškového cukru | cukor | cukor | 2 | lyzica | Cesto
+50 g masla | maslo | maslo | 50 | g | Cesto
+1 lyžica kakaa | kakao | kakao | 1 | lyzica | Cesto
+## Servírovanie
+750 g zmesi bobuľovitého ovocia | zmesi bobuľovitého ovocia | ovocie | 750 | g | Servírovanie
+2 lyžice práškového cukru | cukor | cukor | 2 | lyzica | Servírovanie
+4 lyžice jogurtu gréckeho typu | grécky jogurt | jogurt_grecky | 4 | lyzica | Servírovanie
+2 lyžice medu | med | med | 2 | lyzica | Servírovanie
+[postup]
+### Cesto
+[Cesto] V mise zmiešame múku, mlieko, vajce, prášok do pečiva, štipku soli, práškový cukor a roztopené maslo. Do dávkovacej fľaše nalejeme polovicu cesta.
+[Cesto] Do zvyšného cesta pridáme kakao a cesto prelejeme do druhej dávkovacej fľaše.
+[Cesto] Na rozohriatej panvici postupne vytvarujeme halloweenske vzory (ducha, tekvicu, pavučinu) najskôr obrysy pomocou jedného cesta a vnútro pomocou druhého cesta. Opečieme z oboch strán a hotové lievance preložíme na tanier.
+[Cesto] V hrnci zohrejeme zmes ovocia s práškovým cukrom.
+[Cesto] V menšej miske zmiešame jogurt gréckeho typu a med.
+### Servírovanie
+[Servírovanie] Halloweenske lievance servírujeme s roztopeným ovocím a jogurtom.
+
+=== sedliacka_omeleta
+nazov: Sedliacka omeleta
+pod: slane_ranajky
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/sedliacka-omeleta | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 zemiaky | zemiaky | zemiaky | 2 | ks
+soľ | soľ | sol | 0 | 
+rastlinný olej | olej | olej | 0 | 
+½ červenej cibule | červená cibuľa | cervena_cibula | 0.5 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+70 g slaniny | slanina | slanina | 70 | g
+100 g klobásy | klobása | klobasa | 100 | g
+4 vajcia | vajcia | vajce | 4 | ks
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Zemiaky ošúpeme, nakrájame na kocky a uvaríme v osolenej vode.
+V panvici na oleji orestujeme nakrájanú cibuľu, pretlačený strúčik cesnaku a na kocky nakrájanú slaninu. Pridáme kolieska klobásy a ďalej restujeme.
+V miske rozbijeme 4 vajcia, ochutíme soľou a korením a premiešame.
+Do panvice prihodíme zemiaky a na záver prelejeme pripravenými vajcami.
+Na miernom ohni chvíľu opäť restujeme.
+### Servírovanie
+Sedliacku omeletu servírujeme posypanú natrhanou petržlenovou vňaťou.
+
+=== krupicova_kasa_s_ovocim_mandlami_cokoladou
+nazov: Krupicová kaša s ovocím, mandľami a čokoládou
+pod: kase
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/krupicova-kasa-s-ovocim-mandlami-cokoladou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Krupicová kaša
+500 ml plnotučného mlieka | mlieko polotučné | mlieko | 500 | ml | Krupicová kaša
+50 g mandlí | mandle | mandle | 50 | g | Krupicová kaša
+30 g krupicového cukru | cukor | cukor | 30 | g | Krupicová kaša
+50 g pšeničnej krupice | detská krupica | krupica | 50 | g | Krupicová kaša
+## Na ozdobu
+20 g masla | maslo | maslo | 20 | g | Na ozdobu
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka | Na ozdobu
+10 g čokolády s pomarančovou kôrou a mandľami | pomarančová kôra | pomarancova_kora | 10 | g | Na ozdobu
+40 g datľového sirupu | datľový sirup | sirup | 40 | g | Na ozdobu
+20 g kanadských čučoriedok | čučoriedky | cucoriedky | 20 | g | Na ozdobu
+20 g jahôd | jahody | jahody | 20 | g | Na ozdobu
+20 g malín | maliny | maliny | 20 | g | Na ozdobu
+1 hrsť čerstvej mäty | mäta čerstvá | mata | 1 | hrst | Na ozdobu
+[postup]
+Mandle rozdrvíme nahrubo a čokoládu vložíme do chladničky alebo mrazničky.
+TIP: Aby sa mandle dobre mixovali, je vhodné pripraviť si väčšie množstvo. Z toho následne odsypeme 50 g do receptu.
+V hrnci za stáleho miešania privedieme mlieko s mandľami a cukrom podľa chuti do varu. Do vriaceho mlieka nasypeme krupicu a miešame, kým zmes zhustne.
+### Servírovanie
+Do hlbokého taniera naservírujeme krupicovú kašu. Do stredu kaše pridáme kúsok masla, posypeme škoricou, ochutíme nastrúhanou čokoládou, polejeme sirupom, ozdobíme ovocím a lístkami mäty.
+
+=== cicerove_placky_s_kukuricou_jogurtovym_dresi
+nazov: Cícerové placky s kukuricou a jogurtovým dresingom
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/cicerove-placky-s-kukuricou-jogurtovym-dresingom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Cícerové placky
+300 g vareného cícera | varený cícer | cicer_vareny | 300 | g | Cícerové placky
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks | Cícerové placky
+šťava z 1 limetky | limetková šťava | limetka | 1 | ks | Cícerové placky
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Cícerové placky
+keramický mlynček s morskou soľou | soľ | sol | 0 |  | Cícerové placky
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 |  | Cícerové placky
+keramický mlynček s čili | sušené čili | chilli | 0 |  | Cícerové placky
+100 g sladkej kukurice | kukurica | kukurica | 100 | g | Cícerové placky
+100 g červeného/žltého/zeleného korenia | paprika | paprika | 100 | g | Cícerové placky
+10 g čerstvého koriandra | koriander | koriander | 10 | g | Cícerové placky
+50 g lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 50 | g | Cícerové placky
+1 lyžička mletej štipľavej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | lyzicka | Cícerové placky
+4 lyžice hladkej múky | hladká múka | muka | 4 | lyzica | Cícerové placky
+rastlinný olej na vyprážanie | olej | olej | 0 |  | Cícerové placky
+## Šalát s jogurtovým dresingom
+300 g krémového jogurtu | biely jogurt | jogurt_biely | 300 | g | Šalát s jogurtovým dresingom
+100 g syra balkánskeho typu | balkánsky syr | balkansky_syr | 100 | g | Šalát s jogurtovým dresingom
+šťava z 1 citróna | citrón | citron | 1 | ks | Šalát s jogurtovým dresingom
+1 hrsť čerstvých byliniek (bazalka, pažítka, petržlen, kôpor) | bazalka | bazalka | 1 | hrst | Šalát s jogurtovým dresingom
+3 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 3 | lyzica | Šalát s jogurtovým dresingom
+200 g miešaného šalátu | listový šalát | salat_ladovy | 200 | g | Šalát s jogurtovým dresingom
+[postup]
+### Cícerové placky
+[Cícerové placky] Cibuľu a strúčiky cesnaku nakrájame nahrubo. Papriku a bylinky najemno. Cícer, cibuľu, cesnak a limetkovú šťavu rozmixujeme v multifunkčnom krájači.
+[Cícerové placky] Zmes preložíme do misy, ochutíme soľou a korením. Prisypeme čili, kukuricu, najemno nakrájanú papriku, cibuľku, mletú papriku a múku. Dôkladne premiešame a vytvarujeme placky, ktoré vyprážame na stredne rozpálenom rastlinnom oleji dozlatohneda (niekoľko minút z každej strany).
+TIP: Placky môžeme pripraviť aj v rúre. Pečieme ich na plechu vystlanom papierom na pečenie v rozohriatej rúre na 190 °C približne 15 – 20 minút dochrumkava.
+### Jogurtový dresing
+Tyčovým mixérom rozmixujeme jogurt, kocky balkánskeho syra, citrónovú šťavu, soľ, korenie, olej a čerstvé bylinky.
+### Servírovanie
+Cícerové placky servírujeme s dresingom a listovým šalátom. Na záver ochutíme nasekanými bylinkami.
+
+=== xxl_lievance
+nazov: XXL lievance
+pod: sladke_ranajky
+vytazok: 20 porcií | porcie: 20 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/xxl-lievance | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+750 ml mlieka | mlieko polotučné | mlieko | 750 | ml | Cesto
+3 vajcia | vajcia | vajce | 3 | ks | Cesto
+60 g vanilínového cukru | cukor | cukor | 60 | g | Cesto
+800 g hladkej múky | hladká múka | muka | 800 | g | Cesto
+18 g kypriaceho prášku do pečiva | prášok do pečiva | prasok | 18 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+150 g masla | maslo | maslo | 150 | g | Cesto
+## Slaný karamel
+150 g kryštálového cukru | cukor | cukor | 150 | g | Slaný karamel
+100 ml vody | voda | voda | 100 | ml | Slaný karamel
+100 g masla | maslo | maslo | 100 | g | Slaný karamel
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml | Slaný karamel
+štipka soli | soľ | sol | 1 | stipka | Slaný karamel
+## Ešte budeme potrebovať
+500 g mrazeného ovocia | mrazeného ovocia | ovocie | 500 | g | Ešte budeme potrebovať
+150 g kryštálového cukru | cukor | cukor | 150 | g | Ešte budeme potrebovať
+## Servírovanie
+vanilková zmrzlina | smotanová zmrzlina | zmrzlina | 0 |  | Servírovanie
+[postup]
+### Cesto
+[Cesto] V mise zmiešame mlieko s vajcami. Pridáme vanilínový cukor a premiešame. V druhej mise zmiešame múku, prášok do pečiva a soľ a nakypríme metličkou. Prilejeme mliečnu zmes a na záver roztopené maslo. Cesto premiešame a odložíme bokom.
+### Slaný karamel
+[Slaný karamel] Cukor s vodou necháme skaramelizovať na miernom plameni. Pridáme maslo, smotanu na šľahanie a soľ. Ovocie s cukrom necháme zohriať.
+### Lievance
+Na suchú panvicu nalejeme cesto a opekáme z oboch strán dozlatohneda. Hotové lievance preložíme na tanier.
+### Servírovanie
+[Servírovanie] XXL lievance prelejeme karamelom a posypeme lesným ovocím. Podávame s vanilkovou zmrzlinou.
+
+=== paradajkove_placky_s_jogurtovym_dresingom
+nazov: Paradajkové placky s jogurtovým dresingom
+pod: sladke_ranajky
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/paradajkove-placky-s-jogurtovym-dresingom | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+450 g paradajok | paradajky | paradajky | 450 | g
+½ cibule | cibuľa | cibula | 0.5 | ks
+90 g feta syra | feta | feta | 90 | g
+1 lyžička sušeného oregana | oregano | oregano | 1 | lyzicka
+1 lyžička sušenej bazalky | sušená bazalka | bazalka_susena | 1 | lyzicka
+1 lyžička kypriaceho prášku do pečiva | prášok do pečiva | prasok | 1 | lyzicka
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+130 g hladkej múky | hladká múka | muka | 130 | g
+## Dresing
+200 g bieleho gréckeho jogurtu | grécky jogurt | jogurt_grecky | 200 | g | Dresing
+½ lyžičky sušeného granulovaného cesnaku | cesnak | cesnak | 0.5 | lyzicka | Dresing
+soľ | soľ | sol | 0 |  | Dresing
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Dresing
+olivový olej | olivový olej | olivovy_olej | 0 |  | Dresing
+## Ešte budem potrebovať
+repkový olej na vyprážanie | olej | olej | 0 |  | Ešte budem potrebovať
+[postup]
+Veľké paradajky nakrájame na štvrtiny, vyrežeme dužinu, ktorú nakrájame na strúhadle do misky. Paradajky nakrájame nadrobno a pridáme do misky. Pokračujeme cibuľou, ktorú nakrájame nadrobno a taktiež pridáme do misky. Následne do misky nalámeme feta syr, prisypeme oregano, bazalku, kypriaci prášok, soľ, korenie, múku, premiešame, misu zafóliujeme a odložíme do chladničky na 30 minút.
+### Dresing
+[Dresing] Do misky pridáme jogurt, sušený cesnak, soľ, korenie, olivový olej a premiešame. Z odležaného cesta v rozohriatej panvici s repkovým olejom vypražíme mini placky do zlatista. Hotové placky podávame s pripraveným dresingom.

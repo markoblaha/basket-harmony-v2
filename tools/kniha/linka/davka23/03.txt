@@ -1,0 +1,239 @@
+=== zdrava_miska_s_kuracim_masom_avokadom_a_quin
+nazov: Zdravá miska s kuracím mäsom, avokádom a quinoou
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/zdrava-miska-s-kuracim-masom--avokadom-a-quinoou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Zdravá miska
+400 g kuracích pŕs | kuracie prsia | kuracie_prsia | 400 | g | Zdravá miska
+1 lyžica nasekaného čerstvého tymianu | tymian | tymian | 1 | lyzica | Zdravá miska
+1 lyžička mletej ostrej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | lyzicka | Zdravá miska
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Zdravá miska
+morská soľ v mlynčeku | soľ | sol | 0 |  | Zdravá miska
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Zdravá miska
+2 lyžice repkového oleja | olej | olej | 2 | lyzica | Zdravá miska
+500 g vopred uvarenej zmesi quinoy a bulguru | bulgur | bulgur | 500 | g | Zdravá miska
+4 hrste rukoly | rukola | rukola | 4 | hrst | Zdravá miska
+100 g uhorky | šalátová uhorka | uhorka | 100 | g | Zdravá miska
+1 hrsť čerstvého koriandru | koriander | koriander | 1 | hrst | Zdravá miska
+100 g mrkvy | mrkva | mrkva | 100 | g | Zdravá miska
+1 mango | mango | mango | 1 | ks | Zdravá miska
+1 zväzok reďkoviek | reďkovky | redkovka | 1 | ks | Zdravá miska
+2 avokáda | avokádo | avokado | 2 | ks | Zdravá miska
+2 lyžice ľanových semienok | ľanové semienka | semienka | 2 | lyzica | Zdravá miska
+2 lyžice lúpaných slnečnicových semienok | slnečnicové semienka | slnecnicove_semienka | 2 | lyzica | Zdravá miska
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks | Zdravá miska
+## Dresing
+100 g majonézy | majonéza | majoneza | 100 | g | Dresing
+1 lyžica francúzskej dijonskej horčice | horčica | horcica | 1 | lyzica | Dresing
+1 lyžička sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka | Dresing
+šťava z 1 limetky | limetková šťava | limetka | 1 | ks | Dresing
+[postup]
+### Zdravá miska
+[Zdravá miska] Očistené kuracie prsia nakrájame na kocky, ochutíme nasekaných tymianom, ostrou paprikou, korením, soľou, pokvapkáme olivovým olejom a premiešame. Opečieme v panvici s rastlinným olejom do chrumkava. Hotové mäso prikryjeme pokrievkou a necháme odpočinúť.
+### Dresing
+[Dresing] Dresing pripravíme dôkladným zmiešaním majonézy (alebo bieleho jogurtu), horčice, sladkej papriky a limetkovej šťavy. Dochutíme soľou a korením. V prípade potreby môžeme zriediť trochou vody.
+TIP: Pre zdravšiu zálievku použite jogurt namiesto majonézy.
+### Servírovanie
+Bulgur s quinoou rozdelíme do 4 väčších misiek alebo hlbokých tanierov. Postupne pridáme čerstvú rukolu, opečené kuracie mäso (výpekom prelejeme zmes bulguru a quinoy), uhorku nakrájanú na hranolčeky, koriander, mrkvu na rezance, mango na plátky, reďkovky na štvrtiny, avokádo na kúsky, ľanové a slnečnicové semienka a na kolieska nasekanú lahôdkovú cibuľku. Dresing podávame v samostatnej miske.
+TIP: Zdravá miska sa výborne hodí ako rýchly obed do krabičky, napríklad do práce.
+
+=== cicerove_placky_s_quinoou_zeleninou_bylinkam
+nazov: Cícerové placky s quinoou, zeleninou a bylinkami
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/cicerove-placky-s-quinoou-zeleninou-bylinkami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Cícerové placky
+600 g vareného cícera | varený cícer | cicer_vareny | 600 | g | Cícerové placky
+kôra z 2 bio citrónov | citrón | citron | 2 | ks | Cícerové placky
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks | Cícerové placky
+2 lyžice sekanej štipľavej papriky | štipľavá paprička | chilli_paprika | 2 | lyzica | Cícerové placky
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks | Cícerové placky
+2 hrste čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | hrst | Cícerové placky
+2 hrste čerstvé bazalky | bazalka | bazalka | 2 | hrst | Cícerové placky
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Cícerové placky
+morská soľ v mlynčeku | soľ | sol | 0 |  | Cícerové placky
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Cícerové placky
+olivový olej | olivový olej | olivovy_olej | 0 |  | Cícerové placky
+## Cmarový dresing
+250 ml zakysaného cmaru | cmar (podmaslie) | cmar | 250 | ml | Cmarový dresing
+šťava z ½ citróna | citrón | citron | 0 |  | Cmarový dresing
+1 lyžica nasekanej čerstvej mäty | mäta čerstvá | mata | 1 | lyzica | Cmarový dresing
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Cmarový dresing
+## Servírovanie
+400 g varenej bielej bio quinoy | quinoa | quinoa | 400 | g | Servírovanie
+4 šalátové srdiečka | listový šalát | salat_ladovy | 4 | ks | Servírovanie
+200 g červenej kapusty | červená kapusta | kapusta_cervena | 200 | g | Servírovanie
+4 hrste poľného šalátu | poľníček | polnicek | 4 | hrst | Servírovanie
+150 g mrkvy | mrkva | mrkva | 150 | g | Servírovanie
+1 uhorka | šalátová uhorka | uhorka | 1 | ks | Servírovanie
+8 paradajok | paradajky | paradajky | 8 | ks | Servírovanie
+1 hrsť bazalky | bazalka | bazalka | 1 | hrst | Servírovanie
+[postup]
+Precedený a opláchnutý cícer, nastrúhanú citrónovú kôru, nasekaný cesnak, štipľavú papriku, cibuľu a petržlenovú vňať rozmixujeme. Pripravenú hmotu zmiešame so žĺtkom, soľou, korením a olivovým olejom. Vypracujeme najprv guľôčky a potom placky, ktoré uložíme na plech vystlaný papierom na pečenie a pečieme v rúre vyhriatej na 220 °C približne 25 minút.
+### Cmarový dresing
+[Cmarový dresing] Všetky suroviny na dresing zmiešame a prelejeme do servírovacej misky.
+### Servírovanie
+[Servírovanie] Quinou uvaríme podľa návodu na obale a necháme zľahka vychladnúť.
+[Servírovanie] Na tanier naservírujeme uvarenú quinou, šalátové srdiečko prekrojené na štvrtiny, nastrúhanú červenú kapustu, poľný šalát, mrkvové rezance, uhorkové hranolčeky a nakrájané paradajky. Doplníme čerstvou bazalkou a ešte teplými upečenými cícerovými plackami. Podávame s dresingom.
+
+=== sparglove_rizoto
+nazov: Špargľové rizoto
+pod: rizota
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=25 min
+zdroj: https://kuchynalidla.sk/recepty/sparglove-rizoto | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+460 g zelenej špargle | špargľa | sparga | 460 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+6 guľôčok celého čierneho korenia | celé čierne korenie | korenie_cele | 6 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+20 g masla | maslo | maslo | 20 | g
+3 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 3 | ks
+1 citrón | citrón | citron | 1 | ks
+250 g ryže arborie | ryža | ryza | 250 | g
+150 ml bieleho suchého vína | biele suché víno | vino_biele | 150 | ml
+parmezán Parmigiano Reggiano | parmezán | parmezan | 0 | 
+[postup]
+Umytú špargľu prerežeme na tri časti – dolné tretiny s hrubšou kôrou, jemnejšie vrchné hlavičky a stredové časti.
+Dolné tretiny pozdĺžne prekrojíme na polovice a vložíme do 800 ml vriacej vody. Pridáme štipku soli, celé čierne korenie a varíme 12 minút. Potom vývar precedíme a na miernom ohni necháme zohrievať.
+V hrnci na lyžici oleja zľahka opekáme hlavičky špargle 1 – 2 minúty. Potom ich vyberieme a odložíme na záverečné zdobenie. Do hrnca dáme dve lyžice oleja, 10 g masla a necháme roztopiť. Pridáme na drobno nakrájané cibuľky a za stáleho miešania opekáme 3 – 4 minúty.
+Základ ochutíme citrónovou kôrou a prisypeme ryžu. V miešaní pokračujeme ešte dve minúty, kým sa ryža ohreje a čiastočne opečie.
+Podlejeme vínom a miešame, kým sa alkohol odparí a ryža absorbuje všetku tekutinu.
+Stredové časti špargle pokrájame na malé kúsky a pridáme do hrnca. Postupne prilievame horúci špargľový vývar, až keď ryža vsiakne predošlú dávku. Opakujeme ďalších 18 – 20 minút na miernom plameni za neustáleho miešania.
+Odstavíme od tepelného zdroja, prilejeme šťavu z polovice citróna, dochutíme soľou a pridáme 10 g masla. Premiešame a pred servírovaním necháme chvíľu postáť.
+### Servírovanie
+Špargľové rizoto dozdobíme opečenými hlavičkami špargle, posypeme strúhaným parmezánom a doplníme mesiačikom citróna.
+TIP: Použitím špargľového vývaru v kombinácii s citrónovou kôrou a šťavou si rizoto zachová veľmi jemnú chuť špargle, ktorú tak neprekryje iný typ vývaru. Pre krémovejšiu konzistenciu hneď po dovarení primiešajte parmezán aj priamo do rizota.
+
+=== rizoto_s_mletym_masom_struhanym_syrom_kyslou
+nazov: Rizoto s mletým mäsom, strúhaným syrom a kyslou uhorkou
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/rizoto-s-mletym-masom-struhanym-syrom-kyslou-uhorkou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+2 lyžice rastlinného oleje | olej | olej | 2 | lyzica
+400 g mletého mäsa | mleté mäso | mlete | 400 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+2 cibule | cibuľa | cibula | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+65 g mrkvy | mrkva | mrkva | 65 | g
+70 g zeleru | zeler | zeler | 70 | g
+65 g petržlenu | petržlen | petrzlen | 65 | g
+200 g krájaných paradajok v konzerve | krájané paradajky v konzerve | paradajky_kraj | 200 | g
+1 lyžica sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzica
+1 lyžica štipľavej papriky | štipľavá paprička | chilli_paprika | 1 | lyzica
+1 l hydinového vývaru | hydinový vývar | vyvar | 1000 | ml
+400 g predvarenej ryže | ryža | ryza | 400 | g
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g
+100 g eidamu | eidam | eidam | 100 | g
+2 lyžice nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+zavárané korenené uhorky Cornichons | kyslé uhorky | uhorky_kysle | 0 | 
+[postup]
+V širokom hrnci s rozpáleným olejom restujeme mäso. Ochutíme soľou, korením a bobkovými listami. K opečenému mäsu pridáme nakrájané cibule, nadrobno nasekaný cesnak a po chvíľke i kocky koreňovej zeleniny (mrkvu, zeler, petržlen). Krátko restujeme.
+Ochutíme paradajkami z konzervy, mletou sladkou i štipľavou paprikou a po krátkom opečení zalejeme vývarom.
+Do tekutého základu nasypeme hrášok, ryžu a pomaly varíme pod pokrievkou do zmäknutia ryže a vyparenia/vsiaknutia väčšiny tekutiny. Následne necháme 30 minút na teplom mieste odpočinúť.
+### Servírovanie
+Rizoto servírujeme v hlbokom tanieri posypané strúhaným syrom a petržlenovou vňaťou. Podávame s kyslými uhorkami.
+
+=== rizoto_s_hubami_flambovanymi_kuracimi_pecien
+nazov: Rizoto s hubami a flambovanými kuracími pečienkami
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/rizoto-s-hubami-flambovanymi-kuracimi-pecienkami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+2 lyžice masla | maslo | maslo | 2 | lyzica
+5 lyžíc extra panenského olivového oleja | olivový olej | olivovy_olej | 5 | lyzica
+1 väčšia cibuľa | cibuľa | cibula | 1 | ks
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+1 hrsť čerstvého rozmarínu | rozmarín | rozmarin | 1 | hrst
+200 g ryže Arborio | ryža | ryza | 200 | g
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+600 ml kuracieho vývaru | kurací vývar | vyvar | 600 | ml
+200 g kuracích pečienok | kuracie pečienky | kuracia_pecen | 200 | g
+40 ml brandy | brandy | brandy | 40 | ml
+2 lyžice krémového balzamika | balzamikový ocot | balsamico | 2 | lyzica
+30 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 30 | g
+2 lyžice čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+[postup]
+Do hrnca vložíme 1 lyžicu masla a 2 lyžice oleja. Dosklovita orestujeme nakrájanú ½ cibule a prisypeme štvrtinky nakrájaných šampiňónov. Ochutíme soľou, korením a vetvičkami rozmarínu. Krátko orestujeme a pridáme suchú ryžu. Zalejeme bielym vínom, krátko povaríme a podlejeme vývarom.
+Na miernom ohni varíme, kým bude ryža uvarená „al dente“ a podľa potreby počas varenia podlievame vývarom.  V panvici s 2 lyžicami rozohriateho olivového oleja orestujeme pásiky z ½ cibule a vetvičku rozmarínu. Pridáme očistené pečienky, osolíme, okoreníme a opečieme z oboch strán. Následne prilejeme brandy, zapálime a oflambujeme.
+Keď plameň dohorí, ochutíme balzamikom, časťou nasekanej petržlenovej vňate, stiahneme z ohňa a necháme krátko dôjsť.
+Do hotového rizota pridáme 1 lyžicu masla, strúhaný parmezán (alebo hobliny) a zvyšnú časť nasekanej petržlenovej vňate. Premiešame, kým sa maslo so syrom rozpustí, vypneme plameň a necháme približne 2 minúty odpočinúť.
+### Servírovanie
+Porciu rizota servírujeme v hlbokom tanieri, pridáme flambované kuracie pečienky, pokvapkáme olejom, posypeme zvyšným syrom a ozdobíme lístkami bazalky.
+
+=== masove_rizoto_so_sparglou_cherry_paradajkami
+nazov: Mäsové rizoto so špargľou, cherry paradajkami a s parmezánom
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/masove-rizoto-so-sparglou-cherry-paradajkami-s-parmezanom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+200 g bielej špargle | špargľa | sparga | 200 | g
+200 g zelenej špargle | špargľa | sparga | 200 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+300 g mletého mäsa mix | mleté mäso | mlete | 300 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+200 g Arborio ryže | ryža | ryza | 200 | g
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+150 g cherry paradajok | paradajky | paradajky | 150 | g
+zeleninový vývar | vývar | vyvar | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+50 g parmezánu | parmezán | parmezan | 50 | g
+50 g masla | maslo | maslo | 50 | g
+šťava z ½ citróna | citrón | citron | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Bielu a zelenú špargľu ošúpeme, konce odkrojíme a nakrájame na menšie kúsky. Biele časti lahôdkovej cibuľky nasekáme nadrobno. Na rozpálenom oleji orestujeme cibuľku, prihodíme mäso, premiešame, ochutíme soľou a korením a restujeme. Prisypeme ryžu, opäť premiešame a podlejeme bielym suchým vínom. Krátko varíme, kým sa z vína odparí alkohol a následne pridáme nakrájané cherry paradajky a prilejeme vývar. Po 10 minútach opäť podľa potreby prilejeme vývar, prihodíme tymian, špargľu a podľa chuti osolíme a okoreníme. Prisypeme nastrúhaný parmezán, prihodíme maslo, šťavu z citróna a necháme pod pokrievkou postáť. Na záver posypeme petržlenovou vňaťou.
+### Servírovanie
+Rizoto servírujeme v hlbokom tanieri, posypeme nastrúhaným parmezánom a pokvapkáme olivovým olejom.
+
+=== restovana_jazminova_ryza_s_tuniakom
+nazov: Restovaná jazmínová ryža s tuniakom
+pod: ryzove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/restovana-jazminova-ryza-s-tuniakom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+800 g jazmínovej ryže | ryža | ryza | 800 | g
+2 vajcia | vajcia | vajce | 2 | ks
+soľ | soľ | sol | 0 | 
+rastlinný olej | olej | olej | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+100 g mrkvy | mrkva | mrkva | 100 | g
+100 g trojfarebnej papriky | červená paprika | paprika_cervena | 100 | g
+2 chilli papričky | štipľavá paprička | chilli_paprika | 2 | ks
+1 cibuľu | cibuľa | cibula | 1 | ks
+2 lyžice rybacej omáčky | rybia omáčka | rybia_omacka | 2 | lyzica
+50 ml sójovej omáčky | sójová omáčka | sojova_omacka | 50 | ml
+1 lahôdkovú cibuľku | lahôdková cibuľka | cibulka_jarna | 1 | ks
+400 g steaku z tuniaka | tuniak | tuniak | 400 | g
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+## Ešte budeme
+lúpané sezamové semienka | sezam | sezam | 0 |  | Ešte budeme
+[postup]
+V hrnci uvaríme jazmínovú ryžu podľa návodu na obale. V miske vyšľaháme vajcia, osolíme a vylejeme do rozohriatej wok panvice s olejom. Restujeme, kým nedosiahnu konzistenciu medzi praženicou a omeletou. Hotové vajcia preložíme do misy. Do panvice pridáme olej, nadrobno nakrájaný cesnak, na tenké pásiky nakrájanú mrkvu a papriku, chilli papričky a cibuľu. Všetko spolu orestujeme, podlejeme rybacou a sójovou omáčkou a dôkladne premiešame. Do panvice pridáme jazmínovú ryžu uvarenú podľa návodu na obale, restované vajcia a nakrájanú lahôdkovú cibuľku. Tuniakový steak pokvapkáme olejom, osolíme, okoreníme a obalíme v sezamových semienkach. Grilujeme na rozpálenom grile zo všetkých strán.
+### Servírovanie
+Tuniaka nakrájaného na plátky podávame s restovanou ryžou a posypeme lahôdkovou cibuľkou.

@@ -1,0 +1,404 @@
+=== holubky__plnene_kapustne_listy
+nazov: Holúbky - plnené kapustné listy
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/holubky---plnene-kapustne-listy | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+700 g mletého mäsa mix | mleté mäso | mlete | 700 | g
+8 listov z bielej kapusty | kapusta | kapusta_biela | 8 | ks
+2 vajcia | vajcia | vajce | 2 | ks
+sladká mletá paprika | červená paprika | paprika_cervena | 0 | 
+sušený majorán | majorán | majoran | 0 | 
+2 lyžičky dijonskej horčice | horčica | horcica | 2 | lyzicka
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 menšie cibule | cibuľa | cibula | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+½ francúzskej bagety | bageta | bageta | 0.5 | ks
+rastlinný olej | olej | olej | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+400 g krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+200 ml bravčového vývaru | vývar | vyvar | 200 | ml
+600 g zemiakov | zemiaky | zemiaky | 600 | g
+50 g masla | maslo | maslo | 50 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Z hlávky kapusty vyrežeme hlúb. Celú ju vložíme do hrnca s vriacou vodou a krátko oblanšírujeme. Potom kapustu vyberieme, vložíme ju do studenej vody a odstránime uvoľnené vonkajšie listy. Takto sa nám podarí uvoľniť 1 -2 listy. Potom kapustu opäť ponoríme do vriacej vody a postup opakujeme, kým nezískame potrebný počet listov. Listy osušíme na utierke.
+Mleté mäso zmiešame s vajíčkami, mletou paprikou, majoránom, dijonskou horčicou, 2 prelisovanými strúčikmi cesnaku a 1 cibuľou nakrájanou najemno. Osolíme, pridáme vo vode namočenú a vyžmýkanú bagetu a dôkladne premiešame.
+Druhú cibuľu a 2 strúčiky cesnaku nakrájame na menšie kúsky a orestujeme ich na panvici s rozohriatym olejom. Osolíme, okoreníme, pridáme k nim lyžičku mletej papriky a paradajky z konzervy. Podľa potreby podlejeme vývarom a varíme približne 15 minút.
+Na každý kapustný list pridáme porciu mäsa, zabalíme a poukladáme vedľa seba do zapekacej misy. Prelejeme pripravenou omáčkou. Pečieme v rúre pri 160 °C asi 45 minút najskôr prikryté a potom dopekáme bez pokrievky.
+Umyté a očistené zemiaky nakrájame na väčšie kúsky, vložíme do osolenej vriacej vody a varíme asi 20 minút domäkka. Na panvici rozpustíme kúsok masla, pridáme scedené zemiaky a nasekanú petržlenovú vňať.
+
+=== fasirky_s_batatmi_koriandrom_a_pikantnou_oma
+nazov: Fašírky s batatmi, koriandrom a pikantnou omáčkou
+pod: zeleninove_jedla
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/fasirky-s-batatmi--koriandrom-a-pikantnou-omackou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+500 g špicatej červenej papriky | červená paprika | paprika_cervena | 500 | g
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+7 strúčikov cesnaku | cesnak | cesnak | 7 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+1 lyžica trstinového cukru | cukor | cukor | 1 | lyzica
+2 lyžice červeného vínneho octu | červené víno | vino_cervene | 2 | lyzica
+1 hrsť čerstvého koriandru | koriander | koriander | 1 | hrst
+800 g mletého mäsa mix | mleté mäso | mlete | 800 | g
+1 lyžička mletej štipľavej papriky | mletá štipľavá paprika | paprika_stiplava | 1 | lyzicka
+čerstvý tymian | tymian | tymian | 0 | 
+3 bataty | batat | batat | 3 | ks
+200 g cherry paradajok | paradajky | paradajky | 200 | g
+1 citrón | citrón | citron | 1 | ks
+125 g šalátu mix | listový šalát | salat_ladovy | 125 | g
+[postup]
+Papriky a štipľavú papričku umyjeme, očistíme a nakrájame na menšie kúsky. Na rozohriatom oleji opečieme nadrobno nasekanú cibuľu a 4 strúčiky cesnaku. Ochutíme soľou, korením a vetvičkou rozmarínu. Keď je základ opečený dozlatista, pridáme nakrájanú papriku. Opäť osolíme, okoreníme a opekáme, kým paprika trochu zmäkne. Vyberieme rozmarín a pridáme trstinový cukor. Počkáme, kým začne karamelizovať. Prilejeme vínny ocot a chvíľu spolu podusíme. Podlejeme trochou vody, prikryjeme a za občasného miešania varíme domäkka. Podľa potreby podlievame vodou. Udusenú papriku rozmixujeme na hladkú omáčku. Na záver primiešame nadrobno nasekaný koriander.
+### Fašírky
+Mleté mäso zmiešame s 3 nadrobno nasekanými strúčikmi cesnaku, soľou, korením, mletou štipľavou paprikou, nasekaným tymianom a trochou olivového oleja. Zo zmesi tvarujeme tenšie fašírky a opekáme z oboch strán do zlatohneda.
+### Bataty
+Očistené bataty nakrájame na malé kocky a opekáme na olivovom oleji, kým nebudú zlatohnedé a nezmäknú. Osolíme, okoreníme a posypeme lístkami tymianu. Chvíľu pred dokončením pridáme cherry paradajky nakrájané na 1/2 alebo na 1/4 a pokvapkáme citrónovou šťavou
+### Servírovanie
+Fašírky podávame s opekanými batatmi, omáčkou a malým listovým šalátom. Môžeme dozdobiť lístkami koriandra.
+
+=== plnena_paprika_s_balkanskym_syrom_a_olivami
+nazov: Plnená paprika s balkánskym syrom a olivami
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/plnena-paprika-s-balkanskym-syrom-a-olivami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 cibuľa | cibuľa | cibula | 1 | ks
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+čerstvý tymian | tymian | tymian | 0 | 
+150 ml bieleho suchého vína | biele suché víno | vino_biele | 150 | ml
+2 konzervy krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 2 | ks
+500 g mletého mäsa mix | mleté mäso | mlete | 500 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+2 hrste olív bez kôstok (zelené a čierne) | olivy | olivy | 2 | hrst
+100 g balkánskeho syra | balkánsky syr | balkansky_syr | 100 | g
+4 červené špicaté papriky | červená paprika | paprika_cervena | 4 | ks
+cmarový chlieb | chlieb | chlieb | 0 | 
+[postup]
+Cibuľu, 3 strúčiky cesnaku a 1 štipľavú papričku, z ktorej sme odstránili semienka, nakrájame nadrobno a dozlatista orestujeme na rozohriatom oleji. Osolíme, okoreníme a pridáme nasekaný tymian. Prilejeme víno a paradajky z konzervy. Varíme na miernom ohni približne 20 minút.
+TIP: Ak sa nám zdá omáčka hustá, prilejeme vodu.
+### Náplň
+Vo väčšej miske dôkladne premiešame mleté mäso s nadrobno nakrájanou bielou časťou lahôdkovej cibuľky, 3 strúčikmi cesnaku a štipľavou papričkou, z ktorej sme odstránili semienka. Pridáme natrhané olivy, nasekaný tymian a nalámaný syr. Dochutíme soľou a korením.
+### Plnená paprika
+Papriky umyje a vcelku z nich opatrne odstránime semienka. Naplníme ich mäsom. Do zapekacej misy nalejeme paradajkovú omáčku a na ňu uložíme plnené papriky. Pokvapkáme olivovým olejom a pri 200 °C pečieme približne 30 minút.
+TIP: Papriky môžeme pripraviť aj vonku na grile.
+### Bruschetty
+Chlieb nakrájame na krajce, ktoré po oboch stranách opečieme na rozpálenej panvici s olivovým olejom. Potrieme strúčikom cesnaku.
+### Servírovanie
+Pečenú papriku podávame s omáčkou a bruschetami, posypanú zelenou časťou lahôdkovej cibuľky.
+
+=== bagetky_s_kozim_syrom
+nazov: Bagetky s kozím syrom
+pod: syr_vajcia
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/bagetky-s-kozim-syrom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 hrsť orechov mix | vlašské orechy | orechy | 1 | hrst
+1 červené jablko | jablká | jablko | 1 | ks
+1 citrón | citrón | citron | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+100 g čerstvého kozieho syra | kozí syr | kozi_syr | 100 | g
+2 francúzske bagety | bageta | bageta | 2 | ks
+maslo na potrenie | maslo | maslo | 0 | 
+šalát poľníček na ozdobu | listový šalát | salat_ladovy | 0 | 
+[postup]
+Orechy opečieme na rozohriatej panvici bez použitia tuku. Potom ich preložíme do mažiara a rozdrvíme na menšie kúsky. Z umytého a osušeného jablka odstránime jadrovník (pomocou vykrajovačky guľôčok) a nakrájame na menšie kúsky. Kúsky jablka pokvapkáme citrónovou šťavou a olivovým olejom. Kozí syr preložíme do misky a trochu ho rozmiešame.
+TIP: Jablká môžeme nahradiť hruškami.
+Bagety rozrežeme po dĺžke na polovice. Reznú stranu potrieme zľahka maslom a potom kozím syrom. Dozdobíme kúskami jabĺk a posypeme rozdrvenými orechmi. Takto pripravené bagetky poukladáme vedľa seba na plech vystlaný papierom na pečenie a pečieme v rúre vyhriatej na 250 °C približne 3 minúty.
+### SERVÍROVANIE
+Mierne vychladnuté bagety dozdobíme lístkami čerstvého poľníčka a podávame.
+
+=== baklazanova_veza
+nazov: Baklažánová veža
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/baklazanova-veza | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 baklažán | baklažán | baklazan | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+hladká múka na obalenie | hladká múka | muka | 0 | 
+2 vajíčka | vajcia | vajce | 2 | ks
+slnečnicový olej | olej | olej | 0 | 
+2 väčšie zrelé paradajky | paradajky | paradajky | 2 | ks
+50 g syra grana padano | grana padano | parmezan | 50 | g
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1 hrsť listového šalátu mix | listový šalát | salat_ladovy | 1 | hrst
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 citrón | citrón | citron | 1 | ks
+[postup]
+Umytý a osušený baklažán nakrájame na kolieska. Osolíme ich a necháme 10 minúť „vypotiť“, aby sme ich zbavili horkosti. Potom ich opláchneme pod studenou tečúcou vodou a dôkladne osušíme. Kolieska osušeného baklažánu obalíme najskôr v múke a potom v rozšľahanom vajíčku.
+Opečieme ich na rozpálenej panvici so slnečnicovým olejom po oboch stranách do zlatohneda.
+Opečené kolieska preložíme na tanier s kuchynskými utierkami, aby sme ich zbavili prebytočného tuku.
+Paradajky nakrájame na tenšie kolieska, syr nastrúhame a bazalkové lístky natrháme na menšie kúsky.
+TIP: Na prípravu môžeme použiť aj cherry paradajky.
+Do zapekacej misy postupne vrstvíme kolieska baklažánu, kolieska paradajky, ktoré zľahka osolíme a okoreníme, natrhané lístky bazalky a nastrúhaný syr. Postup ešte raz zopakujeme, kým neminieme všetky suroviny. Vzniknuté „veže“ pokvapkáme olivovým olejom a pečieme vo vyhriatej rúre pri 220 °C približne 10 – 15 minút.
+Medzitým pripravíme z umytých a osušených šalátových listov šalát – ochutíme ho soľou, korením, citrónovou šťavou a pár kvapkami olivového oleja.
+### SERVÍROVANIE
+Baklažánové veže servírujeme spolu so šalátom.
+
+=== zapekane_zemiaky_s_kyslou_kapustou
+nazov: Zapekané zemiaky s kyslou kapustou
+pod: zeleninove_jedla
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/zapekane-zemiaky-s-kyslou-kapustou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 kg mletého bravčového mäsa z pliecka | mleté mäso | mlete | 1000 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+100 g údenej slaniny vcelku | slanina | slanina | 100 | g
+2 cibule | cibuľa | cibula | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 lyžička mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+1 lyžička celej rasce | rasca | rasca | 1 | lyzicka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+1,5 kg zemiakov | zemiaky | zemiaky | 1500 | g
+700 g kyslej kapusty | kyslá kapusta | kapusta | 700 | g
+400 g kyslej smotany (18%) | kyslá smotana | kysla_smotana | 400 | g
+čerstvá pažítka | pažítka | pazitka | 0 | 
+[postup]
+Na panvici s trochou olivového oleja restujeme slaninu nakrájanú na kocky. Po chvíli pridáme nadrobno nasekané cibule a cesnak. Dozlatista opečený základ stiahneme z ohňa a ochutíme sladkou mletou paprikou a rascou. Mleté mäso osolíme, okoreníme a zmiešame s mierne vychladeným základom. Očistené a umyté zemiaky nakrájané na tenké plátky osolíme a okoreníme. ½ rozložíme na dno zapekacej misy. Na zemiaky rovnomerne rozprestrieme mäsovú zmes. Pridáme vrstvu scedenej kyslej kapusty a na záver vrstvu zvyšných zemiakov. Povrch pokvapkáme olivovým olejom, posypeme rascou a ochutíme soľou a čiernym korením. Zakryjeme alobalom a pečieme pri 200 °C približne 1,5 hodiny. V polovici pečenia alobal odstránime.
+### Servírovanie
+Servírujeme s kyslou smotanou a posýpané nasekanou pažítkou.
+
+=== fazulovy_gulas_cassoulet
+nazov: Fazuľový guláš cassoulet
+pod: strukoviny
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/fazulovy-gulas-cassoulet | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+1 kg bravčového pliecka bez kosti vcelku | bravčové pliecko | pliecko | 1000 | g
+1 lyžica bravčovej masti | bravčová masť | mast | 1 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+nové korenie | nové korenie | nove_korenie | 0 | 
+3 mrkvy s vňaťou | mrkva | mrkva | 3 | ks
+3 stopky stopkového zeleru | stonkový zeler | zeler_stopkovy | 3 | ks
+200 g Bratislavskej klobásy | klobása | klobasa | 200 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+200 ml bieleho suchého vína | biele suché víno | vino_biele | 200 | ml
+500 g paradajkového pretlaku | paradajkový pretlak | pretlak | 500 | g
+horúci vývar alebo voda (podľa potreby) | vývar | vyvar | 0 | 
+250 g bielej suchej fazule (vopred uvarenej dopolomäkka) | biela fazuľa | fazula_biela | 250 | g
+3 – 4 sedliacke žemle | žemle | zemla | 3 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+V hrnci na rozpustenej bravčovej masti restujeme cibuľu nasekanú nadrobno. Ochutíme bobkovými listami a novým korením.
+K základu postupne pridávame – umyté a očistené mrkvy a zeler nakrájané na menšie kúsky, klobásu nakrájanú na menšie kúsky a cesnak nasekaný nadrobno. Mäso nakrájame na kocky a restujeme spolu so základom. Ochutíme soľou, čiernym korením a najemno nasekaným rozmarínom. Keď sa mäso zatiahne, podlejeme vínom a chvíľu varíme, aby sa z neho odparil alkohol. Potom pridáme paradajkový pretlak a premiešame. Podľa potreby prilejeme horúcu vodu. Pridáme vopred uvarenú fazuľu. Guláš varíme pod pokrievkou, pokým mäso nezmäkne. Tesne pred servírovaním sedliacke žemle prekrojíme na polovice a opečieme na rozohriatej panvici na troche olivového oleja z oboch strán dochrumkava.
+### Servírovanie
+Fazuľový guláš cassoulet podávame v hlbokom tanieri posypaný nasekanou petržlenovou vňaťou a opečenou sedliackou žemľou.
+
+=== grilovany_syr_halloumi_s_batatmi_a_figami
+nazov: Grilovaný syr halloumi s batatmi a figami
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/grilovany-syr-halloumi-s-batatmi-a-figami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 veľké bataty | batat | batat | 2 | ks
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+4 figy | figy | ovocie | 4 | ks
+šťava z 1 citróna | citrón | citron | 1 | ks
+200 g ríbezlí | ríbezlí | ovocie | 200 | g
+2 hrste farebného šalátu (Lollo Rosso, Lollo Biondo) | listový šalát | salat_ladovy | 2 | hrst
+4 plátky syra halloumi | halloumi | halloumi | 4 | ks
+čerstvá bazalka | bazalka | bazalka | 0 | 
+[postup]
+Očistené bataty nakrájame na plátky, ochutíme soľou, čiernym korením a olivovým olejom. Grilujeme na rozpálenom grile z obidvoch strán dozlatista. Medzitým umyté fígy zbavíme  stopiek, prekrojíme  na polovice a pridáme na gril. Ugrilované bataty preložíme do misky a ochutíme citrónovou šťavou a olivovým olejom. Pridáme očistené ríbezle, ugrilované figy a šalát nakrájaný na menšie kúsky. Zľahka premiešame.
+Tenké plátky syra halloumi osolíme, okoreníme a pokvapkáme olivovým olejom. Sprudka grilujeme na rozohriatom grile z obidvoch strán.
+### Servírovanie
+Na tanier naservírujeme šalát s batatmi a figami. Naň položíme plátok syra, ozdobíme lístkami bazalky a pokvapkáme olivovým olejom.
+
+=== spenatove_cannelloni_s_paradajkovou_omackou
+nazov: Špenátové cannelloni s paradajkovou omáčkou
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/spenatove-cannelloni-s-paradajkovou-omackou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Cannelloni
+200 g hrubej múky + na pomúčenie | hrubá múka | muka_hruba | 200 | g | Cannelloni
+olivový olej | olivový olej | olivovy_olej | 0 |  | Cannelloni
+2 vajcia | vajcia | vajce | 2 | ks | Cannelloni
+1 cibuľa | cibuľa | cibula | 1 | ks | Cannelloni
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Cannelloni
+soľ | soľ | sol | 0 |  | Cannelloni
+mleté čierne korenie | mleté čierne korenie | korenie | 0 |  | Cannelloni
+400 g mrazeného listového špenátu | mladý špenát | spenat | 400 | g | Cannelloni
+50 g solených kešu orechov | kešu orechy | kesu | 50 | g | Cannelloni
+100 g balkánskeho syra | balkánsky syr | balkansky_syr | 100 | g | Cannelloni
+## Paradajková omáčka
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Paradajková omáčka
+400 g krájaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 400 | g | Paradajková omáčka
+1 lyžica čerstvo nasekanej bazalky | sušená bazalka | bazalka_susena | 1 | lyzica | Paradajková omáčka
+## Servírovanie
+syr Grana Padano na ozdobu | grana padano | parmezan | 0 |  | Servírovanie
+lístky čerstvej bazalky | bazalka | bazalka | 0 |  | Servírovanie
+[postup]
+Hrubú múku dôkladne zmiešame s 1 lyžicou olivového oleja a vajcami. Preložíme na pracovnú plochu a vypracujeme hladké cesto. Zabalíme do potravinovej fólie a dáme do chladničky asi na 30 minút odpočinúť. Medzitým si v panvici s rozpáleným olejom speníme nadrobno nasekanú cibuľu a cesnak nakrájaný na plátky. Ochutíme soľou a čiernym korením. Pridáme rozmrazený alebo čerstvý listový špenát, nasekané kešu orechy a krátko orestujeme. Nakoniec pridáme kúsky nalámaného balkánskeho syra, zohrejeme a necháme na papierovej utierke odkvapkať. Odpočinuté cesto  vyvaľkáme valčekom alebo strojom na cestoviny. Cannelloni naplníme špenátovou zmesou a dobre utiahneme. Cestoviny varíme 10 – 12 minút v pare.
+### Paradajková omáčka
+[Paradajková omáčka] Strúčiky cesnaku nakrájame na plátky, speníme v rozpálenej panvici s olivovým olejom. Pridáme nakrájané paradajky, osolíme, okoreníme a necháme asi 5 minút prevariť. Tesne pred dokončením pridáme najemno nasekanú bazalku.
+### Servírovanie
+[Servírovanie] Cestoviny podávame s čerstvou paradajkovou omáčkou, pokvapkané olivovým olejom a ozdobené plátkami syra a lístkami čerstvej bazalky.
+
+=== mrkvove_hniezda
+nazov: Mrkvové hniezda
+pod: zeleninove_jedla
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/mrkvove-hniezda | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+300 g mrkvy | mrkva | mrkva | 300 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+1 lyžička dijonskej horčice | horčica | horcica | 1 | lyzicka
+1 lyžička octu | ocot | ocot | 1 | lyzicka
+olivový olej | olivový olej | olivovy_olej | 0 | 
+60 g parmezánu | parmezán | parmezan | 60 | g
+6 vajíčok | vajcia | vajce | 6 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+[postup]
+Očistenú mrkvu rovnomerne postrúhame na tenké rezance, zmiešame s posekanou petržlenovou vňaťou, štipkou soli a korenia. V druhej miske vymiešame dijonskú horčicu s octom a za stáleho miešania pomaly prilejeme 3 lyžice oleja. Zálievku pridáme k pripravenej mrkve, premiešame a nakoniec zapracujeme aj nastrúhaný syr. Misky na zapekanie dôkladne vymastíme olivovým olejom a do každej vložíme aspoň dve lyžice pripravenej zmesi. Potom zo zmesi v miskách vytvarujeme hniezda a pomocou menšieho pohára zatlačíme v strede smerom nadol, prípadne doplníme okraje zmesou. Po upečení tak získame mrkvové nádobky s vyšším okrajom. Pečieme v rúre vyhriatej na 180 °C približne 25 minút. Potom do každej misky vlejeme jedno vajíčko a ešte pečieme 10 – 11 minút, podľa toho akú hustotu žĺtka si prajeme.
+### Servírovanie
+Podávame s nasekanou čerstvou cibuľkou, pažítkou, prípadne na šalátových listoch alebo s opečeným chlebom. Mrkvové hniezda najlepšie chutia hneď po upečení. Pred vyberaním z misiek ich necháme ešte 2 - 3 minúty postáť.
+
+=== grilovana_polenta
+nazov: Grilovaná polenta
+pod: zeleninove_jedla
+vytazok: 12 porcií | porcie: 12 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/grilovana-polenta | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+500 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 500 | ml
+1 lyžička soli | soľ | sol | 1 | lyzicka
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+170 g polenty | polenta | polenta | 170 | g
+35 g sušených paradajok v oleji | sušené paradajky | susene_paradajky | 35 | g
+čerstvá bazalka | bazalka | bazalka | 0 | 
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+50 g parmezánu | parmezán | parmezan | 50 | g
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+[postup]
+Kokosové mlieko privedieme do varu, prisypeme soľ a štipku čierneho korenia. Do vriaceho mlieka zapracujeme polentu a na miernom plameni miešame 3 - 4 minúty. Akonáhle zmes začne hustnúť a odlepovať sa od dna hrnca, odstavíme. Pridáme posekané paradajky, bazalku, petržlenovú vňať a nastrúhaný parmezán. Horúcu zmes rozotrieme do formy potretej olivovým olejom a necháme minimálne hodinu chladnúť (ideálne cez noc). Po vychladnutí polentu vyklopíme z formy a nakrájame na hrubšie hranolčeky alebo iný ľubovoľný tvar. Opatrne opekáme z každej strany asi 2 minúty na grilovacej panvici potretej olivovým olejom. Hranolčeky otáčame vždy až keď je spodná časť dostatočne prepečená a ľahšie sa s ňou manipuluje.
+### Servírovanie
+Podávame s jogurtovým či paradajkovým dipom, nakladanou zeleninou alebo olivami. Skvelo sa hodí aj ako príloha k iným jedlám, šalátom či polievkam.
+
+=== baklazanova_parmigiana_1
+nazov: Baklažánová parmigiana
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/baklazanova-parmigiana-1 | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+3 baklažány | baklažán | baklazan | 3 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+3 lyžice olivového oleja + na smaženie | olivový olej | olivovy_olej | 3 | lyzica
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+50 ml bieleho suchého vína | biele suché víno | vino_biele | 50 | ml
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+425 ml krájaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 425 | ml
+500 g pasírovaných paradajok | pasírované paradajky | pasirovane | 500 | g
+20 g masla | maslo | maslo | 20 | g
+hladká múka na obaľovanie | hladká múka | muka | 0 | 
+4 vajcia | vajcia | vajce | 4 | ks
+300 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 300 | g
+2 hrste čerstvej bazalky | bazalka | bazalka | 2 | hrst
+[postup]
+Baklažány nakrájame na 1 cm široké plátky, ktoré osolíme, preložíme na osolený tanier, necháme niekoľko minút vypotiť a osušíme. V rozohriatom hrnci s trochou oleja restujeme cesnak nasekaný na drobno. Akonáhle je zlatistý, pridáme na drobno nasekanú papričku, premiešame a podlejeme bielym vínom. Keď sa víno zredukuje na polovicu, osolíme, okoreníme, pridáme sekané a pasírované paradajky a dusíme na miernom ohni 5 - 10 minút do zhustnutia. Nakoniec vmiešame kúsok studeného masla, ktorý omáčku zjemní. Osušené plátky baklažánu obalíme v múke a rozšľahaných vajíčkach. Smažíme v panvici asi s 2 cm oleja do zlatista. Po usmažení plátky baklažánu osušíme na utierke a spoločne so strúhaným syrom a omáčkou postupne vrstvíme do pekáča podobne, ako lasagne. Suroviny vrstvíme v poradí – omáčka, baklažán, omáčka, syr, bazalka, baklažán, omáčka, syr, bazalka, baklažán, omáčka, syr, bazalka, baklažán, zvyšná omáčka a bazalka. Povrch ešte posypeme syrom. Následne pečieme v rúre vyhriatej na 170 °C asi 35 minút a podávame.
+
+=== plnene_papriky_a_paradajky
+nazov: Plnené papriky a paradajky
+pod: zeleninove_jedla
+vytazok: 10 porcií | porcie: 10 | scale: free
+stranka: cas=1 h 40 min
+zdroj: https://kuchynalidla.sk/recepty/plnene-papriky-a-paradajky | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+5 farebných paprík | paprika | paprika | 5 | ks
+5 paradajok | paradajky | paradajky | 5 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 lyžička mletej rasce | rasca | rasca | 1 | lyzicka
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+soľ | soľ | sol | 0 | 
+160 g bulguru | bulgur | bulgur | 160 | g
+250 g feta syru | feta | feta | 250 | g
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+2 zemiaky | zemiaky | zemiaky | 2 | ks
+1 lyžica sušeného oregana | oregano | oregano | 1 | lyzica
+[postup]
+Vrchy paprík a paradajok zrežeme nožom a odložíme na neskôr. Z paprík odstránime jadierka a „žilky“ (môžeme ich ponechať, ak obľubujeme pikantné). Pomocou lyžičky opatrne vyberieme z paradajok dužinu, ktorú rozmixujeme. Na panvici s olivovým olejom dozlatista opečieme najemno nakrájanú bielu cibuľu. Pridáme posekaný cesnak a miešame ďalšie 2 minúty. Prisypeme mletú rascu, mleté korenie, štipku soli a bulgur. Všetko premiešame, zalejeme 200 ml rozmixovanej dužiny z paradajok a 200 ml vody. Varíme pod pokrievkou asi 5 minút, kým bulgur vsiakne tekutiny a necháme celkom vychladnúť. V hlbšej mise zmiešame nastrúhaný syr feta, posekané cibuľky, petržlenovú vňať, sušené oregano, vychladnutú zmes z panvice a zvyšok rozmixovanej dužiny. Plnkou naplníme zeleninu maximálne po okraj (počas pečenia ešte naberie na objeme) a prikryjeme vrchmi. V zapekacej mise zmiešame nadrobno nakrájané zemiaky s olivovým olejom a štipkou soli. Pridáme pripravenú plnenú zeleninu a pečieme 40 minút pri teplote 180 °C. Potom teplotu znížime na 160 °C a pečieme ešte 30 minút pri režime s horúcim vzduchom. Ihneď po dopečení posypeme sušeným oreganom a pokvapkáme olivovým olejom. Pred servírovaním necháme aspoň 20 minút odpočívať.
+### Servírovanie
+Plnené papriky a paradajky môžeme podávať ešte teplé, ale výborne chutia aj za studena.
+
+=== zeleninova_galeta
+nazov: Zeleninová galeta
+pod: zeleninove_jedla
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=1 h 25 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninova-galeta | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+340 g hladkej múky | hladká múka | muka | 340 | g
+8 g soľ | soľ | sol | 8 | g
+10 g kryštálového cukru | cukor | cukor | 10 | g
+180 g masla | maslo | maslo | 180 | g
+9 lyžíc vody | voda | voda | 9 | lyzica
+3 lyžice vodky | voda | voda | 3 | lyzica
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks
+1 lyžička čerstvého tymianu | tymian | tymian | 1 | lyzicka
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+430 g (cca 3 ks) cukety | cuketa | cuketa | 430 | g
+220 g syra feta | feta | feta | 220 | g
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+4 lyžice strúhanky | strúhanka | struhanka | 4 | lyzica
+1 vajce | vajcia | vajce | 1 | ks
+1 lyžica sezamu | sezam | sezam | 1 | lyzica
+[postup]
+V mixéri zmiešame preosiatu múku, soľ a cukor. Pridáme studené maslo nakrájané na kocky a niekoľkokrát nárazovo a prerušovane rozmixujeme pri najvyšších otáčkach. Pridáme studenú vodu a ideálne v mrazničke vychladenú vodku. Opäť nárazovo rozmixujeme pri najvyšších otáčkach. Potom masu ručne vyformujeme do hrubej placky, zabalíme do fólie a necháme približne 30 minút stuhnúť v chladničke. Na panvici s olivovým olejom opečieme nahrubo nakrájanú červenú cibuľu. Po 3 minútach pridáme aj nakrájanú papriku. Po ďalších 3 minútach dochutíme lístkami čerstvého tymianu a štipkou čierneho korenia. Premiešame a pridáme nahrubo pokrájanú cuketu. Opekáme ďalších 5 minút a necháme vychladnúť. Keď má zmes izbovú teplotu, zmiešame ju s nastrúhaným syrom feta, nasekanými lahôdkovými cibuľkami a 2 lyžicami strúhanky. Vychladené cesto položíme na papier na pečenie, rozvaľkáme do tvaru kruhu veľkosti plechu, na ktorý ho vzápätí prenesieme spolu s papierom. Cesto potrieme rozšľahaným vajíčkom a posypeme 2 lyžicami strúhanky. Do stredu dáme plnku, ktorú rovnomerne nanesieme asi 2 - 3 cm od okrajov cesta. Okraje cesta zahneme smerom dovnútra galety, potrieme vajíčkom a posypeme sezamom. Pečieme v rúre vyhriatej na 190 °C približne 35 minút. Potom teplotu znížime na 170 °C a pečieme ešte asi 15 minút v režime horúceho vzduchu.

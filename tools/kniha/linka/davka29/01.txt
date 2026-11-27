@@ -1,0 +1,356 @@
+=== jahodove_vafle_s_jogurtom
+nazov: Jahodové vafle s jogurtom
+pod: sladke_ranajky
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/jahodove-vafle-s-jogurtem | Apetit | Redakcia Apetit (Apetit 2008/4) | 4.1 | 622
+jazyk: cs
+[suroviny]
+## Na jahodovú omáčku
+500 g jahôd, malé vcelku, väčšie rozpolené | jahody | jahody | 500 | g
+100 g kryštálového cukru (časť možno nahradiť vanilkovým) | kryštálový cukor | cukor | 100 | g
+pomarančová šťava z 1/2 pomaranča | pomarančová šťava | pomaranc | 0.5 | ks
+## Na vafle
+220 g polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 220 | g
+1 balenie prášku do pečiva | prášok do pečiva | prasok | 1 | pack
+2 čajové lyžičky kryštálového cukru | kryštálový cukor | cukor | 2 | lyzicka
+1 štipka soli | soľ | sol | 1 | stipka
+300 ml mlieka | mlieko | mlieko | 300 | ml
+2 veľké vajcia | vajcia | vajce | 2 | ks
+2 polievkové lyžice rozpusteného masla + ďalšie na potretie platničiek vaflovača (možno nahradiť olejom) | maslo | maslo | 2 | lyzica
+práškový cukor na posypanie | práškový cukor | cukor_mly | 0 |
+## Na medový jogurt
+500 g tučnejšieho bieleho jogurtu | biely jogurt | jogurt_biely | 500 | g
+pomarančová kôra z 1 pomaranča | pomarančová kôra | pomarancova_kora | 1 | ks
+2 polievkové lyžice lesného medu | med | med | 2 | lyzica
+[postup]
+[Na jahodovú omáčku] Do menšieho kastróla dajte jahody, cukor a pomarančovú šťavu. Prikryte pokrievkou, priveďte do varu a varte jednu až dve minúty. Potom odkryte a pár minút povarte na čo najmenšom plameni, kým šťava nezhustne.
+[Na vafle] Urobte vafle. Prvé štyri prísady zmiešajte v miske. V mlieku rozšľahajte vajcia a maslo, vlejte k múke a spracujte na hladké cesto. Nechajte ho dvadsať minút odpočívať.
+[Na vafle] Potom rozohrejte vaflovač a platničky potrite tukom. Vlejte cesto, zatvorte a pečte dozlatista. Hotové vafle pocukrujte a rozpoľte.
+[Na medový jogurt] Jogurt zmiešajte s pomarančovou kôrou a medom. Servírujte na tanieri alebo v pohároch: v tom prípade striedajte vrstvy jogurtu a jahôd, navrch dajte vaflu.
+
+=== lievance_babicky_milusky
+nazov: Lievance babičky Milušky
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/livance-babicky-milusky | Apetit | Redakcia Apetit (Apetit 2005/10) | 4.7 | 356
+jazyk: cs
+[suroviny]
+20 g čerstvého droždia | droždie | drozdie | 20 | g
+40 g kryštálového cukru | kryštálový cukor | cukor | 40 | g
+400 g polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 400 | g
+700 ml mlieka | mlieko | mlieko | 700 | ml
+2 vajcia | vajcia | vajce | 2 | ks
+1 štipka soli | soľ | sol | 1 | stipka
+rastlinný olej alebo iný tuk na opekanie | olej | olej | 0 |
+## Na ochutenie
+škoricový cukor | škoricový cukor | skoricovy_cukor | 0 |
+slivkový lekvár | slivkový lekvár | dzem | 0 |
+tvrdý tvaroh – strúhaný | tvaroh | tvaroh | 0 |
+kyslá smotana | kyslá smotana | kysla_smotana | 0 |
+čučoriedky | čučoriedky | cucoriedky | 0 |
+[postup]
+Z droždia, lyžice cukru, lyžice múky a trochy vlažného mlieka pripravte kvások a nechajte ho 10–15 minút vzísť na teplom mieste.
+Preosiatu múku nasypte do misy, prilejte vykysnutý kvások, vajcia, zvyšné vlažné mlieko a pridajte zvyšok cukru. Osoľte a premiešajte. Riedke cesto nechajte na teplom mieste kysnúť asi 25 minút, jeho objem by sa mal zdvojnásobiť.
+Rozpáľte lievanečník alebo panvicu a len zľahka potrite olejom alebo iným tukom, dobre to ide štetcom. Naberačkou na lievanečník nalievajte vykysnuté cesto a lievance pečte z oboch strán doružova.
+[Na ochutenie] Lievance podávajte tak, ako ich máte radi – jednoducho obalené v škoricovom cukre, potreté lekvárom a posypané strúhaným tvrdým tvarohom či s kyslou smotanou a čučoriedkami.
+
+=== americke_pancakes
+nazov: Americké pancakes (lievance)
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/americke-pancakes-livance | Apetit | Redakcia Apetit (Apetit 2007/9) | 4.0 | 157
+jazyk: cs
+[suroviny]
+170 g hladkej pšeničnej múky | hladká múka | muka | 170 | g
+1 polievková lyžica prášku do pečiva | prášok do pečiva | prasok | 1 | lyzica
+1 štipka soli | soľ | sol | 1 | stipka
+1 polievková lyžica kryštálového cukru | kryštálový cukor | cukor | 1 | lyzica
+2 vajcia, prešľahané | vajcia | vajce | 2 | ks
+350 ml mlieka | mlieko | mlieko | 350 | ml
+2 polievkové lyžice rozpusteného, vychladnutého masla + na vyprážanie | maslo | maslo | 2 | lyzica
+javorový sirup na preliatie | javorový sirup | javorovy_sirup | 0 |
+[postup]
+V mise premiešajte múku s práškom do pečiva, cukrom a soľou.
+Pridajte mlieko prešľahané s vajcami. Metlou všetko zmiešajte na husté cesto a zašľahajte doň rozpustené maslo. Nechajte 10–30 minút odpočinúť.
+Rozohrejte panvicu na vyššiu teplotu a rozpustite v nej kúsok masla.
+Naberačkou vlejte toľko cesta, aby vznikla placka s priemerom asi 15 centimetrov.
+Vyprážajte, kým nezačnú vyskakovať hnedé pľuzgieriky (trvá to asi minútu), potom lievance obráťte a pokračujte ešte minútu. Hotové placky uchovávajte na teplom mieste.
+Lievance podávajte poliate javorovým sirupom.
+TIP: Tipy od Dity: Zdravšia varianta: Ak nahradíte polovicu múky 200 g syra ricotta a vynecháte cukor a maslo, dostanete zdravšiu a jemnejšiu verziu amerických pancakes. Sú však krehkejšie, tak ich radšej tvarujte menšie.
+TIP: S čučoriedkami: Ďalšiu variantu lievancov pripravíte napríklad s čučoriedkami. Nalejte na panvicu cesto, a hneď ako sa trošku spevní, posypte ho čučoriedkami alebo iným drobným ovocím. Až potom obracajte.
+
+=== miesane_vajcia
+nazov: Miešané vajcia s karamelizovanou čakankou
+pod: slane_ranajky
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/michana-vejce-s-karamelizovanou-cekankou | Apetit | Redakcia Apetit (Apetit 2009/4) | 5.0 | 2
+jazyk: cs
+[suroviny]
+8 plátkov sušenej šunky – prosciutto, tirolský špek, balkánsky pršut a pod. | sušená šunka | sunka_serrano | 8 | ks
+4 čakanky po 125 g, pozdĺžne rozpolené | čakanka | cakanka | 500 | g
+90 g trstinového cukru | trstinový cukor | cukor | 90 | g
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+8 vajec | vajcia | vajce | 8 | ks
+250 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 250 | ml
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+1 polievková lyžica masla | maslo | maslo | 1 | lyzica
+4 plátky tmavého kváskového chleba | kváskový chlieb | chlieb | 4 | ks
+[postup]
+Rúru predhrejte na 180 °C. Obtočte sušenú šunku okolo polovíc čakanky. Vzniknutý balíček pritlačte zo všetkých strán do trstinového cukru a položte reznou stranou nadol na plech vyložený papierom na pečenie. Pokvapkajte olivovým olejom a pečte 12–15 minút, kým čakanka nezmäkne a povrch nezkaramelizuje. V polovici obráťte.
+V mise rozšľahajte vajcia, smotanu, soľ a korenie. Na nepriľnavej panvici na strednom plameni rozohrejte maslo a vlejte naň vaječnú zmes. Zľahka miešajte asi minútu, kým nezkrémovatie. Vypnite zdroj tepla a nechajte chvíľku stáť. Podávajte spolu s karamelizovanou čakankou na opečenom chlebe.
+TIP: Keď urobíte miešané vajcia riedke a krémové, ale necháte ich potom minútku stáť mimo ohňa, získajú dokonalú konzistenciu – oveľa lepšiu, ako keby ste ich opekali príliš dlho.
+
+=== klasicka_smazenica
+nazov: Klasická hubová praženica
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 25 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/klasicka-smazenice | Apetit | Redakcia Apetit (Apetit 2009/8) | 3.8 | 93
+jazyk: cs
+[suroviny]
+2 polievkové lyžice masti (možno nahradiť maslom) | masť | mast | 2 | lyzica
+1 cibuľa – nakrájaná nadrobno | cibuľa | cibula | 1 | ks
+500 g húb – očistených, pokrájaných (napr. hríby, šampiňóny, muchotrávky červenkasté) | huby | huby | 500 | g
+2 čajové lyžičky drvenej rasce | rasca | rasca | 2 | lyzicka
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+2 vajcia | vajcia | vajce | 2 | ks
+pečivo – hrianky alebo čerstvý chlieb na podávanie | chlieb | chlieb | 0 |
+[postup]
+Na hlbšej panvici alebo v kastróli rozohrejte maslo či masť a osmažte na nich domäkka cibuľu.
+Prihoďte huby, rascu, osoľte a okoreňte. Duste pod pokrievkou za občasného miešania asi 10 minút.
+Ak sa huby prichytávajú na dno, podlejte ich troškou vody (radšej menej ako viac, prípadne vodu dolejte – inak hrozí, že budete mať hubovú kašu). Vajcia prešľahajte so soľou a korením a vlejte ich k hubám.
+Miešajte asi pol minúty, potom stiahnite z ohňa a podávajte s hriankami alebo čerstvým chlebom.
+
+=== dokonala_ovsena_kasa
+nazov: Dokonalá ovsená kaša
+pod: kase
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/dokonala-ovesna-kase | Apetit | Redakcia Apetit (Apetit 2007/2) | 4.3 | 84
+jazyk: cs
+[suroviny]
+50 g veľkých ovsených vločiek | ovsené vločky | ovsene_vlocky | 50 | g
+350 ml mlieka, možno nahradiť vodou či zmesou mlieka a vody | mlieko | mlieko | 350 | ml
+1 štipka soli | soľ | sol | 1 | stipka
+## Na podávanie
+1 biely hustý jogurt, najlepšie grécky | grécky jogurt | jogurt_grecky | 1 | ks
+med podľa chuti | med | med | 0 |
+[postup]
+### Na sporáku
+V hrnci s hrubým dnom premiešajte vločky s mliekom alebo vodou, prípadne zmesou oboch. Pridajte štipku soli a na miernom plameni povarte 4–5 minút. Občas kašu premiešajte.
+### V mikrovlnke
+Vo vhodnej miske premiešajte vločky, tekutinu a soľ a všetko povarte 5 minút na najvyšší výkon. V polovici varenia kašu premiešajte a pred podávaním ju nechajte asi 2 minúty stáť.
+### Ako servírovať
+[Na podávanie] Ovsenú kašu rozdeľte do misiek, lyžicou na ňu naložte jogurt a pokvapkajte medom. Malý tip: puristi jedia „porridge“ len jemne osolenú!
+
+=== psenova_kasa_so_slivkami
+nazov: Pšenová kaša so slivkami
+pod: kase
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/jahlova-kase-se-svestkami | Apetit | Redakcia Apetit (Apetit 2009/7) | 4.0 | 86
+jazyk: cs
+[suroviny]
+300 g pšena | pšeno | pseno | 300 | g
+800 ml mlieka | mlieko | mlieko | 800 | ml
+1 štipka soli | soľ | sol | 1 | stipka
+1 polievková lyžica práškového cukru | práškový cukor | cukor_mly | 1 | lyzica
+škoricový cukor | škoricový cukor | skoricovy_cukor | 0 |
+1 slivkový kompót | slivkový kompót | slivky | 1 | pack
+200 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 200 | ml
+[postup]
+Pšeno dobre pretrite v studenej vode a odstráňte prípadné nečistoty. Sceďte a sparte vriacou vodou, odstránite tým horkastú chuť. Keď však kúpite čerstvé kvalitné pšeno, ktoré nie je žltkasté, sparovanie nie je potrebné.
+Scedené pšeno zalejte mliekom, pridajte štipku soli, priveďte do varu a na miernom ohni varte pod pokrievkou asi 30 minút domäkka. Pšeno by malo byť mäkké, len mierne kašovité a tekutina úplne vyvarená.
+Osladte podľa chuti.
+Dajte do misiek, posypte škoricovým cukrom, obložte dookola polovicami kompótovaných sliviek a uprostred ozdobte vyšľahanou smotanou.
+
+=== vajcia_benedikt
+nazov: Vajcia Benedikt s holandskou omáčkou
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=3
+zdroj: https://www.apetitonline.cz/recept/vejce-benedikt-s-holandskou-omackou | Apetit | Redakcia Apetit (Apetit 2006/4) | 4.3 | 51
+jazyk: cs
+[suroviny]
+## Na omáčku
+150 ml bieleho vínneho octu | biely vínny ocot | ocot | 150 | ml
+3 guľôčky celého korenia | celé čierne korenie | korenie_cele | 3 | ks
+2 polievkové lyžice byliniek (napr. estragón/petržlenová vňať) | bylinky | petrzlenova_vnat | 2 | lyzica
+3 žĺtky – z čerstvých vajec | žĺtky | zltok | 3 | ks
+150 g masla | maslo | maslo | 150 | g
+soľ – na dochutenie | soľ | sol | 0 |
+citrónová šťava – na dochutenie | citrónová šťava | citron | 0 |
+korenie – na dochutenie | mleté čierne korenie | korenie | 0 |
+## Na podávanie
+1 polievková lyžica bieleho vínneho octu | biely vínny ocot | ocot | 1 | lyzica
+4 vajcia – veľké, kvalitné | vajcia | vajce | 4 | ks
+2 žemle – okrúhle, rozkrojené, opečené | žemle | zemla | 2 | ks
+200 g sušenej šunky – parmskej | sušená šunka | sunka_serrano | 200 | g
+[postup]
+[Na omáčku] Ocot s bylinkami a korením zvarte na polovičný objem. Preceďte a dajte bokom.
+[Na omáčku] Vodu v hrnci priveďte do mierneho varu a pripravte si holandskú omáčku. V miske, ktorú môžete postaviť na hrniec, metlou prešľahajte tri žĺtky s dvoma lyžicami zvareného octu. Šľahajte ich v pare do zhustnutia; aby voda nevrela, občas hrniec odstavte a omáčku na okrajoch misky stierajte stierkou. Výsledkom má byť ľahká, nadýchaná pena, ktorá steká z metly v podobe hustých nitiek.
+[Na omáčku] Vmiešajte malú naberačku rozpusteného masla, zašľahajte a zopakujte; zmes by mala pripomínať majonézu. Potom holandskú omáčku dochuťte soľou, korením a citrónovou šťavou.
+[Na podávanie] Priveďte do varu asi dva litre vody a vmiešajte do nej lyžicu octu. Jedno vajce rozklepnite do hrnčeka. Premiešajte vriacu octovú vodu a do víru uprostred nechajte skĺznuť vajce – vďaka tomu sa tiež „zatočí“ a bude mať pekný tvar.
+[Na podávanie] Povarte dve tri minúty, aby žĺtok zostal ešte mierne tekutý, a vyberte dierovanou naberačkou. Zopakujte so zvyšnými vajcami. (Je lepšie variť ich postupne, pretože ľahšie ustrážite, aby nestratili tvar.)
+[Na podávanie] Na každú polovicu opečenej žemle naneste trochu holandskej omáčky, navŕšte plátok parmskej šunky, položte naň vajce a všetko prelejte holandskou omáčkou.
+
+=== bagel_z_new_yorku
+nazov: Bagel z New Yorku
+pod: chlieb
+vytazok: cca 10 bagelov | porcie: 10 | scale: piece
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bagel-z-new-yorku | Apetit | Redakcia Apetit (Apetit 2006/4) | 4.1 | 106
+jazyk: cs
+[suroviny]
+7 g sušeného droždia | sušené droždie | drozdie | 7 | g
+4 polievkové lyžice kryštálového cukru | kryštálový cukor | cukor | 4 | lyzica
+2 čajové lyžičky soli | soľ | sol | 2 | lyzicka
+450 g hladkej pšeničnej múky | hladká múka | muka | 450 | g
+olej – na vytretie misy | olej | olej | 0 |
+## Na posypanie
+celý mak | mak | mak | 0 |
+rasca | rasca | rasca | 0 |
+sezamové semienka | sezam | sezam | 0 |
+feniklové semienka | feniklové semienka | aniz | 0 |
+[postup]
+Vsypte do misy droždie a jednu lyžičku cukru a zalejte 100 ml teplej vody. Nechajte stáť desať minút; po tomto čase by mala zmes speniť.
+Prilejte ešte 200 ml teplej vody, vmiešajte soľ a polovicu múky. Postupne prisypávajte zvyšnú múku a spracúvajte, kým nezískate mäkké, vláčne, ale nelepivé cesto. Ešte ho desať minút miesite, aby bolo krásne hladké a pružné. Z cesta potom vytvarujte guľu a tú vložte do čistej misy vytretej troškou oleja. Voľne prikryte fóliou alebo utierkou a nechajte na teplom mieste vykysnúť, kým cesto nezdvojnásobí objem; bude to trvať zhruba hodinu.
+Rúru predhrejte na 220 °C, teplovzdušnú na 200 °C. Cesto rozdeľte na desať kúskov a na pomúčenej pracovnej ploche z každého vytvarujte sploštenú guľôčku; rukoväťou varechy vytvorte uprostred otvor. Potom bagel nasuňte na varechu a niekoľkokrát ňou zatočte, aby ste otvor rozšírili. Voľne prikryte fóliou a tvarujte ďalšie.
+Medzitým dajte do veľkého hrnca hriať vodu a vsypte do nej zvyšný cukor. Bagely nechajte skĺznuť do vriacej vody (asi po štyroch kusoch) a minútu alebo dve ich povarte. Vo vode ich obráťte; zľahka sa nafúknu a vytvorí sa na nich pevnejšia kôrka. Vyberte dierovanou naberačkou a nechajte dôkladne odkvapkať.
+[Na posypanie] Plechy vyložte papierom, bagely posypte korením alebo makom, vložte do rúry a pečte zhruba 25 minút, aby pečivo zozlatlo, skrehlo a na poklep znelo duto. Nechajte vychladnúť na mriežke a podávajte – správne po newyorsky je to s žervé a údeným lososom.
+
+=== natierka_z_cervenej_repy
+nazov: Nátierka z červenej repy
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 15 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pomazanka-z-cervene-repy | Apetit | Redakcia Apetit (Apetit 2009/9) | 4.5 | 312
+jazyk: cs
+[suroviny]
+250 g červenej repy – varenej či pečenej | červená repa | cvikla | 250 | g
+50 g vlašských orechov – nasekaných najemno | vlašské orechy | orechy | 50 | g
+3 strúčiky cesnaku – prelisované | cesnak | cesnak | 3 | ks
+50 g bieleho jogurtu | biely jogurt | jogurt_biely | 50 | g
+2 polievkové lyžice majonézy | majonéza | majoneza | 2 | lyzica
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+pečivo – na podávanie | pečivo | chlieb | 0 |
+[postup]
+Na prípravu použite varenú alebo pečenú repu, olúpte ju a nastrúhajte na jemnom strúhadle.
+Nastrúhanú repu zmiešajte s najemno nasekanými vlašskými orechmi.
+Pridajte prelisované strúčiky cesnaku, biely jogurt a majonézu. Dôkladne premiešajte, podľa chuti osoľte a okoreňte a nechajte odležať v chladničke.
+Podávajte s čerstvým pečivom.
+
+=== avokadova_natierka_s_chilli
+nazov: Avokádová nátierka s chilli
+pod: slane_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/avokadova-pomazanka-s-chilli | Apetit | Redakcia Apetit (Apetit 2013/1) | 4.3 | 298
+jazyk: cs
+[suroviny]
+1 avokádo | avokádo | avokado | 1 | ks
+1 polievková lyžica panenského olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 polievková lyžica citrónovej šťavy | citrónová šťava | citron | 1 | lyzica
+soľ | soľ | sol | 0 |
+sušené chilli | sušené chilli | chilli | 0 |
+1 strúčik cesnaku, rozdrvený | cesnak | cesnak | 1 | ks
+[postup]
+Zrelé avokádo olúpte, dužinu dajte do misky a roztlačte ju vidličkou.
+Primiešajte 1 lyžicu kvalitného panenského olivového oleja a 1 lyžicu citrónovej šťavy – ideálne čerstvo vytlačenej.
+Pripravenú zmes podľa chuti osoľte a pridajte štipku chilli – množstvo podľa chuti.
+TIP: Ak máte radi naozaj výraznú chuť, môžete do nátierky pridať aj rozdrvený strúčik cesnaku.
+
+=== tvarohova_natierka_s_cesnakom
+nazov: Tvarohová nátierka s cesnakom
+pod: slane_ranajky
+vytazok: 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/tvarohova-pomazanka-s-cesnekem | Apetit | Redakcia Apetit (Apetit 2009/4) | 4.4 | 167
+jazyk: cs
+[suroviny]
+250 g tvarohu | tvaroh | tvaroh | 250 | g
+150 g polotvrdého syra, strúhaného | polotvrdý syr | eidam | 150 | g
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+1 polievková lyžica majonézy | majonéza | majoneza | 1 | lyzica
+soľ | soľ | sol | 0 |
+mleté korenie | mleté čierne korenie | korenie | 0 |
+petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+[postup]
+Syr nastrúhajte, cesnak olúpte.
+V miske zmiešajte tvaroh, nastrúhaný syr, pridajte prelisovaný alebo utretý cesnak a majonézu. Všetko premiešajte.
+Dochuťte soľou, korením a pred podávaním posypte nasekanou petržlenovou vňaťou.
+
+=== vajickova_natierka
+nazov: Vajíčková nátierka
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/vajickova-pomazanka | Apetit | Redakcia Apetit (Apetit 2009/9) | 3.9 | 116
+jazyk: cs
+[suroviny]
+100 g nátierkového masla | nátierkové maslo | maslo | 100 | g
+50 g čerstvého krémového syra – napr. Lučina | krémový syr | kremovy_syr | 50 | g
+4 vajcia uvarené natvrdo, najemno nasekané | vajcia | vajce | 4 | ks
+50 g ančovičiek (konzerva) – očká s kaparami, odkvapkané, nakrájané najemno | ančovičky | rybia_omacka | 50 | g
+1 zväzok pažítky, nasekanej najemno | pažítka | pazitka | 1 | ks
+1 čajová lyžička horčice | horčica | horcica | 1 | lyzicka
+soľ podľa potreby | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+Nátierkové maslo vymiešajte s Lučinou.
+Zmiešajte s vajcami, očkami, pažítkou, horčicou.
+Nátierku podľa chuti osoľte a okoreňte. Podávajte na čerstvom pečive.
+
+=== drozdova_natierka
+nazov: Droždiová nátierka
+pod: slane_ranajky
+vytazok: 2-4 porcie | porcie: 2 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/drozdova-pomazanka | Apetit | Redakcia Apetit (Apetit 2008/10) | 4.3 | 158
+jazyk: cs
+[suroviny]
+1 polievková lyžica masla | maslo | maslo | 1 | lyzica
+1 malá cibuľa | cibuľa | cibula | 1 | ks
+4 kocky droždia | droždie | drozdie | 4 | ks
+soľ podľa chuti | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+2 vajcia | vajcia | vajce | 2 | ks
+chlieb alebo iné pečivo na podávanie | chlieb | chlieb | 0 |
+[postup]
+Cibuľu olúpte a nakrájajte nadrobno. Na panvici rozohrejte maslo a cibuľu na ňom opekajte dosklovita asi 3 minúty.
+Do panvice rozdrobte droždie, osoľte a okoreňte. Miešajte ďalšie 3 minúty, kým droždie nezačne voňať.
+Do zmesi zašľahajte vajcia a za stáleho miešania ich nechajte zraziť.
+Nátierku natrite na chlieb, je výborná vlažná aj studená.
+
+=== cibulovo_syrovy_quiche
+nazov: Cibuľovo-syrový quiche
+pod: slane_kolace
+vytazok: 8 porcií | porcie: 8 | scale: piece
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/cibulovo-syrovy-quiche | Apetit | Redakcia Apetit (Apetit 2009/9) | 4.3 | 341
+jazyk: cs
+[suroviny]
+280 g hladkej pšeničnej múky + na poprášenie | hladká múka | muka | 280 | g
+140 g masla + 25 g na restovanie cibule | maslo | maslo | 140 | g
+1/4 čajovej lyžičky soli | soľ | sol | 0.25 | lyzicka
+500 g cibule | cibuľa | cibula | 500 | g
+2 vajcia | vajcia | vajce | 2 | ks
+250 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 250 | ml
+150 g čedaru, nahrubo nastrúhaného | čedar | cedar | 150 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 |
+[postup]
+Múku preosejte na dosku alebo do misy. Pridajte kocky studeného masla a soľ. Pomocou prstov alebo príborového noža spracujte na drobenku. Prilejte 8 lyžíc studenej vody a ručne spracujte cesto. Pracujte rýchlo, aby sa cesto príliš nezohrievalo. Vytvarujte z neho guľu a dajte na 30 minút do chladničky.
+Pracovnú plochu zľahka poprášte múkou. Z cesta vyvaľkajte kruh o niečo väčší ako koláčová forma s priemerom 25 cm. Pomocou valčeka preneste do formy a zatlačte cesto k okrajom. Dajte chladiť na 20 minút.
+V kastróliku rozpustite maslo. Pridajte cibuľu nakrájanú na tenké polkolieska. Za občasného miešania restujte na strednom ohni, kým nezkaramelizuje. Odložte bokom.
+Rúru predhrejte na 200 °C. Dno cesta zľahka popichajte vidličkou, vyložte papierom na pečenie a posypte suchou fazuľou. Pečte 20 minút. Potom vyberte papier aj fazuľu a pečte ďalších 5–10 minút dozlatista.
+Vajcia prešľahajte v mise. Pridajte smotanu, cibuľu a polovicu syra. Osoľte a okoreňte.
+Plnku rozprestrite na cesto, posypte zvyškom syra a pečte 20–25 minút.
+Koláč je upečený, hneď ako plnka stuhne a povrch je krásne zlatistý. Nechajte ho vo forme vychladnúť a podávajte.

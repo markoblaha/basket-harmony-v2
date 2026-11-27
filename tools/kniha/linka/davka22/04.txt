@@ -1,0 +1,408 @@
+=== spagety_s_krevetami_feniklom_cili_paprickami
+nazov: Špagety s krevetami, feniklom a čili papričkami
+pod: paradajkove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/spagety-s-krevetami-feniklom-cili-paprickami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 čili alebo štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 fenikel | fenikel | fenikel | 1 | ks
+120 g špagiet | špagety | spagety | 120 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+200 g bielych lúpaných kreviet | krevety | krevety | 200 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+50 ml bieleho suchého vína | biele suché víno | vino_biele | 50 | ml
+100 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+šťava z ½ citróna | citrón | citron | 0 | 
+[postup]
+Vo veľkom kastróle necháme zovrieť vodu na špagety.
+Lahôdkové cibuľky, cesnak a papričku zbavenú jadierok nasekáme nadrobno. Restujeme na rozohriatej panvici s olejom.
+Z fenikla odrežeme vňať (odložíme si ju na neskôr) a odstránime vonkajšie listy. Nakrájame ho na tenké rezance a pridáme na panvicu.
+Špagety uvaríme vo vriacej osolenej vode podľa návodu na obale.
+K zmesi pridáme osušené krevety, osolíme, okoreníme a podľa potreby pokvapkáme olejom. Premiešame a restujeme. Keď sú už opečené, podlejeme vínom a krátko povaríme, aby sa z neho odparil alkohol. Zalejeme smotanou a zmiernime oheň. Po chvíli stiahneme z ohňa, pridáme precedené špagety a nasekanú feniklovú a petržlenovú vňať. Dochutíme citrónovou šťavou.
+### Servírovanie
+Špagety s krevetami servírujeme v hlbokom tanieri dozdobené petržlenovou vňaťou.
+
+=== cestoviny_tagliatelle_s_kuracim_masom_brokol
+nazov: Cestoviny tagliatelle s kuracím mäsom, brokolicou a sušenými paradajkami
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/cestoviny-tagliatelle-s-kuracim-masom--brokolicou-a-susenymi-paradajkami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+100 g kuracích stehien | kuracie stehná | kuracie_stehna | 100 | g
+čerství kozí syr | kozí syr | kozi_syr | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+soľ s jódom | soľ | sol | 0 | 
+100 g petržlenu | petržlen | petrzlen | 100 | g
+400 g cestovín tagliattele | cestoviny | cestoviny | 400 | g
+100 ml kuracieho vývaru | kurací vývar | vyvar | 100 | ml
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+100 g brokolice | brokolica | brokolica | 100 | g
+50 g sušených paradajok v oleji | sušené paradajky | susene_paradajky | 50 | g
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+Umyté kuracie stehná uvaríme domäkka. Mäso oberieme od kostí a natrháme na menšie kúsky. Kozí syr vložíme na chvíľu do mrazničky, aby sme ho mohli nastrúhať.
+Tagliatelle uvaríme vo vriacej osolenej vode „al dente“. Potom ich scedíme.
+Cesnak nakrájame na plátky a orestujeme ho na rozohriatej panvici s olivovým olejom. Po chvíli pridáme petržlen nakrájaný na malé kocky a restujeme, kým trochu nezmäkne. Potom pridáme brokolicu, sušené paradajky nakrájané nadrobno a podlejeme vývarom. Primiešame scedené cestoviny, kúsky vareného mäsa a nasekanú petržlenovú vňať. Osolíme, okoreníme a necháme krátko povariť.
+### Servírovanie
+Tagliatelle servírujeme v hlbokom tanieri posypané nastrúhaným kozím syrom.
+
+=== cestoviny_s_kuracim_masom_a_bazalkou
+nazov: Cestoviny s kuracím mäsom a bazalkou
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/cestoviny-s-kuracim-masom-a-bazalkou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+600 g špagiet | špagety | spagety | 600 | g
+400 g kuracích pŕs | kuracie prsia | kuracie_prsia | 400 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+50 g lístkov čerstvej bazalky + zopár lístkov na ozdobu | bazalka | bazalka | 50 | g
+100 g sušených paradajok v oleji | sušené paradajky | susene_paradajky | 100 | g
+8 cherry paradajok | paradajky | paradajky | 8 | ks
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml
+100 g syra grana padano | grana padano | parmezan | 100 | g
+[postup]
+Špagety uvaríme vo vriacej osolenej vode al dente (8 – 9 minút). Scedíme a trochu vody si odložíme na neskôr.
+Bazalkové lístky, 2 strúčiky cesnaku nakrájané na plátky, soľ, korenie a trochu olivového oleja rozmixujeme a hladkú pastu.
+Kuracie prsia nakrájame na širšie rezance, osolíme, okoreníme a opečieme na rozohriatej panvici s olivovým olejom. Potom ich vyberieme na tanier. Na tú istú panvicu pridáme ešte trochu olivového oleja a orestujeme na ňom 4 strúčiky cesnaku nakrájané na plátky. Potom na panvicu vrátime kúsky kuracieho mäsa a podlejeme vínom. Keď sa z vína odparí alkohol, pridáme sušené paradajky nakrájané na rezance. Do takto pripraveného základu pridáme uvarené cestoviny a podlejeme trochou vody, v ktorej sa varili. Potom pridáme cherry paradajky nakrájané na štvrtiny a primiešame bazalkovú pastu.
+### Servírovanie
+Špagety s kuracím mäsom podávame v hlbokom tanieri posypané nastrúhaným syrom grana padano. Dozdobíme bazalkovými lístkami.
+
+=== soba_rezance_s_pecenym_lososom
+nazov: Soba rezance s pečeným lososom
+pod: azijske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/soba-rezance-s-pecenym-lososom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+8 filiet z lososa | losos | losos | 8 | ks
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+50 g bieleho sezamu | sezam | sezam | 50 | g
+50 g čierneho sezamu | sezam | sezam | 50 | g
+100 ml kokosového oleja | olej | olej | 100 | ml
+300 g soba rezancov | polievkové rezance | rezance | 300 | g
+100 g papriky (mix červenej, zelenej a žltej) | červená paprika | paprika_cervena | 100 | g
+100 g mrkvy | mrkva | mrkva | 100 | g
+2 lyžice nasekaného zázvoru | zázvor | zazvor | 2 | lyzica
+chilli korenie | štipľavá paprička | chilli_paprika | 0 | 
+4 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 4 | lyzica
+100 g červenej cibule | červená cibuľa | cervena_cibula | 100 | g
+4 lyžice restovaných solených arašidov | arašidy | arasidy | 4 | lyzica
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+[postup]
+Lososa zbavíme kože, osolíme, okoreníme a obalíme v zmiešanom bielom a čiernom sezame. Potom filety opečieme z obidvoch strán v rozohriatej panvici s kokosovým olejom. Dávame pozor, sezamové semienka sa môžu rýchlo spáliť. Losos môže zostať mierne nedopečený. Soba rezance uvaríme podľa návodu na obale vo vriacej osolenej vode a scedíme. Papriku a mrkvu nakrájame na pásiky, zázvor najemno. Orestujeme na kokosovom oleji. Pridáme chilli korenie podľa chuti, sójovú omáčku, červenú cibuľu nakrájanú na rezance a scedené soba rezance. Dochutíme podľa chuti.
+### Servírovanie
+Na tanier naservírujeme porciu soba rezancov so zeleninou. Na vrch položíme opečeného lososa. Dozdobíme praženými arašidmi a na plátky nakrájanou lahôdkovou cibuľkou.
+
+=== pappardelle_s_kacacim_masom_paradajkami_a_pa
+nazov: Pappardelle s kačacím mäsom, paradajkami a parmezánom
+pod: paradajkove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=35 min
+zdroj: https://kuchynalidla.sk/recepty/pappardelle-s-kacacim-masom--paradajkami-a-parmezanom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+300 g upečeného kačacieho mäsa (môžeme použiť aj mäso, ktoré nám zvýšilo) | kačica | kacica | 300 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 stopky stopkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+6 lahôdkových cibuliek | cibuľa | cibula | 6 | ks
+150 g cherry paradajok (červené, žlté) | paradajky | paradajky | 150 | g
+čerstvý rozmarín | rozmarín | rozmarin | 0 | 
+300 ml bieleho suchého vína | biele suché víno | vino_biele | 300 | ml
+425 ml lúpaných paradajok v konzerve | paradajky | paradajky | 425 | ml
+soľ | soľ | sol | 0 | 
+mleté čierne korenie | mleté čierne korenie | korenie | 0 | 
+400 g čerstvých cestovín Pappardelle | cestoviny | cestoviny | 400 | g
+parmezán Parmigiano Reggiano na posypanie | parmezán | parmezan | 0 | 
+[postup]
+Na rozohriatej panvici s olivovým olejom restujeme nadrobno nakrájané stopky zeleru, strúčiky cesnaku a biele časti lahôdkových cibuliek (zelené časti si odložíme na neskôr). Cherry paradajky prekrojíme podľa veľkosti na polovice alebo štvrtiny a pridáme k základu.
+Ochutíme nasekaným rozmarínom, podlejeme vínom a chvíľu  povaríme, aby sa odparil alkohol. Potom primiešame paradajky v konzerve a na miernom ohni pokračujeme v príprave.
+Zmes osolíme a okoreníme. Tesne pred dokončením pridáme na menšie kúsky nakrájané upečené kačacie mäso. Po chvíli stiahneme z ohňa.
+TIP: Kačicu môžeme upiecť podľa receptu na Pečená kačka s cícerom a špenátom.
+Cestoviny uvaríme vo vriacej osolenej vode „al dente“, teda nie úplne do mäkka. Preložíme na panvicu s paradajkovou zmesou a premiešame. Pridáme pár lyžíc výpeku z kačice a nasekanú zelenú časť lahôdkovej cibuľky.
+
+=== zeleninove_lasagne_s_cuketou_a_baklazanom
+nazov: Zeleninové lasagne s cuketou a baklažánom
+pod: zapekane
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninove-lasagne-s-cuketou-a-baklazanom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+## Cestoviny
+200 g hrubej múky | hrubá múka | muka_hruba | 200 | g | Cestoviny
+2 vajcia | vajcia | vajce | 2 | ks | Cestoviny
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica | Cestoviny
+## Bešamel
+650 ml plnotučného mlieka | mlieko polotučné | mlieko | 650 | ml | Bešamel
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks | Bešamel
+10 guľôčok nového korenia | nové korenie | nove_korenie | 10 | ks | Bešamel
+1 cibuľa | cibuľa | cibula | 1 | ks | Bešamel
+100 g masla | maslo | maslo | 100 | g | Bešamel
+70 g hladkej múky | hladká múka | muka | 70 | g | Bešamel
+morská soľ v mlynčeku | soľ | sol | 0 |  | Bešamel
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Bešamel
+## Paradajková omáčka
+50 ml olivového oleja | olivový olej | olivovy_olej | 50 | ml | Paradajková omáčka
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks | Paradajková omáčka
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks | Paradajková omáčka
+75 ml suchého bieleho vína | biele suché víno | vino_biele | 75 | ml | Paradajková omáčka
+400 g krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 400 | g | Paradajková omáčka
+## Lasagne
+1 väčší baklažán | baklažán | baklazan | 1 | ks | Lasagne
+2 cukety | cuketa | cuketa | 2 | ks | Lasagne
+200 g syra s modrou plesňou | plesňový syr | syr_plesnivy | 200 | g | Lasagne
+100 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 100 | g | Lasagne
+2 hrste čerstvej bazalky | bazalka | bazalka | 2 | hrst | Lasagne
+[postup]
+### Cestoviny
+[Cestoviny] Z múky, vajec a olivového oleja vypracujeme hladké cesto. Zabalíme ho do potravinárskej fólie a necháme asi 20 minút odpočinúť v chladničke. Potom pomocou strojčeka na cestoviny z cesta vyformujeme tenký plát, ktorý použijeme na lasagne. Krátko povaríme v osolenej vode.
+### Bešamel
+[Bešamel] Mlieko zohrejeme v malom hrnci spolu s bobkovými listami, novým korením a ošúpanou prepolenou cibuľou. V druhom hrnci roztopíme maslo, vmiešame múku, krátko premiešame a necháme vychladnúť. Teplé mlieko precedíme a vmiešame do studenej zápražky. Ochutíme soľou, korením a za stáleho miešania varíme 15 – 20 minút.
+### Paradajková omáčka
+[Paradajková omáčka] V rozohriatom hrnci s trochou oleja orestujeme cesnak nasekaný nadrobno. Keď získa zlatistú farbu, pridáme nadrobno nasekanú štipľavú papričku, premiešame a podlejeme vínom. Pridáme paradajky, osolíme, okoreníme a prevaríme na miernom ohni 15 – 20 minút.
+### Lasagne
+[Lasagne] Baklažán a cukety nakrájame na 0,5 cm tenké plátky, ktoré osolíme a necháme niekoľko minút vypotiť (soľ zbaví baklažánu horkosti). Prebytočnú vodu osušíme a nasucho opečieme v grilovacej panvici. Do zapekacej misky postupne ukladáme vrstvy, v nasledujúcom poradí – paradajková omáčka, bešamel, cesto, omáčka, bešamel, grilovaný baklažán s cuketou, mix nastrúhaných syrov a lístkov bazalky. Postup opakujeme, pokým naplníme celú misku. Ukončíme vrstvou omáčky, bešamelu, bazalky a posypeme syrom. Takto pripravené lasagne pečieme v rúre vyhriatej na 150 °C asi hodinu. Potom ich necháme odležať.
+
+=== domace_rezance_s_porom_arasidmi
+nazov: Domáce rezance s pórom a arašidmi
+pod: azijske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/domace-rezance-s-porom-arasidmi | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+300 g polohrubej múky (+ na pomúčenie) | polohrubá múka | muka_polohruba | 300 | g
+2 vajcia | vajcia | vajce | 2 | ks
+soľ | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 pór | pór | por | 1 | ks
+1 lyžica sójovej omáčky | sójová omáčka | sojova_omacka | 1 | lyzica
+70 g arašidového masla alebo nátierky | maslo | maslo | 70 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+solené pražené arašidy | arašidy | arasidy | 0 | 
+[postup]
+Do preosiatej múky zapracujeme najprv vajíčka s lyžičkou soli a potom 80 ml vlažnej vody. Vypracujeme pružné cesto, ktoré vyvaľkáme na pomúčenej doske do tvaru obdĺžnika s hrúbkou cca 3 mm. Povrch dôkladne pomúčime a pozdĺžne nakrájame na 4 - 5 plátov. Pomúčené pláty, poukladáme na seba a nakrájame na rezance široké 5 mm. Aby sa nezlepili, opäť ich zľahka pomúčime a rozložíme po pracovnej doske. Rezance varíme 7 minút v hlbšom hrnci s vriacou vodou a lyžičkou soli. Precedíme a pokvapkáme olejom.
+Vo veľkej panvici s olejom 5 minút opekáme najemno pokrájanú cibuľu. Ochutíme štipkou čierneho korenia, nasekaným cesnakom a miešame ďalšiu minútu. Potom pridáme nadrobno nakrájaný pór a opekáme ešte 5 minút. Prilejeme sójovú omáčku, dôkladne premiešame. Do stredu panvice vložíme arašidové maslo, na miernom plameni krátko opečieme a zalejeme vriacou vodou (min. 200 ml). Primiešame uvarené rezance a nasekanú petržlenovú vňať.
+### Servírovanie
+Porciu domácich rezancov s pórom a arašidmi dochutíme soľou, korením a posypeme arašidmi.
+TIP: Domáce rezance môžeme po uvarení použiť ako bežné cestoviny alebo ich uvariť priamo v dokončenej nezahustenej polievke. Ak uprednostňujete hrubšie rezance, predĺžte čas varenia. Výborne chutia aj so sladkou posýpkou.
+
+=== cestoviny_s_brokolicovym_pestom_pecorinom
+nazov: Cestoviny s brokolicovým pestom a pecorinom
+pod: smotanove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/cestoviny-s-brokolicovym-pestom-pecorinom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+400 g cestovín penne Rigate | cestoviny | cestoviny | 400 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+300 g brokolice | brokolica | brokolica | 300 | g
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+50 ml olivového oleja | olivový olej | olivovy_olej | 50 | ml
+50 g pražených lieskových orechov + na servírovanie | lieskové oriešky | lieskove_oriesky | 50 | g
+30 g syra pecorino + na servírovanie | pecorino | pecorino | 30 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+15 g čerstvej štipľavej papričky | štipľavá paprička | chilli_paprika | 15 | g
+[postup]
+Penne uvaríme vo vriacej osolenej vode podľa návodu na obale.
+Približne 200 g brokolice rozdelíme na ružičky a krátko oblanšírujeme – asi 2 až 3 minúty varíme vo vriacej osolenej vode. Brokolicu necháme vychladnúť.
+Blanšírovanú brokolicu, bylinky, olej, orechy, strúhaný syr, soľ a korenie rozmixujeme na pesto. Ku koncu pridáme i ošúpané strúčiky cesnaku a mixujeme dohladka.
+V rozohriatej panvici s olejom opečieme zvyšnú na kúsky nakrájanú surovú brokolicu so štipľavou papričkou nasekanou na kolieska. Osolíme, okoreníme a restujeme. Ku koncu pridáme asi 3 lyžice vody z cestovín a čerstvé cestoviny. Ochutíme pripraveným brokolicovým pestom, stiahneme plameň a premiešame.
+### Servírovanie
+Cestoviny s brokolicovým pestom servírujeme v hlbokom tanieri, posypané čerstvo namletým korením, strúhaným syrom a nasekanými lieskovými orechmi.
+TIP: Namiesto brokolice môžeme použiť aj cuketu, penne nahradiť farfalle alebo ňokmi a bylinky vymeniť za rukolu. K cestovinám s brokolicovým pestom sa skvelo hodia aj opečené kúsky morčacieho mäsa.
+
+=== americke_syrove_makarony_s_bbq_kuracim_masom
+nazov: Americké syrové makaróny s BBQ kuracím mäsom
+pod: smotanove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/americke-syrove-makarony-s-bbq-kuracim-masom | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+250 g kuracích prsných rezňov | kuracie prsia | kuracie_prsia | 250 | g
+rastlinný olej | olej | olej | 0 | 
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+3 lyžice BBQ omáčky | BBQ omáčka | bbq_omacka | 3 | lyzica
+50 g masla | maslo | maslo | 50 | g
+1 lyžička hladkej múky | hladká múka | muka | 1 | lyzicka
+200 ml plnotučného mlieka | mlieko polotučné | mlieko | 200 | ml
+150 g syra cheddar | čedar | cedar | 150 | g
+100 g syra gouda | syr | eidam | 100 | g
+100 ml plnotučného mlieka | mlieko polotučné | mlieko | 100 | ml
+150 g kolienok | cestoviny | cestoviny | 150 | g
+[postup]
+### BBQ kuracie mäso
+Kuracie prsné rezne nakrájame na menšie kúsky a vložíme do rozohriatej panvice s olejom. Osolíme, okoreníme, pridáme 2 pretlačené strúčiky cesnaku a restujeme. Pred koncom pridáme približne 3 lyžice BBQ omáčky a ešte chvíľu restujeme.
+### Makaróny so syrom
+V hrnci necháme roztopiť maslo, prisypeme hladkú múku, opražíme a následne zalejeme mliekom. Po zhustnutí prisypeme oba syry a miešame, kým vznikne syrová omáčka.
+TIP: Ak je omáčka príliš hustá, prilejeme mlieko.
+Do syrovej omáčky pridáme cestoviny, ktoré uvaríme podľa návodu na obale.
+Ochutíme soľou a korením.
+### Servírovanie
+Syrové makaróny servírujeme s kuracím mäsom.
+
+=== spagety_allassassina
+nazov: Špagety all'assassina
+pod: paradajkove
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/spagety-allassassina | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+400 ml vody | voda | voda | 400 | ml
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+160 – 200 g špagiet | špagety | spagety | 160 | g
+soľ | soľ | sol | 0 | 
+1 lyžička kryštálového cukru | cukor | cukor | 1 | lyzicka
+6 – 7 cherry paradajok | paradajky | paradajky | 6 | ks
+## Servírovanie
+parmezán | parmezán | parmezan | 0 |  | Servírovanie
+čerstvá bazalka | bazalka | bazalka | 0 |  | Servírovanie
+[postup]
+V panvici zohrejeme olej, pridáme nasekanú štipľavú papričku, pretlačené strúčiky cesnaku, 1 lyžicu paradajkového pretlaku a 100 ml vody. Surové špagety opražíme v omáčke z oboch strán. V hrnci rozmiešame 1 lyžicu pretlaku, 300 ml vody, štipku soli a 1 lyžičku cukru.
+Vodu s pretlakom prilejeme do panvice so špagetami a varíme, kým špagety zmäknú. Keď sa voda odparí, pridáme trochu oleja a špagety na oleji zapečieme dochrumkava.
+Cherry paradajky sprudka orestujeme v panvici, v ktorej sme restovali špagety.
+### Servírovanie
+[Servírovanie] Špagety all'assassina servírujeme s nastrúhaným parmezánom a ozdobíme bazalkou.
+
+=== spagety_s_olivami_paprickami_cherry_paradajk
+nazov: Špagety s olivami, papričkami, cherry paradajkami a parmezánom
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/spagety-s-olivami-paprickami-cherry-paradajkami-parmezanom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+250 g špagiet | špagety | spagety | 250 | g
+soľ | soľ | sol | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+250 g cherry paradajok | paradajky | paradajky | 250 | g
+1 hrsť zelených olív bez kôstok | olivy | olivy | 1 | hrst
+1 hrsť čiernych olív bez kôstok | olivy | olivy | 1 | hrst
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 hrsť sušených paradajok | sušené paradajky | susene_paradajky | 1 | hrst
+čerstvá bazalka | bazalka | bazalka | 0 | 
+2 lyžice masla | maslo | maslo | 2 | lyzica
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+50 g parmezánu | parmezán | parmezan | 50 | g
+[postup]
+Špagety uvaríme vo vriacej osolenej vode podľa návodu na obale.
+Štipľavé papričky, strúčiky cesnaku a biele časti lahôdkovej cibuľky nakrájame nadrobno a orestujeme na panvici s olejom. K základu pridáme prekrojené cherry paradajky a prilejeme olej podľa potreby. Prihodíme nakrájané olivy, ochutíme soľou a korením. Následne pridáme nakrájané sušené paradajky a ďalej restujeme.
+Zelené časti lahôdkovej cibuľky a bazalku nakrájame na menšie kúsky.
+K základu pridáme maslo, prilejeme víno a restujeme, kým sa z vína odparí alkohol.
+Uvarené špagety precedíme, prihodíme k základu do panvice, pridáme pripravenú bazalku a zelené časti lahôdkovej cibuľky. Osolíme, okoreníme a premiešame.
+### Servírovanie
+Porciu špagiet servírujeme v hlbokom tanieri, ktoré na záver posypeme strúhaným parmezánom.
+
+=== fusilli_s_kuracim_masom_na_toskansky_sposob
+nazov: Fusilli s kuracím mäsom na toskánsky spôsob
+pod: paradajkove
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/fusilli-s-kuracim-masom-na-toskansky-sposob | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+soľ | soľ | sol | 0 | 
+400 g cestovín fusilli | cestoviny | cestoviny | 400 | g
+2 kuracie prsia | kuracie prsia | kuracie_prsia | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+100 g sušených paradajok | sušené paradajky | susene_paradajky | 100 | g
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+50 – 70 g parmezánu | parmezán | parmezan | 50 | g
+125 g mladého špenátu | mladý špenát | spenat | 125 | g
+[postup]
+Cestoviny uvaríme vo vriacej osolenej vode podľa návodu na obale. Kuracie prsia nakrájame na menšie kúsky. Do panvice pridáme olej, pretlačené strúčiky cesnaku a nakrájané kuracie prsia. Mäso osolíme, okoreníme. Prihodíme paradajky, prilejeme smotanu a prisypeme nastrúhaný parmezán. Uvarené cestoviny scedíme a pridáme ich do omáčky. Na záver pridáme mladý špenát a premiešame.
+
+=== strukovinove_cestoviny_s_treskou_a_olivami
+nazov: Strukovinové cestoviny s treskou a olivami
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min
+zdroj: https://kuchynalidla.sk/recepty/strukovinove-cestoviny-s-treskou-a-olivami | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+keramický mlynček s morskou soľou | soľ | sol | 0 | 
+400 g strukovinových cestovín zo zeleného hrášku | cestoviny | cestoviny | 400 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+400 g lúpaných krájaných paradajok z konzervy | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+keramický mlynček s korením (4 druhy) | korenie (4 druhy) | korenie | 0 | 
+keramický mlynček s čili | sušené čili | chilli | 0 | 
+100 g čiernych olív bez kôstok | olivy | olivy | 100 | g
+180 g cherry paradajok | paradajky | paradajky | 180 | g
+400 g filety z tresky | treska | treska | 400 | g
+čerstvá bazalka | bazalka | bazalka | 0 | 
+50 g parmezánu | parmezán | parmezan | 50 | g
+[postup]
+Strúčiky cesnaku nakrájame na plátky. V hrnci privedieme k varu osolenú vodu, v ktorej uvaríme strukovinové cestoviny domäkka (cca 4 minúty). V rozohriatej panvici s olejom opečieme plátky cesnaku dozlatista. Pridáme krájané paradajky a necháme prevrieť. Prilejeme víno, osolíme, okoreníme a ochutíme s čili. Pridáme čierne olivy, cherry paradajky nakrájané na polovice a na kocky nakrájanú tresku. Varíme cca 3 minúty a prihodíme natrhané lístky bazalky. Do panvice pridáme cestoviny s trochou vody a necháme dovariť.
+### Servírovanie
+Strukovinové cestoviny servírujeme v hlbšom tanieri, pokvapkáme olivovým olejom, okoreníme, posypeme hoblinami parmezánu a ozdobíme lístkom bazalky.
+
+=== spagety_s_chorizom_kuracim_masom_a_paradajka
+nazov: Špagety s chorizom, kuracím mäsom a paradajkami
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/spagety-s-chorizom-kuracim-masom-a-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+2 cibule | cibuľa | cibula | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 štipľavé papričky | štipľavá paprička | chilli_paprika | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+500 g kuracích pŕs | kuracie prsia | kuracie_prsia | 500 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+400 g lúpaných paradajok v konzerve | paradajky | paradajky | 400 | g
+100 g Choriza extra | chorizo | klobasa | 100 | g
+300 g špagiet | špagety | spagety | 300 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+## Ešte budeme potrebovať
+50 g parmezánu | parmezán | parmezan | 50 | g | Ešte budeme potrebovať
+[postup]
+Cibuľu, cesnak a štipľavú papričku bez jadierok nakrájame nadrobno. V rozpálenej panvici na olivovom oleji orestujeme cibuľu a následne pridáme kuracie prsia nakrájané na kocky, cesnak a štipľavé papričky. Osolíme, okoreníme a sprudka orestujeme. Podlejeme vínom, pridáme paradajky z konzervy, chorizo nakrájame na menšie kúsky a všetko spolu povaríme. V prípade potreby podlejeme vodou. Pred koncom pridáme uvarené špagety podľa návodu na obale, prisypeme petržlenovú vňať a všetko spolu premiešame.
+### Servírovanie
+Špagety s chorizom, kuracím mäsom a paradajkami podávame so strúhaným parmezánom.

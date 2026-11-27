@@ -1,0 +1,445 @@
+=== tekvicove_rizoto_s_kuracimi_platkami_v_schwa
+nazov: Tekvicové rizoto s kuracími plátkami v schwarzwaldskej šunke
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/tekvicove-rizoto-s-kuracimi-platkami-v-schwarzwaldskej-sunke | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+350 g tekvice Hokkaido | tekvica Hokkaido | tekvica | 350 | g
+50 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 50 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+3 lyžice masla | maslo | maslo | 3 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+100 ml bieleho suchého vína | biele suché víno | vino_biele | 100 | ml
+200 g ryže arborio | ryža | ryza | 200 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+chilli korenie | štipľavá paprička | chilli_paprika | 0 | 
+asi 600 ml hydinového vývaru | hydinový vývar | vyvar | 600 | ml
+800 g kuracie stehenné rezne | kuracie stehná | kuracie_stehna | 800 | g
+8 plátkov schwarzwaldskej šunky | šunka | sunka | 8 | ks
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+8 polosušených cherry paradajok | paradajky | paradajky | 8 | ks
+[postup]
+### Tekvicové rizoto
+Tekvicu zbavíme jadierok, ošúpeme a nastrúhame. Z parmezánu vytvoríme niekoľko hobliniek a zvyšok nastrúhame.
+V panvici rozohrejeme olej s lyžicou masla, na ktorej opečieme nakrájanú cibuľu s cesnakom. Následne pridáme nastrúhanú tekvicu. Krátko opečieme, podlejeme vínom, prikryjeme pokrievkou a asi 5 minút dusíme. Potom pridáme suchú ryžu, osolíme, okoreníme a podľa chuti prisypeme chilli. Restujeme a postupne podlievame vývarom.
+Pred servírovaním dokončíme dvomi lyžicami masla, strúhaným parmezánom a na kolieska nakrájanou lahôdkovou cibuľkou.
+### Kuracie plátky
+Kuracie rezne očistíme, okoreníme a každý kúsok zabalíme do šunky s lístkami bazalky. Rolády upevníme špajdľou a opekáme sprudka v panvici s rozohriatym olejom zo všetkých strán. Potom stiahneme plameň a pod pokrievkou necháme dôjsť. Z hotových rolád vytiahneme špajdle a nakrájame na plátky.
+### Servírovanie
+Do hlbokého taniera naservírujeme porciu tekvicového rizota a navrch položíme kuracie plátky. Dozdobíme polosušenými paradajkami, hoblinkami parmezánu, niekoľkými kvapkami oleja a lístkami čerstvej bazalky.
+
+=== pecena_ryza_s_hlivou_spenatom
+nazov: Pečená ryža s hlivou a špenátom
+pod: ryzove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min
+zdroj: https://kuchynalidla.sk/recepty/pecena-ryza-s-hlivou-spenatom | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+400 g hlivy ustricovej | hliva ustricová | hliva | 400 | g
+200 g mladého špenátu | mladý špenát | spenat | 200 | g
+200 g jazmínovej ryže | ryža | ryza | 200 | g
+800 ml vody | voda | voda | 800 | ml
+1 citrón | citrón | citron | 1 | ks
+[postup]
+Na rozohriatej panvici s olejom opekáme na jemno nakrájanú cibuľu. Po 5 minútach primiešame nasekaný cesnak, soľ a čierne korenie. Hlivu pokrájame na tenké rezance a pridáme k surovinám do panvice. Opekáme a občas miešame 5 – 7 minút, kým sa odparí väčšina tekutiny uvoľnená z húb. Prihodíme na tenké rezance nakrájaný špenát a miešame ďalšie dve minúty. Prisypeme ryžu, zalejeme vodou a pečieme v rúre vyhriatej na 200 °C približne polhodinu. Po dopečení necháme panvicu ešte 10 minút v rúre s pootvorenými dvierkami.
+Obsah panvice po dopečení prelejeme šťavou z citróna, zľahka premiešame vidličkou a podľa potreby dochutíme soľou.
+### Servírovanie
+Ryžu pečenú v rúre servírujeme ako hlavné jedlo so šalátom z čerstvej zeleniny a plátkom citróna. Je však vhodná aj ako príloha.
+TIP: Pečená ryža s hlivou a špenátom je príkladom bohatého a chutného “jednohrncového” hlavného jedla, ktoré vyzerá aj chutí ako tekutejšie talianske risotto aj bez použitia masla, vína, vývaru či parmezánu a času stráveného miešaním.
+
+=== bulgur_s_chrumkavou_kapustou
+nazov: Bulgur s chrumkavou kapustou
+pod: obilniny
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min
+zdroj: https://kuchynalidla.sk/recepty/bulgur-s-chrumkavou-kapustou | Kuchyňa Lidla | Martin Pyco Rausch |  | 
+jazyk: sk
+[suroviny]
+## Bulgur
+2 lyžice prepusteného alebo ghee masla | maslo | maslo | 2 | lyzica | Bulgur
+100 g šalotky | šalotka | salotka | 100 | g | Bulgur
+1 lyžička soli | soľ | sol | 1 | lyzicka | Bulgur
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Bulgur
+250 g bulguru | bulgur | bulgur | 250 | g | Bulgur
+50 ml pasírovaných paradajok | pasírované paradajky | pasirovane | 50 | ml | Bulgur
+450 ml vody | voda | voda | 450 | ml | Bulgur
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Bulgur
+## Chrumkavá kapusta
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Chrumkavá kapusta
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks | Chrumkavá kapusta
+1 menšia červená kapusta (500 g) | červená kapusta | kapusta_cervena | 1 | ks | Chrumkavá kapusta
+1 lyžica medu | med | med | 1 | lyzica | Chrumkavá kapusta
+1 lyžica citrónovej šťavy | citrón | citron | 1 | lyzica | Chrumkavá kapusta
+2 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 2 | lyzica | Chrumkavá kapusta
+[postup]
+### Bulgur
+[Bulgur] V menšom hrnci roztopíme maslo, pridáme nasekané šalotky a opekáme 4 – 5 minút. Potom osolíme, okoreníme a prisypeme bulgur. Dôkladne premiešame, aby sa bulgur zľahka opiekol. Podlejeme pasírovanými paradajkami a miešame ďalšiu minútu. Napokon prilejeme vodu, privedieme do varu a pridáme posekanú petržlenovú vňať. Hrniec prikryjeme pokrievkou a na strednej intenzite varíme 10 minút. Po dovarení necháme bulgur pod pokrievkou minimálne 10 minút postáť, aby vsiakol všetku tekutinu.
+### Chrumkavá kapusta
+[Chrumkavá kapusta] Vo väčšej panvici (ideálne wok) zohrejeme olej a pridáme cesnak nakrájaný na tenké plátky. Na miernom plameni zľahka opekáme 2 – 3 minúty, aby cesnak uvoľnil arómu a chuť do oleja.
+[Chrumkavá kapusta] Červenú kapustu pokrájame na rezance a vložíme do panvice. Miešame a opekáme 2 minúty. Kapusta sa ohreje a mierne opečie, naďalej však ostane chrumkavá.
+[Chrumkavá kapusta] Podlejeme zálievkou, ktorú pripravíme zmiešaním medu, citrónovej šťavy a sójovej omáčky. Miešame a opekáme ešte jednu minútu. Na záver dochutíme soľou podľa potreby.
+### Servírovanie
+Bulgur servírujeme v pomere 1:1 s opečenou kapustou.
+TIP: K porcii môžeme pridať aj dávku čerstvého hlávkového šalátu alebo rukoly a získať tak ľahký hlavný chod. Bulgur aj opečená kapusta skvelo poslúžia ako samostatné či kombinované prílohy k iným jedlám a nahradia tak zemiaky, ryžu, cestoviny alebo pečivo.
+
+=== lososove_rizoto_so_cherry_paradajkami_bazalk
+nazov: Lososové rizoto so cherry paradajkami a bazalkou
+pod: rizota
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/lososove-rizoto-so-cherry-paradajkami-bazalkou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+olivový olej | olivový olej | olivovy_olej | 0 | 
+3 stonky stonkového zeleru | stonkový zeler | zeler_stopkovy | 3 | ks
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 bobkový list | bobkové listy | bobkovy_list | 1 | ks
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+300 g cherry paradajok | paradajky | paradajky | 300 | g
+500 g filety z lososa atlantického | losos | losos | 500 | g
+200 g ryže Arborio | ryža | ryza | 200 | g
+200 ml bieleho suchého vína | biele suché víno | vino_biele | 200 | ml
+1,5 l zeleninového vývaru | zeleninový vývar | vyvar | 1500 | ml
+50 g parmezánu | parmezán | parmezan | 50 | g
+čerstvá bazalka | bazalka | bazalka | 0 | 
+2 lyžice masla | maslo | maslo | 2 | lyzica
+šťava z 1 citróna | citrón | citron | 1 | ks
+[postup]
+V panvici na oleji orestujeme nadrobno nakrájaný zeler a cibuľku. Pridáme bobkový list, ochutíme soľou, korením a podľa potreby prilejeme olej.
+Cherry paradajky prekrojíme na polovicu. Kožu z lososa odstránime a nakrájame na menšie kúsky. Do základu prisypeme ryžu, krátko orestujeme a prilejeme biele suché víno. Chvíľu povaríme a postupne prilievame horúci zeleninový vývar.
+TIP: Vývar pridávame postupne tak, aby bola počas varenia ryža stále zaliata.
+Prihodíme nakrájané cherry paradajky a 5 minút pred dovarením pridáme k ryži nakrájaného lososa. Ochutíme podľa potreby soľou a korením, pridáme nastrúhaný parmezán, nasekanú bazalku, zelené časti lahôdkovej cibuľky, maslo a šťavu z citróna. Premiešame a na záver ochutíme podľa potreby.
+### Servírovanie
+Lososové rizoto servírujeme v hlbokom tanieri ozdobené lístkami bazalky.
+
+=== talianske_rizoto_s_krevetami
+nazov: Talianske rizoto s krevetami
+pod: rizota
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/talianske-rizoto-s-krevetami | Kuchyňa Lidla | Viktor Nagy |  | 
+jazyk: sk
+[suroviny]
+200 g kreviet | krevety | krevety | 200 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+½ lyžičky sladkej mletej papriky | mletá sladká paprika | paprika_mleta | 0.5 | lyzicka
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 šalotka | šalotka | salotka | 1 | ks
+200 g Arborio ryže | ryža | ryza | 200 | g
+kôra z ½ citróna | citrónová kôra | citron_kora | 0 | 
+70 ml bieleho suchého vína | biele suché víno | vino_biele | 70 | ml
+zeleninový vývar | vývar | vyvar | 0 | 
+50 g masla | maslo | maslo | 50 | g
+parmezán (podľa chuti) | parmezán | parmezan | 0 | 
+## Servírovanie
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Servírovanie
+1 citrón | citrón | citron | 1 | ks | Servírovanie
+[postup]
+V mise zmiešame krevety, soľ korenie, pretlačený strúčik cesnaku, sladkú mletú papriku a olej. Krevety preložíme na rozpálenú panvicu s pár kvapkami oleja a orestujeme. Orestované krevety preložíme nabok a do panvice, v ktorej sme ich restovali pridáme nasekanú šalotku. Prilejeme olej a prisypeme ryžu. Orestujeme, prisypeme nastrúhanú citrónovú kôru a podlejeme bielym vínom.
+Počkáme, kým sa z vína odparí alkohol a postupne prilievame vývar, v ktorom budeme variť ryžu. Vývar pridávame až vtedy, keď sa objem tekutín z panvice vyparí a zhustne. Do takmer uvarenej ryže prihodíme maslo a nastrúhaný parmezán. Rizoto miešame, kým získa požadovanú konzistenciu.
+Na talianske rizoto pridáme pripravené krevety, posypeme petržlenovou vňaťou a ozdobíme plátkom citróna.
+
+=== grecke_kura_s_ryzou
+nazov: Grécke kura s ryžou
+pod: ryzove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/grecke-kura-s-ryzou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+male_fotky: áno
+[suroviny]
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 | 
+200 g červenej cibule | červená cibuľa | cervena_cibula | 200 | g
+300 g cukety | cuketa | cuketa | 300 | g
+soľ | soľ | sol | 0 | 
+čierne mleté korenie | mleté čierne korenie | korenie | 0 | 
+sušený tymian | tymian | tymian | 0 | 
+oregano | oregano | oregano | 0 | 
+500 g mletej kuracieho mäsa | kuracie prsia | kuracie_prsia | 500 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+200 g cherry paradajok | paradajky | paradajky | 200 | g
+hrsť čerstvej mäty | mäta čerstvá | mata | 0 | 
+hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 0 | 
+300 g varenej dlhozrnnej ryže | ryža | ryza | 300 | g
+## Ešte budeme potrebovať
+200 g syru feta | feta | feta | 200 | g | Ešte budeme potrebovať
+100 g kalamata olív | olivy | olivy | 100 | g | Ešte budeme potrebovať
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |  | Ešte budeme potrebovať
+na ozdobu čerstvú petržlenovú vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Ešte budeme potrebovať
+[postup]
+V rozohriatej panvici s olivovým olejem orestujeme červenú cibuľu a cuketu nakrájanú na malé kocky. Osolíme, okoreníme, pridáme tymian a oregano. Po orestovaní odložíme bokom. Do rovnakej panvici prilejeme opäť trochu olivového oleja, pridáme mleté kuracie mäso a orestujeme. K zarestovanému mäsu pridáme najemno nakrájaný cesnak, cherry paradajky nakrájané na štvrťky a necháme podusiť. Do panvice naspäť pridáme orestovanú cuketu s cibuľou, zamiešame, pridáme nahrubo nasekané bylinky – mätu a petržlenovú vňať, varenú ryžu a dobre premiešame.
+### Servírovanie
+Na tanieri dokončíme syrom feta nakrájaným na kocky a kalamata olivami, polejeme olivovým olejom a posypeme nasekanou petržlenovou vňaťou.
+
+=== zeleninove_rizoto_s_kacacimi_stehnami
+nazov: Zeleninové rizoto s kačacími stehnami
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 10 min
+zdroj: https://kuchynalidla.sk/recepty/zeleninove-rizoto-s-kacacimi-stehnami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+2 kačacie stehná | kačica | kacica | 2 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+200 g guľatozrnnej ryže | ryža | ryza | 200 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 mrkvy | mrkva | mrkva | 2 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+1 cuketa | cuketa | cuketa | 1 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+100 g cherry paradajok | paradajky | paradajky | 100 | g
+1 lyžička mletej sladkej papriky | mletá sladká paprika | paprika_mleta | 1 | lyzicka
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 citrón | citrón | citron | 1 | ks
+rukola (na ozdobenie) | rukola | rukola | 0 | 
+[postup]
+Kačacie stehná umyjeme a osušíme. Osolíme, okoreníme a pečieme pri teplote 180 °C približne 1 hodinu dochrumkava. Upečené kačacie stehná necháme trochu vychladnúť a mäso oberieme od kostí. Mäso aj s kožou nakrájame na menšie kúsky.
+Ryžu prepláchneme studenou vodou a uvaríme vo vriacej osolenej vode domäkka. Potom scedíme a necháme odkvapkať.
+V hlbšej panvici alebo woku rozohrejeme trochu olivového oleja, na ktorom orestujeme nadrobno nasekanú cibuľu a mrkvu. Ochutíme soľou a korením. Po chvíli pridáme nasekaný cesnak, na malé kocky nakrájanú cuketu a premiešame. Zo štipľavej papričky odstránime jadierka, nasekáme ju nadrobno a pridáme na panvicu. Keď je zelenina orestovaná dozlatista, pridáme nakrájané cherry paradajky a mletú papriku. Krátko spolu orestujeme a prisypeme rozmrazený hrášok. Premiešame a stiahneme z ohňa. Pridáme nakrájané kačacie mäso, scedenú ryžu a nasekanú petržlenovú vňať. Dôkladne premiešame, ochutíme citrónovou šťavou, prípadne soľou a čiernym korením.
+### Servírovanie
+Kačacie rizoto servírujeme v hlbokom tanieri, ozdobené lístkami rukoly a pokvapkané pár kvapkami olivového oleja a citrónovej šťavy
+
+=== quinoa_so_pstruhom_na_pare
+nazov: Quinoa so pstruhom na pare
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/quinoa-so-pstruhom-na-pare | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+2 pstruhy dúhové | pstruh | pstruh | 2 | ks
+1 l vody | voda | voda | 1000 | ml
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml
+3 guľôčky čierneho korenia | celé čierne korenie | korenie_cele | 3 | ks
+3 guľôčky nového korenia | nové korenie | nove_korenie | 3 | ks
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+čerstvá bazalka | bazalka | bazalka | 0 | 
+100 g quinoy | quinoa | quinoa | 100 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+½ štipľavej papričky | štipľavá paprička | chilli_paprika | 0.5 | ks
+100 ml hydinového vývaru | hydinový vývar | vyvar | 100 | ml
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+8 cherry paradajok | paradajky | paradajky | 8 | ks
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+drevorubačské pečivo (ideálne z predchádzajúceho dňa) | pečivo | chlieb | 0 | 
+[postup]
+Do hrnca s 1 l vody pridáme víno, korenie, bobkové listy, petržlenovú vňať a bazalku natrhané na menšie  kúsky. Varíme, pokým sa zo všetkých ingrediencií uvoľní aróma.
+Quinou varíme podľa návodu na obale. Na panvici s rozohriatym olejom speníme nadrobno nakrájanú cibuľu s cesnakom a na kolieska nakrájanú štipľavú papričku. Podlejeme vývarom a prisypeme uvarenú quinou. Ochutíme soľou a korením. Stiahneme z ohňa, pridáme cherry paradajky nakrájané na kúsky, lahôdkovú cibuľku na kolieska a nasekanú petržlenovú vňať. Premiešame a necháme chvíľu odpočívať.
+Pstruhov vykostíme a vyfiletujeme.
+TIP: Video, ako filetovať ryby nájdete na našej stránke v sekcií Triky.
+Filety osolíme, okoreníme a vložíme do naparovacieho hrnca. Pokvapkáme ich olivovým olejom a varíme na pare pod pokrievkou približne 2 – 3 minúty. Mäso by malo zostať šťavnaté, nie vysušené.
+Pečivo nakrájame na tenké plátky. Poukladáme ich vedľa seba na plech a pečieme vo vyhriatej rúre pri 100 °C približne 15 minút.
+### Servírovanie
+Rybu na pare podávame s quinoou a chipsami, ktoré sme pripravili z drevorubačského pečiva. Dozdobíme lístkami bazalky, petržlenovej vňate a pokvapkáme olivovým olejom.
+
+=== rizoto_so_sumcekom_africkym_a_paradajkami
+nazov: Rizoto so sumčekom africkým a paradajkami
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/rizoto-so-sumcekom-africkym-a-paradajkami | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 sumček africký | sumček | sumec | 1 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 – 3 stopky stopkového zeleru | stonkový zeler | zeler_stopkovy | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+1 fenikel | fenikel | fenikel | 1 | ks
+250 g cherry paradajok | paradajky | paradajky | 250 | g
+200 g ryže Arborio | ryža | ryza | 200 | g
+čerstvý tymian | tymian | tymian | 0 | 
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml
+200 g krájaných lúpaných paradajok z konzervy | krájané paradajky v konzerve | paradajky_kraj | 200 | g
+približne 1,5 l teplého nesoleného zeleninového alebo hydinového vývaru | hydinový vývar | vyvar | 0 | 
+3 lyžice masla | maslo | maslo | 3 | lyzica
+šťava z 1 citróna | citrón | citron | 1 | ks
+1 hrsť rukoly | rukola | rukola | 1 | hrst
+[postup]
+Nadrobno nakrájanú cibuľu a stopkový zeler podusíme na olivovom oleji. Ochutíme soľou, korením a bobkovými listami. Po chvíli pridáme na menšie kúsky nakrájaný fenikel a cherry paradajky na ½ alebo ¼. Keď zelenina trochu zmäkne, prisypeme ryžu Arborio a nasekaný tymian. Podlejeme vínom a počkáme, kým sa z neho odparí alkohol. Potom prilejeme paradajky z konzervy a premiešame.
+Teplý vývar pridávame k rizotu postupne po naberačkách, aby bola ryža vždy iba trochu zaliata a vzniklo krémové rizoto. Približne po 20 minútach (keď je ryža uvarená) primiešame 2 lyžice masla a šťavu z ½ citróna. Stiahneme z ohňa, prikryjeme pokrievkou a necháme niekoľko minút odpočívať.
+Medzitým pripravíme zo sumčeka filety a odstránime z nich kožu. Každú filetu rozdelíme na menšie kúsky, ktoré ochutíme soľou, korením a čerstvým tymianom. Opekáme ich na rozpálenej panvici s olivovým olejom z každej strany dozlatista. Na záver k nemu pridáme 1 lyžicu masla a šťavu z ½ citróna.
+### Servírovanie
+Na tanier naservírujeme rizoto a naň 1 – 2 kúsky sumčeka. Dozdobíme lístkami rukoly a pokvapkáme olivovým olejom.
+
+=== bulgur_s_hubami_a_bravcovym_kare
+nazov: Bulgur s hubami a bravčovým karé
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min
+zdroj: https://kuchynalidla.sk/recepty/bulgur-s-hubami-a-bravcovym-kare | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+600 g bravčového karé bez kosti | bravčové karé | bravcova_kotleta | 600 | g
+rastlinný olej | olej | olej | 0 | 
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+200 g šampiňónov | šampiňóny | sampinony | 200 | g
+200 g bulguru | bulgur | bulgur | 200 | g
+300 ml bravčového vývaru | vývar | vyvar | 300 | ml
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+morská soľ v mlynčeku | soľ | sol | 0 | 
+50 g masla | maslo | maslo | 50 | g
+30 g syra grana padano | grana padano | parmezan | 30 | g
+1 lahôdková cibuľka | lahôdková cibuľka | cibulka_jarna | 1 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+bylinkové maslo (5 lyžíc masla, bazalka, petržlenová vňať, pažítka) | maslo | maslo | 0 | 
+čerstvá bazalka na ozdobu | bazalka | bazalka | 0 | 
+[postup]
+Na rozohriatej panvici s rastlinným olejom orestujeme nadrobno nasekaný cesnak a cibuľu. Pridáme 100 g šampiňónov nakrájaných na menšie kúsky, prisypeme bulgur a krátko orestujeme. Podlejeme vývarom. Osolíme, okoreníme a varíme na miernom plameni domäkka (približne 25 minút). Podľa potreby prilievame vývar. Pred dokončením primiešame maslo, nastrúhaný syr grana padano, na kolieska nakrájanú lahôdkovú cibuľku a nasekanú petržlenovú vňať.
+Plátky bravčového karé osolíme, okoreníme a opečieme z každej strany na rozohriatej panvici s  rastlinným olejom. Tesne pred dokončením pridáme na každý plátok 1 lyžicu bylinkového masla, ktoré sme pripravili zmiešaním zmäknutého masla a nasekaných byliniek. Mäso necháme pod pokrievkou odpočívať.
+Na rozohriatej panvici opečieme zvyšné šampiňóny nakrájané na kúsky, osolíme, okoreníme  a pridáme k nim 1 lyžicu bylinkového masla.
+### Servírovanie
+Plátky bravčového karé podávame s hubovým bulgurom, opečenými šampiňónmi a ozdobené lístkami bazalky.
+
+=== bulgur_so_zeleninou_a_mletym_masom
+nazov: Bulgur so zeleninou a mletým mäsom
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/bulgur-so-zeleninou-a-mletym-masom | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+400 g mletého mäsa mix | mleté mäso | mlete | 400 | g
+olivový olej | olivový olej | olivovy_olej | 0 | 
+50 g červenej cibule | červená cibuľa | cervena_cibula | 50 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 štipľavá paprička | štipľavá paprička | chilli_paprika | 1 | ks
+100 g koreňovej zeleniny (mrkva, zeler, petržlen) | mrkva | mrkva | 100 | g
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+sladká mletá paprika | červená paprika | paprika_cervena | 0 | 
+400 g krájaných lúpaných paradajok | krájané paradajky v konzerve | paradajky_kraj | 400 | g
+3 bobkové listy | bobkové listy | bobkovy_list | 3 | ks
+500 ml vývaru | vývar | vyvar | 500 | ml
+100 g kukurice | kukurica | kukurica | 100 | g
+150 g bulguru | bulgur | bulgur | 150 | g
+200 g farebnej papriky (červená, zelená a žltá) | červená paprika | paprika_cervena | 200 | g
+100 g cukety | cuketa | cuketa | 100 | g
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+100 g syra grana padano | grana padano | parmezan | 100 | g
+[postup]
+Na panvici s rozohriatym olejom restujeme nadrobno nakrájanú červenú cibuľu a cesnak na plátky. Po chvíli pridáme štipľavú papričku nakrájanú na kolieska a koreňovú zeleninu na malé kocky. Opekáme, kým zelenina trochu nezmäkne. Osolíme, okoreníme, pridáme mleté mäso a restujeme dozlatista. Pridáme mletú papriku, paradajky z konzervy a bobkové listy. Podlejeme vývarom a necháme prejsť varom. Potom prisypeme kukuricu, bulgur a varíme na miernom plameni pod pokrievkou domäkka.
+Farebné papriky a cuketu nakrájame na kocky. Opečieme ich na panvici s rozohriatym olivovým olejom. Ochutíme soľou a korením.
+### Servírovanie
+Hotové jedlo ozdobíme opečenými paprikami a cuketou, posypeme nasekanou petržlenovou vňaťou a hoblinkami syra grana padano.
+
+=== paella_s_chorizom_a_pecenou_prazmou
+nazov: Paella s chorizom a pečenou pražmou
+pod: ryzove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min
+zdroj: https://kuchynalidla.sk/recepty/paella-s-chorizom-a-pecenou-prazmou | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+1 pražma (cca 500 g) | pražma | prazma | 1 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+olivový olej | olivový olej | olivovy_olej | 0 | 
+1 citrón | citrón | citron | 1 | ks
+čerstvý tymian | tymian | tymian | 0 | 
+200 g choriza | chorizo | klobasa | 200 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 bobkové listy | bobkové listy | bobkovy_list | 2 | ks
+3 papriky (červená a žltá) | červená paprika | paprika_cervena | 3 | ks
+200 g guľatozrnnej ryže | ryža | ryza | 200 | g
+100 ml suchého bieleho vína | biele suché víno | vino_biele | 100 | ml
+zeleninový vývar (podľa potreby) | vývar | vyvar | 0 | 
+1 hrsť zelených a čiernych olív bez kôstok | olivy | olivy | 1 | hrst
+50 g masla | maslo | maslo | 50 | g
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 | 
+[postup]
+Umytú a osušenú pražmu ochutíme po oboch stranách soľou a korením. Preložíme ju do zapekacej misy, dno ktorej sme vymastili olivovým olejom. Do ryby vložíme mesiačiky citróna a čerstvý tymian. Rybu pokvapkáme olivovým olejom a posypeme lístkami tymianu. Pečieme v rúre vyhriatej na 200 °C približne 30 minút.
+Medzitým pripravíme paellu. Na rozohriatej panvici s olivovým olejom opečieme na menšie kocky nakrájané chorizo. Po chvíli pridáme nadrobno nakrájanú cibuľu, cesnak a bobkový list. Keď sú orestované do zlatohneda, pridáme na kocky nakrájané papriky. Osolíme a okoreníme. Prisypeme ryžu, premiešame a podlejeme vínom.
+TIP: Do paelly môžeme v tomto momente pridať aj paradajky z konzervy.
+Keď sa z vína odparí alkohol, prilievame za občasného miešania po naberačkách vývar, kým nie je paella uvarená. Chvíľu pred dokončením pridáme citrónovú šťavu, olivy, ktoré stačí rukami rozdeliť na menšie kúsky a maslo. Premiešame a necháme niekoľko minút odpočívať. Pred servírovaním odstránime bobkové listy a primiešame nasekanú lahôdkovú cibuľku.
+### Servírovanie
+Hotovú rybu pokvapkáme citrónovou šťavou a paellu posypme nasekanou petržlenovou vňaťou.
+
+=== quinoa_so_zeleninou_telacimi_reznami_a_bazal
+nazov: Quinoa so zeleninou, teľacími rezňami a bazalkou
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/quinoa-so-zeleninou--telacimi-reznami-a-bazalkou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Šalát
+150 g quinoy | quinoa | quinoa | 150 | g | Šalát
+¼ čerstvej uhorky | šalátová uhorka | uhorka | 0.25 | ks | Šalát
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks | Šalát
+8 cherry paradajok | paradajky | paradajky | 8 | ks | Šalát
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks | Šalát
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 |  | Šalát
+morská soľ v mlynčeku | soľ | sol | 0 |  | Šalát
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Šalát
+olivový olej | olivový olej | olivovy_olej | 0 |  | Šalát
+šťava z 1 citróna | citrón | citron | 1 | ks | Šalát
+## Teľací rezeň
+4 teľacie rezne | teľacie rezne | telecie | 4 | ks | Teľací rezeň
+hladká múka (na obalenie) | hladká múka | muka | 0 |  | Teľací rezeň
+2 – 3 vajcia | vajcia | vajce | 2 | ks | Teľací rezeň
+200 g strúhanky | strúhanka | struhanka | 200 | g | Teľací rezeň
+100 g syra grana padano | grana padano | parmezan | 100 | g | Teľací rezeň
+rastlinný olej | olej | olej | 0 |  | Teľací rezeň
+čerstvá bazalka na ozdobu | bazalka | bazalka | 0 |  | Teľací rezeň
+[postup]
+### Šalát
+[Šalát] Quinou uvaríme podľa návodu na obale, scedíme a necháme odkvapkať. Potom k nej pridáme na kocky nakrájanú uhorku a papriku, 1/4 cherry paradajok, najemno nasekanú červenú cibuľu a nahrubo nasekanú petržlenovú vňať. Osolíme, okoreníme, pokvapkáme olejom, citrónovou šťavou, premiešame a necháme odstáť, aby sa všetky chute spojili.
+### Teľací rezeň
+[Teľací rezeň] Teľacie rezne naklepeme, okoreníme, osolíme a obalíme v trojobale – najskôr v múke, potom v rozšľahaných vajíčkach a na koniec v strúhanke, ktorú sme zmiešali s nastrúhaným syrom grana padano.
+[Teľací rezeň] Vypražíme ich z oboch strán dozlatista v rozohriatej panvici s rastlinným olejom, do ktorého sme pridali ešte trochu olivového oleja. Hotové rezne preložíme na papierové utierky, aby sme ich zbavili prebytočného tuku.
+### Servírovanie
+Teľacie rezne podávame so šalátom z quinoy a dozdobíme čerstvou bazalkou.
+
+=== plnena_cuketa_s_kuracim_masom_a_ryzou
+nazov: Plnená cuketa s kuracím mäsom a ryžou
+pod: ryzove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=55 min
+zdroj: https://kuchynalidla.sk/recepty/plnena-cuketa-s-kuracim-masom-a-ryzou | Kuchyňa Lidla | LIDL |  | 
+jazyk: sk
+[suroviny]
+150 g dlhozrnnej ryže | ryža | ryza | 150 | g
+400 g kuracích pŕs | kuracie prsia | kuracie_prsia | 400 | g
+4 menšie cukety | cuketa | cuketa | 4 | ks
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+100 g smotanovej nátierky | krémový syr (Lučina, Philadelphia) | kremovy_syr | 100 | g
+½ uhorky | šalátová uhorka | uhorka | 0.5 | ks
+1 lyžička karí korenia | karí korenie | kari_korenie | 1 | lyzicka
+morská soľ v mlynčeku | soľ | sol | 0 | 
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+maslo (na vymastenie zapekacej misy) | maslo | maslo | 0 | 
+[postup]
+Ryžu uvaríme podľa návodu na obale. Kuracie prsia umyjeme a osušíme. Očistíme ich od šliach a krvavých stôp. Nakrájame ich na malé kocky.
+Umyté cukety rozrežeme pozdĺžne na polovicu. Lyžicou z nich vyberieme dužinu, ktorú nakrájame na menšie kúsky. Cibuľu nasekáme nadrobno a restujeme ju spolu s nakrájaným mäsom a dužinou z cukety v hrnci s rozohriatym olivovým olejom (približne 5 – 7 minút). Ochutíme soľou, čiernym a karí korením.
+Uvarenú ryžu scedíme a necháme odkvapkať. Primiešame ju k opečenej zmesi spolu so smotanovým syrom.
+Vydlabané cukety preložíme do maslom vymastenej zapekacej misy. Každú osolíme, okoreníme a naplníme ryžovo-mäsovou zmesou. Pečieme v rúre vyhriatej na 200 °C približne 20 – 25 minút.
+Medzitým nakrájame umytú a osušenú uhorku na tenké plátky. Plátky napichneme na špáradlá tak, aby pripomínali lodné plachty a ozdobíme s nimi upečené cukety.
+Podávame so zvyšnou ryžovo-mäsovou plnkou alebo ľahkým listovým šalátom.
