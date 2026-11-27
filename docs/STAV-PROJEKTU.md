@@ -1430,6 +1430,13 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     a kontrola, že karta docvakla); pozadie z maličkej 20 px kópie fotky roztiahnutej na plochu (`tinyBg.ts`, bez
     filtra); prednačítanie a rozbalenie (`decode()`) fotiek susedných receptov vopred; tlačidlá a štítky na karte
     s tmavým polopriehľadným pozadím namiesto rozmazania (`styles/perf.css`).
+    **Ochutnávač – nový vzhľad (27. 11., pokyn majiteľa: vrátiť rozmazané pozadie, výkon, profesionálny dizajn):**
+    pozadie je znova rozmazaná kópia fotky (vzhľad blur(30px) brightness(.8) saturate(1.15)), ale vypočíta sa raz
+    v `tinyBg.ts` (96 px plátno v tvare obrazovky, trojitý box blur ≈ Gauss, úprava jasu/sýtosti) pri prednačítaní
+    a zobrazuje sa ako hotový obrázok – pri posúvaní žiadny filter; z fotky aj prevládajúca farba (`--tint`), do ktorej
+    prechádza spodok karty pod textom; fotka na šírku s rozpitým horným a dolným okrajom (mask-image), tvar fotky
+    známy vopred (bez poskočenia). Rozhranie: typografia (krajina, názov max. 3 riadky, údaje v riadku s bodkami),
+    jednotné tlačidlá vpravo a v lište bez rozmazania, väčšie „Celý recept“, skryté „1/1“.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

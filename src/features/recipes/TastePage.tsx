@@ -27,7 +27,7 @@ import { duration } from "./book";
 import { bookPhotos } from "./kniha";
 import { RCATS, art, useRecipeFacts } from "./mk";
 import { PhotoSwiper } from "./Photos";
-import { preloadPhoto } from "./tinyBg";
+import { backdropOf, preloadPhoto } from "./tinyBg";
 import { AddRecipeSheet, HaveSheet, PlanSheet } from "./sheets";
 import { feedRound, isBreak, withBreaks, type FeedRecipe } from "./taste";
 import type { Recipe } from "./types";
@@ -412,9 +412,12 @@ const TasteCard = memo(
       } else tap.current = { t: now, x, y };
     };
     const kind = r.book?.cuisine;
+    // farba z fotky (vypočítaná pri prednačítaní) – prechod pod textom nadväzuje na farby jedla
+    const first = bookPhotos(r).urls[0];
+    const tint = first ? backdropOf(first)?.tint : undefined;
 
     return (
-      <section className="tst-card" data-k={k} aria-label={r.name}>
+      <section className="tst-card" data-k={k} aria-label={r.name} style={tint ? ({ "--tint": tint } as React.CSSProperties) : undefined}>
         <div className="tst-ph" onClick={onTap}>
           <PhotoSwiper r={r} feed active={active} near={near} />
         </div>

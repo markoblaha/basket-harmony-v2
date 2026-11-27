@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { t } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import { bookPhotos } from "./kniha";
-import { makeTinyBg, tinyBgOf } from "./tinyBg";
+import { backdropOf, makeBackdrop, type Backdrop } from "./tinyBg";
 import { art } from "./mk";
 import type { Recipe } from "./types";
 
@@ -32,6 +32,16 @@ type Props = {
   /** Recept je blízko (feed) – načítajú sa všetky jeho fotky, inak len prvá. */
   near?: boolean;
 };
+
+/** Pozadie a farba z fotky priamo do štýlu (bez prekreslenia Reactom); farba prvej fotky zafarbí prechod pod textom. */
+function applyBackdrop(img: HTMLImageElement, bd: Backdrop, first: boolean) {
+  const cell = img.parentElement;
+  if (cell && !cell.hasAttribute("data-bg")) {
+    cell.style.setProperty("--bg", bd.bg);
+    cell.setAttribute("data-bg", "");
+  }
+  if (first) (img.closest(".tst-card") as HTMLElement | null)?.style.setProperty("--tint", bd.tint);
+}
 
 export function PhotoSwiper({ r, feed = false, active = true, near = true }: Props) {
   const { urls, small } = bookPhotos(r);
@@ -119,12 +129,14 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
           <div
             key={u}
             className={`phs-i${k === i && active ? " on" : ""}`}
-            style={feed ? ({ "--bg": tinyBgOf(u) } as CSSProperties) : k === 0 && small ? { backgroundImage: `url(${small})` } : undefined}
+            style={feed ? ({ "--bg": backdropOf(u)?.bg } as CSSProperties) : k === 0 && small ? { backgroundImage: `url(${small})` } : undefined}
+            data-bg={feed && backdropOf(u) ? "" : undefined}
             role="group"
             aria-label={t("tst.photo", { n: k + 1, all: n })}
           >
             {(k === 0 || near) && (
               <img
+                className={feed && backdropOf(u)?.wide ? "wide" : undefined}
                 src={u}
                 alt={`${r.name} – ${names[k] ?? ""}`}
                 draggable={false}
@@ -141,8 +153,8 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
                         const img = e.currentTarget;
                         img.classList.toggle("wide", img.naturalWidth / img.naturalHeight > 0.8);
                         // rozmazané pozadie z maličkej kópie (bez CSS filtra) – priamo do štýlu, bez prekreslenia Reactom
-                        const bg = makeTinyBg(img, u);
-                        if (bg) img.parentElement?.style.setProperty("--bg", bg);
+                        const bd = makeBackdrop(img, u);
+                        if (bd) applyBackdrop(img, bd, k === 0);
                       }
                     : undefined
                 }
@@ -158,7 +170,7 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
           ))}
         </div>
       )}
-      <span className="phs-cnt" aria-live="polite">
+      <span className={`phs-cnt${feed || n < 2 ? " hide" : ""}`} aria-live="polite">
         {i + 1}/{n}
       </span>
       {n > 1 && (
