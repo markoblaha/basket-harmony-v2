@@ -248,6 +248,19 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
 (pretekanie a prekrývanie na všetkých obrazovkách), `metriky.cjs` (ťukacie plochy, písmo, kontrast). Spustenie:
 `python3 prototyp/build.py && python3 prototyp/test-html.py && node prototyp/testy/<test>.cjs`.
 
+**Pohyb nápoved, ukážky a hlášok (27. 11., pokyn majiteľa „pomalšie, prirodzene, aby človek stihol zaregistrovať“):**
+spoločné hodnoty pohybu `--gd-*` a štýly „Pohyb nápoved a ukážky“ na konci `prototyp/css/polish.css` (do appky cez
+`do-appky.py`). Poradie vždy: stmavne + svetlo sa zúži na prvok (pri ďalšej nápovede sa k nemu plynulo presunie, 680 ms)
+→ prvok 2× zažiari → až potom bublina/karta → rúčka priletí a ťukne najviac 3× (nič nebliká donekonečna).
+Nápovedy (`features/help/Coach.tsx` = `prototyp/src/coach.jsx`): ťuk mimo bubliny už nič nepreskočí (len zvýrazní Ďalej),
+ťuk na prvok s rúčkou ho najprv viditeľne stlačí (~0,5 s), Enter = Ďalej, Escape = zavrieť, pri „?“ sa čaká, kým
+posúvanie k prvku dobehne. Ukážka (`prototyp/src/tour.jsx`): svetlo sa medzi krokmi presúva (nezhasne), karta vyjde až keď
+je svetlo na mieste, „Ukáž mi to“ – rúčka letí 760 ms, zastaví, ťukne s vlnkou, po akcii 0,7 s pauza, písanie 150 ms/znak;
+splnený krok svieti zelene 1,3 s. Pri „obmedziť pohyb“ v telefóne len krátke prelínanie. Hlášky (`components/toast.tsx`):
+dĺžka podľa textu (`readMs`, 3,5–8 s, chyby 6–10 s, upozornenia 5–9 s), kým je na nich prst/myš, nezmiznú.
+Overené: v appke (lokálne s testovacou DB) časová os nápovedy – svetlo 0,5 s, bublina+rúčka 1,2 s, presun 0,7 s, ťuk mimo
+nepreskočí; `napovedy.cjs` a celá ukážka `sprievodca.cjs FLOW=all` (37 krokov) bez chyby. Na skutočnom telefóne neoverené.
+
 ## Rozhodnutia majiteľa (nemeniť bez opýtania)
 
 - ~~Plánovanie bez kategórií~~ a ~~6 bublín / dok~~ – 2. 11. nahradené mockupom (pozri Prestavba). Kategória sa priraďuje

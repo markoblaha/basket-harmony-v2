@@ -1,7 +1,12 @@
 /**
  * Nápovedy na obrazovke (mockup prototyp/src/coach.jsx): zvýrazní prvok a vedľa neho bublina „Nápoveda 1 z 3“.
- * Nič nezmizne samo; ťuk mimo bubliny = Ďalej, ťuk na zvýraznený prvok s rúčkou ho rovno použije.
  * Samy sa ukážu len, keď si ich človek zapne (Viac → Pomoc a ukážka); inak len cez „?“.
+ *
+ * Choreografia (štýly „Pohyb nápoved“ v prototyp/css/polish.css): jedna vec naraz, aby oko stihlo sledovať.
+ *  1. obrazovka stmavne a svetlo sa zúži na prvok (pri ďalšej nápovede sa k nemu plynulo presunie),
+ *  2. prvok dvakrát zažiari, 3. až potom vyjde bublina, 4. rúčka priletí po bubline a ťukne najviac 3×.
+ * Nič nezmizne samo. Ťuk mimo bubliny nápovedu NEpreskočí (náhodný dotyk by ju zahodil) – len pripomenie tlačidlo
+ * Ďalej. Ťuk na prvok s rúčkou ho viditeľne „stlačí“ a potom použije. Enter = Ďalej, Escape = zavrieť.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { t, type Key } from "@/i18n";
@@ -9,6 +14,9 @@ import { I } from "@/mockup/ui";
 import { HINTS, type Hint } from "./hints";
 import { setHelp, useHelp, useHelpScreen, useHelpUi } from "./state";
 
+/** Trvanie presunu svetla (--gd-move) a malá rezerva; pri „obmedziť pohyb“ bez čakania. */
+const MOVE = 680;
+const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PAD = 6;
 const GAP = 14;
 const EDGE = 12;
@@ -71,6 +79,12 @@ export function Coach({ blocked }: { blocked: boolean }) {
   const screen = useHelpScreen();
   const [q, setQ] = useState<{ list: string[]; i: number; forced: boolean } | null>(null);
   const [box, setBox] = useState<Box | null>(null);
+  // stage: 1 = svetlo ide na miesto, 2 = je na mieste (bublina, rúčka); out = bublina odchádza; press = ťuk na prvok
+  const [stage, setStage] = useState<1 | 2>(1);
+  const [travel, setTravel] = useState(false);
+  const [out, setOut] = useState(false);
+  const [press, setPress] = useState(false);
+  const [nudge, setNudge] = useState(0);
   const [bh, setBh] = useState(0);
   const bub = useRef<HTMLDivElement>(null);
   const handled = useRef(0);
@@ -100,19 +114,32 @@ export function Coach({ blocked }: { blocked: boolean }) {
 
   const c = q ? HINTS.find((x) => x.id === q.list[q.i]) : undefined;
   const mark = (ids: string[]) => setHelp((s) => ({ seen: { ...s.seen, ...Object.fromEntries(ids.map((x) => [x, Date.now()])) } }));
+  const leaveTm = useRef<ReturnType<typeof setTimeout>>(undefined);
   const next = (markIt = true) => {
-    if (!q) return;
+    if (!q || out) return;
     if (markIt) mark([q.list[q.i]!]);
-    if (q.i + 1 < q.list.length) setQ({ ...q, i: q.i + 1 });
-    else {
-      setQ(null);
-      setBox(null);
-    }
+    // bublina najprv odíde (200 ms), svetlo ostane a presunie sa na ďalší prvok
+    setOut(true);
+    clearTimeout(leaveTm.current);
+    leaveTm.current = setTimeout(
+      () => {
+        setOut(false);
+        setNudge(0);
+        if (q.i + 1 < q.list.length) setQ({ ...q, i: q.i + 1 });
+        else {
+          setQ(null);
+          setBox(null);
+        }
+      },
+      reduced() ? 0 : 200,
+    );
   };
+  useEffect(() => () => clearTimeout(leaveTm.current), []);
   const nextRef = useRef(next);
   nextRef.current = next;
 
-  // zameranie: pri „?“ sa prvok posunie na obrazovku; inak sa čaká, kým ho človek uvidí
+  // zameranie: pri „?“ sa prvok plynulo posunie na obrazovku (čaká sa, kým posúvanie dobehne);
+  // inak sa čaká, kým ho človek uvidí. Svetlo medzitým ostáva na predchádzajúcom mieste.
   useEffect(() => {
     if (!c || !q) {
       setBox(null);
@@ -120,6 +147,33 @@ export function Coach({ blocked }: { blocked: boolean }) {
     }
     let alive = true;
     let tm: ReturnType<typeof setTimeout>;
+    let arrive: ReturnType<typeof setTimeout>;
+    setStage(1);
+    const land = (el: Element) => {
+      const m = measure(el);
+      setBox((prev) => {
+        const far = !prev || Math.abs(prev.x - m.x) + Math.abs(prev.y - m.y) + Math.abs(prev.w - m.w) + Math.abs(prev.h - m.h) > 8;
+        setTravel(!!prev && far);
+        clearTimeout(arrive);
+        // na mieste: po presune (alebo po zúžení svetla pri prvej nápovede)
+        arrive = setTimeout(() => {
+          if (!alive) return;
+          setTravel(false);
+          setStage(2);
+        }, reduced() ? 0 : far || !prev ? MOVE + 60 : 0);
+        return m;
+      });
+    };
+    const settle = (el: Element, last?: DOMRect, still = 0, tries = 0) => {
+      // posúvanie dobehlo, keď sa prvok 2× za sebou nepohol (najviac ~1,4 s)
+      const r = el.getBoundingClientRect();
+      const same = !!last && Math.abs(r.top - last.top) < 1 && Math.abs(r.left - last.left) < 1;
+      if ((same && still >= 1) || tries > 15) {
+        land(el);
+        return;
+      }
+      tm = setTimeout(() => alive && settle(el, r, same ? still + 1 : 0, tries + 1), 90);
+    };
     const aim = (n = 0) => {
       if (!alive) return;
       const el = elFor(c);
@@ -129,30 +183,27 @@ export function Coach({ blocked }: { blocked: boolean }) {
       }
       if (!visible(c, el)) {
         if (q.forced && n === 0) {
-          el.scrollIntoView({ block: "center", behavior: "smooth" });
-          tm = setTimeout(() => aim(1), 650);
+          el.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" });
+          tm = setTimeout(() => settle(el), 120);
           return;
         }
-        setBox(null);
         tm = setTimeout(() => aim(n + 1), 600);
         return;
       }
-      setBox(measure(el));
+      land(el);
     };
     aim();
+    // prvok sa pohol (človek posúva, obsah sa načítal) – svetlo ho rýchlo dobehne, bez novej choreografie
     const id = setInterval(() => {
       const el = elFor(c);
-      if (!el) return;
-      if (!visible(c, el)) {
-        setBox(null);
-        return;
-      }
+      if (!el || !visible(c, el)) return;
       const m = measure(el);
       setBox((b) => (!b || Math.abs(b.x - m.x) + Math.abs(b.y - m.y) + Math.abs(b.w - m.w) + Math.abs(b.h - m.h) > 1 ? m : b));
     }, 300);
     return () => {
       alive = false;
       clearTimeout(tm);
+      clearTimeout(arrive);
       clearInterval(id);
     };
   }, [c?.id, q?.i]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -162,15 +213,19 @@ export function Coach({ blocked }: { blocked: boolean }) {
   useEffect(() => {
     if (!c || !box) return;
     const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === "Enter") {
+      if (e.key === "Enter") {
         e.preventDefault();
         nextRef.current(true);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        skipRef.current();
       }
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [c, box]);
 
+  const skipRef = useRef(() => {});
   if (!c || !box || !q) return null;
   const { W, H: Hh } = box;
   const hole = { left: Math.max(4, box.x - PAD), top: Math.max(4, box.y - PAD), width: Math.min(W - 8, box.w + PAD * 2), height: box.h + PAD * 2 };
@@ -192,28 +247,48 @@ export function Coach({ blocked }: { blocked: boolean }) {
     setQ(null);
     setBox(null);
   };
+  skipRef.current = skip;
   const onBg = (e: React.MouseEvent) => {
+    if (stage < 2 || press) return;
     const inHole = e.clientX >= hole.left && e.clientX <= hole.left + hole.width && e.clientY >= hole.top && e.clientY <= hole.top + hole.height;
     if (inHole && c.hand) {
+      // prvok sa viditeľne stlačí, vrstva odíde a až potom sa prvok použije – človek vidí, čo sa stalo
       const el = elFor(c);
       mark([c.id]);
-      setQ(null);
-      setBox(null);
-      if (el) setTimeout(() => el.click(), 60);
+      setPress(true);
+      setTimeout(
+        () => {
+          setQ(null);
+          setBox(null);
+          setPress(false);
+          if (el) el.click();
+        },
+        reduced() ? 0 : 520,
+      );
       return;
     }
-    next(true);
+    // ťuk mimo: nič nepreskočí, len pripomenie tlačidlo
+    setNudge((n) => n + 1);
   };
+  const shown = stage === 2 && !press;
   return (
     <div className="bhm bhm-help">
-      <div className="coach" onClick={onBg} role="dialog" aria-modal="true" aria-labelledby="co-t" aria-describedby="co-p">
-        <div className="co-hole" style={{ ...hole, borderRadius: Math.min(hole.height / 2, box.rad + PAD) }} />
-        {c.hand && (
-          <span className="co-hand" style={{ left: cx - 12, top: box.y + box.h / 2 - 4 }} aria-hidden="true">
-            <I n="hand-pointing" />
-          </span>
+      <div className={`coach${press ? " leave" : ""}`} onClick={onBg} role="dialog" aria-modal="true" aria-labelledby="co-t" aria-describedby="co-p">
+        <div
+          className={`co-hole${travel ? " travel" : ""}${stage === 2 ? " here" : ""}${press ? " press" : ""}`}
+          style={{ ...hole, borderRadius: Math.min(hole.height / 2, box.rad + PAD) }}
+        />
+        {c.hand && shown && !out && (
+          <>
+            <span className="co-tap" key={`t${c.id}${nudge}`} style={{ left: cx, top: box.y + box.h / 2 }} aria-hidden="true" />
+            <span className="co-hand" key={`h${c.id}${nudge}`} style={{ left: cx - 12, top: box.y + box.h / 2 - 4 }} aria-hidden="true">
+              <I n="hand-pointing" />
+            </span>
+          </>
         )}
-        <div ref={bub} className={`co-bub ${below ? "b" : "a"}`} style={{ left, top, width: bw }} onClick={(e) => e.stopPropagation()}>
+        {/* bublina sa vykreslí skrytá hneď (zmeria sa jej výška, aby pri objavení neposkočila), ukáže sa až na mieste */}
+        {!press && (
+        <div ref={bub} key={c.id} className={`co-bub ${below ? "b" : "a"}${out ? " out" : ""}${shown ? "" : " pre"}`} style={{ left, top, width: bw }} onClick={(e) => e.stopPropagation()} aria-hidden={!shown}>
           {arrowOk && <i className="co-arr" style={{ left: arrowX - 8 }} />}
           <div className="co-top">
             <span className="co-k">
@@ -238,7 +313,7 @@ export function Coach({ blocked }: { blocked: boolean }) {
             ) : (
               <span />
             )}
-            <button type="button" className="co-ok" onClick={() => next(true)} autoFocus>
+            <button type="button" className={`co-ok${nudge ? " nudge" : ""}`} key={`ok${nudge}`} onClick={() => next(true)} autoFocus>
               {last ? (
                 t("co.got")
               ) : (
@@ -250,6 +325,7 @@ export function Coach({ blocked }: { blocked: boolean }) {
             </button>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

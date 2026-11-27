@@ -250,8 +250,6 @@
 .bhm .sh-head { display: flex; gap: 12px; align-items: center; padding: 6px 20px 12px; flex: none; }
 .bhm .sh-head h2 { font-size: 22px; font-weight: 750; letter-spacing: -0.5px; line-height: 1.15; }
 .bhm .sh-body { overflow-y: auto; padding: 2px 20px 18px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: none; }
-/* Časti okna sa nescvrkávajú na jeho výšku (zoznam s overflow: hidden by inak orezal riadky a okno by sa nedalo posúvať). */
-.bhm .sh-body > * { flex-shrink: 0; }
 .bhm .sh-body .lst { box-shadow: none; background: var(--card); }
 .bhm .sh-act { display: flex; gap: 10px; }
 .bhm .sh-act .btn { flex: 1; }
@@ -2243,6 +2241,53 @@
 .bhm button.hub-g { min-height: 44px; margin-top: 2px; }
 .bhm .hrow .grow { min-width: 0; }
 .bhm .hrow small .nw { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.bhm, .bhm { --gd-dim: 380ms; --gd-move: 680ms; --gd-ease: cubic-bezier(.45, 0, .2, 1); --gd-in: 440ms; --gd-out: 200ms;
+  --gd-hand-delay: 520ms; --gd-tap: 2600ms; --gd-beacon: 1500ms; }
+@keyframes mk-gd-iris { from { transform: scale(1.35); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes mk-gd-beacon { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / .6); } 70%, 100% { box-shadow: 0 0 0 16px rgb(255 255 255 / 0); } }
+@keyframes mk-gd-up { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes mk-gd-down { from { opacity: 0; transform: translateY(-14px) scale(.97); } }
+@keyframes mk-gd-leave { to { opacity: 0; transform: translateY(6px) scale(.98); } }
+@keyframes mk-gd-hand-in { from { opacity: 0; transform: translate(34px, 46px) rotate(-8deg) scale(1.08); } to { opacity: 1; transform: translate(8px, 16px); } }
+@keyframes mk-gd-tap { 0%, 18%, 100% { transform: translate(8px, 16px); } 34% { transform: translate(0, 2px) scale(.88); } 46% { transform: translate(0, 2px) scale(.88); } 62% { transform: translate(8px, 16px); } }
+@keyframes mk-gd-ripple { 0%, 30% { opacity: 0; transform: scale(.4); } 38% { opacity: .55; } 70%, 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes mk-gd-nudge { 0%, 100% { transform: none; } 30% { transform: scale(1.07); box-shadow: 0 0 0 6px color-mix(in srgb, var(--gs-acc, var(--acc)) 35%, transparent); } }
+@keyframes mk-gd-press { 0% { transform: none; } 45% { transform: scale(.97); outline-width: 4px; } 100% { transform: none; } }
+.bhm .coach { animation: mk-fadein var(--gd-dim) ease-out; cursor: default; }
+.bhm .coach .co-hole { animation: mk-gd-iris var(--gd-move) var(--gd-ease) both; transition: left 160ms ease-out, top 160ms ease-out, width 160ms ease-out, height 160ms ease-out, border-radius 160ms; }
+.bhm .coach .co-hole.travel { transition: left var(--gd-move) var(--gd-ease), top var(--gd-move) var(--gd-ease), width var(--gd-move) var(--gd-ease), height var(--gd-move) var(--gd-ease), border-radius var(--gd-move) var(--gd-ease); }
+.bhm .coach .co-hole::after { animation: none; }
+.bhm .coach .co-hole.here::after { animation: mk-gd-beacon var(--gd-beacon) ease-out 2; }
+.bhm .coach .co-hole.press { animation: mk-gd-press 300ms ease-out; outline: 3px solid #fff; }
+.bhm .coach .co-bub, .bhm .coach .co-bub.b { animation: mk-gd-down var(--gd-in) var(--ease-out) both; }
+.bhm .coach .co-bub.a { animation: mk-gd-up var(--gd-in) var(--ease-out) both; }
+.bhm .coach .co-bub.out { animation: mk-gd-leave var(--gd-out) ease-in forwards; pointer-events: none; }
+.bhm .coach .co-hand { animation: mk-gd-hand-in 640ms var(--ease-out) var(--gd-hand-delay) both, mk-gd-tap var(--gd-tap) ease-in-out calc(var(--gd-hand-delay) + 640ms) 3; }
+.bhm .coach .co-tap { position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 99px; background: rgb(255 255 255 / .5); pointer-events: none;
+  animation: mk-gd-ripple var(--gd-tap) ease-out calc(var(--gd-hand-delay) + 640ms) 3 both; }
+.bhm .coach .co-ok.nudge { animation: mk-gd-nudge 520ms var(--ease-out); }
+.bhm .coach.leave { animation: mk-gd-leave 240ms ease-in forwards; }
+.bhm #tx .tx-hole { animation: mk-gd-iris var(--gd-move) var(--gd-ease) both; transition: left 160ms ease-out, top 160ms ease-out, width 160ms ease-out, height 160ms ease-out, border-radius 160ms, outline-color 300ms; }
+.bhm #tx .tx-hole.travel { transition: left var(--gd-move) var(--gd-ease), top var(--gd-move) var(--gd-ease), width var(--gd-move) var(--gd-ease), height var(--gd-move) var(--gd-ease), border-radius var(--gd-move) var(--gd-ease), outline-color 300ms; }
+.bhm #tx .tx-hole.fl { outline: 4px solid #2fb36a; box-shadow: 0 0 0 9999px rgb(6 6 8 / .5), 0 0 26px 4px rgb(47 179 106 / .55); }
+.bhm #tx .tx-ring { animation: none; opacity: 0; transition: left var(--gd-move) var(--gd-ease), top var(--gd-move) var(--gd-ease), width var(--gd-move) var(--gd-ease), height var(--gd-move) var(--gd-ease); }
+.bhm #tx .tx-ring.here { animation: mk-txring var(--gd-beacon) ease-out 2; }
+.bhm #tx .tx-hand { transition: left 760ms var(--gd-ease), top 760ms var(--gd-ease), opacity 300ms; }
+.bhm #tx .tx-hand.idle { animation: mk-gd-hand-in 640ms var(--ease-out) var(--gd-hand-delay) both, mk-txtap var(--gd-tap) ease-in-out calc(var(--gd-hand-delay) + 640ms) 3; }
+.bhm #tx .tx-hand.tap { animation: mk-txtap1 460ms ease-in-out; }
+@keyframes mk-gd-ripple1 { from { opacity: .6; transform: scale(.5); } to { opacity: 0; transform: scale(2.2); } }
+.bhm #tx .tx-tap { opacity: 0; pointer-events: none; z-index: 3; }
+.bhm #tx .tx-tap.go { animation: mk-gd-ripple1 700ms ease-out both; }
+.bhm #tx .tx-card { transition: top var(--gd-move) var(--gd-ease), opacity var(--gd-in); animation: mk-gd-up var(--gd-in) var(--ease-out) both; }
+.bhm #tx .tx-card.nudged { animation: mk-txshake var(--dur-4); }
+.bhm #tx .tx-card.wait { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+.bhm .coach .co-hole, .bhm .coach .co-hole.travel, .bhm #tx .tx-hole, .bhm #tx .tx-hole.travel, .bhm #tx .tx-hand { transition: none !important; }
+.bhm .coach .co-hole, .bhm #tx .tx-hole, .bhm .coach .co-hole.here::after, .bhm #tx .tx-ring.here, .bhm .coach .co-tap, .bhm #tx .tx-tap.go { animation: none !important; }
+.bhm .coach .co-bub, .bhm .coach .co-bub.a, .bhm #tx .tx-card { animation: mk-fadein 160ms both !important; }
+.bhm .coach .co-hand, .bhm #tx .tx-hand.idle { animation: mk-fadein 160ms 300ms both !important; }
+}
+.bhm .coach .co-bub.pre { visibility: hidden; animation: none; }
 .w { --f-ink: 84 62 30;
   --sh: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .06), 0 1px 2px rgb(var(--f-ink) / .05), 0 6px 14px -8px rgb(var(--f-ink) / .12), 0 22px 40px -24px rgb(var(--f-ink) / .34);
   --sh-hi: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .07), 0 2px 4px rgb(var(--f-ink) / .06), 0 10px 22px -10px rgb(var(--f-ink) / .18), 0 30px 54px -28px rgb(var(--f-ink) / .4);

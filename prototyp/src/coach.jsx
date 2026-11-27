@@ -58,6 +58,12 @@ export function HelpBtn({ screen }) {
 const PAD = 6, GAP = 14, EDGE = 12;
 const finiteRunning = (el) => (el.getAnimations ? el.getAnimations({ subtree: true }).some((a) => { const t = a.effect && a.effect.getTiming ? a.effect.getTiming() : {}; return a.playState === 'running' && t.iterations !== Infinity && (t.duration || 0) > 0; }) : false);
 
+const MOVE = 680; // presun svetla (--gd-move v polish.css)
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Choreografia (polish.css „Pohyb nápoved“): jedna vec naraz, aby oko stihlo sledovať.
+// 1. stmavne a svetlo sa zúži na prvok (k ďalšiemu sa plynulo presunie), 2. prvok dvakrát zažiari,
+// 3. až potom vyjde bublina, 4. rúčka priletí a ťukne najviac 3×. Ťuk mimo bubliny nič nepreskočí.
 export function Coach({ screen, blocked, appRef }) {
   const { S, act } = useApp();
   const C = S.coach || {};
@@ -65,8 +71,14 @@ export function Coach({ screen, blocked, appRef }) {
   const seen = C.seen || {};
   const [q, setQ] = useState(null); // { list: [ids], i, forced }
   const [box, setBox] = useState(null); // poloha prvku v súradniciach appky
+  const [stage, setStage] = useState(1); // 1 = svetlo ide na miesto, 2 = je na mieste
+  const [travel, setTravel] = useState(false);
+  const [out, setOut] = useState(false);
+  const [press, setPress] = useState(false);
+  const [nudge, setNudge] = useState(0);
   const [bh, setBh] = useState(0);
   const bubRef = useRef(null);
+  const leaveTm = useRef(0);
   const rk = C.replay && C.replay.screen === screen ? C.replay.k : 0;
   const handled = useRef(0);
 
@@ -105,36 +117,66 @@ export function Coach({ screen, blocked, appRef }) {
   }, [screen, blocked, off, C.welcomed, rk]);
 
   const c = q && COACH.find((x) => x.id === q.list[q.i]);
-  // zameranie: pri „?“ sa prvok posunie na obrazovku; inak sa čaká, kým ho človek uvidí
-  useEffect(() => {
-    if (!c) { setBox(null); return; }
-    let alive = true; let t;
-    const aim = (n = 0) => {
-      if (!alive) return; const el = elFor(c);
-      if (!el) { next(false); return; }
-      if (!visible(c, el)) {
-        if (q.forced && n === 0) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); t = setTimeout(() => aim(1), 650); return; }
-        setBox(null); t = setTimeout(() => aim(n + 1), 600); return; // počká, kým sa k prvku človek posunie
-      }
-      setBox(measure(el));
-    };
-    aim();
-    // prvok sa môže pohnúť (načítanie, zmena veľkosti okna) – poloha sa priebežne spresňuje
-    const id = setInterval(() => { const el = elFor(c); if (!el) return; if (!visible(c, el)) { setBox(null); return; } const m = measure(el); setBox((b) => (!b || Math.abs(b.x - m.x) + Math.abs(b.y - m.y) + Math.abs(b.w - m.w) + Math.abs(b.h - m.h) > 1 ? m : b)); }, 300);
-    const onR = () => { const el = elFor(c); if (el) setBox(measure(el)); };
-    window.addEventListener('resize', onR);
-    return () => { alive = false; clearTimeout(t); clearInterval(id); window.removeEventListener('resize', onR); };
-  }, [c && c.id, q && q.i]);
-  useLayoutEffect(() => { if (bubRef.current) setBh(bubRef.current.offsetHeight); });
-  useEffect(() => { if (!c || !box) return; const k = (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); next(true); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); });
-
   const markIds = (ids) => act((s) => ({ ...s, coach: { ...(s.coach || {}), seen: { ...((s.coach && s.coach.seen) || {}), ...Object.fromEntries(ids.map((x) => [x, Date.now()])) } } }));
   function next(markIt = true) {
-    if (!q) return;
+    if (!q || out) return;
     if (markIt) markIds([q.list[q.i]]);
-    if (q.i + 1 < q.list.length) setQ({ ...q, i: q.i + 1 }); else { setQ(null); setBox(null); }
+    // bublina najprv odíde, svetlo ostane a presunie sa na ďalší prvok
+    setOut(true); clearTimeout(leaveTm.current);
+    leaveTm.current = setTimeout(() => {
+      setOut(false); setNudge(0);
+      if (q.i + 1 < q.list.length) setQ({ ...q, i: q.i + 1 }); else { setQ(null); setBox(null); }
+    }, reducedMotion() ? 0 : 200);
   }
+  useEffect(() => () => clearTimeout(leaveTm.current), []);
+  const nextRef = useRef(next); nextRef.current = next;
   const skip = () => { markIds(q.list.slice(q.i)); setQ(null); setBox(null); };
+  const skipRef = useRef(skip); skipRef.current = skip;
+
+  // zameranie: pri „?“ sa prvok plynulo posunie na obrazovku (čaká sa, kým posúvanie dobehne);
+  // inak sa čaká, kým ho človek uvidí. Svetlo medzitým ostáva na predchádzajúcom mieste.
+  useEffect(() => {
+    if (!c) { setBox(null); return; }
+    let alive = true; let t; let arrive;
+    setStage(1);
+    const land = (el) => {
+      const m = measure(el);
+      setBox((prev) => {
+        const far = !prev || Math.abs(prev.x - m.x) + Math.abs(prev.y - m.y) + Math.abs(prev.w - m.w) + Math.abs(prev.h - m.h) > 8;
+        setTravel(!!prev && far);
+        clearTimeout(arrive);
+        arrive = setTimeout(() => { if (!alive) return; setTravel(false); setStage(2); }, reducedMotion() ? 0 : far ? MOVE + 60 : 0);
+        return m;
+      });
+    };
+    const settle = (el, last, still = 0, tries = 0) => { // posúvanie dobehlo, keď sa prvok 2× za sebou nepohol (najviac ~1,4 s)
+      const r = el.getBoundingClientRect();
+      const same = !!last && Math.abs(r.top - last.top) < 1 && Math.abs(r.left - last.left) < 1;
+      if ((same && still >= 1) || tries > 15) { land(el); return; }
+      t = setTimeout(() => alive && settle(el, r, same ? still + 1 : 0, tries + 1), 90);
+    };
+    const aim = (n = 0) => {
+      if (!alive) return; const el = elFor(c);
+      if (!el) { nextRef.current(false); return; }
+      if (!visible(c, el)) {
+        if (q.forced && n === 0) { el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' }); t = setTimeout(() => settle(el), 120); return; }
+        t = setTimeout(() => aim(n + 1), 600); return; // počká, kým sa k prvku človek posunie
+      }
+      land(el);
+    };
+    aim();
+    // prvok sa pohol (človek posúva, obsah sa načítal) – svetlo ho dobehne, bez novej choreografie
+    const id = setInterval(() => { const el = elFor(c); if (!el || !visible(c, el)) return; const m = measure(el); setBox((b) => (!b || Math.abs(b.x - m.x) + Math.abs(b.y - m.y) + Math.abs(b.w - m.w) + Math.abs(b.h - m.h) > 1 ? m : b)); }, 300);
+    const onR = () => { const el = elFor(c); if (el) setBox(measure(el)); };
+    window.addEventListener('resize', onR);
+    return () => { alive = false; clearTimeout(t); clearTimeout(arrive); clearInterval(id); window.removeEventListener('resize', onR); };
+  }, [c && c.id, q && q.i]);
+  useLayoutEffect(() => { if (bubRef.current && Math.abs(bubRef.current.offsetHeight - bh) > 1) setBh(bubRef.current.offsetHeight); });
+  useEffect(() => {
+    if (!c || !box) return;
+    const k = (e) => { if (e.key === 'Enter') { e.preventDefault(); nextRef.current(true); } else if (e.key === 'Escape') { e.preventDefault(); skipRef.current(); } };
+    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
+  });
 
   if (!c || !box) return null;
   const { W, H } = box;
@@ -152,26 +194,36 @@ export function Coach({ screen, blocked, appRef }) {
   const arrowOk = below ? top >= hole.top + hole.height + 4 : top + hb <= hole.top - 4; // šípka len keď bublina naozaj susedí s prvkom
   const last = q.i === q.list.length - 1;
   const onBg = (e) => {
+    if (stage < 2 || press) return;
     const app = appRef.current; const A = app.getBoundingClientRect(); const s = A.width / app.offsetWidth || 1;
     const x = (e.clientX - A.left) / s, y = (e.clientY - A.top) / s;
     const inHole = x >= hole.left && x <= hole.left + hole.width && y >= hole.top && y <= hole.top + hole.height;
-    if (inHole && c.hand) { const el = elFor(c); markIds([c.id]); setQ(null); setBox(null); if (el) setTimeout(() => el.click(), 60); return; }
-    next(true);
+    if (inHole && c.hand) { // prvok sa viditeľne stlačí, vrstva odíde a až potom sa prvok použije
+      const el = elFor(c); markIds([c.id]); setPress(true);
+      setTimeout(() => { setQ(null); setBox(null); setPress(false); if (el) el.click(); }, reducedMotion() ? 0 : 520);
+      return;
+    }
+    setNudge((n) => n + 1); // ťuk mimo: nič nepreskočí, len pripomenie tlačidlo
   };
+  const shown = stage === 2 && !press;
   return (
-    <div className="coach" onClick={onBg} role="dialog" aria-modal="true" aria-labelledby="co-t" aria-describedby="co-p">
-      <div className="co-hole" style={{ ...hole, borderRadius: Math.min(hole.height / 2, box.rad + PAD) }} />
-      {c.hand && <span className="co-hand" style={{ left: cx - 12, top: box.y + box.h / 2 - 4 }} aria-hidden="true"><I n="hand-pointing" /></span>}
-      <div ref={bubRef} className={'co-bub ' + (below ? 'b' : 'a')} style={{ left, top, width: bw }} onClick={(e) => e.stopPropagation()}>
+    <div className={'coach' + (press ? ' leave' : '')} onClick={onBg} role="dialog" aria-modal="true" aria-labelledby="co-t" aria-describedby="co-p">
+      <div className={'co-hole' + (travel ? ' travel' : '') + (stage === 2 ? ' here' : '') + (press ? ' press' : '')} style={{ ...hole, borderRadius: Math.min(hole.height / 2, box.rad + PAD) }} />
+      {c.hand && shown && !out && <>
+        <span className="co-tap" key={'t' + c.id + nudge} style={{ left: cx, top: box.y + box.h / 2 }} aria-hidden="true" />
+        <span className="co-hand" key={'h' + c.id + nudge} style={{ left: cx - 12, top: box.y + box.h / 2 - 4 }} aria-hidden="true"><I n="hand-pointing" /></span>
+      </>}
+      {/* bublina je hneď vykreslená skrytá (zmeria sa jej výška), ukáže sa až keď je svetlo na mieste */}
+      {!press && <div ref={bubRef} key={c.id} className={'co-bub ' + (below ? 'b' : 'a') + (out ? ' out' : '') + (shown ? '' : ' pre')} style={{ left, top, width: bw }} onClick={(e) => e.stopPropagation()} aria-hidden={!shown}>
         {arrowOk && <i className="co-arr" style={{ left: arrowX - 8 }} />}
         <div className="co-top"><span className="co-k"><I n="lightbulb" />{q.list.length > 1 ? `Nápoveda ${q.i + 1} z ${q.list.length}` : 'Nápoveda'}</span>{q.list.length > 1 && <span className="co-dots">{q.list.map((_, k) => <i key={k} className={k === q.i ? 'on' : k < q.i ? 'd' : ''} />)}</span>}</div>
         <b id="co-t">{nbsp(c.title)}</b>
         <p id="co-p">{nbsp(c.text)}</p>
         <div className="co-act">
           {!last ? <button type="button" className="co-skip" onClick={skip}>Preskočiť</button> : <span />}
-          <button type="button" className="co-ok" onClick={() => next(true)} autoFocus>{last ? 'Rozumiem' : <>Ďalej<I n="arrow-right" w="bold" /></>}</button>
+          <button type="button" className={'co-ok' + (nudge ? ' nudge' : '')} key={'ok' + nudge} onClick={() => next(true)} autoFocus>{last ? 'Rozumiem' : <>Ďalej<I n="arrow-right" w="bold" /></>}</button>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

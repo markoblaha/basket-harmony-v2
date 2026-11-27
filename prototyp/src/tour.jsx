@@ -12,6 +12,15 @@ import { PANTRY } from './data.js';
 const q = (root, sel) => (typeof sel === 'function' ? sel(root) : root && root.querySelector(sel));
 const byText = (sel, txt) => (root) => [...root.querySelectorAll(sel)].find((e) => e.textContent.includes(txt));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// pohyb ukážky (polish.css „Pohyb nápoved“): presun svetla trvá --gd-move; pri „obmedziť pohyb“ sa nečaká na animácie
+const MOVE = 680;
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slow = (ms) => (reducedMotion() ? Math.min(ms, 300) : ms);
+// obrazovka ešte prichádza (konečná animácia mimo vrstvy ukážky)
+const movingOutside = (app) => !!(app && app.getAnimations && app.getAnimations({ subtree: true }).some((a) => {
+  const tg = a.effect && a.effect.target; const tm = a.effect && a.effect.getTiming ? a.effect.getTiming() : {};
+  return a.playState === 'running' && tm.iterations !== Infinity && (tm.duration || 0) > 0 && !(tg && tg.closest && tg.closest('#tx, .toast, .tst'));
+}));
 const listOf = (S, id) => S.lists.find((l) => l.id === id);
 const sig = (x) => JSON.stringify(x || null);
 
@@ -154,6 +163,8 @@ export function Tour({ appRef, where }) {
   const [resume, setResume] = useState(() => !EMBED && !!(S.tour && S.tour.on && S.tour.phase === 'step'));
   const [cleaning, setCleaning] = useState(false);
   const [waited, setWaited] = useState(false);
+  const [arrived, setArrived] = useState(false); // svetlo je na mieste – až potom karta a rúčka
+  const [travel, setTravel] = useState(false); // svetlo sa plynulo presúva k ďalšiemu miestu
   const cardRef = useRef(null);
   const baseRef = useRef(null);
   const stopRef = useRef(false);
@@ -174,8 +185,8 @@ export function Tour({ appRef, where }) {
   // vstup do kroku: obrazovka, príprava, východiskový stav
   useEffect(() => {
     if (!step) return;
-    setOkS(null); setNudge(0); setBox(null); stopRef.current = true; setPlay(false); setWaited(false);
-    const tw = setTimeout(() => setWaited(true), 1200);
+    setOkS(null); setNudge(0); setArrived(false); stopRef.current = true; setPlay(false); setWaited(false);
+    const tw = setTimeout(() => setWaited(true), 1400);
     if (step.go && where.scr !== step.at && !(step.at && step.at.startsWith('s-') && where.sheet === step.at.slice(2))) step.go(ctx, S);
     if (step.setup) step.setup(ctx);
     baseRef.current = step.base ? step.base(S) : null;
@@ -192,7 +203,7 @@ export function Tour({ appRef, where }) {
       if (!app() || fired.current === k) return;
       if (step.done(live.current.S, live.current.where, baseRef.current, app())) {
         fired.current = k; stopRef.current = true; setPlay(false);
-        if (step.ok) setTimeout(() => setOkS('ok'), step.okDelay || 350); else { setOkS('flash'); setTimeout(() => nextRef.current(), 650); }
+        if (step.ok) setTimeout(() => setOkS('ok'), slow(step.okDelay || 900)); else { setOkS('flash'); setTimeout(() => nextRef.current(), slow(1300)); }
       }
     };
     check(); const id = setInterval(check, 350);
@@ -208,19 +219,35 @@ export function Tour({ appRef, where }) {
     return () => clearTimeout(t);
   }, [where.scr, where.sheet, step, okS, play]);
 
-  // poloha zvýrazneného miesta
+  // poloha zvýrazneného miesta. Prvýkrát „pristane“ až keď sa prvok prestal hýbať (posúvanie, príchod obrazovky),
+  // z predchádzajúceho miesta sa k nemu svetlo plynulo presunie; potom ho už len rýchlo sleduje.
   useEffect(() => {
     if (!step || okS === 'ok') { setBox(null); return; }
-    let alive = true; let scrolled = false;
+    let alive = true; let scrolled = false; let landed = false; let last = null; let still = 0; let tries = 0; let arrive;
     const tick = () => {
       if (!alive) return; const el = findEl();
-      if (!el) { setBox(null); return; }
+      if (!el) { if (landed || tries++ > 4) { setBox(null); landed = false; setArrived(false); } return; }
       const m = measure(el);
-      if (!scrolled && (m.y < 60 || m.y + Math.min(m.h, 200) > m.H - 90) && !el.closest('.tabbar') && !el.closest('.dock') && !el.closest('.nb')) { scrolled = true; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-      setBox((b) => (!b || Math.abs(b.x - m.x) + Math.abs(b.y - m.y) + Math.abs(b.w - m.w) + Math.abs(b.h - m.h) > 1 ? m : b));
+      if (!scrolled && (m.y < 60 || m.y + Math.min(m.h, 200) > m.H - 90) && !el.closest('.tabbar') && !el.closest('.dock') && !el.closest('.nb')) { scrolled = true; el.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' }); last = null; return; }
+      const same = last && Math.abs(last.x - m.x) + Math.abs(last.y - m.y) + Math.abs(last.w - m.w) + Math.abs(last.h - m.h) < 1;
+      last = m;
+      if (!landed) {
+        still = same ? still + 1 : 0;
+        if ((still < 1 || movingOutside(app())) && tries++ < 10) return;
+        landed = true;
+        setBox((b) => {
+          const far = !!b && Math.abs(b.x - m.x) + Math.abs(b.y - m.y) + Math.abs(b.w - m.w) + Math.abs(b.h - m.h) > 8;
+          setTravel(far);
+          clearTimeout(arrive);
+          arrive = setTimeout(() => { if (alive) { setTravel(false); setArrived(true); } }, reducedMotion() ? 0 : far || !b ? MOVE + 60 : 120);
+          return m;
+        });
+        return;
+      }
+      if (!same) setBox((b) => (!b || Math.abs(b.x - m.x) + Math.abs(b.y - m.y) + Math.abs(b.w - m.w) + Math.abs(b.h - m.h) > 1 ? m : b));
     };
-    const t0 = setTimeout(tick, 120); const id = setInterval(tick, 250);
-    return () => { alive = false; clearTimeout(t0); clearInterval(id); };
+    const t0 = setTimeout(tick, 120); const id = setInterval(tick, 160);
+    return () => { alive = false; clearTimeout(t0); clearTimeout(arrive); clearInterval(id); };
   }, [step, okS, T && T.k]);
 
   const [chh, setChh] = useState(220);
@@ -230,19 +257,30 @@ export function Tour({ appRef, where }) {
   if (!T || !T.on) return null;
 
   // ---------- pomocník „Ukáž mi to“ ----------
-  const hand = (x, y, show = true) => { const h = handRef.current; if (!h) return; h.style.opacity = show ? '1' : '0'; h.style.left = x - 14 + 'px'; h.style.top = y - 4 + 'px'; };
+  const hand = (x, y, show = true) => {
+    const h = handRef.current; if (!h) return;
+    if (show && h.style.opacity !== '1') { // prvé objavenie: priletí zdola sprava, nie z rohu obrazovky
+      h.style.transition = 'none'; h.style.left = x + 26 + 'px'; h.style.top = y + 44 + 'px'; void h.offsetWidth; h.style.transition = '';
+    }
+    h.style.opacity = show ? '1' : '0'; if (show) { h.style.left = x - 14 + 'px'; h.style.top = y - 4 + 'px'; } // pri skrytí ostane na mieste a len zmizne
+  };
+  const ripple = (x, y) => { const r = tapRef.current; if (!r) return; r.style.left = x - 17 + 'px'; r.style.top = y - 17 + 'px'; r.classList.remove('go'); void r.offsetWidth; r.classList.add('go'); };
   const H = {
     el: (sel) => q(app(), sel),
     act,
     stopped: () => stopRef.current,
-    tapEl: async (el, alt, wait = 520) => {
-      if (!el || stopRef.current) return; const m = measure(el); hand(m.x + m.w * .5, m.y + m.h * .5); await sleep(wait);
+    tapEl: async (el, alt, wait = 900) => {
+      if (!el || stopRef.current) return; const m = measure(el); const x = m.x + m.w * .5, y = m.y + m.h * .5;
+      hand(x, y); await sleep(slow(wait)); // dolet (760 ms) + chvíľa, aby oko videlo, kam rúčka mieri
       if (stopRef.current) return; const hh = handRef.current; if (hh) { hh.classList.remove('tap'); void hh.offsetWidth; hh.classList.add('tap'); }
-      await sleep(160); if (stopRef.current) return; if (alt) alt(); else { el.focus && el.focus(); el.click(); }
+      ripple(x, y);
+      await sleep(slow(260)); if (stopRef.current) return; if (alt) alt(); else { el.focus && el.focus(); el.click(); }
+      await sleep(slow(700)); // výsledok ťuknutia sa ukáže skôr, ako rúčka pokračuje
     },
     type: async (inp, text) => {
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-      for (let i = 1; i <= text.length; i++) { if (stopRef.current) return; setter.call(inp, text.slice(0, i)); inp.dispatchEvent(new Event('input', { bubbles: true })); await sleep(125); }
+      await sleep(slow(300));
+      for (let i = 1; i <= text.length; i++) { if (stopRef.current) return; setter.call(inp, text.slice(0, i)); inp.dispatchEvent(new Event('input', { bubbles: true })); await sleep(slow(150)); }
     },
     submit: (inp) => { const f = inp.closest('form'); if (f) f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); },
   };
@@ -251,7 +289,7 @@ export function Tour({ appRef, where }) {
     try {
       if (step.auto) await step.auto(H);
       else { const el = findEl(); await H.tapEl(el); }
-    } finally { setTimeout(() => { setPlay(false); hand(0, 0, false); }, 300); }
+    } finally { setTimeout(() => { setPlay(false); hand(0, 0, false); }, slow(400)); }
   };
   const stopShow = () => { stopRef.current = true; setPlay(false); hand(0, 0, false); };
 
@@ -388,10 +426,11 @@ export function Tour({ appRef, where }) {
     <div id="tx" className={'tx-lay' + (play ? ' playing' : '')}>
       <div className="tx-frame" />
       {blockers.map((b, i) => <div key={i} className="tx-blk" style={b} onClick={blockClick} onPointerDown={(e) => e.stopPropagation()} />)}
-      {okS === 'ok' ? <div className="tx-dim soft" /> : hole ? <><div className={'tx-hole' + (okS === 'flash' ? ' fl' : '')} style={{ left: hole.left, top: hole.top, width: hole.width, height: hole.height, borderRadius: hole.r }} /><div className="tx-ring" style={{ left: hole.left - 6, top: hole.top - 6, width: hole.width + 12, height: hole.height + 12, borderRadius: hole.r + 6 }} /></> : <div className="tx-dim" />}
-      {hole && step.hand && !okS && !play && <span className="tx-hand idle" style={{ left: hx - 14, top: hy - 4 }} aria-hidden="true"><I n="hand-pointing" /></span>}
+      {okS === 'ok' ? <div className="tx-dim soft" /> : hole ? <><div className={'tx-hole' + (okS === 'flash' ? ' fl' : '') + (travel ? ' travel' : '')} style={{ left: hole.left, top: hole.top, width: hole.width, height: hole.height, borderRadius: hole.r }} /><div className={'tx-ring' + (arrived && !okS ? ' here' : '')} key={'r' + T.k + nudge} style={{ left: hole.left - 6, top: hole.top - 6, width: hole.width + 12, height: hole.height + 12, borderRadius: hole.r + 6 }} /></> : <div className="tx-dim" />}
+      {hole && step.hand && arrived && !okS && !play && <span className="tx-hand idle" key={'i' + T.k + nudge} style={{ left: hx - 14, top: hy - 4 }} aria-hidden="true"><I n="hand-pointing" /></span>}
+      <span ref={tapRef} className="tx-tap" aria-hidden="true" />
       <span ref={handRef} className="tx-hand" style={{ opacity: 0 }} aria-hidden="true"><I n="hand-pointing" /></span>
-      <div ref={cardRef} className={'tx-card' + (nudge ? ' nudged' : '') + (!box && !waited && okS !== 'ok' ? ' wait' : '')} key={nudge ? 'n' + nudge : 'c'} style={{ top: okS === 'ok' ? Math.max(topMin, Hh - botOff - chh) : cardTop }} role="dialog" aria-live="polite" aria-labelledby="tx-t">
+      <div ref={cardRef} className={'tx-card' + (nudge ? ' nudged' : '') + (okS !== 'ok' && !arrived && !(waited && !box) ? ' wait' : '')} key={(nudge ? 'n' + nudge : 'c') + T.k} style={{ top: okS === 'ok' ? Math.max(topMin, Hh - botOff - chh) : cardTop }} role="dialog" aria-live="polite" aria-labelledby="tx-t">
         <div className="tx-top"><span className="tx-chap"><span className="n">{T.ch + 1}</span>{C.short}<span className="k">· krok {T.st + 1}/{nSteps}</span></span>{exitBtn}</div>
         {okS === 'ok' ? <b className="t" id="tx-t"><span className="tx-okic"><I n="check" w="bold" /></span>Výborne!</b> : <b className="t" id="tx-t">{okS === 'flash' && <span className="tx-okic"><I n="check" w="bold" /></span>}{nbsp(step.t)}</b>}
         <p>{rich(okS === 'ok' ? step.ok : step.x)}</p>

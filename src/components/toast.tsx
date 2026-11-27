@@ -3,6 +3,9 @@
  * pilulka nad spodnou lištou, voliteľne s tlačidlom Vrátiť. Pridanie položky ukáže
  * nenápadná bublina hore („✓ Mlieko 2 ks · Lidl“), ktorá sa sama rozplynie.
  * Chyby nikdy nemiznú potichu – každá zlyhaná akcia ukáže hlášku.
+ *
+ * Ako dlho hláška ostane, závisí od dĺžky textu (čas na prečítanie, nie pevné 3 s), a kým na nej
+ * človek drží prst alebo myš, nezmizne – po pustení ešte chvíľu ostane, aby ju stihol dočítať.
  */
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { Bell, Check } from "lucide-react";
@@ -10,6 +13,13 @@ import { haptic } from "./kit";
 import { t } from "@/i18n";
 
 type Tone = "info" | "error" | "success";
+/**
+ * Čas na prečítanie: asi 15 znakov za sekundu (pomalšie čítanie v pohybe) + chvíľa na všimnutie si,
+ * najmenej `min`, najviac `max` ms. Napr. „Zoznam upravený“ 3,5 s, dlhšia veta s menom a obchodom 5–6 s.
+ */
+export const readMs = (text: string, min: number, max: number) => Math.round(Math.min(max, Math.max(min, 1400 + text.length * 65)));
+/** Po pustení prsta / odchode myši ostane hláška ešte toľkoto. */
+const AFTER_HOLD = 2200;
 type Toast = { id: number; text: string; tone: Tone; undo?: () => void; high: boolean; out?: boolean };
 /** Upozornenie v appke (banner hore): kto/čo sa stalo, ťuknutím otvorí cieľ. */
 export type Notice = { title: string; body?: string; onOpen?: () => void };
@@ -18,7 +28,7 @@ type Api = {
   show: (text: string, tone?: Tone, opts?: { undo?: () => void }) => void;
   /** Bublina hore po pridaní položky. */
   added: (a: Added) => void;
-  /** Banner hore ako upozornenie z telefónu; sám zmizne po 5 s. */
+  /** Banner hore ako upozornenie z telefónu; sám zmizne po 5–9 s (podľa dĺžky textu). */
   notify: (n: Notice) => void;
 };
 const ToastContext = createContext<Api | null>(null);
@@ -38,29 +48,48 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     // Celoobrazovkový režim, ktorý lištu len prekrýva, sa označí atribútom data-notab na svojom obale.
     const high = typeof document !== "undefined" && (!document.querySelector("nav.tabbar") || !!document.querySelector("[data-notab]"));
     setToast({ id, text, tone, undo: opts?.undo, high });
+    hideToast(id, tone === "error" ? readMs(text, 6000, 10000) : opts?.undo ? readMs(text, 5500, 9000) : readMs(text, 3500, 8000));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Na konci hláška plynulo odíde (trieda „out“), až potom sa odstráni.
+  const hideToast = (id: number, ms: number) => {
     clearTimeout(timer.current);
-    // Na konci hláška plynulo odíde (trieda „out“), až potom sa odstráni.
     timer.current = setTimeout(() => {
       setToast((x) => (x?.id === id ? { ...x, out: true } : x));
       timer.current = setTimeout(() => setToast((x) => (x?.id === id ? null : x)), 220);
-    }, tone === "error" ? 6000 : opts?.undo ? 5000 : 3000);
-  }, []);
+    }, ms);
+  };
   const added = useCallback<Api["added"]>((a) => {
     const id = nextId.current++;
     setPill({ ...a, id });
+    hidePill(id, readMs([a.title, a.qty, a.note].filter(Boolean).join(" "), a.undo ? 4500 : 3400, 6500));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const hidePill = (id: number, ms: number) => {
     clearTimeout(pillTimer.current);
-    pillTimer.current = setTimeout(() => setPill((x) => (x?.id === id ? null : x)), 3400);
-  }, []);
+    pillTimer.current = setTimeout(() => setPill((x) => (x?.id === id ? null : x)), ms);
+  };
   const notify = useCallback<Api["notify"]>((n) => {
     const id = nextId.current++;
     setNotice({ ...n, id });
     haptic(20);
+    hideNotice(id, readMs(`${n.title} ${n.body ?? ""}`, 5000, 9000));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const hideNotice = (id: number, ms: number) => {
     clearTimeout(noticeTimer.current);
     noticeTimer.current = setTimeout(() => {
       setNotice((x) => (x?.id === id ? { ...x, out: true } : x));
       noticeTimer.current = setTimeout(() => setNotice((x) => (x?.id === id ? null : x)), 260);
-    }, 5000);
-  }, []);
+    }, ms);
+  };
+  /** Kým je na hláške prst alebo myš, nezmizne; po pustení ešte AFTER_HOLD ms. */
+  const holdable = (hold: () => void, release: () => void) => ({
+    onPointerEnter: hold,
+    onPointerDown: hold,
+    onPointerLeave: release,
+    onPointerUp: (e: React.PointerEvent) => e.pointerType !== "mouse" && release(),
+    onPointerCancel: release,
+    onFocus: hold,
+    onBlur: release,
+  });
   const value = useMemo(() => ({ show, added, notify }), [show, added, notify]);
 
   return (
@@ -68,7 +97,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       {pill && (
         <div className="addpill fixed top-[calc(env(safe-area-inset-top)+0.5rem)]" role="status" aria-live="polite">
-          <div key={pill.id}>
+          <div key={pill.id} {...holdable(() => clearTimeout(pillTimer.current), () => hidePill(pill.id, AFTER_HOLD))}>
             <span className="ok">
               <Check size={14} strokeWidth={3} />
             </span>
@@ -97,6 +126,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             className={toast.out ? "out" : undefined}
+            {...holdable(
+              () => {
+                clearTimeout(timer.current);
+                setToast((x) => (x?.id === toast.id && x.out ? { ...x, out: false } : x));
+              },
+              () => hideToast(toast.id, AFTER_HOLD),
+            )}
             role={toast.tone === "error" ? "alert" : "status"}
             style={toast.tone === "error" ? { background: "var(--danger-solid)", color: "var(--on-danger-solid)" } : undefined}
           >
@@ -116,7 +152,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         </div>
       )}
       {notice && (
-        <div className={`banner fixed top-[calc(env(safe-area-inset-top)+0.5rem)]${notice.out ? " out" : ""}`} key={notice.id} role="status" aria-live="polite">
+        <div
+          className={`banner fixed top-[calc(env(safe-area-inset-top)+0.5rem)]${notice.out ? " out" : ""}`}
+          key={notice.id}
+          role="status"
+          aria-live="polite"
+          {...holdable(() => clearTimeout(noticeTimer.current), () => hideNotice(notice.id, AFTER_HOLD))}
+        >
           <button
             type="button"
             onClick={() => {

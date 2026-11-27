@@ -870,3 +870,60 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 /* Domov: dlhý úsek podnadpisu (napr. názov zoznamu) sa skráti tromi bodkami, nepretečie cez tlačidlo vpravo. */
 .hrow .grow { min-width: 0; }
 .hrow small .nw { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+
+/* ===== Pohyb nápoved a ukážky – choreografia pozornosti (27. 11.) =====
+   Jedna vec naraz, v tomto poradí: 1. stmavne obrazovka a svetlo sa zúži na miesto (alebo sa k nemu presunie),
+   2. miesto dvakrát zažiari („tu“), 3. až potom vyjde bublina s textom, 4. rúčka priletí až po bublinke a ťukne
+   najviac trikrát – potom ostane stáť. Nič nebliká donekonečna a nič sa nedeje rýchlejšie, než to oko stihne.
+   Presun svetla je pomalší ako bežné prechody appky (--dur-*), lebo oko ho má sledovať. */
+.app, .desk, .bhm { --gd-dim: 380ms; --gd-move: 680ms; --gd-ease: cubic-bezier(.45, 0, .2, 1); --gd-in: 440ms; --gd-out: 200ms;
+  --gd-hand-delay: 520ms; --gd-tap: 2600ms; --gd-beacon: 1500ms; }
+@keyframes gd-iris { from { transform: scale(1.35); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes gd-beacon { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / .6); } 70%, 100% { box-shadow: 0 0 0 16px rgb(255 255 255 / 0); } }
+@keyframes gd-up { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes gd-down { from { opacity: 0; transform: translateY(-14px) scale(.97); } }
+@keyframes gd-leave { to { opacity: 0; transform: translateY(6px) scale(.98); } }
+@keyframes gd-hand-in { from { opacity: 0; transform: translate(34px, 46px) rotate(-8deg) scale(1.08); } to { opacity: 1; transform: translate(8px, 16px); } }
+@keyframes gd-tap { 0%, 18%, 100% { transform: translate(8px, 16px); } 34% { transform: translate(0, 2px) scale(.88); } 46% { transform: translate(0, 2px) scale(.88); } 62% { transform: translate(8px, 16px); } }
+@keyframes gd-ripple { 0%, 30% { opacity: 0; transform: scale(.4); } 38% { opacity: .55; } 70%, 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes gd-nudge { 0%, 100% { transform: none; } 30% { transform: scale(1.07); box-shadow: 0 0 0 6px color-mix(in srgb, var(--gs-acc, var(--acc)) 35%, transparent); } }
+@keyframes gd-press { 0% { transform: none; } 45% { transform: scale(.97); outline-width: 4px; } 100% { transform: none; } }
+
+/* nápovedy na obrazovke (.coach) */
+.coach { animation: fadein var(--gd-dim) ease-out; cursor: default; }
+.coach .co-hole { animation: gd-iris var(--gd-move) var(--gd-ease) both; transition: left 160ms ease-out, top 160ms ease-out, width 160ms ease-out, height 160ms ease-out, border-radius 160ms; }
+.coach .co-hole.travel { transition: left var(--gd-move) var(--gd-ease), top var(--gd-move) var(--gd-ease), width var(--gd-move) var(--gd-ease), height var(--gd-move) var(--gd-ease), border-radius var(--gd-move) var(--gd-ease); }
+.coach .co-hole::after { animation: none; }
+.coach .co-hole.here::after { animation: gd-beacon var(--gd-beacon) ease-out 2; }
+.coach .co-hole.press { animation: gd-press 300ms ease-out; outline: 3px solid #fff; }
+.coach .co-bub, .coach .co-bub.b { animation: gd-down var(--gd-in) var(--ease-out) both; }
+.coach .co-bub.a { animation: gd-up var(--gd-in) var(--ease-out) both; }
+.coach .co-bub.out { animation: gd-leave var(--gd-out) ease-in forwards; pointer-events: none; }
+.coach .co-hand { animation: gd-hand-in 640ms var(--ease-out) var(--gd-hand-delay) both, gd-tap var(--gd-tap) ease-in-out calc(var(--gd-hand-delay) + 640ms) 3; }
+.coach .co-tap { position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 99px; background: rgb(255 255 255 / .5); pointer-events: none;
+  animation: gd-ripple var(--gd-tap) ease-out calc(var(--gd-hand-delay) + 640ms) 3 both; }
+.coach .co-ok.nudge { animation: gd-nudge 520ms var(--ease-out); }
+.coach.leave { animation: gd-leave 240ms ease-in forwards; }
+
+/* ukážka (#tx) */
+#tx .tx-hole { animation: gd-iris var(--gd-move) var(--gd-ease) both; transition: left 160ms ease-out, top 160ms ease-out, width 160ms ease-out, height 160ms ease-out, border-radius 160ms, outline-color 300ms; }
+#tx .tx-hole.travel { transition: left var(--gd-move) var(--gd-ease), top var(--gd-move) var(--gd-ease), width var(--gd-move) var(--gd-ease), height var(--gd-move) var(--gd-ease), border-radius var(--gd-move) var(--gd-ease), outline-color 300ms; }
+#tx .tx-hole.fl { outline: 4px solid #2fb36a; box-shadow: 0 0 0 9999px rgb(6 6 8 / .5), 0 0 26px 4px rgb(47 179 106 / .55); }
+#tx .tx-ring { animation: none; opacity: 0; transition: left var(--gd-move) var(--gd-ease), top var(--gd-move) var(--gd-ease), width var(--gd-move) var(--gd-ease), height var(--gd-move) var(--gd-ease); }
+#tx .tx-ring.here { animation: txring var(--gd-beacon) ease-out 2; }
+#tx .tx-hand { transition: left 760ms var(--gd-ease), top 760ms var(--gd-ease), opacity 300ms; }
+#tx .tx-hand.idle { animation: gd-hand-in 640ms var(--ease-out) var(--gd-hand-delay) both, txtap var(--gd-tap) ease-in-out calc(var(--gd-hand-delay) + 640ms) 3; }
+#tx .tx-hand.tap { animation: txtap1 460ms ease-in-out; }
+@keyframes gd-ripple1 { from { opacity: .6; transform: scale(.5); } to { opacity: 0; transform: scale(2.2); } }
+#tx .tx-tap { opacity: 0; pointer-events: none; z-index: 3; } #tx .tx-tap.go { animation: gd-ripple1 700ms ease-out both; }
+#tx .tx-card { transition: top var(--gd-move) var(--gd-ease), opacity var(--gd-in); animation: gd-up var(--gd-in) var(--ease-out) both; }
+#tx .tx-card.nudged { animation: txshake var(--dur-4); }
+#tx .tx-card.wait { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .coach .co-hole, .coach .co-hole.travel, #tx .tx-hole, #tx .tx-hole.travel, #tx .tx-hand { transition: none !important; }
+  .coach .co-hole, #tx .tx-hole, .coach .co-hole.here::after, #tx .tx-ring.here, .coach .co-tap, #tx .tx-tap.go { animation: none !important; }
+  .coach .co-bub, .coach .co-bub.a, #tx .tx-card { animation: fadein 160ms both !important; }
+  .coach .co-hand, #tx .tx-hand.idle { animation: fadein 160ms 300ms both !important; }
+}
+.coach .co-bub.pre { visibility: hidden; animation: none; }
