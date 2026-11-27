@@ -96,17 +96,28 @@ function pageOf(v: unknown): { time?: string; difficulty?: 1 | 2 | 3 } {
   return { time: p?.time ?? undefined, difficulty: d === 1 || d === 2 || d === 3 ? d : undefined };
 }
 
+const PAGE = 1000;
+/** Prečíta všetky riadky dotazu po stránkach (Supabase vráti najviac 1000 riadkov naraz). */
+async function allRows<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<{ data: T[] }> {
+  const data: T[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const r = await page(from, from + PAGE - 1);
+    if (r.error) throw r.error;
+    data.push(...(r.data ?? []));
+    if (!r.data || r.data.length < PAGE) return { data };
+  }
+}
+
 export function useBookRecipes() {
   return useQuery({
     queryKey: ["book-recipes"],
     staleTime: 10 * 60 * 1000,
     queryFn: async () => {
+      // Supabase vráti najviac 1000 riadkov naraz – kniha má viac, preto sa číta po stránkach.
       const [rec, src] = await Promise.all([
-        supabase.from("book_recipes").select("*").order("batch", { ascending: true }).order("name", { ascending: true }),
-        supabase.from("book_sources").select("*"),
+        allRows((a, b) => supabase.from("book_recipes").select("*").order("batch", { ascending: true }).order("name", { ascending: true }).order("id", { ascending: true }).range(a, b)),
+        allRows((a, b) => supabase.from("book_sources").select("*").order("recipe_id", { ascending: true }).order("k", { ascending: true }).range(a, b)),
       ]);
-      if (rec.error) throw rec.error;
-      if (src.error) throw src.error;
       const by = new Map<string, typeof src.data>();
       for (const s of src.data) by.set(s.recipe_id, [...(by.get(s.recipe_id) ?? []), s]);
       const list = rec.data.map((r): Recipe => {
