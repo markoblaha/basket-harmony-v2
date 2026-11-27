@@ -394,6 +394,7 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "rk.sub.morske": "Seafood",
   "rk.sub.paradajkove": "With tomato sauce",
   "rk.sub.smotanove": "Creamy and cheesy",
+  "rk.sub.olejove": "With pesto, oil and vegetables",
   "rk.sub.zapekane": "Baked and lasagne",
   "rk.sub.azijske": "Asian noodles",
   "rk.sub.rizota": "Risottos",

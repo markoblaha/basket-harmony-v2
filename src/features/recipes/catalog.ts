@@ -23,7 +23,7 @@ export const TAXONOMY: CategoryDef[] = [
   { id: "maso", e: "meat", bg: "rose", hue: 15, icon: "Beef", subs: ["hovadzie", "bravcove", "mlete", "jahnacie_zverina"] },
   { id: "hydina", e: "poultry", bg: "rose", hue: 30, icon: "Drumstick", subs: ["kuracie", "kacica_hus", "morka"] },
   { id: "ryby", e: "fish", bg: "sky", hue: 200, icon: "Fish", subs: ["ryby", "morske"] },
-  { id: "cestoviny", e: "spaghetti", bg: "butter", hue: 45, icon: "UtensilsCrossed", subs: ["paradajkove", "smotanove", "zapekane", "azijske"] },
+  { id: "cestoviny", e: "spaghetti", bg: "butter", hue: 45, icon: "UtensilsCrossed", subs: ["paradajkove", "smotanove", "olejove", "zapekane", "azijske"] },
   { id: "ryza", e: "rice", bg: "butter", hue: 55, icon: "Wheat", subs: ["rizota", "ryzove", "obilniny"] },
   { id: "muctne", e: "dumpling", bg: "butter", hue: 40, icon: "CookingPot", subs: ["halusky", "pirohy", "knedle", "zemiakove"] },
   { id: "bezmasa", e: "broccoli", bg: "sage", hue: 110, icon: "Carrot", subs: ["zeleninove_jedla", "syr_vajcia", "strukoviny"] },

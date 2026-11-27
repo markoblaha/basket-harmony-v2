@@ -404,6 +404,7 @@ export const skRecipes = {
   "rk.sub.morske": "Morské plody",
   "rk.sub.paradajkove": "S paradajkovou omáčkou",
   "rk.sub.smotanove": "Smotanové a syrové",
+  "rk.sub.olejove": "S pestom, olejom a zeleninou",
   "rk.sub.zapekane": "Zapekané a lasagne",
   "rk.sub.azijske": "Ázijské rezance",
   "rk.sub.rizota": "Rizotá",
