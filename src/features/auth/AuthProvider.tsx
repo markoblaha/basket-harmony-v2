@@ -7,6 +7,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Session, User } from "@supabase/supabase-js";
 import { useQueryClient } from "@tanstack/react-query";
 import { clearCache } from "@/lib/offlineCache";
+import { bigClear } from "@/lib/bigCache";
 import { supabase } from "@/lib/supabase";
 
 type AuthState = {
@@ -40,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (event === "SIGNED_OUT") {
         queryClient.clear();
         clearCache();
+        void bigClear();
       }
     });
     return () => {

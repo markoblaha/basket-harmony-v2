@@ -1394,6 +1394,15 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     Raňajky 82, Šaláty 71, Ryby 70, Múčne 69, Pizza a pečivo 59, Ryža 51 – všetky ciele z POSTUP.md splnené.
     Tenké podkategórie (<12): chlieb 7, morské plody 7, pizza 10, pirohy 10, vývary 10, ryžové 11, halušky 11,
     cestovinové šaláty 11. 5 receptov so stužkou ostáva v `quarantine`.
+    **Rýchlosť (27. 11., sťažnosť majiteľa – pomalý štart, trhané posúvanie v Ochutnávači):** meranie s procesorom
+    spomaleným 4×. Príčiny: `useEstimator` vracal pri každom vykreslení nový objekt → ceny a „mám doma“ všetkých
+    1 417 receptov sa prepočítavali pri každom posune Ochutnávača (záseky 3,4 s, snímok až 700 ms); kniha sa sťahovala
+    celá (`select *`, 5,8 MB vrátane kontrolných údajov linky); spájanie fotiek „každý s každým“; rozmazané pozadie
+    (`filter: blur`) pri 7 kartách naraz. Opravy: `useEstimator` v `useMemo`; kniha len potrebné stĺpce
+    (`BOOK_COLS`, z `verification` len `page`); kniha uložená v zariadení (IndexedDB, `lib/bigCache.ts`) – pri štarte
+    sa porovná odtlačok (počet, posledná zmena, počet zdrojov) a stiahne sa len pri zmene, pri odhlásení sa maže;
+    rozmazané pozadie len pri aktuálnej a susedných kartách. Výsledok: Recepty 8,4 → 7,1 s (prvý štart) a 3,5 s
+    (ďalšie), Ochutnávač 6,3 → 2,8 s, záseky pri posúvaní 3 390 → 271 ms. Pri zmene `BOOK_COLS` zvýšiť `BOOK_CACHE`.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

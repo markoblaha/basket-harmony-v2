@@ -15,6 +15,7 @@ import { FOODS } from "./foods";
 import { pageTimeText } from "./logic";
 import { CATEGORY_IDS, TAXONOMY } from "./catalog";
 import type { BookCheck, Ingredient, Meat, QA, Recipe, RecipeCategory, Step } from "./types";
+import { bigGet, bigSet } from "@/lib/bigCache";
 
 export const recipeKeys = {
   mine: (h: string) => ["recipes", h] as const,
@@ -97,6 +98,12 @@ function pageOf(v: unknown): { time?: string; difficulty?: 1 | 2 | 3 } {
 }
 
 const PAGE = 1000;
+/**
+ * Stĺpce knihy, ktoré appka naozaj používa. Z kontrolných údajov linky (verification, ~0,9 MB) len čas a náročnosť
+ * zo stránky – celé by sa sťahovali pri každom štarte zbytočne (pomalé načítanie na telefóne).
+ */
+const BOOK_COLS =
+  "id, name, category, subcategory, meat, minutes, active_minutes, difficulty, portions, portions_guess, scale, yield_text, cuisine, tags, tools, store, wait, batch, ingredients, steps, image_path, image_count, image_status, check_data, page:verification->page";
 /** Prečíta všetky riadky dotazu po stránkach (Supabase vráti najviac 1000 riadkov naraz). */
 async function allRows<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<{ data: T[] }> {
   const data: T[] = [];
@@ -108,16 +115,41 @@ async function allRows<T>(page: (from: number, to: number) => PromiseLike<{ data
   }
 }
 
+/** Odtlačok knihy: počet receptov, posledná zmena a počet zdrojov – dve malé otázky namiesto ~4 MB. */
+async function bookFingerprint(): Promise<string | null> {
+  const [r, s] = await Promise.all([
+    supabase.from("book_recipes").select("updated_at", { count: "exact" }).order("updated_at", { ascending: false }).limit(1),
+    supabase.from("book_sources").select("recipe_id", { count: "exact", head: true }),
+  ]);
+  if (r.error || s.error) return null;
+  return `${r.count}|${r.data?.[0]?.updated_at ?? ""}|${s.count}`;
+}
+
+/** Kľúč uloženej knihy – pri zmene stĺpcov (BOOK_COLS) zvýšiť verziu, aby sa nepoužila stará podoba. */
+const BOOK_CACHE = "book-v1";
+
+/**
+ * Kniha z databázy, uložená aj v zariadení. Pri štarte sa porovná odtlačok; keď sa kniha nezmenila, použije sa
+ * uložená kópia (rýchly štart, bez sťahovania). Supabase vráti najviac 1000 riadkov naraz – číta sa po stránkach.
+ */
+async function loadBook() {
+  type Saved = { fp: string; rec: Awaited<ReturnType<typeof fetchRec>>["data"]; src: Awaited<ReturnType<typeof fetchSrc>>["data"] };
+  const [fp, saved] = await Promise.all([bookFingerprint().catch(() => null), bigGet<Saved>(BOOK_CACHE)]);
+  if (fp && saved?.fp === fp && Array.isArray(saved.rec) && Array.isArray(saved.src)) return { rec: { data: saved.rec }, src: { data: saved.src } };
+  const [rec, src] = await Promise.all([fetchRec(), fetchSrc()]);
+  if (fp) void bigSet(BOOK_CACHE, { fp, rec: rec.data, src: src.data } satisfies Saved);
+  return { rec, src };
+}
+const fetchRec = () =>
+  allRows((a, b) => supabase.from("book_recipes").select(BOOK_COLS).order("batch", { ascending: true }).order("name", { ascending: true }).order("id", { ascending: true }).range(a, b));
+const fetchSrc = () => allRows((a, b) => supabase.from("book_sources").select("*").order("recipe_id", { ascending: true }).order("k", { ascending: true }).range(a, b));
+
 export function useBookRecipes() {
   return useQuery({
     queryKey: ["book-recipes"],
     staleTime: 10 * 60 * 1000,
     queryFn: async () => {
-      // Supabase vráti najviac 1000 riadkov naraz – kniha má viac, preto sa číta po stránkach.
-      const [rec, src] = await Promise.all([
-        allRows((a, b) => supabase.from("book_recipes").select("*").order("batch", { ascending: true }).order("name", { ascending: true }).order("id", { ascending: true }).range(a, b)),
-        allRows((a, b) => supabase.from("book_sources").select("*").order("recipe_id", { ascending: true }).order("k", { ascending: true }).range(a, b)),
-      ]);
+      const { rec, src } = await loadBook();
       const by = new Map<string, typeof src.data>();
       for (const s of src.data) by.set(s.recipe_id, [...(by.get(s.recipe_id) ?? []), s]);
       const list = rec.data.map((r): Recipe => {
@@ -146,8 +178,8 @@ export function useBookRecipes() {
             // Čas práce len ak ho uvádza zdroj (inak by bol odhad – recept musí byť presne podľa stránky).
             active: r.active_minutes ?? undefined,
             // Čas a náročnosť presne tak, ako ich ukazuje stránka zdroja (verification.page); bez nich sa neukážu.
-            pageTime: pageTimeText(pageOf(r.verification).time),
-            pageDiff: pageOf(r.verification).difficulty,
+            pageTime: pageTimeText(pageOf({ page: r.page }).time),
+            pageDiff: pageOf({ page: r.page }).difficulty,
             wait: r.wait ?? undefined,
             scale: (r.scale ?? undefined) as "free" | "piece" | "whole" | undefined,
             portionsGuess: r.portions_guess || undefined,
@@ -160,7 +192,7 @@ export function useBookRecipes() {
           },
         };
       });
-      injectBookPics(list.map((r) => ({ id: r.id, path: rec.data.find((x) => x.id === r.id)?.image_path ?? null, n: r.book?.photos ?? 0 })));
+      injectBookPics(rec.data.map((r) => ({ id: r.id, path: r.image_path, n: r.image_path ? Math.max(1, r.image_count ?? 1) : 0 })));
       return list;
     },
   });

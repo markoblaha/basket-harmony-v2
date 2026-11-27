@@ -38,7 +38,9 @@ export function useEstimator(householdId: string): Estimator {
     },
     [resolve],
   );
-  return { catalog, resolve, est, emoji };
+  // Rovnaký objekt, kým sa nezmení katalóg – inak by sa výpočty závislé od odhadu (ceny všetkých receptov knihy)
+  // opakovali pri každom vykreslení, napr. pri každom posune v Ochutnávači.
+  return useMemo(() => ({ catalog, resolve, est, emoji }), [catalog, resolve, est, emoji]);
 }
 
 export type Totals = { v: number; lo: number; hi: number; priced: number; n: number };

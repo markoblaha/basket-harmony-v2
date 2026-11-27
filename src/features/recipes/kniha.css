@@ -19,6 +19,8 @@
 /* Ochutnávač: fotka na šírku sa ukáže celá (contain), za ňou rozmazaná a stmavená kópia namiesto čiernych pásov. */
 .bhm .phs.feed .phs-i::before { content: ""; position: absolute; inset: -40px; background: var(--bg) center / cover no-repeat; filter: blur(30px) brightness(.8) saturate(1.15); }
 .bhm .phs.feed .phs-i img { position: relative; }
+/* Rozmazané pozadie (filter) je drahé na kreslenie – len pri aktuálnom a susedných receptoch, ďalšie majú tmavú plochu. */
+.bhm .phs.feed.far .phs-i::before { content: none; }
 .bhm .phs.feed .phs-i img.wide { object-fit: contain; object-position: 50% 36%; }
 @keyframes kb-zoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 .bhm .phs-cnt { position: absolute; right: 12px; bottom: 40px; z-index: 3; height: 26px; padding: 0 9px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 750; color: #fff; background: rgb(0 0 0 / .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-variant-numeric: tabular-nums; pointer-events: none; }

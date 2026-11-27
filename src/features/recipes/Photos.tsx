@@ -112,7 +112,7 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
   }
 
   return (
-    <div className={`gal phs${feed ? " feed" : ""}`} onPointerDown={() => setHold(true)}>
+    <div className={`gal phs${feed ? " feed" : ""}${feed && !near ? " far" : ""}`} onPointerDown={() => setHold(true)}>
       <div className="phs-s" ref={sc} onScroll={onScroll} onClick={tap} aria-roledescription="carousel">
         {urls.map((u, k) => (
           <div
