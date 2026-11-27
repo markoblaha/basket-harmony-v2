@@ -170,10 +170,11 @@ def photos(rid, fotodir, outdir, choice=None, small=False, seen=False):
         raise SystemExit(f"{rid}: fotka {first} už je v repozitári – id má iný recept? Premenuj id, alebo pri oprave tej istej dávky spusti s LINKA_PREPIS=1")
     for k, c in enumerate(pick, 1):
         im = Image.open(c["file"]).convert("RGB")
-        for w, suf in ((2000, f"-{k}"), (800, f"-{k}s")):
+        # plná fotka 1400 px (telefón na celú šírku potrebuje ~1180 px), náhľad na karty (-1s) 560 px/kvalita 72 (~23 kB)
+        for w, suf in ((1400, f"-{k}"), (560, f"-{k}s")):
             if suf.endswith("s") and k > 1: continue
             x = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-            x.save(f"{outdir}/{rid}_p{suf}.webp", "WEBP", quality=88, method=6)
+            x.save(f"{outdir}/{rid}_p{suf}.webp", "WEBP", quality=72 if suf.endswith("s") else 88, method=6)
     return [{"url": c["url"], "w": c["w"], "h": c["h"], "sharp": c["sharp"]} for c in pick]
 
 EQUIP = re.compile(r"forma|plech(?!ovk)|dóz|zmrzlinovač|dezertn\S* pohár|pohár\S* sklenen|šľahač|šlehač|váľok|valček|mixér|robot|vrecko|sáček|misk|hrniec|kastról|panvic|košíčk|rádielko|formičk|trubičk|papier|fóli|strúhadl|teplomer|stierk|metličk|sitko|pučidl|škrabk|špajdľ|pierko|utierk|podložk|pištoľ|nádob|tvoriteľ|vykrajovačk", re.I)

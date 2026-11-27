@@ -1419,8 +1419,10 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     a nedal sa posúvať (vidno ~10 receptov) – `.sh-body > * { flex-shrink: 0 }`. Výsledky (pred → po):
     Všetky recepty 13,1 s → 0,26–0,57 s, hľadanie 4,8 s → 0,04–0,25 s, Recepty 2,4 s → 0,3–0,4 s (bez sťahovania),
     detail receptu 1,1 → 0,3 s, Ochutnávač 1,8 → 0,3 s, obsah po štarte viditeľný za ~0,7–0,95 s.
-    Neurobené (malý prínos/riziko): prekódovanie 1 682 náhľadov na menšie (fotky drží servisný program),
-    zmenšenie CSS 373 kB a rozdelenie hlavného balíka 742 kB (React 202 kB, ikony 64 kB).
+    Fotky (meranie na nasadenej adrese: prvé posúvanie „Všetkých receptov“ stiahlo 11 MB náhľadov): 1 682 náhľadov
+    `-1s.webp` prekódovaných na 560 px / kvalita 72 (133 → 45 MB, ~23 kB namiesto ~72 kB), 716 plných fotiek
+    širších ako 1 400 px zmenšených na 1 400 px / 85 (199 → 106 MB); linka robí odteraz rovnaké veľkosti.
+    Neurobené (malý prínos/riziko): zmenšenie CSS 373 kB a rozdelenie hlavného balíka 742 kB (React 202 kB, ikony 64 kB).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
