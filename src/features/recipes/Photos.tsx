@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { t } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import { bookPhotos } from "./kniha";
+import { makeTinyBg, tinyBgOf } from "./tinyBg";
 import { art } from "./mk";
 import type { Recipe } from "./types";
 
@@ -112,13 +113,13 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
   }
 
   return (
-    <div className={`gal phs${feed ? " feed" : ""}${feed && !near ? " far" : ""}`} onPointerDown={() => setHold(true)}>
+    <div className={`gal phs${feed ? " feed" : ""}`} onPointerDown={() => setHold(true)}>
       <div className="phs-s" ref={sc} onScroll={onScroll} onClick={tap} aria-roledescription="carousel">
         {urls.map((u, k) => (
           <div
             key={u}
             className={`phs-i${k === i && active ? " on" : ""}`}
-            style={feed ? ({ "--bg": `url(${k === 0 && small ? small : u})` } as CSSProperties) : k === 0 && small ? { backgroundImage: `url(${small})` } : undefined}
+            style={feed ? ({ "--bg": tinyBgOf(u) } as CSSProperties) : k === 0 && small ? { backgroundImage: `url(${small})` } : undefined}
             role="group"
             aria-label={t("tst.photo", { n: k + 1, all: n })}
           >
@@ -134,7 +135,17 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
                 fetchPriority={k === 0 && active ? "high" : "auto"}
                 // Ochutnávač je na výšku: fotka na šírku by sa orezala na úzky pás v strede („extrémne priblížená“) –
                 // takú ukážeme celú a pozadie vyplní jej rozmazaná kópia (pokyn majiteľa 21. 11.).
-                onLoad={feed ? (e) => e.currentTarget.classList.toggle("wide", e.currentTarget.naturalWidth / e.currentTarget.naturalHeight > 0.8) : undefined}
+                onLoad={
+                  feed
+                    ? (e) => {
+                        const img = e.currentTarget;
+                        img.classList.toggle("wide", img.naturalWidth / img.naturalHeight > 0.8);
+                        // rozmazané pozadie z maličkej kópie (bez CSS filtra) – priamo do štýlu, bez prekreslenia Reactom
+                        const bg = makeTinyBg(img, u);
+                        if (bg) img.parentElement?.style.setProperty("--bg", bg);
+                      }
+                    : undefined
+                }
               />
             )}
           </div>

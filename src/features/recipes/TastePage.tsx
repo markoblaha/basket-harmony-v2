@@ -27,6 +27,7 @@ import { duration } from "./book";
 import { bookPhotos } from "./kniha";
 import { RCATS, art, useRecipeFacts } from "./mk";
 import { PhotoSwiper } from "./Photos";
+import { preloadPhoto } from "./tinyBg";
 import { AddRecipeSheet, HaveSheet, PlanSheet } from "./sheets";
 import { feedRound, isBreak, withBreaks, type FeedRecipe } from "./taste";
 import type { Recipe } from "./types";
@@ -131,28 +132,42 @@ export function TastePage() {
     if (items.length) write(session, SESSION, { ids: items, cur, at: Date.now() } satisfies Session);
   }, [items, cur]);
 
-  // Aktuálna karta: IntersectionObserver (lacné, nebeží pri každom posune).
+  // Aktuálna karta sa určí až keď posúvanie dobehne a karta docvakne (scrollend, inde chvíľa ticha po poslednom
+  // posune). Predtým ju menil IntersectionObserver uprostred pohybu prsta: appka vtedy prestavala feed (obsah ďalších
+  // kariet, animácie, zápis do pamäte) a Safari na iPhone prerušilo docvaknutie – feed na okamih zastal medzi kartami.
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setCur(Number((e.target as HTMLElement).dataset.k));
-      },
-      { root, threshold: 0.6 },
-    );
-    root.querySelectorAll(".tst-card").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [items.length]);
+    let timer = 0;
+    const settle = () => {
+      window.clearTimeout(timer);
+      const h = root.clientHeight || 1;
+      const k = Math.round(root.scrollTop / h);
+      // len keď karta naozaj docvakla (nie v polovici)
+      if (Math.abs(root.scrollTop - k * h) < 4) setCur(k);
+    };
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 160);
+    };
+    root.addEventListener("scroll", onScroll, { passive: true });
+    root.addEventListener("scrollend", settle);
+    return () => {
+      window.clearTimeout(timer);
+      root.removeEventListener("scroll", onScroll);
+      root.removeEventListener("scrollend", settle);
+    };
+  }, []);
 
   // Videný recept + prednačítanie ďalších dvoch (prvá fotka), aby sa nikdy nečakalo.
   useEffect(() => {
     const id = items[cur];
     if (id && !isBreak(id)) write(local, SEEN, { ...read(local, SEEN, {}), [id]: Date.now() });
-    for (const k of [cur + 1, cur + 2]) {
-      const r = items[k] && !isBreak(items[k]!) ? recipes.find(items[k]!) : undefined;
+    // prvé fotky ďalších dvoch receptov: stiahnuť, rozbaliť a pripraviť pozadie vopred (nič z toho pri posúvaní)
+    for (const k of [cur + 1, cur + 2, cur - 1]) {
+      const r = k >= 0 && items[k] && !isBreak(items[k]!) ? recipes.find(items[k]!) : undefined;
       const u = r ? bookPhotos(r).urls[0] : undefined;
-      if (u) new Image().src = u;
+      if (u) preloadPhoto(u);
     }
   }, [cur, items]); // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -1423,6 +1423,13 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     `-1s.webp` prekódovaných na 560 px / kvalita 72 (133 → 45 MB, ~23 kB namiesto ~72 kB), 716 plných fotiek
     širších ako 1 400 px zmenšených na 1 400 px / 85 (199 → 106 MB); linka robí odteraz rovnaké veľkosti.
     Neurobené (malý prínos/riziko): zmenšenie CSS 373 kB a rozdelenie hlavného balíka 742 kB (React 202 kB, ikony 64 kB).
+    **Ochutnávač – zásek medzi kartami na iPhone (27. 11., snímka majiteľa):** feed na okamih zastal v polovici medzi
+    receptami a potom docvakol. Príčiny: aktuálnu kartu menil IntersectionObserver (60 %) uprostred pohybu – appka
+    prestavala feed počas dobehu a Safari prerušilo docvaknutie; `filter: blur(30px)` na celej obrazovke pod fotkou;
+    rozmazané pozadie tlačidiel na karte. Opravy: karta sa určí až po dobehnutí (`scrollend`, inak 160 ms ticha
+    a kontrola, že karta docvakla); pozadie z maličkej 20 px kópie fotky roztiahnutej na plochu (`tinyBg.ts`, bez
+    filtra); prednačítanie a rozbalenie (`decode()`) fotiek susedných receptov vopred; tlačidlá a štítky na karte
+    s tmavým polopriehľadným pozadím namiesto rozmazania (`styles/perf.css`).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
