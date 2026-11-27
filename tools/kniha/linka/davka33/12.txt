@@ -1,0 +1,79 @@
+=== soulet_s_hlivou
+nazov: Šoulet s hlivou
+pod: strukoviny
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/soulet-s-hlivou | Apetit | Redakcia Apetit | 4.8 | 10
+jazyk: cs
+[suroviny]
+250 g stredných krúp | krúpy | krupy | 250 | g
+250 g zeleného hrachu | zelený hrach | hrach_suchy | 250 | g
+2 lyžice masla | maslo | maslo | 2 | lyzica
+1 ks cibule na tenké prúžky | cibuľa | cibula | 1 | ks
+1 ks červenej cibule na tenké prúžky | červená cibuľa | cervena_cibula | 1 | ks
+300 g hlivy ustricovej – nakrájanej na kúsky | hliva ustricová | hliva | 300 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+3 strúčiky prelisovaného cesnaku | cesnak | cesnak | 3 | ks
+4 vetvičky čerstvého majoránu | majorán | majoran | 4 | ks
+[postup]
+Krúpy a hrach nasypte zvlášť do dvoch hrncov, zalejte studenou vodou a nechajte namočené cez noc alebo aspoň 2 hodiny. Sceďte a zalejte čistou vodou zhruba 2 cm nad povrch a varte na miernom plameni domäkka, pri krúpach to trvá okolo 30 minút, pri hrachu 35 – 45 minút. Hotové sceďte.
+Na masle opečte všetku cibuľu dosklovita. Pridajte hlivu, osoľte a poduste ešte 15 minút domäkka, ale dochrumkava. Potom premiešajte s hrachom a krúpami, pridajte cesnak, osoľte a okoreňte a ozdobte čerstvým majoránom.
+
+=== bramborova_omeleta
+nazov: Zemiaková omeleta
+pod: syr_vajcia
+vytazok: Na 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bramborova-omeleta | Apetit | Redakcia Apetit | 4.8 | 11
+jazyk: cs
+[suroviny]
+4 lyžice rastlinného oleja | olej | olej | 4 | lyzica
+300 g nových zemiakov (neošúpaných, nakrájaných na kocky) | zemiaky | zemiaky | 300 | g
+3 ks jarnej cibuľky (nakrájanej, zelené časti odložené na ozdobu) | jarná cibuľka | cibulka_jarna | 3 | ks
+100 g húb (čerstvých, očistených, nakrájaných nadrobno) | huby | sampinony | 100 | g
+3 vajcia | vajcia | vajce | 3 | ks
+soľ (podľa potreby) | soľ | sol | 0 |
+korenie (čerstvo mleté, podľa potreby) | čierne korenie | korenie | 0 |
+50 ml smotany na šľahanie 40 % | smotana na šľahanie | smotana_sladka | 50 | ml
+[postup]
+Na panvici rozpáľte olej a dozlatista na ňom opečte zemiaky; trvá to približne desať minút. Potom pridajte huby aj cibuľku a asi päť minút poduste.
+Vajíčka prešľahajte, osoľte, okoreňte a prilejte do nich smotanu.
+Zmes vlejte na opečený základ, prikryte pokrievkou a nechajte asi štvrť hodiny dusiť na strednom plameni. Aby sa omeleta nepripaľovala, priebežne ju nadvihujte odo dna plochou varechou alebo vidličkou.
+Podávajte teplú, ozdobenú kolieskami zo zelených častí jarných cibuliek.
+TIP: Roztočte to! Do omelety môžete pridať kocky pikantnej klobásy – opečte ju na panvici spolu so zemiakmi.
+
+=== chili_z_cernych_fazoli
+nazov: Chili z čiernej fazule
+pod: strukoviny
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/chili-z-cernych-fazoli | Apetit | Redakcia Apetit | 4.6 | 5
+jazyk: cs
+[suroviny]
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 svitok škorice | škorica | skorica | 1 | ks
+2 ks bobkového listu | bobkový list | bobkovy_list | 2 | ks
+1 ks veľkej červenej cibule, jedna polovica nasekaná najemno, druhá nakrájaná na tenké polkolieska | červená cibuľa | cervena_cibula | 1 | ks
+2 stonky stopkového zeleru na jemné kocky | stopkový zeler | zeler_stopkovy | 2 | ks
+1 ks zelenej papriky na kocky | zelená paprika | paprika | 1 | ks
+3 strúčiky cesnaku na jemné plátky | cesnak | cesnak | 3 | ks
+2 ks limetiek, z polovice limetky vytlačená šťava, zvyšok nakrájaný na kliny | limetka | limetka | 2 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+400 g krájaných konzervovaných paradajok, konzerva | krájané paradajky | paradajky_kraj | 400 | g
+1 lyžička mletej údenej papriky, sladkej či pálivej (podľa vlastnej chuti) | údená paprika | paprika_udena | 1 | lyzicka
+1 lyžička rímskej rasce (mletej) | rímska rasca | rimska_rasca | 1 | lyzicka
+2 lyžičky chilli omáčky chipotle | chilli omáčka | chilli_omacka | 2 | lyzicka
+2 konzervy čiernej fazule (800 g), opláchnutej, odkvapkanej | čierna fazuľa | fazula | 800 | g
+## Na podávanie
+kyslá smotana | kyslá smotana | kysla_smotana | 0 |  | Na podávanie
+kukuričné tortilly, zohriate | tortilla | tortilla | 0 |  | Na podávanie
+chilli omáčka na podávanie (najlepšie z papričiek jalapeño alebo habanero) | chilli omáčka | chilli_omacka | 0 |  | Na podávanie
+[postup]
+Pomalý hrniec nastavte na vyšší (high) alebo nízky (low) výkon podľa zamýšľaného času varenia.
+Na panvici na strednom plameni rozohrejte olivový olej. Pridajte škoricu, bobkové listy, najemno nasekanú polovicu cibule, nakrájaný zeler, papriku a cesnak. Spoločne opekajte 10 minút, kým nie je zelenina mäkká a voňavá.
+Medzitým naložte zvyšnú cibuľu nakrájanú na tenké polkolieska. Vložte ju do menšieho kastróliku, zalejte vriacou vodou a 1 minútu varte. Potom sceďte a nechajte úplne odkvapkať. K cibuli vlejte šťavu z polovice limetky a osoľte.
+K zelenine na panvici pridajte konzervu krájaných paradajok, mleté korenie a chilli omáčku chipotle a priveďte do varu. Potom prihoďte fazuľu, premiešajte a celý obsah panvice premiestnite do pomalého hrnca.
+Osoľte, okoreňte a varte 1 – 2 hodiny na vyššiu teplotu alebo 4 – 6 hodín na nižšiu teplotu. Nakoniec podľa chuti dosoľte alebo pridajte chilli.
+Podávajte s tortillami, kyslou smotanou, naloženou cibuľou a klinmi limetky. Na záver môžete posypať lístkami koriandra.

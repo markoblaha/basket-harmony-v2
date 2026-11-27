@@ -1,0 +1,129 @@
+=== testoviny_s_cuketou_hraskem_jogurtem
+nazov: Cestoviny s cuketou, hráškom a jogurtom
+pod: olejove
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/testoviny-s-cuketou-hraskem-jogurtem | Apetit | Redakcia Apetit | 4.0 | 134
+jazyk: cs
+[suroviny]
+150 g jogurtu gréckeho typu | grécky jogurt | jogurt_grecky | 150 | g
+1 lyžička rozmarínu – nasekaného | rozmarín | rozmarin | 1 | lyzicka
+2 lyžice bazalky – nasekanej | bazalka | bazalka | 2 | lyzica
+1 lyžica petržlenovej vňate – nasekanej | petržlenová vňať | petrzlenova_vnat | 1 | lyzica
+50 g parmezánu – nastrúhaného + hobliny na podávanie | parmezán | parmezan | 50 | g
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 strúčik cesnaku – nadrobno nasekaného | cesnak | cesnak | 1 | ks
+1 chilli paprička – malá, sušená | sušená chilli paprička | chilli | 1 | ks
+300 g cukety – malej, nakrájanej pozdĺžne na tenké rezančeky | cuketa | cuketa | 300 | g
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g
+morská soľ | soľ | sol | 0 |
+400 g cestovín – mušličiek (conchiglie rigate), možno nahradiť inými krátkymi cestovinami | cestoviny | cestoviny | 400 | g
+[postup]
+Do jogurtu vmiešajte bylinky a strúhaný parmezán, osoľte a nechajte pri izbovej teplote 10 minút odležať.
+Na panvici na oleji speňte cesnak a rozdrobenú chilli papričku, trvá to asi 30 sekúnd. Pridajte cuketu, osoľte a miešajte asi 5 minút, až bude cuketa opečená, ale ešte pevná na zahryznutie.
+Potom vsypte hrášok, nechajte minútu až dve prehriať a vypnite.
+Cestoviny uvarte v osolenej vriacej vode podľa návodu na obale al dente. Sceďte ich a premiešajte s jogurtovou omáčkou.
+Potom vmiešajte cuketovo-hráškovú zmes. Podávajte ozdobené hoblinami parmezánu, prípadne lístkami bazalky.
+
+=== rychle_zapecene_testoviny
+nazov: Rýchle zapečené cestoviny
+pod: zapekane
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/rychle-zapecene-testoviny | Apetit | Redakcia Apetit | 4.1 | 127
+jazyk: cs
+[suroviny]
+4 vajcia | vajcia | vajce | 4 | ks
+1 zväzok pažítky | pažítka | pazitka | 1 | ks
+1 lyžica petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | lyzica
+1 lyžička tymiánu | tymian | tymian | 1 | lyzicka
+30 g parmezánu + navyše podľa potreby do cestovín | parmezán | parmezan | 30 | g
+200 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 200 | ml
+1 štipka muškátového orieška | muškátový oriešok | muskat | 1 | stipka
+soľ (podľa potreby) | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+400 g penne | penne | cestoviny | 400 | g
+100 g šunky | šunka | sunka | 100 | g
+150 g syra (scamorza či mozzarella) | mozzarella | mozzarella | 150 | g
+maslo (podľa potreby) | maslo | maslo | 0 |
+[postup]
+Penne uvarte vo vriacej osolenej vode podľa návodu na obale. Po uvarení ich sceďte.
+Rúru včas predhrejte na 180 °C. Zapekaciu nádobu vyložte papierom na pečenie.
+Parmezán nastrúhajte. Scamorzu či mozzarellu nakrájajte na plátky. Pažítku, tymian a petržlenovú vňať nasekajte. Šunku nakrájajte na kocky.
+Prešľahajte vajcia, nasekané bylinky, parmezán, smotanu, štipku muškátového orieška, soľ a korenie. Vzniknutú zmes zmiešajte s varenými penne.
+Do pripravenej zapekacej nádoby striedavo vrstvite cestoviny, kocky šunky, trochu parmezánu a plátky syra scamorza či mozzarella. Na záver poukladajte kúsky masla.
+Zapekaciu misu vložte do rúry. Cestoviny pečte pri 180 °C zhruba 35 minút.
+
+=== fusilli_s_hraskem_sunkou
+nazov: Fusilli s hráškom a šunkou
+pod: smotanove
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/fusilli-s-hraskem-sunkou | Apetit | Redakcia Apetit | 3.9 | 115
+jazyk: cs
+[suroviny]
+2 lyžice masla | maslo | maslo | 2 | lyzica
+1 cibuľa | cibuľa | cibula | 1 | ks
+100 g šunky | šunka | sunka | 100 | g
+1 lyžička hladkej pšeničnej múky | hladká múka | muka | 1 | lyzicka
+250 ml smotany na šľahanie 30 % | smotana na šľahanie | smotana_sladka | 250 | ml
+200 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 200 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+320 g fusilli | fusilli | cestoviny | 320 | g
+parmezán – na podávanie | parmezán | parmezan | 0 |
+[postup]
+Na masle opekajte 3 minúty malú cibuľu nakrájanú nadrobno a šunku nakrájanú na kocky. Poprášte hladkou múkou, rozmiešajte a zalejte 30 % smotanou.
+Priveďte do varu a po 2 minútach pridajte mrazený hrášok, soľ, korenie a varte ďalšie 3 minúty.
+Vmiešajte uvarené fusilli; podávajte s parmezánom.
+
+=== zapecene_noky_s_veprovym_masem_v_horcicne_om
+nazov: Zapečené gnocchi s bravčovým mäsom v horčicovej omáčke
+pod: zapekane
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapecene-noky-s-veprovym-masem-v-horcicne-omacce | Apetit | Redakcia Apetit | 4.2 | 95
+jazyk: cs
+[suroviny]
+2 lyžice oleja | olej | olej | 2 | lyzica
+1 nasekaná cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky nasekaného cesnaku | cesnak | cesnak | 2 | ks
+400 g bravčovej kotlety, bez kosti, na malé kúsky | bravčová kotleta | bravcova_kotleta | 400 | g
+600 g zemiakových gnocchi | gnocchi | gnocchi | 600 | g
+2 lyžice hrubozrnnej horčice | horčica | horcica | 2 | lyzica
+1 vetvička estragónu, možno nahradiť tymianom | estragón | tymian | 1 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+1 téglik smotany na šľahanie | smotana na šľahanie | smotana_sladka | 1 | pack
+150 g syra čedar | syr čedar | eidam | 150 | g
+[postup]
+Predhrejte rúru na 180 °C. Na panvici rozpáľte olej a opečte na ňom dozlatista cibuľku, cesnak a mäso. Zmes potom presuňte do zapekacej misky.
+Gnocchi uvarte podľa návodu na obale a pridajte ich do zapekacej misky.
+Horčicu premiešajte s lístkami byliniek a so smotanou. Zmes osoľte a okoreňte, prilejte do zapekacej misky, premiešajte a všetko posypte nahrubo nastrúhaným čedarom.
+Zapekajte asi 15 minút, až omáčka začne bublať a syr sa roztopí.
+
+=== janina_bolonska_omacka_se_spagetami
+nazov: Janina bolonská omáčka so špagetami
+pod: paradajkove
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/janina-bolonska-omacka-se-spagetami | Apetit | Redakcia Apetit | 4.3 | 92
+jazyk: cs
+[suroviny]
+1 cibuľa – stredne veľká | cibuľa | cibula | 1 | ks
+1 mrkva – väčšia | mrkva | mrkva | 1 | ks
+1 stopkový zeler | stopkový zeler | zeler_stopkovy | 1 | ks
+400 g mletého hovädzieho mäsa | mleté hovädzie mäso | mlete_hovadzie | 400 | g
+2 lyžice oleja (možno nahradiť masťou) | olej | olej | 2 | lyzica
+2 lyžice paradajkového pretlaku (zhruba 1 konzerva s obsahom 70 g) | paradajkový pretlak | pretlak | 2 | lyzica
+1/2 lyžičky soli (alebo viac, podľa chuti) | soľ | sol | 0.5 | lyzicka
+špagety (cestoviny) – na podávanie | špagety | spagety | 0 |
+parmezán – na podávanie | parmezán | parmezan | 0 |
+[postup]
+Ošúpte cibuľu, mrkvu oškrabte a spolu so stopkovým zelerom nakrájajte na drobné kocky. Vo väčšej panvici začnite rozohrievať olej, vhoďte doň mrkvu, osoľte štipkou soli a na strednom plameni za občasného miešania nechajte 2 minúty trochu zmäknúť.
+Pridajte cibuľu a zeler a ďalšie 2 minúty miešajte. Všetko by malo trochu zmäknúť, ale nie zhnednúť.
+Zvýšte plameň, pridajte mäso a prudko ho opečte. Väčšie hrudky mäsa varechou rozdeľte alebo roztlačte, aby sa rýchlejšie opieklo.
+Hneď ako sa šťava vyparí a mäso sa konečne začne naozaj opekať a prichytávať ku dnu panvice, malú chvíľu ho pri tom nechajte. Až keď bude hroziť nevyhnutné pripálenie, pridajte pretlak. Aj ten sa musí trochu opiecť v tuku a zmeniť farbu z červenej na hrdzavú, takže pokračujte v miešaní ešte asi minútu – zmena farby vám určite neunikne.
+Zalejte zhruba 200 ml vriacej vody, prípadne viac alebo menej – v každom prípade tak, aby hustota vznikajúcej omáčky v panvici už trochu pripomínala známy výsledok. Osoľte podľa chuti, zakaždým záleží na ochutení mletého mäsa z obchodu.
+Stlmte plameň na minimum, prikryte pokrievkou a nechajte omáčku len ľahko prebublávať nasledujúcich 90 minút. Občas premiešajte alebo doplňte odparenú tekutinu.
+Omáčku znova ochutnajte a dolaďte soľou. Podávajte so špagetami uvarenými podľa návodu na obale a najemno nastrúhaným parmezánom.

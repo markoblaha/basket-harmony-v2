@@ -1,0 +1,121 @@
+=== zeleninove_rizoto
+nazov: Zeleninové rizoto
+pod: rizota
+vytazok: Na 4 – 5 porcií | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zeleninove-rizoto | Apetit | Redakcia Apetit | 4.3 | 58
+jazyk: cs
+[suroviny]
+1 hrnček sušených húb – vopred namočených | sušené huby | huby_susene | 1 | hrncek
+1 lyžička mletej rasce | rasca | rasca | 1 | lyzicka
+panenský olivový olej (alebo sezamový) | olivový olej | olivovy_olej | 0 |
+2 cibule – stredné, nakrájané nadrobno | cibuľa | cibula | 2 | ks
+2 strúčiky cesnaku – pokrájané | cesnak | cesnak | 2 | ks
+1/2 ks zeleru – menšieho, nakrájaného na kocky | zeler | zeler | 0.5 | ks
+1 mrkva – nakrájaná na kocky | mrkva | mrkva | 1 | ks
+1/2 lyžičky mletej kurkumy (nemusí byť) | kurkuma | kurkuma | 0.5 | lyzicka
+morská soľ | soľ | sol | 0 |
+300 g ryže basmati | ryža basmati | ryza | 300 | g
+100 g pohánkových krúp | pohánka | pohanka | 100 | g
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+[postup]
+Jeden hrnček húb vopred namočte.
+Dajte ich variť s lyžičkou rasce.
+Medzitým v hrnci rozohrejte dostatočné množstvo oleja a opečte na ňom cibuľu, cesnak a zeleninu. Pridajte kurkumu a osoľte. Nebojte sa základ dostatočne osoliť, jedlo vďaka tomu získa výbornú chuť. Spoločne restujte niekoľko minút.
+Prisypte opratú ryžu s pohánkou a opekajte ich aj so zeleninou. Stále miešajte, aby sa vám zmes nepripálila.
+Nakoniec prilejte vriaci vývar, povarené sušené huby a všetko poriadne premiešajte. Ak nemáte silný vývar, pridajte zeleninový biobujón. V tom prípade nemusíte základ toľko soliť, bujón je dosť výrazný.
+Zmiernite oheň na minimum a varte prikryté bez miešania 15 – 20 minút.
+Potom odstavte z ohňa a nechajte rizoto pod pokrievkou ešte chvíľu stáť. Môžete ho dochutiť podľa ľubovôle: pridajte olivový olej a čerstvé bylinky alebo kúsok kvalitného biomasla a parmezánu, prípadne pražené píniové jadierka.
+TIP: Rizoto môžete uvariť aj zo samotnej pohánky, ale zvážte, či to vaša rodina zvládne. Namiesto pohánky nabudúce skúste aj pšeno, bulgur alebo špaldové kernotto. Na varenie obilnín môžete použiť aj len vodu; ak však varíte iné množstvo, držte sa pomeru 1 diel ryže a pohánky na 1,5 dielu vody.
+
+=== rizoto_s_quinoou_pecenou_zeleninou
+nazov: Rizoto s quinoou a pečenou zeleninou
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/rizoto-s-quinoou-pecenou-zeleninou | Apetit | Redakcia Apetit | 4.1 | 54
+jazyk: cs
+[suroviny]
+250 g quinoy | quinoa | quinoa | 250 | g
+200 g ryže | ryža | ryza | 200 | g
+soľ | soľ | sol | 0 |
+## Na pečenú zeleninu
+1 kg sezónnej zeleniny, napr. 5 ks cibule, 2 – 3 papriky | sezónna zelenina | zelenina_sezonna | 1000 | g | Na pečenú zeleninu
+2 ks cukety očistené a pokrájané na väčšie kusy, v zime napr. cibuľa, mrkva a petržlen | cuketa | cuketa | 2 | ks | Na pečenú zeleninu
+3 strúčiky cesnaku pokrájaného na plátky | cesnak | cesnak | 3 | ks | Na pečenú zeleninu
+1 lyžica mletého korenia alebo takzvaného bylinného korenia | korenie | korenie | 1 | lyzica | Na pečenú zeleninu
+1 lyžica soli | soľ | sol | 1 | lyzica | Na pečenú zeleninu
+50 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 50 | ml | Na pečenú zeleninu
+## Na dochutenie
+2 lyžice citrónovej šťavy | citrónová šťava | citron | 2 | lyzica | Na dochutenie
+1 hrsť natrhanej bazalky alebo oregana | bazalka | bazalka | 1 | hrst | Na dochutenie
+[postup]
+Operte quinou a ryžu a dajte ich na 15 – 20 minút variť do jedného litra osolenej vody.
+Rozpáľte rúru na 200 stupňov. Zeleninu a cesnak zmiešajte s olejom, soľou a korením či bylinným korením a dajte v hlbokom pekáči do rúry. Pečte 20 minút prikryté; potom odkryte, stiahnite rúru na 180 stupňov a pečte ďalších 20 minút.
+Nakoniec vmiešajte uvarenú ryžu s quinoou, dochuťte citrónom, bylinkami, soľou a korením.
+TIP: Rizoto môžete uvariť aj s miernym predstihom – dá sa totiž udržiavať dlhší čas v mierne vyhriatej rúre bez toho, aby utrpela jeho chuť.
+
+=== salat_caesar_s_kurecim_masem
+nazov: Šalát Caesar s kuracím mäsom
+pod: masove_salaty
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/salat-caesar-s-kurecim-masem | Apetit | Redakcia Apetit | 4.3 | 133
+jazyk: cs
+[suroviny]
+2 ks rímskeho šalátu | rímsky šalát | salat_ladovy | 2 | ks
+2 ks kuracích pŕs | kuracie prsia | kuracie_prsia | 2 | ks
+olej – na opekanie mäsa | olej | olej | 0 |
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+## Na zálievku
+2 ks žĺtkov | žĺtky | zltok | 2 | ks | Na zálievku
+150 ml olivového oleja (až 200 ml) | olivový olej | olivovy_olej | 150 | ml | Na zálievku
+citrónová šťava – z 1 citróna | citrón | citron | 1 | ks | Na zálievku
+2 filety ančovičiek (konzerva) | ančovičky | ancovicky | 2 | ks | Na zálievku
+2 lyžičky dijonskej horčice | horčica | horcica | 2 | lyzicka | Na zálievku
+1 lyžička parmezánu – strúhaného najemno | parmezán | parmezan | 1 | lyzicka | Na zálievku
+1 lyžička worcesterovej omáčky | worcester | worcester | 1 | lyzicka | Na zálievku
+## Na dokončenie
+1/2 ks čerstvej bagety | bageta | bageta | 0.5 | ks | Na dokončenie
+olej – na opečenie krutónov | olej | olej | 0 |  | Na dokončenie
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Na dokončenie
+50 g parmezánu – hobliny | parmezán | parmezan | 50 | g | Na dokončenie
+[postup]
+Všetky suroviny na zálievku, ideálne s rovnakou izbovou teplotou, vložte do nádoby mixéra a potom ich krátko prešľahajte (môžete použiť aj tyčový mixér), aby vznikla hladká zmes podobná majonéze.
+Bagetu nakrájajte na kocky a nasucho opečte v rúre, potom ju opečte dozlatista na panvici s trochou olivového oleja a prelisovaným cesnakom.
+Kuracie mäso nakrájajte na tenké plátky, jemne osoľte a okoreňte.
+Do panvice, v ktorej sa opekali krutóny, prilejte trochu oleja a mäso na ňom z oboch strán prudko opečte.
+Potom panvicu na pár minút prikryte pokrievkou, aby sa mäso dobre prepieklo a pustilo trochu šťavy. Potom ju môžete primiešať do zálievky.
+Listy rímskeho šalátu dôkladne opláchnite pod tečúcou studenou vodou, osušte a natrhajte ich do misy.
+Vlejte zálievku a dôkladne ju premiešajte s listami šalátu.
+Posypte hoblinami parmezánu a chrumkavými krutónmi.
+Nakoniec pridajte opečené kuracie mäso a ihneď servírujte.
+TIP: Tipy šéfkuchára: Sardelky dodajú dresingu na šalát Caesar jeho typickú chuť. Ak nezoženiete samotné ančovičky, ale takzvané očká s kaparou uprostred, môžete rozmixovať aj tie, chuti určite neuškodí.
+TIP: Zdeněk Pohlreich používa pri opekaní krutónov rôzne triky: skôr než krutóny z čerstvej bagety vhodí na panvicu do oleja (pridáva doň rozdrvený cesnak), opečie ich nasucho v rúre. Zbaví ich tak vlhkosti, ktorá by bránila rovnomernému opečeniu, ale nezničí tým skvelú chuť bagety. Opečené kocky chleba navyše toľko nenasiaknu olejom.
+TIP: Namiesto klasických kuracích pŕs môžete rovnako ako šéfkuchár použiť vykostené kuracie stehná.
+TIP: Prúd studenej vody z rímskeho šalátu odplaví všetky nečistoty a zrnká piesku. Šalát sa navyše pod „sprchou“ preberie k životu a bude krásne chrumkavý.
+TIP: Profesionáli zelené šaláty všetkých druhov radšej trhajú, než krájajú. Nejde len o to, že tým vzniknú úhľadnejšie kúsky a výsledok vyzerá efektnejšie. Krehké listy sa trhaním menej poškodia a pomačkajú než pri krájaní.
+TIP: Parmezán oživuje zálievku a neodmysliteľne patrí aj navrch šalátu. Z kúska tohto tvrdého, zrelého syra s jedinečnou chuťou odkrajujte jemné hobliny. Ak nemáte špeciálnu „mandolínu“, postačí vám obyčajná škrabka na zeleninu.
+TIP: Ak chcete byť verní tradícii, môžete sa zahrať na pána Caesara a miešať šalát priamo pri stole svojich hostí.
+
+=== salat_coleslaw
+nazov: Šalát Coleslaw
+pod: zeleninove_salaty
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/salat-coleslaw | Apetit | Redakcia Apetit | 4.7 | 40
+jazyk: cs
+[suroviny]
+1/2 ks bielej kapusty | biela kapusta | kapusta_biela | 0.5 | ks
+1 mrkva | mrkva | mrkva | 1 | ks
+1 cibuľa – malá, nakrájaná nadrobno | cibuľa | cibula | 1 | ks
+2 ks stopkového zeleru | stopkový zeler | zeler_stopkovy | 2 | ks
+4 lyžice majonézy | majonéza | majoneza | 4 | lyzica
+citrónová šťava – z polovice citróna | citrón | citron | 0.5 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+[postup]
+Kapustu a mrkvu nakrúhajte najemno.
+Pridajte nadrobno nakrájanú cibuľu a stopky zeleru.
+Zmiešajte s majonézou, šťavou z citróna a podľa chuti osoľte a okoreňte.

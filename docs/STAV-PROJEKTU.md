@@ -1380,6 +1380,20 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)
     vedia len CZ/SK – pred použitím treba doplniť anglický slovník. Klasiky SK/CZ zatiaľ stačia schválené zdroje.
+    **Kniha doplnená do cieľov (27. 11.):** `davka32` (batch 60): 83 receptov Kuchyne Lidlu CZ (cestoviny, bez mäsa,
+    raňajky, šaláty, hydina); `davka33` (batch 61): 62 redakčných receptov Apetitu (cestoviny, bezmäsité jedlá, rizotá,
+    Caesar, coleslaw, kuracie). Vyradené: 8 duplicít so SK Lidlom (podpis surovín), rozmazané zábery z videa (čakankový,
+    tuniakový šalát), chyby stránky (300 × kuracie rezne, nesedí počet jabĺk/porcií, chýba surovina, odkaz na chýbajúci
+    recept), fotobanka (pexels, Shutterstock – zachytila linka), nejasný autor („Ben“), takmer rovnaké jedlá, ktoré už kniha má.
+    **Architektúra skupín:** nové podkategórie `sendvice` (Pizza a pečivo) a `olejove` (cestoviny s pestom/olejom),
+    migrácie 49–50; nové zbierky naprieč kategóriami Vegetariánske (bez mäsa, nie sladké), Prílohy, Na gril, Sviatočné
+    (podľa značiek). Kniha sa načítava po stránkach (nad 1000 receptov). Linka: poistka – nový recept s id, ktoré už
+    má fotku v gite, sa zastaví (stalo sa pri „spagety_carbonara“, fotka vrátená, id premenované); `presne` neberie ako
+    chybu vynechané propagačné tipy Kulinárskej akadémie a „Recept připravila…“.
+    **Stav (27. 11.): spolu 1 417 receptov** – Sladké 348, Mäso 179, Polievky 141, Cestoviny 122, Hydina 121, Bez mäsa 104,
+    Raňajky 82, Šaláty 71, Ryby 70, Múčne 69, Pizza a pečivo 59, Ryža 51 – všetky ciele z POSTUP.md splnené.
+    Tenké podkategórie (<12): chlieb 7, morské plody 7, pizza 10, pirohy 10, vývary 10, ryžové 11, halušky 11,
+    cestovinové šaláty 11. 5 receptov so stužkou ostáva v `quarantine`.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

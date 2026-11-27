@@ -1,0 +1,151 @@
+=== mrkev_s_cizrnou_po_marocku
+nazov: Mrkva s cícerom po marocky
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 50 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/mrkev-s-cizrnou-po-marocku | Apetit | Redakcia Apetit | 4.6 | 33
+jazyk: cs
+[suroviny]
+2 lyžice rastlinného oleja | olej | olej | 2 | lyzica
+1 ks cibule na plátky | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku nadrobno | cesnak | cesnak | 3 | ks
+1/2 lyžičky mletého koriandra | mletý koriander | koriander | 0.5 | lyzicka
+1/2 lyžičky mletej rímskej rasce | rímska rasca | rimska_rasca | 0.5 | lyzicka
+1/2 lyžičky mletého zázvoru | mletý zázvor | zazvor_mlety | 0.5 | lyzicka
+1/2 lyžičky mletej sladkej papriky | sladká mletá paprika | paprika_mleta | 0.5 | lyzicka
+1/2 lyžičky kajenského korenia | kajenské korenie | chilli | 0.5 | lyzicka
+2 zväzky mrkvy aj s vňaťou, cca 20 ks menších mrkiev | mrkva | mrkva | 2 | ks
+400 g krájaných konzervovaných paradajok | krájané paradajky | paradajky_kraj | 400 | g
+2 lyžice citrónovej šťavy | citrónová šťava | citron | 2 | lyzica
+250 ml zeleninového vývaru | zeleninový vývar | vyvar | 250 | ml
+1 konzerva vareného cíceru 400 g, sceďeného, prepláchnutého | varený cícer | cicer_vareny | 1 | pack
+soľ | soľ | sol | 0 |
+4 lyžice čerstvého koriandra + na ozdobenie | koriander | koriander | 4 | lyzica
+2 lyžičky nasekanej mäty | mäta | mata | 2 | lyzicka
+200 g uvareného kuskusu, na podávanie | kuskus | kuskus | 200 | g
+150 g syra feta | feta | feta | 150 | g
+[postup]
+V liatinovom kastróliku s hrubým dnom na rozohriatom oleji opekajte cibuľu 2 minúty dosklovita. Pridajte cesnak a korenie a ešte pár sekúnd miešajte a opekajte, až sa rozvonia. Vsypte oškrabanú alebo ošúpanú mrkvu so skrátenou vňaťou a miešajte, aby sa obalila korením.
+Pridajte paradajky a prilejte citrónovú šťavu a vývar. Prikryte a varte 20 minút domäkka. Potom vsypte cícer a 2 – 3 minúty prehrievajte. Podľa chuti osoľte.
+Odstavte a vmiešajte koriander a mätu. Podávajte s kuskusom, ozdobené bylinkami a posypané rozdrobenou fetou.
+
+=== zeleninove_kari
+nazov: Zeleninové kari
+pod: zeleninove_jedla
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 75 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zeleninove-kari | Apetit | Redakcia Apetit | 4.5 | 33
+jazyk: cs
+[suroviny]
+1 baklažán – stredne veľký | baklažán | baklazan | 1 | ks
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+1 biela cibuľa – veľká | cibuľa | cibula | 1 | ks
+1/4 ks karfiolu | karfiol | karfiol | 0.25 | ks
+1 brokolica – menšia | brokolica | brokolica | 1 | ks
+400 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 400 | ml
+100 ml sladkej chilli omáčky | sladká chilli omáčka | chilli_omacka | 100 | ml
+1 lyžica čerstvého koriandra – nasekaného | koriander | koriander | 1 | lyzica
+2 lyžice kari korenia | kari korenie | kari_korenie | 2 | lyzica
+2 strúčiky cesnaku – najemno nasekaného | cesnak | cesnak | 2 | ks
+korenie | čierne korenie | korenie | 0 |
+soľ | soľ | sol | 0 |
+[postup]
+Baklažán nakrájajte na kocky, osoľte a nechajte aspoň 20 minút vypotiť. Potom ho opláchnite, osušte a na rozohriatom olivovom oleji opekajte približne 8 – 10 minút dozlatista.
+Medzitým nakrájajte cibuľu nadrobno. Karfiol a brokolicu očistite, umyte a rozdeľte na kúsky veľkosti sústa. Spolu s cibuľou ich vložte do hrnca, podlejte menším množstvom vody a varte približne 8 – 10 minút domäkka. Voda by sa mala takmer odpariť. Podľa potreby ju počas varenia dolievajte, prípadný zvyšok zlejte.
+K uvarenej zelenine pridajte opečený baklažán, kokosové mlieko, sladkú chilli omáčku, nasekaný koriander, kari korenie a cesnak. Premiešajte a na miernom ohni spoločne prehrievajte približne 5 minút, aby sa chute prepojili.
+Kari by malo mať tekutú, ale zároveň mierne hustú konzistenciu. Nakoniec dochuťte soľou a čerstvo mletým korením.
+TIP: Zeleninové kari podávajte s ryžou. Zeleninu v jedle môžete obmieňať podľa ľubovôle alebo podľa toho, čo práve ponúka sezóna. Kari je lepšie na druhý deň, keď sa riadne prepoja chute. Otvoriť si k nemu môžete ľahké biele víno, napríklad v biokvalite.
+
+=== plnene_lilky_s_rajcaty_olivami_fetou
+nazov: Plnené baklažány s paradajkami, olivami a fetou
+pod: zeleninove_jedla
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/plnene-lilky-s-rajcaty-olivami-fetou | Apetit | Redakcia Apetit | 4.5 | 30
+jazyk: cs
+[suroviny]
+2 ks stredných baklažánov | baklažán | baklazan | 2 | ks
+2 lyžice olivového oleja + na potretie a pokvapkanie | olivový olej | olivovy_olej | 2 | lyzica
+morská soľ | soľ | sol | 0 |
+1 ks veľkej cibule, najemno | cibuľa | cibula | 1 | ks
+biele víno na podliatie | biele víno | vino_biele | 0 |
+4 strúčiky drveného cesnaku | cesnak | cesnak | 4 | ks
+15 ks cherry paradajok prepolených | cherry paradajky | paradajky | 15 | ks
+1 hrsť čiernych vykôstkovaných olív, nasekaných | čierne olivy | olivy | 1 | hrst
+1 hrsť nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 zväzok oregana, nasekané listy | oregano | oregano | 1 | ks
+125 g rozdrobeného syra feta | feta | feta | 125 | g
+1 hrsť čerstvej strúhanky (možno vynechať) | strúhanka | struhanka | 1 | hrst
+[postup]
+Rúru predhrejte na 220 °C. Baklažány pozdĺžne rozpoľte, aj so stopkou. Dužinu každého baklažánu opatrne narežte do mriežky a potom vydlabte rovnomerne lyžicou. Vydlabaná lodička by mala zostať 0,5 až 1 cm hrubá. Škrupiny baklažánov potrite olejom, osoľte, rozložte na plech a pečte 15 minút.
+Vydlabanú dužinu nasekajte nadrobno. Na panvici rozohrejte olej, vsypte cibuľu a na strednom ohni opekajte dosklovita. Pridajte dužinu z baklažánu, ľahko osoľte a ďalej opekajte na miernom ohni domäkka. Ak treba, podlejte asi lyžicou vína a prikryte. Prihoďte cesnak a paradajky a ešte zhruba 3 minúty spoločne prehrievajte. Nakoniec vmiešajte olivy, bylinky (časť petržlenovej vňate nechajte na podávanie) a 2/3 fety.
+Plech vytiahnite z rúry a stlmte jej teplotu na 200 °C. Baklažány naplňte pripravenou zmesou, posypte ju zvyšným syrom a strúhankou, ak chcete mať baklažány chrumkavejšie, pokvapkajte ich olejom. Pečte zhruba 20 minút, až baklažány úplne zmäknú a povrch zozlatne. Podávajte ozdobené odloženou petržlenovou vňaťou.
+TIP: Naplniť môžete aj surové baklažány, doba pečenia je potom dlhšia o 15 – 20 minút.
+
+=== mexicke_fazole
+nazov: Mexická fazuľa
+pod: strukoviny
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/mexicke-fazole | Apetit | Redakcia Apetit | 3.8 | 30
+jazyk: cs
+[suroviny]
+1 ks najemno nasekanej cibule | cibuľa | cibula | 1 | ks
+1 ks červenej papriky na kúsky | červená paprika | paprika_cervena | 1 | ks
+1 strúčik rozdrveného cesnaku | cesnak | cesnak | 1 | ks
+2 lyžice rastlinného oleja | olej | olej | 2 | lyzica
+1/2 lyžičky sušeného mletého chilli | chilli | chilli | 0.5 | lyzicka
+400 g konzervovanej fazule v paradajkovej omáčke | fazuľa v paradajkovej omáčke | fazula | 400 | g
+soľ podľa chuti | soľ | sol | 0 |
+korenie podľa chuti | čierne korenie | korenie | 0 |
+limetková šťava na ochutenie | limetka | limetka | 0 |
+4 ks tortíl | tortilla | tortilla | 4 | ks
+[postup]
+Na vysokej panvici s hrubým dnom rozpáľte rastlinný olej, môže byť aj olivový. Naraz naň vhoďte vopred pripravenú zmes cibule, krehkej šťavnatej papriky a cesnaku. Smažte, kým všetko nezmäkne.
+Pridajte chilli, premiešajte a pokračujte ďalšiu minútu. To úplne stačí na to, aby sa ingrediencie spojili a chilli dostalo šancu premeniť mäsitú strukovinu trochu mdlej chuti na exotickú pochúťku.
+Prisypte fazuľu a zmes opatrne prehrejte. Dochuťte štipkou korenia, soli a limetkovou šťavou. Odstavte panvicu z plameňa.
+Zohrejte tortilly (v mikrovlnnej rúre stačí pol minúty pri nižšom výkone).
+Mexickú fazuľu rozdeľte na štyri diely a naplňte ňou stočené placky.
+
+=== frittata_s_cuketou_bramborami
+nazov: Frittata s cuketou a zemiakmi
+pod: syr_vajcia
+vytazok: Porcie 2 | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/frittata-s-cuketou-bramborami | Apetit | Redakcia Apetit | 4.1 | 29
+jazyk: cs
+[suroviny]
+2 zemiaky – stredne veľké, nakrájané na plátky | zemiaky | zemiaky | 2 | ks
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 cuketa – stredne veľká, nakrájaná na plátky | cuketa | cuketa | 1 | ks
+4 vajcia | vajcia | vajce | 4 | ks
+1 hrsť mäty – lístky, hrubo posekané | mäta | mata | 1 | hrst
+100 g čedaru – nastrúhaného | syr čedar | eidam | 100 | g
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+[postup]
+Zemiaky povarte asi šesť minút, aby boli tak-tak uvarené; sceďte ich a dajte bokom.
+Olej zohrejte vo veľkej hlbokej panvici vhodnej aj do rúry a štyri – päť minút na ňom opekajte cukety, aby začali zlatnúť. Prisypte zemiaky a minútu ich opekajte spolu s cuketami.
+Prešľahajte vajcia a mätu, dochuťte. Vlejte na panvicu, krátko zamiešajte. Päť minút pečte na miernom plameni. Posypte syrom a päť minút zapekajte pod grilom, aby vajcia stuhli a syr stmavol. Nakrájajte na kúsky a jedzte.
+
+=== zelene_fazolky_na_smetane_s_koprem
+nazov: Zelená fazuľka na smotane s kôprom
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zelene-fazolky-na-smetane-s-koprem | Apetit | Redakcia Apetit | 4.8 | 28
+jazyk: cs
+[suroviny]
+600 g zelenej fazuľky | zelená fazuľka | fazulka | 600 | g
+4 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+3 ks cibule nahrubo | cibuľa | cibula | 3 | ks
+2 ks petržlenu na väčšie kocky | petržlen | petrzlen | 2 | ks
+250 ml smotany | smotana | smotana | 250 | ml
+4 lyžice ryžovej alebo jačmennej múky, prípadne škrobu | ryžová múka | muka | 4 | lyzica
+2 lyžice umeoctu | umeocot | ocot | 2 | lyzica
+morská soľ | soľ | sol | 0 |
+1 hrsť čerstvého nasekaného kôpru | kôpor | kopor | 1 | hrst
+[postup]
+Očistenú fazuľku uvarte v slanej vode takmer domäkka. Sceďte a vývar odložte.
+Medzitým na oleji v hrnci pomaly asi desať minút opekajte cibuľu a petržlen. Prilejte 500 ml vývaru z fazuľky a rozmixujte.
+Rozmiešajte múku v smotane, zmes zašľahajte do omáčky a povarte päť minút. Pridajte fazuľku, krátko povarte, stiahnite, dochuťte umeoctom, soľou a nakoniec pridajte kôpor.

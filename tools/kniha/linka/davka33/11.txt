@@ -1,0 +1,68 @@
+=== kure_po_marocku
+nazov: Kurča po marocky
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kure-po-marocku | Apetit | Redakcia Apetit | 3.8 | 154
+jazyk: cs
+[suroviny]
+4 ks kuracích pŕs | kuracie prsia | kuracie_prsia | 4 | ks
+citrónová kôra a šťava z 1 citróna | citrón | citron | 1 | ks
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+4 lyžičky marockej zmesi korenia, pozri recept | marocká zmes korenia | korenie | 4 | lyzicka
+300 g quinoy alebo kuskusu | quinoa | quinoa | 300 | g
+zväzok nakrájanej jarnej cibuľky | jarná cibuľka | cibulka_jarna | 1 | ks
+hrsť zelených olív | olivy | olivy | 1 | hrst
+zväzok nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+[postup]
+Rúru predhrejte na 180, teplovzdušnú na 160 °C. Do každého kusu pŕs urobte tri hlboké zárezy. Potom mäso osoľte a rozložte do zapekacej misky. Premiešajte citrónovú kôru aj šťavu s olejom a korením a vzniknutou marinádou prelejte mäso. Prikryté alobalom vložte do rúry a pečte dvadsať minút.
+Quinou alebo kuskus pripravte podľa návodu na obale a vsypte do veľkej misy. Premiešajte so zvyšnými ingredienciami a rozdeľte na taniere. Navrch položte mäso a všetko pokvapkajte vypečenou šťavou.
+Na domácu marockú zmes korenia zmiešajte ½ lyžičky strúhaného muškátového orieška, po 2½ lyžičky rímskej rasce a koriandra, 1¼ lyžičky nového korenia a zázvoru, po ¾ lyžičky chilli a škorice (všetko mleté).
+
+=== kureci_zavitky_se_syrem
+nazov: Kuracie závitky so syrom
+pod: kuracie
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kureci-zavitky-se-syrem | Apetit | Redakcia Apetit | 4.3 | 132
+jazyk: cs
+[suroviny]
+4 plátky kuracích pŕs | kuracie prsia | kuracie_prsia | 4 | ks
+soľ (podľa potreby) | soľ | sol | 0 |
+4 plátky anglickej slaniny (alebo moravského údeného) | slanina | slanina | 4 | ks
+300 g údeného syra (nastrúhaného nahrubo) | údený syr | udeny_syr | 300 | g
+200 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 200 | ml
+zemiaková kaša (na podávanie) | zemiaková kaša | zemiaky | 0 |
+[postup]
+Mäso prekryte plastovým vreckom a rozklepte na plátky (s hrúbkou asi 5 mm). Z oboch strán osoľte a okoreňte.
+Posypte nahrubo strúhaným syrom a naň rozložte plátky údeného (alebo slaniny). Potom zrolujte a zopnite špáradlom.
+Závitky položte vedľa seba do pekáčika a zalejte polovicou smotany. Posypte zvyškami syra, ktorý vám zostal po závitkoch na doske.
+Dajte piecť do rúry predhriatej na 190 °C. Pečte asi 30 – 40 minút dozlatista, podľa potreby podlievajte zvyšnou smotanou. V polovici pečenia môžete závitky obrátiť.
+Podávajte so zemiakovou kašou (recept podľa Apetitu) a preliate omáčkou, ktorá vám vznikla zo smotany a prebytočného syra na dne pekáčika.
+
+=== kureci_stehna_s_rajcaty_mascarpone
+nazov: Kuracie stehná s paradajkami a mascarpone
+pod: kuracie
+vytazok: Pre 6 osôb | porcie: 6 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kureci-stehna-s-rajcaty-mascarpone | Apetit | Redakcia Apetit | 4.0 | 82
+jazyk: cs
+[suroviny]
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+6 ks kuracích stehien | kuracie stehná | kuracie_stehna | 6 | ks
+morská soľ | soľ | sol | 0 |
+1 ks cibule nadrobno | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku nadrobno | cesnak | cesnak | 2 | ks
+1 štipka sušeného drveného chilli | chilli | chilli | 1 | stipka
+2 konzervy krájaných konzervovaných paradajok 800 g | krájané paradajky | paradajky_kraj | 800 | g
+1 ks bobkového listu | bobkový list | bobkovy_list | 1 | ks
+4 lyžice mascarpone | mascarpone | mascarpone | 4 | lyzica
+1 lyžica kapár | kapary | kapary | 1 | lyzica
+1 zväzok bazalky, otrhané lístky | bazalka | bazalka | 1 | ks
+[postup]
+Rúru predhrejte na 180 °C. Kuracie stehná osoľte a v nízkom liatinovom kastróliku alebo pekáčiku vhodnom na sporák aj do rúry ich na oleji opečte z oboch strán dozlatista.
+Vyberte a dajte bokom. Do uvoľneného hrnca pridajte cibuľu, cesnak, chilli a opekajte asi 4 minúty dosklovita. Zalejte paradajkami, pridajte bobkový list, osoľte a priveďte do varu.
+Stlmte a varte 15 minút do zhustnutia. Vmiešajte kapary a navrch položte opečené kurča. Dajte do rúry a pečte 50 minút, až bude mäso mäkké a omáčka zhustne.
+Do omáčky vmiešajte mascarpone a bazalku a podávajte. Najlepšie je s cestovinami alebo gnocchi, ale chutí aj s dusenou ryžou.

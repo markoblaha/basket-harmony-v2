@@ -1,0 +1,97 @@
+=== testoviny_s_tunakem_chilli_olivami
+nazov: Cestoviny s tuniakom, chilli a olivami
+pod: paradajkove
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/testoviny-s-tunakem-chilli-olivami | Apetit | Redakcia Apetit | 4.3 | 32
+jazyk: cs
+[suroviny]
+4 lyžice panenského olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+2 strúčiky cesnaku na plátky | cesnak | cesnak | 2 | ks
+1 ks čerstvej chilli papričky, bez semienok, nakrájanej na plátky | chilli paprička | chilli_paprika | 1 | ks
+400 g krájaných konzervovaných paradajok, 1 konzerva | krájané paradajky | paradajky_kraj | 400 | g
+1 hrsť zelených olív rozpolených | olivy | olivy | 1 | hrst
+160 g tuniaka (konzerva) v oleji | tuniak v konzerve | tuniak_konzerva | 160 | g
+morská soľ | soľ | sol | 0 |
+240 g malých guľatých paradajok na vetvičke | paradajky | paradajky | 240 | g
+400 g špagiet (cestovín) | špagety | spagety | 400 | g
+rukola na podávanie | rukola | rukola | 0 |
+[postup]
+Rúru predhrejte na 220 °C. Na panvici na 3 lyžiciach olivového oleja speňte cesnak a chilli. Pridajte krájané paradajky z konzervy a olivy a varte 20 minút do zhustnutia.
+Päť minút pred dokončením vmiešajte tuniaka a osoľte.
+Do pekáčika rozložte čerstvé paradajky, pokvapkajte ich lyžicou oleja a pečte 10 – 15 minút, až popraskajú.
+Špagety uvarte vo vriacej osolenej vode podľa návodu na obale a sceďte.
+Premiešajte s omáčkou z panvice, polovicou pokrájanej rukoly a nakoniec ozdobte zvyšnou rukolou a rozpečenými paradajkami.
+
+=== spagety_s_lososem_rukolou
+nazov: Špagety s lososom a rukolou
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 25 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/spagety-s-lososem-rukolou | Apetit | Redakcia Apetit | 4.6 | 29
+jazyk: cs
+[suroviny]
+400 g špagiet (cestovín) | špagety | spagety | 400 | g
+400 g filiet z lososa (bez kože a kostí) | losos | losos | 400 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+25 g bieleho pečiva, na strúhanku | biele pečivo | zemla | 25 | g
+4 lístky šalvie najemno | šalvia | salvia | 4 | ks
+6 lyžíc olivového oleja | olivový olej | olivovy_olej | 6 | lyzica
+4 strúčiky cesnaku najemno | cesnak | cesnak | 4 | ks
+1 ks citróna, šťava a kôra | citrón | citron | 1 | ks
+80 g rukoly umytej, osušenej | rukola | rukola | 80 | g
+150 g cherry paradajok | cherry paradajky | paradajky | 150 | g
+4 lyžice kyslej smotany na podávanie | kyslá smotana | kysla_smotana | 4 | lyzica
+[postup]
+Uvarte špagety v osolenej vode podľa návodu na obale. Lososa umyte, osušte, nakrájajte na kocky a osoľte a okoreňte. Pečivo nastrúhajte alebo rozmixujte na strúhanku a premiešajte so šalviou.
+Na panvici rozpáľte 2 lyžice oleja, vsypte strúhanku, osoľte a opekajte asi 3 minúty dozlatista. Stiahnite z ohňa a dajte bokom. Vo väčšej panvici na zvyšnom oleji nechajte pol minúty mäknúť cesnak, pridajte kocky lososa a opečte ho zo všetkých strán. Stiahnite z ohňa a vmiešajte citrónovú šťavu a kôru, prípadne dochuťte soľou a korením.
+Sceďte špagety a nechajte ich odkvapkať. Dajte ich do misy alebo vráťte späť do hrnca a zľahka premiešajte s lososovou zmesou a listami rukoly. Podávajte s opečenou strúhankou, rozpolenými paradajkami a kyslou smotanou.
+
+=== ostre_testoviny_se_slaninou_ricottou
+nazov: Ostré cestoviny so slaninou a ricottou
+pod: smotanove
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/ostre-testoviny-se-slaninou-ricottou | Apetit | Redakcia Apetit | 4.6 | 29
+jazyk: cs
+[suroviny]
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+100 g sušenej slaniny, na rezančeky | slanina | slanina | 100 | g
+1 ks chilli papričky na plátky, alebo viac, podľa chuti | chilli paprička | chilli_paprika | 1 | ks
+2 strúčiky cesnaku nadrobno | cesnak | cesnak | 2 | ks
+250 g ricotty | ricotta | ricotta | 250 | g
+1 zväzok bazalky, otrhané lístky | bazalka | bazalka | 1 | ks
+400 g krátkych cestovín | cestoviny | cestoviny | 400 | g
+morská soľ | soľ | sol | 0 |
+parmezán na posypanie | parmezán | parmezan | 0 |
+[postup]
+Na panvici na oleji opekajte slaninu a chilli papričku. Keď je slanina zlatistá, pridajte cesnak a miešajte 30 sekúnd.
+Potom stiahnite z ohňa a vmiešajte ricottu. Osoľte a vráťte na chvíľku na oheň, aby sa ricotta prehriala.
+Vypnite a vmiešajte bazalku (časť si nechajte na ozdobenie).
+Cestoviny uvarte vo vriacej osolenej vode podľa návodu na obale. Scedené ich premiešajte s omáčkou a podávajte posypané parmezánom a zvyšnou bazalkou.
+
+=== spagety_s_citronem_parmazanem
+nazov: Špagety s citrónom a parmezánom
+pod: smotanove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/spagety-s-citronem-parmazanem | Apetit | Redakcia Apetit | 4.0 | 28
+jazyk: cs
+[suroviny]
+300 g špagiet (cestovín) | špagety | spagety | 300 | g
+200 g hrášku | hrášok | hrasok | 200 | g
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+1 ks cibule najemno | cibuľa | cibula | 1 | ks
+200 g krémového syra žervé, lučina | krémový syr | kremovy_syr | 200 | g
+citrónová kôra z jedného citróna | citrónová kôra | citron_kora | 0 |
+6 lyžíc parmezánu | parmezán | parmezan | 6 | lyzica
+2 lyžice petržlenovej vňate, možno nahradiť pažítkou | petržlenová vňať | petrzlenova_vnat | 2 | lyzica
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+[postup]
+Uvarte špagety tak, aby boli na zahryznutie. Na posledné tri minúty varu k nim prisypte hrášok.
+Medzitým rozohrejte vo veľkej panvici olej a opečte na ňom cibuľu tak, aby zmäkla, ale príliš sa nezafarbila do červena.
+Vmiešajte tvarohovú nátierku a trochu vody od cestovín, všetko rozmiešajte na jemnú hladkú omáčku. Pridajte do nej citrónovú kôru a dve tretiny syra.
+Sceďte špagety a hrášok, vráťte ich do hrnca a prelejte omáčkou. Premiešajte, osoľte a okoreňte.
+Rozdeľte na taniere, posypte zvyšným syrom a petržlenovou vňaťou alebo pažítkou a podávajte, najlepšie s miešaným listovým šalátom.

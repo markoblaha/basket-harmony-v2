@@ -1,0 +1,112 @@
+=== testoviny_s_lehkou_cuketovou_omackou
+nazov: Cestoviny s ľahkou cuketovou omáčkou
+pod: smotanove
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/testoviny-s-lehkou-cuketovou-omackou | Apetit | Redakcia Apetit | 4.3 | 200
+jazyk: cs
+[suroviny]
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+50 g masla | maslo | maslo | 50 | g
+2 strúčiky cesnaku – nakrájaného na tenké plátky | cesnak | cesnak | 2 | ks
+1 kg cukety – nakrájanej na plátky | cuketa | cuketa | 1000 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+500 g špagiet (cestovín) | špagety | spagety | 500 | g
+100 ml kyslej smotany | kyslá smotana | kysla_smotana | 100 | ml
+50 g parmezánu – nastrúhaného | parmezán | parmezan | 50 | g
+1 hrsť petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+Vo veľkej plytkej panvici rozohrejte olej a maslo.
+Zľahka na nich restujte plátky cesnaku a cukiet, osoľte a okoreňte. Restujte asi 20 minút, aby boli cukety vláčne.
+Medzitým uvarte cestoviny podľa návodu na obale, aby zostali pevné na zahryznutie. Zvyčajne to trvá okolo 8 – 10 minút.
+K cuketám pridajte kyslú smotanu, väčšinu nastrúhaného syra a nechajte krátko prehriať.
+Vsypte scedené cestoviny a všetko dôkladne premiešajte.
+Podávajte posypané petržlenovou vňaťou a zvyšným syrom.
+TIP: Ďalší skvelý variant cuketovej „omáčky“ získate, keď hrubšie plátky cukety ogrilujete alebo opečiete na grilovacej panvici, premiešate s olivovým olejom, citrónovou šťavou a sekaným cesnakom.
+
+=== zapecene_gnocchi
+nazov: Zapečené gnocchi
+pod: zapekane
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapecene-gnocchi | Apetit | Redakcia Apetit | 4.1 | 172
+jazyk: cs
+[suroviny]
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 nasekaná cibuľa | cibuľa | cibula | 1 | ks
+1 červená paprika nakrájaná najemno | červená paprika | paprika_cervena | 1 | ks
+2 strúčiky prelisovaného cesnaku | cesnak | cesnak | 2 | ks
+400 g lúpaných konzervovaných paradajok | lúpané paradajky | paradajky_kraj | 400 | g
+500 g zemiakových gnocchi | gnocchi | gnocchi | 500 | g
+1 hrsť bazalky | bazalka | bazalka | 1 | hrst
+100 g mozzarelly na plátky | mozzarella | mozzarella | 100 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+[postup]
+Rúru predhrejte v režime gril na vysokú teplotu. Vo veľkej panvici zohrejte olivový olej a domäkka na ňom opečte cibuľu a papriku; trvá to asi 4 minúty.
+Vmiešajte cesnak, opekajte minútu, pridajte paradajky a gnocchi, zamiešajte, priveďte do varu a 15 minút pomaly varte, aby sa gnocchi prehriali, zmäkli a omáčka zhustla. Občas zamiešajte.
+Osoľte, okoreňte, vmiešajte bazalku a zmes rozprestrite do zapekacej misy.
+Navrch naukladajte mozzarellu a 5 – 6 minút zapekajte pod grilom, aby syr začal bublať a zozlatol.
+TIP: Väčšina zapekacích nádob sa dá použiť aj na mrazenie. Keď jedlo posypete mozzarellou a nezapečiete, vydrží vám v mrazničke až mesiac. Pred použitím ho nechajte povoliť a potom pečte pri 175 °C 20 – 30 minút, aby sa prehrialo.
+
+=== zapecene_testoviny_se_zampiony
+nazov: Zapečené cestoviny so šampiňónmi
+pod: zapekane
+vytazok: Pre 4 – 6 osôb | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapecene-testoviny-se-zampiony | Apetit | Redakcia Apetit | 4.2 | 150
+jazyk: cs
+[suroviny]
+500 g cestovín farfalle | cestoviny farfalle | cestoviny | 500 | g
+50 g masla + trocha navyše | maslo | maslo | 50 | g
+200 g šampiňónov na polovice | šampiňóny | sampinony | 200 | g
+1 zväzok jarnej cibuľky na kolieska | jarná cibuľka | cibulka_jarna | 1 | ks
+50 g hladkej pšeničnej múky | hladká múka | muka | 50 | g
+500 ml mlieka | mlieko | mlieko | 500 | ml
+140 g šunky na kocky | šunka | sunka | 140 | g
+140 g syra čedar alebo gouda, nastrúhaného | syr čedar | eidam | 140 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+[postup]
+Cestoviny uvarte podľa návodu na obale, sceďte.
+Rúru zohrejte na 200 °C.
+Vo veľkom kastróliku rozpustite trochu masla. Opečte na ňom šampiňóny (pár minút), potom ich dajte bokom. Kastrólik vytrite papierovou utierkou.
+V kastróliku rozpustite zvyšné maslo, pridajte väčšinu cibuľky a nechajte ju minútu mäknúť.
+Minútu vmiešavajte múku, potom postupne vlejte mlieko, aby vznikla hladká omáčka.
+Zvýšte plameň a za stáleho miešania nechajte omáčku pár minút bublať a hustnúť.
+Stiahnite z ohňa, vmiešajte šunku a väčšinu syra, osoľte a okoreňte podľa potreby.
+Cestoviny a šampiňóny navrstvite do veľkej ohňovzdornej nádoby, prelejte omáčkou a poriadne premiešajte.
+Posypte zvyšným syrom a jarnou cibuľkou, potom 10 minút pečte dozlatista.
+
+=== lasagne_se_spenatem_ricottou
+nazov: Lasagne so špenátom a ricottou
+pod: zapekane
+vytazok: Pre 4 – 6 osôb | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/lasagne-se-spenatem-ricottou | Apetit | Redakcia Apetit | 4.2 | 145
+jazyk: cs
+[suroviny]
+12 plátov lasagní čerstvých alebo chladených (nie sušených) | lasagne | lasagne | 12 | ks
+soľ podľa potreby | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 strúčik cesnaku nakrájaného najemno | cesnak | cesnak | 1 | ks
+1 sušená chilli paprička, prepolená | sušená chilli paprička | chilli | 1 | ks
+600 g baby špenátu | baby špenát | spenat | 600 | g
+250 g ricotty | ricotta | ricotta | 250 | g
+## Na omáčku
+50 g masla | maslo | maslo | 50 | g | Na omáčku
+50 g hladkej pšeničnej múky | hladká múka | muka | 50 | g | Na omáčku
+850 ml mlieka | mlieko | mlieko | 850 | ml | Na omáčku
+1 štipka muškátového kvetu | muškátový kvet | muskat | 1 | stipka | Na omáčku
+60 g strúhaného parmezánu | parmezán | parmezan | 60 | g | Na omáčku
+[postup]
+Najprv pripravte bešamelovú omáčku. V kastróliku rozpustite maslo a poprášte ho múkou. Miešajte asi minútu, až múka zosvetlie a spení. Za stáleho miešania prilejte mlieko. Dobre rozmiešajte a priveďte za stáleho miešania do varu.
+Stlmte, okoreňte muškátovým kvetom, osoľte, okoreňte a varte za stáleho miešania 10 minút do zhustnutia. Vypnite a vmiešajte 50 g parmezánu (omáčku môžete pripraviť aj niekoľko hodín vopred, v tom prípade ju potom pretiahnite potravinovou fóliou, aby sa neurobil škraloup).
+Lasagne uvarte vo vriacej osolenej vode podľa návodu na obale.
+Ak sú listy špenátu väčšie, oštipnite im tuhé stonky. Pri baby špenáte to nie je potrebné. V hrnci na olivovom oleji opekajte cesnak a chilli asi pol minúty (cesnak nesmie zhnednúť).
+Potom prisypte špenát a osoľte. Na strednom plameni zahrievajte asi 2 minúty, raz obráťte. Ak pustil špenát veľa tekutiny, ešte chvíľku zahrievajte, aby sa odparila. Hotový špenát nechajte vychladnúť a potom ho nasekajte nahrubo.
+Dno pekáča vyložte plátmi lasagní, potom dajte vrstvu bešamelu, posypte časťou špenátu a rozdrobenej ricotty, potom pokračujte vrstvou lasagní a ďalšími vrstvami do spotrebovania prísad. Skončite plnkou. Poslednú vrstvu posypte zvyšným parmezánom.
+V rúre predhriatej na 180 °C pečte 30 – 40 minút, až povrch zozlatne a omáčka pri okrajoch bublá. Pred podávaním nechajte 10 minút odpočívať.
+TIP: Do vrstiev môžete pridať pokojne aj 50 g opražených píniových orieškov.

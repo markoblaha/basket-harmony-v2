@@ -1,0 +1,121 @@
+=== zapecene_brambory_se_spenatem_besamelem
+nazov: Zapečené zemiaky so špenátom a bešamelom
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 50 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapecene-brambory-se-spenatem-besamelem | Apetit | Redakcia Apetit | 4.3 | 63
+jazyk: cs
+[suroviny]
+1 kg zemiakov umytých, na hrubé plátky | zemiaky | zemiaky | 1000 | g
+2 ks cibule ošúpanej, jemne nakrájanej | cibuľa | cibula | 2 | ks
+1 lyžica jemného rastlinného oleja | olej | olej | 1 | lyzica
+1/2 lyžice hladkej pšeničnej múky | hladká múka | muka | 0.5 | lyzica
+300 ml smotany na varenie | smotana na varenie | smotana | 300 | ml
+1 štipka muškátového orieška | muškátový oriešok | muskat | 1 | stipka
+250 g mrazeného alebo čerstvého listového špenátu | špenát | spenat | 250 | g
+2 strúčiky nasekaného cesnaku | cesnak | cesnak | 2 | ks
+200 g nastrúhaného syra ementál | ementál | ementaler | 200 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+[postup]
+Rúru predhrejte na 190, teplovzdušnú na 170 stupňov. Plátky zemiakov zhruba desať minút predvarte v mierne osolenej vode. Na panvici na oleji opečte cibuľu, ale len krátko, aby nechytila farbu. Poprášte múkou, opečte, zalejte smotanou a krátko povarte; omáčka trochu zhustne.
+Do zapekacej formy naukladajte polovicu zemiakov a zalejte ich polovicou omáčky. Špenát opláchnite, nechajte odkvapkať a potom položte na vrstvu zemiakov. Osoľte, okoreňte, postrúhajte muškátovým orieškom a posypte cesnakom.
+Navrstvite zvyšné zemiaky, všetko prelejte omáčkou a dvadsaťpäť až tridsať minút zapekajte. Zhruba päť minút pred koncom pečenia jedlo ešte posypte strúhaným syrom.
+TIP: S muškátovým orieškom radšej opatrne – nastrúhajte ho vždy len štipku. Vo veľkom totiž môže byť halucinogénny.
+
+=== celerovo_bramborovy_gratin
+nazov: Zelerovo-zemiakový gratin
+pod: zeleninove_jedla
+vytazok: 6 – 8 porcií | porcie: 6 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/celerovo-bramborovy-gratin | Apetit | Redakcia Apetit | 4.4 | 36
+jazyk: cs
+[suroviny]
+1 ks zeleru 0,5 – 0,75 kg | zeler | zeler | 1 | ks
+250 ml mlieka | mlieko | mlieko | 250 | ml
+hrubá morská soľ, na dochutenie | soľ | sol | 0 |
+1 lyžica hladkej pšeničnej múky | hladká múka | muka | 1 | lyzica
+maslo na vymazanie formy | maslo | maslo | 0 |
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+3/4 kg pevných zemiakov, najlepšie žltých | zemiaky | zemiaky | 750 | g
+čerstvo mleté biele korenie | biele korenie | korenie | 0 |
+200 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 200 | ml
+60 ml zeleninového vývaru | zeleninový vývar | vyvar | 60 | ml
+1,5 hrnčeka syra ementál, mimolette alebo s modrou plesňou | ementál | ementaler | 1.5 | hrncek
+[postup]
+Zeler ošúpte, rozkrojte na štvrtiny a nakrájajte na tenké plátky. V hrnci zalejte mliekom, osoľte a navrch preosejte múku. Povarte, až plátky skrehnú; asi päť až sedem minút. Sceďte a nechajte bokom.
+Rúru predhrejte na 180 stupňov. Zapekaciu formu vymažte maslom a potrite rozkrojeným strúčikom cesnaku. Striedavo vyložte predvarenými plátkami zeleru a surovými plátkami zemiakov. Každú vrstvu ľahko osoľte a okoreňte.
+Smotanu rozmiešajte s vývarom a zmesou prelejte zemiaky so zelerom. Formu vložte do rúry a pečte tak dlho, až sa tekutina vsiakne; trvá to 30 až 35 minút. Vpichom noža vyskúšajte, či už zemiaky a zeler zmäkli.
+Potom gratin posypte syrom, rúru prepnite na gril a ešte dve až tri minúty zapečte, až povrch zozlatne. Nechajte krátko vychladnúť a podávajte nakrájané na rezy.
+
+=== kvetak_smazeny_po_italsku_s_krupavou_kurcick
+nazov: Vyprážaný karfiol po taliansky s chrumkavou kôrkou
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kvetak-smazeny-po-italsku-s-krupavou-kurcickou | Apetit | Redakcia Apetit | 4.2 | 36
+jazyk: cs
+[suroviny]
+1 ks karfiolu asi 1 kg | karfiol | karfiol | 1 | ks
+1 ks vajca | vajce | vajce | 1 | ks
+1 ks prešľahaného bielka | bielok | bielok | 1 | ks
+10 lyžíc krupice, niekoľko lyžíc krupičky | krupica | krupica | 10 | lyzica
+10 lyžíc strúhanky na obalenie | strúhanka | struhanka | 10 | lyzica
+olej na vyprážanie | olej | olej | 0 |
+hrubá morská soľ | soľ | sol | 0 |
+zelené lístky na podávanie | šalát | salat_ladovy | 0 |
+[postup]
+Karfiol rozoberte na ružičky a nakrájajte na kliny.
+Len ľahko ich predvarte v pare, aby zostali chrumkavé; naozaj čerstvý karfiol nemusíte predvárať vôbec.
+Pretiahnite vo vajci s bielkom, obaľte v krupičke so strúhankou.
+Opečte vo vrstve horúceho oleja. Nechajte na kuchynskom papieri odsať prebytočný tuk a podávajte so zelenými lístkami a kryštálikmi soli.
+
+=== pestra_fazolova_panev
+nazov: Pestrá fazuľová panvica
+pod: strukoviny
+vytazok: Pre 6 osôb | porcie: 6 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pestra-fazolova-panev | Apetit | Redakcia Apetit | 4.0 | 35
+jazyk: cs
+[suroviny]
+2 ks stredných červených cibúľ | červená cibuľa | cervena_cibula | 2 | ks
+300 g cherry paradajok prepolených | cherry paradajky | paradajky | 300 | g
+panenský olivový olej | olivový olej | olivovy_olej | 0 |
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+2 strúčiky cesnaku nadrobno | cesnak | cesnak | 2 | ks
+1 lyžica čerstvých lístkov rozmarínu, nasekaných | rozmarín | rozmarin | 1 | lyzica
+2 konzervy bielej fazule alebo cannellini | biela fazuľa | fazula_biela_konz | 2 | pack
+4 lyžice balzamikového octu | balzamikový ocot | balsamico | 4 | lyzica
+1 lyžica hladkolistej petržlenovej vňate, nasekanej | petržlenová vňať | petrzlenova_vnat | 1 | lyzica
+hobliny parmezánu na ozdobu (nemusí byť) | parmezán | parmezan | 0 |
+[postup]
+Predhrejte rúru na 170 °C. Jednu cibuľu nakrájajte na mesiačiky a spolu s paradajkami ju rozložte na plech vyložený papierom na pečenie. Pokvapkajte lyžicou olivového oleja, okoreňte, osoľte a pečte 20 minút.
+Nadrobno nakrájajte druhú cibuľu a na 2 lyžiciach oleja ju pomaly opekajte spolu s cesnakom a rozmarínom asi desať minút domäkka. Pridajte prepláchnutú a scedenú fazuľu, balzamikový ocot, osoľte, okoreňte a spoločne prehrejte. Vmiešajte pečené paradajky s cibuľou z rúry a petržlenovú vňať.
+TIP: Môžete na záver doplniť hoblinami parmezánu. Vyrobíte ich napríklad pomocou škrabky na zemiaky.
+
+=== kokosove_kari_s_tofu
+nazov: Kokosové kari s tofu
+pod: strukoviny
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kokosove-kari-s-tofu | Apetit | Redakcia Apetit | 3.7 | 34
+jazyk: cs
+[suroviny]
+200 g šampiňónov | šampiňóny | sampinony | 200 | g
+3 ks jarnej cibuľky | jarná cibuľka | cibulka_jarna | 3 | ks
+2 cm čerstvého zázvoru | zázvor | zazvor | 2 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 ks malej červenej chilli papričky | chilli paprička | chilli_paprika | 1 | ks
+150 g hrášku | hrášok | hrasok | 150 | g
+200 g tofu alebo obyčajného | tofu | tofu | 200 | g
+1 lyžica slnečnicového alebo iného neutrálneho oleja | olej | olej | 1 | lyzica
+200 g kokosového mlieka | kokosové mlieko | kokosove_mlieko | 200 | g
+2 lyžice limetkovej alebo citrónovej šťavy | limetková šťava | limetka | 2 | lyzica
+chilli pasta gochujang alebo sambal oelek | gochujang | gochujang | 0 |
+1 lyžica nasekaných lístkov čerstvého koriandra | koriander | koriander | 1 | lyzica
+[postup]
+Huby očistite vlhkou papierovou utierkou, odrežte z nich hlúbiky a klobúky rozštvrťte. Jarné cibuľky očistite, umyte a bielu a svetlozelenú časť nakrájajte na jemné krúžky. Zázvor ošúpte a nakrájajte najprv na plátky a potom na rezančeky. Cesnak ošúpte, rozpoľte a nasekajte na jemné plátky. Chilli papričku umyte, stopku odstráňte a dužinu vrátane semienok najemno nasekajte.
+Cukrový hrášok umyte, odrežte z neho konce a odstráňte vlákna. Osolenú vodu priveďte do varu, pridajte struky a v kypiacej vode ich varte 2 minúty. Potom ich v cedníku schlaďte ľadovou vodou, nechajte odkvapkať a šikmo nakrájajte na asi dvojcentimetrové kúsky. Tofu nakrájajte na kocky veľkosti sústa.
+Rozohrejte olej a huby v ňom pri prudkom ohni opekajte za stáleho miešania asi 2 minúty. Pridajte cukrový hrášok, cibule, zázvor, cesnak a chilli papričku a krátko opečte. Prilejte kokosové mlieko a zmes priveďte do varu. Kari ochuťte limetkovou šťavou a soľou a podľa chuti vmiešajte trochu chilli pasty. Pridajte tofu a prehrejte ho. Pred podávaním posypte trochou čerstvého koriandra.
+TIP: Ku kari môžete podávať trochu chilli pasty v miske a mesiačiky limetky, aby si mohol každý dochutiť jedlo sám.

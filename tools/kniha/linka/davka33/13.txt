@@ -1,0 +1,100 @@
+=== smazene_houby_s_cesnekovou_majonezou
+nazov: Vyprážané huby s cesnakovou majonézou
+pod: zeleninove_jedla
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/smazene-houby-s-cesnekovou-majonezou | Apetit | Redakcia Apetit | 4.4 | 7
+jazyk: cs
+[suroviny]
+hladká pšeničná múka na obalenie | hladká múka | muka | 0 |
+2 ks rozšľahaných vajec | vajcia | vajce | 2 | ks
+80 g rozmixovaného pečiva | strúhanka | struhanka | 80 | g
+1 zväzok petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+2 lyžice strúhaného parmezánu | parmezán | parmezan | 2 | lyzica
+6 ks lesných húb, väčšie klobúčiky | lesné huby | huby_lesne | 6 | ks
+morská soľ, najlepšie vločková | soľ | sol | 0 |
+olivový olej na vyprážanie | olivový olej | olivovy_olej | 0 |
+citrón na podávanie | citrón | citron | 0 |
+## Na majonézu
+2 ks žĺtkov | žĺtky | zltok | 2 | ks | Na majonézu
+1 lyžica dijonskej horčice | horčica | horcica | 1 | lyzica | Na majonézu
+2 strúčiky drveného cesnaku | cesnak | cesnak | 2 | ks | Na majonézu
+1 štipka sušeného chilli | chilli | chilli | 1 | stipka | Na majonézu
+1/2 lyžičky soli | soľ | sol | 0.5 | lyzicka | Na majonézu
+80 ml olivového oleja | olivový olej | olivovy_olej | 80 | ml | Na majonézu
+200 ml slnečnicového oleja | olej | olej | 200 | ml | Na majonézu
+1 lyžica citrónovej šťavy | citrónová šťava | citron | 1 | lyzica | Na majonézu
+[postup]
+[Na majonézu] Na majonézu v kuchynskom robote prešľahajte žĺtky, horčicu, cesnak, chilli a soľ. Zmiešajte oba oleje a pridávajte ich za stáleho šľahania do žĺtkovej zmesi – najprv po kvapkách a ďalšie prilejte, až sa predchádzajúca kvapka vstrebe. Hneď ako začne zmes hustnúť, začnite olej prilievať tenkým prúdom. Nakoniec zašľahajte citrónovú šťavu a dochuťte.
+Strúhanku premiešajte s najemno nasekanou petržlenovou vňaťou a s parmezánom.
+Huby nakrájajte na 1 cm hrubé plátky a obaľte ich v múke, vajciach a v ochutenej strúhanke. Vyprážajte ich vo vyššej vrstve oleja z každej strany asi 3 minúty dozlatista. Nechajte odkvapkať na papierových utierkach.
+Podávajte horúce, posypané vločkovou soľou, s cesnakovou majonézou a kúskami citróna.
+
+=== bramborova_tortilla
+nazov: Zemiaková tortilla
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bramborova-tortilla | Apetit | Redakcia Apetit | 4.2 | 10
+jazyk: cs
+[suroviny]
+400 g zemiakov | zemiaky | zemiaky | 400 | g
+3 ks červenej cibule | červená cibuľa | cervena_cibula | 3 | ks
+olej | olej | olej | 0 |
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+5 ks vajec | vajcia | vajce | 5 | ks
+bylinky | bylinky | petrzlenova_vnat | 0 |
+[postup]
+Zemiaky nakrájajte na tenké plátky a asi osem minút povarte (nové šúpať nemusíte). Na oleji opečte cibuľu pokrájanú na kliny a plátky zemiakov.
+Zalejte 5 vajcami rozšľahanými so soľou a korením a pomaly smažte, až vajcia stuhnú. Podávajte s bylinkami, pokrájané na rezy.
+
+=== zapecena_ztracena_vejce
+nazov: Zapečené stratené vajcia
+pod: syr_vajcia
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapecena-ztracena-vejce | Apetit | Redakcia Apetit | 4.5 | 11
+jazyk: cs
+[suroviny]
+1 lyžica bieleho vínneho octu | vínny ocot | ocot | 1 | lyzica
+8 ks vajec | vajcia | vajce | 8 | ks
+60 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 60 | ml
+25 g strúhaného parmezánu | parmezán | parmezan | 25 | g
+1 hrsť jemne sekaného estragónu | estragón | tymian | 1 | hrst
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+chrumkavý chlieb, na podávanie | chlieb | chlieb | 0 |
+[postup]
+V hlbšom hrnci pomaly zohrejte pár centimetrov vody, až začnú stúpať bublinky. Pridajte ocot a miešajte varechou, až vytvoríte vír. Opatrne rozbite každé vajce zvlášť (bez toho, aby ste porušili žĺtok) do malej misky a nechajte ho skĺznuť do jemne bublajúcej vody.
+Varte 3 – 4 minúty, až sa vajcia zvonka zatiahnu, ale žĺtky sú ešte tekuté. Medzitým rozpáľte gril. Vyberte vajcia dierovanou naberačkou, nechajte odkvapkať a rozložte do zapekacej nádoby.
+Premiešajte smotanu, parmezán, estragón, soľ a korenie a zmesou prelejte vajcia.
+Dajte pod gril a pečte 3 – 4 minúty dozlatista. Podávajte s chlebom.
+TIP: Sýtejšie jedlo získate, keď jedlo na tanieri doplníte dochrumkava opečenou slaninou a paradajkami pečenými v rúre.
+
+=== spenatove_noky_s_houbami
+nazov: Špenátové gnocchi s hubami
+pod: smotanove
+vytazok: Porcie 2 | porcie: 2 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/spenatove-noky-s-houbami | Apetit | Redakcia Apetit | 4.7 | 10
+jazyk: cs
+[suroviny]
+60 g masla | maslo | maslo | 60 | g
+1 šalotka – jemne nakrájaná | šalotka | salotka | 1 | ks
+1 strúčik cesnaku – prelisovaného | cesnak | cesnak | 1 | ks
+300 g húb – čerstvých, pokrájaných | huby | sampinony | 300 | g
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+100 ml bieleho vína | biele víno | vino_biele | 100 | ml
+200 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 200 | ml
+1 štipka muškátového orieška | muškátový oriešok | muskat | 1 | stipka
+1/2 kg zemiakových gnocchi – špenátových | gnocchi | gnocchi | 500 | g
+50 g parmezánu – strúhaného | parmezán | parmezan | 50 | g
+[postup]
+Na panvici rozohrejte 30 g masla, pridajte šalotku a opekajte ju asi 1 minútu. Pridajte cesnak a krátko ho orestujte. Potom pridajte huby, osoľte, okoreňte a za stáleho miešania opekajte asi 3 minúty.
+Prilejte biele víno a nechajte väčšinu tekutiny odpariť. Stiahnite plameň, prilejte smotanu, pridajte muškátový oriešok a priveďte do mierneho varu. Krátko povarte, aby omáčka mierne zhustla.
+Zapnite gril v rúre. Gnocchi uvarte podľa návodu na obale a sceďte.
+Zvyšných 30 g masla rozpustite. Gnocchi preložte do zapekacej nádoby, prelejte rozpusteným maslom a posypte parmezánom.
+Vložte pod rozpálený gril približne na 3 – 5 minút, kým sa syr neroztopí a mierne nezozlatne.
+Zapečené gnocchi rozdeľte na taniere a podávajte s pripravenou hubovou omáčkou.

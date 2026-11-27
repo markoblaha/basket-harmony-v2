@@ -125,3 +125,8 @@ IGN |= set("lovillio nas kraj next level meat icefield keramicky".split())
 EQ += [("jodem","jodovan"),("kelimk","teglik"),("trist","triest"),("kaderav","kucerav"),("kaderav","kel"),("boruv","cucoried"),("piskavic","senovk"),("ridk","riedk"),
        ("lak","nalev"),("okurek","uhor"),("lilk","baklazan"),("svazek","zvazk")]
 IGN |= set("italliamo gieroy mutenice".split())
+# davka33 (Apetit)
+EQ += [("neloup","neosup"),("nevyloup","neosup"),("ponechan","odlozen"),("slit","sced"),("pouze","len"),("celkem","spolu"),("siln","hrub"),("zakap","pokvap"),
+       ("tomatov","paradajk"),("nati","vnat"),("mrkvi","mrkv"),("tzv","takzvan"),("filet","filiet"),("utren","roztret"),("dlouh","dlh"),("rouzickov","ruzickov"),("kapust","kel"),
+       ("krupav","chrumkav"),("vrtul","vretien"),("jecn","jacmen"),("othan","otrhan")]
+IGN |= set("testovina nikoli typ cersnekem".split())

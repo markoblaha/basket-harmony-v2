@@ -367,6 +367,7 @@ Object.assign(FOODS, {
   chilli_paprika: f("Štipľavá paprička", "produce", [40, 1.9, 8.8, 5.3, 0.4, 0, 1.5, 0.02], { g: 10, al: [] }), // fdc 168577
   rukola: f("Rukola", "produce", [25, 2.6, 3.7, 2, 0.7, 0.1, 1.6, 0.07], { pack: { g: 100 }, al: [] }), // fdc 169387
   kel: f("Kel", "produce", [27, 2, 6.1, 2.3, 0.1, 0, 3.1, 0.07], { g: 800, pack: { ks: 1 }, al: [] }), // fdc 169977
+  ruzickovy_kel: f("Ružičkový kel", "produce", [43, 3.4, 9, 2.2, 0.3, 0.1, 3.8, 0.06], { g: 15, pack: { g: 500 }, al: [] }), // fdc 170383
   pak_choi: f("Pak choi", "produce", [13, 1.5, 2.2, 1.2, 0.2, 0, 1, 0.16], { g: 150, pack: { ks: 1 }, al: [] }), // fdc 169995
   cvikla: f("Červená repa", "produce", [43, 1.6, 9.6, 6.8, 0.2, 0, 2.8, 0.2], { g: 250, loose: true, al: [] }), // fdc 169145
   sparga: f("Špargľa", "produce", [20, 2.2, 3.9, 1.9, 0.1, 0, 2.1, 0.01], { pack: { g: 500 }, al: [] }), // fdc 168389

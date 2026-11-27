@@ -1,0 +1,177 @@
+=== cizrna_s_porkem_susenymi_rajcaty
+nazov: Cícer s pórom a sušenými paradajkami
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/cizrna-s-porkem-susenymi-rajcaty | Apetit | Redakcia Apetit | 4.0 | 21
+jazyk: cs
+[suroviny]
+hotová vychladená kukuričná polenta | polenta | polenta | 0 |
+200 g sušených paradajok v oleji, nakrájaných na rezančeky | sušené paradajky | susene_paradajky | 200 | g
+4 ks stredne veľkého póru, pokrájaného na šikmé plátky cca 1 cm hrubé | pór | por | 4 | ks
+3 lyžice panenského olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+400 g uvareného cíceru | varený cícer | cicer_vareny | 400 | g
+4 strúčiky cesnaku nakrájaného na plátky | cesnak | cesnak | 4 | ks
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+[postup]
+Biele časti póru dajte do parného hrnca, prikryte pokrievkou a asi 3 minúty ich varte skoro domäkka. Potom pridajte zelené časti a ešte minútu nechajte variť. Medzitým na oleji krátko poduste cesnak, vsypte cícer, osoľte, okoreňte a opekajte asi 5 – 7 minút. Potom pridajte pór, sušené paradajky a premiešajte. Podľa potreby dolaďte korením, soľou či olivovým olejom a podávajte s plátkami kukuričnej polenty opečenej na grile.
+
+=== tofu_se_zeleninou
+nazov: Tofu so zeleninou
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/tofu-se-zeleninou | Apetit | Redakcia Apetit | 3.7 | 17
+jazyk: cs
+[suroviny]
+150 g tofu, napr. cesnakového | tofu | tofu | 150 | g
+100 g pekinskej kapusty | pekinská kapusta | kapusta_biela | 100 | g
+1 ks zelenej papriky | zelená paprika | paprika | 1 | ks
+2 ks mrkvy | mrkva | mrkva | 2 | ks
+100 g šampiňónov | šampiňóny | sampinony | 100 | g
+100 g judášovho ucha alebo šiitake, vopred namočených | sušené huby | huby_susene | 100 | g
+5 lyžíc rastlinného oleja, ideálne sójového alebo arašidového | olej | olej | 5 | lyzica
+3 strúčiky cesnaku ošúpané, pokrájané | cesnak | cesnak | 3 | ks
+2 lyžičky škrobu maizena | škrob | skrob | 2 | lyzicka
+100 g klíčkov | klíčky | klicky_mungo | 100 | g
+4 lyžice prírodného krupicového cukru | cukor | cukor | 4 | lyzica
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+sezamový olej na pokvapkanie | sezamový olej | olej | 0 |
+[postup]
+Tofu pokrájajte na kocky, očistenú zeleninu aj huby na čo najjemnejšie rezančeky.
+V panvici s hrubým dnom alebo vo woku rozohrejte olej a prudko na ňom opečte cesnak.
+Vsypte zeleninu aj huby a za stáleho miešania opekajte asi 4 minúty.
+Ochuťte soľou, korením a cukrom, zalejte škrobom rozmiešaným v troche vody a nechajte prejsť varom.
+Vložte kocky tofu a klíčky, premiešajte a ďalej nevarte. Pokvapkajte sezamovým olejom a ihneď podávajte.
+
+=== rancerska_vejce
+nazov: Rančerské vajcia
+pod: syr_vajcia
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/rancerska-vejce | Apetit | Redakcia Apetit | 4.7 | 13
+jazyk: cs
+[suroviny]
+olej | olej | olej | 0 |
+1 ks cibule | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 ks zelenej čerstvej chilli papričky | chilli paprička | chilli_paprika | 1 | ks
+1 ks zelenej papriky na kocky | zelená paprika | paprika | 1 | ks
+2 ks paradajok | paradajky | paradajky | 2 | ks
+soľ | soľ | sol | 0 |
+rímska rasca | rímska rasca | rimska_rasca | 0 |
+2 ks vajec | vajcia | vajce | 2 | ks
+strúhaný čedar | syr čedar | eidam | 0 |
+čerstvý koriander | koriander | koriander | 0 |
+[postup]
+Na oleji 3 – 5 minút opekajte 1 nahrubo pokrájanú cibuľu, 2 strúčiky cesnaku na plátky, 1 čerstvú zelenú chilli papričku na rezančeky a 1 zelenú papriku na kocky. Pridajte 2 sparené a ošúpané paradajky na kocky; osoľte, okoreňte rímskou rascou a duste asi 10 minút do zhustnutia.
+Lyžicou v omáčke urobte 2 jamky a do každej rozbite vajce, posypte strúhaným čedarom, prikryte a duste, až bielky stuhnú.
+Podávajte ozdobené čerstvým koriandrom.
+
+=== bazalkova_frittata
+nazov: Bazalková frittata
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bazalkova-frittata | Apetit | Redakcia Apetit | 4.6 | 13
+jazyk: cs
+[suroviny]
+200 g zemiakov, môžu byť aj varené | zemiaky | zemiaky | 200 | g
+6 ks vajec | vajcia | vajce | 6 | ks
+1 hrsť čerstvých lístkov bazalky | bazalka | bazalka | 1 | hrst
+50 g masla | maslo | maslo | 50 | g
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+100 g strúhaného syra, na posypanie | strúhaný syr | eidam | 100 | g
+[postup]
+Zemiaky nakrájajte na tenké plátky (dobre to ide na krájači, ktorý býva na užšej strane kónického strúhadla). Vajcia v miske ľahko rozšľahajte s trochou soli a korenia. Vmiešajte lístky bazalky.
+Vo väčšej nepriľnavej panvici s hrubým dnom rozohrejte maslo s olejom a opečte na nich plátky zemiakov. Ak máte surové, opekajte ich na nižšom plameni spolu asi osem minút, aby sa poriadne prepiekli. Pri varených stačí kratší čas.
+Hneď ako sú zemiaky opečené, rovnomerne ich prelejte rozšľahanými vajcami a na miernejšom plameni nechajte stuhnúť (malo by stačiť asi päť minút). Panvicu môžete aj prikryť, omeleta potom bude kyprejšia.
+Pred koncom posypte frittatu strúhaným syrom, aby sa teplom trochu roztopil. Podávajte ihneď, nakrájanú na rezy.
+TIP: Pri frittate má fantázia zelenú: nabudúce do nej dajte namiesto zemiakov akúkoľvek pevnejšiu zeleninu a pokojne obmieňajte aj syry. Vajcia však zostávajú konštantou.
+TIP: Obvyklou chybou býva smažiť omelety príliš prudko. Za hrubé zaobchádzanie sa však vajíčka pomstia: zospodu sa pripečú a navrchu zostanú skoro surové. Vajíčka majú krehké ego, a to sa oplatí rešpektovať – takže radšej stiahnite plameň.
+
+=== spenat_s_bramborami
+nazov: Špenát so zemiakmi
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/spenat-s-bramborami | Apetit | Redakcia Apetit | 4.1 | 14
+jazyk: cs
+[suroviny]
+700 g zemiakov | zemiaky | zemiaky | 700 | g
+1/2 lyžičky drveného horčičného semienka | horčičné semienko | horcica | 0.5 | lyzicka
+2 lyžičky rasce | rasca | rasca | 2 | lyzicka
+štipka pálivej mletej papriky | pálivá mletá paprika | paprika_stiplava | 1 | stipka
+1 strúčik roztretého cesnaku | cesnak | cesnak | 1 | ks
+1 lyžica nastrúhaného čerstvého zázvoru | zázvor | zazvor | 1 | lyzica
+1 lyžica citrónovej šťavy | citrónová šťava | citron | 1 | lyzica
+2 lyžice vody | voda | voda | 2 | lyzica
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+50 g masla | maslo | maslo | 50 | g
+350 g čerstvého špenátu, možno nahradiť mrazeným | špenát | spenat | 350 | g
+jogurt | biely jogurt | jogurt_biely | 0 |
+[postup]
+Ošúpte 700 g zemiakov, pokrájajte ich na kúsky veľkosti sústa a v osolenej vode uvarte domäkka.
+Do misky nasypte pol lyžičky drvených horčičných semienok, dve lyžičky rasce, veľkú štipku pálivej papriky, roztretý strúčik cesnaku a lyžicu čerstvo nastrúhaného zázvoru. Pokvapkajte citrónovou šťavou a dvoma lyžicami vody.
+Na panvici rozpustite v dvoch lyžiciach olivového oleja 50 g masla.
+Uvarené zemiaky osušte, vložte do panvice, zhora stlačte spodkom varešky a za občasného premiešania smažte na vyššom plameni, až získajú zlatú a chrumkavú kôrku. Potom ich preložte na tanier.
+Do panvice vložte pripravenú zmes korenia s citrónom a varte, kým sa neodparí tekutina. Zvýšte plameň, primiešajte 350 g čerstvých alebo zmrazených listov špenátu a na vysokom plameni varte dve až tri minúty, kým listy nezvädnú.
+Do panvice vráťte zemiaky, aby sa zmiešali so špenátom a prehriali. Ochuťte podľa ľubovôle a podávajte s jogurtom.
+
+=== houbova_smazenice
+nazov: Hubová praženica
+pod: syr_vajcia
+vytazok: Na 2 – 3 porcie | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/houbova-smazenice | Apetit | Redakcia Apetit | 3.5 | 15
+jazyk: cs
+[suroviny]
+500 g húb – očistených | huby | huby_lesne | 500 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 lyžice masla | maslo | maslo | 2 | lyzica
+4 vajcia | vajcia | vajce | 4 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+[postup]
+Očistené huby pokrájajte na štvrtiny alebo na plátky. Cibuľu ošúpte a nakrájajte nadrobno.
+Na nepriľnavej panvici rozohrejte maslo a speňte na ňom cibuľku. Hneď ako zmäkne, pridajte huby a za občasného miešania ich duste, až sa tekutina z húb takmer odparí; trvá to približne 10 minút.
+Nakoniec do panvice rozbite všetky vajcia, pridajte soľ a korenie podľa chuti a ešte krátko miešajte, kým sa vajíčka teplom nezrazia.
+TIP: Ktoré huby použiť? Praženici najviac pristanú hríby, kozáky alebo poľné šampiňóny.
+
+=== cizrna_s_datlemi_skorici_kurkumou_mandlemi
+nazov: Cícer s datľami, škoricou, kurkumou a mandľami
+pod: strukoviny
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/cizrna-s-datlemi-skorici-kurkumou-mandlemi | Apetit | Redakcia Apetit | 4.1 | 29
+jazyk: cs
+[suroviny]
+400 g celých konzervovaných paradajok | konzervované paradajky | paradajky_kraj | 400 | g
+100 g datlí bez kôstky, rozpolených | datle | ovocie | 100 | g
+2 lyžice olivového oleja, navyše na podávanie | olivový olej | olivovy_olej | 2 | lyzica
+4 strúčiky cesnaku nasekaného najemno | cesnak | cesnak | 4 | ks
+1 lyžica nastrúhaného čerstvého zázvoru | zázvor | zazvor | 1 | lyzica
+1 malý zväzok čerstvého koriandra, lístky aj stonky nasekané každé zvlášť | koriander | koriander | 1 | ks
+1 lyžička mletej rímskej rasce | rímska rasca | rimska_rasca | 1 | lyzicka
+1 lyžička mletého koriandra | mletý koriander | koriander | 1 | lyzicka
+1 lyžička mletej kurkumy | kurkuma | kurkuma | 1 | lyzicka
+1 svitok škorice | škorica | skorica | 1 | ks
+citrónová šťava z polovice citróna, navyše 2 prúžky kôry (len žltá časť) | citrón | citron | 0.5 | ks
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+2 konzervy cíceru spolu 800 g, prepláchnutého, odkvapkaného | varený cícer | cicer_vareny | 800 | g
+## Na podávanie
+40 g plátkov mandlí opražených nasucho | mandle | mandle | 40 | g | Na podávanie
+1 ks malého pomaranča, na kliny | pomaranč | pomaranc | 1 | ks | Na podávanie
+uvarený kuskus | kuskus | kuskus | 0 |  | Na podávanie
+[postup]
+Pomalý hrniec nastavte na vyšší (high) alebo nízky (low) výkon podľa zamýšľaného času varenia.
+Polovicu paradajok a polovicu datlí vložte do mixéra a rozmixujte na pyré, to potom vlejte do pomalého hrnca spolu so zvyškom paradajok.
+Do hrnca pridajte olej, cesnak, zázvor, stonky koriandra, všetko korenie, citrónovú kôru a 100 ml vody, osoľte a okoreňte. Vsypte cícer a premiešajte. Varte 1 – 2 hodiny na vyššiu teplotu alebo 4 – 6 hodín na nižšiu teplotu.
+Otvorte hrniec, vmiešajte zvyšok datlí a nechajte spoločne prehriať. Potom vyberte citrónovú kôru a podľa chuti pridajte citrónovú šťavu, soľ a čerstvo mleté korenie.
+Podávajte pokvapkané troškou olivového oleja a posypané opraženými plátkami mandlí a lístkami koriandra spolu s uvareným kuskusom a klinmi pomaranča.
+TIP: Jedlo bude ešte voňavejšie, ak použijete rímsku rascu a semienka koriandra v celku. Korenie opražte nasucho na panvičke a potom ich zomeľte alebo rozdrvte v mažiari.

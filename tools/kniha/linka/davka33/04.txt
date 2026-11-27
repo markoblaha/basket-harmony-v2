@@ -1,0 +1,144 @@
+=== desetiminutove_tortellini
+nazov: Desaťminútové tortellini
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/desetiminutove-tortellini | Apetit | Redakcia Apetit | 4.2 | 40
+jazyk: cs
+[suroviny]
+500 g špenátových tortellini | tortellini | cestoviny | 500 | g
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+400 g cherry paradajok | cherry paradajky | paradajky | 400 | g
+100 g petržlenovej vňate najemno | petržlenová vňať | petrzlenova_vnat | 100 | g
+6 lyžíc strúhaného parmezánu | parmezán | parmezan | 6 | lyzica
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+[postup]
+Cestoviny uvarte podľa návodu na obale – pozor, aby ste ich neprevarili. Kým sa cestoviny varia, rozohrejte v kastróliku s hrubým dnom olej a opečte na ňom celé paradajky tak, až im začnú praskať šupky. Kastrólik stiahnite z ohňa.
+Cestoviny sceďte; trochu vody, v ktorej sa varili, odložte. To je pravý taliansky spôsob; tekutina z varenia sa používa na zjemnenie omáčky.
+Kastrólik s paradajkami teraz vráťte na mierny oheň. Pridajte k nim odkvapkané tortellini a petržlenovú vňať, prilejte lyžicu vody z cestovín a prisypte väčšinu parmezánu. Všetko opatrne premiešajte, aby sa tortellini jemne obalili šťavou, krátko a rýchlo prehrejte, prípadne osoľte a okoreňte.
+Podávajte so zvyšným parmezánom, aby si každý poslúžil podľa chuti.
+
+=== lasagne_s_lilkem_cerstvymi_rajcaty
+nazov: Lasagne s baklažánom a čerstvými paradajkami
+pod: zapekane
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/lasagne-s-lilkem-cerstvymi-rajcaty | Apetit | Redakcia Apetit | 4.2 | 40
+jazyk: cs
+[suroviny]
+2 ks baklažánu | baklažán | baklazan | 2 | ks
+4 ks veľkých paradajok | paradajky | paradajky | 4 | ks
+soľ | soľ | sol | 0 |
+250 g lasagní | lasagne | lasagne | 250 | g
+250 g krémového syra crescenza | krémový syr | kremovy_syr | 250 | g
+bazalka | bazalka | bazalka | 0 |
+strúhaný syr pecorino | pecorino | pecorino | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+olivový olej | olivový olej | olivovy_olej | 0 |
+[postup]
+Pokrájajte 2 baklažány na centimetrové plátky, potrite ich olejom a opekajte ich na nepriľnavej panvici 1 minútu z každej strany.
+Nakrájajte 4 veľké paradajky na kocky a osoľte.
+V zapekacej nádobe vymazanej olejom striedajte vrstvy vaječných lasagní (spolu 250 g), rozdrobeného syra crescenza (či iného čerstvého smotanového syra, spolu 250 g), baklažánu, paradajok, lístkov bazalky a strúhaného pecorina alebo parmezánu do spotrebovania prísad.
+Pokvapkajte olivovým olejom, okoreňte a pečte v rúre predhriatej na 200 °C asi 15 minút prikryté alobalom, odkryte a pečte ďalších 15 minút.
+
+=== cinske_nudle_s_tofu_orisky
+nazov: Čínske rezance s tofu a orieškami
+pod: azijske
+vytazok: Porcie 4 | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/cinske-nudle-s-tofu-orisky | Apetit | Redakcia Apetit | 3.9 | 39
+jazyk: cs
+[suroviny]
+250 g ryžových rezancov – vaječných, čínskych | rezance | ryzove_rezance | 250 | g
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+300 g zelených fazuľových strukov – alebo hráškových strukov (cukrový hrášok), šikmo nakrájaných | zelená fazuľka | fazulka | 300 | g
+1 ks chilli papričky – čerstvej červenej, jemne nakrájanej a bez semienok | chilli paprička | chilli_paprika | 1 | ks
+hrsť lieskových orieškov – opražených, nahrubo nasekaných | lieskové oriešky | lieskove_oriesky | 1 | hrst
+350 g tofu – jemného, nakrájaného na kocky | tofu | tofu | 350 | g
+1 strúčik cesnaku – prelisovaného | cesnak | cesnak | 1 | ks
+1 lyžica sezamového oleja (nemusí byť) | sezamový olej | olej | 1 | lyzica
+3 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 3 | lyzica
+soľ – na dochutenie | soľ | sol | 0 |
+korenie – na dochutenie | čierne korenie | korenie | 0 |
+[postup]
+Do vriacej osolenej vody vsypte rezance a povarte ich podľa návodu na obale (zvyčajne stačia zhruba štyri minúty). Sceďte, pokvapkajte trochou oleja a premiešajte s polovicou koriandrových lístkov.
+Rozpáľte nepriľnavú panvicu s hrubým dnom alebo wok, vlejte zvyšný olej, vsypte struky a za stáleho miešania asi dve minúty smažte. Pridajte chilli papričku a cesnak a ešte zmes dve minúty smažte.
+Do panvice prisypte tofu, oriešky a vlejte sójovú omáčku a sezamový olej. Premiešajte a už len trochu prehrejte. Posypte zvyšným koriandrom, osoľte, prípadne okoreňte a podávajte s rezancami.
+
+=== zapecene_spagety_se_spenatem
+nazov: Zapečené špagety so špenátom
+pod: zapekane
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapecene-spagety-se-spenatem | Apetit | Redakcia Apetit | 4.3 | 38
+jazyk: cs
+[suroviny]
+350 g špagiet (cestovín) | špagety | spagety | 350 | g
+2 ks malých cibúľ, najemno | cibuľa | cibula | 2 | ks
+60 g masla | maslo | maslo | 60 | g
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+4 lístky šalvie | šalvia | salvia | 4 | ks
+300 g čerstvého/rozmrazeného špenátu | špenát | spenat | 300 | g
+250 g balkánskeho syra | balkánsky syr | balkansky_syr | 250 | g
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+5 lyžíc smotany | smotana | smotana | 5 | lyzica
+olej na vymazanie formy | olej | olej | 0 |
+6 ks vajec | vajcia | vajce | 6 | ks
+[postup]
+Špagety uvarte podľa návodu na obale v dostatočnom množstve osolenej vody.
+Na panvici rozohrejte maslo a opečte na ňom cibuľku. Pridajte nasekaný cesnak, šalviu a špenát (čerstvý sparte horúcou vodou, rozmrazený vyžmýkajte). Krátko poduste, prisypte syr; opatrne osoľte a okoreňte a prilejte smotanu. Premiešajte s cestovinami.
+Predhrejte rúru na 180, teplovzdušnú na 160 stupňov.
+Zapekaciu misu vymažte olejom a presypte do nej cestoviny. Navrch rozbite vajíčka, osoľte ich a dajte asi na desať minút zapiecť.
+
+=== testoviny_s_drcenymi_rajcaty_bazalkou
+nazov: Cestoviny s drvenými paradajkami a bazalkou
+pod: paradajkove
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/testoviny-s-drcenymi-rajcaty-bazalkou | Apetit | Redakcia Apetit | 4.4 | 37
+jazyk: cs
+[suroviny]
+400 g špagiet (cestovín) | špagety | spagety | 400 | g
+2 lyžice panenského olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+2 strúčiky cesnaku na plátky | cesnak | cesnak | 2 | ks
+500 g cherry paradajok | cherry paradajky | paradajky | 500 | g
+2 lyžičky strúhanej citrónovej kôry | citrónová kôra | citron_kora | 2 | lyzicka
+90 g lístkov bazalky | bazalka | bazalka | 90 | g
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+strúhaný parmezán, na podávanie | parmezán | parmezan | 0 |
+[postup]
+Vhoďte cestoviny do vriacej osolenej vody a uvarte ich na zahryznutie podľa návodu na obale. Kým sa cestoviny varia, odstráňte z paradajok semená – každú stlačte v prstoch, aby praskla, semienka vytiekli a podrvená paradajka mohla lepšie prijať ostatné chute.
+Na panvici na oleji opekajte na strednom plameni cesnak; stačí minúta až dve. Pridajte paradajky a miešajte 2 – 3 minúty. Premiešajte so scedenými cestovinami, citrónovou kôrou, bazalkou, osoľte a okoreňte. Podávajte s parmezánom.
+
+=== zapekane_testoviny_s_kuretem_brokolici
+nazov: Zapekané cestoviny s kuracím mäsom a brokolicou
+pod: zapekane
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapekane-testoviny-s-kuretem-brokolici | Apetit | Redakcia Apetit | 3.9 | 35
+jazyk: cs
+[suroviny]
+350 g cestovín mušličky, krucánky | cestoviny | cestoviny | 350 | g
+200 g brokolice rozdelenej na malé ružičky | brokolica | brokolica | 200 | g
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+350 g kuracích pŕs bez kostí a kože, na rezančeky | kuracie prsia | kuracie_prsia | 350 | g
+180 g hlivy na väčšie kúsky, možno nahradiť inými hubami | hliva | hliva | 180 | g
+4 lyžice paradajkovej passaty – pyré | paradajková passata | pasirovane | 4 | lyzica
+80 g krémového syra najlepšie s cesnakom a bylinkami | krémový syr | kremovy_syr | 80 | g
+250 ml smotany na šľahanie | smotana na šľahanie | smotana_sladka | 250 | ml
+## Na ozdobu
+1 zväzok jarnej cibuľky jemne nakrájanej | jarná cibuľka | cibulka_jarna | 1 | ks | Na ozdobu
+80 g strúhaného čedaru | syr čedar | eidam | 80 | g | Na ozdobu
+1 strúčik cesnaku nasekaného | cesnak | cesnak | 1 | ks | Na ozdobu
+50 g sekaných mandlí | mandle | mandle | 50 | g | Na ozdobu
+soľ | soľ | sol | 0 |  | Na ozdobu
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na ozdobu
+[postup]
+Predhrejte rúru na 190 °C; teplovzdušnú na 170 °C. Cestoviny vo veľkom hrnci s vriacou vodou povarte šesť minút, potom pridajte brokolicu a varte ďalších päť až šesť minút. Sceďte a vráťte všetko do hrnca.
+V hlbokej panvici rozpáľte olej a kúsky kuracieho mäsa na ňom opečte dohneda. Pridajte huby; po minúte paradajkové pyré, syr a smotanu. Miešajte a varte, kým sa syr neroztopí a nezahustí omáčku. Potom osoľte a okoreňte.
+Omáčkou prelejte cestoviny a ľahko nimi zamiešajte, aby sa ňou pekne pokryli. Cestoviny potom nasypte do nízkeho pekáča s objemom asi 1,5 l a povrch zmesi uhlaďte pomocou plochej varešky.
+Zmiešajte jarnú cibuľku, nastrúhaný syr, cesnak a mandle a posypte nimi cestoviny. Osoľte, okoreňte a zapekajte dozlatista (asi 20 minút).

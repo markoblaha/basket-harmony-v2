@@ -1,0 +1,136 @@
+=== ratatouille
+nazov: Ratatouille
+pod: zeleninove_jedla
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/ratatouille | Apetit | Redakcia Apetit | 4.5 | 283
+jazyk: cs
+[suroviny]
+1 ks baklažánu | baklažán | baklazan | 1 | ks
+2 ks cibule | cibuľa | cibula | 2 | ks
+2 ks paradajok | paradajky | paradajky | 2 | ks
+2 ks červenej papriky | červená paprika | paprika_cervena | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 ks cukety | cuketa | cuketa | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 |
+400 g krájaných konzervovaných paradajok | krájané paradajky | paradajky_kraj | 400 | g
+1 vetvička tymiánu | tymian | tymian | 1 | ks
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+1 vetvička rozmarínu | rozmarín | rozmarin | 1 | ks
+soľ | soľ | sol | 0 |
+bageta alebo iné čerstvé pečivo na podávanie | bageta | bageta | 0 |
+[postup]
+Nakrájajte baklažán, cibule a paradajky na kocky, papriky na prúžky, tri strúčiky cesnaku na jemné plátky. Cukety pozdĺžne rozkrojte a nakrájajte na polcentimetrové kúsky.
+V strednom hrnci (najlepšie liatinovom) rozpáľte olivový olej, na ňom nechajte dozlatista opiecť najprv baklažán, potom aj papriky, paradajky, cibuľu a nakoniec cesnak a cuketu – tá potrebuje povariť len minimálne.
+Zalejte paradajkami z plechovky (vrátane šťavy), osoľte, okoreňte, premiešajte a napoly odkryté 30 minút duste. Na konci by mala byť prebytočná šťava z paradajok odparená, takže sa zelenina vo finále ešte trochu opeká – získa tým výbornú nasladlú chuť.
+Pridajte dve lyžice studeného olivového oleja, zvyšný rozdrvený strúčik cesnaku, lístky tymiánu a nasekaný rozmarín.
+Okamžite stiahnite z ohňa a podávajte horúce s chrumkavou bagetou alebo iným bielym pečivom.
+
+=== pecena_hliva_ustricna_s_kasi_z_brambor_celer
+nazov: Pečená hliva ustricová s kašou zo zemiakov a zeleru
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pecena-hliva-ustricna-s-kasi-z-brambor-celeru | Apetit | Redakcia Apetit | 4.1 | 203
+jazyk: cs
+[suroviny]
+500 g hlivy | hliva ustricová | hliva | 500 | g
+2 ks cesnakových paličiek rozobraných na strúčiky, neošúpaných | cesnak | cesnak | 2 | ks
+1 ks väčšej cibule, na kolieska | cibuľa | cibula | 1 | ks
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+2 lyžice masla | maslo | maslo | 2 | lyzica
+1 hrsť byliniek, ideálny je rozmarín, tymian, majorán alebo šalvia | bylinky | rozmarin | 1 | hrst
+soľ | soľ | sol | 0 |
+hrubo mleté korenie | čierne korenie | korenie | 0 |
+## Na kašu
+400 g zemiakov varného typu B alebo C | zemiaky | zemiaky | 400 | g | Na kašu
+400 g zeleru | zeler | zeler | 400 | g | Na kašu
+200 ml mlieka | mlieko | mlieko | 200 | ml | Na kašu
+1 lyžica masla | maslo | maslo | 1 | lyzica | Na kašu
+soľ | soľ | sol | 0 |  | Na kašu
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na kašu
+zelené lístky, napr. poľníček, na podávanie | poľníček | polnicek | 0 |  | Na kašu
+[postup]
+Predhrejte rúru na 200 °C.
+Hlivu očistite a väčšie hlavičky natrhajte na menšie kusy.
+Huby vsypte do pekáčika, prihoďte neošúpané strúčiky cesnaku, nakrájanú cibuľu, pridajte olej, maslo, rozmarín a šalviu. Osoľte, okoreňte a všetko premiešajte.
+Dajte do rúry a pečte 30 – 45 minút.
+Medzitým uvarte v osolenej vode zemiaky so zelerom domäkka; trvá to asi 20 minút.
+Pridajte maslo, prilejte mlieko, osoľte a okoreňte a roztlačte na kašu.
+Podávajte s pečenou hlivou a ozdobené zelenými lístkami.
+
+=== smazeny_hermelin_s_cesnekem
+nazov: Vyprážaný hermelín s cesnakom
+pod: syr_vajcia
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/smazeny-hermelin-s-cesnekem | Apetit | Redakcia Apetit | 4.5 | 35
+jazyk: cs
+[suroviny]
+2 ks syra s bielou plesňou hermelín | hermelín | camembert | 2 | ks
+2 strúčiky drveného cesnaku | cesnak | cesnak | 2 | ks
+1 ks vajca | vajce | vajce | 1 | ks
+50 ml mlieka | mlieko | mlieko | 50 | ml
+1 lyžica hladkej pšeničnej múky | hladká múka | muka | 1 | lyzica
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+strúhanka | strúhanka | struhanka | 0 |
+olej na vyprážanie | olej | olej | 0 |
+4 ks veľkých zemiakov, na hranolčeky | zemiaky | zemiaky | 4 | ks
+1 štipka sušeného mletého chilli | chilli | chilli | 1 | stipka
+2 lyžice olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+100 g majonézy | majonéza | majoneza | 100 | g
+1 zväzok nasekanej pažítky | pažítka | pazitka | 1 | ks
+[postup]
+Hermelíny vodorovne prerežte napoly. Polovice potrite na reznej strane drveným strúčikom cesnaku a priklopte druhými polovicami.
+V hlbokom tanieri prešľahajte vajce, mlieko a zahustite múkou tak, aby vzniklo riedke cestíčko ako na lievance. Osoľte a okoreňte. Hermelíny pretiahnite cestíčkom a potom ich obaľte v strúhanke. Ešte raz postup zopakujte.
+Zemiaky opláchnite a osušte. Na plechu vyloženom papierom na pečenie ich pokvapkajte olivovým olejom, osoľte a poprášte chilli. Premiešajte a pečte v rúre predhriatej na 200 °C asi 30 minút dozlatista.
+Majonézu premiešajte s pažítkou, osoľte a okoreňte.
+Vo vysokej vrstve rozohriateho oleja vyprážajte hermelíny 3 – 4 minúty z každej strany dozlatista. Podávajte ihneď s pikantnými zemiakovými hranolčekmi a pažítkovou majonézou.
+TIP: Klasický trojobal – múka, vajce, strúhanka – na syre dobre nedrží. Je preto lepšie obaľovať hermelín v cestíčku z vajca a múky a potom až v strúhanke. A pokojne niekoľkokrát – pri vyprážaní potom nevytečie.
+
+=== michana_vejce
+nazov: Miešané vajcia
+pod: syr_vajcia
+vytazok: Porcie 1 | porcie: 1 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/michana-vejce | Apetit | Redakcia Apetit | 4.4 | 108
+jazyk: cs
+[suroviny]
+3 veľké vajcia | vajcia | vajce | 3 | ks
+1 lyžica čerstvého masla | maslo | maslo | 1 | lyzica
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+pažítka na posypanie | pažítka | pazitka | 0 |
+[postup]
+Vajcia rozbite do misky, mierne ich okoreňte a osoľte, soľ sa teraz dobre rozpustí. Premiešajte ich, ale len ľahko, aby sa úplne nespojil bielok a žĺtok.
+Na nepriľnavú panvicu dajte lyžicu masla a len mierne ju rozohrejte. Nerezovú panvicu naopak veľmi rozpáľte a potom vložte maslo. Vlejte vajcia do panvice a ihneď ich začnite sťahovať širokou rovnou plochou obracačky od krajov do stredu. Nepriľnavú panvicu asi po pol minúte stiahnite z ohňa a ďalej miešajte do želanej konzistencie. Nerezovú stiahnite hneď, vajcia sa zrazia zvyškovým teplom.
+Nakoniec vmiešajte maslo podľa chuti. Vajcia vďaka nemu zostanú jemné a krásne krémové. Preložte na teplý tanier, posypte nasekanou pažítkou a podávajte s čerstvým pečivom.
+TIP: Tipy pre dokonalý výsledok: Vajcia premiešajte, ale len ľahko, aby sa úplne nespojil bielok a žĺtok, ideálna je mäsová dvojzubá vidlička. Trochu okoreňte a osoľte, soľ sa teraz dobre rozpustí.
+TIP: Na nepriľnavú (teflónovú) panvicu dajte kúsok masla a len mierne ju rozohrejte. Nerezovú panvicu naopak veľmi rozpáľte a potom vložte maslo.
+TIP: Vaječnú zmes ihneď po vliatí na panvicu miešajte. Široká a rovná plocha obracačky a miešanie od krajov k stredu umožní rovnomerné premiešanie tuhnúcich vajec. Panvicu asi po pol minúte stiahnite z ohňa a ďalej miešajte. Nerezovú stiahnite hneď, vajcia sa zrazia zvyškovým teplom.
+TIP: Nakoniec vmiešajte maslo – zjemní chuť a vajcia zostanú krásne krémové. Čím viac masla, tým jemnejšie vajcia.
+TIP: Ak miešate naraz väčšie množstvo vajec, použite veľkú panvicu. Pri vyššej vrstve vajec kvapnite do zmesi smotanu.
+
+=== cervenocockove_karbanatky
+nazov: Karbonátky z červenej šošovice
+pod: strukoviny
+vytazok: Pre 6 – 8 osôb | porcie: 6 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/cervenocockove-karbanatky | Apetit | Redakcia Apetit | 4.1 | 77
+jazyk: cs
+[suroviny]
+330 g červenej šošovice 10 – 12 minút varenej vo vode domäkka a scedenej | červená šošovica | sosovica | 330 | g
+2 ks stopkového zeleru najemno | stopkový zeler | zeler_stopkovy | 2 | ks
+1 ks mrkvy nahrubo nastrúhanej | mrkva | mrkva | 1 | ks
+1 strúčik prelisovaného cesnaku | cesnak | cesnak | 1 | ks
+50 g strúhanky | strúhanka | struhanka | 50 | g
+1 hrsť jemne nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 lyžička kari korenia (podľa chuti) | kari korenie | kari_korenie | 1 | lyzicka
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+1/4 lyžičky strúhanej citrónovej kôry | citrónová kôra | citron_kora | 0.25 | lyzicka
+olivový olej na opečenie | olivový olej | olivovy_olej | 0 |
+[postup]
+Zeler, mrkvu a cesnak prudko opečte na panvici na troche oleja za stáleho miešania. Polovicu šošovice rozmeľte na kašu (v kuchynskom robote, cez sitko). Potom všetku šošovicu zmiešajte s opečenou zeleninou, kari, petržlenovou vňaťou, citrónovou kôrou, osoľte a okoreňte. Postupne prisypávajte strúhanku, aby ste po spracovaní získali rovnomernú hmotu.
+Z hmoty vytvarujte osem karbonátkov a obaľte ich v strúhanke. Opečte ich na miernom plameni na panvici na troche olivového oleja, asi 5 minút z každej strany. Hneď podávajte.
