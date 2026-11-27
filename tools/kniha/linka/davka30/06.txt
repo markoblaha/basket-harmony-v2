@@ -1,0 +1,151 @@
+=== srbske_rizoto
+nazov: Srbské rizoto
+pod: ryzove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/srbske-rizoto | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+30 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 30 | ml
+50 g cibule | cibuľa | cibula | 50 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+400 g mletého mäsa mix | mleté mäso | mlete | 400 | g
+150 g červenej papriky | červená paprika | paprika_cervena | 150 | g
+100 g cherry paradajok | cherry paradajky | paradajky | 100 | g
+0,5 pálivej papričky | pálivá paprička | chilli_paprika | 0.5 | ks
+1 lyžička mletej pálivej papriky | mletá pálivá paprika | paprika_stiplava | 1 | lyzicka
+1 lyžica údenej papriky | údená paprika | paprika_udena | 1 | lyzica
+2 lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+0,5 lyžičky sušeného oregana | oregano | oregano | 0.5 | lyzicka
+0,5 lyžičky sušeného tymiánu | tymian | tymian | 0.5 | lyzicka
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g
+500 ml hovädzieho vývaru | hovädzí vývar | vyvar | 500 | ml
+200 g dlhozrnnej ryže | ryža | ryza | 200 | g
+na podávanie plnotučný syr eidam v bloku | eidam | eidam | 0 |
+[postup]
+Do rozohriateho hrnca nalejeme olej, pridáme cibuľu nakrájanú na menšie kúsky a cesnak najemno a necháme speniť.
+Pridáme mleté mäso a dobre orestujeme. Postupne pridávame červenú papriku nakrájanú na kocky, cherry paradajky na polovice a pálivú papričku nadrobno, prisypeme mletú a údenú papriku (pozor, paprika nesmie zhorknúť), pridáme paradajkový pretlak, oregano a tymian a osolíme.
+TIP: Jedlo môžete okoreniť aj tradičným balkánskym korením čubrica.
+Na konci restovania pridáme hrášok, podlejeme hovädzím vývarom a necháme zovrieť.
+Do základu prisypeme ryžu a na miernom plameni pomaly dusíme pod pokrievkou domäkka.
+Po vyvarení vývaru vypneme plameň a necháme asi 20 minút odpočívať.
+Podávame s nastrúhaným syrom.
+
+=== tekvicove_rizoto
+nazov: Tekvicové rizoto
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/dynove-rizoto | Kuchyně Lidlu | Riccardo Lucque | 4 | 2
+jazyk: cs
+[suroviny]
+0,5 maslovej tekvice | maslová tekvica | tekvica | 0.5 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+čerstvý rozmarín | rozmarín | rozmarin | 0 |
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+100 g masla | maslo | maslo | 100 | g
+3 salsiccie | salsiccia | klobasa | 3 | ks
+320 g ryže arborio | ryža arborio | ryza | 320 | g
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+100 g strúhaného parmezánu | parmezán | parmezan | 100 | g
+1 lyžica jablkového octu | jablkový ocot | ocot | 1 | lyzica
+[postup]
+Tekvicu rozkrojíme na polovice, odstránime semienka, dovnútra vložíme strúčiky cesnaku a vetvičku rozmarínu, osolíme a pokvapkáme olivovým olejom. Obe polovice opäť spojíme, zabalíme do alobalu, vložíme do zapekacej misy a pečieme v rúre predhriatej na 160 °C asi 35 – 40 minút, kým dužina nie je mäkká.
+Po vychladnutí odstránime cesnak a rozmarín a vydlabeme dužinu lyžicou. Prepasírujeme ju cez jemné sito, aby sme získali hladké pyré.
+Do hrnca vložíme polovicu masla, prilejeme trochu oleja, pridáme ošúpané a na kúsky nakrájané salsiccie a opečieme.
+Vsypeme ryžu a krátko orestujeme.
+TIP: Ryžu so salsicciou môžete podliať bielym vínom.
+Ryžu začneme variť postupným pridávaním horúcej vody. Vždy prilejeme trochu vody a necháme vyvariť. Tento postup opakujeme trikrát alebo štyrikrát. Ryžu varíme al dente.
+TIP: Ryžu môžete podlievať aj zeleninovým vývarom.
+Asi 6 minút pred dokončením pridáme tekvicové pyré a vetvičku rozmarínu, trochu osolíme a okoreníme.
+Tesne pred dokončením vmiešame parmezán a zvyšok masla.
+Odstránime vetvičku rozmarínu a ochutíme jablkovým octom. Podávame ozdobené vetvičkou rozmarínu.
+
+=== rizoto_s_gorgonzolou_hruskami_a_orechmi
+nazov: Rizoto s gorgonzolou, hruškami a orechmi
+pod: rizota
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=40 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/rizoto-s-gorgonzolou-hruskami-a-orechy | Kuchyně Lidlu | Marcel Ihnačák | 5 | 3
+jazyk: cs
+[suroviny]
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+2 stonky stopkového zeleru | stopkový zeler | zeler_stopkovy | 2 | ks
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+120 g ryže Arborio | ryža arborio | ryza | 120 | g
+200 ml suchého bieleho vína | biele víno | vino_biele | 200 | ml
+1 l zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+soľ | soľ | sol | 0 |
+čierne mleté korenie | čierne korenie | korenie | 0 |
+100 g syra gorgonzola | gorgonzola | syr_plesnivy | 100 | g
+2 lyžice masla | maslo | maslo | 2 | lyzica
+1 citrón (šťava) | citrón | citron | 1 | ks
+1 hrsť orechov mix | orechy | orechy | 1 | hrst
+1 hruška | hruška | hrusky | 1 | ks
+50 g parmezánu | parmezán | parmezan | 50 | g
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+[postup]
+Na rozpálenej panvici s olivovým olejom orestujeme nadrobno nakrájaný stopkový zeler a biele časti lahôdkovej cibuľky. Pridáme ryžu a podlejeme bielym vínom. Po odparení alkoholu postupne prilievame teplý zeleninový vývar. Osolíme, okoreníme a varíme 15 – 20 minút do zmäknutia ryže.
+Pridáme gorgonzolu a opäť povaríme. Pred koncom pridáme 2 lyžice masla, šťavu z ½ citróna a zelerovú a petržlenovú vňať nasekanú nadrobno a stiahneme z ohňa.
+Na panvici orestujeme orechy nasucho a potom nasekáme nahrubo.
+Hrušku ošúpeme, nakrájame na malé kocky a pokvapkáme šťavou z ½ citróna.
+Rizoto s gorgonzolou podávame s hruškou a orechmi. Posypeme strúhaným parmezánom, dozdobíme zelerovou vňaťou a pokvapkáme olivovým olejom.
+
+=== spenatove_rizoto_s_bylinkami_a_hraskom
+nazov: Špenátové rizoto s bylinkami a hráškom
+pod: rizota
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/spenatove-rizoto-s-bylinkami-a-hraskem | Kuchyně Lidlu | Marcel Ihnačák |  |
+jazyk: cs
+[suroviny]
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 cibuľa | cibuľa | cibula | 1 | ks
+1 bobkový list | bobkový list | bobkovy_list | 1 | ks
+500 g ryže Arborio | ryža arborio | ryza | 500 | g
+soľ | soľ | sol | 0 |
+čierne mleté korenie | čierne korenie | korenie | 0 |
+100 ml bieleho suchého vína | biele víno | vino_biele | 100 | ml
+1000 ml zeleninového vývaru | zeleninový vývar | vyvar | 1000 | ml
+1 hrsť čerstvého tymiánu | tymian | tymian | 1 | hrst
+1 hrsť listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 hrsť čerstvej pažítky | pažítka | pazitka | 1 | hrst
+250 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 250 | g
+250 g listového špenátu | špenát | spenat | 250 | g
+50 g masla | maslo | maslo | 50 | g
+50 g syra grana padano / parmezánu + na posypanie | parmezán | parmezan | 50 | g
+čerstvá bazalka | bazalka | bazalka | 0 |
+[postup]
+Do rozohriateho hrnca s olivovým olejom vložíme nadrobno nakrájanú cibuľu, bobkový list a restujeme dosklovita.
+Pridáme ryžu, osolíme, okoreníme a restujeme ďalej. Podlejeme vínom, premiešame a varíme, kým sa z vína neodparí alkohol.
+Potom postupne prilievame horúci zeleninový vývar a varíme asi 15 minút, kým ryža nezmäkne.
+Pridáme nadrobno nasekaný tymian a premiešame. V miske zmiešame listovú petržlenovú vňať a pažítku.
+Pred dokončením pridáme hrášok, osolíme, okoreníme, pridáme špenát, podľa potreby ešte vývar, odstránime bobkový list, pridáme pripravené bylinky, maslo, nastrúhaný syr, stiahneme z ohňa a všetko spolu premiešame.
+Pred podávaním posypeme rizoto nastrúhaným parmezánom a dozdobíme lístkami čerstvej bazalky.
+
+=== fazulova_ryza
+nazov: Fazuľová ryža
+pod: ryzove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/fazolova-ryze | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+50 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 50 | ml
+100 g cibule | cibuľa | cibula | 100 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+200 g ryže basmati | ryža basmati | ryza | 200 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+mletá rímska rasca | rímska rasca | rimska_rasca | 0 |
+300 ml kuracieho vývaru | kurací vývar | vyvar | 300 | ml
+300 g čiernej fazule | čierna fazuľa | fazula | 300 | g
+čerstvý koriander | koriander | koriander | 0 |
+[postup]
+Do rozohriateho hrnca s olivovým olejom pridáme cibuľu nakrájanú na menšie kúsky a cesnak nadrobno a necháme speniť.
+K orestovanému základu pridáme ryžu, zarestujeme, osolíme, okoreníme a ochutíme rímskou rascou. Zarestovanú ryžu podlejeme kuracím vývarom a pod pokrievkou necháme miernym plameňom vyvariť. Keď sa tekutina vyvarí, vypneme plameň a necháme na teplom mieste asi 20 minút odpočívať.
+Čiernu fazuľu zľahka roztlačíme vidličkou a prisypeme k ryži. Pridáme nasekaný koriander a dobre premiešame.
+Podávame ako prílohu ku grilovanému mäsu alebo len tak s volským okom.
+TIP: Ak máte radi pikantné jedlá, pridajte chilli.

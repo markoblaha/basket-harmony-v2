@@ -1,0 +1,115 @@
+=== noky_s_brokolicou_hruskou_a_syrovou_omackou
+nazov: Noky s brokolicou, hruškou a omáčkou zo syra s modrou plesňou
+pod: zemiakove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/noky-s-brokolici-hruskou-a-omackou-ze-syra-s-modrou-plisni | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+bio extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+200 g brokolice | brokolica | brokolica | 200 | g
+100 ml zeleninového vývaru | zeleninový vývar | vyvar | 100 | ml
+100 ml čerstvej smotany (33 %) | smotana na šľahanie | smotana_sladka | 100 | ml
+100 g syra s modrou plesňou | plesňový syr | syr_plesnivy | 100 | g
+150 g zemiakových nokov | zemiakové noky | gnocchi | 150 | g
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+1 tvrdšia hruška | hruška | hrusky | 1 | ks
+1 hrsť listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 hrsť vlašských orechov | vlašské orechy | orechy | 1 | hrst
+[postup]
+Brokolicu rozoberieme na ružičky a na olivovom oleji na panvici krátko opečieme. Pridáme zeleninový vývar, stíšime plameň, zalejeme smotanou a zasypeme strúhaným syrom. Okoreníme, opatrne osolíme a necháme prevariť.
+Medzitým si v osolenej vode uvaríme noky. Asi 2 minúty po vyplávaní ich preložíme priamo do vriacej omáčky, dochutíme soľou a korením a krátko prevaríme, aby omáčka zhustla. Ku koncu pridáme na kocky nakrájanú tvrdšiu hrušku a natrhanú listovú petržlenovú vňať.
+Pri servírovaní priamo na tanieri posypeme nalámanými vlašskými orechmi a ozdobíme lístkami petržlenovej vňate.
+
+=== hubovy_quiche
+nazov: Hubový quiche
+pod: slane_kolace
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=2 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/houbovy-quiche | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+## Krehké cesto
+500 g hladkej múky | hladká múka | muka | 500 | g | Krehké cesto
+250 g masla | maslo | maslo | 250 | g | Krehké cesto
+2 vajcia „M“ | vajcia | vajce | 2 | ks | Krehké cesto
+50 ml vody | voda | voda | 50 | ml | Krehké cesto
+7 g soli | soľ | sol | 7 | g | Krehké cesto
+750 g suchých strukovín (šošovica, hrach a pod.) | suché strukoviny | hrach_suchy | 750 | g | Krehké cesto
+rastlinný olej | olej | olej | 0 |  | Krehké cesto
+## Plnka
+200 g lesných húb | lesné huby | huby_lesne | 200 | g | Plnka
+1 lyžica cibule | cibuľa | cibula | 1 | lyzica | Plnka
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Plnka
+soľ v keramickom mlynčeku | soľ | sol | 0 |  | Plnka
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |  | Plnka
+čerstvý tymian | tymian | tymian | 0 |  | Plnka
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Plnka
+čerstvá pažítka | pažítka | pazitka | 0 |  | Plnka
+## Zálievka
+5 vajec „M“ | vajcia | vajce | 5 | ks | Zálievka
+150 ml smotany na šľahanie 33 % tuku | smotana na šľahanie | smotana_sladka | 150 | ml | Zálievka
+150 ml plnotučného mlieka | mlieko | mlieko | 150 | ml | Zálievka
+[postup]
+### Krehké cesto
+[Krehké cesto] Zmiešame múku, maslo, dve vajcia, vodu, soľ a pripravíme hladké, kompaktné cesto, ktoré necháme odležať v chladničke aspoň 2 hodiny.
+[Krehké cesto] Odležané cesto vyvaľkáme na doske posypanej múkou a vložíme do formy na pečenie potretej olejom. Prebytočné cesto odrežeme tak, aby presahovalo okraj formy asi o 0,5 cm. Popicháme vidličkou, aby pri pečení lepšie unikala para. Na cesto vo forme dáme alobal a nasypeme naň strukoviny, cesto si tak pri pečení zachová tvar.
+[Krehké cesto] Pečieme v rúre predhriatej na 180 °C asi 25 minút, necháme vychladnúť a odstránime alobal s hrachom.
+### Plnka
+[Plnka] Na rozohriatu panvicu s trochou oleja pridáme cibuľu a cesnak nakrájané nadrobno a necháme speniť. Pridáme lesné huby, osolíme, okoreníme a orestujeme.
+[Plnka] Pripravenú plnku rovnomerne rozotrieme na predpečený korpus a posypeme nasekanými bylinkami – tymiánom, listovou petržlenovou vňaťou a pažítkou.
+TIP: Do plnky môžete pridať aj prosciutto alebo slaninu.
+### Zálievka
+[Zálievka] Do misy vložíme vajcia, smotanu a mlieko, osolíme, okoreníme a rozmixujeme mixérom.
+[Zálievka] Zálievkou prelejeme huby v korpuse a pečieme v rúre predhriatej na 180 °C 35 – 40 minút dozlatista a do stuhnutia.
+
+=== rychly_slany_kolac_z_listkoveho_cesta
+nazov: Rýchly slaný koláč z lístkového cesta
+pod: slane_kolace
+vytazok: 8 porcií | porcie: 8 | scale: free
+stranka: cas=45 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/rychly-slany-kolac-z-listoveho-testa | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+1 lístkové cesto s papierom na pečenie | lístkové cesto | listkove_cesto | 1 | ks
+250 g syra brie | brie | brie | 250 | g
+40 g masla | maslo | maslo | 40 | g
+100 g červenej cibule | červená cibuľa | cervena_cibula | 100 | g
+100 g póru | pór | por | 100 | g
+150 g slaniny | slanina | slanina | 150 | g
+1 vajce „S“ | vajce | vajce | 1 | ks
+[postup]
+Na panvici s trochou masla orestujeme na kocky nakrájanú slaninu. Hotovú dáme bokom a na tej istej panvici postupne orestujeme pásiky cibule s trochou masla a následne aj kolieska póru so zvyšným maslom.
+Cesto aj s papierom na pečenie rozložíme na plech a do stredu položíme plátky syra.
+Naň navrstvíme orestovanú cibuľu, pór a slaninu. Okraje cesta potrieme rozšľahaným vajcom a dvakrát preložíme smerom dovnútra. Založené okraje potrieme znova vajcom a celý koláč pečieme v rúre rozohriatej na 200 °C 20 – 25 minút.
+Pred porciovaním koláč necháme zľahka vychladnúť.
+TIP: Koláč je výborný aj studený. Poslúži tak ako perfektná desiata do školy či obed do krabičky do práce.
+
+=== slany_kolac_s_morcacim_masom_a_bryndzou
+nazov: Slaný koláč s morčacím mäsom a bryndzou
+pod: slane_kolace
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/slany-kolac-s-krutim-masem-a-bryndzou | Kuchyně Lidlu | Marcel Ihnačák | 5 | 4
+jazyk: cs
+[suroviny]
+300 g morčacích prsných rezňov | morčacie prsia | morcacie_prsia | 300 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+olivový olej | olivový olej | olivovy_olej | 0 |
+250 g bryndze | bryndza | bryndza | 250 | g
+4 vajcia „M“ | vajcia | vajce | 4 | ks
+1 hrsť čerstvej pažítky | pažítka | pazitka | 1 | hrst
+10 g masla | maslo | maslo | 10 | g
+15 g hladkej múky | hladká múka | muka | 15 | g
+1 lístkové cesto | lístkové cesto | listkove_cesto | 1 | ks
+100 g cherry paradajok | cherry paradajky | paradajky | 100 | g
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+100 g poľníčka | poľníček | polnicek | 100 | g
+0,5 citróna (šťava) | citrón | citron | 0.5 | ks
+[postup]
+Na menšie kusy nakrájané morčacie prsia ochutíme soľou, korením a zostra restujeme na rozpálenej panvici s olejom. Kým sa mäso restuje, zmiešame v miske polovicu bryndze, vajcia, soľ a korenie. Do zmesi pridáme aj nasekanú pažítku a znova premiešame.
+Formu na koláč vymastíme maslom a vysypeme hladkou múkou. Nadbytočnú múku odstránime a formu vystelieme lístkovým cestom. Dôkladne pritlačíme a okraje orežeme. Odrezané cesto položíme po okrajoch tak, aby celú formu zakrylo. Na cesto nalejeme zmes, pridáme kúsky orestovaného mäsa a zvyšnú bryndzu. Pečieme v rúre vyhriatej na 200 °C asi 20 minút.
+Hotový koláč necháme mierne vychladnúť a kým chladne, pripravíme rýchly šalát z nakrájaných paradajok, lahôdkovej cibuľky a poľníčka. Ochutíme soľou, korením, prilejeme olej, šťavu z citróna a všetko zľahka premiešame.
+Porciu slaného koláča pokvapkáme olejom a podávame so zeleninovým šalátom.

@@ -1,0 +1,108 @@
+=== spekove_knedle
+nazov: Špekové knedle
+pod: knedle
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/spekove-knedliky | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+260 g bieleho pečiva (žemlí) | žemle | zemla | 260 | g
+soľ | soľ | sol | 0 |
+1 hrsť listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+100 g anglickej slaniny | anglická slanina | slanina | 100 | g
+2 menšie cibule | cibuľa | cibula | 2 | ks
+100 ml čerstvého mlieka (1,5 % tuku) | mlieko | mlieko | 100 | ml
+100 g hrubej múky | hrubá múka | muka_hruba | 100 | g
+[postup]
+Žemle nakrájajte na kocky, osoľte, pridajte nasekanú listovú petržlenovú vňať a vajcia. Na panvici orestujte slaninu nakrájanú na kocky, po chvíli pridajte cibuľu nakrájanú najemno a prilejte mlieko. Nechajte krátko prebublať, pridajte k žemli a zamiešajte. Prisypte múku, dobre prepracujte a nechajte asi 10 minút odstáť. Potom vytvárajte namočenými rukami okrúhle knedle, ktoré vložte do vriacej osolenej vody. Varte podľa veľkosti 10 – 15 minút.
+TIP: 1 dávka špekových knedlí = 10 knedlí = 4 porcie.
+
+=== zemiakove_knedle_s_tvarohom
+nazov: Zemiakové knedle s tvarohom
+pod: knedle
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/bramborove-knedliky-s-tvarohem | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+500 g zemiakov | zemiaky | zemiaky | 500 | g
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+250 g tvrdého tvarohu | tvaroh | tvaroh | 250 | g
+2 žemle | žemle | zemla | 2 | ks
+200 g hrubej múky | hrubá múka | muka_hruba | 200 | g
+[postup]
+Zemiaky uvaríme v šupke. Najskôr ich dôkladne umyjeme, vložíme do hrnca, zalejeme vodou, aby boli ponorené, osolíme a varíme približne 15 – 30 minút, kým nie sú mäkké na prepichnutie vidličkou. Potom ich scedíme.
+Uvarené vychladnuté zemiaky ošúpeme a nastrúhame najemno. Pridáme 2 vajcia, osolíme a zamiešame.
+Pridáme najemno nastrúhaný tvrdý tvaroh, na kocky nakrájanú a opečenú žemľu a hrubú múku, zľahka zamiešame, preložíme na pracovnú plochu a vypracujeme kompaktné cesto.
+Cesto rozdelíme na menšie rovnako veľké kúsky, z ktorých následne vypracujeme guľky. Varíme v osolenej vode 10 – 15 minút.
+TIP: Dbajte na to, aby boli guľky rovnako veľké, aby sa pri varení niektoré nerozvarili.
+Podávame k omáčke alebo bravčovej pečienke.
+
+=== syrove_specle
+nazov: Syrové špecle
+pod: halusky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/syrove-specle | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+100 g masla | maslo | maslo | 100 | g
+2 cibule | cibuľa | cibula | 2 | ks
+600 g hrubej múky | hrubá múka | muka_hruba | 600 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+6 vajec „M“ | vajcia | vajce | 6 | ks
+200 ml plnotučného mlieka | mlieko | mlieko | 200 | ml
+500 ml kuracieho vývaru | kurací vývar | vyvar | 500 | ml
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+200 g horského syra | horský syr | ementaler | 200 | g
+na ozdobu čerstvá pažítka | pažítka | pazitka | 0 |
+na ozdobu viedenská cibuľka | pražená cibuľka | cibula | 0 |
+[postup]
+Na rozohriatu panvicu vložíme maslo a cibuľu nakrájanú na rezančeky a orestujeme dozlatista.
+V mise pripravíme cesto zmiešaním hrubej múky, soli, vajec a mlieka a necháme aspoň 5 minút odpočinúť.
+Cesto pretlačíme cez sitko do osolenej vody a varíme asi 3 minúty.
+Vývar privedieme do varu, pridáme uvarené špecle, okoreníme a zľahka osolíme.
+Pridáme nastrúhaný syr, necháme rozpustiť a krátko prevariť.
+Špecle podávame v hlbšom tanieri s restovanou cibuľou, prelejeme trochou masla, posypeme nakrájanou pažítkou a ozdobíme viedenskou cibuľkou.
+
+=== specle_so_schwarzwaldskou_sunkou
+nazov: Špecle so schwarzwaldskou šunkou
+pod: halusky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/specle-se-schwarzwaldskou-sunkou | Kuchyně Lidlu | Marcel Ihnačák | 5 | 12
+jazyk: cs
+[suroviny]
+100 g schwarzwaldskej šunky | schwarzwaldská šunka | sunka_serrano | 100 | g
+500 g chladených špecli | špecle | specle | 500 | g
+morská soľ v mlynčeku | soľ | sol | 0 |
+olivový olej | olivový olej | olivovy_olej | 0 |
+1 lyžica masla | maslo | maslo | 1 | lyzica
+4 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 4 | ks
+1 lyžička rasce | rasca | rasca | 1 | lyzicka
+300 g kyslej kapusty | kyslá kapusta | kapusta | 300 | g
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+100 ml suchého bieleho vína | biele víno | vino_biele | 100 | ml
+[postup]
+Špecle povaríme 1 až 2 minúty v osolenej vriacej vode. Na rozpálenú panvicu dáme trochu olivového oleja a maslo. Keď sa maslo rozpustí, pridáme na rezančeky nakrájanú schwarzwaldskú šunku a krátko opečieme. Pridáme bielu časť lahôdkovej cibuľky nakrájanú na tenké kolieska, ochutíme lyžičkou rasce a opečieme dozlatista. Pridáme scedenú kyslú kapustu, osolíme, okoreníme a ďalej restujeme. Podlejeme suchým bielym vínom a ešte krátko podusíme. Do zmesi pridáme horúce scedené špecle a všetko dôkladne premiešame.
+### Servírovanie
+Pred podávaním posypeme nasekanou vňaťou lahôdkovej cibuľky.
+
+=== domace_noky
+nazov: Domáce noky
+pod: halusky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/domaci-noky | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+1 ks vajce „M“ | vajce | vajce | 1 | ks
+300 g zemiakov | zemiaky | zemiaky | 300 | g
+100 g hrubej múky | hrubá múka | muka_hruba | 100 | g
+[postup]
+Ošúpané a umyté zemiaky uvaríme v slanej vode domäkka, scedíme a prepasírujeme.
+Podľa potreby osolíme, pridáme vajce a žĺtok a zamiešame. Prisypeme hrubú múku a dôkladne spracujeme na pomúčenej doske.
+Vzniknuté cesto vytvarujeme do podlhovastej šišky, rozkrájame na malé kúsky, z ktorých vytvarujeme noky a varíme v osolenej vriacej vode 3 – 4 minúty.
+TIP: Cesto môžete obohatiť napríklad o špenát, tekvicu alebo červenú repu. K nokom môžete pripraviť akúkoľvek omáčku, skvele chutia aj iba s maslom a bylinkami, napr. šalviou.

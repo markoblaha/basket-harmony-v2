@@ -1,0 +1,154 @@
+=== avokadova_natierka_s_hraskom
+nazov: Avokádová nátierka s hráškom
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/avokadova-pomazanka-s-hraskem | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+200 g zeleného hrášku | hrášok | hrasok | 200 | g
+400 g avokáda (asi 2 kusy) | avokádo | avokado | 400 | g
+30 g syra | čerstvý syr | kremovy_syr | 30 | g
+30 g šalotky | šalotka | salotka | 30 | g
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+čerstvá pažítka | pažítka | pazitka | 0 |
+2 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+1 citrón (šťava) | citrón | citron | 1 | ks
+100 g syra feta | feta | feta | 100 | g
+50 g kešu orieškov | kešu | kesu | 50 | g
+na podávanie žerucha | žerucha | rukola | 0 |
+na podávanie slnečnicový chlieb | chlieb | chlieb | 0 |
+[postup]
+Hrášok nasypeme do misy a roztlačíme vidličkou alebo pučidlom na zemiaky.
+Avokádo ošúpeme, odstránime kôstku, pridáme k hrášku a tiež roztlačíme. Môže zostať hrubšia konzistencia.
+Pridáme syr, nadrobno nakrájanú šalotku, nasekané bylinky – listovú petržlenovú vňať a pažítku, pokvapkáme olivovým olejom, osolíme, okoreníme, ochutíme citrónovou šťavou a zamiešame.
+Podávame s kockami syra feta, nasekanými kešu orieškami, ozdobíme žeruchou. Doplníme opečeným chlebom.
+
+=== zelerova_natierka
+nazov: Zelerová nátierka
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/celerova-pomazanka | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+500 g zeleru | zeler | zeler | 500 | g
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+1 lyžica nakrájanej pažítky | pažítka | pazitka | 1 | lyzica
+100 g eidamu 45 % | eidam | eidam | 100 | g
+2 kyslé uhorky Cornichons | kyslé uhorky | uhorky_kysle | 2 | ks
+1 lyžica majonézy | majonéza | majoneza | 1 | lyzica
+100 g syra | čerstvý syr | kremovy_syr | 100 | g
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+na podávanie remeselný peceň | chlieb | chlieb | 0 |
+[postup]
+Zeler očistíme, nakrájame na plátky alebo väčšie kusy a uvaríme dopolomäkka (15 – 30 minút podľa veľkosti). Po vychladnutí nastrúhame na jemnom strúhadle.
+Vajcia uvaríme natvrdo. Vložíme ich do hrnca so studenou vodou, privedieme do varu a varíme asi 10 minút. Uvarené vajcia necháme vychladnúť, ošúpeme a nastrúhame tiež na jemnom strúhadle.
+V mise zmiešame nastrúhaný zeler s nastrúhanými vajcami, nakrájanou pažítkou, nastrúhaným syrom eidam, nastrúhanou uhorkou, majonézou a syrom. Okoreníme, osolíme, premiešame a ideálne necháme v chladničke vychladiť.
+Podávame s čerstvým chlebom.
+
+=== tvarohova_natierka_s_pecenou_paprikou
+nazov: Tvarohová nátierka s pečenou paprikou
+pod: slane_ranajky
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/tvarohova-pomazanka-s-pecenou-paprikou | Kuchyně Lidlu | Romana Böhmová |  |
+jazyk: cs
+[suroviny]
+250 g polotučného tvarohu | tvaroh | tvaroh | 250 | g
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+100 g syra feta | feta | feta | 100 | g
+1 lyžica extra panenského olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+čerstvá pažítka | pažítka | pazitka | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+na podávanie rustikálny chlieb z kamennej pece | chlieb | chlieb | 0 |
+na ozdobu listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+[postup]
+Papriku položíme na plech vystlaný papierom na pečenie a pečieme v rúre predhriatej na 200 °C 15 – 20 minút, kým šupka nesčernie.
+Horúcu papriku preložíme do misy, zakryjeme fóliou a necháme 5 minút odpočinúť, potom ošúpeme šupku.
+Do misy vložíme tvaroh, pridáme ošúpanú papriku nakrájanú na menšie kúsky, nastrúhaný strúčik cesnaku, nadrobený syr feta, olivový olej a nasekanú pažítku, okoreníme, zľahka osolíme a dobre premiešame.
+Nátierku podávame natretú na chlebe a ozdobíme vetvičkou listovej petržlenovej vňate.
+TIP: Namiesto chleba môžete nátierku servírovať s pita chlebom alebo chrumkavými plátkami.
+
+=== mrkvova_natierka
+nazov: Mrkvová nátierka
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/mrkvova-pomazanka | Kuchyně Lidlu | Roman Paulus | 5 | 1
+jazyk: cs
+[suroviny]
+2 lyžice masla | maslo | maslo | 2 | lyzica
+200 g mrkvy | mrkva | mrkva | 200 | g
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+mletá rímska rasca | rímska rasca | rimska_rasca | 0 |
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+čerstvá pažítka | pažítka | pazitka | 0 |
+100 g syra | čerstvý syr | kremovy_syr | 100 | g
+40 g syra s modrou plesňou | plesňový syr | syr_plesnivy | 40 | g
+200 g tučného tvarohu | tvaroh | tvaroh | 200 | g
+na servírovanie proteínový chlebík | chlieb | chlieb | 0 |
+na servírovanie tekvicové semienka | tekvicové semienka | tekvicove_semienka | 0 |
+na servírovanie výhonky žeruchy | žerucha | rukola | 0 |
+[postup]
+Maslo necháme rozpustiť na panvici, pridáme nastrúhanú mrkvu, podusíme a necháme vychladnúť.
+Vychladnutú mrkvu osolíme, okoreníme, pridáme rímsku rascu, nasekané bylinky, syr, nastrúhaný syr s modrou plesňou a tvaroh a dobre premiešame.
+Nátierku podávame s proteínovým chlebíkom, orestovanými tekvicovými semienkami a výhonkami žeruchy.
+
+=== cesnakova_natierka_so_syrom
+nazov: Cesnaková nátierka so syrom
+pod: slane_ranajky
+vytazok: 14 porcií | porcie: 14 | scale: free
+stranka: cas=10 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/cesnekova-pomazanka-se-syrem | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+300 g čerstvého syra | čerstvý syr | kremovy_syr | 300 | g
+4 strúčiky cesnaku – väčšie | cesnak | cesnak | 4 | ks
+200 g syra s modrou plesňou (niva) | plesňový syr | syr_plesnivy | 200 | g
+100 g majonézy | majonéza | majoneza | 100 | g
+2 lyžice čerstvej pažítky | pažítka | pazitka | 2 | lyzica
+50 g šunky | šunka | sunka | 50 | g
+korenie | čierne korenie | korenie | 0 |
+soľ | soľ | sol | 0 |
+[postup]
+Cesnak nastrúhame najemno a syr s modrou plesňou nahrubo. V mise zmiešame čerstvý syr, cesnak, syr s modrou plesňou, majonézu, nasekanú pažítku a najemno nakrájanú šunku.
+TIP: Ak vám čerstvý cesnak nerobí dobre, môžete použiť konfitovaný.
+Dobre premiešame, okoreníme, osolíme a necháme v chladničke odležať.
+TIP: V prípade potreby môžete nátierku zriediť trochou vody alebo citrónovej šťavy.
+Podávame s pečivom alebo natierame na jednohubky.
+
+=== vajickova_natierka_s_cottage_syrom
+nazov: Vajíčková nátierka s cottage syrom
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/vajickova-pomazanka-s-cottage-syrem | Kuchyně Lidlu | Roman Paulus | 5 | 1
+jazyk: cs
+[suroviny]
+3 vajcia „M“ | vajcia | vajce | 3 | ks
+100 g syra | čerstvý syr | kremovy_syr | 100 | g
+200 g cottage syra | cottage syr | kremovy_syr | 200 | g
+20 g pažítky | pažítka | pazitka | 20 | g
+50 g papriky troch farieb | paprika | paprika | 50 | g
+soľ | soľ | sol | 0 |
+mleté čierne korenie | čierne korenie | korenie | 0 |
+chilli | chilli | chilli | 0 |
+1 lyžica plnotučnej horčice | horčica | horcica | 1 | lyzica
+1 lyžička kari | kari | kari | 1 | lyzicka
+horský chlieb | chlieb | chlieb | 0 |
+na ozdobu žerucha | žerucha | rukola | 0 |
+[postup]
+Vajcia uvaríme natvrdo. Vložíme ich do hrnca so studenou vodou, privedieme do varu a varíme asi 10 minút.
+Uvarené vajcia necháme vychladnúť, ošúpeme a nastrúhame na strúhadle nahrubo.
+Zmiešame so syrom, cottage syrom, nasekanou pažítkou a paprikou nakrájanou na drobné kúsky, osolíme a okoreníme.
+Nakoniec pridáme horčicu a kari a dôkladne premiešame.
+TIP: Plnotučnú horčicu môžete nahradiť dijonskou.
+Podávame s chlebom ozdobené žeruchou.
+TIP: Na ozdobu sa hodí aj medvedí cesnak.

@@ -44,6 +44,7 @@ def parse(path):
                 elif k == "pod": r["sub"] = v
                 elif k == "jazyk": r["lang"] = v
                 elif k == "fotky": r["photos"] = [int(x) for x in v.split(",")]   # ručný výber kandidátov (poradie = titulná prvá)
+                elif k == "fotka_overena": r["seen"] = True   # hladké jedlo (knedľa) má nízku „ostrosť“, fotka prezretá ručne a je ostrá
                 elif k == "male_fotky": r["small"] = True   # majiteľ 24. 11.: pri kvalitnom recepte stačí aj menšia (ostrá) fotka
                 elif k == "vytazok":
                     y, p, sc = [x.strip() for x in v.split("|")]
@@ -141,8 +142,11 @@ def dhash(path, n=8):
     px = list(g.getdata())
     return sum(1 << i for i in range(n * n) if px[(i // n) * (n + 1) + i % n] > px[(i // n) * (n + 1) + i % n + 1])
 
-def photos(rid, fotodir, outdir, choice=None, small=False):
+def photos(rid, fotodir, outdir, choice=None, small=False, seen=False):
     cands = json.load(open(f"{fotodir}/{rid}/kandidati.json"))
+    if seen:  # titulná fotka prezretá ručne: veľkosť sa kontroluje, ostrosť nie
+        for c in cands:
+            c["ok"] = c["ok"] or (c["title"] and max(c["w"], c["h"]) >= 880)
     if small:  # menšia fotka (aspoň 550 px), stále ostrá a nie banner
         for c in cands:
             c["ok"] = c["ok"] or (max(c["w"], c["h"]) >= 550 and c["sharp"] >= 60 and max(c["w"], c["h"]) / min(c["w"], c["h"]) <= 2.2)
@@ -218,7 +222,7 @@ def main(work, out, txt="pilot"):
         for r in parse(f):
             snap = json.load(open(f"{work}/snimky/{r['id']}.json"))
             err, warn = check(r, snap)
-            ph = photos(r["id"], f"{work}/fotky", f"{ROOT}/public/kniha/v2", r.get("photos"), r.get("small", False)) if not err else []
+            ph = photos(r["id"], f"{work}/fotky", f"{ROOT}/public/kniha/v2", r.get("photos"), r.get("small", False), r.get("seen", False)) if not err else []
             if not ph: err.append("žiadna fotka nespĺňa kontrolu (min. 880 px a 0,5 Mpx, ostrá)")
             print(f"{'OK ' if not err else 'CHYBA'} {r['id']:26s} suroviny {len(r['ings']):2d}, kroky {len(r['steps']):2d}, fotky {len(ph)}")
             for e in err: print("   ✗", e)

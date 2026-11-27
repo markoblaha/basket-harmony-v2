@@ -94,6 +94,19 @@ def page_parts(d):
         steps = out
         steps = [l for l in steps if not re.match(r"^(POSTUP|Postup|POTREBUJEME|Potrebujeme|Čas \w+:)", l)]
         return ing, steps, meta, "sk"
+    if "kuchynelidlu" in u:
+        # Kuchyně Lidlu CZ: „Počet porcí“ / „Doba přípravy“ / „Obtížnost“ s hodnotou na ďalšom riadku.
+        for k, l in enumerate(L[:-1]):
+            if l == "Počet porcí": meta["portions"] = (re.search(r"\d+", L[k + 1]) or [None])[0]
+            if l == "Doba přípravy": meta["time"] = L[k + 1]
+            if l == "Obtížnost": meta["difficulty"] = {"Začátečník": 1, "Pokročilý": 2, "Expert": 3, "Mistr": 3}.get(L[k + 1])
+        a = next((k for k, l in enumerate(L) if l.startswith("Zadejte počet porcí")), None)
+        b = next((k for k, l in enumerate(L) if l.startswith("Přidat recept do nákupního")), None)
+        ing = [l for l in L[a + 1:b] if not re.match(r"^Recept na ", l)] if a is not None and b else []
+        c = next((k for k, l in enumerate(L) if l == "Vytisknout recept"), None)
+        e = next((k for k, l in enumerate(L) if l.startswith("Chutnalo?")), None)
+        steps = [l for l in L[c + 1:e] if not re.fullmatch(r"\d{2}", l)] if c is not None and e else []
+        return ing, steps, meta, "cs"
     if "oetker" in u:
         sk = "oetker.sk" in u
         h = next((k for k, l in enumerate(L) if re.match(r"^\d+ HODNOTEN", l) or "HODNOTEN" in l), None)

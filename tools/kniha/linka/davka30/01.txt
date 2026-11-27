@@ -1,0 +1,188 @@
+=== pirohy_s_lososom_a_bazalkovym_maslom
+nazov: Pirohy s lososom a bazalkovým maslom
+pod: pirohy
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=25 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/pirohy-s-lososem-a-bazalkovym-maslem | Kuchyně Lidlu | Kuchyně Lidlu | 5 | 15
+jazyk: cs
+[suroviny]
+500 g lososa (čerstvého alebo mrazeného) | losos | losos | 500 | g
+3 lyžice čerstvého tymiánu | tymian | tymian | 3 | lyzica
+5 ks jarných cibuliek | jarná cibuľka | cibulka_jarna | 5 | ks
+200 ml čerstvej smotany na šľahanie (33 % tuku) | smotana na šľahanie | smotana_sladka | 200 | ml
+soľ | soľ | sol | 0 |
+čierne korenie | čierne korenie | korenie | 0 |
+maslo do plnky | maslo | maslo | 0 |
+500 g polohrubej múky | polohrubá múka | muka_polohruba | 500 | g
+0,5 pohárika vlažnej vody | voda | voda | 0.5 | ks
+4 lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+0,5 kocky masla | maslo | maslo | 0.5 | pack
+1 lyžica nadrobno nakrájanej bazalky | bazalka | bazalka | 1 | lyzica
+2 lyžice orechov (mandle, kešu, vlašské,..) | orechy | orechy | 2 | lyzica
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+[postup]
+Cibuľku nakrájame a orestujeme na masle dozlatista. Lososa rozdelíme na drobné časti a pridáme k cibuľke, krátko restujeme a prilejeme smotanu. Osolíme, okoreníme, ochutíme tymiánom a dusíme na miernom ohni asi 10 minút.
+Múku preosejeme do misy a v strede vytvarujeme jamku, pridáme štipku soli a olivový olej. Postupne prilievame vodu a cesto spracúvame, až sa vytvorí celistvá hmota. Potom dáme cesto na dosku posypanú múkou. Vypracujeme hladké a elastické cesto a vyvaľkáme na tenké pláty. Pomocou pohára alebo formičiek vykrojíme okrúhle placky. Doprostred každej placky dáme lyžičku lososovej plnky, preložíme na polovicu a končekmi prstov okraje cesta zlepíme. Pirohy varíme po dávkach vo veľkom množstve osolenej vody.
+Nasekané orechy opražíme nasucho na panvici. V hrnčeku rozpustíme maslo, pridáme nasekanú bazalku, pretlačený cesnak a opražené orechy, dôkladne premiešame a necháme niekoľko minút odpočinúť, až sa vôňa bazalky rozvinie.
+### Servírovanie
+Hotové pirohy polejeme bazalkovou omáčkou.
+
+=== ravioli_s_ricottou_a_spenatom
+nazov: Ravioli s ricottou a špenátom
+pod: pirohy
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/ravioli-s-ricottou-a-spenatem | Kuchyně Lidlu | Riccardo Lucque | 5 | 5
+jazyk: cs
+[suroviny]
+## Čerstvé cesto
+400 g hladkej múky + na pomúčenie | hladká múka | muka | 400 | g | Čerstvé cesto
+6 vajec „M“ | vajcia | vajce | 6 | ks | Čerstvé cesto
+## Plnka
+250 g ricotty | ricotta | ricotta | 250 | g | Plnka
+250 g čerstvého baby špenátu | baby špenát | spenat | 250 | g | Plnka
+soľ | soľ | sol | 0 |  | Plnka
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |  | Plnka
+muškátový oriešok | muškátový oriešok | muskat | 0 |  | Plnka
+0,5 citróna (kôra) | citrónová kôra | citron_kora | 0.5 | ks | Plnka
+150 g parmezánu + na servírovanie | parmezán | parmezan | 150 | g | Plnka
+## Omáčka
+100 g masla | maslo | maslo | 100 | g | Omáčka
+20 lístkov čerstvej šalvie | šalvia | salvia | 20 | ks | Omáčka
+[postup]
+### Čerstvé cesto
+[Čerstvé cesto] Múku nasypeme na dosku, v strede urobíme jamku, vlejeme vajcia a vypracujeme hladké cesto.
+TIP: Cesto môžete zamiesiť aj v kuchynskom robote.
+### Plnka
+[Plnka] Špenát zblanšírujeme, dobre vyžmýkame a nasekáme.
+TIP: Môžete použiť aj mrazený špenát.
+[Plnka] Do misy vložíme ricottu, nasekaný špenát, muškátový oriešok, nastrúhanú citrónovú kôru, osolíme, okoreníme, pridáme strúhaný parmezán a premiešame. Zmes vložíme do cukrárskeho vrecka.
+### Ravioli
+Cesto pomúčime a vyvaľkáme natenko.
+TIP: Uľahčite si prácu a použite strojček na cestoviny.
+Na polovicu cesta nanesieme malé kôpky plnky, medzery bez plnky potrieme rozšľahaným vajcom, priklopíme druhou polovicou vyvaľkaného cesta a dobre utesníme. Vnútri nesmie zostať vzduch. Pomocou rádielka nakrájame ravioli.
+Ravioli varíme v dostatočnom množstve osolenej vriacej vody al dente asi 1,5 minúty.
+### Omáčka
+[Omáčka] Medzitým pripravíme omáčku. Na panvici necháme rozpustiť maslo, pridáme lístky šalvie a necháme zľahka skaramelizovať. Môžeme pridať trochu vody z varenia cestovín.
+Uvarené ravioli vkladáme z hrnca priamo do panvice a premiešame s maslovou omáčkou.
+Servírujeme do hlbšieho taniera, na dno dáme trochu strúhaného parmezánu, potom ravioli a prelejeme omáčkou so šalviou.
+
+=== tasticky_plnene_mletym_masom
+nazov: Taštičky plnené mletým mäsom
+pod: pirohy
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/tasticky-plnene-mletym-masem | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+## Taštičky plnené mletým mäsom
+400 g bravčového mletého mäsa | bravčové mleté mäso | mlete | 400 | g | Taštičky plnené mletým mäsom
+100 g uvarených roztlačených zemiakov | zemiaky | zemiaky | 100 | g | Taštičky plnené mletým mäsom
+morská soľ v mlynčeku | soľ | sol | 0 |  | Taštičky plnené mletým mäsom
+300 g hrubej múky (+ na pomúčenie) | hrubá múka | muka_hruba | 300 | g | Taštičky plnené mletým mäsom
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Taštičky plnené mletým mäsom
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks | Taštičky plnené mletým mäsom
+1 väčšia cibuľa | cibuľa | cibula | 1 | ks | Taštičky plnené mletým mäsom
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |  | Taštičky plnené mletým mäsom
+## Varená koreňová zelenina s červenou repou
+150 ml bravčového vývaru | vývar | vyvar | 150 | ml | Varená koreňová zelenina s červenou repou
+100 g koreňovej zeleniny (40 g zeleru, 30 g mrkvy, 30 g petržlenu) | koreňová zelenina | korenova_zelenina | 100 | g | Varená koreňová zelenina s červenou repou
+200 g varenej červenej repy | červená repa | cvikla | 200 | g | Varená koreňová zelenina s červenou repou
+červený vínny ocot | vínny ocot | ocot | 0 |  | Varená koreňová zelenina s červenou repou
+## Kyslá smotana s chrenom a pažítkou
+100 g kyslej smotany (obsah tuku 18 %) | kyslá smotana | kysla_smotana | 100 | g | Kyslá smotana s chrenom a pažítkou
+1 lyžica chrenu | chren | chren | 1 | lyzica | Kyslá smotana s chrenom a pažítkou
+2 lyžice čerstvej pažítky | pažítka | pazitka | 2 | lyzica | Kyslá smotana s chrenom a pažítkou
+[postup]
+### Taštičky plnené mletým mäsom
+[Taštičky plnené mletým mäsom] Umyté a ošúpané zemiaky uvaríme vo vriacej osolenej vode domäkka, scedíme a prepasírujeme do misky. Pridáme múku a toľko horúcej vody, aby vzniklo vláčne cesto, ktoré zabalíme do potravinovej fólie a vložíme do chladničky na 2 – 3 hodiny.
+[Taštičky plnené mletým mäsom] Medzitým pripravíme mäsovú plnku. V miske zmiešame mleté mäso s nahrubo nasekanou petržlenovou vňaťou, pretlačenými strúčikmi cesnaku a nadrobno nakrájanou cibuľou, okoreníme a osolíme.
+[Taštičky plnené mletým mäsom] Odležané cesto rozdelíme na 2 časti (aby sa s ním lepšie pracovalo). Preložíme na pracovnú dosku, pomúčime a vyvaľkáme na hrúbku 2 – 3 mm. Z vyvaľkaného cesta vykrajujeme pomocou formičky kolieska. Každé naplníme 1 lyžičkou mäsovej plnky. Preložíme a okraje dôkladne uzavrieme najskôr prstami a potom vidličkou. Mäsové taštičky varíme v osolenej vriacej vode asi 3 – 4 minúty, scedíme a trochu okoreníme.
+### Varená koreňová zelenina s červenou repou
+[Varená koreňová zelenina s červenou repou] Do hrnca nalejeme vývar, pridáme koreňovú zeleninu nakrájanú na približne rovnako veľké kúsky a varíme asi 5 minút domäkka. K uvarenej zelenine pridáme na kocky nakrájanú varenú červenú repu a ochutíme červeným vínnym octom.
+### Kyslá smotana s chrenom a pažítkou
+[Kyslá smotana s chrenom a pažítkou] V miske zmiešame kyslú smotanu s chrenom a nasekanou pažítkou. Pred podávaním necháme chvíľu odležať.
+### Servírovanie
+Do hlbokého taniera naservírujeme varenú koreňovú zeleninu s červenou repou. Na ňu dáme plnené taštičky a dozdobíme ochutenou kyslou smotanou a lístkami čerstvej petržlenovej vňate.
+
+=== zemlove_knedle
+nazov: Žemľové knedle
+fotka_overena: áno
+pod: knedle
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/houskove-knedliky | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+300 ml čerstvého mlieka (3,5 % tuku) | mlieko | mlieko | 300 | ml
+10 g čerstvého droždia | droždie | drozdie | 10 | g
+kryštálový cukor | kryštálový cukor | cukor | 0 |
+200 g bieleho pečiva (najlepšie z predchádzajúceho dňa) | biele pečivo | zemla | 200 | g
+soľ | soľ | sol | 0 |
+1 vajce „M“ | vajce | vajce | 1 | ks
+500 g hrubej múky | hrubá múka | muka_hruba | 500 | g
+[postup]
+Mlieko zľahka zohrejte, rozpustite v ňom droždie a pridajte cukor. Pečivo nakrájané na menšie kocky dajte do misy, osoľte, prilejte mlieko s droždím a zamiešajte. Pridajte vajce a múku, vypracujte cesto, ktoré prikryte utierkou a nechajte na teplom mieste vykysnúť.
+Z vykysnutého cesta vyvaľkajte šišky, ktoré nechajte ešte chvíľu kysnúť. Potom ich vkladajte do vriacej osolenej vody. Varte podľa veľkosti knedlí 15 – 20 minút, počas varenia ich raz otočte. Po vybratí z vody ich popichajte vidličkou a niťou nakrájajte na plátky.
+
+=== chlpate_knedle
+nazov: Chlpaté knedle
+pod: knedle
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/chlupate-knedliky | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+200 g varených zemiakov | varené zemiaky | zemiaky | 200 | g
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+soľ | soľ | sol | 0 |
+100 g surových zemiakov | surové zemiaky | zemiaky | 100 | g
+100 g hrubej múky | hrubá múka | muka_hruba | 100 | g
+[postup]
+Zemiaky ošúpeme, umyjeme, nakrájame na kocky a uvaríme vo vriacej osolenej vode domäkka, asi 10 – 15 minút.
+Uvarené zemiaky prepasírujeme, pridáme vajcia, osolíme, pridáme najemno nastrúhané a vyžmýkané surové zemiaky a premiešame.
+Postupne pridávame múku a vypracúvame cesto.
+Z cesta vytvarujeme pomocou lyžice knedle, ktoré varíme vo vriacej osolenej vode 5 – 6 minút. Počas varenia knedle otáčame, aby sa dobre prevarili.
+Uvarené knedle scedíme.
+Chlpaté knedle skvele chutia samostatne pokvapkané masťou a posypané pažítkou alebo orestovanou cibuľkou. Hodia sa aj ako príloha ku gulášu alebo pečenému mäsu.
+
+=== karlovarske_knedle
+nazov: Karlovarské knedle
+pod: knedle
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/karlovarske-knedliky | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+400 g staršieho bieleho pečiva (žemlí) | žemle | zemla | 400 | g
+250 ml čerstvého mlieka (3,5 % tuku) | mlieko | mlieko | 250 | ml
+150 g masla | maslo | maslo | 150 | g
+4 vajcia „M“ | vajcia | vajce | 4 | ks
+muškátový oriešok | muškátový oriešok | muskat | 0 |
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+soľ | soľ | sol | 0 |
+[postup]
+Pečivo nakrájané na kocky osoľte, pridajte nasekanú listovú petržlenovú vňať, muškátový oriešok, prelejte vlažným mliekom a rozpusteným maslom a premiešajte. Pridajte žĺtky a sneh z bielkov a zľahka zamiešajte. Takto pripravené cesto vložte na 5 minút do chladničky.
+Cesto naneste na potravinovú fóliu, zabaľte, po stranách utiahnite a ešte zabaľte do alobalu. Vložte do vriacej vody a varte podľa veľkosti asi 20 minút. V polovici varenia knedle otočte, aby sa prevarili. Podávajte nakrájané na plátky.
+
+=== hrnckove_knedle
+nazov: Hrnčekové knedle
+pod: knedle
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/hrneckove-knedliky | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+4 žemle (biele pečivo) | žemle | zemla | 4 | ks
+50 g masla | maslo | maslo | 50 | g
+50 g delikatesnej šunky | šunka | sunka | 50 | g
+1 hrsť čerstvej listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+soľ | soľ | sol | 0 |
+2 hrnčeky hrubej múky + na vysypanie hrnčekov | hrubá múka | muka_hruba | 2 | hrncek
+2 hrnčeky čerstvého mlieka (3,5 % tuku) | mlieko | mlieko | 2 | hrncek
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+50 g šampiňónov | šampiňóny | sampinony | 50 | g
+0,5 lyžice bravčovej masti | bravčová masť | mast | 0.5 | lyzica
+[postup]
+Žemle nakrájame na menšie kocky, opražíme na masle a preložíme do misy. K žemli pridáme šunku nakrájanú na kocky, nasekanú listovú petržlenovú vňať a osolíme. Z múky, mlieka a žĺtkov pripravíme hladké cesto. Šampiňóny nakrájané na kocky krátko orestujeme na panvici s rozohriatou masťou, pridáme k žemli a prelejeme pripraveným cestom. Z bielkov vyšľaháme sneh a pridáme do cesta.
+Hrnčeky vymastíme masťou, vysypeme hrubou múkou a naplníme pripraveným cestom asi 2 cm pod okraj. Potom ich vložíme do hrnca s vriacou vodou a varíme pod pokrievkou asi 25 minút. Knedle vyklopíme z hrnčeka a nakrájame na plátky.

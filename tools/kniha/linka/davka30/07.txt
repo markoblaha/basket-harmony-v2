@@ -1,0 +1,118 @@
+=== rizoto_z_cervenej_repy_s_gorgonzolou
+nazov: Rizoto z červenej repy s gorgonzolou
+pod: rizota
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/rizoto-z-cervene-repy-s-gorgonzolou | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 menšia cibuľa | cibuľa | cibula | 1 | ks
+200 g ryže Arborio | ryža arborio | ryza | 200 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+50 ml suchého bieleho vína | biele víno | vino_biele | 50 | ml
+100 g varenej červenej repy | červená repa | cvikla | 100 | g
+600 ml hydinového alebo zeleninového vývaru | vývar | vyvar | 600 | ml
+30 g masla | maslo | maslo | 30 | g
+2 hrušky | hrušky | hrusky | 2 | ks
+1 lyžička kryštálového cukru | kryštálový cukor | cukor | 1 | lyzicka
+100 g gorgonzoly | gorgonzola | syr_plesnivy | 100 | g
+rukola | rukola | rukola | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+[postup]
+### Príprava
+Na rozohriatej panvici s olivovým olejom orestujeme najemno nakrájanú cibuľu, pridáme ryžu, krátko orestujeme, osolíme, podlejeme vínom, pridáme varenú červenú repu nakrájanú na malé kocky. Keď sa víno vyvarí, po častiach podlievame vývarom, ryža by mala byť po celý čas varenia zľahka zaliata. Za občasného miešania varíme asi 20 minút al dente. Rizoto zjemníme maslom a vmiešame 50 g gorgonzoly.
+Na rozohriatej panvici necháme rozpustiť lyžicu masla, opečieme hrušky nakrájané na väčšie kusy, posypeme cukrom, necháme skaramelizovať, stíšime plameň a necháme dôjsť.
+### Servírovanie
+Rizoto podávame v hlbšom tanieri so skaramelizovanou hruškou, ozdobíme kúskami gorgonzoly a lístkami rukoly a okoreníme.
+TIP: Môžeme posypať orechmi.
+
+=== jednoduche_zapecene_cestoviny_s_lososom
+nazov: Jednoduché zapečené cestoviny s lososom
+pod: zapekane
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/jednoduche-zapecene-testoviny-s-lososem | Kuchyně Lidlu | Roman Paulus | 4 | 3
+jazyk: cs
+[suroviny]
+200 g cestovín penne | cestoviny penne | cestoviny | 200 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+3 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+1 pálivá paprička | pálivá paprička | chilli_paprika | 1 | ks
+250 g paradajok | paradajky | paradajky | 250 | g
+korenie 4 druhov v keramickom mlynčeku | korenie | korenie | 0 |
+100 ml bieleho suchého vína | biele víno | vino_biele | 100 | ml
+250 g bio krájaných paradajok | krájané paradajky | paradajky_kraj | 250 | g
+100 g čiernych olív | olivy | olivy | 100 | g
+1 lyžica nasekaného čerstvého tymiánu | tymian | tymian | 1 | lyzica
+200 g smotany na šľahanie (33 % tuku) | smotana na šľahanie | smotana_sladka | 200 | g
+200 g filetu z lososa | losos | losos | 200 | g
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+10 g čerstvej listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 10 | g
+25 g strúhanky | strúhanka | struhanka | 25 | g
+100 g strúhanej mozzarelly | mozzarella | mozzarella | 100 | g
+[postup]
+Cestoviny uvaríme v osolenej vode podľa návodu al dente.
+V rozpálenom hrnci s olivovým olejom orestujeme na plátky nakrájaný cesnak, nadrobno nasekanú pálivú papričku a nakrájané čerstvé paradajky. Osolíme, okoreníme, krátko zarestujeme, podlejeme bielym vínom a približne 5 minút varíme.
+Pridáme krájané paradajky, polovice odkôstkovaných olív, nasekaný tymian, zjemníme smotanou a do základu vložíme na kúsky nakrájaného surového lososa, uvarené cestoviny, nasekanú bazalku a petržlenovú vňať.
+Dobre premiešame a preložíme do zapekacej misy. Pre chrumkavú kôrku zasypeme strúhankou a strúhaným syrom a pečieme v rúre rozohriatej na 200 °C asi 25 minút dochrumkava.
+
+=== lasagne_so_spenatom_a_paradajkami
+nazov: Lasagne so špenátom a paradajkami
+pod: zapekane
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=1 h 30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/lasagne-se-spenatem-a-rajcaty | Kuchyně Lidlu | Kuchyně Lidlu | 5 | 3
+jazyk: cs
+[suroviny]
+2 lyžice rastlinného oleja | olej | olej | 2 | lyzica
+1 ks zelená paprika | zelená paprika | paprika | 1 | ks
+1 ks cibuľa | cibuľa | cibula | 1 | ks
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+400 g srvátkového syra na taliansky spôsob | syr na taliansky spôsob | ricotta | 400 | g
+60 g syra Grana Padano | grana padano | parmezan | 60 | g
+100 g mozzarelly | mozzarella | mozzarella | 100 | g
+soľ | soľ | sol | 0 |
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+2 plechovky lúpaných krájaných paradajok | krájané paradajky | paradajky_kraj | 2 | ks
+15 plátov cestovín lasagne | lasagne | lasagne | 15 | ks
+300 g čerstvého špenátu | špenát | spenat | 300 | g
+[postup]
+Na panvici rozpálime olej, pridáme nadrobno nakrájanú, umytú zelenú papriku bez jadierok, nakrájanú cibuľu a orestujeme dozlatista. Nakoniec pridáme očistený cesnak nakrájaný na tenké plátky, zamiešame a ešte chvíľu restujeme. Panvicu odložíme zo sporáka a zeleninu necháme vychladnúť.
+V miske rozšľaháme vidličkou vajíčka, pridáme syr na taliansky spôsob, nadrobno nasekaný cesnak, polovicu nastrúhaného syra Grana Padano a nahrubo nastrúhanú polovicu syra mozzarella. Osolíme, okoreníme a premiešame s restovanou zeleninou.
+Paradajky spolu s polovicou šťavy dáme do misky, osolíme a okoreníme. Druhú polovicu šťavy vlejeme na dno žiaruvzdornej nádoby (nádoba by mala byť taká veľká, aby sa do nej zmestili tri pláty cestovín lasagne) a rovnomerne rozotrieme.
+Vo veľkom hrnci privedieme vodu do varu a osolíme. Pláty cestovín vkladáme po častiach do vriacej vody (tri kusy naraz), varíme, kým cestoviny trochu nezmäknú (cestoviny by sa nemali úplne dovariť).
+Tri pláty cestovín vložíme do šťavy z paradajok v nádobe, pokryjeme 1/4 plnky zo srvátkového syra, 1/4 špenátu a 1/4 paradajok so šťavou. Tento postup zopakujeme ešte trikrát. Poslednú časť plnky prikryjeme zvyšnými plátmi uvarených cestovín a posypeme zvyškom nastrúhaného syra Grana Padano a mozzarelly.
+Nádobu prikryjeme alobalom a vložíme na 30 minút do rúry predhriatej na 180 °C, potom zložíme alobal a pečieme ešte 15 až 20 minút, kým sa syr navrchu nezapečie.
+
+=== cestovinovy_salat
+nazov: Cestovinový šalát
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/testovinovy-salat | Kuchyně Lidlu | Riccardo Lucque | 5 | 1
+jazyk: cs
+[suroviny]
+300 g cestovín (napr. rigatoni) | cestoviny | cestoviny | 300 | g
+2 stonky stopkového zeleru | stopkový zeler | zeler_stopkovy | 2 | ks
+1 zväzok čerstvej bazalky | bazalka | bazalka | 1 | ks
+0,5 žltej papriky | žltá paprika | paprika | 0.5 | ks
+4 paradajky | paradajky | paradajky | 4 | ks
+20 g kapár | kapary | kapary | 20 | g
+40 g čiernych olív | olivy | olivy | 40 | g
+100 g strúhaného parmezánu | parmezán | parmezan | 100 | g
+100 g hobliniek parmezánu | parmezán | parmezan | 100 | g
+1 hrsť čerstvého špenátu | špenát | spenat | 1 | hrst
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+aceto balsamico | balzamikový ocot | balsamico | 0 |
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+270 g mozzarelly | mozzarella | mozzarella | 270 | g
+[postup]
+Cestoviny uvaríme vo vriacej osolenej vode al dente a necháme vychladnúť.
+Vychladnuté cestoviny zmiešame so stopkovým zelerom nakrájaným na plátky, nakrájanou bazalkou, žltou paprikou na pásiky, paradajkami na kocky, nakrájanými kaparami a čiernymi olivami. Prisypeme strúhaný parmezán aj väčšie hoblinky. Pridáme nakrájaný čerstvý špenát, prilejeme olivový olej a balsamico, osolíme, okoreníme a zamiešame.
+Pridáme polovicu mozzarelly nakrájanej na kocky.
+Pred podávaním pokvapkáme olivovým olejom, posypeme hoblinkami parmezánu a pridáme zvyšnú mozzarellu nakrájanú na väčšie kocky.
+

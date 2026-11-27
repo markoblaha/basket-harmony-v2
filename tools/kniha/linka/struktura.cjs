@@ -57,6 +57,20 @@ const fs = require("fs");
             if (/^Tip:/.test(t)) { tips.push(t.replace(/^Tip:\s*/, "")); continue; }
             steps.push({ head, text: t }); head = "";
           }
+        } else if (host.includes("kuchynelidlu")) {
+          // Kuchyně Lidlu CZ: nadpis bloku surovín (h2) je často len „Recept na …“ – skupina len ak nezačína „Recept“.
+          const box = document.querySelector("ul[data-shopping-list-items]")?.parentElement;
+          for (const e of box ? box.querySelectorAll("h2, h3, ul[data-shopping-list-items] > li") : []) {
+            if (e.tagName === "LI") item(T(e).replace(/\s+/g, " ")); else if (!/^Recept/i.test(T(e))) add(T(e));
+          }
+          let head = "", tools = false;
+          for (const e of document.querySelectorAll(".detail-block__texts > *")) {
+            if (e.classList.contains("alert")) { const t = T(e); if (t) tips.push(t.replace(/^(Tip|TIP):?\s*/, "")); continue; }
+            const st = e.querySelector(".cooking-step-text");
+            if (st) { const t = T(st); if (/^(Tip|TIP)\b/.test(t)) tips.push(t.replace(/^(Tip|TIP):?\s*/, "")); else steps.push({ head, text: t }); head = ""; }
+            else if (/^H\d$/.test(e.tagName) && T(e)) { head = T(e); tools = /^Potřebujeme/i.test(head); if (tools || /^Postup$/i.test(head)) head = ""; }
+            else if (e.tagName === "P" && T(e) && !tools) { const t = T(e); if (/^(Tip|TIP)\b/.test(t)) tips.push(t.replace(/^(Tip|TIP):?\s*/, "")); else steps.push({ head, text: t }); head = ""; }
+          }
         } else if (host.includes("oetker")) {
           for (const w of document.querySelectorAll(".ingredientWrapper")) {
             for (const line of T(w).split("\n")) {

@@ -1,0 +1,318 @@
+=== ovsena_kasa_s_horucou_cokoladou
+nazov: Ovsená kaša s horkou čokoládou
+pod: kase
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/ovesna-kase-s-horkou-cokoladou | Kuchyně Lidlu | Romana Böhmová |  |
+jazyk: cs
+[suroviny]
+50 g ovsených vločiek | ovsené vločky | ovsene_vlocky | 50 | g
+250 ml lieskovoorieškového nápoja | lieskovoorieškový nápoj | mandlovy_napoj | 250 | ml
+1 štipka soli | soľ | sol | 1 | stipka
+10 g horkej čokolády (85 % kakaa) | horká čokoláda | cokolada_horka | 10 | g
+1 štipka mletej škorice | škorica | skorica | 1 | stipka
+0,5 banánu | banán | banan | 0.5 | ks
+1 lyžička kakaa | kakao | kakao | 1 | lyzicka
+na ozdobu ovocie (maliny, jahody, čučoriedky, banán) | ovocie | ovocie | 0 |
+na osladenie javorový sirup | javorový sirup | javorovy_sirup | 0 |
+na ozdobu lieskové oriešky | lieskové oriešky | orechy | 0 |
+[postup]
+Do hrnca nasypeme ovsené vločky a orestujeme nasucho, až začnú zľahka voňať.
+Prilejeme lieskovoorieškový nápoj a za stáleho miešania varíme do zhustnutia.
+TIP: Lieskovoorieškový nápoj môžete nahradiť mandľovým alebo sójovým.
+Keď začne kaša hustnúť, pridáme štipku soli, nasekanú horkú čokoládu a škoricu a premiešame.
+Stiahneme z ohňa a vmiešame roztlačený banán a kakao.
+Hotovú kašu podávame s čerstvým ovocím. Podľa chuti môžeme pokvapkať javorovým sirupom na dosladenie.
+TIP: Nutričný terapeut Miloslav Šindelář odporúča: Ak sa vo svojom jedálničku snažíte striktne redukovať cukor, zameňte javorový sirup za čakankový a použite klasické mlieko.
+Posypeme lieskovými orieškami a ozdobíme vetvičkou mäty.
+TIP: Na ozdobu sa hodí aj orieškové maslo.
+
+=== cierna_ryzova_kasa_s_ovocim_a_kokosovym_mliekom
+nazov: Čierna ryžová kaša s ovocím a kokosovým mliekom
+pod: kase
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/cerna-ryzova-kase-s-ovocem-a-kokosovym-mlekem | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+500 ml vody | voda | voda | 500 | ml
+140 g čiernej lepkavej ryže | čierna ryža | ryza | 140 | g
+55 g palmového cukru | palmový cukor | cukor | 55 | g
+1 štipka soli | soľ | sol | 1 | stipka
+300 g hustého kokosového mlieka | kokosové mlieko | kokosove_mlieko | 300 | g
+300 g čerstvého ovocia (mango, papája, ananás) | ovocie | ovocie | 300 | g
+1 vetvička thajskej bazalky | bazalka | bazalka | 1 | ks
+[postup]
+Ryžu cez noc namočíme do ľubovoľného množstva studenej vody (aby bola ryža ponorená) a na druhý deň ju dvakrát prepláchneme a scedíme.
+TIP: Ak nemáte čiernu lepkavú ryžu, môžete ju nahradiť aj bielou variantou.
+Následne prepláchnutú ryžu preložíme do hrnca, zalejeme studenou vodou (množstvo podľa receptu) a varíme miernym varom za občasného miešania domäkka. Ku koncu primiešame palmový cukor a štipku soli.
+TIP: Ryžu môžeme servírovať čerstvú a teplú, ale aj vychladnutú pri izbovej teplote.
+Hotovú ryžu servírujeme teplú do misky a pridáme k nej husté kokosové mlieko, na kocky nakrájané tropické ovocie (ananás, mango a papáju) a niekoľko lístkov thajskej bazalky.
+TIP: Ako husté kokosové mlieko môžete kúpiť buď priamo kokosovú smotanu, alebo kúpiť klasické kokosové mlieko v plechovke a použiť iba vrchnú hustú smotanu.
+
+=== pecene_domace_musli
+nazov: Pečené domáce müsli
+pod: kase
+vytazok: 12 porcií | porcie: 12 | scale: free
+stranka: cas=2 h 15 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/pecene-domaci-musli | Kuchyně Lidlu | Markéta Krajčovičová | 5 | 6
+jazyk: cs
+[suroviny]
+400 g ovsených vločiek | ovsené vločky | ovsene_vlocky | 400 | g
+200 g masla | maslo | maslo | 200 | g
+200 g trstinového cukru | trstinový cukor | cukor | 200 | g
+200 g kvetového medu | med | med | 200 | g
+50 g pistácií | pistácie | pistacie | 50 | g
+50 g slnečnicových semienok | slnečnicové semienka | slnecnicove_semienka | 50 | g
+50 g strúhaného kokosu | strúhaný kokos | kokos | 50 | g
+50 g hrozienok | hrozienka | hrozienka | 50 | g
+[postup]
+### Cesto
+V kuchynskom robote vyšľaháme maslo s trstinovým cukrom a medom. Po chvíli prisypeme ovsené vločky, nasekané pistácie, slnečnicové semienka, kokos, hrozienka a zmiešame. Vzniknutú zmes preložíme do formy na pečenie vystlanej papierom na pečenie, stierkou rozprestrieme a povrch uhladíme. Pečieme v rúre predhriatej na 150 °C 15 – 20 minút.
+### Servírovanie
+Vychladnuté müsli vyberieme z formy a krájame na kocky.
+
+=== granola_kosicky_s_tvarohom
+nazov: Granola košíčky s tvarohom
+pod: sladke_ranajky
+vytazok: 10 porcií | porcie: 10 | scale: free
+stranka: cas=40 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/granola-cups-s-tvarohem | Kuchyně Lidlu | Romana Böhmová |  |
+jazyk: cs
+[suroviny]
+150 g ovsených vločiek | ovsené vločky | ovsene_vlocky | 150 | g
+80 g medu | med | med | 80 | g
+0,5 lyžičky mletej škorice | škorica | skorica | 0.5 | lyzicka
+niekoľko kvapiek vanilkového extraktu | vanilkový extrakt | vanilka | 0 |
+1 lyžica strúhaného kokosu | strúhaný kokos | kokos | 1 | lyzica
+0,5 banánu | banán | banan | 0.5 | ks
+1 štipka soli | soľ | sol | 1 | stipka
+3 lyžičky kokosového oleja + na vymastenie | kokosový olej | kokosovy_olej | 3 | lyzicka
+250 g tučného tvarohu | tvaroh | tvaroh | 250 | g
+na ozdobu čerstvé jahody | jahody | jahody | 0 |
+na ozdobu čerstvá mäta | mäta | mata | 0 |
+[postup]
+Do misy nasypeme ovsené vločky, pridáme 50 g medu, mletú škoricu, vanilkový extrakt, kokos, banán roztlačený vidličkou, soľ a rozpustený kokosový olej a dobre premiešame.
+Vzniknutú zmes natlačíme do formy na muffiny vymastenej kokosovým olejom tak, aby vznikli košíčky. Pečieme v rúre predhriatej na 180 °C 10 – 12 minút dozlatista.
+Medzitým pripravíme plnku zmiešaním 30 g medu s tučným tvarohom.
+Vychladnuté košíčky naplníme tvarohovou zmesou a ozdobíme kúskom jahôd a vetvičkou mäty.
+
+=== cuketove_vafle
+nazov: Cuketové vafle
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/cuketove-vafle | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+200 g cukety | cuketa | cuketa | 200 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+80 g mrkvy | mrkva | mrkva | 80 | g
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+2 bielky | bielky | vajce | 2 | ks
+sušený tymian | tymian | tymian | 0 |
+sušený cesnak | sušený cesnak | cesnak_suseny | 0 |
+120 g strúhaného parmezánu | parmezán | parmezan | 120 | g
+100 g kukuričnej múky | kukuričná múka | muka_kukuricna | 100 | g
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+rastlinný olej | olej | olej | 0 |
+4 lyžice nadýchaného syra | čerstvý syr | kremovy_syr | 4 | lyzica
+na ozdobu listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+[postup]
+Cuketu nastrúhame, osolíme a necháme chvíľku odkvapkať, ale nemusíme ju žmýkať.
+TIP: S bielkom bude vafľa chrumkavejšia.
+K cukete pridáme nastrúhanú mrkvu, vajcia a bielky a premiešame.
+Vmiešame tymian, sušený cesnak a nastrúhaný parmezán, zahustíme kukuričnou múkou, osolíme a okoreníme a dobre premiešame.
+Vaflovač necháme rozohriať, potrieme trochou oleja, na každú vafľu nanesieme väčšiu lyžicu cesta a pečieme dozlatista.
+Podávame s nadýchaným syrom ozdobené vetvičkou listovej petržlenovej vňate.
+
+=== tvarohove_lievance_s_cucoriedkami
+nazov: Tvarohové lievance s čučoriedkami
+pod: sladke_ranajky
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/tvarohove-livance-s-boruvkami | Kuchyně Lidlu | Romana Böhmová | 5 | 1
+jazyk: cs
+[suroviny]
+220 g tučného tvarohu | tvaroh | tvaroh | 220 | g
+150 ml plnotučného mlieka | mlieko | mlieko | 150 | ml
+3 vajcia „M“ | vajcia | vajce | 3 | ks
+130 g špaldovej múky | špaldová múka | muka_spaldova | 130 | g
+1 lyžička kypriaceho prášku do pečiva | prášok do pečiva | prasok | 1 | lyzicka
+0,5 lyžičky citrónovej kôry | citrónová kôra | citron_kora | 0.5 | lyzicka
+2 lyžice trstinového cukru | trstinový cukor | cukor | 2 | lyzica
+na opekanie maslo | maslo | maslo | 0 |
+na ozdobu čerstvé čučoriedky | čučoriedky | cucoriedky | 0 |
+na ozdobu kyslá smotana | kyslá smotana | kysla_smotana | 0 |
+na ozdobu čerstvá mäta | mäta | mata | 0 |
+[postup]
+Tvaroh, mlieko a žĺtky dôkladne premiešame metličkou.
+Preosiatu múku zmiešame s práškom do pečiva a nastrúhanou citrónovou kôrou a postupne primiešame k tvarohovej zmesi.
+Z bielkov vyšľaháme sneh. Keď začnú belieť, pridáme cukor a vyšľaháme dotuha. Potom pridáme do cesta a opatrne zamiešame.
+Na rozpálenej panvici necháme rozpustiť maslo a lyžicou tvarujeme lievance. Opekáme do zozlátnutia z oboch strán.
+Lievance zabalíme do krabičky ako desiatu a doplníme čerstvými čučoriedkami. Môžeme ich podávať aj ako dezert ozdobený kyslou smotanou, čučoriedkami a vetvičkou mäty.
+
+=== bananove_lievance
+nazov: Banánové lievance
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/bananove-livance | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+5 veľmi zrelých banánov | banány | banan | 5 | ks
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+400 ml plnotučného mlieka | mlieko | mlieko | 400 | ml
+250 g hladkej múky | hladká múka | muka | 250 | g
+2 lyžičky kryštálového cukru | kryštálový cukor | cukor | 2 | lyzicka
+2 lyžičky kypriaceho prášku do pečiva | prášok do pečiva | prasok | 2 | lyzicka
+20 g vanilkového cukru | vanilkový cukor | cukor_vanil | 20 | g
+soľ | soľ | sol | 0 |
+na vyprážanie rastlinný olej | olej | olej | 0 |
+na podávanie tučný tvaroh | tvaroh | tvaroh | 0 |
+na podávanie javorový sirup | javorový sirup | javorovy_sirup | 0 |
+na podávanie lieskové orechy | lieskové orechy | orechy | 0 |
+na podávanie čerstvá mäta | mäta | mata | 0 |
+## Variant s kakaom
+2 lyžice navyše kakaa | kakao | kakao | 2 | lyzica | Variant s kakaom
+[postup]
+4 banány ošúpeme a roztlačíme pučidlom tak, aby v ceste zostali kúsky. Pridáme vajcia a mlieko. V mise zmiešame hladkú múku s cukrom, kypriacim práškom, vanilkovým cukrom a soľou a vmiešame mokré suroviny.
+TIP: Mokré suroviny vždy primiešavajte k suchým, aby sa netvorili hrudky.
+Ak pripravujeme variant s kakaom, pridáme ešte kakao. Na rozohriatu panvicu s olejom dáme veľkou lyžicou cesto. Zvyšný banán nakrájame na plátky a na každý lievanec položíme niekoľko plátkov. Prekryjeme trochou cesta a keď je lievanec zo spodnej strany opečený, otočíme ho a dopečieme aj z druhej strany.
+Podávame s nočkom tvarohu, preliate javorovým sirupom a ozdobené nasekanými lieskovými orechmi a vetvičkou mäty.
+
+=== ranajkove_smoothie
+nazov: Raňajkové smoothie
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/snidanove-smoothie | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+3 klinčeky | klinčeky | klincek | 3 | ks
+5 guličiek čierneho korenia | čierne korenie celé | korenie_cele | 5 | ks
+3 cm zázvoru | zázvor | zazvor | 3 | ks
+0,5 granátového jablka – semienka | granátové jablko | ovocie | 0.5 | ks
+1 kivi | kivi | ovocie | 1 | ks
+1 pomaranč | pomaranč | pomaranc | 1 | ks
+1 kaki | kaki | ovocie | 1 | ks
+30 g mandlí | mandle | mandle | 30 | g
+1 lyžica medu | med | med | 1 | lyzica
+50 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 50 | ml
+1 lyžica konopných semienok | konopné semienka | semienka | 1 | lyzica
+0,5 lyžičky kurkumy | kurkuma | kurkuma | 0.5 | lyzicka
+1 g mletej škorice | škorica | skorica | 1 | g
+400 ml vody | voda | voda | 400 | ml
+[postup]
+V mažiari najskôr podrvíme tvrdé korenie – klinčeky a čierne korenie. Po chvíli pridáme aj na kúsky nakrájaný zázvor a ešte trochu podrvíme.
+TIP: Čerstvo podrvené korenie má oveľa intenzívnejšiu arómu.
+Granátové jablko, kivi a pomaranč ošúpeme a spolu s kaki nakrájame na menšie kúsky.
+Do mixéra vložíme zrniečka granátového jablka, kúsky kaki, kivi, pomaranča, mandle, med, prilejeme olivový olej, pridáme konopné semienka, kurkumu, škoricu, zázvor s klinčekmi a korením a studenú vodu. Mixujeme na najvyšší výkon asi 3 minúty.
+Podávame najlepšie k raňajkám, ale môžeme popíjať počas celého dňa.
+
+=== zelene_smoothie_s_mandlami
+nazov: Zelené smoothie s mandľami
+pod: sladke_ranajky
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/zelene-smoothie-s-mandlemi | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+2 banány | banány | banan | 2 | ks
+1 lyžica konopných semienok | konopné semienka | semienka | 1 | lyzica
+1 lyžica chia semienok | chia semienka | chia | 1 | lyzica
+1 lyžica kokosových plátkov | kokosové plátky | kokos | 1 | lyzica
+1 lyžica mandlí | mandle | mandle | 1 | lyzica
+1 lyžica medu | med | med | 1 | lyzica
+1 hrsť listov špenátu | špenát | spenat | 1 | hrst
+2 kivi | kivi | ovocie | 2 | ks
+1 avokádo | avokádo | avokado | 1 | ks
+1 citrón (šťava) | citrón | citron | 1 | ks
+350 ml kokosovej vody | kokosová voda | kokosova_voda | 350 | ml
+[postup]
+Banány ošúpeme, vložíme na 2 hodiny do mrazničky a potom nakrájame na kúsky.
+Na rozohriatej panvici orestujeme konopné a chia semienka, kokosové lupienky a celé mandle. Pred dokončením pridáme med.
+Do mixéra vložíme špenát, ošúpané a na kocky nakrájané kivi, ošúpané a na menšie kúsky nakrájané avokádo, mrazené banány, asi ⅔ orestovaných a vychladnutých mandlí s kokosom a semienkami, citrónovú šťavu a kokosovú vodu a rozmixujeme do hladkého smoothie.
+Smoothie podávame do vyšších pohárov ozdobené zvyšnými orestovanými semienkami.
+TIP: Toto smoothie sa hodí ako ľahké raňajky alebo desiata, ktorá vám dodá energiu a zdravie.
+
+=== pancakes_s_jahodovym_coulis_a_balzamikom
+nazov: Pancakes s jahodovým coulis a balzamikom
+pod: sladke_ranajky
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=45 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/pancakes-s-jahodovym-coulis-a-balsamicem | Kuchyně Lidlu | Riccardo Lucque |  |
+jazyk: cs
+[suroviny]
+## Pancakes
+2 vajcia „M“ | vajcia | vajce | 2 | ks | Pancakes
+35 g hladkej múky | hladká múka | muka | 35 | g | Pancakes
+2 g kypriaceho prášku do pečiva | prášok do pečiva | prasok | 2 | g | Pancakes
+40 ml plnotučného mlieka | mlieko | mlieko | 40 | ml | Pancakes
+40 g kryštálového cukru | kryštálový cukor | cukor | 40 | g | Pancakes
+10 g masla | maslo | maslo | 10 | g | Pancakes
+## Jahodové coulis s balzamikom a korením
+250 ml vody | voda | voda | 250 | ml | Jahodové coulis s balzamikom a korením
+175 g kryštálového cukru | kryštálový cukor | cukor | 175 | g | Jahodové coulis s balzamikom a korením
+200 g jahôd | jahody | jahody | 200 | g | Jahodové coulis s balzamikom a korením
+1 vanilkový struk | vanilkový struk | vanilka | 1 | ks | Jahodové coulis s balzamikom a korením
+na podávanie balzamiko | balzamikový ocot | balsamico | 0 |  | Jahodové coulis s balzamikom a korením
+na podávanie biele korenie | biele korenie | korenie | 0 |  | Jahodové coulis s balzamikom a korením
+[postup]
+### Pancakes
+[Pancakes] Najskôr oddelíme žĺtky od bielkov a bielky vložíme na niekoľko minút do mrazničky.
+TIP: Tento trik pomôže k ich dokonalému vyšľahaniu.
+[Pancakes] Do misy vložíme múku, kypriaci prášok do pečiva, žĺtky a mlieko a rozmiešame metličkou dohladka.
+[Pancakes] Bielky vyberieme z mrazničky a vyšľaháme dotuha. Prisypeme cukor a pokračujeme v šľahaní, až vytvoríme veľmi pevný a lesklý sneh (asi 1 minútu).
+[Pancakes] Žĺtkovú zmes vlejeme do snehu a veľmi jemne stierkou zapracujeme.
+TIP: Pri miešaní voľte pohyby zdola nahor, aby sa v ceste udržalo čo najviac vzduchu.
+[Pancakes] Na nepriľnavej panvici rozpustíme malý oriešok masla a lyžicou vytvoríme palacinky (jednu pancake vytvoríme z dvoch lyžíc cesta).
+[Pancakes] Do panvice prilejeme trochu vody (aby sa nedotýkala cesta) a prikryjeme pokrievkou. Vzniknutá para zabezpečí, že palacinka bude nadýchaná.
+[Pancakes] Po chvíli pridáme na každú palacinku ešte jednu lyžicu cesta, aby bola ešte nadýchanejšia. Opäť prilejeme kvapku vody, prikryjeme a necháme piecť asi 2 minúty dozlatista.
+[Pancakes] Pancake opatrne otočíme a dopečieme aj z druhej strany.
+### Jahodové coulis
+[Jahodové coulis s balzamikom a korením] Vodu a cukor vložíme do kastróla, za stáleho miešania zmes zohrievame a privedieme takmer do varu. Keď sa cukor v tekutine úplne rozpustí, kastról odstavíme z ohňa.
+TIP: Cukrový roztok netreba variť dlho – cieľom je získať ľahkú, tekutú konzistenciu.
+[Jahodové coulis s balzamikom a korením] Roztok necháme úplne vychladnúť.
+TIP: Tento neutrálny cukrový roztok je nepostrádateľným pomocníkom pri pečení aj v Taliansku. Používa sa na zvlhčenie piškótových korpusov, tradičných babà alebo jednotlivých minidezertov (monoporcií).
+[Jahodové coulis s balzamikom a korením] Polovicu očistených jahôd rozmixujeme s cukrárskym roztokom a zrniečkami vanilky dohladka. Druhú polovicu jahôd nakrájame na kúsky a zmiešame s rozmixovanou zmesou.
+Pancakes podávame ešte teplé bohato preliate jahodovým coulis. Na zvýraznenie chuti pridáme pár kvapiek balzamika a štipku čerstvo mletého korenia. Ozdobíme čerstvou mätou.
+
+=== ranajky_plne_energie_s_jogurtom_ovocim_a_orechmi
+nazov: Raňajky plné energie s jogurtom, ovocím a orechmi
+pod: sladke_ranajky
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=10 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/snidane-plna-energie-s-jogurtem-ovocem-a-orechy | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+## Klasické raňajky
+200 g gréckeho bieleho jogurtu 0 % tuku | grécky jogurt | jogurt_grecky | 200 | g | Klasické raňajky
+20 g čakankového sirupu | čakankový sirup | sirup | 20 | g | Klasické raňajky
+5 g kakaa | kakao | kakao | 5 | g | Klasické raňajky
+25 g granoly – pečeného müsli | granola | granola | 25 | g | Klasické raňajky
+30 g jahôd | jahody | jahody | 30 | g | Klasické raňajky
+25 g malín | maliny | maliny | 25 | g | Klasické raňajky
+25 g čučoriedok | čučoriedky | cucoriedky | 25 | g | Klasické raňajky
+20 g pekanových orechov | pekanové orechy | orechy | 20 | g | Klasické raňajky
+20 g banánu | banán | banan | 20 | g | Klasické raňajky
+## Tropické raňajky
+280 g gréckeho bieleho jogurtu 0 % tuku | grécky jogurt | jogurt_grecky | 280 | g | Tropické raňajky
+20 g čakankového sirupu | čakankový sirup | sirup | 20 | g | Tropické raňajky
+5 g kakaa | kakao | kakao | 5 | g | Tropické raňajky
+25 g granoly – pečeného müsli | granola | granola | 25 | g | Tropické raňajky
+50 g manga | mango | mango | 50 | g | Tropické raňajky
+25 g čučoriedok | čučoriedky | cucoriedky | 25 | g | Tropické raňajky
+25 g pomarančových segmentov | pomaranč | pomaranc | 25 | g | Tropické raňajky
+20 g čerstvého kokosu (dužiny) | kokos | kokos | 20 | g | Tropické raňajky
+20 g kešu orechov | kešu | kesu | 20 | g | Tropické raňajky
+[postup]
+### Klasické raňajky
+[Klasické raňajky] Jogurt ochutíme čakankovým sirupom, kakaom a preložíme do misky.
+[Klasické raňajky] Doplníme pečenou granolou, očistenými a nakrájanými jahodami, malinami a čučoriedkami.
+[Klasické raňajky] Nakoniec pridáme aj pekanové orechy, nakrájaný banán a podľa chuti ešte čakankový sirup.
+### Tropické raňajky
+[Tropické raňajky] Jogurt ochutíme čakankovým sirupom, kakaom a preložíme do misky.
+[Tropické raňajky] Doplníme pečenou granolou, očisteným a nakrájaným mangom, čučoriedkami a segmentmi z červeného pomaranča.
+[Tropické raňajky] Doplníme čerstvým nastrúhaným kokosom a opraženými kešu orechmi.
+TIP: Nutričný terapeut Miloslav Šindelář odporúča: Ak sa vo svojom jedálničku snažíte redukovať cukor, zameňte granolu za ovsené vločky.
