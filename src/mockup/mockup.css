@@ -250,6 +250,8 @@
 .bhm .sh-head { display: flex; gap: 12px; align-items: center; padding: 6px 20px 12px; flex: none; }
 .bhm .sh-head h2 { font-size: 22px; font-weight: 750; letter-spacing: -0.5px; line-height: 1.15; }
 .bhm .sh-body { overflow-y: auto; padding: 2px 20px 18px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: none; }
+/* Časti okna sa nescvrkávajú na jeho výšku (zoznam s overflow: hidden by inak orezal riadky a okno by sa nedalo posúvať). */
+.bhm .sh-body > * { flex-shrink: 0; }
 .bhm .sh-body .lst { box-shadow: none; background: var(--card); }
 .bhm .sh-act { display: flex; gap: 10px; }
 .bhm .sh-act .btn { flex: 1; }

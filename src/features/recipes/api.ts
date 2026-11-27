@@ -4,7 +4,7 @@
  * nákupu, uvarenie) robia SQL funkcie plan_recipes / cook_recipe / set_recipe_plan_status.
  * Čítanie receptu z fotky/odkazu/textu, návrh receptu a otázky pri varení robí edge funkcia recipe-ai (Gemini).
  */
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getLocale } from "@/i18n";
 import { supabase } from "@/lib/supabase";
@@ -132,24 +132,42 @@ const BOOK_CACHE = "book-v1";
  * Kniha z databázy, uložená aj v zariadení. Pri štarte sa porovná odtlačok; keď sa kniha nezmenila, použije sa
  * uložená kópia (rýchly štart, bez sťahovania). Supabase vráti najviac 1000 riadkov naraz – číta sa po stránkach.
  */
+/** Odtlačok knihy, ktorú appka práve drží v pamäti – pri obnovení (návrat do appky) bez zmeny sa nič nespracúva. */
+let heldFp: string | null = null;
 async function loadBook() {
   type Saved = { fp: string; rec: Awaited<ReturnType<typeof fetchRec>>["data"]; src: Awaited<ReturnType<typeof fetchSrc>>["data"] };
-  const [fp, saved] = await Promise.all([bookFingerprint().catch(() => null), bigGet<Saved>(BOOK_CACHE)]);
-  if (fp && saved?.fp === fp && Array.isArray(saved.rec) && Array.isArray(saved.src)) return { rec: { data: saved.rec }, src: { data: saved.src } };
+  const fpP = bookFingerprint().catch(() => null);
+  if (heldFp) {
+    const fp = await fpP;
+    if (fp && fp === heldFp) return { same: true as const, fp };
+  }
+  const [fp, saved] = await Promise.all([fpP, bigGet<Saved>(BOOK_CACHE)]);
+  if (fp && saved?.fp === fp && Array.isArray(saved.rec) && Array.isArray(saved.src)) return { same: false as const, fp, rec: { data: saved.rec }, src: { data: saved.src } };
   const [rec, src] = await Promise.all([fetchRec(), fetchSrc()]);
   if (fp) void bigSet(BOOK_CACHE, { fp, rec: rec.data, src: src.data } satisfies Saved);
-  return { rec, src };
+  return { same: false as const, fp, rec, src };
 }
 const fetchRec = () =>
   allRows((a, b) => supabase.from("book_recipes").select(BOOK_COLS).order("batch", { ascending: true }).order("name", { ascending: true }).order("id", { ascending: true }).range(a, b));
 const fetchSrc = () => allRows((a, b) => supabase.from("book_sources").select("*").order("recipe_id", { ascending: true }).order("k", { ascending: true }).range(a, b));
 
-export function useBookRecipes() {
+export function useBookRecipes(enabled = true) {
+  const qc = useQueryClient();
   return useQuery({
     queryKey: ["book-recipes"],
+    enabled,
     staleTime: 10 * 60 * 1000,
     queryFn: async () => {
-      const { rec, src } = await loadBook();
+      let loaded = await loadBook();
+      if (loaded.same) {
+        // Kniha sa od posledného načítania nezmenila – ostáva tá istá (žiadne spracovanie ani prepočet cien).
+        const held = qc.getQueryData<Recipe[]>(["book-recipes"]);
+        if (held) return held;
+        heldFp = null;
+        loaded = await loadBook();
+      }
+      if (loaded.same) throw new Error("book_reload");
+      const { rec, src } = loaded;
       const by = new Map<string, typeof src.data>();
       for (const s of src.data) by.set(s.recipe_id, [...(by.get(s.recipe_id) ?? []), s]);
       const list = rec.data.map((r): Recipe => {
@@ -193,22 +211,45 @@ export function useBookRecipes() {
         };
       });
       injectBookPics(rec.data.map((r) => ({ id: r.id, path: r.image_path, n: r.image_path ? Math.max(1, r.image_count ?? 1) : 0 })));
+      heldFp = loaded.fp ?? null;
       return list;
     },
   });
 }
 
 /** Všetky recepty (vlastné + kniha) a vyhľadanie podľa id. */
-export function useRecipes(householdId: string) {
+export function useRecipes(householdId: string, opts?: { defer?: boolean }) {
   const mine = useMyRecipes(householdId);
-  const book = useBookRecipes();
+  // defer: kniha sa načíta až vo voľnom čase po vykreslení (úvodná obrazovka ju potrebuje len na čas receptu).
+  const [later, setLater] = useState(!opts?.defer);
+  useEffect(() => {
+    if (later) return;
+    const ric = typeof requestIdleCallback === "function";
+    const id = ric ? requestIdleCallback(() => setLater(true), { timeout: 2500 }) : window.setTimeout(() => setLater(true), 1200);
+    return () => (ric ? cancelIdleCallback(id) : clearTimeout(id));
+  }, [later]);
+  const book = useBookRecipes(later);
   return useMemo(() => {
-    const own = mine.data ?? [];
-    const catalog = book.data ?? [];
-    const all = [...own, ...catalog];
-    const byId = new Map(all.map((r) => [r.id, r]));
-    return { mine: own, catalog, all, find: (id: string) => byId.get(id), isPending: mine.isPending || book.isPending, error: mine.error ?? book.error };
+    const base = recipeIndex(mine.data, book.data);
+    return { ...base, isPending: mine.isPending || book.isPending, error: mine.error ?? book.error };
   }, [mine.data, mine.isPending, mine.error, book.data, book.isPending, book.error]);
+}
+
+/*
+ * Zoznam receptov a vyhľadanie podľa id – jeden spoločný pre všetky obrazovky, kým sa údaje nezmenia. Na totožnosti
+ * `find` stojí pamäť vypočítaných cien (mk.tsx useRecipeFacts): vlastná `find` na každej obrazovke by ju pri každom
+ * prechode zahodila a kniha by sa prepočítavala odznova.
+ */
+let indexMemo: { mine: unknown; book: unknown; val: { mine: Recipe[]; catalog: Recipe[]; all: Recipe[]; find: (id: string) => Recipe | undefined } } | null = null;
+function recipeIndex(mineData: Recipe[] | undefined, bookData: Recipe[] | undefined) {
+  if (indexMemo && indexMemo.mine === mineData && indexMemo.book === bookData) return indexMemo.val;
+  const own = mineData ?? [];
+  const catalog = bookData ?? [];
+  const all = [...own, ...catalog];
+  const byId = new Map(all.map((r) => [r.id, r]));
+  const val = { mine: own, catalog, all, find: (id: string) => byId.get(id) };
+  indexMemo = { mine: mineData, book: bookData, val };
+  return val;
 }
 
 export type RecipeDraft = Omit<Recipe, "id" | "hue" | "mine">;

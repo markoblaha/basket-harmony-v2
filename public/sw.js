@@ -3,7 +3,8 @@
  *  - Offline: appka sa otvorí aj bez signálu (obal stránky z vyrovnávacej pamäte, kód a obrázky
  *    sa pamätajú po prvom stiahnutí). Údaje (Supabase) sa tu neukladajú – tie drží appka sama.
  *  - Upozornenia do telefónu (push): zobrazí upozornenie a po ťuknutí otvorí správnu obrazovku.
- * Pri zmene tohto súboru zvýš VERZIU, aby sa stará vyrovnávacia pamäť zmazala.
+ * Pri zmene tohto súboru zvýš VERZIU, aby sa stará vyrovnávacia pamäť zmazala – zmaže sa tým aj stovky
+ * stiahnutých fotiek receptov, takže len keď je to naozaj potrebné (zmena stratégie ukladania).
  */
 const VERSION = "bh-2026-11-03-1";
 const SHELL = "/";
@@ -22,7 +23,7 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-/** Sieť s časovým limitom – pri slabom signáli (obchod) sa po 3,5 s použije uložená kópia. */
+/** Sieť s časovým limitom – pri slabom signáli (obchod) sa po 1,2 s použije uložená kópia (rýchly štart appky). */
 function networkFirst(req, key) {
   return new Promise((resolve) => {
     let done = false;
@@ -34,7 +35,7 @@ function networkFirst(req, key) {
         }
         return hit;
       });
-    const timer = setTimeout(fallback, 3500);
+    const timer = setTimeout(fallback, 1200);
     fetch(req)
       .then((res) => {
         clearTimeout(timer);

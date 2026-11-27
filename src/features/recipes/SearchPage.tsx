@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useIncremental } from "@/components/useIncremental";
 import { useNavigate, useSearchParams } from "react-router";
 import { ChevronDown, Mic, Search, Sparkles, X } from "lucide-react";
 import { Empty, ScreenHeader } from "@/components/kit";
@@ -45,9 +46,15 @@ export function SearchPage() {
   let pool: Recipe[] = recipes.all;
   if (mode === "similar") pool = recipes.catalog.filter((r) => similarTo && r.category === similarTo.category && (r.meat === similarTo.meat || similarTo.meat === "bez"));
   if (mode === "favs") pool = pool.filter((r) => favs.data?.has(r.id));
-  const results = pool.filter((r) => matchesTerms(r, terms) && matchesFilters(r, f));
-  const mine = results.filter((r) => r.mine);
-  const catalog = results.filter((r) => !r.mine);
+  const fKey = `${f.cat}|${f.meat}|${f.time}|${f.taste}`;
+  const results = useMemo(
+    () => pool.filter((r) => matchesTerms(r, terms) && matchesFilters(r, f)),
+    [pool, terms.join(" "), fKey], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const mine = useMemo(() => results.filter((r) => r.mine), [results]);
+  const catalog = useMemo(() => results.filter((r) => !r.mine), [results]);
+  // Postupné vykresľovanie – bez hľadania by sa naraz kreslilo všetkých 1 400+ receptov knihy.
+  const more = useIncremental(catalog, `search/${mode}/${query}/${fKey}`, 30);
 
   const title = mode === "similar" ? t("rc.similar") : mode === "favs" ? t("rc.favorites") : cat ? categoryName(cat) : t("rc.search");
 
@@ -155,9 +162,10 @@ export function SearchPage() {
           <section className="stack g-8">
             <span className="section-title">{mine.length ? t("rc.fromCatalog") : tn("rc.recipeCount", catalog.length)}</span>
             <div className="cells">
-              {catalog.map((r) => (
+              {more.shown.map((r) => (
                 <RecipeRow key={r.id} recipe={r} />
               ))}
+              {more.sentinel}
             </div>
           </section>
         )}

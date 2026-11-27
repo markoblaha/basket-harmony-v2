@@ -27,6 +27,7 @@ import "./features/recipes/kniha.css";
 import "./mockup/adapt.css";
 import "./features/lists/pick.css";
 import "./styles/analytics-v2.css";
+import "./styles/perf.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -53,6 +54,19 @@ const queryClient = new QueryClient({
 // Posledné údaje z telefónu (zoznamy, položky…) – appka sa ukáže hneď, aj bez signálu.
 restoreCache(queryClient);
 persistCache(queryClient);
+// Po nasadení novej verzie môže uložená (stará) stránka chcieť časť kódu, ktorá už na serveri nie je –
+// appka sa vtedy raz sama obnoví (inak by ostala prázdna obrazovka). Poistka proti opakovaniu: raz za minútu.
+window.addEventListener("vite:preloadError", (e) => {
+  try {
+    const last = Number(sessionStorage.getItem("bh.reloadAt") ?? 0);
+    if (Date.now() - last < 60_000) return;
+    sessionStorage.setItem("bh.reloadAt", String(Date.now()));
+  } catch {
+    /* bez úložiska – obnoví sa aj tak */
+  }
+  e.preventDefault();
+  location.reload();
+});
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => void navigator.serviceWorker.register("/sw.js").catch(() => undefined));
 }

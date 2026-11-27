@@ -128,7 +128,9 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
                 alt={`${r.name} – ${names[k] ?? ""}`}
                 draggable={false}
                 decoding="async"
-                loading={k === 0 || (active && k <= i + 1) ? "eager" : "lazy"}
+                // Hneď len fotky receptu na obrazovke a vedľa neho; vzdialenejšie karty Ochutnávača až pri priblížení
+                // (inak by sa naraz sťahovalo ~10 veľkých fotiek a prvá by čakala).
+                loading={(k === 0 && near) || (active && k <= i + 1) ? "eager" : "lazy"}
                 fetchPriority={k === 0 && active ? "high" : "auto"}
                 // Ochutnávač je na výšku: fotka na šírku by sa orezala na úzky pás v strede („extrémne priblížená“) –
                 // takú ukážeme celú a pozadie vyplní jej rozmazaná kópia (pokyn majiteľa 21. 11.).

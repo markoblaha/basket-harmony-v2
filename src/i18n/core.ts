@@ -121,7 +121,29 @@ function dateFormat(options: Intl.DateTimeFormatOptions) {
   return f;
 }
 
+/** Desatinná čiarka/bodka aktuálneho jazyka (pre rýchlu cestu nižšie). */
+const decimalSep = new Map<string, string>();
+function decSep() {
+  const tag = intlTag();
+  let d = decimalSep.get(tag);
+  if (d === undefined) decimalSep.set(tag, (d = new Intl.NumberFormat(tag).format(1.5).replace(/\d/g, "")));
+  return d;
+}
+
 export function formatNumber(n: number, options?: Intl.NumberFormatOptions): string {
+  // Rýchla cesta pre bežné čísla v receptoch (množstvá surovín, menej ako 1000 – bez oddeľovača tisícov):
+  // volá sa desaťtisíckrát pri výpočte cien knihy a Intl je na telefóne pomalý. Výsledok je zhodný s Intl.
+  if (n >= 0 && n < 1000) {
+    const keys = options ? Object.keys(options) : [];
+    if (keys.length === 0 || (keys.length === 1 && keys[0] === "maximumFractionDigits")) {
+      const max = options?.maximumFractionDigits ?? 3; // predvolené Intl: najviac 3 desatinné miesta
+      if (max >= 0 && max <= 3) {
+        const p = 10 ** max;
+        const r = Math.round(n * p) / p;
+        if (r < 1000) return String(r).replace(".", decSep());
+      }
+    }
+  }
   return numberFormat(options).format(n);
 }
 

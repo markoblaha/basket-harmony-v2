@@ -2,7 +2,8 @@
  * Recepty jednej kategórie / rýchleho výberu / zdroja – z mockupu (cookbook.jsx RecipeCollection):
  * triedenie Z toho, čo mám / Najrýchlejšie / Najlacnejšie.
  */
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useIncremental } from "@/components/useIncremental";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { t, tn, type Key } from "@/i18n";
@@ -27,30 +28,43 @@ export function CollectionPage() {
   const subSel = params.get("sub");
   const setSubSel = (s: string | null) => setParams(s ? { sub: s } : {}, { replace: true });
 
-  let title = "";
-  let sub = "";
-  let list: Recipe[] = [];
-  if (kind === "cat") {
-    const c = RCATS.find((x) => x.id === id) ?? RCATS[RCATS.length - 1]!;
-    title = t(`rk.cat.${c.id}` as Key);
-    list = recipes.all.filter(c.test);
-  } else if (kind === "col") {
-    const c = RCOLS.find((x) => x.id === id) ?? RCOLS[0]!;
-    title = t(`rk.col.${c.id}` as Key);
-    list = c.test ? recipes.all.filter(c.test) : recipes.all.filter((r) => isCheap(facts.get(r.id)));
-    if (c.id === "lacne") sub = t("rk.cheapSub", { price: eur(CHEAP) });
-  } else {
-    title = id;
-    list = recipes.mine.filter((r) => (r.source || t("rk.srcMine")) === id);
-  }
-  // Podkategórie kategórie, ktoré majú aspoň jeden recept – filtre nad zoznamom.
-  const subs = kind === "cat" ? (SUBCATS[id] ?? []).map((s) => ({ s, n: list.filter((r) => r.sub === s).length })).filter((x) => x.n > 0) : [];
-  if (subSel && subs.some((x) => x.s === subSel)) list = list.filter((r) => r.sub === subSel);
+  const { title, sub, list, subs } = useMemo(() => {
+    let title = "";
+    let sub = "";
+    let list: Recipe[] = [];
+    if (kind === "cat") {
+      const c = RCATS.find((x) => x.id === id) ?? RCATS[RCATS.length - 1]!;
+      title = t(`rk.cat.${c.id}` as Key);
+      list = recipes.all.filter(c.test);
+    } else if (kind === "col") {
+      const c = RCOLS.find((x) => x.id === id) ?? RCOLS[0]!;
+      title = t(`rk.col.${c.id}` as Key);
+      // „Lacné“: z už spočítaných cien (zvyšok pribudne, keď sa dopočítajú vo voľnom čase).
+      list = c.test ? recipes.all.filter(c.test) : recipes.all.filter((r) => isCheap(facts.peek(r.id)));
+      if (c.id === "lacne") sub = t("rk.cheapSub", { price: eur(CHEAP) });
+    } else {
+      title = id;
+      list = recipes.mine.filter((r) => (r.source || t("rk.srcMine")) === id);
+    }
+    // Podkategórie kategórie, ktoré majú aspoň jeden recept – filtre nad zoznamom.
+    const subs = kind === "cat" ? (SUBCATS[id] ?? []).map((s) => ({ s, n: list.filter((r) => r.sub === s).length })).filter((x) => x.n > 0) : [];
+    if (subSel && subs.some((x) => x.s === subSel)) list = list.filter((r) => r.sub === subSel);
+    return { title, sub, list, subs };
+  }, [kind, id, recipes, facts, subSel]);
   const f = (r: Recipe) => facts.get(r.id);
-  const ratio = (r: Recipe) => (f(r) ? f(r)!.have / Math.max(1, f(r)!.all) : 0);
-  const sorted = [...list].sort(
-    sort === "fast" ? (a, b) => a.minutes - b.minutes : sort === "cheap" ? (a, b) => (knownCost(f(a)) ?? 99) - (knownCost(f(b)) ?? 99) : (a, b) => ratio(b) - ratio(a),
-  );
+  // Triedi sa podľa už spočítaných údajov (peek) – výpočet celej knihy naraz by obrazovku na sekundy zamrazil;
+  // zvyšok sa dopočíta vo voľnom čase a poradie sa raz spresní.
+  const sorted = useMemo(() => {
+    const p = (r: Recipe) => facts.peek(r.id);
+    const ratio = (r: Recipe) => {
+      const x = p(r);
+      return x ? x.have / Math.max(1, x.all) : 0;
+    };
+    return [...list].sort(
+      sort === "fast" ? (a, b) => a.minutes - b.minutes : sort === "cheap" ? (a, b) => (knownCost(p(a)) ?? 99) - (knownCost(p(b)) ?? 99) : (a, b) => ratio(b) - ratio(a),
+    );
+  }, [list, sort, facts]);
+  const { shown, sentinel } = useIncremental(sorted, `col/${kind}/${id}/${subSel ?? ""}/${sort}`);
 
   return (
     <div className="stack">
@@ -86,7 +100,7 @@ export function CollectionPage() {
         <div className="body">
           {sorted.length ? (
             <div className="rgrid2">
-              {sorted.map((r) => (
+              {shown.map((r) => (
                 <RCard
                   key={r.id}
                   r={r}
@@ -95,6 +109,7 @@ export function CollectionPage() {
                   onOpen={() => navigate(`/recipes/r/${encodeURIComponent(r.id)}`, { state: { ids: sorted.map((x) => x.id) } })}
                 />
               ))}
+              {sentinel}
             </div>
           ) : (
             <div className="empty">

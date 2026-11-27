@@ -1,0 +1,15 @@
+/*
+ * Výkon (27. 11.): rozmazanie pozadia (backdrop-filter) je pri posúvaní na telefóne jedna z najdrahších operácií –
+ * prehliadač ho musí prepočítať v každom snímku pre každý prvok, ktorý sa hýbe. Ostáva len na pevných lištách
+ * (horná lišta, spodné menu, tlačidlá nad fotkami, okná), kde sa hýbe len obsah pod nimi. Karty, zoznamy, čipy
+ * a polia v posúvanom obsahu majú takmer nepriehľadné pozadie (Sklo: 74 – 80 %), takže rozmazanie pod nimi
+ * nebolo takmer vidno. Súbor sa načítava ako posledný, aby prebil pravidlá tém.
+ */
+.g .bhm :is(.card, .lst, .chip, .search, .field, .bub, .acts3 > button, .aisles > button, .examples > button),
+.g :is(.card, .cells),
+.bhm .stb,
+.bhm .tmb,
+.bhm .tabfade {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

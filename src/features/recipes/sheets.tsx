@@ -3,7 +3,8 @@
  * do zoznamu) a Pridať suroviny (nový zoznam alebo existujúci, na ktorý deň). Kúpi sa len to,
  * čo pri recepte nie je označené „mám doma“. Zápis cez plan_recipes (pravidlá v databáze).
  */
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useIncremental } from "@/components/useIncremental";
 import { useNavigate } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -101,7 +102,14 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
       },
     );
   };
-  const list = [...recipes.all].sort((a, b) => Number(favs.has(b.id)) - Number(favs.has(a.id)));
+  // Zoznam na výber len pre otvorené okno (inak by sa celá kniha triedila pri každom vykreslení stránky)
+  // a počas zatvárania ostane posledný, aby okno pri animácii nezmenilo výšku. Vykresľuje sa postupne.
+  const lastList = useRef<Recipe[]>([]);
+  const list = useMemo(() => {
+    if (open && !r0 && !existing) lastList.current = [...recipes.all].sort((a, b) => Number(favs.has(b.id)) - Number(favs.has(a.id)));
+    return lastList.current;
+  }, [open, r0, existing, recipes.all, favs]);
+  const more = useIncremental(list, `plan/${day ?? ""}`, 40);
 
   return (
     <Sheet open={open} onClose={onClose} label={t("rk.planTitle")}>
@@ -166,7 +174,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
           </Btn>
         ) : (
           <div className="plist">
-            {list.map((r) => {
+            {more.shown.map((r) => {
               const a = art(r);
               return (
                 <button type="button" key={r.id} className="row tap" onClick={() => go(r)} disabled={!d || plan.isPending}>
@@ -181,6 +189,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
                 </button>
               );
             })}
+            {more.sentinel}
           </div>
         )}
       </div>

@@ -115,17 +115,34 @@ export function RecipesPage() {
     );
   };
 
-  const recom = useMemo(
-    () => recommendations(recipes.catalog, (products ?? []).slice(0, 80).map((p) => p.name), 6).map((x) => x.recipe),
-    [recipes.catalog, products],
-  );
+  // Odporúčania podľa nákupov porovnávajú celú knihu s kúpenými vecami (drahé) – vo voľnom čase po vykreslení.
+  const [recom, setRecom] = useState<Recipe[]>([]);
+  useEffect(() => {
+    const ric = typeof requestIdleCallback === "function";
+    const run = () => setRecom(recommendations(recipes.catalog, (products ?? []).slice(0, 80).map((p) => p.name), 6).map((x) => x.recipe));
+    const id = ric ? requestIdleCallback(run, { timeout: 2000 }) : window.setTimeout(run, 300);
+    return () => (ric ? cancelIdleCallback(id) : clearTimeout(id));
+  }, [recipes.catalog, products]);
   const favList = recipes.all.filter((r) => favs.has(r.id));
   const cooked = [...new Map(plans.filter((p) => p.status === "COOKED").sort((a, b) => (b.cooked_at ?? "").localeCompare(a.cooked_at ?? "")).map((p) => [p.recipe_key, p])).values()]
     .map((p) => recipes.find(p.recipe_key))
     .filter((r): r is Recipe => !!r)
     .slice(0, 6);
   const sources = [...new Set(recipes.mine.map((r) => r.source || t("rk.srcMine")))];
-  const count = (test: ((r: Recipe) => boolean) | null) => (test ? recipes.catalog.filter(test).length : recipes.catalog.filter((r) => isCheap(facts.get(r.id))).length);
+  // Počty pre dlaždice a skratky – raz za zmenu knihy, nie pri každom písmene v hľadaní. „Lacné“ potrebuje cenu
+  // každého receptu: ukáže sa, keď sa ceny dopočítajú vo voľnom čase (dovtedy skratka bez čísla).
+  const catTiles = useMemo(
+    () =>
+      RCATS.map((c) => {
+        const list = recipes.all.filter(c.test);
+        return { c, n: list.length, pic: list.map((r) => art(r).pic).find(Boolean) };
+      }),
+    [recipes.all],
+  );
+  const colCounts = useMemo(
+    () => RCOLS.map((c) => ({ c, n: c.test ? recipes.catalog.filter(c.test).length : facts.done ? recipes.catalog.filter((r) => isCheap(facts.get(r.id))).length : null })),
+    [recipes.catalog, facts],
+  );
 
   return (
     <div className="stack">
@@ -232,10 +249,7 @@ export function RecipesPage() {
                   )}
                   <div className="h2">{t("rk.cats")}</div>
                   <div className="cgrid">
-                    {RCATS.map((c) => {
-                      const list = recipes.all.filter(c.test);
-                      return { c, n: list.length, pic: list.map((r) => art(r).pic).find(Boolean) };
-                    })
+                    {catTiles
                       .filter(({ c, n }) => n >= (c.id === "all" ? 1 : MIN_SHOW))
                       .map(({ c, n, pic }) => (
                         <button type="button" key={c.id} className={`ctile ${pic ? `pic-${pic}` : `bg-${c.bg}`}`} onClick={() => navigate(`/recipes/c/cat/${c.id}`)}>
@@ -249,13 +263,13 @@ export function RecipesPage() {
                   </div>
                   <div className="h2">{t("rk.quick")}</div>
                   <div className="chips">
-                    {RCOLS.map((c) => ({ c, n: count(c.test) }))
-                      .filter(({ n }) => n > 0)
+                    {colCounts
+                      .filter(({ n }) => n !== 0)
                       .map(({ c, n }) => (
                         <button type="button" key={c.id} className="chip" onClick={() => navigate(`/recipes/c/col/${c.id}`)}>
                           <E k={c.e} />
                           {t(`rk.col.${c.id}` as Key)}
-                          <span className="cn">{n}</span>
+                          {n !== null && <span className="cn">{n}</span>}
                         </button>
                       ))}
                   </div>

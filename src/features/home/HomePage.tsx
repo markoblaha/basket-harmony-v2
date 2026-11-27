@@ -94,7 +94,7 @@ export function HomePage() {
   const stats = useListStats(household.id);
   const sessions = useHubSessions(household.id);
   const plans = useRecipePlans(household.id);
-  const recipes = useRecipes(household.id);
+  const recipes = useRecipes(household.id, { defer: true });
   const names = useProfiles().data;
 
   const { open, missing } = useMemo(() => {

@@ -443,9 +443,16 @@ const words = (s: string) => normalizeName(s).split(/[^a-z0-9]+/).filter((w) => 
 
 export function recommendations(catalog: Recipe[], recentProducts: string[], count = 5) {
   const bought = recentProducts.map(words);
+  // ~20 000 surovín knihy, ale len ~400 rôznych potravín – výsledok sa pamätá podľa názvu potraviny.
+  const seen = new Map<string, boolean>();
   const boughtFood = (foodName: string) => {
-    const w = words(foodName);
-    return w.length > 0 && bought.some((b) => w.every((x) => b.includes(x)));
+    let hit = seen.get(foodName);
+    if (hit === undefined) {
+      const w = words(foodName);
+      hit = w.length > 0 && bought.some((b) => w.every((x) => b.includes(x)));
+      seen.set(foodName, hit);
+    }
+    return hit;
   };
   const scored = catalog.map((r) => {
     const hits: string[] = [];

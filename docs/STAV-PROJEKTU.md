@@ -1403,6 +1403,24 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     sa porovná odtlačok (počet, posledná zmena, počet zdrojov) a stiahne sa len pri zmene, pri odhlásení sa maže;
     rozmazané pozadie len pri aktuálnej a susedných kartách. Výsledok: Recepty 8,4 → 7,1 s (prvý štart) a 3,5 s
     (ďalšie), Ochutnávač 6,3 → 2,8 s, záseky pri posúvaní 3 390 → 271 ms. Pri zmene `BOOK_COLS` zvýšiť `BOOK_CACHE`.
+    **Revízia výkonu celej appky (27. 11., druhá sťažnosť):** meranie všetkých obrazoviek (CPU 4×, 4G, Playwright +
+    profil procesora). Nálezy a opravy: „Všetky recepty“ 13 s a hľadanie 4,8 s – kreslilo sa naraz 1 417 kariet/riadkov
+    → `components/useIncremental.tsx` (po 24, ďalšie pri posúvaní, pamätá počet pre návrat; funguje aj v okne Sheet);
+    ceny/„mám doma“ (`useRecipeFacts`) počítané pre celú knihu pri každom otvorení → lenivo len zobrazené karty,
+    zvyšok vo voľnom čase (requestIdleCallback), triedenie podľa už spočítaných; spoločná pamäť cien sa medzi
+    obrazovkami nezdieľala (každá mala vlastné `find`/`est`/`isHome`) → jednotné inštancie (`recipeIndex`,
+    `estimatorFor`, `isHomeFor`); okno plánovania triedilo celú knihu pri každom vykreslení stránky (aj zatvorené);
+    odporúčania podľa nákupov vo voľnom čase + pamäť podľa potraviny; úvodná obrazovka sťahovala knihu hneď
+    (`useRecipes(…, { defer: true })`); `formatNumber` rýchla cesta (overená na 2 mil. prípadoch = Intl); hlavička
+    číta posun najviac raz za snímok; kniha pri návrate do appky bez zmeny nespracúva nič (`heldFp`);
+    `backdrop-filter` zo zoznamov/kariet v posúvanom obsahu preč (`styles/perf.css`, ostáva na lištách a nad fotkami);
+    servisný program čaká na sieť pri štarte 1,2 s namiesto 3,5 s (VERSION nezmenená, aby ostali fotky);
+    `vite:preloadError` → jedno obnovenie. **Oprava chyby:** zoznam v okne plánovania sa scvrkol na výšku okna
+    a nedal sa posúvať (vidno ~10 receptov) – `.sh-body > * { flex-shrink: 0 }`. Výsledky (pred → po):
+    Všetky recepty 13,1 s → 0,26–0,57 s, hľadanie 4,8 s → 0,04–0,25 s, Recepty 2,4 s → 0,3–0,4 s (bez sťahovania),
+    detail receptu 1,1 → 0,3 s, Ochutnávač 1,8 → 0,3 s, obsah po štarte viditeľný za ~0,7–0,95 s.
+    Neurobené (malý prínos/riziko): prekódovanie 1 682 náhľadov na menšie (fotky drží servisný program),
+    zmenšenie CSS 373 kB a rozdelenie hlavného balíka 742 kB (React 202 kB, ikony 64 kB).
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

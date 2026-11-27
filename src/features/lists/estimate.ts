@@ -2,7 +2,7 @@
  * Odhad ceny položiek a zoznamov z katalógu domácnosti (item_catalog) – rovnaký výpočet v zozname,
  * v Nákupoch aj na Domove. Názov položky sa rozpozná raz (resolveName) a výsledok sa pamätá.
  */
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { emojiFor, storeKeyOf } from "@/mockup/kit";
 import { useItemCatalog, useItems, type Item } from "./api";
 import { estimate, resolveName, type Estimate, type ItemCatalog, type Resolved } from "./itemCatalog";
@@ -17,30 +17,32 @@ export type Estimator = {
 
 export function useEstimator(householdId: string): Estimator {
   const catalog = useItemCatalog(householdId).data;
-  const cache = useMemo(() => new Map<string, Resolved | null>(), [catalog]);
-  const resolve = useCallback(
-    (name: string) => {
-      if (!catalog) return null;
-      if (!cache.has(name)) cache.set(name, resolveName(catalog, name));
-      return cache.get(name)!;
-    },
-    [catalog, cache],
-  );
-  const est = useCallback(
-    (item: Pick<Item, "name" | "quantity" | "unit">, storeKey: string | null) => estimate(resolve(item.name), item.quantity, item.unit, storeKey, storeKeyOf),
-    [resolve],
-  );
-  const emoji = useCallback(
-    (name: string, categoryId?: string | null) => {
-      const r = resolve(name);
-      const kind = r?.level === "brand" ? (r.members[0]?.kind ?? r.members[0]?.name) : null;
-      return emojiFor(kind ? `${kind} ${name}` : name, categoryId ?? r?.category);
-    },
-    [resolve],
-  );
-  // Rovnaký objekt, kým sa nezmení katalóg – inak by sa výpočty závislé od odhadu (ceny všetkých receptov knihy)
-  // opakovali pri každom vykreslení, napr. pri každom posune v Ochutnávači.
-  return useMemo(() => ({ catalog, resolve, est, emoji }), [catalog, resolve, est, emoji]);
+  return estimatorFor(catalog);
+}
+
+/*
+ * Jeden odhadovač pre všetky obrazovky, kým sa nezmení katalóg cien: rovnaký objekt aj spoločná pamäť
+ * vyhľadaných názvov (resolveName je drahé a recepty knihy majú tisíce surovín). Inak by každá obrazovka
+ * hľadala ceny odznova a výpočty závislé od odhadu (ceny kariet receptov) by sa opakovali pri každom vykreslení.
+ */
+let estMemo: { catalog: ItemCatalog | undefined; val: Estimator } | null = null;
+function estimatorFor(catalog: ItemCatalog | undefined): Estimator {
+  if (estMemo && estMemo.catalog === catalog) return estMemo.val;
+  const cache = new Map<string, Resolved | null>();
+  const resolve = (name: string) => {
+    if (!catalog) return null;
+    if (!cache.has(name)) cache.set(name, resolveName(catalog, name));
+    return cache.get(name)!;
+  };
+  const est = (item: Pick<Item, "name" | "quantity" | "unit">, storeKey: string | null) => estimate(resolve(item.name), item.quantity, item.unit, storeKey, storeKeyOf);
+  const emoji = (name: string, categoryId?: string | null) => {
+    const r = resolve(name);
+    const kind = r?.level === "brand" ? (r.members[0]?.kind ?? r.members[0]?.name) : null;
+    return emojiFor(kind ? `${kind} ${name}` : name, categoryId ?? r?.category);
+  };
+  const val = { catalog, resolve, est, emoji };
+  estMemo = { catalog, val };
+  return val;
 }
 
 export type Totals = { v: number; lo: number; hi: number; priced: number; n: number };

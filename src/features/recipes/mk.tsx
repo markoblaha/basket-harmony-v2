@@ -2,7 +2,7 @@
  * Spoločné časti receptov z mockupu (prototyp/src/cookbook.jsx, logic.js): karta receptu, kategórie
  * s fotkami, rýchly výber, „mám doma“ pri surovinách a cena za porciu z bločkov domácnosti.
  */
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { t } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import { eur, recipeArt } from "@/mockup/kit";
@@ -119,11 +119,18 @@ export function usePantry() {
 }
 const homeDefault = (row: Row) => (row.food ? pantry.includes(row.food) : false);
 
+let isHomeMemo: { map: HaveMap; pk: unknown; fn: (rid: string, row: Row) => boolean } | null = null;
+function isHomeFor(map: HaveMap, pk: unknown) {
+  if (!isHomeMemo || isHomeMemo.map !== map || isHomeMemo.pk !== pk) isHomeMemo = { map, pk, fn: (rid: string, row: Row) => map[rid]?.[row.key] ?? homeDefault(row) };
+  return isHomeMemo.fn;
+}
+
 /** Čo mám pri recepte doma (ťuk prepne). Bez ťuknutia podľa „Čo mám doma“ (predvolene soľ, olej, korenie…). */
 export function useHave() {
   const map = useSyncExternalStore(subscribe, () => have);
   const pk = useSyncExternalStore(subscribe, () => pantry);
-  const isHome = useCallback((rid: string, row: Row) => map[rid]?.[row.key] ?? homeDefault(row), [map, pk]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Spoločná funkcia pre všetky obrazovky, kým sa „mám doma“ nezmení (na jej totožnosti stojí pamäť cien kariet).
+  const isHome = useMemo(() => isHomeFor(map, pk), [map, pk]);
   const toggle = useCallback((rid: string, row: Row) => {
     const cur = have[rid]?.[row.key] ?? homeDefault(row);
     have = { ...have, [rid]: { ...have[rid], [row.key]: !cur } };
@@ -155,24 +162,69 @@ export function recipeRows(r: Recipe, portions: number, find: (id: string) => Re
   });
 }
 
-/** Cena za porciu a „máte všetko“ pre zoznam kariet (počíta sa raz). */
+export type Fact = { cost: number; have: number; all: number };
+/** Lenivá mapa údajov kariet: `get` spočíta recept až keď ho treba, `peek` len pozrie, `done` = spočítané všetky. */
+export type Facts = { get: (id: string) => Fact | undefined; peek: (id: string) => Fact | undefined; done: boolean };
+
+/*
+ * Cena za porciu a „máte všetko“ pre karty receptov. Výpočet jedného receptu je drahý (zlúčenie surovín, nákupný plán,
+ * odhad ceny) a kniha má 1 400+ receptov – naraz by to na telefóne trvalo sekundy. Preto sa počíta len recept, ktorý
+ * sa práve zobrazuje, a zvyšok po malých dávkach vo voľnom čase (requestIdleCallback). Výsledky sú spoločné pre
+ * všetky obrazovky (Recepty, Zbierka, Ochutnávač), kým sa nezmenia ceny, recepty alebo „mám doma“.
+ */
+let shared: { find: unknown; est: unknown; isHome: unknown; map: Map<string, Fact> } | null = null;
+function factsMap(find: unknown, est: unknown, isHome: unknown) {
+  if (!shared || shared.find !== find || shared.est !== est || shared.isHome !== isHome) shared = { find, est, isHome, map: new Map() };
+  return shared.map;
+}
+const idle = (fn: (deadline: { timeRemaining: () => number }) => void) =>
+  typeof requestIdleCallback === "function" ? requestIdleCallback(fn, { timeout: 1500 }) : (setTimeout(() => fn({ timeRemaining: () => 8 }), 30) as unknown as number);
+const cancelIdle = (id: number) => (typeof cancelIdleCallback === "function" ? cancelIdleCallback(id) : clearTimeout(id));
+
 export function useRecipeFacts(householdId: string, recipes: Recipe[], find: (id: string) => Recipe | undefined) {
   const est = useEstimator(householdId);
   const { isHome } = useHave();
-  const facts = useMemo(() => {
-    const m = new Map<string, { cost: number; have: number; all: number }>();
-    for (const r of recipes) {
+  const [done, setDone] = useState(false);
+  const base = useMemo(() => {
+    const map = factsMap(find, est, isHome);
+    const byId = new Map(recipes.map((r) => [r.id, r]));
+    const calc = (r: Recipe): Fact => {
       const rows = recipeRows(r, r.portions, find, est, isHome);
-      const cost = fullCost(rows.filter((x) => !x.staple)) / Math.max(1, r.portions);
-      m.set(r.id, { cost, have: rows.filter((x) => x.home).length, all: rows.length });
-    }
-    return m;
+      const f = { cost: fullCost(rows.filter((x) => !x.staple)) / Math.max(1, r.portions), have: rows.filter((x) => x.home).length, all: rows.length };
+      map.set(r.id, f);
+      return f;
+    };
+    const get = (id: string) => {
+      const f = map.get(id);
+      if (f) return f;
+      const r = byId.get(id);
+      return r ? calc(r) : undefined;
+    };
+    return { map, recipes, calc, get, peek: (id: string) => map.get(id) };
   }, [recipes, find, est, isHome]);
+  // Dopočítanie zvyšku vo voľnom čase po malých dávkach (bez zásekov pri posúvaní či písaní).
+  useEffect(() => {
+    let k = 0;
+    let id = 0;
+    const { map, recipes: list, calc } = base;
+    const step = (d: { timeRemaining: () => number }) => {
+      while (k < list.length && d.timeRemaining() > 4) {
+        const r = list[k++]!;
+        if (!map.has(r.id)) calc(r);
+      }
+      if (k < list.length) id = idle(step);
+      else setDone(true);
+    };
+    setDone(list.every((r) => map.has(r.id)));
+    id = idle(step);
+    return () => cancelIdle(id);
+  }, [base]);
+  const facts = useMemo<Facts>(() => ({ get: base.get, peek: base.peek, done }), [base, done]);
   return { facts, est, isHome };
 }
 
 /** Karta receptu – rovnaká všade: obrázok, názov, čas a cena za porciu. */
-export function RCard({ r, onOpen, wide, fav, fact }: { r: Recipe; onOpen: () => void; wide?: boolean; fav?: boolean; fact?: { cost: number; have: number; all: number } }) {
+export function RCard({ r, onOpen, wide, fav, fact }: { r: Recipe; onOpen: () => void; wide?: boolean; fav?: boolean; fact?: Fact }) {
   const a = art(r);
   const meta = [recipeTime(r), fact && fact.cost > 0 ? t(r.portions > 1 ? "rk.perPortion" : "rk.perRecipe", { price: eur(fact.cost) }) : ""].filter(Boolean).join(" · ");
   return (

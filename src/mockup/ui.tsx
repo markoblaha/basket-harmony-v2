@@ -80,9 +80,22 @@ export function Back({ label, onClick, cls = "" }: { label: string; onClick: () 
 export function useScrolled(at = 8) {
   const [on, setOn] = useState(() => window.scrollY > at);
   useEffect(() => {
-    const f = () => setOn(window.scrollY > at);
+    // Len pri zmene stavu (nie pri každom pohybe posúvania – to by zbytočne budilo React).
+    let last = window.scrollY > at;
+    let raf = 0;
+    const f = () => {
+      if (raf) return; // najviac raz za snímok
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const v = window.scrollY > at;
+        if (v !== last) setOn((last = v));
+      });
+    };
     window.addEventListener("scroll", f, { passive: true });
-    return () => window.removeEventListener("scroll", f);
+    return () => {
+      window.removeEventListener("scroll", f);
+      cancelAnimationFrame(raf);
+    };
   }, [at]);
   return on;
 }

@@ -95,7 +95,7 @@ export function TastePage() {
         pool,
         {
           have: (id) => {
-            const f = facts.get(id);
+            const f = facts.peek(id); // len už spočítané – kolo sa nesmie zaseknúť výpočtom celej knihy
             return f ? f.have / Math.max(1, f.all) : 0;
           },
           seen: read(local, SEEN, {}),
@@ -149,7 +149,7 @@ export function TastePage() {
   useEffect(() => {
     const id = items[cur];
     if (id && !isBreak(id)) write(local, SEEN, { ...read(local, SEEN, {}), [id]: Date.now() });
-    for (const k of [cur + 1, cur + 2, cur + 3]) {
+    for (const k of [cur + 1, cur + 2]) {
       const r = items[k] && !isBreak(items[k]!) ? recipes.find(items[k]!) : undefined;
       const u = r ? bookPhotos(r).urls[0] : undefined;
       if (u) new Image().src = u;
