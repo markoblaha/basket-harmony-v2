@@ -19,7 +19,8 @@ describe("kategórie receptov", () => {
     }
   });
   it("zoznam v databáze (recipe_subcategory_ok) je rovnaký ako v appke", () => {
-    const sql = readFileSync(new URL("../../../supabase/migrations/20261126000047_recipe_taxonomy.sql", import.meta.url), "utf8");
+    // posledná migrácia, ktorá funkciu prepisuje (27. 11.: pribudla podkategória sendvice)
+    const sql = readFileSync(new URL("../../../supabase/migrations/20261127000049_subcategory_sendvice.sql", import.meta.url), "utf8");
     const db = Object.fromEntries([...sql.matchAll(/when '(\w+)' then sub in \(([^)]*)\)/g)].map((m) => [m[1], [...m[2]!.matchAll(/'(\w+)'/g)].map((x) => x[1])]));
     expect(db).toEqual(Object.fromEntries(TAXONOMY.map((c) => [c.id, c.subs])));
   });
