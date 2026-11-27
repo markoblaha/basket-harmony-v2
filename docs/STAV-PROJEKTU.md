@@ -1442,6 +1442,11 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     ďalej od fotky – pri okraji farby nadväzujú. Priblíženie fotky spúšťa IntersectionObserver (40 % karty) cez triedu
     `.tst-in` priamo na karte (bez Reactu), nie až po dobehnutí posúvania. Pozor: trieda `.live` je v appke bodka
     „naživo“ (design.css) – nepoužívať ju na iné prvky.
+    **Ochutnávač – čierne pozadie pri niektorých receptoch (27. 11.):** na iPhone sa pozadie z fotky niekedy nevypočítalo
+    (karta ostala tmavá) – Safari nedovolí čítať farby z obrázka podaného servisným programom z pamäte (už videné fotky),
+    nové fotky zo siete fungovali. Oprava: ak výpočet zo zobrazenej fotky zlyhá, `requestBackdrop` stiahne dáta
+    náhľadu `-1s.webp` (fetch → blob → createImageBitmap, inak Image z blob URL) – z vlastných dát sa farby čítať
+    dajú vždy; prednačítanie susedných receptov ide rovno touto cestou. Overené zostavou s vypnutou rýchlou cestou.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na

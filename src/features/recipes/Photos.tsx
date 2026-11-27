@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { t } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import { bookPhotos } from "./kniha";
-import { backdropOf, makeBackdrop, type Backdrop } from "./tinyBg";
+import { backdropOf, makeBackdrop, requestBackdrop, type Backdrop } from "./tinyBg";
 import { art } from "./mk";
 import type { Recipe } from "./types";
 
@@ -155,6 +155,8 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
                         // rozmazané pozadie z maličkej kópie (bez CSS filtra) – priamo do štýlu, bez prekreslenia Reactom
                         const bd = makeBackdrop(img, u);
                         if (bd) applyBackdrop(img, bd, k === 0);
+                        // Safari: farby zo zobrazenej fotky niekedy nejdú čítať – pozadie z dát náhľadu
+                        else void requestBackdrop(u).then((x) => x && img.isConnected && applyBackdrop(img, x, k === 0));
                       }
                     : undefined
                 }

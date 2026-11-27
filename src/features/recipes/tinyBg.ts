@@ -33,12 +33,63 @@ function boxBlur(src: Uint8ClampedArray, dst: Uint8ClampedArray, w: number, h: n
   }
 }
 
-/** Vypočíta (raz) pozadie a farbu z načítanej fotky; fotky sú z tej istej domény, plátno sa dá čítať. */
+/**
+ * Rýchla cesta z už zobrazenej fotky. Safari na iPhone však niekedy nedovolí čítať farby z obrázka, ktorý podal
+ * servisný program z pamäte (plátno je „zablokované“) – vtedy vráti undefined a použije sa requestBackdrop.
+ */
 export function makeBackdrop(img: HTMLImageElement, url: string): Backdrop | undefined {
   const hit = cache.get(url);
   if (hit) return hit;
+  if (!img.naturalWidth) return undefined;
+  return compute(img, img.naturalWidth, img.naturalHeight, url);
+}
+
+const pending = new Map<string, Promise<Backdrop | undefined>>();
+/**
+ * Spoľahlivá cesta: stiahne priamo dáta malého náhľadu fotky (-1s.webp, ~23 kB, väčšinou už v pamäti) a rozbalí ich
+ * mimo hlavného vlákna (createImageBitmap). Z vlastných dát sa farby čítať dajú vždy – nezáleží, odkiaľ obrázok prišiel.
+ */
+export function requestBackdrop(url: string): Promise<Backdrop | undefined> {
+  const hit = cache.get(url);
+  if (hit) return Promise.resolve(hit);
+  const wait = pending.get(url);
+  if (wait) return wait;
+  const src = url.replace(/-1\.webp$/, "-1s.webp");
+  const p = fetch(src)
+    .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("photo"))))
+    .then(async (blob) => {
+      if (typeof createImageBitmap === "function") {
+        const bm = await createImageBitmap(blob).catch(() => null); // ak to prehliadač nevie, klasický obrázok nižšie
+        if (bm) {
+          try {
+            return compute(bm, bm.width, bm.height, url);
+          } finally {
+            bm.close();
+          }
+        }
+      }
+      const obj = URL.createObjectURL(blob);
+      try {
+        const im = new Image();
+        im.src = obj;
+        await im.decode();
+        return compute(im, im.naturalWidth, im.naturalHeight, url);
+      } finally {
+        URL.revokeObjectURL(obj);
+      }
+    })
+    .catch(() => undefined)
+    .finally(() => pending.delete(url));
+  pending.set(url, p);
+  return p;
+}
+
+/** Výpočet pozadia a farby z obrázka (fotka, náhľad alebo rozbalené dáta). */
+function compute(img: CanvasImageSource, nw: number, nh: number, url: string): Backdrop | undefined {
+  const hit = cache.get(url);
+  if (hit) return hit;
   try {
-    if (!img.naturalWidth || typeof document === "undefined") return undefined;
+    if (!nw || !nh || typeof document === "undefined") return undefined;
     // plátno v tvare obrazovky (na výšku) – pozadie sa zobrazí 1:1 na celú kartu (background-size 100% 100%)
     const ratio = Math.min(2.4, Math.max(1.2, (window.innerHeight || 852) / (window.innerWidth || 393)));
     const W = 96;
@@ -49,8 +100,6 @@ export function makeBackdrop(img: HTMLImageElement, url: string): Backdrop | und
     const ctx = c.getContext("2d", { willReadFrequently: true });
     if (!ctx) return undefined;
     ctx.imageSmoothingQuality = "high";
-    const nw = img.naturalWidth;
-    const nh = img.naturalHeight;
     const wide = nw / nh > 0.8;
     // fotka na šírku: nakreslí sa presne tam, kde je na obrazovke (celá šírka, stred v 39 % výšky – kniha.css),
     // a nad ňou aj pod ňou sa zrkadlovo predĺži. Po rozmazaní tak pozadie pri okraji fotky pokračuje jej farbami
@@ -133,8 +182,6 @@ export function preloadPhoto(url: string) {
   const img = new Image();
   img.decoding = "async";
   img.src = url;
-  void img
-    .decode()
-    .then(() => makeBackdrop(img, url))
-    .catch(() => undefined);
+  void img.decode().catch(() => undefined);
+  void requestBackdrop(url);
 }
