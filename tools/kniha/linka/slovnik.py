@@ -115,3 +115,6 @@ EQ += [("prsa","prsn"),("lzick","lyzick"),("popr","prip")]
 EQ += [("petrzel","vnat"),("rerich","zeruch"),("rapikat","stopkov"),("zlut","zlt"),("lepiv","lepkav"),("lusten","strukov"),("cock","sosov"),("orisek","oriesok"),("syrovat","srvat"),
  ("zpusob","sposob"),("noky","nok"),("videnska","viedensk"),("blocek","blok"),("barev","farieb"),("tri","troch"),("hrneck","hrnc"),("pomouc","pomuc"),("vysypani","vysypan")]
 IGN |= set("paloucku palouckem castello trawlic soave arriba gross atco alpengut pinot grigio premium cerstva porce reznikova".split())
+EQ += [("pres","cez"),("oloup","osup"),("dzus","stav"),("chrest","sparg"),("lilek","baklazan"),("sladk","batat"),("brambor","batat"),("cizrn","cicer"),("jahl","psen"),("neboli","alias"),
+ ("skopov","baran"),("vykap","odkvap"),("pulmesic","mesiac"),("castecn","ciastocn"),("klink","mesiac"),("cel","cel"),("hrnk","hrnc")]
+IGN |= set("znacka apetina alnatura".split())

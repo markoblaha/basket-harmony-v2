@@ -49,7 +49,7 @@ soľ | soľ | sol | 0 |  | Na zálievku
 Do pohára navrstvite kuskus, hrášok, fetu, petržlenovú vňať a orechy.
 [Na zálievku] Všetky ingrediencie na zálievku rozmixujte a dajte do uzatvárateľnej nádoby.
 Pred podávaním zalejte obsah pohára horúcou vodou (mala by siahať zhruba 1 cm nad vrstvu kuskusu), pohár uzavrite a nechajte kuskus nasiaknuť. Potom prelejte zálievkou, opatrne premiešajte a môžete jesť.
-Ak chcete, dajte si fetu bokom, tak sa v horúcom prostredí nerozpustí a zostanú vám pekné kúsky. A ak chcete zachovať petržlenovú vňať čerstvú, dajte ju zvlášť k fete a všetko prisypte až po zaliatí zálievkou.
+TIP: Ak chcete, dajte si fetu bokom, tak sa v horúcom prostredí nerozpustí a zostanú vám pekné kúsky. A ak chcete zachovať petržlenovú vňať čerstvú, dajte ju zvlášť k fete a všetko prisypte až po zaliatí zálievkou.
 
 === jahly_s_bobem_zahradnim
 nazov: Pšeno so záhradným bôbom
@@ -86,8 +86,7 @@ jazyk: cs
 [postup]
 Do hrnca vlejte dva litre vody, pridajte lyžicu soli a dajte zohriať.
 Keď bude voda horúca, ale ešte nie vriaca, začnite za stáleho miešania pridávať 250 g kukuričnej múky na polentu.
-Hodinu varte na miernom plameni; často premiešavajte.
-Polenta je hotová, keď vstrebe všetku vodu.
+Hodinu varte na miernom plameni; často premiešavajte. Polenta je hotová, keď vstrebe všetku vodu.
 
 === karotkovy_pilaf
 nazov: Mrkvový pilaf

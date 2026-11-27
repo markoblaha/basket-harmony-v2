@@ -1357,6 +1357,25 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     **Oprava: kniha sa čítala len do 1000 receptov** (predvolený limit Supabase) – nad 1000 chýbali kategórie aj recepty.
     `useBookRecipes` teraz číta `book_recipes` aj `book_sources` po stránkach. Overené v testovacej appke: 12 kategórií,
     spolu 1 207 receptov, otvorené recepty z ryby/múčne/raňajky/pizza.
+    **Fotky so stužkou a doplnenie tenkých podkategórií (27. 11.):** 5 receptov Lidla s vianočnou stužkou „Vianoce plné
+    chutí a zážitkov / Deluxe“ priamo vo fotke (losos so špenátom, krevety v cestíčku, losos v sójovo-zázvorovej marináde,
+    krevetový šalát, bruschetty s krevetami) skryté stavom `quarantine` (nič zmazané, dá sa vrátiť). Fotka z iného receptu
+    sa nepoužila – ukazovala by iné jedlo a porušila pravidlo „fotky len zo stránky receptu“; Kuchyně Lidlu CZ tie isté
+    recepty nemá. Logá orezané (gnocchi s krevetami – „Recept z lásky“, karamelový puding – Dr. Oetker).
+    `davka30` (batch 58): 42 receptov z **Kuchyne Lidlu CZ** (kuchynelidlu.cz – šéfkuchári Paulus, Ihnačák, Lucque,
+    Böhmová; preklad do slovenčiny): žemľové, chlpaté, karlovarské, hrnčekové, špekové knedle, pirohy s lososom, ravioli,
+    taštičky, špecle, noky, hubový quiche, slané koláče, kaše, lievance, smoothie, nátierky, rizotá, srbské rizoto.
+    `davka31` (batch 59): 28 redakčných receptov **Apetitu** (pelmene, gyoza, pirohy, lečo pirohy, zemiakový quiche, mac and
+    cheese, zapečené cestoviny, overnight oats, bircher müsli, chia puding, bulgur, kuskus, pšeno, polenta, pilaf,
+    cestovinové šaláty). Vyradené: duplicity so slovenskými receptami Lidla (porovnanie surovín – taštičky s feniklom,
+    špenátové knedle, bulgur s mletým mäsom, morčací cestovinový šalát, zeleninové lasagne), bez porcií, odkaz na iný recept
+    (cesto na quiche, ossobuco, „základný recept“), fotobanka/používatelia/reklama na Apetite, rozmazaná fotka (polenta,
+    kuracie pirohy), chyby stránky (200 × filé). Kontroly: `overit` 0 chýb; `presne` – zvyšné hlásenia sú vynechané odkazy
+    na videá Kulinárskej akadémie Lidla a nadpis = názov receptu. Linka: podpora kuchynelidlu.cz (`struktura.cjs`,
+    `overit.py`), voľba `fotka_overena` (hladké jedlo ako knedľa má nízku „ostrosť“, fotka prezretá ručne), slovník CZ→SK.
+    **Stav podkategórií:** pirohy 11, knedle 12, halušky 10, slané koláče 12, kaše 15, zapekané 11, cestovinové šaláty 11,
+    obilniny 15. **Spolu 1 272 receptov.** Do cieľov z POSTUP.md chýba: cestoviny (75/120), bez mäsa (58/100),
+    raňajky (62/80), šaláty (54/70), hydina (109/120).
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)

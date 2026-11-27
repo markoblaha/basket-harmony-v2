@@ -15,7 +15,7 @@ jazyk: cs
 200 g jahňacieho mäsa, možno nahradiť baraním | jahňacie mäso | jahnacie | 200 | g | Na plnku
 1/2 cibule | cibuľa | cibula | 0.5 | ks | Na plnku
 1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Na plnku
-1 čajová lyžička mletého koriandra | koriander | koriander | 1 | lyzicka | Na plnku
+1 čajová lyžička čerstvého mletého koriandra | koriander | koriander | 1 | lyzicka | Na plnku
 soľ | soľ | sol | 0 |  | Na plnku
 čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na plnku
 ## Na omáčku
