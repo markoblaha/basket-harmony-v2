@@ -29,6 +29,11 @@ export const RCOLS: { id: string; e: string; test: ((r: Recipe) => boolean) | nu
   { id: "rychle", e: "timer", test: (r) => r.minutes <= 30 },
   { id: "deti", e: "teddy", test: (r) => r.tags.includes("deti") },
   { id: "lacne", e: "coin", test: null },
+  // Prierezové výbery podľa štítkov receptov (book_recipes.tags): naprieč kategóriami.
+  { id: "vege", e: "broccoli", test: (r) => r.meat === "bez" && r.category !== "sladke" },
+  { id: "priloha", e: "rice", test: (r) => r.tags.includes("priloha") },
+  { id: "gril", e: "meat", test: (r) => r.tags.includes("gril") },
+  { id: "sviatocne", e: "cake", test: (r) => r.tags.includes("sviatocne") },
 ];
 
 /** Obrázok receptu z mockupu (fotka alebo 3D emoji na farebnom pozadí). */

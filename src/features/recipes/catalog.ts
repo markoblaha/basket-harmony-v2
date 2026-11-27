@@ -28,7 +28,7 @@ export const TAXONOMY: CategoryDef[] = [
   { id: "muctne", e: "dumpling", bg: "butter", hue: 40, icon: "CookingPot", subs: ["halusky", "pirohy", "knedle", "zemiakove"] },
   { id: "bezmasa", e: "broccoli", bg: "sage", hue: 110, icon: "Carrot", subs: ["zeleninove_jedla", "syr_vajcia", "strukoviny"] },
   { id: "salaty", e: "salad", bg: "sage", hue: 130, icon: "Salad", subs: ["zeleninove_salaty", "cestovinove_salaty", "masove_salaty"] },
-  { id: "pizza", e: "pizza", bg: "rose", hue: 10, icon: "Pizza", subs: ["pizza", "slane_kolace", "chlieb"] },
+  { id: "pizza", e: "pizza", bg: "rose", hue: 10, icon: "Pizza", subs: ["pizza", "slane_kolace", "chlieb", "sendvice"] },
   { id: "ranajky", e: "pancakes", bg: "butter", hue: 50, icon: "Egg", subs: ["sladke_ranajky", "slane_ranajky", "kase"] },
   { id: "sladke", e: "cake", bg: "rose", hue: 340, icon: "CakeSlice", subs: ["torty", "cheesecaky", "kolace_rezy", "kysnute", "zakusky", "cukrovie", "muffiny", "dezerty", "sladke_jedla"] },
 ];
