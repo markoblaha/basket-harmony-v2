@@ -15,7 +15,10 @@
 .bhm .phs-i { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always; background-size: cover; background-position: center; background-color: #1c1c1c; }
 .bhm .phs > .phs-i { width: 100%; }
 .bhm .phs-i img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
-.bhm .phs.feed .phs-i.on img { animation: kb-zoom 7s cubic-bezier(.2, .6, .3, 1) forwards; will-change: transform; }
+/* Pomalé priblíženie fotky: hneď ako je recept na obrazovke (trieda .tst-in z TastePage – priamo v stránke, bez čakania
+   na dobehnutie posúvania), na aktuálnej fotke receptu (.cur). */
+.bhm .phs.feed .phs-i.cur img { will-change: transform; }
+.bhm .tst-card.tst-in .phs.feed .phs-i.cur img { animation: kb-zoom 7s cubic-bezier(.2, .6, .3, 1) forwards; }
 /*
  * Ochutnávač: fotka na šírku sa ukáže celá, za ňou rozmazaná kópia tej istej fotky (vypočítaná raz v tinyBg.ts –
  * vzhľad ako blur(30px) brightness(.8) saturate(1.15), ale bez CSS filtra pri posúvaní). Pod fotkou farba jedla
@@ -23,13 +26,14 @@
  * aby fotka splynula s pozadím bez ostrej hrany.
  */
 .bhm .phs.feed .phs-i { background-color: rgb(var(--tint, 18 18 20)); }
-.bhm .phs.feed .phs-i::before { content: ""; position: absolute; inset: 0; background: var(--bg) center / cover no-repeat; opacity: 0; transition: opacity .4s ease; }
+.bhm .phs.feed .phs-i::before { content: ""; position: absolute; inset: 0; background: var(--bg) center / 100% 100% no-repeat; opacity: 0; transition: opacity .4s ease; }
 .bhm .phs.feed .phs-i[data-bg]::before { opacity: 1; }
 .bhm .phs.feed .phs-i img { position: relative; }
 .bhm .phs.feed .phs-i img.wide {
   position: absolute; left: 0; top: 39%; width: 100%; height: auto; translate: 0 -50%; object-fit: cover;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%);
+  /* prechod len na samom okraji (~6 % výšky fotky) s plynulou krivkou – jedlo ostáva ostré */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / .3) 1.4%, rgb(0 0 0 / .66) 2.9%, rgb(0 0 0 / .9) 4.4%, #000 6%, #000 94%, rgb(0 0 0 / .9) 95.6%, rgb(0 0 0 / .66) 97.1%, rgb(0 0 0 / .3) 98.6%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / .3) 1.4%, rgb(0 0 0 / .66) 2.9%, rgb(0 0 0 / .9) 4.4%, #000 6%, #000 94%, rgb(0 0 0 / .9) 95.6%, rgb(0 0 0 / .66) 97.1%, rgb(0 0 0 / .3) 98.6%, transparent 100%);
 }
 @keyframes kb-zoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 .bhm .phs-cnt { position: absolute; right: 12px; bottom: 40px; z-index: 3; height: 26px; padding: 0 9px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 750; color: #fff; background: rgb(0 0 0 / .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-variant-numeric: tabular-nums; pointer-events: none; }
@@ -51,7 +55,7 @@
 .bhm .phs.feed .phs-cnt { top: calc(var(--sat) + 76px); bottom: auto; right: 14px; }
 .bhm .phs.feed .phs-nav { top: 46%; }
 @media (prefers-reduced-motion: reduce) {
-  .bhm .phs.feed .phs-i.on img, .bhm .phs-seg i.c.run::after { animation: none; }
+  .bhm .tst-card.tst-in .phs.feed .phs-i.cur img, .bhm .phs-seg i.c.run::after { animation: none; }
 }
 
 /* Ochutnávač 2.0 */

@@ -128,7 +128,7 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
         {urls.map((u, k) => (
           <div
             key={u}
-            className={`phs-i${k === i && active ? " on" : ""}`}
+            className={`phs-i${k === i ? " cur" : ""}${k === i && active ? " on" : ""}`}
             style={feed ? ({ "--bg": backdropOf(u)?.bg } as CSSProperties) : k === 0 && small ? { backgroundImage: `url(${small})` } : undefined}
             data-bg={feed && backdropOf(u) ? "" : undefined}
             role="group"

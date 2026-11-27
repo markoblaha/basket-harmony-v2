@@ -132,6 +132,21 @@ export function TastePage() {
     if (items.length) write(session, SESSION, { ids: items, cur, at: Date.now() } satisfies Session);
   }, [items, cur]);
 
+  // Pomalé priblíženie fotky sa spustí hneď, ako je karta z väčšej časti na obrazovke (aj počas dobehu posúvania).
+  // Prepína sa len trieda .tst-in priamo na karte – žiadne prekreslenie Reactom, takže docvaknutie sa nepreruší.
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.target.classList.toggle("tst-in", e.intersectionRatio >= 0.4);
+      },
+      { root, threshold: [0, 0.4] },
+    );
+    root.querySelectorAll(".tst-card").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [items.length]);
+
   // Aktuálna karta sa určí až keď posúvanie dobehne a karta docvakne (scrollend, inde chvíľa ticha po poslednom
   // posune). Predtým ju menil IntersectionObserver uprostred pohybu prsta: appka vtedy prestavala feed (obsah ďalších
   // kariet, animácie, zápis do pamäte) a Safari na iPhone prerušilo docvaknutie – feed na okamih zastal medzi kartami.

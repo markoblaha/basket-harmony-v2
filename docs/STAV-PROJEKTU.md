@@ -1437,6 +1437,11 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     prechádza spodok karty pod textom; fotka na šírku s rozpitým horným a dolným okrajom (mask-image), tvar fotky
     známy vopred (bez poskočenia). Rozhranie: typografia (krajina, názov max. 3 riadky, údaje v riadku s bodkami),
     jednotné tlačidlá vpravo a v lište bez rozmazania, väčšie „Celý recept“, skryté „1/1“.
+    **Ochutnávač – okraj fotky a priblíženie (27. 11.):** prechod fotky do pozadia len na samom okraji (~6 % výšky,
+    plynulá krivka); pozadie sa skladá podľa polohy fotky a nad/pod ňou sa fotka zrkadlovo predĺži, jas sa stmavuje až
+    ďalej od fotky – pri okraji farby nadväzujú. Priblíženie fotky spúšťa IntersectionObserver (40 % karty) cez triedu
+    `.tst-in` priamo na karte (bez Reactu), nie až po dobehnutí posúvania. Pozor: trieda `.live` je v appke bodka
+    „naživo“ (design.css) – nepoužívať ju na iné prvky.
     **Na upratanie:** v testovacej DB ostala pomocná tabuľka `_upload_steps` (kópia nahraných krokov, nič iné ju nepoužíva) – zmazať:
     `drop table public._upload_steps;` (čaká na potvrdenie majiteľa).
     **Nič vymyslené – čistenie (21. 11., pokyn majiteľa):** z 406 tipov a upozornení pri krokoch ostalo 133, ktoré sú na
