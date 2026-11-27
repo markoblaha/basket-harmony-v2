@@ -1,0 +1,143 @@
+=== 3x_ovesna_kase_pres_noc
+nazov: 3× ovsená kaša cez noc – overnight oats
+pod: kase
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/3x-ovesna-kase-pres-noc | Apetit | Redakcia Apetit | 4.0 | 23
+jazyk: cs
+[suroviny]
+## Na spoločný základ (na 1 porciu)
+1/3 hrnčeka jemných ovsených vločiek | ovsené vločky | ovsene_vlocky | 0.33 | hrncek | Na spoločný základ (na 1 porciu)
+1/4 hrnčeka mlieka (môže byť aj rastlinné) | mlieko | mlieko | 0.25 | hrncek | Na spoločný základ (na 1 porciu)
+2 polievkové lyžice jogurtu gréckeho typu (možno použiť aj rastlinnú variantu) | grécky jogurt | jogurt_grecky | 2 | lyzica | Na spoločný základ (na 1 porciu)
+1 polievková lyžica chia semienok | chia semienka | chia | 1 | lyzica | Na spoločný základ (na 1 porciu)
+## Na ovsenú kašu à la mrkvová torta
+1/4 hrnčeka mrkvy nahrubo nastrúhanej (asi 1 malý kus) | mrkva | mrkva | 0.25 | hrncek | Na ovsenú kašu à la mrkvová torta
+2 polievkové lyžice nalámaných pekanových orechov (asi 1 hrsť) | pekanové orechy | orechy | 2 | lyzica | Na ovsenú kašu à la mrkvová torta
+1 štipka mletej škorice | škorica | skorica | 1 | stipka | Na ovsenú kašu à la mrkvová torta
+2 polievkové lyžice javorového sirupu | javorový sirup | javorovy_sirup | 2 | lyzica | Na ovsenú kašu à la mrkvová torta
+## Na ovsenú kašu cez noc s banánmi a orechmi
+1 banán nakrájaný na kolieska | banán | banan | 1 | ks | Na ovsenú kašu cez noc s banánmi a orechmi
+1 polievková lyžica arašidového masla | arašidové maslo | arasidove_maslo | 1 | lyzica | Na ovsenú kašu cez noc s banánmi a orechmi
+1 polievková lyžica medu | med | med | 1 | lyzica | Na ovsenú kašu cez noc s banánmi a orechmi
+2 polievkové lyžice vlašských orechov nalámaných alebo nasekaných (asi 1 hrsť) | vlašské orechy | orechy | 2 | lyzica | Na ovsenú kašu cez noc s banánmi a orechmi
+## Na ovsenú kašu cez noc à la čučoriedkový koláč
+1/4 hrnčeka čučoriedok (asi 1 hrsť) | čučoriedky | cucoriedky | 0.25 | hrncek | Na ovsenú kašu cez noc à la čučoriedkový koláč
+1 polievková lyžica čučoriedkového džemu | džem | dzem | 1 | lyzica | Na ovsenú kašu cez noc à la čučoriedkový koláč
+1/4 čajovej lyžičky vanilkového extraktu (pár kvapiek) | vanilkový extrakt | vanilka | 0.25 | lyzicka | Na ovsenú kašu cez noc à la čučoriedkový koláč
+1 štipka najemno nastrúhanej citrónovej kôry | citrónová kôra | citron_kora | 1 | stipka | Na ovsenú kašu cez noc à la čučoriedkový koláč
+1 štipka soli | soľ | sol | 1 | stipka | Na ovsenú kašu cez noc à la čučoriedkový koláč
+2 polievkové lyžice lúpaných mandlí, môžu byť aj nelúpané (asi 1 hrsť) | mandle | mandle | 2 | lyzica | Na ovsenú kašu cez noc à la čučoriedkový koláč
+[postup]
+Do misky alebo veľkého zaváracieho pohára dajte všetky suroviny zo spoločného základu a zvolenej verzie ovsenej kaše cez noc.
+Všetko dobre premiešajte a uložte na noc do chladničky. Ráno vyberte z chladničky a podávajte.
+
+=== amarantova_kase_s_malinovou_omackou
+nazov: Amarantová kaša s malinovou omáčkou
+pod: kase
+vytazok: Pre 2 osoby | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/amarantova-kase-s-malinovou-omackou | Apetit | Redakcia Apetit | 3.3 | 10
+jazyk: cs
+[suroviny]
+100 g amarantu, najlepšie namočeného cez noc do studenej vody | amarant | quinoa | 100 | g
+360 ml mandľového mlieka alebo inej rastlinnej alternatívy mlieka (napr. kokosové, ovsené,...) alebo bežné mlieko | mandľové mlieko | mandlovy_napoj | 360 | ml
+2 čajové lyžičky perníkového korenia | perníkové korenie | pernikove_korenie | 2 | lyzicka
+2 hrste orechov – zmes orechov a semienok (my sme použili pistácie, mandle, tekvicové a mleté ľanové semienka) | orechy | orechy | 2 | hrst
+javorový sirup, možno nahradiť iným sirupom alebo tekutým medom, na podávanie (množstvo podľa chuti) | javorový sirup | javorovy_sirup | 0 |
+## Na omáčku
+250 g mrazených malín | maliny | maliny | 250 | g | Na omáčku
+javorový sirup, možno nahradiť medom, na osladenie | javorový sirup | javorovy_sirup | 0 |  | Na omáčku
+4 čajové lyžičky mletých ľanových semienok, možno nahradiť chia semienkami | ľanové semienka | semienka | 4 | lyzicka | Na omáčku
+[postup]
+Do misky na kašu nalejte horúcu vodu a postavte ju bokom. Tým misku nahrejete.
+Amarant prepláchnite a nasypte do kastrólika, pridajte mlieko a korenie podľa chuti. Priveďte do varu, varte na veľmi miernom ohni za občasného miešania asi 15 minút. Hotová kaša pripomína polentu.
+[Na omáčku] Kým sa kaša varí, opražte nasucho na panvici zmes semienok a orechov a pripravte malinovú omáčku: Maliny krátko povarte s trochou vody, roztlačte vidličkou, podľa chuti oslaďte a vmiešajte chia alebo ľanové semienka, ktoré omáčku zahustia, odložte asi na 10 minút, aby zmes zhustla (vychladnutá vydrží v chladničke v uzavretej nádobe 2 – 3 dni).
+Kašu podávajte v miske, z ktorej ste vyliali vodu, vytretej dosucha. Doplňte ju malinovou omáčkou, opraženou zmesou orechov a semienok a sirupom či medom.
+Namiesto omáčky môžete kašu doplniť napríklad pomarančom (elegantné sú filetky) a v zmesi semienok a orieškov posilniť podiel ľanového semienka alebo chia.
+
+=== bircher_musli
+nazov: Bircher müsli
+pod: kase
+vytazok: Pre 2 osoby | porcie: 2 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bircher-musli | Apetit | Redakcia Apetit | 4.4 | 37
+jazyk: cs
+[suroviny]
+45 g celých ovsených vločiek | ovsené vločky | ovsene_vlocky | 45 | g
+135 ml mlieka alebo jablkovej šťavy | mlieko | mlieko | 135 | ml
+1 stredne veľké jablko, zbavené jadrovníka, na štvrtiny | jablko | jablko | 1 | ks
+citrónová šťava z 1/2 citróna | citrón | citron | 0.5 | ks
+1 polievková lyžica medu | med | med | 1 | lyzica
+1 balenie bieleho jogurtu | biely jogurt | jogurt_biely | 1 | pack
+orechy alebo mandle, nahrubo nasekané (podľa chuti) | orechy | orechy | 0 |
+hrozienka podľa chuti | hrozienka | hrozienka | 0 |
+[postup]
+Večer zalejte vločky mliekom a uložte ich cez noc do chladničky. Vločky do rána napučia, báječne zjemnia a predovšetkým do seba vstrebú takmer všetku tekutinu.
+Jablko nastrúhajte nahrubo, pokvapkajte citrónovou šťavou z polovice citróna a premiešajte, aby ovocie zbytočne nehnedlo. Ochuťte medom, množstvo závisí od prirodzenej sladkosti jablka.
+Primiešajte napučané vločky aj so zvyškom mlieka a jogurt. Rozdeľte do misiek. Hotové müsli zasypte orechmi a hrozienkami.
+
+=== boruvkova_kase
+nazov: Čučoriedková kaša
+pod: kase
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/boruvkova-kase | Apetit | Redakcia Apetit | 4.2 | 13
+jazyk: cs
+[suroviny]
+250 ml kokosového mlieka + ďalšie na prípadné zriedenie | kokosové mlieko | kokosove_mlieko | 250 | ml
+45 g ovsených vločiek | ovsené vločky | ovsene_vlocky | 45 | g
+70 g mrazených čučoriedok | čučoriedky | cucoriedky | 70 | g
+50 g chia semienok | chia semienka | chia | 50 | g
+40 g strúhaného kokosu | strúhaný kokos | kokos | 40 | g
+1 polievková lyžica medu + ďalší na podávanie | med | med | 1 | lyzica
+1 čajová lyžička vanilkového extraktu, možno nahradiť dreňou z 1/2 vanilkového struku | vanilkový extrakt | vanilka | 1 | lyzicka
+čerstvé čučoriedky, na podávanie | čučoriedky | cucoriedky | 0 |
+kokos (čerstvý orech) nakrájaný, na podávanie | kokos | kokos | 0 |
+[postup]
+Do veľkej misky dajte kokosové mlieko, 500 ml vody, vločky, mrazené čučoriedky, chia semienka, kokos, med a vanilku. Premiešajte. Prikryte potravinovou fóliou a dajte na noc do chladničky.
+Ráno premiešajte a prípadne zrieďte kokosovým mliekom. Rozdeľte do misiek a ozdobte čučoriedkami, kokosom a medom.
+Hustotu aj sladkosť kaše môžete doladiť podľa vlastnej chuti. Namiesto medu môžete použiť aj javorový či datľový sirup. Pridať môžete aj škoricu či kurkumu, skvelá bude aj čokoláda alebo kakaové bôby.
+
+=== kase_se_seminky_malinami
+nazov: Kaša so semienkami a malinami
+pod: kase
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kase-se-seminky-malinami | Apetit | Redakcia Apetit | 4.0 | 2
+jazyk: cs
+[suroviny]
+75 g slnečnicových semienok | slnečnicové semienka | slnecnicove_semienka | 75 | g
+90 g ľanových semienok | ľanové semienka | semienka | 90 | g
+80 g mandlí | mandle | mandle | 80 | g
+2 polievkové lyžice chia semienok | chia semienka | chia | 2 | lyzica
+45 g jemných ovsených vločiek | ovsené vločky | ovsene_vlocky | 45 | g
+150 g nasekaných sušených fíg | sušené figy | figy | 150 | g
+375 g kokosovej vody + ďalšia na podávanie | kokosová voda | kokosova_voda | 375 | g
+1 polievková lyžica medu | med | med | 1 | lyzica
+1 polievková lyžica vanilkovej pasty, možno nahradiť dreňou z 1 vanilkového struku | vanilková pasta | vanilka | 1 | lyzica
+maliny na podávanie | maliny | maliny | 0 |
+med na podávanie | med | med | 0 |
+[postup]
+Do veľkej misky dajte slnečnicové a ľanové semienka, mandle, chia semienka, ovsené vločky, figy, kokosovú vodu, med a vanilku. Premiešajte. Prikryte potravinovou fóliou a vložte na noc do chladničky.
+Ráno prípadne pridajte ešte trochu kokosovej vody na zriedenie. Rozdeľte do misiek a ozdobte malinami a medom.
+
+=== chia_pudink_s_cokoladou
+nazov: Chia puding s čokoládou
+pod: kase
+vytazok: Na 4 – 6 porcií | porcie: 4 | scale: free
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/chia-pudink-s-cokoladou | Apetit | Redakcia Apetit | 3.1 | 10
+jazyk: cs
+[suroviny]
+6 hrnčekov mandľového mlieka (alebo inej rastlinnej alternatívy mlieka) | mandľové mlieko | mandlovy_napoj | 6 | hrncek
+2 polievkové lyžice medu (alebo obľúbeného sirupu) | med | med | 2 | lyzica
+3/4 hrnčeka chia semienok | chia semienka | chia | 0.75 | hrncek
+1 hrnček čučoriedok | čučoriedky | cucoriedky | 1 | hrncek
+1 hrnček jahôd | jahody | jahody | 1 | hrncek
+tmavá čokoláda – hobliny, na ozdobenie | horká čokoláda | cokolada_horka | 0 |
+[postup]
+Do veľkej misy nalejte mlieko a med, poriadne zamiešajte, potom pridajte chia semienka a znova dôkladne miešajte. Nechajte 2 – 3 minúty usadiť a znova zmes premiešajte. Potom zakryte nádobu potravinovou fóliou a uskladnite ju na noc do chladničky. Minimálny čas chladenia v chladničke je 4 hodiny.
+Na druhý deň oddeľte asi tretinu chia pudingu a premiestnite ju spolu s čučoriedkami do mixéra, premixujte a rozdeľte rovnomerne do pohárikov.
+Polovicu zo zvyšnej zmesi dajte opäť do mixéra, pridajte jahody (časť odložte na ozdobenie) a premixujte.
+Do pohárikov rozdeľte ako druhú vrstvu neochutený chia puding a zakončite vrstvou pudingu s jahodami. Dozdobte odloženými jahodami a kvalitnou čokoládou.

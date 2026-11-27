@@ -457,6 +457,8 @@ Object.assign(FOODS, {
   kokosova_voda: f("Kokosová voda", "pantry", [19, 0.7, 3.7, 2.6, 0.2, 0.2, 1.1, 0.26], { pack: { ml: 330 }, al: [] }), // fdc 170174
   granola: f("Granola (pečené müsli)", "pantry", [471, 10, 64, 24, 20, 3.5, 7, 0.03], { pack: { g: 500 }, al: ["lepok", "orechy"] }), // fdc 173904
   muka_kukuricna: f("Kukuričná múka", "pantry", [361, 6.9, 76.9, 0.6, 3.9, 0.5, 7.3, 0.01], { pack: { g: 500 }, al: [] }), // fdc 168893
+  medvedi_cesnak: f("Medvedí cesnak", "produce", [30, 2.5, 4, 1, 0.5, 0.1, 2, 0.02], { loose: true, al: [] }), // priemer (listová zelenina)
+  hoisin: f("Hoisin omáčka", "pantry", [220, 3.3, 44, 27, 3.4, 0.6, 2.8, 1.6], { lyz: 16, pack: { ml: 250 }, al: ["soja", "lepok"] }), // fdc 172884
   cakanka: f("Čakanka (puky)", "produce", [17, 0.9, 4, 0.3, 0.1, 0, 3.1, 0.01], { g: 125, loose: true, al: [] }), // fdc 169988
   morcacie_prsia: f("Morčacie prsia", "meat_fish", [114, 23.7, 0.1, 0, 1.5, 0.4, 0, 0.15], { loose: true, al: [] }), // fdc 171479
   kuracie_kridla: f("Kuracie krídla", "meat_fish", [191, 17.5, 0, 0, 12.9, 3.7, 0, 0.2], { loose: true, edible: 0.7, al: [] }), // fdc 171458

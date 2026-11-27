@@ -1,0 +1,113 @@
+=== cucvara_pelmene_po_uzbecku
+nazov: Čučvara (pelmene po uzbecky)
+pod: pirohy
+vytazok: Pre 2 – 3 osoby | porcie: 2 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/cucvara-pelmene-po-uzbecku | Apetit | Redakcia Apetit | 4.6 | 15
+jazyk: cs
+[suroviny]
+čerstvá petržlenová vňať, na posypanie | petržlenová vňať | petrzlenova_vnat | 0 |
+čerstvý koriander, na posypanie, možno nahradiť kôprom | koriander | koriander | 0 |
+## Na cesto
+200 g hladkej pšeničnej múky typ 00, možno nahradiť polohrubou výberovou | hladká múka | muka | 200 | g | Na cesto
+2 štipky soli | soľ | sol | 2 | stipka | Na cesto
+## Na plnku
+200 g jahňacieho mäsa, možno nahradiť baraním | jahňacie mäso | jahnacie | 200 | g | Na plnku
+1/2 cibule | cibuľa | cibula | 0.5 | ks | Na plnku
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Na plnku
+1 čajová lyžička mletého koriandra | koriander | koriander | 1 | lyzicka | Na plnku
+soľ | soľ | sol | 0 |  | Na plnku
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na plnku
+## Na omáčku
+1/2 veľkej mrkvy, alebo 1 malá | mrkva | mrkva | 0.5 | ks | Na omáčku
+1 cibuľa | cibuľa | cibula | 1 | ks | Na omáčku
+1 vrchovatá polievková lyžica paradajkového pretlaku | paradajkový pretlak | pretlak | 1 | lyzica | Na omáčku
+3 väčšie paradajky, možno nahradiť 400 g konzervy, odkvapkanej | paradajky | paradajky | 3 | ks | Na omáčku
+1 polievková lyžica masla alebo 2 lyžice rastlinného oleja | maslo | maslo | 1 | lyzica | Na omáčku
+[postup]
+[Na cesto] Z uvedených prísad a asi 100 ml vody (pridávajte postupne podľa potreby) vypracujte cesto. Zakryte ho utierkou a uložte na pol hodiny do chladničky.
+[Na plnku] Medzitým nakrájajte mäso na kúsočky a potom nasekajte nadrobno. Rovnako naložte aj s ošúpanou cibuľou a cesnakom. Všetko zmiešajte a ochuťte koriandrom, soľou a korením.
+[Na omáčku] Na omáčku nakrájajte mrkvu na rezančeky a cibuľu na kocky. Paradajky (ak nemáte konzervované) sparte, ošúpte a nakrájajte na kocky.
+[Na omáčku] V hlbšej panvici či širokom kastróliku opekajte na masle alebo rastlinnom tuku cibuľu a mrkvu asi 10 minút, 2 minúty pred koncom pridajte pretlak, miešajte, potom vsypte sparené (konzervované) paradajky a 5 minút duste na strednom ohni, osoľte. Odstavte, ak nemáte nachystané pelmene.
+Cesto rozvaľkajte na tenkú placku a vykrájajte z neho štvorčeky asi 4 × 4 cm. Štvorčeky si pokladajte na dlaň, doprostred dajte asi lyžičku plnky, potom cesto prehnite a plnku tým uzavrite do trojuholníkovej taštičky (po okrajoch pritlačte). Potom cípy na protiľahlých krajoch dlhej strany trojuholníka obtočte okolo prsta a spojte ich do prstienka.
+Do vriacej omáčky naukladajte pelmene naplnenou stranou dolu a zalejte 250 ml vody. Priveďte do varu a varte 15 – 20 minút, podľa potreby podlievajte horúcou vodou. Podľa chuti dosoľte. Podávajte posypané bylinkami a okorenené.
+
+=== fazulove_pirohy
+nazov: Fazuľové pirohy
+pod: slane_kolace
+vytazok: Na 12 pirohov | porcie: 12 | scale: piece
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/fazolove-pirohy | Apetit | Redakcia Apetit | 4.1 | 15
+jazyk: cs
+[suroviny]
+3 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+2 cibule na mesiačiky | cibuľa | cibula | 2 | ks
+3 strúčiky cesnaku na plátky | cesnak | cesnak | 3 | ks
+1 červená paprika na rezančeky | červená paprika | paprika_cervena | 1 | ks
+2 čajové lyžičky drvenej rasce | rasca | rasca | 2 | lyzicka
+2 bobkové listy | bobkový list | bobkovy_list | 2 | ks
+1 čajová lyžička mletej sladkej papriky | mletá paprika | paprika_mleta | 1 | lyzicka
+1/2 čajovej lyžičky sušeného mletého chilli | chilli | chilli | 0.5 | lyzicka
+soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+1 balenie konzervovaných lúpaných paradajok | krájané paradajky | paradajky_kraj | 1 | pack
+2 polievkové lyžice paradajkového pretlaku | paradajkový pretlak | pretlak | 2 | lyzica
+1/2 mrkvy najemno nastrúhanej | mrkva | mrkva | 0.5 | ks
+400 g varenej červenej fazule, možno nahradiť 2 konzervami | červená fazuľa | fazula | 400 | g
+2 čajové lyžičky majoránu (drveného) | majorán | majoran | 2 | lyzicka
+500 g lístkového cesta | lístkové cesto | listkove_cesto | 500 | g
+1 žĺtok | žĺtok | zltok | 1 | ks
+1 hrsť sezamových semienok | sezam | sezam | 1 | hrst
+[postup]
+Rozohrejte na panvici olej a asi päť minút na ňom opekajte cibuľu, cesnak a červenú papriku. Potom pridajte korenie, 2 lyžičky soli a ešte chvíľku miešajte; dávajte pozor, aby sa nepripálila sladká paprika.
+Pridajte lúpané paradajky aj so šťavou, pretlak, mrkvu a fazuľu. Prikryté duste na miernom ohni 10 – 15 minút.
+Zmes nechajte vychladnúť a vyberte bobkový list. Podľa chuti dosláďte (pozri Niečo navyše), dochuťte majoránom, soľou a korením. Počítajte s tým, že plnka do pirohov musí byť chuťovo výrazná.
+Lístkové cesto rozvaľkajte a rozkrájajte na veľké obdĺžniky (asi 13 × 15 cm). Rozdeľte na ne plnku, preložte a pevne stlačte okraje. Potrite ich žĺtkom a posypte semienkami. Pečte v rúre predhriatej na 200 °C asi 20 minút.
+TIP: Do plnky môžete pridať sterilizovanú kukuricu, údené tofu či šampiňóny.
+TIP: Keď vynecháte mrkvu, plnku dosláďte lyžicou agávového či obilného sirupu.
+
+=== knedlicky_gyoza_neboli_potstickers
+nazov: Knedličky gyoza alias potstickers
+pod: pirohy
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/knedlicky-gyoza-neboli-potstickers | Apetit | Redakcia Apetit | 4.4 | 34
+jazyk: cs
+[suroviny]
+## Na cesto
+460 g hladkej pšeničnej múky | hladká múka | muka | 460 | g | Na cesto
+1/2 čajovej lyžičky soli | soľ | sol | 0.5 | lyzicka | Na cesto
+slnečnicový olej – na vyprážanie | olej | olej | 0 |  | Na cesto
+## Na plnku
+400 g mletého hovädzieho mäsa | mleté hovädzie mäso | mlete_hovadzie | 400 | g | Na plnku
+1 čajová lyžička jedlej sódy | jedlá sóda | soda | 1 | lyzicka | Na plnku
+1 čajová lyžička kukuričného škrobu | kukuričný škrob | skrob | 1 | lyzicka | Na plnku
+soľ | soľ | sol | 0 |  | Na plnku
+1 čajová lyžička trstinového cukru | trstinový cukor | cukor | 1 | lyzicka | Na plnku
+1 polievková lyžica sezamového oleja | sezamový olej | olej | 1 | lyzica | Na plnku
+2 polievkové lyžice ryžového vína | ryžové víno | vino_biele | 2 | lyzica | Na plnku
+1 pak choi – nakrúhaný najemno | pak choi | pak_choi | 1 | ks | Na plnku
+2 ks medvedieho cesnaku (čerstvého) – dve stonky divokého cesnaku, nasekaného najemno | medvedí cesnak | medvedi_cesnak | 2 | ks | Na plnku
+3 jarné cibuľky – nakrájané najemno | jarná cibuľka | cibulka_jarna | 3 | ks | Na plnku
+2 polievkové lyžice svetlej sójovej omáčky | sójová omáčka | sojova_omacka | 2 | lyzica | Na plnku
+2 polievkové lyžice tmavej sójovej omáčky | sójová omáčka | sojova_omacka | 2 | lyzica | Na plnku
+## Na omáčku hoisin
+1 jarná cibuľka | jarná cibuľka | cibulka_jarna | 1 | ks | Na omáčku hoisin
+1/2 cm zázvoru (čerstvého) | zázvor | zazvor | 0.5 | ks | Na omáčku hoisin
+1 chilli paprička | chilli paprička | chilli_paprika | 1 | ks | Na omáčku hoisin
+1 polievková lyžica sezamového oleja | sezamový olej | olej | 1 | lyzica | Na omáčku hoisin
+pomarančová šťava | pomaranč | pomaranc | 0 |  | Na omáčku hoisin
+6 polievkových lyžíc omáčky hoisin | hoisin | hoisin | 6 | lyzica | Na omáčku hoisin
+[postup]
+Pripravte cesto a plnku. Múku a soľ dajte do misy, zalejte 270 ml vriacej vody (múka sa musí zapariť) a vypracujte hladké cesto. Zabaľte ho do fólie a nechajte 30 minút odpočinúť na pracovnej ploche.
+[Na plnku] Medzitým zmiešajte všetky suroviny na plnku.
+[Na cesto] Cesto rozdeľte na dva diely, z každého vytvarujte bochník, potom urobte palcom v strede dieru a vytvarujte z neho donut. Ten potom prekrojte napoly a každú polovicu opäť napoly. Jednotlivé kúsky upravte na 8 rovnakých valčekov. Každý potom nakrájajte na 4 kúsky.
+Každý kúsok vyvaľkajte na placočku, ktorá bude mať tenké okraje a hrubý stred – to preto, že na strede sa budú knedličky opekať. Jednou rukou si pridržiavajte placočku a druhou vyvaľkávajte.
+Doprostred placočky dajte necelú lyžicu plnky a začnite baliť. Cesto akoby prehnite napoly, ale nezlepujte ho, jedna strana zostane hladká, druhú skladajte do malých vlniek a postupne prilepujte k hladkej polovici.
+Na panvicu vlejte trochu slnečnicového oleja a rozpáľte ju. Keď je horúca, rozložte na ňu knedličky spojom nahor a chvíľu ich vyprážajte, keď sú zospodu opečené dozlatista (nebojte sa ich poriadne opiecť), vlejte na panvicu asi 1 cm vriacej vody a prikryte pokrievkou.
+Keď sa voda vyvarí, skontrolujte, či sú už knedličky hotové – cesto by malo zmäknúť, zľahka zosklovatieť a stmavnúť. Prípadne ešte dolejte vriacu vodu a ďalej pod pokrievkou varte.
+[Na omáčku hoisin] Pripravte omáčku hoisin. Jarnú cibuľku a zázvor nasekajte nadrobno. Chilli papričku pozdĺžne rozrežte, zbavte semienok a nakrájajte nadrobno.
+[Na omáčku hoisin] Všetko dajte do misky a prilejte olej, pomarančovú šťavu a omáčku hoisin. Pomarančovú šťavu pridávajte do omáčky postupne; dodá jej sviežu ovocnú chuť. Ak máte pomaranče menšie, dajte pokojne dva.
+[Na omáčku hoisin] Premiešajte a nechajte aspoň pol hodiny odležať.
+TIP: Tip pre dokonalý výsledok – dajte si záležať pri krájaní ingrediencií. Všetky nakrájajte na čo najmenšie kúsky, a to vrátane cibule, jarných cibuliek, chilli papričiek, zázvoru a koriandra.
+

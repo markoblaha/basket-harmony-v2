@@ -1,0 +1,119 @@
+=== leco_pirohy
+nazov: Lečo pirohy
+pod: slane_kolace
+vytazok: Na asi 15 pirohov | porcie: 15 | scale: piece
+stranka: cas=> 120 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/leco-pirohy | Apetit | Redakcia Apetit | 4.3 | 13
+jazyk: cs
+[suroviny]
+## Na cesto
+250 g mäkkého tvarohu (tučného, v kocke) | tvaroh | tvaroh | 250 | g | Na cesto
+250 g hladkej pšeničnej múky | hladká múka | muka | 250 | g | Na cesto
+250 g masla (zmäknutého) | maslo | maslo | 250 | g | Na cesto
+## Na plnku
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica | Na plnku
+4 plátky slaniny (nakrájanej na pásiky, nemusí byť) | slanina | slanina | 4 | ks | Na plnku
+1 cibuľa (stredne veľká, nakrájaná nadrobno) | cibuľa | cibula | 1 | ks | Na plnku
+3 biele papriky (nakrájané na pásiky) | paprika | paprika | 3 | ks | Na plnku
+3 paradajky (vyzreté, sparené, ošúpané, nakrájané na mesiačiky) | paradajky | paradajky | 3 | ks | Na plnku
+1 zemiak (surový, ošúpaný a nastrúhaný najemno) | zemiaky | zemiaky | 1 | ks | Na plnku
+2 vajcia | vajcia | vajce | 2 | ks | Na plnku
+soľ (podľa potreby) | soľ | sol | 0 |  | Na plnku
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na plnku
+strúhanka (podľa potreby, nemusí byť) | strúhanka | struhanka | 0 |  | Na plnku
+1 hrsť petržlenovej vňate (jemne nasekanej) | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Na plnku
+## Na dokončenie
+1 vajce (rozšľahané) | vajce | vajce | 1 | ks | Na dokončenie
+soľ (hrubá, na posypanie) | soľ | sol | 0 |  | Na dokončenie
+[postup]
+[Na cesto] Pripravte cesto. Všetky suroviny zmiešajte a dôkladne prepracujte, môžete si pomôcť aj tým, že cestom budete búchať o pracovnú dosku.
+[Na cesto] Keď je cesto súdržné, hladké a pružné, rozdeľte ho na kusy veľké asi ako tenisová loptička. Každý zabaľte samostatne do potravinovej fólie a všetky uložte aspoň na 2 hodiny do chladničky.
+[Na plnku] Na plnku opečte na oleji slaninu, ak ju chcete použiť, pridajte cibuľu a papriky a opekajte ich do zmäknutia a zozlátnutia.
+[Na plnku] Prihoďte paradajky, opečte ich a počkajte, kým sa odparí časť vody. Potom pridajte zemiak a zalejte rozšľahanými vajcami.
+[Na plnku] Osoľte, okoreňte a miešajte, aby sa vajíčka neprichytili a rovnomerne sa zrážali. Vďaka zemiaku by malo lečo pekne zhustnúť, ak je však stále riedke a z pirohov by vytekalo, zahustite ho hrsťou strúhanky.
+[Na plnku] Nakoniec dosoľte a dokoreňte podľa chuti a vmiešajte nasekanú petržlenovú vňať. Nechajte úplne vychladnúť.
+Rúru predhrejte na 180 °C. Jednu z gúľ cesta rozvaľkajte na tenký plát. Potom vykrájajte kolieska, doprostred každého z nich dajte časť plnky, zdvihnite protiľahlé strany a pritlačte ich k sebe a po celej dĺžke pritlačte vidličkou. Pokračujte aj s ďalším cestom a plnkou.
+[Na dokončenie] Pripravené pirohy ukladajte spojom nahor na plech vystlaný papierom na pečenie, potrite ich rozšľahaným vajcom, posypte hrubou soľou a pečte dozlatista, bude to trvať asi 20 minút.
+
+=== pirohy_s_bramborovo_tvarohovou_naplni
+nazov: Pirohy so zemiakovo-tvarohovou plnkou
+pod: pirohy
+vytazok: 3 porcie | porcie: 3 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pirohy-s-bramborovo-tvarohovou-naplni | Apetit | Redakcia Apetit | 4.6 | 26
+jazyk: cs
+[suroviny]
+## Na cesto
+250 g hladkej pšeničnej múky + na podsypanie | hladká múka | muka | 250 | g | Na cesto
+1 čajová lyžička soli + na osolenie vody | soľ | sol | 1 | lyzicka | Na cesto
+1,5 polievkovej lyžice repkového oleja | repkový olej | olej | 1.5 | lyzica | Na cesto
+140 ml horúcej vody | voda | voda | 140 | ml | Na cesto
+## Na plnku a posypanie
+250 g ošúpaných zemiakov | zemiaky | zemiaky | 250 | g | Na plnku a posypanie
+soľ | soľ | sol | 0 |  | Na plnku a posypanie
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na plnku a posypanie
+2 cibule nakrájané nadrobno | cibuľa | cibula | 2 | ks | Na plnku a posypanie
+2 polievkové lyžice masla | maslo | maslo | 2 | lyzica | Na plnku a posypanie
+1 polievková lyžica rastlinného oleja | olej | olej | 1 | lyzica | Na plnku a posypanie
+250 g mäkkého tvarohu v staniole | tvaroh | tvaroh | 250 | g | Na plnku a posypanie
+nasekaná petržlenová vňať či pažítka (nemusí byť) | petržlenová vňať | petrzlenova_vnat | 0 |  | Na plnku a posypanie
+[postup]
+[Na plnku a posypanie] Na plnku uvarte zemiaky v osolenej vode domäkka a horúce ich prelisujte do misy. Prvú nakrájanú cibuľu opečte na 1 lyžici masla a pridajte k zemiakom. Potom do misy rozdrobte tvaroh, osoľte, okoreňte a prepracujte do jednoliatej hmoty.
+[Na cesto] Múku preosejte do misy, pridajte soľ, olej a vlejte veľmi horúcu (nie však vriacu) vodu. Miesite cesto najskôr varechou, potom rukami, kým sa nespojí a nie je poddajné. Vyvaľkajte ho natenko (asi 1,5 – 2 mm) a pomocou pohárika vykrajujte kolieska. Do stredu každého kolieska dajte 1 lyžičku plnky. Prehnite, okraj navlhčite a zalepte. (Môžete použiť aj ozdobné vykrajovátko alebo formičku na taštičky.) Hotové pirohy ukladajte na utierku a zakryte, aby nevyschli. Pri práci chráňte pred vyschnutím aj cesto.
+Vo veľkom hrnci priveďte do varu vodu, osoľte a varte pirohy 3 minúty od chvíle, keď vyplávajú na hladinu.
+[Na plnku a posypanie] Medzitým opečte druhú cibuľu na zvyšnom tuku dozlatista. Pirohy ihneď podávajte poliate omastkom z panvice a s cibuľkou. Ak chcete, posypte bylinkami.
+
+=== pirohy_s_bramborovou_nadivkou
+nazov: Pirohy so zemiakovou plnkou
+pod: pirohy
+vytazok: 15 porcií | porcie: 15 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/pirohy-s-bramborovou-nadivkou | Apetit | Redakcia Apetit | 3.0 | 3
+jazyk: cs
+[suroviny]
+## Na cesto
+300 g polohrubej pšeničnej múky | polohrubá múka | muka_polohruba | 300 | g | Na cesto
+2 vajcia | vajcia | vajce | 2 | ks | Na cesto
+## Na plnku
+1 cibuľa nakrájaná nadrobno | cibuľa | cibula | 1 | ks | Na plnku
+2 polievkové lyžice rastlinného oleja | olej | olej | 2 | lyzica | Na plnku
+200 g varených zemiakov | varené zemiaky | zemiaky | 200 | g | Na plnku
+soľ | soľ | sol | 0 |  | Na plnku
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na plnku
+1 čajová lyžička mletej sladkej papriky | mletá paprika | paprika_mleta | 1 | lyzicka | Na plnku
+## Na podávanie
+100 g tvrdého tvarohu (na strúhanie), nastrúhaného | tvrdý tvaroh | tvaroh | 100 | g | Na podávanie
+kyslá smotana podľa chuti | kyslá smotana | kysla_smotana | 0 |  | Na podávanie
+rozpustené maslo (nemusí byť) | maslo | maslo | 0 |  | Na podávanie
+[postup]
+[Na plnku] Začnite plnkou. Cibuľu orestujte na panvici na oleji dozlatista a roztlačte k nej zemiaky. Osoľte, okoreňte a ešte dochuťte mletou paprikou.
+[Na cesto] Zo surovín na cesto a trochy studenej vody vypracujte rezancové cesto. Vyvaľkajte ho na tenkú placku a z nej vykrájajte kolieska s priemerom asi 10 cm, malo by vám ich vyjsť pätnásť, keď zvyšok cesta po vykrojení znova premiesite a vyvaľkáte. Na každé koliesko z cesta dajte lyžicu zemiakovej zmesi, okraje potrite vodou, prehnite a najskôr prstami a potom vidličkou spojte ozdobne okraje.
+Varte v hrnci s osolenou vriacou vodou zhruba 5 minút, kým nevyplávajú na povrch, a potom ich čo najrýchlejšie vylovte dierovanou naberačkou.
+[Na podávanie] Podávajte posypané nastrúhaným tvarohom a pokvapkané kyslou smotanou. Pirohy môžete navyše podľa chuti podliať alebo poliať trochou rozpusteného masla, zľahka osoliť a okoreniť.
+
+=== repne_pelmene_s_koprem_zakysanou_smetanou
+nazov: Repné „pelmene“ s kôprom a kyslou smotanou
+pod: pirohy
+vytazok: Pre 3 – 4 osoby | porcie: 3 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/repne-pelmene-s-koprem-zakysanou-smetanou | Apetit | Redakcia Apetit | 0.0 | 0
+jazyk: cs
+[suroviny]
+3 malé červené repy alebo 2 stredné | červená repa | cvikla | 3 | ks
+300 g hladkej pšeničnej múky + na poprášenie | hladká múka | muka | 300 | g
+## Na plnku
+250 g bravčového mäsa – pliecko, krkovička, chudší bôčik... | bravčové mäso | pliecko | 250 | g | Na plnku
+150 g cibule nakrájanej na kocky | cibuľa | cibula | 150 | g | Na plnku
+jemná morská soľ | soľ | sol | 0 |  | Na plnku
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na plnku
+50 g masla | maslo | maslo | 50 | g | Na plnku
+## K podávaniu
+kyslá smotana | kyslá smotana | kysla_smotana | 0 |  | K podávaniu
+čerstvý kôpor | kôpor | kopor | 0 |  | K podávaniu
+farebné drvené korenie | korenie | korenie | 0 |  | K podávaniu
+rozpustené maslo (nemusí byť) | maslo | maslo | 0 |  | K podávaniu
+[postup]
+Neošúpanú repu uvarte domäkka, malým stačí 20 minút, väčším to bude trvať dlhšie.
+[Na plnku] Medzitým nachystajte plnku a odložte ju do chladničky: Mäso nakrájajte na pásiky a potom ho nasekajte nožom čo najviac najemno. Nasypte ho do misky, pridajte cibuľu, osoľte, okoreňte a dôkladne prepracujte rukou.
+Uvarenú repu ošúpte, kým je ešte teplá (vezmite si rukavice). Ošúpanú repu rozmixujte úplne najemno (podľa potreby môžete pridať aj 1 lyžicu vody), repy by malo byť zhruba 280 g. Na pracovnú plochu nasypte väčšinu múky a urobte jamku. Nalejte do nej repu a začnite premiešavať vidličkou. Keď cesto začne tvoriť drobenku, spojte ho rukami do gule a dôkladne ho premieste (stále pracujte v rukaviciach), podľa potreby možno pridať ďalšiu múku. Potom cesto poprášené múkou preženiete zhruba desaťkrát strojčekom na cestoviny a postupne zmenšujte hrúbku placky. Medzitým priveďte do varu vodu vo veľkom hrnci a osoľte ju.
+Z cesta vykrájajte kolieska (s priemerom okolo 6 cm). Doprostred každého dajte asi lyžičku plnky (nepreháňajte to!) a na ňu položte kúsok masla. Potom kolieska vždy preložte cez plnku, aby vznikol polkruh. Pritlačte okraje a potom spojte cípy. Varte vo vriacej osolenej vode – asi 3 minúty po vyplávaní na hladinu vyskúšajte pri prvom kúsku, či je už plnka prevarená. Hotové vylovte dierovanou naberačkou a podávajte v hlbokom tanieri, ozdobené kyslou smotanou, kôprom a korením, prípadne aj poliate maslom.

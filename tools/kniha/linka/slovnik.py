@@ -111,3 +111,7 @@ EQ += [("jalov","boriev"),("husi","husac"),("plecko","pliecko")]
 EQ += [("kohout","kohut"),("rajsk","paradaj"),("muzou","mozu"),("temer","takmer"),("kachn","kacac"),("kachn","kacic"),("housk","zeml"),("rizk","rezn"),("rizk","rezan"),
        ("narad","nahrad"),("krut","morcac"),("dlouhozrn","dlhozrn"),("popr","prip"),("stejnomern","rovnak"),("napric","priecn"),("vyhonk","klick"),("chene","")]
 EQ += [("prsa","prsn"),("lzick","lyzick"),("popr","prip")]
+# Kuchyně Lidlu CZ (27. 11.)
+EQ += [("petrzel","vnat"),("rerich","zeruch"),("rapikat","stopkov"),("zlut","zlt"),("lepiv","lepkav"),("lusten","strukov"),("cock","sosov"),("orisek","oriesok"),("syrovat","srvat"),
+ ("zpusob","sposob"),("noky","nok"),("videnska","viedensk"),("blocek","blok"),("barev","farieb"),("tri","troch"),("hrneck","hrnc"),("pomouc","pomuc"),("vysypani","vysypan")]
+IGN |= set("paloucku palouckem castello trawlic soave arriba gross atco alpengut pinot grigio premium cerstva porce reznikova".split())

@@ -1,0 +1,208 @@
+=== bulgurove_rizoto_se_sunkou
+nazov: Bulgurové „rizoto“ so šunkou
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bulgurove-rizoto-se-sunkou | Apetit | Redakcia Apetit | 5.0 | 3
+jazyk: cs
+[suroviny]
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+1 cibuľa nakrájaná nadrobno | cibuľa | cibula | 1 | ks
+1 strúčik cesnaku drvený | cesnak | cesnak | 1 | ks
+600 ml zeleninového vývaru + ďalší na prípadné doliatie | zeleninový vývar | vyvar | 600 | ml
+100 g zelenej baby špargle | špargľa | sparga | 100 | g
+200 g bulguru | bulgur | bulgur | 200 | g
+200 g šunky (pozri Niečo navyše) | šunka | sunka | 200 | g
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g
+100 g baby špenátu | baby špenát | spenat | 100 | g
+100 g krémového syra feta | feta | feta | 100 | g
+[postup]
+V širšej panvici rozohrejte olej, pridajte cibuľu, cesnak a opekajte dosklovita. Potom prilejte polovicu vývaru a priveďte do varu. Vsypte špargľu, krátko ju povarte (stačia 2 – 3 minúty), vyberte ju a prudko schlaďte v ľadovej vode (tak zostane chrumkavá a krásne zelená). Vsypte bulgur a uvarte ho domäkka, podľa potreby prilievajte ďalší vývar.
+Šunku opečte (na troche oleja) na panvici alebo na grilovacej panvici a nakrájajte na pásiky.
+Do hotového bulguru vmiešajte špargľu, hrášok a nahrubo nasekaný špenát. Krátko premiešajte, len aby špenát zvädol a špargľa s hráškom sa prehriali. Vmiešajte väčšinu fety. Podávajte posypané zvyšnou fetou s pásikmi šunky.
+TIP: Niečo navyše: Šunku môžete kúpiť v niekoľkých variantoch. Jednak obyčajné plátky, aké sme na varenie a fotenie mali my, jednak môžete použiť aj šunku v celku a nakrájať ju na hranolčeky či kocky. Skvelá bude aj britská šunka alebo raňajková slanina, obe varianty sú krájané na hrubšie plátky, a tak z nich ľahko urobíte špalíčky, sú voňavejšie a viac pôsobia ako mäso.
+
+=== hraskovy_kuskus
+nazov: Hráškový kuskus
+pod: obilniny
+vytazok: Pre 1 osobu | porcie: 1 | scale: free
+stranka: cas=< 10 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/hraskovy-kuskus | Apetit | Redakcia Apetit | 3.5 | 21
+jazyk: cs
+[suroviny]
+1/2 hrnčeka kuskusu | kuskus | kuskus | 0.5 | hrncek
+1/2 hrnčeka hrášku, môže byť aj mrazený | hrášok | hrasok | 0.5 | hrncek
+1/4 hrnčeka rozdrobeného syra feta | feta | feta | 0.25 | hrncek
+1 hrsť nasekanej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 hrsť vlašských orechov | vlašské orechy | orechy | 1 | hrst
+## Na zálievku
+2 hrste lístkov bazalky | bazalka | bazalka | 2 | hrst | Na zálievku
+1/4 hrnčeka olivového oleja | olivový olej | olivovy_olej | 0.25 | hrncek | Na zálievku
+1 šalotka nahrubo | šalotka | salotka | 1 | ks | Na zálievku
+2 ošúpané strúčiky cesnaku | cesnak | cesnak | 2 | ks | Na zálievku
+1 polievková lyžica medu | med | med | 1 | lyzica | Na zálievku
+3 polievkové lyžice bieleho vínneho octu | vínny ocot | ocot | 3 | lyzica | Na zálievku
+1 štipka sušených chilli vločiek | chilli | chilli | 1 | stipka | Na zálievku
+soľ | soľ | sol | 0 |  | Na zálievku
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na zálievku
+[postup]
+Do pohára navrstvite kuskus, hrášok, fetu, petržlenovú vňať a orechy.
+[Na zálievku] Všetky ingrediencie na zálievku rozmixujte a dajte do uzatvárateľnej nádoby.
+Pred podávaním zalejte obsah pohára horúcou vodou (mala by siahať zhruba 1 cm nad vrstvu kuskusu), pohár uzavrite a nechajte kuskus nasiaknuť. Potom prelejte zálievkou, opatrne premiešajte a môžete jesť.
+Ak chcete, dajte si fetu bokom, tak sa v horúcom prostredí nerozpustí a zostanú vám pekné kúsky. A ak chcete zachovať petržlenovú vňať čerstvú, dajte ju zvlášť k fete a všetko prisypte až po zaliatí zálievkou.
+
+=== jahly_s_bobem_zahradnim
+nazov: Pšeno so záhradným bôbom
+pod: obilniny
+vytazok: Pre 2 – 4 osoby | porcie: 2 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/jahly-s-bobem-zahradnim | Apetit | Redakcia Apetit | 0.0 | 0
+jazyk: cs
+[suroviny]
+150 g pšena | pšeno | pseno | 150 | g
+400 g bôbu – bôb záhradný alias fazuľa fava, čerstvá alebo mrazená | bôb | fazula_biela | 400 | g
+1 zväzok mäty, možno nahradiť koriandrom, lístky nakrájané nadrobno | mäta | mata | 1 | ks
+4 polievkové lyžice olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+soľ | soľ | sol | 0 |
+100 g poľníčka | poľníček | polnicek | 100 | g
+25 g piniových orieškov nasucho opražených | píniové oriešky | piniove_oriesky | 25 | g
+100 g syra feta | feta | feta | 100 | g
+[postup]
+Pšeno prepláchnite alebo sparte horúcou vodou, potom vsypte do vriacej vody a uvarte domäkka.
+Fazuľu fava krátko povarte vo vriacej vode, stačí 1 – 2 minúty, sceďte, opatrne presypte do studenej vody, schlaďte, sceďte a ošúpte.
+V mise premiešajte bylinky a olej. Osoľte podľa chuti. Pridajte ošúpanú fazuľu, poľníček a nakoniec pšeno. Premiešajte, posypte píniovými orieškami, fetou a podávajte.
+
+=== jednoducha_polenta
+nazov: Jednoduchá polenta
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 10 min
+zdroj: https://www.apetitonline.cz/recept/jednoducha-polenta | Apetit | Claudio La Carbonara | 4.0 | 4
+jazyk: cs
+[suroviny]
+2 l vody | voda | voda | 2000 | ml
+1 polievková lyžica soli | soľ | sol | 1 | lyzica
+250 g kukuričnej múky na polentu | polenta | polenta | 250 | g
+[postup]
+Do hrnca vlejte dva litre vody, pridajte lyžicu soli a dajte zohriať.
+Keď bude voda horúca, ale ešte nie vriaca, začnite za stáleho miešania pridávať 250 g kukuričnej múky na polentu.
+Hodinu varte na miernom plameni; často premiešavajte.
+Polenta je hotová, keď vstrebe všetku vodu.
+
+=== karotkovy_pilaf
+nazov: Mrkvový pilaf
+pod: ryzove
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/karotkovy-pilaf | Apetit | Redakcia Apetit | 5.0 | 4
+jazyk: cs
+[suroviny]
+3 polievkové lyžice slnečnicového oleja | slnečnicový olej | olej | 3 | lyzica
+1 veľká cibuľa, nadrobno | cibuľa | cibula | 1 | ks
+1 baklažán na kocky | baklažán | baklazan | 1 | ks
+1 strúčik cesnaku drvený | cesnak | cesnak | 1 | ks
+3 polievkové lyžice kari pasty balti, možno nahradiť inou jemnejšou, napr. korma, laksa, tikka | kari pasta | kari_pasta | 3 | lyzica
+1 batat ošúpaný, na kocky | batat | batat | 1 | ks
+250 g mrkvy nastrúhanej nahrubo | mrkva | mrkva | 250 | g
+250 g zelenej fazuľky prepolenej | zelená fazuľka | fazulka | 250 | g
+250 g ryže basmati | ryža basmati | ryza | 250 | g
+300 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 300 | ml
+200 g baby špenátu | baby špenát | spenat | 200 | g
+[postup]
+Na panvici na rozohriatom oleji opekajte päť minút cibuľu. Vložte baklažán a miešajte ďalších päť minút. Minútu pred koncom dajte cesnak a kari pastu. Pridajte kocky batatu, mrkvu, fazuľku, ryžu, 700 ml vody a kokosové mlieko. Priveďte do varu a nechajte pomaly bublať 15 minút. Vmiešajte špenát, prikryte, vypnite a nechajte stáť ešte päť minút. Potom podávajte.
+TIP: Niečo navyše: Kari pastu balti a ostatné menej bežné druhy dostanete v predajniach s orientálnymi potravinami aj v supermarketoch v oddelení zahraničných potravín.
+
+=== koreneny_bulgur_s_pecenymi_paprikami
+nazov: Korenený bulgur s pečenými paprikami
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/koreneny-bulgur-s-pecenymi-paprikami | Apetit | Redakcia Apetit | 3.1 | 12
+jazyk: cs
+[suroviny]
+200 g bulguru (čiastočne naklíčenej, usušenej a drvenej pšenice) | bulgur | bulgur | 200 | g
+250 ml horúceho zeleninového vývaru | zeleninový vývar | vyvar | 250 | ml
+1/2 červenej cibule jemne nakrájanej | červená cibuľa | cervena_cibula | 0.5 | ks
+400 g konzervovaného cíceru, scedeného | cícer | cicer_vareny | 400 | g
+200 g pečených paprík, konzervovaných, v oleji, scedených a natrhaných na kúsky | pečené papriky | paprika | 200 | g
+1 hrsť nasekaného čerstvého koriandra | koriander | koriander | 1 | hrst
+## Na zálievku
+1/2 polievkovej lyžice mletej škorice, možno aj mletej rasce | škorica | skorica | 0.5 | lyzica | Na zálievku
+1 citrón – kôra z 1 citróna, šťava z polovice citróna | citrón | citron | 1 | ks | Na zálievku
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica | Na zálievku
+soľ | soľ | sol | 0 |  | Na zálievku
+korenie | čierne korenie | korenie | 0 |  | Na zálievku
+[postup]
+Bulgur nasypte do misky vhodnej do mikrovlnnej rúry a prelejte vývarom. Nie príliš tesne uzavrite a varte štyri minúty na plný výkon. Asi päť minút nechajte zakryté stáť, aby sa vývar vsiakol.
+[Na zálievku] Z uvedených surovín pripravte zálievku. V mise premiešajte cibuľu, cícer, papriky a koriander s mäkkým bulgurom a všetko zalejte dresingom. Podávajte teplé alebo vychladené.
+
+=== kremova_polenta_s_mascarpone
+nazov: Krémová polenta s mascarpone
+pod: obilniny
+vytazok: Pre 4 – 6 osôb | porcie: 4 | scale: free
+stranka: cas=< 20 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/kremova-polenta-s-mascarpone | Apetit | Redakcia Apetit | 0.0 | 0
+jazyk: cs
+[suroviny]
+2 hrnčeky mlieka | mlieko | mlieko | 2 | hrncek
+1,5 hrnčeka zeleninového vývaru | zeleninový vývar | vyvar | 1.5 | hrncek
+1,5 hrnčeka instantnej polenty | polenta | polenta | 1.5 | hrncek
+5 polievkových lyžíc masla | maslo | maslo | 5 | lyzica
+1/2 hrnčeka mascarpone | mascarpone | mascarpone | 0.5 | hrncek
+1/2 hrnčeka parmezánu | parmezán | parmezan | 0.5 | hrncek
+1/4 čajovej lyžičky soli | soľ | sol | 0.25 | lyzicka
+[postup]
+V hrnci zohrejte mlieko a polovicu vývaru, vmiešajte polentu a miešajte, kým nezačne hustnúť, podľa potreby zrieďte horúcim vývarom, výsledkom by mala byť hustejšia kaša. Nakoniec vmiešajte maslo, mascarpone a parmezán. Dochuťte soľou, prípadne ešte trochu zrieďte vývarom (kaša pri chladnutí rýchlo tuhne).
+
+=== recky_testovinovy_salat
+nazov: Grécky cestovinový šalát
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 15 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/recky-testovinovy-salat | Apetit | Redakcia Apetit | 4.0 | 25
+jazyk: cs
+[suroviny]
+300 g fusilli (alebo farfalle či penne) | cestoviny | cestoviny | 300 | g
+230 g baby špenátu | baby špenát | spenat | 230 | g
+soľ – na varenie cestovín | soľ | sol | 0 |
+250 g cherry paradajok – rozpolených | cherry paradajky | paradajky | 250 | g
+100 g čiernych olív | olivy | olivy | 100 | g
+200 g syra feta (možno nahradiť balkánskym syrom) – nalámaného na väčšie kusy | feta | feta | 200 | g
+8 polievkových lyžíc olivového oleja | olivový olej | olivovy_olej | 8 | lyzica
+drvené korenie | čierne korenie | korenie | 0 |
+[postup]
+Cestoviny uvarte vo vriacej osolenej vode podľa návodu na obale. Asi 2 minúty pred koncom varenia pridajte baby špenát a premiešajte. Potom všetko sceďte a nechajte dobre odkvapkať.
+Do veľkej misy dajte cherry paradajky, čierne olivy a nalámaný syr feta. Ochuťte čerstvo mletým korením a pokvapkajte olivovým olejom.
+Pridajte odkvapkané cestoviny so špenátom a všetko zľahka premiešajte, aby sa syr príliš nerozpadol. Šalát podávajte ihneď alebo ho nechajte krátko vychladiť.
+
+=== testovinovy_salat_s_kuretem
+nazov: Cestovinový šalát s kuracím mäsom
+pod: cestovinove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/testovinovy-salat-s-kuretem | Apetit | Redakcia Apetit | 4.1 | 218
+jazyk: cs
+[suroviny]
+100 g anglickej slaniny | anglická slanina | slanina | 100 | g
+300 g kuracích pŕs – zľahka naklepaných | kuracie prsia | kuracie_prsia | 300 | g
+morská soľ | soľ | sol | 0 |
+čerstvo mleté korenie | čierne korenie | korenie | 0 |
+450 g cestovín – ruote alebo iných krátkych | cestoviny | cestoviny | 450 | g
+100 g zelenej fazuľky – prekrojenej | zelená fazuľka | fazulka | 100 | g
+100 g hrášku | hrášok | hrasok | 100 | g
+1 zelená paprika – nakrájaná na kocky | zelená paprika | paprika | 1 | ks
+2 jarné cibuľky – nakrájané na plátky | jarná cibuľka | cibulka_jarna | 2 | ks
+100 g poľníčka | poľníček | polnicek | 100 | g
+## Na zálievku
+6 polievkových lyžíc majonézy | majonéza | majoneza | 6 | lyzica | Na zálievku
+6 polievkových lyžíc kyslej smotany | kyslá smotana | kysla_smotana | 6 | lyzica | Na zálievku
+2 polievkové lyžice citrónovej šťavy | citrón | citron | 2 | lyzica | Na zálievku
+1 strúčik cesnaku – drvený | cesnak | cesnak | 1 | ks | Na zálievku
+150 g parmezánu – nastrúhaného | parmezán | parmezan | 150 | g | Na zálievku
+[postup]
+Slaninu nakrájajte na kocky a opečte ju dochrumkava na rozohriatej panvici.
+Vyberte ju a na uvoľnenej panvici a vypečenom tuku zo slaniny opečte osolené a okorenené kuracie mäso. Nechajte vychladnúť.
+Cestoviny uvarte v osolenej vode podľa návodu na obale. Na posledné 4 minúty k nim pridajte fazuľku a na poslednú 1 minútu aj hrášok.
+Sceďte a prelejte v cedníku pod tečúcou studenou vodou. Dajte do misy.
+Pridajte slaninu, na pásiky nakrájané kuracie mäso, papriku, jarnú cibuľku a poľníček. Všetko premiešajte.
+[Na zálievku] Rozšľahajte prísady na zálievku, podľa chuti ju osoľte aj okoreňte. Pridajte do misy a premiešajte.

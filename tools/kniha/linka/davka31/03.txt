@@ -1,0 +1,167 @@
+=== bramborovy_quiche_se_slaninou_majorankou
+nazov: Zemiakový „quiche“ so slaninou a majoránom
+pod: slane_kolace
+vytazok: Pre 6 osôb | porcie: 6 | scale: free
+stranka: cas=< 75 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bramborovy-quiche-se-slaninou-majorankou | Apetit | Redakcia Apetit | 4.0 | 127
+jazyk: cs
+[suroviny]
+600 g zemiakov varného typu C alebo B, ošúpaných a nastrúhaných nahrubo | zemiaky | zemiaky | 600 | g
+1 vajce rozšľahané | vajce | vajce | 1 | ks
+soľ | soľ | sol | 0 |
+čerstvo drvené korenie | čierne korenie | korenie | 0 |
+1 čajová lyžička masla, možno nahradiť 1 lyžicou oleja | maslo | maslo | 1 | lyzicka
+## Na plnku
+250 g slaniny nakrájanej na kocky alebo rezančeky | slanina | slanina | 250 | g | Na plnku
+3 vajcia | vajcia | vajce | 3 | ks | Na plnku
+150 g tučnej kyslej smotany | kyslá smotana | kysla_smotana | 150 | g | Na plnku
+hrsť čerstvého majoránu, nakrájaného (bez tuhých stoniek) + na ozdobenie | majorán | majoran | 1 | hrst | Na plnku
+75 g vyzretého čedaru, možno nahradiť syrom gruyère alebo ementálom, nastrúhaného | čedar | cedar | 75 | g | Na plnku
+1 štipka čerstvo nastrúhaného muškátového orieška | muškátový oriešok | muskat | 1 | stipka | Na plnku
+[postup]
+Rúru predhrejte na 200 °C.
+Zo zemiakov vytlačte prebytočnú vodu, premiešajte ich s 1 vajcom, osoľte a okoreňte. Formu na quiche alebo hlbšiu panvicu (nádoba by mala mať priemer asi 20 cm), ktorá znesie pobyt v rúre, vymastite maslom alebo olejom.
+Potom do nej natlačte zemiaky s vajcom a vytvorte zvýšený okraj (podobne, ako by ste pracovali s cestom).
+Zemiakový korpus pečte 25 minút, aby zemiaky zmäkli a začínali zlatnúť.
+[Na plnku] Medzitým na plnku opečte slaninu dochrumkava. Vajcia rozšľahajte s kyslou smotanou, majoránom (v zime alebo ak nie je poruke, môžete použiť aj sušený), nastrúhaným syrom, muškátovým orieškom a korením.
+[Na plnku] Vmiešajte opečenú slaninu. Vlejte do predpečeného korpusu a pečte ešte zhruba 20 minút, aby plnka stuhla. Vyberte z rúry a podávajte horúce či vychladnuté. Ozdobte čerstvým majoránom podľa chuti.
+
+=== slany_kolac_s_cuketou_mozzarellou
+nazov: Slaný koláč s cuketou a mozzarellou
+pod: slane_kolace
+vytazok: Pre 4 osoby | porcie: 4 | scale: free
+stranka: cas=< 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/slany-kolac-s-cuketou-mozzarellou | Apetit | Redakcia Apetit | 4.1 | 45
+jazyk: cs
+[suroviny]
+2 polievkové lyžice paradajkovej pasty | paradajková pasta | pretlak | 2 | lyzica
+1 strúčik cesnaku (prelisovaný) | cesnak | cesnak | 1 | ks
+380 g lístkového cesta (rozvaľkaného) | lístkové cesto | listkove_cesto | 380 | g
+125 g mozzarelly (natrhanej na kúsky) | mozzarella | mozzarella | 125 | g
+100 g šampiňónov (nakrájaných na plátky) | šampiňóny | sampinony | 100 | g
+1 cuketa (nakrájaná na tenké kolieska) | cuketa | cuketa | 1 | ks
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+2 polievkové lyžice oregana (sušeného) | oregano | oregano | 2 | lyzica
+korenie (čerstvo mleté, na dochutenie) | čierne korenie | korenie | 0 |
+soľ (podľa potreby) | soľ | sol | 0 |
+[postup]
+Rúru včas predhrejte na 220 °C, teplovzdušnú na 200 °C.
+Zmiešajte paradajkovú pastu a cesnak. Cesto dajte na plech a označte zárezom obdĺžnik zhruba 1 centimeter od okraja. Cesto vnútri obdĺžnika popichajte vidličkou, potom potrite paradajkovou zmesou.
+Pokryte syrom, hubami a cuketou, pokvapkajte olivovým olejom, posypte oreganom, zľahka osoľte a okoreňte.
+Plech vložte do rúry a pečte 20 minút, aby sa cesto zdvihlo a zozlátlo. Hotový koláč nakrájajte a podávajte so zeleným šalátom.
+TIP: Niečo navyše: Cesto môžete potrieť a obložiť pár hodín dopredu a uchovať v chladničke. Pred pečením ho pokvapkajte olejom a posypte oreganom, soľou a korením.
+
+=== slany_kolac_se_spenatem_ricottou
+nazov: Slaný koláč so špenátom a ricottou
+pod: slane_kolace
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=< 30 min
+zdroj: https://www.apetitonline.cz/recept/slany-kolac-se-spenatem-ricottou | Apetit | Redakcia Apetit | 4.7 | 7
+jazyk: cs
+[suroviny]
+## Na cesto
+1/2 kg hladkej pšeničnej múky typu 00 | hladká múka | muka | 500 | g | Na cesto
+300 ml vody | voda | voda | 300 | ml | Na cesto
+5 g sušeného droždia | sušené droždie | drozdie | 5 | g | Na cesto
+80 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 80 | ml | Na cesto
+štipka kryštálového cukru | kryštálový cukor | cukor | 1 | stipka | Na cesto
+5 g soli | soľ | sol | 5 | g | Na cesto
+olej na potretie plátov cesta | olej | olej | 0 |  | Na cesto
+## Na plnku
+1/2 kg ricotty, možno nahradiť jemným plnotučným tvarohom | ricotta | ricotta | 500 | g | Na plnku
+1/2 kg vareného, nasekaného špenátu | špenát | spenat | 500 | g | Na plnku
+100 g strúhaného parmezánu | parmezán | parmezan | 100 | g | Na plnku
+1 čajová lyžička čerstvého drveného majoránu, jemne nakrájaného | majorán | majoran | 1 | lyzicka | Na plnku
+soľ na dochutenie plnky | soľ | sol | 0 |  | Na plnku
+korenie na dochutenie plnky | čierne korenie | korenie | 0 |  | Na plnku
+strúhaný muškátový oriešok, na dochutenie plnky | muškátový oriešok | muskat | 0 |  | Na plnku
+5 vajec natvrdo, ošúpaných | vajcia | vajce | 5 | ks | Na plnku
+[postup]
+[Na cesto] Zmiešajte suroviny na cesto, vypracujte vláčnu zmes a nechajte ju v zakrytej mise dve hodiny odpočívať.
+[Na cesto] Potom cesto na zľahka pomúčenej ploche tenko rozvaľkajte a vykrojte štyri kruhy tak, aby pri forme s priemerom 23 cm pokryli aj steny. Vložte do nej jeden kruh, potrite olejom a položte naň druhý.
+Rúru predhrejte na 170, teplovzdušnú na 150 °C.
+[Na plnku] Suroviny na plnku s výnimkou vajec premiešajte v mise a presuňte do korpusu. Lyžicou vyhĺbte „hniezda“ a vložte do nich celé vajcia. Prekryte zvyšnými plátmi cesta (tretí potrite olejom) a starostlivo spojte okraje. (Tip: Aby mohla unikať para a koláč sa nenafukoval, zapichne Vito do „pokrievky“ kúsok nevarenej dutej cestoviny.)
+Pečte dozlatista, zhruba tri štvrte hodiny.
+
+=== mac_and_cheese
+nazov: Mac and cheese
+pod: zapekane
+vytazok: Pre 4 – 6 osôb | porcie: 4 | scale: free
+stranka: cas=< 45 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/mac-and-cheese | Apetit | Redakcia Apetit | 4.0 | 57
+jazyk: cs
+[suroviny]
+1 polievková lyžica masla | maslo | maslo | 1 | lyzica
+1 cibuľa nadrobno | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku na plátky | cesnak | cesnak | 3 | ks
+300 g ľubovoľných cestovín | cestoviny | cestoviny | 300 | g
+soľ | soľ | sol | 0 |
+50 g nastrúhaného parmezánu | parmezán | parmezan | 50 | g
+150 g syra gruyère alebo comté, nahrubo nastrúhaného | gruyère | ementaler | 150 | g
+100 g mozzarelly nahrubo nastrúhanej alebo natrhanej | mozzarella | mozzarella | 100 | g
+1 polievková lyžica kukuričného škrobu | kukuričný škrob | skrob | 1 | lyzica
+350 g nesladeného kondenzovaného mlieka | kondenzované mlieko | mlieko | 350 | g
+[postup]
+Rúru predhrejte na 220 °C a zapnite gril.
+Maslo rozohrejte na panvici, vsypte cibuľu a pomaly opekajte, aby zosklovatela, pridajte cesnak a ešte chvíľu opekajte. Potom odstavte.
+Cestoviny uvarte v osolenej vode podľa návodu na obale na zahryznutie. Všetky syry premiešajte v miske.
+Kukuričný škrob rozmiešajte v časti kondenzovaného mlieka, vlejte k cibuli a cesnaku.
+Prilejte zvyšné mlieko a nechajte zmes mierne 2 – 3 minúty prevariť.
+Potom do nej vmiešajte 2/3 zmesi syrov a cestoviny.
+Okoreňte, premiešajte a presuňte do zapekacej misky. Posypte zvyšným syrom a dajte zapiecť do rúry pod gril.
+TIP: Niečo navyše: Ak chcete ušetriť čas, môžete namiesto čerstvej cibule a cesnaku použiť sušený cesnak a cibuľu v prášku. V tom prípade ale samozrejme vynechajte aj maslo. Mac'n'cheese môžete vylepšovať, obmieňať syr, pridať trochu zeleniny či pridať vypraženú slaninu.
+
+=== zapecene_testoviny_s_masovymi_koulemi
+nazov: Zapečené cestoviny s mäsovými guľami
+pod: zapekane
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=< 75 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapecene-testoviny-s-masovymi-koulemi | Apetit | Redakcia Apetit | 4.4 | 14
+jazyk: cs
+[suroviny]
+## Na mäsové gule
+500 g mletého mäsa (mix hovädzieho a bravčového) | mleté mäso | mlete | 500 | g | Na mäsové gule
+1 cibuľa – menšia, nakrájaná nadrobno | cibuľa | cibula | 1 | ks | Na mäsové gule
+1 vajce | vajce | vajce | 1 | ks | Na mäsové gule
+60 g strúhanky (najlepšie z čerstvého toastového chleba) | strúhanka | struhanka | 60 | g | Na mäsové gule
+1 polievková lyžica talianskych byliniek (rozmarín, tymian a oregano) | talianske bylinky | talianske_bylinky | 1 | lyzica | Na mäsové gule
+soľ | soľ | sol | 0 |  | Na mäsové gule
+čerstvo mleté korenie | čierne korenie | korenie | 0 |  | Na mäsové gule
+rastlinný olej – na vymastenie pekáča | olej | olej | 0 |  | Na mäsové gule
+## Na cestoviny s omáčkou
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica | Na cestoviny s omáčkou
+2 strúčiky cesnaku – nasekaného najemno | cesnak | cesnak | 2 | ks | Na cestoviny s omáčkou
+1 chilli paprička – zbavená semienok a nakrájaná nadrobno | chilli paprička | chilli_paprika | 1 | ks | Na cestoviny s omáčkou
+800 g konzervovaných krájaných paradajok (2 konzervy) | krájané paradajky | paradajky_kraj | 800 | g | Na cestoviny s omáčkou
+1 zväzok bazalky + na ozdobenie | bazalka | bazalka | 1 | ks | Na cestoviny s omáčkou
+300 g cestovín – krátkych (napr. penne alebo fusilli) | cestoviny | cestoviny | 300 | g | Na cestoviny s omáčkou
+60 g syra provolone | provolone | eidam | 60 | g | Na cestoviny s omáčkou
+30 g mozzarelly | mozzarella | mozzarella | 30 | g | Na cestoviny s omáčkou
+[postup]
+Rúru rozohrejte na 180 °C.
+[Na mäsové gule] V mise premiešajte mäso s ostatnými surovinami a vlhkými rukami tvarujte gule veľkosti golfových loptičiek. Pekáč vytrite slabo olejom, naukladajte doň gule a vložte na 15 minút do rúry, aby sa zapiekli dohneda.
+[Na cestoviny s omáčkou] Na omáčku rozpáľte v hrnci olej a opečte na ňom cesnak a chilli papričku. Vlejte paradajky, pridajte nasekané lístky bazalky a 15 minút varte. Osoľte, okoreňte a rozmixujte.
+[Na cestoviny s omáčkou] Medzitým uvarte cestoviny v osolenej vriacej vode podľa návodu na obale, aby boli al dente. Potom ich sceďte.
+Vyberte gule z rúry a vyberte ich z pekáča. Do uvoľneného pekáča vsypte uvarené cestoviny, prelejte omáčkou a premiešajte. Navrch posaďte gule.
+[Na cestoviny s omáčkou] Oba syry nastrúhajte, posypte nimi povrch pekáča a vráťte do rúry. Pečte ďalších 15 minút, kým sa syr nerozpustí, krásne nezozlátne a omáčka nezačne bublať. Ozdobte lístkami bazalky a podávajte.
+
+=== zapekane_testoviny_po_florentsku
+nazov: Zapekané cestoviny po florentsky
+pod: zapekane
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=< 30 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/zapekane-testoviny-po-florentsku | Apetit | Redakcia Apetit | 4.6 | 11
+jazyk: cs
+[suroviny]
+300 g krátkych cestovín, napr. penne | cestoviny | cestoviny | 300 | g
+1 polievková lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+500 g drobných šampiňónov, väčšie kusy rozpolené alebo rozštvrtené | šampiňóny | sampinony | 500 | g
+2 strúčiky cesnaku nasekané | cesnak | cesnak | 2 | ks
+300 g hotovej talianskej syrovej omáčky | syrová omáčka | bechamel | 300 | g
+50 g vegetariánskeho syra typu parmezán | parmezán | parmezan | 50 | g
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+[postup]
+Cestoviny varte desať minút, sceďte a vráťte do hrnca. Zatiaľ rozpáľte gril na stredný stupeň. Na panvici zohrejte olej, prisypte huby a päť minút opekajte, kým nezačnú zlatnúť. Stiahnite plameň, pridajte cesnak a minútu prehrievajte, aby zmäkol. Dochuťte a premiestnite do veľkej plytkej zapekacej nádoby.
+Syrovú omáčku a polovicu syra pridajte k cestovinám a nechajte na sporáku pár minút prehriať. Podľa potreby dochuťte, potom cestoviny rozprestrite na huby. Posypte zvyšným syrom a zhruba päť minút zapekajte pod grilom.
+Syrová omáčka: Ľahko si ju pripravíte aj podomácky: rozmrazte dve poriadne hrste mrazeného špenátu, osušte, posekajte a zmiešajte so štvrťkilogramovým téglikom mascarpone a hrsťou jemne nastrúhaného parmezánu.
