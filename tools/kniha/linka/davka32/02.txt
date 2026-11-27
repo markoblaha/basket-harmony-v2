@@ -1,0 +1,113 @@
+=== losos_se_sklenenymi_nudlemi_a_zeleninou
+nazov: Losos so sklenenými rezancami a zeleninou
+pod: azijske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/losos-se-sklenenymi-nudlemi-a-zeleninou | Kuchyně Lidlu | Marcel Ihnačák | 5 | 3
+jazyk: cs
+[suroviny]
+4 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 4 | ks
+1 mrkva | mrkva | mrkva | 1 | ks
+1 cuketa | cuketa | cuketa | 1 | ks
+30 g čerstvého zázvoru | zázvor | zazvor | 30 | g
+1 pálivá paprička | pálivá paprička | chilli_paprika | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+sezamový olej (prípadne arašidový či rastlinný) | sezamový olej | olej | 0 |
+morská soľ v mlynčeku | soľ | sol | 0 |
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+sójová omáčka (podľa chuti) | sójová omáčka | sojova_omacka | 0 |
+1,5 citróna (šťava) | citrón | citron | 1.5 | ks
+300 g sklenených rezancov | sklenené rezance | ryzove_rezance | 300 | g
+1 lyžica sezamu | sezam | sezam | 1 | lyzica
+2 lyžice nelúpaných pražených arašidov | arašidy | arasidy | 2 | lyzica
+1 hrsť čerstvej listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+600 g čerstvých filetov z lososa | losos | losos | 600 | g
+[postup]
+### Sklenené rezance s restovanou zeleninou
+Lahôdkové cibuľky, mrkvu a cuketu nakrájame na približne rovnako tenké pásiky. Zázvor, pálivú papričku, z ktorej sme odstránili semienka, a cesnak nakrájame nadrobno. Zeleninu orestujeme v rozpálenom woku so sezamovým olejom, osolíme, okoreníme, ochutíme sójovou omáčkou a šťavou z polovice citróna. Sklenené rezance uvaríme v osolenej vriacej vode domäkka, scedíme a pridáme k restovanej zelenine. Pridáme sezam, arašidy, ktoré sme orestovali na suchej panvici, a nasekanú listovú petržlenovú vňať a premiešame.
+### Losos
+Z lososa odstránime kožu a nakrájame na 3 – 4 cm hrubé plátky, ktoré osolíme, okoreníme a opečieme z oboch strán na rozpálenej panvici na troche sezamového oleja dozlatista. Nakoniec pokvapkáme citrónovou šťavou.
+### Servírovanie
+Do hlbokého taniera naservírujeme porciu sklenených rezancov so zeleninou, plátky lososa, pokvapkáme výpekom a posypeme nasekanou listovou petržlenovou vňaťou, prípadne sezamom.
+
+=== fusilli_s_mletym_krutim_masem_susenymi_rajca
+nazov: Fusilli s mletým morčacím mäsom, sušenými paradajkami a smotanovou omáčkou
+pod: smotanove
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=45 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/fusilli-s-mletym-krutim-masem-susenymi-rajcaty-a-smetanovou-omackou | Kuchyně Lidlu | Marcel Ihnačák | 5 | 2
+jazyk: cs
+[suroviny]
+500 g cestovín fusilli | cestoviny fusilli | cestoviny | 500 | g
+500 g mletého morčacieho mäsa | mleté morčacie mäso | morcacie_prsia | 500 | g
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+rozmarín | rozmarín | rozmarin | 0 |
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 mrkva | mrkva | mrkva | 1 | ks
+2 stonky stopkového zeleru | stopkový zeler | zeler_stopkovy | 2 | ks
+1 hrsť sušených paradajok v oleji | sušené paradajky | susene_paradajky | 1 | hrst
+100 ml suchého bieleho vína | biele víno | vino_biele | 100 | ml
+250 ml smotany na šľahanie (33 %) | smotana na šľahanie | smotana_sladka | 250 | ml
+50 g parmezánu | parmezán | parmezan | 50 | g
+[postup]
+Cestoviny uvaríme podľa návodu na obale.
+Mleté mäso dáme do misy, pridáme 4 strúčiky nastrúhaného cesnaku, osolíme, okoreníme a pridáme nasekanú petržlenovú vňať a rozmarín. Prilejeme olej, dôkladne premiešame a na chvíľu odložíme.
+Mrkvu a stopkový zeler nakrájame nadrobno a na panvici s olejom orestujeme dozlatista. Pridáme nadrobno nakrájané 2 strúčiky cesnaku a sušené paradajky prekrojené na menšie kúsky. Z mäsa vypracujeme menšie guľky, ktoré opečieme na panvici. Podlejeme vínom, povaríme, kým sa neodparí alkohol, a potom prilejeme smotanu. Pridáme predvarené cestoviny, osolíme, okoreníme, zľahka premiešame a posypeme nasekanou listovou petržlenovou vňaťou.
+Fusilli s mäsovými guľkami podávame v hlbšom tanieri a posypeme strúhaným parmezánom.
+
+=== spagety_s_krutim_masem_cesnekem_a_parmazanem
+nazov: Špagety s morčacím mäsom, cesnakom a parmezánom
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/spagety-s-krutim-masem-cesnekem-a-parmazanem | Kuchyně Lidlu | Marcel Ihnačák | 5 | 2
+jazyk: cs
+[suroviny]
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+300 g morčacieho mletého mäsa | mleté morčacie mäso | morcacie_prsia | 300 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie 4 druhov v keramickom mlynčeku | korenie | korenie | 0 |
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 pálivá paprička | pálivá paprička | chilli_paprika | 1 | ks
+50 g masla | maslo | maslo | 50 | g
+1 citrón (šťava) | citrón | citron | 1 | ks
+čerstvá pažítka | pažítka | pazitka | 0 |
+čerstvá listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+200 g špagiet | špagety | spagety | 200 | g
+50 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 50 | g
+[postup]
+Na panvici s rozohriatym olejom orestujeme mleté mäso, pridáme na plátky nasekaný cesnak a ochutíme soľou a korením. Prihodíme na kolieska nakrájané biele časti lahôdkovej cibuľky, nasekanú pálivú papričku bez semienok, premiešame a opäť restujeme. Keď mäso získa zlatú farbu, pridáme maslo a dochutíme podľa potreby. Pred koncom do zmesi prilejeme citrónovú šťavu, necháme prejsť varom a nakoniec doplníme nasekanými bylinkami a zelenou časťou lahôdkovej cibuľky.
+Špagety uvaríme vo vriacej osolenej vode podľa návodu na obale a scedené primiešame k mäsovej zmesi.
+Špagety s morčacím mäsom servírujeme v hlbokom tanieri posypané nastrúhaným parmezánom.
+
+=== testoviny_s_pestem_kremovym_syrem_a_krutimi_
+nazov: Cestoviny s pestom, krémovým syrom a morčacími prsiami
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/testoviny-s-pestem-kremovym-syrem-a-krutimi-prsy | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+4 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+400 g morčacích pŕs | morčacie prsia | morcacie_prsia | 400 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie 4 druhov v keramickom mlynčeku | korenie | korenie | 0 |
+20 g cherry paradajok (mix farieb) | cherry paradajky | paradajky | 20 | g
+200 ml suchého bieleho vína | biele víno | vino_biele | 200 | ml
+400 g čerstvých tagliatelle | cestoviny tagliatelle | cestoviny | 400 | g
+190 g pesta alla genovese | pesto | pesto | 190 | g
+4 burraty (či byvolia mozzarella) | burrata | mozzarella | 4 | ks
+chilli v keramickom mlynčeku | chilli | chilli | 0 |
+1 vetvička čerstvej bazalky | bazalka | bazalka | 1 | ks
+[postup]
+V hrnci privedieme do varu osolenú vodu.
+Na panvici s rozpáleným olivovým olejom krátko opražíme cesnak nakrájaný na plátky, pridáme morčacie rezančeky a orestujeme. Osolíme, okoreníme, doplníme na štvrtiny pokrájanými cherry paradajkami a krátko prehodíme. Podlejeme vínom a na miernom plameni dusíme.
+Do vriacej vody v hrnci vložíme čerstvé cestoviny a uvaríme podľa návodu.
+Do omáčky s mäsom pridáme rovno z vody vybraté uvarené cestoviny. Na panvici niekoľkokrát prehodíme, aby sa suroviny dobre prepojili.
+Do hlbokého taniera servírujeme porciu cestovín s omáčkou, ktoré doplníme niekoľkými malými kôpkami pesta a nakrájaným syrom. Dochutíme niekoľkými kvapkami olivového oleja, soľou, korením, mletým chilli a lístkami čerstvej bazalky.
+TIP: Burrata je krémovejšia verzia mozzarelly. Ak ju nemáte, byvolia či klasická mozzarella ju dobre zastúpi.

@@ -1,0 +1,155 @@
+=== salat_s_cizrnou_a_avokadem
+nazov: Šalát s cícerom a avokádom
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/salat-s-cizrnou-a-avokadem | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+## Šalát s cícerom a avokádom
+200 g vareného cíceru | varený cícer | cicer_vareny | 200 | g | Šalát s cícerom a avokádom
+130 g paprík troch farieb | paprika | paprika | 130 | g | Šalát s cícerom a avokádom
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks | Šalát s cícerom a avokádom
+130 g šalátovej uhorky | uhorka | uhorka | 130 | g | Šalát s cícerom a avokádom
+160 g cherry paradajok | cherry paradajky | paradajky | 160 | g | Šalát s cícerom a avokádom
+160 g (1 pohár) čiernych olív bez kôstky | čierne olivy | olivy | 160 | g | Šalát s cícerom a avokádom
+120 g (1 pohár) zelených olív plnených cesnakom | zelené olivy | olivy | 120 | g | Šalát s cícerom a avokádom
+2 avokáda | avokádo | avokado | 2 | ks | Šalát s cícerom a avokádom
+2 citróny (šťava) | citrón | citron | 2 | ks | Šalát s cícerom a avokádom
+1 lyžica francúzskej dijonskej horčice | horčica | horcica | 1 | lyzica | Šalát s cícerom a avokádom
+100 ml bio extra panenského olivového oleja | olivový olej | olivovy_olej | 100 | ml | Šalát s cícerom a avokádom
+keramický mlynček s korením | čierne korenie | korenie | 0 |  | Šalát s cícerom a avokádom
+keramický mlynček s morskou soľou | soľ | sol | 0 |  | Šalát s cícerom a avokádom
+hrsť nasekanej bazalky + pár lístkov na ozdobu | bazalka | bazalka | 1 | hrst | Šalát s cícerom a avokádom
+100 g balkánskeho syra | balkánsky syr | balkansky_syr | 100 | g | Šalát s cícerom a avokádom
+## Cesnakové krutóny
+1 žemľa | žemľa | zemla | 1 | ks | Cesnakové krutóny
+2 lyžice masla | maslo | maslo | 2 | lyzica | Cesnakové krutóny
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks | Cesnakové krutóny
+2 lyžice nasekanej listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 2 | lyzica | Cesnakové krutóny
+[postup]
+[Šalát s cícerom a avokádom] Cícer uvaríme podľa návodu a necháme vychladnúť. Papriky, uhorky a avokáda nakrájame na kocky, cibuľu nadrobno, cherry paradajky na štvrtiny a olivy necháme odkvapkať. Asi polovicu jedného avokáda nakrájame na plátky.
+[Šalát s cícerom a avokádom] Cícer, papriku, cibuľu, uhorku, paradajky, olivy a avokádo na kocky premiešame v priestrannej mise.
+[Šalát s cícerom a avokádom] Z citrónovej šťavy, horčice, oleja, korenia a soli pripravíme dresing.
+[Šalát s cícerom a avokádom] Nakoniec k zelenine pridáme nasekanú bazalku, zalejeme dresingom, jemne premiešame a necháme odležať.
+[Cesnakové krutóny] Žemľu nakrájame na kocky a orestujeme na panvici s rozpusteným maslom zo všetkých strán takmer dozlatista. Nakoniec pridáme najemno nasekané strúčiky cesnaku a krátko orestujeme. Dochutíme štipkou soli a čerstvou nasekanou listovou petržlenovou vňaťou.
+### Servírovanie
+Servírujeme vo veľkej mise posypané nalámaným gréckym syrom, plátkami avokáda, cesnakovými krutónmi a pár lístkami čerstvej bazalky.
+
+=== salat_z_lososa_s_limetkou_a_mangem
+nazov: Šalát z lososa s limetkou a mangom
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/salat-z-lososa-s-limetkou-a-mangem | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+600 g čerstvého lososa – filety | losos | losos | 600 | g
+4 šalotky | šalotka | salotka | 4 | ks
+rastlinný olej | olej | olej | 0 |
+5 veľkých červených pálivých papričiek | pálivá paprička | chilli_paprika | 5 | ks
+50 g prírodného trstinového cukru | trstinový cukor | cukor | 50 | g
+3 lyžice rybacej omáčky | rybacia omáčka | rybia_omacka | 3 | lyzica
+100 ml šťavy z limetiek | limetková šťava | limetka | 100 | ml
+morská soľ v mlynčeku | soľ | sol | 0 |
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+1 mango | mango | mango | 1 | ks
+čerstvá mäta | mäta | mata | 0 |
+[postup]
+### Vyprážaná šalotka
+3 šalotky nakrájame na rezančeky a vložíme do väčšieho množstva horúceho oleja. Šalotku vkladáme postupne a vyprážame pri nižšej teplote dozlatista. Potom vyberieme na obrúsok a necháme odkvapkať prebytočný olej.
+### Dresing
+Chilli papričky nakrájame na menšie kúsky a zbavíme semienok (ak máte radi pálivé jedlá, môžete semienka nechať). Vložíme do mixéra, pridáme trstinový cukor a rybaciu omáčku a rozmixujeme. Prilejeme limetkovú šťavu a opäť rozmixujeme. Dresing prelejeme do misky a dochutíme.
+### Pošírovaný losos
+Do panvice s horúcou vodou pridáme na rezančeky nakrájanú šalotku, osolíme a pri teplote 90 °C uvaríme rybu tak, aby sa iba prehriala, ale vnútri zostala takmer surová. Po vybratí z vody lososa rozoberieme na malé kúsky.
+### Šalát
+Červenú cibuľu nakrájame na rezančeky a mango na kocky, zmiešame s kúskami lososa a prelejeme dresingom. Pridáme lístky mäty a dobre zamiešame.
+### Servírovanie
+Šalát naservírujeme na tanier, prelejeme dresingom a ozdobíme vyprážanou šalotkou a lístkami mäty.
+
+=== okurkovy_salat
+nazov: Uhorkový šalát
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/okurkovy-salat | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+## Klasický uhorkový šalát
+250 ml vody | voda | voda | 250 | ml | Klasický uhorkový šalát
+100 g krupicového cukru | cukor | cukor | 100 | g | Klasický uhorkový šalát
+60 ml octu | ocot | ocot | 60 | ml | Klasický uhorkový šalát
+soľ | soľ | sol | 0 |  | Klasický uhorkový šalát
+mleté čierne korenie | čierne korenie | korenie | 0 |  | Klasický uhorkový šalát
+260 g uhorky | uhorka | uhorka | 260 | g | Klasický uhorkový šalát
+## Krémový uhorkový šalát s kyslou smotanou
+260 g uhorky | uhorka | uhorka | 260 | g | Krémový uhorkový šalát s kyslou smotanou
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Krémový uhorkový šalát s kyslou smotanou
+1 lyžička nasekaného čerstvého kôpru | kôpor | kopor | 1 | lyzicka | Krémový uhorkový šalát s kyslou smotanou
+soľ | soľ | sol | 0 |  | Krémový uhorkový šalát s kyslou smotanou
+mleté čierne korenie | čierne korenie | korenie | 0 |  | Krémový uhorkový šalát s kyslou smotanou
+100 g kyslej smotany (18 % tuku) | kyslá smotana | kysla_smotana | 100 | g | Krémový uhorkový šalát s kyslou smotanou
+[postup]
+[Klasický uhorkový šalát] Uhorku ošúpeme a nastrúhame.
+[Klasický uhorkový šalát] Vodu, cukor a ocot dôkladne premiešame, až sa cukor rozpustí. Osolíme a okoreníme.
+[Klasický uhorkový šalát] Dresing prelejeme cez nastrúhanú uhorku, zamiešame, necháme 10 minút odstáť. Podľa potreby dochutíme.
+TIP: Množstvo cukru a octu upravte podľa chuti. Záleží, či máte radi skôr kyslejší, alebo sladší.
+[Krémový uhorkový šalát s kyslou smotanou] Uhorku zbavíme semienok, ošúpeme a nastrúhame.
+[Krémový uhorkový šalát s kyslou smotanou] Osolíme, necháme odležať a následne vyžmýkame. Do vyžmýkanej uhorky pridáme korenie, kôpor, cesnak a prípadne dosolíme.
+TIP: Kôpor môžete nahradiť mätou, šalát bude ešte o trochu viac osviežujúci.
+[Krémový uhorkový šalát s kyslou smotanou] Pridáme kyslú smotanu, dôkladne premiešame a necháme 10 minút odležať. V prípade potreby dochutíme.
+TIP: Namiesto kyslej smotany môžete použiť jogurt.
+
+=== salat_do_sklenice_s_kurecim_masem_cockou_a_i
+nazov: Šalát do pohára s kuracím mäsom, šošovicou a talianskym dresingom
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/salat-do-sklenice-s-kurecim-masem-cockou-a-italskym-dresinkem | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+400 g kuracích pŕs | kuracie prsia | kuracie_prsia | 400 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 |
+keramický mlynček s korením | čierne korenie | korenie | 0 |
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 vetvička čerstvého rozmarínu | rozmarín | rozmarin | 1 | ks
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+200 g červenej šošovice | červená šošovica | sosovica | 200 | g
+300 g mrkvy | mrkva | mrkva | 300 | g
+300 g kalerábu | kaleráb | kalerab | 300 | g
+300 g reďkoviek | reďkovky | redkovka | 300 | g
+100 g červenej cibule | červená cibuľa | cervena_cibula | 100 | g
+4 lyžice slnečnicových semienok | slnečnicové semienka | slnecnicove_semienka | 4 | lyzica
+125 g poľníčka | poľníček | polnicek | 125 | g
+100 g balkánskeho syra | balkánsky syr | balkansky_syr | 100 | g
+taliansky dresing | taliansky dresing | dresing_taliansky | 0 |
+[postup]
+Kuracie mäso osolíme a okoreníme. Na panvici s rozpáleným olivovým olejom opečieme z oboch strán a ku koncu pridáme lístky čerstvého rozmarínu a roztlačené strúčiky cesnaku.
+TIP: Keď pridáte do panvice bylinky a olej začne prskať, je možné, že sa v panvici od horáka zapáli oheň. V takom prípade buďte veľmi opatrní, oheň nechajte dohorieť a jedlo klasicky dokončite.
+Vypneme plameň, mäso prikryjeme pokrievkou a necháme dôjsť.
+Červenú šošovicu zalejeme dostatočným množstvom vriacej vody a necháme 20 minút napučať. Následne scedíme.
+Mrkvu a kaleráb ošúpeme a reďkovky očistíme. Mrkvu škrabkou nakrájame na tenké plátky, kaleráb na rezančeky a reďkovky bez listov na polovice.
+Do vysokého pohára vrstvíme postupne taliansky dresing, sparenú červenú šošovicu, najemno nasekanú červenú cibuľu, plátky mrkvy, polovice reďkoviek, prúžky kalerábu a vrstvy prekladáme rozdrobeným balkánskym syrom.
+Nakoniec vložíme poľníček, nakrájané upečené kuracie mäso a zasypeme semienkami.
+Pohár zatvoríme a pred konzumáciou vyklopíme na hlboký tanier.
+TIP: Šalát do pohára je vhodný najmä ako obed na druhý deň. Dlhšie skladovanie neodporúčame.
+
+=== salat_z_cerveneho_zeli
+nazov: Šalát z červenej kapusty
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/salat-z-cerveneho-zeli | Kuchyně Lidlu | Roman Paulus | 0.0 | 0
+jazyk: cs
+[suroviny]
+500 g červenej kapusty | červená kapusta | kapusta_cervena | 500 | g
+soľ | soľ | sol | 0 |
+celá rasca | rasca | rasca | 0 |
+1 lyžica brusnicovej zaváraniny | brusnicová zaváranina | dzem | 1 | lyzica
+1 jablko | jablko | jablko | 1 | ks
+1 lyžička chrenovej pasty | chren | chren | 1 | lyzicka
+1 lyžica jablčného octu | jablčný ocot | ocot | 1 | lyzica
+2 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+[postup]
+Kapustu nakrúhame, nasolíme, pridáme rascu a 3–4 minúty spracovávame rukami.
+Dochutíme brusnicovou zaváraninou, jablkom, ktoré sme predtým ošúpali, zbavili jadrovníka a nastrúhali, ďalej chrenom, jablčným octom a olivovým olejom a premiešame.

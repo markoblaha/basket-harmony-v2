@@ -1,0 +1,172 @@
+=== slane_palacinky_s_jablky_kozim_syrem_a_orech
+nazov: Slané palacinky s jablkami, kozím syrom a orechmi
+pod: syr_vajcia
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=40 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/slane-palacinky-s-jablky-kozim-syrem-a-orechy | Kuchyně Lidlu | Marcel Ihnačák |  |
+jazyk: cs
+[suroviny]
+hrsť vlašských orechov | vlašské orechy | orechy | 0 |
+150 g hladkej múky | hladká múka | muka | 150 | g
+1 vajce „M“ | vajce | vajce | 1 | ks
+soľ | soľ | sol | 0 |
+350 ml plnotučného mlieka | mlieko | mlieko | 350 | ml
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 jablko | jablko | jablko | 1 | ks
+1 lyžica masla | maslo | maslo | 1 | lyzica
+1 lyžica medu | med | med | 1 | lyzica
+0,5 citróna (šťava a kôra) | citrón | citron | 0.5 | ks
+200 g kozieho syra | kozí syr | kozi_syr | 200 | g
+1 hrsť čerstvej pažítky | pažítka | pazitka | 1 | hrst
+čierne mleté korenie | čierne korenie | korenie | 0 |
+1 hrsť rukoly | rukola | rukola | 1 | hrst
+[postup]
+Na suchej panvici opečieme orechy, stiahneme z ohňa a presypeme do menšej misky.
+Z múky, vajec, soli a mlieka pripravíme v mise palacinkové cesto, rozmiešame dohladka. Na palacinkovej panvici pokvapkanej olivovým olejom upečieme palacinky.
+Jablko ošúpeme, nakrájame na malé kocky a vsypeme do panvice, na ktorej sa opekali orechy. Pridáme olivový olej, maslo, med a orestujeme. Hotové jablká pokvapkáme citrónovou šťavou.
+Kozí syr zmiešame s nadrobno nakrájanou pažítkou a nastrúhanou citrónovou kôrou, osolíme a okoreníme.
+Palacinku potrieme zmesou z kozieho syra, pridáme rukolu, orestované jablká, opečené orechy a zrolujeme. Navrch ozdobíme opäť rukolou a jablkami a pokvapkáme olivovým olejom.
+
+=== portobello_se_spenatem_a_kozim_syrem
+nazov: Portobello so špenátom a kozím syrom
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/portobello-se-spenatem-a-kozim-syrem | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+8 šampiňónov portobello | šampiňóny portobello | sampinony | 8 | ks
+100 g blanšírovaného špenátu | špenát | spenat | 100 | g
+100 g zmesi obilnín a strukovín quinoa a šošovica | quinoa a šošovica | quinoa | 100 | g
+100 g kozieho syra | kozí syr | kozi_syr | 100 | g
+soľ | soľ | sol | 0 |
+mleté čierne korenie | čierne korenie | korenie | 0 |
+čerstvý tymian | tymian | tymian | 0 |
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+na podávanie listové šaláty | listový šalát | salat_ladovy | 0 |
+na podávanie francúzska bageta | bageta | bageta | 0 |
+[postup]
+Huby zbavíme nôžky tak, že ju vylomíme.
+Do misy vložíme nasekaný blanšírovaný špenát, zmes strukovín a obilnín a kozí syr, rozmiešame, osolíme a okoreníme. Pridáme lístky tymiánu a zamiešame.
+Klobúky húb osolíme, okoreníme, pokvapkáme olivovým olejom a naplníme pripravenou zmesou. Posypeme strúhaným syrom a grilujeme 15 – 20 minút.
+Podávame s listovým šalátom a opečenou bagetou a pokvapkáme olivovým olejom.
+
+=== tofu_s_fazolemi_rajcaty_a_chilli
+nazov: Tofu s fazuľou, paradajkami a chilli
+pod: strukoviny
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/tofu-s-fazolemi-rajcaty-a-chilli | Kuchyně Lidlu | Marcel Ihnačák |  |
+jazyk: cs
+[suroviny]
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+200 g mrkvy | mrkva | mrkva | 200 | g
+100 g petržlenu | petržlen | petrzlen | 100 | g
+soľ | soľ | sol | 0 |
+mleté čierne korenie | čierne korenie | korenie | 0 |
+40 g cibule | cibuľa | cibula | 40 | g
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+1 pálivá paprička | pálivá paprička | chilli_paprika | 1 | ks
+100 g farebnej fazule | fazuľa | fazula | 100 | g
+1 bobkový list | bobkový list | bobkovy_list | 1 | ks
+100 ml suchého bieleho vína | biele víno | vino_biele | 100 | ml
+425 ml lúpaných krájaných paradajok | krájané paradajky | paradajky_kraj | 425 | ml
+1 hrsť čerstvého tymiánu | tymian | tymian | 1 | hrst
+180 g tofu | tofu | tofu | 180 | g
+1 ciabatta | ciabatta | bageta | 1 | ks
+1 hrsť listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 hrsť poľníčka | poľníček | polnicek | 1 | hrst
+0,5 citróna (šťava) | citrón | citron | 0.5 | ks
+[postup]
+Na rozpálenú panvicu s olivovým olejom pridáme nadrobno nakrájanú mrkvu a petržlen, osolíme, okoreníme a premiešame.
+Pridáme nadrobno nakrájanú cibuľu, cesnak a pálivú papričku bez semienok a restujeme.
+Pridáme fazuľu, ktorú sme predtým uvarili s bobkovým listom podľa návodu na obale.
+Podlejeme vínom a necháme povariť, kým sa neodparí alkohol. Pridáme paradajky, osolíme, okoreníme, dobre premiešame, dochutíme tymiánom a necháme dusiť. Pred podávaním vmiešame nadrobno nasekanú listovú petržlenovú vňať.
+Tofu osušíme, nakrájame na plátky, osolíme, okoreníme a opečieme z oboch strán na panvici s olivovým olejom dozlatista.
+Rozohrejeme ďalšiu panvicu, prilejeme olivový olej a opečieme dozlatista krajce ciabatty.
+Opečené tofu podávame s fazuľovou zmesou, doplníme poľníčkom ochuteným soľou, korením a citrónovou šťavou.
+
+=== plnene_zampiony_se_spenatem
+nazov: Plnené šampiňóny so špenátom
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=35 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/plnene-zampiony-se-spenatem | Kuchyně Lidlu | Kuchyně Lidlu | 5 | 47
+jazyk: cs
+[suroviny]
+16 veľkých šampiňónov | šampiňóny | sampinony | 16 | ks
+1 balenie mrazeného listového špenátu | špenát | spenat | 1 | pack
+6 sušených paradajok v náleve | sušené paradajky | susene_paradajky | 6 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+4 jarné cibuľky (nasekané nadrobno) | jarná cibuľka | cibulka_jarna | 4 | ks
+0,5 pohára strúhaného syra | strúhaný syr | eidam | 0.5 | ks
+soľ | soľ | sol | 0 |
+čierne korenie | čierne korenie | korenie | 0 |
+muškátový oriešok | muškátový oriešok | muskat | 0 |
+rastlinný olej | olej | olej | 0 |
+[postup]
+Šampiňóny umyjeme, ošúpeme a odrežeme nôžku. Špenát rozmrazíme a necháme odkvapkať v sitku.
+Cibuľu nakrájame a orestujeme dozlatista na oleji. Pridáme nadrobno nasekaný cesnak a špenát. Osolíme, okoreníme a pridáme štipku muškátového orieška a za stáleho miešania restujeme na miernom ohni. Ku koncu restovania pridáme ešte na tenké pásiky nakrájané sušené paradajky.
+Šampiňóny naplníme špenátovou zmesou, posypeme nastrúhaným syrom a vložíme na 20 minút do rúry predhriatej na 180 °C.
+TIP: Výborne chutia s bagetkou a ľadovým šalátom.
+
+=== nugetky_z_tofu_pripravene_v_horkovzdusne_fri
+nazov: Nugetky z tofu z teplovzdušnej fritézy
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/nugetky-z-tofu-pripravene-v-horkovzdusne-friteze | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+360 g tofu | tofu | tofu | 360 | g
+100 g hladkej múky | hladká múka | muka | 100 | g
+1 lyžica kukuričnej múky | kukuričná múka | muka_kukuricna | 1 | lyzica
+30 g zemiakového škrobu | zemiakový škrob | skrob | 30 | g
+150 g sladkej chilli omáčky | sladká chilli omáčka | chilli_omacka | 150 | g
+1 lyžička mletej papriky | mletá paprika | paprika_mleta | 1 | lyzicka
+1 lyžička mletého cesnaku | sušený cesnak | cesnak_suseny | 1 | lyzicka
+1 lyžička kari korenia | kari korenie | kari | 1 | lyzicka
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+1 lyžica vody | voda | voda | 1 | lyzica
+50 g kukuričných lupienkov | cornflakes | cornflakes | 50 | g
+rastlinný olej v spreji | olej | olej | 0 |
+[postup]
+Tofu nakrájame na asi 4 cm veľké kocky a v teplovzdušnej fritéze rozohriatej na 200 °C fritujeme 10 minút.
+Predpečené kocky obalíme najskôr v zmesi škrobu, hladkej a kukuričnej múky. Následne v tekutej zmesi z chilli omáčky, mletej papriky, mletého cesnaku, vody, kari, soli, korenia a trochy vody. Nakoniec v podrvených kukuričných lupienkoch.
+Obalené tofu znova vrátime do teplovzdušnej fritézy a pri 200 °C dopečieme ďalších 10 – 15 minút dochrumkava. V polovici pečenia kúsky obrátime, aby sa prepiekli rovnomerne.
+Podávame samostatne ako malé občerstvenie, prípadne s prílohou ako hlavný chod.
+
+=== spenatove_palacinky_s_balkanskym_syrem
+nazov: Špenátové palacinky s balkánskym syrom
+pod: syr_vajcia
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=40 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/spenatove-palacinky-s-balkanskym-syrem | Kuchyně Lidlu | Roman Paulus | 5 | 1
+jazyk: cs
+[suroviny]
+200 g balkánskeho syra | balkánsky syr | balkansky_syr | 200 | g
+200 g čerstvých paradajok | paradajky | paradajky | 200 | g
+1 malá cibuľka | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+olivový olej | olivový olej | olivovy_olej | 0 |
+400 g špenátových listov (čerstvých alebo mrazených) | špenát | spenat | 400 | g
+morská soľ v mlynčeku | soľ | sol | 0 |
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+150 g hladkej múky | hladká múka | muka | 150 | g
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+300 ml plnotučného mlieka | mlieko | mlieko | 300 | ml
+1 hrsť čerstvej pažítky | pažítka | pazitka | 1 | hrst
+1 lyžička francúzskej dijonskej horčice | horčica | horcica | 1 | lyzicka
+štipka kryštálového cukru | kryštálový cukor | cukor | 1 | stipka
+2 lyžice balzamika | balzamikový ocot | balsamico | 2 | lyzica
+4 hrste listových šalátov (rukola, insalatina, poľníček) | listový šalát | rukola | 4 | hrst
+[postup]
+### Plnka
+Ošúpané paradajky zbavíme jadrovníkov a dužinu nakrájame na kocky. Najemno nakrájanú cibuľu a cesnak orestujeme v menšom kastróliku na troche olivového oleja. Pridáme na kúsky nakrájané špenátové listy (ak použijeme čerstvé, vopred ich zblanšírujeme, čiže krátko povaríme vo vriacej vode), osolíme a okoreníme. Nakoniec pridáme nakrájané paradajky a premiešame. Celú zmes preložíme na papierové utierky a osušíme. Vrátime späť do kastrólika a vmiešame na kocky nakrájaný balkánsky syr.
+### Palacinky
+Múku zmiešame s vajcami a trochou mlieka. Začneme miešať pomocou metličky a postupne prilievame zvyšné mlieko. Vzniknuté cesto zľahka osolíme, okoreníme a pridáme najemno nasekanú pažítku. Cesto ešte premiešame a vyprážame tenké palacinky na rozohriatej panvici potretej olejom. Na každú palacinku dáme asi lyžicu plnky, preložíme okraje, aby plnka nevytiekla, a zrolujeme. Pripravené palacinky naukladáme do zapekacej misy a dáme ohriať asi na 5 minút do rúry predhriatej na 160 °C.
+### Šalát
+Do menšej misky dáme dijonskú horčicu, štipku cukru a balzamiko. Osolíme, okoreníme, prilejeme 2 lyžice oleja a premiešame metličkou. Rukolu, insalatinu a poľníček dôkladne umyjeme, osušíme a preložíme do väčšej misy. Listové šaláty ochutíme pripraveným dresingom a rukou zľahka premiešame.
+### Servírovanie
+Špenátové palacinky servírujeme s ochuteným listovým šalátom.

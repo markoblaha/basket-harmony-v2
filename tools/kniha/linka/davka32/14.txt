@@ -1,0 +1,93 @@
+=== kruti_stehna_se_zazvorem
+nazov: Morčacie stehná so zázvorom
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/kruti-stehna-se-zazvorem | Kuchyně Lidlu | Roman Paulus | 5 | 8
+jazyk: cs
+[suroviny]
+800 g morčacích spodných stehien | morčacie stehná | morcacie_stehno | 800 | g
+morská soľ v mlynčeku | soľ | sol | 0 |
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+rastlinný olej | olej | olej | 0 |
+2 cibule | cibuľa | cibula | 2 | ks
+10 strúčikov cesnaku | cesnak | cesnak | 10 | ks
+100 g zázvoru | zázvor | zazvor | 100 | g
+3 (stredne veľké) čerstvé paradajky | paradajky | paradajky | 3 | ks
+2 lyžice kari | kari | kari | 2 | lyzica
+0,5 l vývaru | vývar | vyvar | 500 | ml
+75 ml smotany na šľahanie (obsah tuku 33 %) | smotana na šľahanie | smotana_sladka | 75 | ml
+1 zväzok lahôdkovej cibule | lahôdková cibuľka | cibulka_jarna | 1 | ks
+1 limetka | limetka | limetka | 1 | ks
+[postup]
+### Morčacie stehná so zázvorom
+Umyté a osušené morčacie stehná vykostíme. Mäso dôkladne očistíme od šliach a nakrájame na menšie kúsky. Kosti vložíme do vody a pripravíme vývar. Kúsky mäsa osolíme, okoreníme, vložíme do panvice s rozpáleným olejom a opečieme dozlatista. Potom mäso vyberieme na tanier a na tej istej panvici udusíme najemno nakrájanú cibuľu a cesnak. Po chvíli pridáme najemno nakrájaný zázvor. Medzitým ošúpeme paradajky, nakrájame na malé kúsky a vložíme do panvice s cibuľou, cesnakom a zázvorom. Hneď ako sú paradajky rozdusené, prisypeme kari a krátko orestujeme. Prilejeme vývar, osolíme, okoreníme a vložíme pripravené mäso. Dusíme domäkka na miernom plameni. Omáčku zjemníme smotanou.
+### Servírovanie
+Podávame v hlbokom tanieri. Dokončíme na kúsky nakrájanou zelenou časťou lahôdkovej cibule. Ako prílohu môžeme podávať jazmínovú ryžu s rozkrojenou limetkou na dochutenie jedla.
+
+=== kure_pecene_na_ryzi
+nazov: Kurča pečené na ryži
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/kure-pecene-na-ryzi | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+4 kuracie stehná | kuracie stehná | kuracie_stehna | 4 | ks
+## Marináda
+2 lyžice bieleho jogurtu (3,7 % tuku) | biely jogurt | jogurt_biely | 2 | lyzica | Marináda
+2 citróny (šťava) | citrón | citron | 2 | ks | Marináda
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks | Marináda
+1 lyžička sušeného oregana | oregano | oregano | 1 | lyzicka | Marináda
+1 lyžička sušeného tymiánu | tymian | tymian | 1 | lyzicka | Marináda
+2 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Marináda
+keramický mlynček s korením | čierne korenie | korenie | 0 |  | Marináda
+keramický mlynček s morskou soľou | soľ | sol | 0 |  | Marináda
+1 lyžička dijonskej horčice | horčica | horcica | 1 | lyzicka | Marináda
+## Ryža
+70 g cibule | cibuľa | cibula | 70 | g | Ryža
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Ryža
+50 g mrkvy | mrkva | mrkva | 50 | g | Ryža
+1 hrsť čerstvého špenátu | špenát | spenat | 1 | hrst | Ryža
+500 g ryže basmati | ryža basmati | ryza | 500 | g | Ryža
+750 ml kuracieho vývaru | kurací vývar | vyvar | 750 | ml | Ryža
+2 bobkové listy | bobkový list | bobkovy_list | 2 | ks | Ryža
+[postup]
+Kuracie stehná rozpolíme a zmiešame s jogurtom, citrónovou šťavou, nadrobno nakrájaným cesnakom, sušeným oreganom a tymianom, olivovým olejom, korením, soľou a dijonskou horčicou. Marinádu do mäsa ľahko vmasírujeme. Necháme marinovať v chladničke 2-3 hodiny.
+TIP: Marinádu je možné urobiť deň dopredu a marinovať mäso cez noc.
+V rozohriatom hrnci s trochou olivového oleja opečieme kuracie stehná z oboch strán dozlatista a vyberieme bokom.
+Do výpeku pridáme trochu olivového oleja, orestujeme cibuľu nakrájanú na menšie kúsky, cesnak nakrájaný najemno, nastrúhanú mrkvu a nakrájané listy špenátu, osolíme a okoreníme.
+Ryžu prepláchneme, pridáme k základu, krátko zamiešame a podlejeme vývarom.
+Opečené kúsky kurčaťa vložíme späť do hrnca na ryžu a pridáme zvyšnú marinádu a bobkový list.
+Prikryjeme pokrievkou a pečieme v rúre predhriatej na 190 °C 40 minút. Posledných 20 minút pečieme odkryté bez pokrievky.
+
+=== grilovana_kureci_stehna_na_pivu
+nazov: Grilované kuracie stehná na pive
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/grilovana-kureci-stehna-na-pivu | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+4 kuracie stehná | kuracie stehná | kuracie_stehna | 4 | ks
+keramický mlynček s morskou soľou | soľ | sol | 0 |
+keramický mlynček s korením | čierne korenie | korenie | 0 |
+1 vetvička čerstvého rozmarínu | rozmarín | rozmarin | 1 | ks
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+50 g bravčovej masti | bravčová masť | mast | 50 | g
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+3 bobkové listy | bobkový list | bobkovy_list | 3 | ks
+100 g hlivy ustricovej | hliva ustricová | hliva | 100 | g
+150 g stopkového zeleru | stopkový zeler | zeler_stopkovy | 150 | g
+1 žltá paprika | žltá paprika | paprika | 1 | ks
+200 g sekaných paradajok | sekané paradajky | paradajky_kraj | 200 | g
+1 lyžica mletej pálivej papriky | pálivá mletá paprika | paprika_stiplava | 1 | lyzica
+500 ml svetlého piva | pivo | pivo | 500 | ml
+1 hrsť čerstvých byliniek | bylinky | petrzlenova_vnat | 1 | hrst
+[postup]
+Kuracie stehná vykostíme, ale necháme na nich kožu.
+Ochutíme ich soľou, korením, nasekaným rozmarínom a ľahko pokvapkáme olejom. Necháme bokom marinovať.
+V grile rozpálime liatinový hrniec, v ktorom rozpustíme masť a zarestujeme cibuľu nakrájanú na prúžky, cesnak na plátky, bobkové listy, hlivu natrhanú na prúžky, pokrájaný stopkový zeler a papriku bez semienok. Osolíme a okoreníme. Po chvíli ochutíme sekanými paradajkami, krátko zarestujeme a doplníme mletou pálivou paprikou. Dobre premiešame a celý základ podlejeme pivom. Zatiaľ čo sa zelenina na pive prevarí, okolo hrnca rozložíme kuracie stehná, ktoré pečieme na koži. Zatvoríme veko a grilujeme asi 20 minút.
+Hotové stehná vložíme do hrnca a jedlo doplníme hrsťou natrhaných byliniek. Servírujeme doprostred stola, aby si hostia mohli naložiť podľa ľubovôle.
+TIP: Ako príloha sa hodí chrumkavý chlieb alebo grilované zemiaky.

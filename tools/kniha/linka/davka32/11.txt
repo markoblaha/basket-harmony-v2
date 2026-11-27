@@ -1,0 +1,131 @@
+=== zelny_salat_na_dva_zpusoby
+nazov: Kapustový šalát na dva spôsoby
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/zelny-salat-na-dva-zpusoby | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+250 g čerstvej bielej kapusty | biela kapusta | kapusta_biela | 250 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+soľ | soľ | sol | 0 |
+1 lyžica celej rasce | rasca | rasca | 1 | lyzica
+2 lyžice octu | ocot | ocot | 2 | lyzica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+korenie | čierne korenie | korenie | 0 |
+2 lyžice repkového oleja | olej | olej | 2 | lyzica
+250 g kyslej bielej kapusty (na kyslú variantu) | kyslá kapusta | kapusta | 250 | g
+[postup]
+### Čerstvý kapustový šalát
+Čerstvú kapustu nakrúhame na tenké rezančeky, zmiešame s pásikmi cibule, ochutíme soľou, rascou a rukou riadne prepracujeme, kým kapusta nezačne púšťať šťavu.
+Dochutíme octom, prelisovaným cesnakom, korením a pridáme olej. Necháme 20 minút odležať, ochutnáme a prípadne dochutíme.
+### Kapustový šalát s kyslou kapustou
+Pripravíme čerstvý kapustový šalát podľa návodu vyššie a do zmesi zamiešame kyslú kapustu.
+Servírujeme v hlbokej miske.
+
+=== rajcatovy_salat
+nazov: Paradajkový šalát
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/rajcatovy-salat | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+1 kg zrelých paradajok (rôzne farby, tvary a veľkosti) | paradajky | paradajky | 1000 | g
+2 červené cibule | červená cibuľa | cervena_cibula | 2 | ks
+1 vetvička bazalky | bazalka | bazalka | 1 | ks
+1 vetvička listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+100 ml červeného vínneho octu | vínny ocot | ocot | 100 | ml
+50 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 50 | ml
+2 lyžice kryštálového cukru | kryštálový cukor | cukor | 2 | lyzica
+200 g syra feta | feta | feta | 200 | g
+[postup]
+Paradajky nakrájame na primerane veľké kúsky a cibuľu nadrobno.
+Paradajky premiešame s cibuľou, nakrájanou bazalkou a petržlenovou vňaťou. Ochutíme soľou, korením, octom, olivovým olejom a cukrom. Necháme aspoň 5 minút odležať.
+TIP: Množstvo cukru upravte podľa sladkosti paradajok.
+Servírujeme v hlbšom tanieri alebo miske doplnené nalámanou fetou, čerstvo namletým korením, pokvapkané olivovým olejom a ozdobené lístkami bazalky.
+
+=== zeleninovy_salat_s_cottage_syrem_a_seminky
+nazov: Zeleninový šalát s cottage syrom a semienkami
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/zeleninovy-salat-s-cottage-syrem-a-seminky | Kuchyně Lidlu | Andrea Hrušková (Skutečně zdravá škola) | 5 | 5
+jazyk: cs
+[suroviny]
+200 g syra cottage | cottage syr | kremovy_syr | 200 | g
+3 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+1 hrsť pažítky | pažítka | pazitka | 1 | hrst
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+1 šalátové srdiečko (mladý rímsky šalát) | rímsky šalát | salat_ladovy | 1 | ks
+2 hrste poľníčka | poľníček | polnicek | 2 | hrst
+1 paprika (mix farieb) | paprika | paprika | 1 | ks
+1 šalátová uhorka | uhorka | uhorka | 1 | ks
+16 cherry paradajok | cherry paradajky | paradajky | 16 | ks
+4 lyžice zmesi orieškov a semienok | orechy a semienka | orechy | 4 | lyzica
+1 kornbageta (prípadne celozrnná/bezlepková) | bageta | bageta | 1 | ks
+[postup]
+Cottage syr zmiešame s olivovým olejom, pridáme najemno nasekanú pažítku a ochutíme soľou a korením. Šalátovú misku vystelieme listami šalátu, pridáme umytý poľníček, na drobné kocky nakrájanú uhorku, papriku a rozpolené cherry paradajky. Pridáme 2 lyžice ochuteného cottage syra a posypeme zmesou semienok a orieškov.
+TIP: Aby boli oriešky a semienka ešte chutnejšie, skúste ich vopred zľahka opiecť nasucho na panvici.
+Šalát doplníme tenkými plátkami bagetky, ktorú sme dozlatista opiekli v rúre či hriankovači.
+TIP: Vegánsky variant s kešu dresingom: Namiesto cottage syra môžete použiť kešu dresing. 100 g kešu orechov namočených 2 hodiny vopred rozmixujte, pridajte 3 lyžice olivového oleja, 1 lyžičku horčice, 1 strúčik roztlačeného cesnaku, soľ a korenie.
+
+=== salat_caprese_s_avokadem_a_domacim_pestem
+nazov: Šalát Caprese s avokádom a domácim pestom
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/salat-caprese-s-avokadem-a-domacim-pestem | Kuchyně Lidlu | Roman Paulus | 3 | 5
+jazyk: cs
+[suroviny]
+## Pesto
+2 zväzky bazalky | bazalka | bazalka | 2 | ks | Pesto
+1 lyžica parmezánu Parmigiano Reggiano | parmezán | parmezan | 1 | lyzica | Pesto
+1 lyžica pecorina | pecorino | pecorino | 1 | lyzica | Pesto
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Pesto
+30 g kešu orechov | kešu | kesu | 30 | g | Pesto
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |  | Pesto
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |  | Pesto
+100 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 100 | ml | Pesto
+## Šalát Caprese
+4 paradajky (ľubovoľná farba) | paradajky | paradajky | 4 | ks | Šalát Caprese
+250 g cherry paradajok | cherry paradajky | paradajky | 250 | g | Šalát Caprese
+4 mozzarelly | mozzarella | mozzarella | 4 | ks | Šalát Caprese
+2 avokáda | avokádo | avokado | 2 | ks | Šalát Caprese
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |  | Šalát Caprese
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |  | Šalát Caprese
+1 hrsť rukoly | rukola | rukola | 1 | hrst | Šalát Caprese
+krémové balzamiko | balzamikový ocot | balsamico | 0 |  | Šalát Caprese
+cesnaková bageta | bageta | bageta | 0 |  | Šalát Caprese
+[postup]
+[Pesto] Čerstvú bazalku, nastrúhané syry, cesnak nasekaný na plátky, kešu, soľ, korenie a olivový olej rozmixujeme na pesto.
+[Šalát Caprese] Mozzarellu a paradajky nakrájame na plátky a kladieme ich na tanier striedavo. Doplníme polovicami cherry paradajok. Avokádo ošúpeme a nakrájame na mesiačiky. Poukladáme na paradajky s mozzarellou, osolíme a okoreníme. Pridáme pesto, dokončíme rukolou, krémovým balzamikom a rozpečenou cesnakovou bagetou.
+
+=== krevetovy_salat_s_mangem_a_avokadem
+nazov: Krevetový šalát s mangom a avokádom
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/krevetovy-salat-s-mangem-a-avokadem | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+3 limetky (šťava) | limetka | limetka | 3 | ks
+2 lyžice trstinového cukru | trstinový cukor | cukor | 2 | lyzica
+čerstvá pálivá paprička | pálivá paprička | chilli_paprika | 0 |
+200 g celých varených nelúpaných kreviet 30/40 | krevety | krevety | 200 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+2 zrelé avokáda | avokádo | avokado | 2 | ks
+1 mango | mango | mango | 1 | ks
+12 cherry paradajok | cherry paradajky | paradajky | 12 | ks
+hrsť čerstvého koriandra | koriander | koriander | 1 | hrst
+0,25 ľadového šalátu | ľadový šalát | salat_ladovy | 0.25 | ks
+50 g pikantných slnečnicových semienok | slnečnicové semienka | slnecnicove_semienka | 50 | g
+[postup]
+Krevety očistíme a zalejeme šťavou z jednej limetky. Osolíme, okoreníme a dáme bokom odležať.
+Marinádu pripravíme zmiešaním šťavy z dvoch limetiek, cukru a pálivej papričky. Pridáme cibuľu nakrájanú na rezančeky, na väčšie kúsky nakrájané avokádo, mango, paradajky, natrhaný koriander a ochutené krevety. Dobre premiešame.
+Servírujeme do hlbokého taniera alebo misky. Na dno umiestnime na rezančeky pokrájaný ľadový šalát a naň zamiešaný pripravený šalát s krevetami. Nakoniec zasypeme pikantnými slnečnicovými semienkami a okamžite podávame.

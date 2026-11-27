@@ -459,9 +459,18 @@ Object.assign(FOODS, {
   muka_kukuricna: f("Kukuričná múka", "pantry", [361, 6.9, 76.9, 0.6, 3.9, 0.5, 7.3, 0.01], { pack: { g: 500 }, al: [] }), // fdc 168893
   medvedi_cesnak: f("Medvedí cesnak", "produce", [30, 2.5, 4, 1, 0.5, 0.1, 2, 0.02], { loose: true, al: [] }), // priemer (listová zelenina)
   hoisin: f("Hoisin omáčka", "pantry", [220, 3.3, 44, 27, 3.4, 0.6, 2.8, 1.6], { lyz: 16, pack: { ml: 250 }, al: ["soja", "lepok"] }), // fdc 172884
+  tamarind: f("Tamarindová pasta", "pantry", [239, 2.8, 62.5, 57.4, 0.6, 0.3, 5.1, 0.03], { lyz: 18, pack: { g: 200 }, al: [] }), // fdc 169197 (tamarind)
+  ancovicky: f("Ančovičky v oleji", "pantry", [210, 28.9, 0, 0, 9.7, 2.2, 0, 3.7], { pack: { g: 50 }, al: ["ryby"] }), // fdc 174183
+  veganske_mlete: f("Vegánske mleté (rastlinná náhrada mäsa)", "frozen", [218, 17, 6, 1, 14, 2, 4, 1.2], { pack: { g: 275 }, al: ["soja"] }), // priemer výrobkov (sója/hrach)
+  cornflakes: f("Kukuričné lupienky (cornflakes)", "pantry", [357, 7.5, 84, 9.5, 0.4, 0.1, 3.3, 0.73], { pack: { g: 375 }, al: [] }), // fdc 173904 (corn flakes)
+  camembert: f("Camembert", "dairy_eggs", [300, 19.8, 0.5, 0.5, 24.3, 15.3, 0, 2.1], { g: 250, pack: { g: 250 }, al: ["mlieko"] }), // fdc 171078
+  gochujang: f("Gochujang (kórejská chilli pasta)", "pantry", null, { lyz: 18, pack: { g: 200 }, al: ["soja", "lepok"], check: true }),
+  catni: f("Mangové čatní", "pantry", null, { lyz: 20, pack: { g: 300 }, al: [], check: true }),
+  dresing_taliansky: f("Taliansky dresing", "pantry", null, { pack: { ml: 250 }, al: [], check: true }),
   cakanka: f("Čakanka (puky)", "produce", [17, 0.9, 4, 0.3, 0.1, 0, 3.1, 0.01], { g: 125, loose: true, al: [] }), // fdc 169988
   morcacie_prsia: f("Morčacie prsia", "meat_fish", [114, 23.7, 0.1, 0, 1.5, 0.4, 0, 0.15], { loose: true, al: [] }), // fdc 171479
   kuracie_kridla: f("Kuracie krídla", "meat_fish", [191, 17.5, 0, 0, 12.9, 3.7, 0, 0.2], { loose: true, edible: 0.7, al: [] }), // fdc 171458
+  morcacie_kridla: f("Morčacie krídla", "meat_fish", [197, 20.2, 0, 0, 12.3, 3.3, 0, 0.17], { loose: true, edible: 0.6, al: [] }), // USDA SR Legacy, turkey wing, meat and skin, raw
   hus: f("Husacie mäso", "meat_fish", [371, 15.9, 0, 0, 33.6, 9.8, 0, 0.18], { loose: true, al: [] }), // fdc 172411
   borievky: f("Borievky", "pantry", [44, 0.5, 9, 0, 0.5, 0, 6, 0.01], { pack: { g: 20 }, al: [] }), // sušené borievky (koreniny, pri štipke zanedbateľné)
   tortilla: f("Pšeničná tortilla", "pantry", [306, 8.2, 50, 2.6, 7.8, 2.9, 3.5, 1.2], { g: 60, pack: { ks: 6 }, al: ["lepok"] }), // fdc 175037

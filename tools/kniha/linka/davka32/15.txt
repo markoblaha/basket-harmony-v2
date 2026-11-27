@@ -1,0 +1,66 @@
+=== kureci_jatra_s_hruskami_a_orechy
+nazov: Kuracia pečeň s hruškami a orechmi
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=35 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/kureci-jatra-s-hruskami-a-orechy | Kuchyně Lidlu | Marcel Ihnačák | 5 | 5
+jazyk: cs
+[suroviny]
+1 hrsť vlašských orechov | vlašské orechy | orechy | 1 | hrst
+400 g kuracej pečene | kuracia pečeň | kuracia_pecen | 400 | g
+bio extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+3 hrušky | hrušky | hrusky | 3 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+1 zväzok lahôdkovej cibuľky | lahôdková cibuľka | cibulka_jarna | 1 | ks
+biele pečivo podľa chuti | biele pečivo | bageta | 0 |
+čerstvý tymian | tymian | tymian | 0 |
+150 ml červeného suchého vína Bordeaux | červené víno | vino_cervene | 150 | ml
+50 g masla | maslo | maslo | 50 | g
+keramický mlynček s morskou soľou | soľ | sol | 0 |
+keramický mlynček s korením | čierne korenie | korenie | 0 |
+50 g šalátového mixu | šalátový mix | salat_ladovy | 50 | g
+½ citróna (šťava) | citrón | citron | 0.5 | ks
+[postup]
+Na suchej panvici krátko orestujeme orechy.
+Pečeň očistíme, prekrojíme a opekáme na rozohriatej panvici s olejom. Po chvíli pridáme na menšie kúsky nakrájané dve hrušky, nadrobno nasekané tri strúčiky cesnaku a biele časti lahôdkovej cibuľky. Premiešame a restujeme dozlatista.
+Medzitým opečené orechy preložíme do misky a do panvice nalejeme olej, na ktorom opečieme krajce pečiva.
+Orestovanú pečeň ochutíme tymiánom, podlejeme vínom a chvíľu povaríme, kým sa z nej neodparí alkohol. Potom pridáme maslo, osolíme, okoreníme a stiahneme z ohňa.
+TIP: Pečeň solíme až pred dovarením, aby nestvrdla.
+Opečené krajce zľahka potrieme strúčikom cesnaku.
+V miske zmiešame umytý šalát, orestované podrvené orechy, nakrájanú čerstvú hrušku a nasekané zelené časti lahôdkovej cibuľky. Ochutíme olejom, soľou, korením a citrónovou šťavou.
+Na opečené krajce rozvrstvíme restovanú pečeň a prelejeme výpekom. Servírujeme s hruškovým šalátom.
+
+=== kruti_kridla_s_rajcaty
+nazov: Morčacie krídla s paradajkami
+pod: morka
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/kruti-kridla-s-rajcaty | Kuchyně Lidlu | Marcel Ihnačák | 5 | 5
+jazyk: cs
+[suroviny]
+1 kg morčacích krídel | morčacie krídla | morcacie_kridla | 1000 | g
+6 strúčikov cesnaku | cesnak | cesnak | 6 | ks
+1 bio citrón | citrón | citron | 1 | ks
+2 lyžičky mletej sladkej papriky | sladká mletá paprika | paprika_mleta | 2 | lyzicka
+1 lyžička mletej pálivej papriky | pálivá mletá paprika | paprika_stiplava | 1 | lyzicka
+1 lyžica medu | med | med | 1 | lyzica
+čerstvý rozmarín | rozmarín | rozmarin | 0 |
+bio extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+keramický mlynček s morskou soľou | soľ | sol | 0 |
+keramický mlynček s korením | čierne korenie | korenie | 0 |
+bobkový list | bobkový list | bobkovy_list | 0 |
+10 cherry paradajok | cherry paradajky | paradajky | 10 | ks
+biely chlieb | biely chlieb | chlieb | 0 |
+hrsť čerstvých byliniek (listová petržlenová vňať, oregano, bazalka) | bylinky | petrzlenova_vnat | 1 | hrst
+[postup]
+### Morčacie krídla
+V miske zmiešame nastrúhaný cesnak, sladkú a pálivú papriku, citrónovú kôru a očistený nadrobno nasekaný čerstvý rozmarín. Prilejeme väčšie množstvo olivového oleja a dochutíme soľou a korením. Na záver pridáme med a ešte raz premiešame. Umyté a osušené hydinové krídla preložíme do zapekacej misy alebo na plech a poriadne ich potrieme pripravenou marinádou.
+TIP: Nebojte sa marinovať rukami – podarí sa tak marinádu dostať na všetky časti mäsa.
+Marinované mäso podlejeme vodou a pečieme v rúre vyhriatej na 200 °C asi hodinu. Počas pečenia priebežne podlievame vlastným výpekom, aby zostalo šťavnaté a chrumkavé.
+Približne v polovici pečenia pridáme k mäsu umyté, nakrájané a soľou a korením dochutené cherry paradajky.
+### Bruschetty
+Chlieb nakrájame na krajce, ktoré z oboch strán opečieme na rozpálenej panvici s olivovým olejom.
+### Bylinková salsa
+Z čerstvých byliniek pripravíme salsu. Petržlenovú vňať, oregano a bazalku nasekáme nadrobno. Pridáme menší strúčik strúhaného cesnaku a trochu citrónovej kôry. Osolíme, okoreníme a postupne prilievame olivový olej, kým nám nevznikne hustá kašovitá hmota.
+### Servírovanie
+Na tanier položíme bruschettu a prelejeme ju pečenými paradajkami a výpekom. Morčacie krídlo rozkrojíme na 2 časti, naservírujeme na tanier vedľa bruschetty a znova prelejeme výpekom. Na záver dozdobíme a dochutíme pripravenou bylinkovou salsou.

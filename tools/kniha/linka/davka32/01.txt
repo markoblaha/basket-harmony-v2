@@ -1,0 +1,113 @@
+=== testoviny_s_cuketou_a_lososem
+nazov: Cestoviny s cuketou a lososom
+pod: smotanove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/testoviny-s-cuketou-a-lososem | Kuchyně Lidlu | Kuchyně Lidlu | 5 | 16
+jazyk: cs
+[suroviny]
+300 g cestovín tagliatelle | cestoviny tagliatelle | cestoviny | 300 | g
+1 cuketa | cuketa | cuketa | 1 | ks
+150 g lososa (čerstvého alebo mrazeného) | losos | losos | 150 | g
+175 ml smotany | smotana | smotana_sladka | 175 | ml
+1 lyžica olivového oleja | olivový olej | olivovy_olej | 1 | lyzica
+lístky čerstvej bazalky | bazalka | bazalka | 0 |
+soľ | soľ | sol | 0 |
+čierne korenie | čierne korenie | korenie | 0 |
+1 lyžica šťavy z citróna | citrón | citron | 1 | lyzica
+[postup]
+Lososa umyjeme, osušíme, pokvapkáme citrónovou šťavou, osolíme a okoreníme. Zabalíme do alobalu potretého olivovým olejom, položíme na plech a pečieme v rúre asi 20 minút pri teplote 180 °C. Rybu necháme trochu schladnúť a potom opatrne rozdelíme vidličkou na menšie kúsky.
+Cuketu umyjeme a nakrájame pozdĺžne na tenké plátky, najlepšie škrabkou na zeleninu. Vložíme do vriacej vody a varíme asi 1 minútu a potom scedíme.
+Na rozohriatu panvicu vlejeme smotanu. Keď začne vrieť, osolíme a okoreníme. Keď zhustne, pridáme nakrájanú bazalku, kúsky lososa a plátky cukety, jemne premiešame a chvíľku povaríme.
+Cestoviny pripravíme podľa návodu na obale. Hotové vložíme do väčšej misy a premiešame s lososovo-cuketovou omáčkou.
+
+=== fusilli_s_kurecim_masem_a_rajcatovym_pestem
+nazov: Fusilli s kuracím mäsom a paradajkovým pestom
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/fusilli-s-kurecim-masem-a-rajcatovym-pestem | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+## Paradajkové pesto
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Paradajkové pesto
+100 g sušených paradajok v oleji | sušené paradajky | susene_paradajky | 100 | g | Paradajkové pesto
+2 lyžice strúhaného syra grana padano + na ozdobu | grana padano | parmezan | 2 | lyzica | Paradajkové pesto
+30 g vlašských orechov | vlašské orechy | orechy | 30 | g | Paradajkové pesto
+50 g čerstvej bazalky | bazalka | bazalka | 50 | g | Paradajkové pesto
+50 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 50 | ml | Paradajkové pesto
+## Cestoviny
+jódovaná soľ | soľ | sol | 0 |  | Cestoviny
+400 g fusilli | cestoviny fusilli | cestoviny | 400 | g | Cestoviny
+400 g kuracích prsných rezňov | kuracie prsia | kuracie_prsia | 400 | g | Cestoviny
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |  | Cestoviny
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |  | Cestoviny
+1 cuketa | cuketa | cuketa | 1 | ks | Cestoviny
+100 ml suchého bieleho vína | biele víno | vino_biele | 100 | ml | Cestoviny
+8 cherry paradajok | cherry paradajky | paradajky | 8 | ks | Cestoviny
+čerstvá bazalka | bazalka | bazalka | 0 |  | Cestoviny
+[postup]
+[Cestoviny] Do vriacej osolenej vody vložíme cestoviny a varíme asi 10 minút nie úplne domäkka, pretože sa potom ešte dovaria v omáčke.
+### Paradajkové pesto
+[Paradajkové pesto] Cesnak nakrájame na plátky, vložíme do mixéra, pridáme sušené paradajky, nastrúhaný syr grana padano, nasekané alebo mleté vlašské orechy a nakrájanú bazalku a rozmixujeme. Prilejeme trochu olivového oleja a opäť rozmixujeme. V prípade potreby ešte zriedime olivovým olejom.
+### Cestoviny
+[Cestoviny] Na rozohriatu panvicu nalejeme trochu olivového oleja, orestujeme kuracie prsia nakrájané na kocky, osolíme, okoreníme, pridáme cuketu nakrájanú na rezančeky, podlejeme vínom a necháme krátko prevariť. Pridáme uvarené cestoviny a trochu vody z varenia cestovín, vmiešame asi 8 lyžíc paradajkového pesta, cherry paradajky nakrájané na štvrtiny a nakrájanú bazalku a dobre premiešame.
+### Servírovanie
+Cestoviny podávame v hlbšom tanieri, posypeme strúhaným syrom grana padano, okoreníme a ozdobíme vetvičkou bazalky.
+
+=== spagety_s_cockovou_bolonskou_omackou
+nazov: Špagety so šošovicovou bolonskou omáčkou
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/spagety-s-cockovou-bolonskou-omackou | Kuchyně Lidlu | Roman Paulus | 4 | 4
+jazyk: cs
+[suroviny]
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+400 g špagiet | špagety | spagety | 400 | g
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+100 g mrkvy | mrkva | mrkva | 100 | g
+100 g zeleru | zeler | zeler | 100 | g
+50 g petržlenu | petržlen | petrzlen | 50 | g
+2 bobkové listy | bobkový list | bobkovy_list | 2 | ks
+150 g cibule | cibuľa | cibula | 150 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+400 g lúpaných krájaných paradajok s bazalkou | krájané paradajky | paradajky_kraj | 400 | g
+korenie 4 druhov v keramickom mlynčeku | korenie | korenie | 0 |
+chilli v keramickom mlynčeku | chilli | chilli | 0 |
+200 g červenej šošovice | červená šošovica | sosovica | 200 | g
+1 lyžička sušeného oregana | oregano | oregano | 1 | lyzicka
+1 lyžička sušeného tymiánu | tymian | tymian | 1 | lyzicka
+čerstvá bazalka | bazalka | bazalka | 0 |
+parmezán | parmezán | parmezan | 0 |
+[postup]
+Vo vriacej osolenej vode uvaríme špagety al dente. Počas varenia občas premiešame.
+Na rozohriatej hlbšej panvici s olivovým olejom orestujeme mrkvu, zeler a petržlen nakrájané na kocky. Pridáme bobkový list a po chvíli aj cibuľu nakrájanú na menšie kúsky a cesnak najemno a necháme dobre orestovať. Pridáme krájané paradajky, osolíme, okoreníme a môžeme pridať aj chilli. Do základu pridáme červenú šošovicu a tiež trochu vody, v ktorej sa varia cestoviny, a necháme miernym varom podusiť.
+Uvarené cestoviny vyberáme z vody priamo do panvice s omáčkou, môžeme pridať ešte trochu vody a zmiešame. Pridáme sušené oregano a tymian, lístky čerstvej bazalky a necháme cestoviny ešte chvíľku dovariť v omáčke.
+Podávame s nastrúhaným parmezánom, vetvičkou čerstvej bazalky a pokvapkáme olivovým olejom.
+
+=== spagety_s_tunakem_a_bazalkovym_pestem
+nazov: Špagety s tuniakom a bazalkovým pestom
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/spagety-s-tunakem-a-bazalkovym-pestem | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+400 g špagiet | špagety | spagety | 400 | g
+400 g steakov z tuniaka | tuniak | tuniak | 400 | g
+2 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 2 | lyzica
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+chilli v keramickom mlynčeku | chilli | chilli | 0 |
+200 g pesta s bazalkou a syrom | pesto | pesto | 200 | g
+100 g sušených paradajok | sušené paradajky | susene_paradajky | 100 | g
+100 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 100 | g
+1 vetvička čerstvej bazalky | bazalka | bazalka | 1 | ks
+[postup]
+Špagety uvaríme vo vriacej osolenej vode a občas premiešame.
+Steak nakrájame na menšie kúsky, osolíme, okoreníme, prípadne pridáme aj chilli a krátko opečieme na panvici s rozpáleným olivovým olejom. Do panvice pridáme uvarené špagety aj s trochou vody a ochutíme bazalkovým pestom.
+TIP: Ako obmenu sa nebojte použiť aj iné druhy pesta.
+Nakoniec doplníme pokrájanými sušenými paradajkami a na panvici niekoľkokrát prehodíme.
+Servírujeme do hlbokého taniera, zasypané strúhaným parmezánom, čerstvo mletým korením a podávame ozdobené lístkom bazalky.
+TIP: Ako naservírovať pekný kopček špagiet? Pomôžte si naberačkou! Hotové cestoviny dajte najskôr do nej, pinzetou ich zatočte a potom opatrne presuňte na tanier.

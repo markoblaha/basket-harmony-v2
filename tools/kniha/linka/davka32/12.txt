@@ -1,0 +1,159 @@
+=== grilovany_camembert_se_salatem_s_matovym_dre
+nazov: Grilovaný camembert so šalátom s mätovým dresingom
+pod: zeleninove_salaty
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/grilovany-camembert-se-salatem-s-matovym-dresinkem | Kuchyně Lidlu | Marcel Ihnačák | 3 | 4
+jazyk: cs
+[suroviny]
+## Dresing
+1 lyžica medu | med | med | 1 | lyzica | Dresing
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |  | Dresing
+0,5 limetky (šťava) | limetka | limetka | 0.5 | ks | Dresing
+0,5 citróna (šťava) | citrón | citron | 0.5 | ks | Dresing
+soľ | soľ | sol | 0 |  | Dresing
+čierne mleté korenie | čierne korenie | korenie | 0 |  | Dresing
+čerstvá mäta | mäta | mata | 0 |  | Dresing
+## Šalát
+0,5 uhorky | uhorka | uhorka | 0.5 | ks | Šalát
+1 avokádo | avokádo | avokado | 1 | ks | Šalát
+120 g jahôd | jahody | jahody | 120 | g | Šalát
+100 g šalátového mixu | šalátový mix | salat_ladovy | 100 | g | Šalát
+1 hrsť mandlí | mandle | mandle | 1 | hrst | Šalát
+1 camembert | camembert | camembert | 1 | ks | Šalát
+1 ciabatta | ciabatta | ciabatta | 1 | ks | Šalát
+1 lyžica masla | maslo | maslo | 1 | lyzica | Šalát
+[postup]
+[Dresing] Do misky vložíme med, olivový olej, limetkovú a citrónovú šťavu, soľ a korenie, vymiešame metličkou a pridáme nasekanú mätu.
+[Šalát] Uhorku očistíme, prekrojíme pozdĺžne, odstránime dužinu, nakrájame na tenké plátky a vložíme do misky. Avokádo ošúpeme, jahody očistíme, všetko nakrájame a vložíme do misky. Pridáme šalát, plátky orestovaných mandlí, mätový dresing a zľahka premiešame.
+[Šalát] Rozpálený gril pokvapkáme olivovým olejom, položíme camembert, nakrájanú ciabattu a opečieme z oboch strán. Pred dokončením potrieme ciabattu maslom.
+[Šalát] Grilovaný camembert podávame so šalátom, opečenou ciabattou, preliaty mätovým dresingom.
+
+=== lusteninovy_salat_s_krupavou_ryzi
+nazov: Strukovinový šalát s chrumkavou ryžou
+pod: zeleninove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/lusteninovy-salat-s-krupavou-ryzi | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+400 g jazmínovej ryže | jazmínová ryža | ryza | 400 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+15 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 15 | ml
+## Šalát
+250 g bielej fazule | biela fazuľa | fazula_biela_konz | 250 | g | Šalát
+300 g červenej fazule Kidney | červená fazuľa | fazula | 300 | g | Šalát
+250 g vareného cíceru | varený cícer | cicer_vareny | 250 | g | Šalát
+100 g jemného hrášku | hrášok | hrasok | 100 | g | Šalát
+100 g cukrovej kukurice | kukurica | kukurica | 100 | g | Šalát
+1 šalotka | šalotka | salotka | 1 | ks | Šalát
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Šalát
+## Dresing
+1 lyžica pasty Gochujang | gochujang | gochujang | 1 | lyzica | Dresing
+45 ml extra panenského olivového oleja | olivový olej | olivovy_olej | 45 | ml | Dresing
+30 ml javorového sirupu | javorový sirup | javorovy_sirup | 30 | ml | Dresing
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks | Dresing
+1 limetka (šťava) | limetka | limetka | 1 | ks | Dresing
+60 ml sójovej omáčky | sójová omáčka | sojova_omacka | 60 | ml | Dresing
+10 g sezamu | sezam | sezam | 10 | g | Dresing
+[postup]
+Ryžu uvaríme podľa návodu a necháme vychladnúť.
+TIP: Môžete tiež spracovať zvyšnú ryžu z predošlého dňa.
+Do rozohriatej panvice s olejom vložíme studenú ryžu, dobre rozprestrieme a opekáme dozlatista 5–10 minút. V polovici restovania otočíme.
+Do veľkej misy nasypeme postupne bielu a červenú fazuľu, cícer, hrášok a kukuricu a premiešame. Pridáme šalotku nakrájanú na rezančeky a lístky petržlenovej vňate.
+V menšej miske pripravíme dresing zmiešaním pasty, oleja, javorového sirupu, prelisovaného cesnaku, limetkovej šťavy, sójovej omáčky a časti orestovaných sezamových semienok. Časťou dresingu prelejeme pripravený strukovinový šalát a dobre premiešame.
+Servírujeme do hlbších tanierov, najprv pripravený strukovinový šalát s dresingom, potom pridáme chrumkavú ryžu, ktorú sme naporcovali na menšie chrumkavé kúsky, nakoniec ešte prelejeme zvyškom dresingu, posypeme orestovaným sezamom a ozdobíme vetvičkou listovej petržlenovej vňate.
+
+=== lilkovy_salat_brinjol
+nazov: Baklažánový šalát Brinjol
+pod: zeleninove_salaty
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/lilkovy-salat-brinjol | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+300 g baklažánu | baklažán | baklazan | 300 | g
+1 lyžička palmového alebo bieleho vínneho octu | ocot | ocot | 1 | lyzicka
+1 lyžička mletej kurkumy | kurkuma | kurkuma | 1 | lyzicka
+rastlinný olej na vyprážanie | olej | olej | 0 |
+0,5 šalotky | šalotka | salotka | 0.5 | ks
+1 paradajka | paradajka | paradajky | 1 | ks
+3 listy šalátu (lollo biondo) | šalát | salat_ladovy | 3 | ks
+1 lyžica mangového čatní | mangové čatní | catni | 1 | lyzica
+1 lyžička krupicového cukru | cukor | cukor | 1 | lyzicka
+1 lyžička medu | med | med | 1 | lyzicka
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+1 uhorka | uhorka | uhorka | 1 | ks
+1 lyžička mletého chilli | mleté chilli | chilli | 1 | lyzicka
+1 lyžička kečupu | kečup | kecup | 1 | lyzicka
+[postup]
+Menší baklažán prekrojíme napoly, nakrájame na tenké plátky a premiešame s octom a kurkumou. Vyprážame v rozpálenom oleji dozlatista.
+V mise dôkladne premiešame na prúžky nakrájanú šalotku, dužinu paradajky bez semienok, pokrájané listy šalátu, mangové čatní, cukor, med, soľ, korenie, chilli, kečup a na plátky nakrájanú uhorku.
+K takto pripravenému šalátu pridáme čerstvo vyprážaný baklažán rovno z oleja, ktorý nenecháme odkvapkať.
+Podávame teplé či studené samostatne alebo ako prílohu. Výborne sa hodí najmä ku grilovanému mäsu alebo rybám.
+
+=== salat_na_recky_zpusob_se_syrem_feta
+nazov: Šalát na grécky spôsob so syrom feta
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/salat-na-recky-zpusob-se-syrem-feta | Kuchyně Lidlu | Marcel Ihnačák | 5 | 4
+jazyk: cs
+[suroviny]
+2 papriky (žltá a červená) | paprika | paprika | 2 | ks
+400 g morčacích pŕs v celku | morčacie prsia | morcacie_prsia | 400 | g
+morská soľ v mlynčeku | soľ | sol | 0 |
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+2 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 2 | lyzica
+2 lyžice medu | med | med | 2 | lyzica
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 hrsť zelených a čiernych olív bez kôstok | olivy | olivy | 1 | hrst
+200 g syra feta | feta | feta | 200 | g
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+125 g baby špenátu | baby špenát | spenat | 125 | g
+citrónová šťava (na dochutenie) | citrón | citron | 0 |
+biely smotanový jogurt (10 % tuku) | biely jogurt | jogurt_biely | 0 |
+[postup]
+Papriky umyjeme, osušíme a preložíme do zapekacej misy. Pečieme v rúre predhriatej na 220 °C 20 – 30 minút, až paprika celá sčernie, aby sme si uľahčili lúpanie šupky. Hneď ako sú papriky upečené, ešte horúce vložíme do misy, ktorú prikryjeme potravinovou fóliou alebo alobalom a papriky necháme spariť (asi na 5 minút). Ešte teplé sparené papriky ošúpeme, zbavíme semienok a nakrájame na menšie kúsky.
+Umyté a osušené morčacie prsia nakrájame na menšie kúsky, osolíme, okoreníme, ochutíme sójovou omáčkou, medom, cesnakom a olivovým olejom, dôkladne premiešame a necháme 5 - 10 minút marinovať. Za občasného miešania opečieme na panvici s rozohriatym olivovým olejom zo všetkých strán dozlatista.
+Nakrájanú papriku preložíme do misy, pridáme na menšie kúsky natrhané alebo nakrájané olivy, fetu, ktorú sme rozdelili rukami na menšie kúsky, na tenké plátky nakrájanú červenú cibuľu a umytý a osušený špenát. Ochutíme olivovým olejom, osolíme, okoreníme, pokvapkáme citrónovou šťavou a zľahka premiešame.
+TIP: Do šalátu môžete pridať aj nahrubo nakrájané lístky bazalky.
+### Servírovanie
+Do misky naservírujeme porciu šalátu, kúsky opečeného morčacieho mäsa a pokvapkáme jogurtom.
+
+=== salat_z_grilovaneho_kurete
+nazov: Šalát z grilovaného kurčaťa
+pod: masove_salaty
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 15 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/salat-z-grilovaneho-kurete | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+## Kurča
+1 kg kuracích horných a spodných stehien | kuracie stehná | kuracie_stehna | 1000 | g | Kurča
+4 lyžice grilovacieho korenia | grilovacie korenie | korenie_mlete_maso | 4 | lyzica | Kurča
+rastlinný olej | olej | olej | 0 |  | Kurča
+## Šalát
+300 g zemiakov | zemiaky | zemiaky | 300 | g | Šalát
+3 vajcia „M“ | vajcia | vajce | 3 | ks | Šalát
+100 g korenených uhoriek Cornichons | kyslé uhorky | uhorky_kysle | 100 | g | Šalát
+soľ | soľ | sol | 0 |  | Šalát
+mlynček so 4 druhmi korenia | korenie | korenie | 0 |  | Šalát
+mlynček s chilli | chilli | chilli | 0 |  | Šalát
+200 g majonézy | majonéza | majoneza | 200 | g | Šalát
+3 lyžice dijonskej horčice | horčica | horcica | 3 | lyzica | Šalát
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks | Šalát
+600 g listových šalátov (napr. rukola, poľníček, lollo biondo) | listové šaláty | salat_ladovy | 600 | g | Šalát
+talianska olivová tyčinka na podávanie | olivová tyčinka | bageta | 0 |  | Šalát
+[postup]
+[Kurča] Kuracie stehná okoreníme grilovacím korením, prilejeme trochu oleja a korenie do mäsa ľahko vmasírujeme. Kurča ogrilujeme, najprv necháme prudko zatiahnuť a potom dopečieme v chladnejšej zóne asi 40 minút na 180 °C.
+TIP: Pred dokončením môžete mäso ešte ľahko podymiť.
+[Kurča] Hotové kurča necháme trochu vychladnúť, mäso oberieme a natrháme.
+TIP: Koža sa do šalátu nepridáva, môžete ju použiť do vývaru alebo ešte opiecť na grile dochrumkava a zjesť ako chipsy.
+[Šalát] Zemiaky ošúpeme, umyjeme, nakrájame na kocky a uvaríme vo vriacej osolenej vode domäkka, asi 10–15 minút.
+[Šalát] Vajcia uvaríme natvrdo. Vložíme ich do hrnca so studenou vodou, privedieme k varu a varíme asi 10 minút. Uvarené vajcia necháme vychladnúť a ošúpeme.
+[Šalát] Ku kurčaťu pridáme uvarené zemiaky, uvarené vajcia nastrúhané nahrubo, nastrúhané uhorky, osolíme, okoreníme, pridáme chilli, majonézu a dijonskú horčicu a premiešame. Nakoniec pridáme lahôdkovú cibuľku nakrájanú na tenké kolieska a ešte raz premiešame.
+TIP: Do šalátu môžete pridať aj napríklad fazuľu edamame.
+[Šalát] Podávame s listovým šalátom a čerstvou olivovou tyčinkou.

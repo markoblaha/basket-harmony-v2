@@ -1,0 +1,150 @@
+=== nadychane_livance_sufle_pancakes
+nazov: Nadýchané lievance – suflé pancakes
+pod: sladke_ranajky
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/nadychane-livance-sufle-pancakes | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+## 3 kusy = 1 porcia
+2 vajcia „M“ | vajcia | vajce | 2 | ks | 3 kusy = 1 porcia
+24 g kryštálového cukru | kryštálový cukor | cukor | 24 | g | 3 kusy = 1 porcia
+1 lyžica zemiakového škrobu | zemiakový škrob | skrob | 1 | lyzica | 3 kusy = 1 porcia
+37 g hladkej múky | hladká múka | muka | 37 | g | 3 kusy = 1 porcia
+1 lyžička jedlej sódy | jedlá sóda | soda | 1 | lyzicka | 3 kusy = 1 porcia
+1 lyžica plnotučného mlieka | mlieko | mlieko | 1 | lyzica | 3 kusy = 1 porcia
+1 lyžička vanilkového extraktu | vanilkový extrakt | vanilka | 1 | lyzicka | 3 kusy = 1 porcia
+rastlinný olej | olej | olej | 0 |  | 3 kusy = 1 porcia
+na podávanie kúsok masla | maslo | maslo | 0 |  | 3 kusy = 1 porcia
+na podávanie javorový sirup | javorový sirup | javorovy_sirup | 0 |  | 3 kusy = 1 porcia
+na podávanie práškový cukor | práškový cukor | cukor_mly | 0 |  | 3 kusy = 1 porcia
+na podávanie lesné plody | lesné plody | ovocie | 0 |  | 3 kusy = 1 porcia
+[postup]
+Z bielkov vyšľaháme tuhý sneh. V polovici šľahania pridáme cukor a na konci ručne vmiešame škrob.
+Múku, sódu, mlieko, vanilku a žĺtky vyšľaháme metličkou. Trochu snehu vmiešame do žĺtkov metličkou, potom všetky žĺtky veľmi opatrne stierkou premiešame so zvyškom snehu.
+Horúcu panvicu pokropíme olejom a vytrieme papierovou servítkou. Pečieme v krúžku z papiera na pečenie (môžeme použiť aj kovový krúžok) na miernom plameni pod pokrievkou.
+Do panvice dáme vedľa lievancov aj lyžičku vody, aby sa udržala správna vlhkosť. Po 4 minútach opatrne otočíme a dopečieme z druhej strany.
+TIP: Či sú lievance hotové, môžete vyskúšať aj špajľou. Ak je po zapichnutí do lievanca suchá, je prepečený.
+Z hotových nadýchaných lievancov odstránime papier na pečenie a podávame s kúskom masla, javorovým sirupom a podľa chuti aj čerstvým ovocím posypané práškovým cukrom.
+
+=== snidanovy_francouzsky_toust_s_ovocem
+nazov: Raňajkový francúzsky toast s ovocím
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/snidanovy-francouzsky-toust-s-ovocem | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+200 ml plnotučného mlieka | mlieko | mlieko | 200 | ml
+8 plátkov briošky (alebo svetlého pečiva) | brioška | toastovy_chlieb | 8 | ks
+4 lyžice masla | maslo | maslo | 4 | lyzica
+4 škoricové cukry | škoricový cukor | skoricovy_cukor | 4 | pack
+javorový sirup podľa chuti | javorový sirup | javorovy_sirup | 0 |
+hrsť čučoriedok | čučoriedky | cucoriedky | 1 | hrst
+4 lyžice kyslej smotany | kyslá smotana | kysla_smotana | 4 | lyzica
+hrsť malín | maliny | maliny | 1 | hrst
+hrsť jahôd | jahody | jahody | 1 | hrst
+hrsť vlašských orechov | vlašské orechy | orechy | 1 | hrst
+čerstvá mäta | mäta | mata | 0 |
+[postup]
+Vajcia rozmiešame spolu s mliekom a vo vzniknutej zmesi namočíme plátky pečiva. Necháme 1 – 2 minúty nasiaknuť a potom vyprážame na masle dozlatista. Počas vyprážania občas prelievame vypečeným maslom a hotové nakoniec obalíme v škoricovom cukre.
+Vyprážaný toast prelejeme javorovým sirupom a dozdobíme čerstvým ovocím, kyslou smotanou, orechmi a čerstvou mätou.
+
+=== vafle_s_flambovanym_bananem
+nazov: Vafle s flambovaným banánom
+pod: sladke_ranajky
+vytazok: 6 porcií | porcie: 6 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/vafle-s-flambovanym-bananem | Kuchyně Lidlu | Markéta Krajčovičová | 4 | 2
+jazyk: cs
+[suroviny]
+## Cesto
+300 ml plnotučného mlieka | mlieko | mlieko | 300 | ml | Cesto
+2 vajcia „M“ | vajcia | vajce | 2 | ks | Cesto
+2 lyžice kryštálového cukru | kryštálový cukor | cukor | 2 | lyzica | Cesto
+300 g hladkej múky | hladká múka | muka | 300 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+1 kypriaci prášok do pečiva (asi 13 g) | prášok do pečiva | prasok | 1 | pack | Cesto
+## Flambovaný banán
+3 ks banány | banány | banan | 3 | ks | Flambovaný banán
+100 g masla | maslo | maslo | 100 | g | Flambovaný banán
+200 ml smotany na šľahanie (obsah tuku 33 %) | smotana na šľahanie | smotana_sladka | 200 | ml | Flambovaný banán
+200 g trstinového cukru | trstinový cukor | cukor | 200 | g | Flambovaný banán
+1 ks limetka (na šťavu a kôru) | limetka | limetka | 1 | ks | Flambovaný banán
+1 lyžička škorice | škorica | skorica | 1 | lyzicka | Flambovaný banán
+100 ml vodky | vodka | brandy | 100 | ml | Flambovaný banán
+100 g solených arašidov | arašidy | arasidy | 100 | g | Flambovaný banán
+[postup]
+### Cesto
+[Cesto] V kuchynskom robote zmiešame mlieko, vajcia a cukor. Po chvíli prisypeme múku zmiešanú so soľou a kypriacim práškom. Rozohrejeme vaflovač, do stredu nalejeme naberačku cesta (nerozlievame až k okrajom) a pečieme dozlatista.
+### Flambovaný banán
+[Flambovaný banán] Na panvici rozpustíme maslo so smotanou. Banány nakrájame na polovice a potom ešte pozdĺžne rozrežeme. Do masla so smotanou nasypeme trstinový cukor, premiešame a ponoríme banány. Prilejeme limetkovú šťavu a prisypeme škoricu. V tejto fáze už banány nemiešame, necháme povariť 3 – 5 minút. Nakoniec prilejeme vodku – flambujeme, kým sa vodka nevyvarí.
+### Arašidy
+Ošúpané a nahrubo nasekané orechy nasypeme na panvicu, necháme pražiť a presypeme do misky.
+### Servírovanie
+Na tanier položíme vafľu, na ňu naukladáme 2 – 3 banány, zalejeme šťavou z panvice a posypeme opraženými orieškami a kôrou z limetky.
+TIP: Počas flambovania je nutné zachovať ostražitosť a dodržať základné bezpečnostné pravidlá, t. j. nenakláňať sa nad horiacou panvicou, nemať oblečenie s dlhými rukávmi a mať pripravenú pokrievku alebo džbánik s vodou.
+
+=== posirovane_vejce
+nazov: Pošírované vajce
+pod: slane_ranajky
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=10 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/posirovane-vejce | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+1 l vody | voda | voda | 1000 | ml
+50 ml octu | ocot | ocot | 50 | ml
+vajce | vajce | vajce | 1 | ks
+[postup]
+V malom hrnci privedieme do varu asi 1 l vody a asi 50 ml octu.
+Vajce rozbijeme do misky.
+Keď začne voda zľahka vrieť, vlejeme doprostred opatrne celé vajce a pár sekúnd počkáme. Keď okraje zbelejú, vidličkou vajce pretočíme, aby sa bielok rovnomerne stiahol okolo žĺtka. Varíme miernym varom asi 3 minúty.
+TIP: Môžete vyskúšať aj vír! Pomocou lyžice alebo metličky vytvorte vo vode jemný vír. Vajce opatrne vložte doprostred víru. Ten pomôže bielku obaliť žĺtok.
+Vyberieme dierovanou naberačkou a ihneď podávame. Žĺtok by mal zostať tekutý, aby sa po rozkrojení krásne roztiekol.
+
+=== vejce_na_spanelsky_zpusob
+nazov: Vajcia na španielsky spôsob
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/vejce-na-spanelsky-zpusob | Kuchyně Lidlu | Kuchyně Lidlu |  |
+jazyk: cs
+[suroviny]
+1 malá cibuľa | cibuľa | cibula | 1 | ks
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+400 g lúpaných krájaných paradajok | krájané paradajky | paradajky_kraj | 400 | g
+pálivá mletá paprika | mletá pálivá paprika | paprika_stiplava | 0 |
+jódovaná soľ | soľ | sol | 0 |
+4 vajcia „M“ | vajcia | vajce | 4 | ks
+4 tortilla wrapy | tortilla | tortilla | 4 | ks
+čerstvá petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+[postup]
+Cibuľu nakrájame nadrobno. Na panvici rozohrejeme trochu olivového oleja a cibuľu opražíme dozlatista. Cesnak nakrájame nadrobno a pridáme do panvice k cibuli. Krátko orestujeme a dávame pozor, aby cesnak nezhorkol. Pridáme paradajky z konzervy a za občasného miešania zmes rozvaríme. Pridáme pálivú mletú papriku, osolíme a stiahneme z ohňa.
+Na druhej panvici pripravíme na troche olivového oleja volské oká, ktoré trochu osolíme. Na tej istej panvici krátko ohrejeme (asi 30 sekúnd z oboch strán) tortilla wrapy potreté trochou olivového oleja.
+Na wrapy naservírujeme volské oká, pridáme pikantnú paradajkovú omáčku a ozdobíme nasekanou petržlenovou vňaťou.
+
+=== domaci_muesli_se_svestkami_a_mandlemi
+nazov: Domáce müsli so slivkami a mandľami
+pod: kase
+vytazok: 15 porcií | porcie: 15 | scale: free
+stranka: cas=45 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/domaci-muesli-se-svestkami-a-mandlemi | Kuchyně Lidlu | Karolína Kamberská |  |
+jazyk: cs
+[suroviny]
+500 g jemných ovsených vločiek | ovsené vločky | ovsene_vlocky | 500 | g
+3 lyžice slnečnicového oleja | slnečnicový olej | olej | 3 | lyzica
+5 lyžíc slivkového lekváru | slivkový lekvár | dzem | 5 | lyzica
+2 lyžice perníkového korenia | perníkové korenie | pernikove_korenie | 2 | lyzica
+100 g blanšírovaných mandlí | mandle | mandle | 100 | g
+200 g sušených sliviek | sušené slivky | susene_slivky | 200 | g
+[postup]
+Do misy nasypeme ovsené vločky, pridáme slnečnicový olej, slivkový lekvár a perníkové korenie a premiešame, aby vznikli hrudky, najlepšie rukami.
+TIP: Podľa chuti môžete pridať aj med, ale nie je to nutné, lekvár je dosť sladký.
+Zmes vysypeme na plech vystlaný papierom na pečenie a pečieme v rúre predhriatej na 160 °C celkovo asi 30 minút.
+Po 15 minútach pridáme celé mandle a dopečieme.
+TIP: Kombinácia vločiek s mandľami a sušenými slivkami sa skvele hodí na jeseň. Štúdie ukazujú, že sušené slivky dokážu spomaliť osteoporózu a zlepšiť trávenie, najmä u žien po menopauze. Zdravá dávka je okolo piatich sušených sliviek denne, to je asi 100 kilokalórií.
+Ihneď po dopečení, ešte zatepla pridáme sušené slivky.
+TIP: Môžete pridať horkú čokoládu po dopečení.

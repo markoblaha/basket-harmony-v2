@@ -10,7 +10,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import overit, slovnik
 # Odkazy a reklama na stránke (Instagram, video, „naša ponuka“) – nie sú krok ani tip.
-PROMO = re.compile(r"\b(IG|Instagram\w*|INSTAGRAM\w*|video ?postup|VIDEO|mrkněte|můj příspěvek|dozviete v sekcii|Recept pro vás připravil|Recept pre vás pripravil|KOMENTÁŘ\w*|komentář\w*|recepty najdete|recepty nájdete|Pozri našu ponuku|Pozri si ako|Pozri sa ako|Pozri ako)\b")
+PROMO = re.compile(r"\b(IG|Instagram\w*|INSTAGRAM\w*|video ?postup|VIDEO|mrkněte|můj příspěvek|dozviete v sekcii|Recept pro vás připravil|Recept pre vás pripravil|KOMENTÁŘ\w*|komentář\w*|recepty najdete|recepty nájdete|Pozri našu ponuku|Pozri si ako|Pozri sa ako|Pozri ako|Kulinářsk\w* akademi\w*|Recept připravil\w*|videu Kuchyně Lidlu)\b")
 
 CACHE = os.environ.get("FOTO_CACHE", "/tmp/presne-foto")
 os.makedirs(CACHE, exist_ok=True)
@@ -153,7 +153,7 @@ def kroky_stranky(st, host, snap=None, tools=()):
     promo = PROMO
     nadpis_rady = re.compile(r"^[^\n]{0,40}\b(tipy?|rady|zajímavost\w*|Tipy?|Rady|Zajímavost\w*|Tajemství|tajemství)\b[^\n]{0,40}\n")
     st = dict(st, tips=st["tips"] + [s["text"] for s in st["steps"] if otazka(s["text"])],
-              steps=[s for s in st["steps"] if not otazka(s["text"]) and not (promo.search(s["text"]) and len(s["text"]) < 160)])
+              steps=[s for s in st["steps"] if not otazka(s["text"]) and not (promo.search(s["text"]) and len(s["text"]) < 160) and not s["text"].startswith("Recept připravil")])
     ps = [s["text"] for s in st["steps"]]
     pom = {x.strip().lower() for x in tools}
     je_pomocka = lambda x: x.strip().rstrip(".").lower() in pom or (pom and all(p.strip().lower() in pom for p in re.split(r",\s+", x.strip().rstrip("."))))

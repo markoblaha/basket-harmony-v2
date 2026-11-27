@@ -1,0 +1,215 @@
+=== lanyzove_testoviny_s_vejcem_a_parmskou_sunko
+nazov: Hľuzovkové cestoviny s vajcom a parmskou šunkou
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/lanyzove-testoviny-s-vejcem-a-parmskou-sunkou | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+500 ml vody | voda | voda | 500 | ml
+2 lyžice octu | ocot | ocot | 2 | lyzica
+4 vajcia „M“ | vajcia | vajce | 4 | ks
+100 g masla | maslo | maslo | 100 | g
+200 g čerstvých šampiňónov | šampiňóny | sampinony | 200 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+500 g tagliolini s hľuzovkami | cestoviny tagliolini | cestoviny | 500 | g
+100 ml ľahkého hydinového vývaru | hydinový vývar | vyvar | 100 | ml
+4 lyžice čerstvej pažítky | pažítka | pazitka | 4 | lyzica
+4 plátky parmskej šunky | parmská šunka | sunka_serrano | 4 | ks
+parmezán Parmigiano Reggiano | parmezán | parmezan | 0 |
+[postup]
+V hrnci privedieme do varu vodu s octom, do ktorej vložíme rozbité vajcia. Po stiahnutí vajca vo vode otočíme. Varíme asi 3 minúty a potom pošírované vajcia dáme bokom.
+Cestoviny varíme v osolenej vode podľa návodu.
+Medzitým na panvici s rozpusteným maslom spenime tenké plátky šampiňónov, osolíme a okoreníme. Pridáme ľahký hydinový vývar, čerstvo uvarené cestoviny, nakrájanú pažítku a kúsok masla. Chvíľu na panvici prehrievame a prehadzujeme.
+Servírujeme doprostred taniera porciu cestovín z panvice, navrch položíme pošírované vajce a dochutíme niekoľkými menšími kúskami čipsov z parmskej šunky, čerstvou pažítkou a strúhaným syrom.
+### Ako pripraviť čipsy z parmskej šunky?
+Plech na pečenie vystelieme papierom na pečenie, na ktorý poukladáme plátky parmskej šunky, prikryjeme druhou vrstvou papiera a zaťažíme ďalším plechom. Takto narovnané plátky sušíme v rúre vyhriatej na 130 °C asi 30 minút. Ak by boli málo chrumkavé, dosušíme bez prikrytia.
+
+=== testoviny_s_kachnim_masem_a_hruskami
+nazov: Cestoviny s kačacím mäsom a hruškami
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=2 h 30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/testoviny-s-kachnim-masem-a-hruskami | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+## Pečená kačica
+1 kačica bez drobov | kačica | kacica | 1 | ks | Pečená kačica
+jódovaná soľ | soľ | sol | 0 |  | Pečená kačica
+celá rasca | rasca | rasca | 0 |  | Pečená kačica
+1 cibuľa | cibuľa | cibula | 1 | ks | Pečená kačica
+## Cestoviny s kačacím mäsom
+400 g obraného mäsa z pečenej alebo konfitovanej kačice | kačacie mäso | kacica | 400 | g | Cestoviny s kačacím mäsom
+1 cibuľa | cibuľa | cibula | 1 | ks | Cestoviny s kačacím mäsom
+100 g stopkového zeleru | stopkový zeler | zeler_stopkovy | 100 | g | Cestoviny s kačacím mäsom
+3 lyžice lúpaných krájaných paradajok | krájané paradajky | paradajky_kraj | 3 | lyzica | Cestoviny s kačacím mäsom
+100 ml červeného vína Merlot | červené víno | vino_cervene | 100 | ml | Cestoviny s kačacím mäsom
+morská soľ v mlynčeku | soľ | sol | 0 |  | Cestoviny s kačacím mäsom
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |  | Cestoviny s kačacím mäsom
+2 hrušky | hrušky | hrusky | 2 | ks | Cestoviny s kačacím mäsom
+100 ml kačacieho vývaru | kačací vývar | vyvar | 100 | ml | Cestoviny s kačacím mäsom
+400 g tagliatelle | cestoviny tagliatelle | cestoviny | 400 | g | Cestoviny s kačacím mäsom
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Cestoviny s kačacím mäsom
+hoblinky syra Parmigiano Reggiano | parmezán | parmezan | 0 |  | Cestoviny s kačacím mäsom
+1 pomaranč (šťava a kôra) | pomaranč | pomaranc | 1 | ks | Cestoviny s kačacím mäsom
+[postup]
+### Pečená kačica
+[Pečená kačica] Kačicu dobre osolíme (soľ môžeme do mäsa aj vmasírovať) a posypeme rascou. Cibuľu nakrájame na štvrtiny a kačicu naplníme. Podlejeme vodou, prikryjeme alobalom a pečieme v rúre predhriatej na 180 °C asi 2 hodiny. Kačicu počas pečenia polievame výpekom. Po 1,5 hodine zložíme alobal, dopečieme a potom mäso oberieme.
+### Cestoviny s kačacím mäsom
+[Cestoviny s kačacím mäsom] Na rozohriatej panvici s trochou kačacieho výpeku z pečenia alebo konfitovania opečieme najemno nakrájanú cibuľu a na menšie kocky nakrájaný stopkový zeler. Pridáme krájané paradajky, podlejeme červeným vínom a zľahka prevaríme. Prilejeme pomarančovú šťavu, osolíme, okoreníme, pridáme ošúpanú a na kocky nakrájanú hrušku, obrané kačacie mäso a nastrúhanú pomarančovú kôru. Podlejeme trochou kačacieho vývaru a krátko povaríme.
+[Cestoviny s kačacím mäsom] Do hotového základu vmiešame cestoviny uvarené al dente a pridáme nasekanú listovú petržlenovú vňať.
+### Servírovanie
+Cestoviny podávame na väčšom tanieri doprostred stola posypané hoblinkami syra Parmigiano Reggiano.
+
+=== spagety_carbonara_klasicke
+nazov: Špagety carbonara
+pod: smotanove
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/spagety-carbonara | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+100 g špagiet | špagety | spagety | 100 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+3 vajcia „M“ | vajcia | vajce | 3 | ks
+30 g pecorina romano | pecorino | pecorino | 30 | g
+20 g parmezánu | parmezán | parmezan | 20 | g
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 lyžica masla | maslo | maslo | 1 | lyzica
+50 g guanciale alebo pancetty | pancetta | slanina | 50 | g
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+[postup]
+Špagety uvaríme v osolenej vode „al dente“.
+TIP: Al dente znamená na zahryznutie, čiže nesmú byť ani tvrdé, ani rozvarené. Počítajte s tým, že sa špagety ešte dovaria v omáčke.
+2 vajcia a 1 žĺtok zmiešame s nastrúhanými syrmi, okoreníme a trochu osolíme.
+Na rozohriatej panvici s trochou olivového oleja a masla orestujeme guanciale alebo pancettu nakrájané na kocky. Pridáme roztlačený strúčik cesnaku, ktorý celé jedlo prevonia, po chvíli ho vyberieme.
+Do panvice pridáme uvarené špagety, podlejeme trochou vody z cestovín.
+Vmiešame vajcia zmiešané so syrom a dobre premiešame.
+Podávame posypané trochou strúhaného syra s čerstvo mletým korením.
+TIP: Carbonara znamená v preklade po uhliarsky. Názov teda môže odkazovať na talianskych uhliarov, pre ktorých bolo jedlo výdatnou a ľahko pripraviteľnou stravou, alebo na množstvo čierneho korenia, ktoré pripomína uhoľný prach.
+
+=== tagliatelle_s_citrusovou_omackou_hraskem_a_p
+nazov: Tagliatelle s citrusovou omáčkou, hráškom a parmezánom
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/tagliatelle-s-citrusovou-omackou-hraskem-a-parmezanem | Kuchyně Lidlu | Marcel Ihnačák | 5 | 1
+jazyk: cs
+[suroviny]
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+2 lyžice masla | maslo | maslo | 2 | lyzica
+1 pomaranč (kôra) | pomarančová kôra | pomarancova_kora | 1 | ks
+1 citrón (kôra) | citrónová kôra | citron_kora | 1 | ks
+0,5 citróna (šťava) | citrón | citron | 0.5 | ks
+0,5 pomaranča (šťava) | pomaranč | pomaranc | 0.5 | ks
+soľ | soľ | sol | 0 |
+čierne mleté korenie | čierne korenie | korenie | 0 |
+120 g parmezánu | parmezán | parmezan | 120 | g
+250 g hrášku | hrášok | hrasok | 250 | g
+tagliatelle | cestoviny tagliatelle | cestoviny | 0 |
+čerstvá mäta | mäta | mata | 0 |
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+[postup]
+Do rozohriatej panvice pridáme maslo, potom cesnak a biele časti lahôdkovej cibuľky nakrájané nadrobno a orestujeme. Medzitým nastrúhame kôru z pomaranča a citróna a odšťavíme ½ citróna a ½ pomaranča. Šťavu pridáme do panvice, podlejeme vodou, prisypeme nastrúhanú kôru, osolíme, okoreníme a necháme variť. Pridáme 70 g strúhaného parmezánu, hrášok, cestoviny uvarené podľa návodu na obale a zelenú časť lahôdkovej cibuľky nakrájanú nadrobno. Stiahneme z ohňa, pridáme čerstvú mätu a premiešame.
+Podávame ozdobené lístkami čerstvej mäty, s parmezánom a pokvapkáme olivovým olejom.
+
+=== jednoduche_spagety_s_krevetami_olivami_a_raj
+nazov: Jednoduché špagety s krevetami, olivami a paradajkami
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/jednoduche-spagety-s-krevetami-olivami-a-rajcaty | Kuchyně Lidlu | Roman Paulus | 4 | 1
+jazyk: cs
+[suroviny]
+400 g špagiet | špagety | spagety | 400 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+3 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+1 lyžica nasekanej pálivej papričky | pálivá paprička | chilli_paprika | 1 | lyzica
+200 g cherry paradajok | cherry paradajky | paradajky | 200 | g
+korenie 4 druhov v keramickom mlynčeku | korenie | korenie | 0 |
+400 g celých varených kreviet 30/40 | krevety | krevety | 400 | g
+100 g čiernych olív | olivy | olivy | 100 | g
+100 ml bieleho suchého vína | biele víno | vino_biele | 100 | ml
+1 hrsť nasekanej listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+1 lyžica masla | maslo | maslo | 1 | lyzica
+[postup]
+Krevety ošúpeme a špagety dáme variť podľa návodu do vriacej osolenej vody.
+Kým sa cestoviny uvaria, orestujeme na plátky nakrájaný cesnak na panvici s rozpáleným olivovým olejom. Keď začne zlatnúť, pridáme nakrájanú pálivú papričku a polovice cherry paradajok. Osolíme, okoreníme a pridáme ošúpané varené krevety a scedené olivy. Podlejeme bielym vínom a krátko varíme.
+Hotové cestoviny rovno z vriacej vody preložíme do panvice, dochutíme najemno nasekanou petržlenovou vňaťou, zjemníme maslom a dobre premiešame.
+TIP: So špagetami môžete pridať aj trochu vody z varenia cestovín. S omáčkou sa pekne spojí.
+Servírujeme v hlbokom tanieri pokvapkané olivovým olejom, dochutené čerstvo podrveným korením a ozdobené lístkami petržlenovej vňate.
+
+=== cerstve_testoviny_s_krevetami_a_fenyklem
+nazov: Čerstvé cestoviny s krevetami a feniklom
+pod: smotanove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/cerstve-testoviny-s-krevetami-a-fenyklem | Kuchyně Lidlu | Roman Paulus | 4 | 1
+jazyk: cs
+[suroviny]
+400 g čerstvých cestovín pappardelle | cestoviny pappardelle | cestoviny | 400 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 fenikel | fenikel | fenikel | 1 | ks
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+200 g surových kreviet | krevety | krevety | 200 | g
+8 cherry paradajok | cherry paradajky | paradajky | 8 | ks
+50 ml suchého bieleho vína | biele víno | vino_biele | 50 | ml
+200 ml čerstvej smotany (33 % tuku) | smotana na šľahanie | smotana_sladka | 200 | ml
+1 vetvička bazalky | bazalka | bazalka | 1 | ks
+50 g parmezánu Parmigiano Reggiano | parmezán | parmezan | 50 | g
+1 bio citrón (kôra) | citrónová kôra | citron_kora | 1 | ks
+[postup]
+Cestoviny dáme variť do osolenej vriacej vody a priebežne miešame.
+Vo wok panvici rozohrejeme olivový olej, na ktorom opražíme čerstvý fenikel nakrájaný na pásiky a nadrobno nasekaný cesnak. Osolíme a okoreníme.
+Čerstvé očistené krevety pridáme k feniklu, krátko orestujeme, doplníme štvrtinkami cherry paradajok a postriekame bielym vínom.
+Krátko prevaríme, aby sa odparil alkohol, a zalejeme smotanou. Ochutíme natrhanými lístkami bazalky a preložíme do omáčky čerstvo uvarené cestoviny.
+Niekoľkokrát prehodíme a máme hotovo.
+Naložíme na tanier a každú porciu zasypeme strúhaným parmezánom, doplníme čerstvo nastrúhanou kôrou z bio citróna a feniklovou vňaťou.
+TIP: Feniklovú vňať si pripravte hneď na začiatku pri krájaní feniklovej hľuzy. Nájdete ju na vrchnej časti kúpeného feniklu a vzhľadom pripomína kôpor.
+
+=== pad_thai_nudle
+nazov: Pad thai rezance
+pod: azijske
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/pad-thai-nudle | Kuchyně Lidlu | Roman Paulus | 5 | 1
+jazyk: cs
+[suroviny]
+## Omáčka
+150 g kokosového mlieka | kokosové mlieko | kokosove_mlieko | 150 | g | Omáčka
+70 g rybacej omáčky | rybacia omáčka | rybia_omacka | 70 | g | Omáčka
+150 g tamarindovej pasty | tamarindová pasta | tamarind | 150 | g | Omáčka
+300 ml vody | voda | voda | 300 | ml | Omáčka
+150 g palmového cukru | palmový cukor | cukor | 150 | g | Omáčka
+korenie | korenie | korenie | 0 |  | Omáčka
+10 g sušenej papriky (podľa chuti pálivej) | sušená paprika | paprika_mleta | 10 | g | Omáčka
+10 g šičimi tógaraši (shichimi togarashi) | korenie shichimi togarashi | chilli | 10 | g | Omáčka
+## Pad thai
+rastlinný olej | olej | olej | 0 |  | Pad thai
+4 vajcia „M“ | vajcia | vajce | 4 | ks | Pad thai
+16 kreviet | krevety | krevety | 16 | ks | Pad thai
+4 lyžice nasekaného cesnaku | cesnak | cesnak | 4 | lyzica | Pad thai
+4 lyžice nasekaného zázvoru | zázvor | zazvor | 4 | lyzica | Pad thai
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks | Pad thai
+1 balenie širokých ryžových rezancov | ryžové rezance | ryzove_rezance | 1 | pack | Pad thai
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks | Pad thai
+100 g sójových klíčkov | sójové klíčky | klicky_mungo | 100 | g | Pad thai
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst | Pad thai
+100 g pražených solených arašidov | arašidy | arasidy | 100 | g | Pad thai
+vyprážaná šalotka na dozdobenie | šalotka | salotka | 0 |  | Pad thai
+2 limetky | limetka | limetka | 2 | ks | Pad thai
+[postup]
+### Omáčka
+[Omáčka] Tamarindovú pastu (zľahka vysušený lisovaný tamarind bez prímesí) namočíme do vody a privedieme do varu. Tamarind vo vode rozmiešame a po prejdení varom ešte celú zmes prepasírujeme cez sitko.
+[Omáčka] Do hrnca dáme kokosové mlieko, rybaciu omáčku, pripravený tamarind, sušenú papriku, korenie šičimi a palmový cukor. Privedieme do varu, varíme 1 – 2 minúty a necháme bokom.
+### Pad thai
+[Pad thai] Ryžové rezance namočíme cez noc do studenej vody.
+[Pad thai] Cibuľu a lahôdkovú cibuľku nakrájame na rezančeky, cesnak a zázvor nadrobno a krevety očistíme.
+[Pad thai] Do rozpálenej wok panvice dáme olej, na ktorý rozbijeme vajcia, necháme stiahnuť a potom roztrháme naberačkou. Pridáme očistené krevety, zázvor, cesnak, červenú cibuľu a nakoniec namočené rezance. Ešte krátko zarestujeme a podlejeme omáčkou. Zamiešame a dochutíme lahôdkovou cibuľkou, sójovými výhonkami a nahrubo natrhaným koriandrom.
+[Pad thai] Na tanieri dozdobíme sójovými klíčkami, lahôdkovou cibuľkou, koriandrom, arašidmi a vyprážanou šalotkou. Podávame s limetkou.

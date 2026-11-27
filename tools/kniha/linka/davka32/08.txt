@@ -1,0 +1,179 @@
+=== smoothie_se_spenatem_a_kaderavkem
+nazov: Smoothie so špenátom a kučeravým kelom
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/smoothie-se-spenatem-a-kaderavkem | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+2 hrste baby špenátu | baby špenát | spenat | 2 | hrst
+2 hrste kučeravého kelu | kučeravý kel | kel | 2 | hrst
+0,5 uhorky | uhorka | uhorka | 0.5 | ks
+ľad | ľad | lad | 0 |
+250 ml kokosovej vody | kokosová voda | kokosova_voda | 250 | ml
+250 ml čerstvej jablkovej šťavy | jablková šťava | dzus_jablkovy | 250 | ml
+20 g zázvoru | zázvor | zazvor | 20 | g
+1 citrón (šťava) | citrón | citron | 1 | ks
+1 banán | banán | banan | 1 | ks
+[postup]
+Do mixéra vložíme postupne špenát, kučeravý kel, uhorku, trochu ľadu, kokosovú vodu, jablkovú šťavu, zázvor, citrónovú šťavu a banán a dobre rozmixujeme.
+TIP: Môžete pridať aj vetvičku mäty.
+
+=== ovocne_spizy_s_cizrnovo_kakaovou_pomazankou
+nazov: Ovocné špízy s cícerovo-kakaovou nátierkou
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/ovocne-spizy-s-cizrnovo-kakaovou-pomazankou | Kuchyně Lidlu | Andrea Hrušková (Skutečně zdravá škola) | 5 | 5
+jazyk: cs
+[suroviny]
+## Cícerovo-kakaová nátierka
+150 g cíceru | cícer | cicer | 150 | g | Cícerovo-kakaová nátierka
+100 g lieskových orechov | lieskové orechy | orechy | 100 | g | Cícerovo-kakaová nátierka
+60 g kakaa | kakao | kakao | 60 | g | Cícerovo-kakaová nátierka
+6 lyžíc javorového sirupu | javorový sirup | javorovy_sirup | 6 | lyzica | Cícerovo-kakaová nátierka
+200 ml mandľového mlieka | mandľové mlieko | mandlovy_napoj | 200 | ml | Cícerovo-kakaová nátierka
+## Príloha
+1 jablko | jablko | jablko | 1 | ks | Príloha
+4 plátky celozrnného toastového chleba | toastový chlieb | toastovy_chlieb | 4 | ks | Príloha
+100 g bieleho (bezsemenného) hrozna | hrozno | ovocie | 100 | g | Príloha
+100 g červeného (bezsemenného) hrozna | hrozno | ovocie | 100 | g | Príloha
+2 slivky | slivky | ovocie | 2 | ks | Príloha
+[postup]
+### Cícerovo-kakaová nátierka
+[Cícerovo-kakaová nátierka] Cícer uvaríme podľa návodu na obale. Lieskové orechy opražíme v rúre alebo nasucho na panvici. Necháme vychladnúť a zbavíme šupky.
+TIP: Lieskové orechy môžete kúpiť už orestované a takmer bez hnedej šupky a uľahčiť si tým prácu.
+[Cícerovo-kakaová nátierka] Cícer nasypeme do výkonného mixéra a rozmixujeme s orechmi, kakaom, javorovým sirupom a mandľovým mliekom. Nátierku necháme vychladiť v chladničke.
+TIP: Na osladenie môžete použiť aj datľový sirup.
+### Príloha
+[Príloha] Cícerovo-kakaovú nátierku natrieme na celozrnný toastový chlieb, prikryjeme druhým plátkom pečiva a nakrájame na kocky (1 toast na 9 kociek).
+[Príloha] Na špajľu napichujeme rôzne druhy umytého a na kúsky nakrájaného ovocia, ktoré prekladáme kockami natretého toastu. Ideálne použijeme sezónne ovocie.
+TIP: Namiesto cícerovo-kakaovej nátierky môžete použiť akékoľvek orieškové maslo zmiešané s medom a dochutené škoricou či kakaom.
+
+=== snidanove_loupaky
+nazov: Raňajkové rožteky
+pod: sladke_ranajky
+vytazok: 12 porcií | porcie: 12 | scale: free
+stranka: cas=45 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/snidanove-loupaky | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+400 g hladkej múky | hladká múka | muka | 400 | g
+65 g kryštálového cukru | kryštálový cukor | cukor | 65 | g
+25 g čerstvého droždia | droždie | drozdie | 25 | g
+80 g masla | maslo | maslo | 80 | g
+1 vajce „M“ + na potretie | vajce | vajce | 1 | ks
+200 ml plnotučného mlieka | mlieko | mlieko | 200 | ml
+4 g soli | soľ | sol | 4 | g
+na posypanie mak | mak | mak | 0 |
+[postup]
+Múku, cukor, nadrobené droždie, zmäknuté maslo, vajce, vlažné mlieko a trochu soli vypracujeme v kuchynskom robote na hladké cesto.
+Zakryte čistou utierkou a necháme kysnúť asi hodinu na teplom mieste do zdvojnásobenia.
+TIP: Pre jemnejší výsledok pripravte cesto večer a nechajte kysnúť cez noc v chladničke. Ráno potom môžete napiecť čerstvé rožteky na raňajky.
+Vykysnuté cesto rozdelíme na 3 rovnako veľké diely. Každý z nich rozvaľkáme na asi 0,5 cm hrubú placku. Každý kruh rozrežeme na štvrtiny a trojuholníky zatočíme od širšieho konca k špičke do podoby rožkov. Tak získame 12 rožtekov, ktoré naukladáme na plech vystlaný papierom na pečenie a necháme znova nakysnúť.
+Nakysnuté rožky potrieme rozšľahaným vajcom, posypeme makom a pečieme v rúre predhriatej na 170 °C 10 – 15 minút na programe teplovzdušné pečenie.
+
+=== chia_pudink_s_kokosovym_mlekem
+nazov: Chia puding s kokosovým mliekom
+pod: kase
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/chia-pudink-s-kokosovym-mlekem | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+## Chia puding
+600 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 600 | ml | Chia puding
+30 g trstinového cukru | trstinový cukor | cukor | 30 | g | Chia puding
+50 g chia semienok | chia semienka | chia | 50 | g | Chia puding
+1 lyžica vanilkového cukru | vanilkový cukor | cukor_vanil | 1 | lyzica | Chia puding
+## Ovocná omáčka (z lesných čučoriedok)
+čerstvé ovocie (čučoriedky a dračie ovocie) | ovocie | ovocie | 0 |  | Ovocná omáčka (z lesných čučoriedok)
+pečené kokosové plátky | kokos | kokos | 0 |  | Ovocná omáčka (z lesných čučoriedok)
+čerstvá mäta | mäta | mata | 0 |  | Ovocná omáčka (z lesných čučoriedok)
+[postup]
+[Chia puding] Kokosové mlieko s cukrami privedieme do varu, vsypeme chia semienka, za stáleho miešania krátko prevaríme a naplníme do pohárov. Necháme vychladnúť a následne v chladničke napučať.
+Studené dokončíme ovocnou omáčkou, čerstvým ovocím, kokosovými plátkami a mätou.
+### Ako pripraviť ovocnú omáčku?
+Najlepšie z mrazených čučoriedok. Čučoriedky rozvaríme, osladíme podľa chuti a nakoniec prepasírujeme cez jemné sitko, aby sme ju zbavili semienok. Necháme vychladnúť.
+Týmto spôsobom možno pripraviť pyré aj z iného ovocia.
+
+=== domaci_jogurt
+nazov: Domáci jogurt
+pod: sladke_ranajky
+vytazok: 7 porcií | porcie: 7 | scale: free
+stranka: cas=9 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/domaci-jogurt | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+1 l plnotučného mlieka | mlieko | mlieko | 1000 | ml
+200 g sedliackeho bieleho jogurtu zrejúceho v tégliku | biely jogurt | jogurt_biely | 200 | g
+[postup]
+Mlieko nalejeme do hrnca a na miernom ohni zohrievame na teplotu 40 °C.
+TIP: Ak budete používať mlieko čerstvo nadojené priamo od farmára, vopred ho dvakrát pasterizujte, teda zohrejte na teplotu 72 °C a nechajte vychladnúť na teplotu 40 °C.
+Do mlieka pridáme jogurt so živými kultúrami a poriadne zamiešame.
+Naplníme do čistých pohárikov, uzavrieme viečkom a vložíme do jogurtovača. Recept vychádza na 7 pohárikov s objemom 180 ml.
+TIP: Poháriky musia byť dokonale čisté, ideálne vyvarené, aby sa v nich nemnožili nežiaduce organizmy.
+V zapnutom jogurtovači necháme jogurt zrieť asi 6 hodín, potom ho vypneme a necháme 1 hodinu vychladnúť. Jogurt bude krásne hustý.
+Následne presunieme poháriky do chladničky, kde vydržia približne týždeň. Jogurt je najchutnejší aspoň 2 hodiny vychladený.
+### Rýchle jogurtové raňajky
+Vychladený jogurt preložíme do misky, pridáme ovsené vločky, obľúbené orechy, čerstvé černice, čučoriedky a jahody, prelejeme javorovým sirupom alebo medom a ozdobíme lístkom mäty.
+
+=== vajickova_pomazanka_s_cervenou_repou
+nazov: Vajíčková nátierka s červenou repou
+pod: slane_ranajky
+vytazok: 20 porcií | porcie: 20 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/vajickova-pomazanka-s-cervenou-repou | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+4 vajcia „M“ | vajcia | vajce | 4 | ks
+100 g varenej červenej repy | červená repa | cvikla | 100 | g
+1 šalotka | šalotka | salotka | 1 | ks
+80 g kyslej uhorky | kyslá uhorka | uhorky_kysle | 80 | g
+1 lyžička dijonskej horčice | horčica | horcica | 1 | lyzicka
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+120 g syra s modrou plesňou | plesňový syr | syr_plesnivy | 120 | g
+150 g čerstvého syra | čerstvý syr | kremovy_syr | 150 | g
+40 g chrenovej pasty | chren | chren | 40 | g
+soľ | soľ | sol | 0 |
+korenie | čierne korenie | korenie | 0 |
+nálev z uhoriek | nálev z uhoriek | ocot | 0 |
+na zdobenie siata žerucha | žerucha | rukola | 0 |
+na podávanie pečivo | pečivo | chlieb | 0 |
+[postup]
+Vajcia uvaríme natvrdo.
+Ošúpané vajcia, varenú červenú repu, kyslú uhorku nastrúhame nahrubo a syr s modrou plesňou najemno.
+V mise premiešame nastrúhané vajcia, repu a uhorku, najemno nakrájanú šalotku a lahôdkovú cibuľku.
+TIP: V sezóne namiesto lahôdkovej cibuľky použite medvedí cesnak.
+Ochutíme horčicou, oboma syrmi, chrenovou pastou, soľou, korením a nálevom z uhoriek. Dobre premiešame.
+TIP: Nátierku po premiešaní nechajte niekoľko minút odležať, následne ju ochutnajte a dochuťte podľa potreby.
+Servírujeme doprostred stola, kam podávame misku s nátierkou ozdobenou siatou žeruchou a nakrájané plátky pečiva.
+TIP: Pre ešte lepší výsledok pečivo opečte dochrumkava.
+
+=== mini_chlebicky_s_pomazankou_z_cervene_cocky
+nazov: Mini chlebíčky s nátierkou z červenej šošovice
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/mini-chlebicky-s-pomazankou-z-cervene-cocky | Kuchyně Lidlu | Andrea Hrušková (Skutečně zdravá škola) | 5 | 3
+jazyk: cs
+[suroviny]
+## Šošovicová nátierka
+200 g červenej šošovice | červená šošovica | sosovica | 200 | g | Šošovicová nátierka
+2 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 2 | lyzica | Šošovicová nátierka
+1 cibuľa | cibuľa | cibula | 1 | ks | Šošovicová nátierka
+soľ | soľ | sol | 0 |  | Šošovicová nátierka
+1 lyžica umeoctu | umeocot | ocot | 1 | lyzica | Šošovicová nátierka
+## Príloha
+2 kornbagety so semienkami (prípadne ražné/bezlepkové) | bageta | bageta | 2 | ks | Príloha
+1 zväzok reďkoviek | reďkovky | redkovka | 1 | ks | Príloha
+1 stredne veľká mrkva | mrkva | mrkva | 1 | ks | Príloha
+1 mix listových šalátov | listový šalát | salat_ladovy | 1 | ks | Príloha
+1 vetvička listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | ks | Príloha
+[postup]
+### Šošovicová nátierka
+[Šošovicová nátierka] Červenú šošovicu prepláchneme, zalejeme vodou a varíme asi 15 minút domäkka. Na oleji dozlatista orestujeme najemno nakrájanú cibuľu a osolíme. Orestovanú cibuľu pridáme k uvarenej šošovici a rozmixujeme dohladka. Dochutíme lyžicou umeoctu.
+### Príloha
+[Príloha] Bagetu nakrájame na plátky, potrieme šošovicovou nátierkou a ozdobíme nakrájanou zeleninou a petržlenovou vňaťou.
+[Príloha] Podávame so zvyšnou zeleninou a šalátom.
+TIP: Namiesto šošovicovej nátierky môžete použiť niektorý z ochutených cícerových hummusov alebo podľa rovnakého receptu vyrobiť nátierku z inej strukoviny.

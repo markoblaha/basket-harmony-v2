@@ -1,0 +1,198 @@
+=== obalovany_kvetak_z_horkovzdusne_fritezy
+nazov: Obaľovaný karfiol z teplovzdušnej fritézy
+pod: zeleninove_jedla
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/obalovany-kvetak-z-horkovzdusne-fritezy | Kuchyně Lidlu | Romana Böhmová | 5 | 1
+jazyk: cs
+[suroviny]
+## Obalený karfiol
+1 menší karfiol | karfiol | karfiol | 1 | ks | Obalený karfiol
+2 vajcia „M“ | vajcia | vajce | 2 | ks | Obalený karfiol
+soľ | soľ | sol | 0 |  | Obalený karfiol
+mleté čierne korenie | čierne korenie | korenie | 0 |  | Obalený karfiol
+5 lyžíc hladkej múky | hladká múka | muka | 5 | lyzica | Obalený karfiol
+140 g cornflakes | cornflakes | cornflakes | 140 | g | Obalený karfiol
+0,5 lyžičky mletého sušeného cesnaku | sušený cesnak | cesnak_suseny | 0.5 | lyzicka | Obalený karfiol
+1 lyžička mletej sladkej papriky | mletá paprika | paprika_mleta | 1 | lyzicka | Obalený karfiol
+## Dresing
+3 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 3 | lyzica | Dresing
+1 lyžica dijonskej horčice | horčica | horcica | 1 | lyzica | Dresing
+1 lyžička medu | med | med | 1 | lyzicka | Dresing
+## Na šalát
+1 šalát little gem alebo mix listových šalátov | listový šalát | salat_ladovy | 1 | ks | Na šalát
+10 reďkoviek | reďkovky | redkovka | 10 | ks | Na šalát
+1 hrsť cherry paradajok | cherry paradajky | paradajky | 1 | hrst | Na šalát
+0,5 červenej cibule | červená cibuľa | cervena_cibula | 0.5 | ks | Na šalát
+0,5 uhorky | uhorka | uhorka | 0.5 | ks | Na šalát
+[postup]
+[Obalený karfiol] Karfiol rozoberieme na menšie ružičky. Vajcia osolíme, okoreníme a rozšľaháme. Cornflakes zľahka podrvíme rukami alebo valčekom a zmiešame so sušeným cesnakom a sladkou paprikou.
+[Obalený karfiol] Každú ružičku karfiolu obalíme najskôr v múke, potom v rozšľahaných vajciach a nakoniec v ochutených cornflakes.
+[Obalený karfiol] Obalený karfiol naukladáme do koša teplovzdušnej fritézy v jednej vrstve, zľahka postriekame olejom a pečieme na 180 °C 15 – 18 minút, kým nebude krásne zlatistý a chrumkavý.
+### Šalát
+[Dresing] Dresing pripravíme zmiešaním olivového oleja, dijonskej horčice a medu. Okoreníme, osolíme a dôkladne zamiešame.
+[Na šalát] Do misy k dresingu vložíme pokrájané listové šaláty, reďkovky nakrájané na štvrtiny, cherry paradajky na polovice, červenú cibuľu na rezančeky a uhorku na polkolieska, zľahka premiešame a podávame spolu s horúcim chrumkavým karfiolom.
+
+=== grilovane_tofu_s_lusteninovym_salatem
+nazov: Grilované tofu so strukovinovým šalátom
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/grilovane-tofu-s-lusteninovym-salatem | Kuchyně Lidlu | Roman Paulus | 5 | 1
+jazyk: cs
+[suroviny]
+100 g vareného cíceru | cícer | cicer_vareny | 100 | g
+50 g bielej fazule | biela fazuľa | fazula_biela | 50 | g
+100 g červenej fazule | červená fazuľa | fazula | 100 | g
+25 g čiernych olív bez kôstok | olivy | olivy | 25 | g
+25 g zelených olív bez kôstok | olivy | olivy | 25 | g
+50 g uhorky | uhorka | uhorka | 50 | g
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks
+4 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+2 lyžice citrónovej šťavy | citrón | citron | 2 | lyzica
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+chilli v keramickom mlynčeku | chilli | chilli | 0 |
+1 hrsť čerstvých byliniek (petržlenová vňať, bazalka, koriander, pažítka) | bylinky | petrzlenova_vnat | 1 | hrst
+4 tofu na gril Gyros | tofu | tofu | 4 | ks
+2 šalátové srdiečka (mladý rímsky šalát) | rímsky šalát | salat_ladovy | 2 | ks
+[postup]
+### Šalát
+Bielu fazuľu uvaríme v osolenej vriacej vode. Cícer a červenú fazuľu scedíme a prepláchneme. Olivy nakrájame na kolieska, uhorku na kocky, cibuľu a bylinky nahrubo.
+Strukoviny, olivy, zeleninu, asi dve lyžice olivového oleja, citrónovú šťavu, korenie a bylinky dôkladne premiešame dohromady.
+TIP: Šalát urobte v predstihu a nechajte aspoň pár minút odležať. Suroviny sa pekne spoja a bude chutnejší.
+### Tofu
+Tofu pokvapkáme olivovým olejom a grilujeme na stredne rozohriatom grile 2 – 3 minúty z každej strany. Hotové nakrájame asi na centimetrové plátky.
+TIP: Použite svoju obľúbenú príchuť tofu na gril.
+### Servírovanie
+Bohatú porciu strukovinového šalátu a plátky tofu podávame na veľkom tanieri vystlanom listami mladého šalátu.
+
+=== grilovany_spiz_se_syrem_halloumi_a_zampiony
+nazov: Grilovaný špíz so syrom halloumi a šampiňónmi
+pod: syr_vajcia
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=40 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/grilovany-spiz-se-syrem-halloumi-a-zampiony | Kuchyně Lidlu | Marcel Ihnačák |  |
+jazyk: cs
+[suroviny]
+## Salsa
+2 pálivé papričky | pálivá paprička | chilli_paprika | 2 | ks | Salsa
+1 šalotka | šalotka | salotka | 1 | ks | Salsa
+1 hrsť čerstvej mäty | mäta | mata | 1 | hrst | Salsa
+1 hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst | Salsa
+1 hrsť listovej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst | Salsa
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Salsa
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |  | Salsa
+biely vínny ocot | vínny ocot | ocot | 0 |  | Salsa
+soľ | soľ | sol | 0 |  | Salsa
+čierne mleté korenie | čierne korenie | korenie | 0 |  | Salsa
+## Špízy
+1 cuketa | cuketa | cuketa | 1 | ks | Špízy
+100 g cherry paradajok | cherry paradajky | paradajky | 100 | g | Špízy
+100 g šampiňónov | šampiňóny | sampinony | 100 | g | Špízy
+450 g syra halloumi | halloumi | halloumi | 450 | g | Špízy
+1 hrsť čerstvého tymiánu | tymian | tymian | 1 | hrst | Špízy
+1 bageta | bageta | bageta | 1 | ks | Špízy
+0,5 rímskeho šalátu | rímsky šalát | salat_ladovy | 0.5 | ks | Špízy
+[postup]
+### Salsa
+[Salsa] Do misky vložíme nadrobno nakrájané pálivé papričky bez semienok, šalotku, bylinky, nastrúhame cesnak, zalejeme olivovým olejom, pridáme biely vínny ocot, osolíme, okoreníme a premiešame.
+### Špízy
+[Špízy] Do misy vložíme cuketu nakrájanú na väčšie kúsky, celé cherry paradajky, celé šampiňóny, soľ, korenie, olivový olej, premiešame a pridáme syr halloumi nakrájaný na väčšie kúsky.
+[Špízy] Pripravené suroviny striedavo napichujeme na špajle, kladieme ich na rozpálený gril potretý olivovým olejom a grilujeme dozlatista zo všetkých strán.
+TIP: Poznáte to, keď chcete špíz otočiť, ale syr a cuketa sa pretáčajú a zostávajú stále na tej istej strane? Napichnite suroviny na dve špajle paralelne vedľa seba. Špíz jednoducho otočíte a všetko sa prepečie rovnomerne.
+[Špízy] Špízy pred dokončením posypeme čerstvým tymiánom a pokvapkáme olivovým olejom.
+[Špízy] Bagetu rozpolíme, pokvapkáme olivovým olejom a dáme piecť na gril.
+Na tanier naservírujeme natrhaný rímsky šalát, pridáme grilovaný špíz, prelejeme pripravenou salsou a doplníme opečenou bagetou.
+
+=== kvetakovy_steak
+nazov: Karfiolový steak
+pod: zeleninove_jedla
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=45 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/kvetakovy-steak | Kuchyně Lidlu | Riccardo Lucque |  |
+jazyk: cs
+[suroviny]
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 karfiol | karfiol | karfiol | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+2 bobkové listy | bobkový list | bobkovy_list | 2 | ks
+100 ml bieleho vína | biele víno | vino_biele | 100 | ml
+80 g masla | maslo | maslo | 80 | g
+1 pohár vody | voda | voda | 1 | ks
+soľ v keramickom mlynčeku | soľ | sol | 0 |
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+[postup]
+Karfiol nakrájame na hrubšie plátky. Dva stredové plátky necháme vcelku, zvyšok nakrájame na menšie kúsky.
+Na rozpálenej panvici s olivovým olejom opečieme pod pokrievkou karfiolové „steaky“ dozlatista (2 – 3 minúty z každej strany).
+Do panvice pridáme celý cesnak, bobkový list a nakrájané kúsky karfiolu a ešte pár minút restujeme.
+Podlejeme vínom, pridáme 40 g masla, prilejeme vodu, prikryjeme pokrievkou a necháme ešte 10 minút variť na nízkom plameni.
+Steaky vyberieme na tanier, zvyšný obsah panvice vlejeme do misky, pridáme zvyšné maslo a rozmixujeme na hladký krém.
+Omáčku vlejeme na tanier, naň položíme opečený karfiol a pokvapkáme trochou olivového oleja.
+
+=== grilovane_tofu_s_ananasem_a_cockovym_salatem
+nazov: Grilované tofu s ananásom a šošovicovým šalátom
+pod: strukoviny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/grilovane-tofu-s-ananasem-a-cockovym-salatem | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+400 g údeného tofu | údené tofu | tofu | 400 | g
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+200 g ananásu | ananás | ovocie | 200 | g
+na podávanie ľadový šalát | ľadový šalát | salat_ladovy | 0 |
+## Šalát z červenej šošovice
+100 g červenej šošovice | červená šošovica | sosovica | 100 | g | Šalát z červenej šošovice
+1 červená cibuľa | červená cibuľa | cervena_cibula | 1 | ks | Šalát z červenej šošovice
+100 g mrkvy | mrkva | mrkva | 100 | g | Šalát z červenej šošovice
+200 g uhorky | uhorka | uhorka | 200 | g | Šalát z červenej šošovice
+1 limetka (šťava) | limetka | limetka | 1 | ks | Šalát z červenej šošovice
+soľ | soľ | sol | 0 |  | Šalát z červenej šošovice
+mleté čierne korenie | čierne korenie | korenie | 0 |  | Šalát z červenej šošovice
+1 hrsť čerstvého koriandra | koriander | koriander | 1 | hrst | Šalát z červenej šošovice
+## Dresing
+2 lyžice sójovej omáčky | sójová omáčka | sojova_omacka | 2 | lyzica | Dresing
+30 ml sezamového oleja | sezamový olej | olej | 30 | ml | Dresing
+2 lyžice jemného arašidového masla | arašidové maslo | arasidove_maslo | 2 | lyzica | Dresing
+50 ml limetkovej šťavy | limetka | limetka | 50 | ml | Dresing
+50 ml javorového sirupu | javorový sirup | javorovy_sirup | 50 | ml | Dresing
+2 lyžice pikantnej omáčky sriracha | sriracha | chilli_omacka | 2 | lyzica | Dresing
+[postup]
+Tofu nakrájame na hranolčeky, pokvapkáme olejom a necháme grilovať.
+Ananás ošúpeme, odstránime tvrdší stred, nakrájame na plátky a grilujeme z oboch strán dozlatista.
+TIP: Namiesto ananásu môžete použiť aj broskyne.
+### Šalát z červenej šošovice
+[Šalát z červenej šošovice] Červenú šošovicu prelejeme horúcou vodou, necháme napučať a scedíme.
+[Šalát z červenej šošovice] Do misy k šošovici pridáme červenú cibuľu nakrájanú na rezančeky, nastrúhanú mrkvu a uhorku na kocky a premiešame.
+[Šalát z červenej šošovice] Ochutíme limetkovou šťavou, olivovým olejom, soľou, korením a natrhaným koriandrom a dobre premiešame.
+### Dresing
+[Dresing] V miske zmiešame sójovú omáčku, sezamový olej, arašidové maslo, limetkovú šťavu, javorový sirup a pikantnú omáčku a metličkou dobre rozmiešame.
+TIP: Sezamový olej môžete nahradiť olejom rastlinným.
+### Servírovanie
+Grilovaný ananás aj tofu nakrájame na kocky, servírujeme so šalátom z červenej šošovice a ľadovým šalátom nakrájaným na rezančeky, prelejeme pripraveným dresingom a ozdobíme lístkami koriandra.
+
+=== brokolicove_placky
+nazov: Brokolicové placky
+pod: zeleninove_jedla
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/brokolicove-placky | Kuchyně Lidlu | Roman Paulus |  |
+jazyk: cs
+[suroviny]
+1 brokolica | brokolica | brokolica | 1 | ks
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+2 vajcia „M“ | vajcia | vajce | 2 | ks
+sušený tymian | tymian | tymian | 0 |
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+2 lyžičky chia semienok | chia semienka | chia | 2 | lyzicka
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+50 g syra s modrou plesňou | plesňový syr | syr_plesnivy | 50 | g
+150 g jemných ovsených vločiek | ovsené vločky | ovsene_vlocky | 150 | g
+na vyprážanie rastlinný olej | olej | olej | 0 |
+[postup]
+Brokolicu rozoberieme na ružičky a varíme v osolenej vode 3 – 5 minút. Potom schladíme a roztlačíme.
+K brokolici pridáme vajcia, tymian, prelisovaný cesnak a chia semienka a zamiešame.
+Osolíme, okoreníme, pridáme nastrúhaný syr a ovsené vločky, dobre premiešame a necháme asi 30 minút odpočinúť v chladničke.
+Z hotovej zmesi tvarujeme lyžicou placočky priamo do rozohriatej panvice s olejom a opekáme z oboch strán dozlatista.
+Podávame so zeleninovým šalátom a jogurtovým dresingom.

@@ -1,0 +1,173 @@
+=== penne_all_arrabbiata
+nazov: Penne all’arrabbiata
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/penne-all-arrabbiata | Kuchyně Lidlu | Riccardo Lucque |  |
+jazyk: cs
+[suroviny]
+400 g cestovín penne rigate | cestoviny penne | cestoviny | 400 | g
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+pálivá paprička podľa chuti | pálivá paprička | chilli_paprika | 0 |
+2 ančovičky v oleji | ančovičky | ancovicky | 2 | ks
+250 g krájaných paradajok s bazalkou | krájané paradajky | paradajky_kraj | 250 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+1 štipka kryštálového cukru | kryštálový cukor | cukor | 1 | stipka
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+na ozdobu čerstvá bazalka | bazalka | bazalka | 0 |
+[postup]
+Cestoviny vložíme do hrnca s osolenou (13 g soli na 1 liter vody) vriacou vodou a uvaríme al dente (asi 7 minút).
+Do rozohriatej panvice nalejeme trochu oleja, pridáme cesnak a pálivú papričku nakrájané na plátky a ančovičku a restujeme, kým cesnak nezačne zlatnúť.
+Pridáme paradajky, podľa chuti osolíme a pridáme štipku cukru na vyváženie kyslosti a necháme prevárať asi 5 minút.
+Uvarené cestoviny vkladáme priamo do panvice s omáčkou a necháme ich dovariť. Premiešame, kým sa všetko dobre nespojí a nevznikne krémová konzistencia.
+Tesne pred dokončením vmiešame nasekanú listovú petržlenovú vňať.
+Pred podávaním ešte posypeme nasekanou listovou petržlenovou vňaťou a ozdobíme vetvičkou bazalky.
+
+=== spaghetti_aglio_olio_peperoncino_e_nduja
+nazov: Spaghetti aglio, olio, peperoncino e ‘nduja
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/spaghetti-aglio-olio-peperoncino-e-nduja | Kuchyně Lidlu | Riccardo Lucque |  |
+jazyk: cs
+[suroviny]
+4 strúčiky cesnaku | cesnak | cesnak | 4 | ks
+4 lyžice extra panenského olivového oleja | olivový olej | olivovy_olej | 4 | lyzica
+1 pálivá paprička | pálivá paprička | chilli_paprika | 1 | ks
+soľ | soľ | sol | 0 |
+400 g špagiet | špagety | spagety | 400 | g
+100 g ’nduje | ’nduja | klobasa | 100 | g
+4 paradajky | paradajky | paradajky | 4 | ks
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |
+[postup]
+Do rozohriatej panvice vložíme cesnak nakrájaný na plátky, prilejeme olivový olej, pridáme pálivú papričku nakrájanú na kolieska a orestujeme.
+Vo vriacej osolenej vode uvaríme špagety al dente.
+Keď cesnak na panvici začne zlatnúť, pridáme ’nduju, prilejeme trochu vody z varenia cestovín a povaríme.
+Tesne pred dokončením omáčky pridáme paradajky nakrájané na kocky, osolíme, pridáme nasekanú listovú petržlenovú vňať a uvarené špagety a miešame, kým nevznikne krémová omáčka.
+Podávame posypané bohatou dávkou nasekanej listovej petržlenovej vňate.
+
+=== testoviny_se_spenatovym_pestem
+nazov: Cestoviny so špenátovým pestom
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/testoviny-se-spenatovym-pestem | Kuchyně Lidlu | Kuchyně Lidlu |  |
+jazyk: cs
+[suroviny]
+soľ | soľ | sol | 0 |
+500 g cestovín vretienok | cestoviny | cestoviny | 500 | g
+80 g čerstvého špenátu | špenát | spenat | 80 | g
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks
+50 g syra Grana Padano | grana padano | parmezan | 50 | g
+50 g vlašských orechov | vlašské orechy | orechy | 50 | g
+100 ml olivového oleja | olivový olej | olivovy_olej | 100 | ml
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+1 lyžica čerstvo vytlačenej citrónovej šťavy | citrón | citron | 1 | lyzica
+[postup]
+Do vriacej osolenej vody vložíme cestoviny a varíme „al dente“ (hotové, ale na zahryznutie tvrdšie).
+Do mixéra vložíme umytý špenát, ošúpaný cesnak, nastrúhaný syr Grana Padano, ošúpané vlašské orechy a rozmixujeme. Po častiach pridávame olivový olej, kým pesto nenadobudne požadovanú konzistenciu – musí byť husté, ale šťavnaté. Osolíme, okoreníme a ochutíme citrónovou šťavou.
+Uvarené cestoviny scedíme a opäť vložíme do hrnca. Pridáme špenátové pesto a miešame, kým omáčka neobalí cestoviny.
+### Ako ich servírovať
+Porcie cestovín kladieme na tanier a zdobíme lístkami špenátu.
+
+=== dynove_tortelinky_s_pazitkovym_maslem_a_syre
+nazov: Tekvicové tortellini s pažítkovým maslom a syrom ementál
+pod: olejove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/dynove-tortelinky-s-pazitkovym-maslem-a-syrem-emental | Kuchyně Lidlu | Roman Paulus | 5 | 59
+jazyk: cs
+[suroviny]
+1 tekvica hokkaido | tekvica hokkaido | tekvica | 1 | ks
+125 g hladkej múky | hladká múka | muka | 125 | g
+125 g hrubej múky | hrubá múka | muka_hruba | 125 | g
+3 vajcia „M“ | vajcia | vajce | 3 | ks
+0,5 malej cibule | cibuľa | cibula | 0.5 | ks
+40 g masla | maslo | maslo | 40 | g
+12 ks cherry paradajok | cherry paradajky | paradajky | 12 | ks
+syr ementál na posypanie | ementál | ementaler | 0 |
+soľ | soľ | sol | 0 |
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+zväzok čerstvej pažítky | pažítka | pazitka | 1 | ks
+rastlinný olej | olej | olej | 0 |
+[postup]
+### Plnka a rezancové cesto
+Zrelú tekvicu rozkrájame na štvrtiny a vydlabeme. Dáme na pekáč vystlaný alobalom, osolíme, okoreníme a pokvapkáme rastlinným olejom. Pečieme 35 – 40 minút v rúre predhriatej na 180 °C.
+Medzitým vo väčšej mise zmiešame hladkú a hrubú múku, pridáme lyžicu rastlinného oleja a 2 vajcia a dôkladne premiešame. Keď sa suroviny spoja, preložíme cesto na pracovnú plochu a vypracujeme rukami. Dobre prepracované cesto zabalíme do potravinovej fólie a vložíme do chladničky asi na 30 minút odpočinúť.
+V rozpálenom kastróli rozpustíme kúsok masla a krátko orestujeme najemno nakrájanú cibuľu. Pomocou lyžice vydlabeme z pečenej tekvice dužinu, pridáme k orestovanej cibuli a dusíme na miernom plameni asi 5 minút, aby sa z tekvice odparila voda, ochutíme podľa potreby.
+### Tortellini
+Cesto vyvaľkáme na pomúčenej pracovnej ploche a vykrojíme kolieska (s priemerom asi 6 cm). Pomocou potravinárskeho štetca potrieme okraj kolieska rozšľahaným vajcom, doprostred dáme malú lyžičku tekvicovej plnky, prehneme na polovicu, prstami spojíme okraje a stočíme do tvaru tortellini. Hotové tortellini varíme v osolenej vriacej vode 3 – 4 minúty, kým nevyplávajú na povrch.
+### Maslová omáčka
+Väčšiu časť zväzku pažítky nakrájame najemno, zvyšok na väčšie kúsky, ktoré dáme bokom na ozdobu. Cherry paradajky prekrojíme na polovice. Do rozohriatej panvice dáme trochu vriacej vody z cestovín (asi 10 lyžíc) a kúsok masla. Keď sa maslo rozpustí, pridáme uvarené tortellini priamo z vriacej vody. Okoreníme, pridáme najemno nakrájanú pažítku, na polovice nakrájané cherry paradajky a všetko dôkladne premiešame.
+### Servírovanie
+Na hlboký tanier dáme tortellini s cherry paradajkami a maslovou omáčkou. Posypeme väčšími kúskami pažítky a nastrúhaným syrom ementál.
+
+=== zapecene_cannelloni_s_ricottou_houbami_a_lan
+nazov: Zapečené cannelloni s ricottou, hubami a hľuzovkami
+pod: zapekane
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 20 min; narocnost=2
+zdroj: https://kuchynelidlu.cz/recept/zapecene-cannelloni-s-ricottou-houbami-a-lanyzi | Kuchyně Lidlu | Riccardo Lucque |  |
+jazyk: cs
+[suroviny]
+## Čerstvé cestoviny
+400 g hladkej múky | hladká múka | muka | 400 | g | Čerstvé cestoviny
+4 vajcia „M“ | vajcia | vajce | 4 | ks | Čerstvé cestoviny
+1 lyžica extra panenského olivového oleja | olivový olej | olivovy_olej | 1 | lyzica | Čerstvé cestoviny
+## Bešamel
+50 g masla | maslo | maslo | 50 | g | Bešamel
+30 g hladkej múky | hladká múka | muka | 30 | g | Bešamel
+500 ml plnotučného mlieka | mlieko | mlieko | 500 | ml | Bešamel
+1 štipka muškátového orieška | muškátový oriešok | muskat | 1 | stipka | Bešamel
+## Plnka
+na opečenie maslo | maslo | maslo | 0 |  | Plnka
+1 strúčik cesnaku | cesnak | cesnak | 1 | ks | Plnka
+250 g húb (šampiňóny a hliva ustricovitá) | huby | huby | 250 | g | Plnka
+soľ v keramickom mlynčeku | soľ | sol | 0 |  | Plnka
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |  | Plnka
+250 g ricotty | ricotta | ricotta | 250 | g | Plnka
+80 g parmezánu | parmezán | parmezan | 80 | g | Plnka
+muškátový oriešok | muškátový oriešok | muskat | 0 |  | Plnka
+2 lyžice čierneho hľuzovkového krému | hľuzovkový krém | huby | 2 | lyzica | Plnka
+1 lyžička hľuzovkového oleja | hľuzovkový olej | olivovy_olej | 1 | lyzicka | Plnka
+[postup]
+### Čerstvé cestoviny
+[Čerstvé cestoviny] Múku nasypeme na pracovnú plochu, v strede urobíme jamku a vlejeme celé vajcia. Začneme zadeľovať cesto, najskôr miešame vidličkou, prilejeme olivový olej a potom vypracujeme rukami hladké cesto. Prikryjeme utierkou a necháme niekoľko hodín odpočívať.
+Pomocou strojčeka na cestoviny rozvaľkáme cesto na tenké pláty (2 mm), ktoré krátko sparíme vo vriacej osolenej vode (1 min). Pláty následne schladíme v studenej vode.
+### Bešamel
+[Bešamel] V hrnci rozpustíme maslo, prisypeme múku a miešame, kým nevznikne svetlá zápražka.
+[Bešamel] Postupne prilievame mlieko a metličkou šľaháme, aby nevznikli hrudky. Varíme, kým nedosiahneme krémovú konzistenciu. Osolíme a dochutíme muškátovým orieškom.
+### Plnka
+[Plnka] Do panvice vložíme maslo a necháme rozohriať. Pridáme celý strúčik cesnaku a huby nakrájané na plátky, osolíme, okoreníme a restujeme, kým sa neodparí voda.
+[Plnka] Keď sú huby orestované, odstránime strúčik cesnaku a obsah panvice preložíme do väčšej misy. Pridáme ricottu, väčšiu časť nastrúhaného parmezánu, muškátový oriešok a čierny hľuzovkový krém a rozmixujeme.
+[Plnka] Prilejeme trochu hľuzovkového oleja, premiešame a plnku preložíme do cukrárskeho vrecka.
+TIP: Ricottu nechajte pred použitím odkvapkať, aby plnka nebola príliš riedka.
+### Cannelloni
+Pomocou cukrárskeho vrecka nanesieme plnku na pripravený cestovinový plát, zatočíme, nakrájame na 8 cm dlhé kúsky a vytvoríme tak cannelloni.
+Na dno zapekacej misy dáme tenkú vrstvu bešamelu, kladieme cannelloni, prelejeme ďalšou vrstvou bešamelu a posypeme zvyšným nastrúhaným parmezánom. Pečieme v rúre predhriatej na 160 – 170 °C asi 20 minút dozlatista.
+Pred podávaním môžeme pokvapkať trochou hľuzovkového oleja.
+
+=== celozrnne_spagety_s_vinnou_klobasou
+nazov: Celozrnné špagety s vínnou klobásou
+pod: paradajkove
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=20 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/celozrnne-spagety-s-vinnou-klobasou | Kuchyně Lidlu | Roman Paulus | 5 | 2
+jazyk: cs
+[suroviny]
+400 g celozrnných špagiet | špagety | spagety | 400 | g
+morská soľ v keramickom mlynčeku | soľ | sol | 0 |
+3 lyžice bio extra panenského olivového oleja | olivový olej | olivovy_olej | 3 | lyzica
+8 strúčikov cesnaku | cesnak | cesnak | 8 | ks
+1 čerstvá pálivá paprička | pálivá paprička | chilli_paprika | 1 | ks
+200 g lahôdkovej vínnej klobásy | klobása | klobasa | 200 | g
+100 ml bieleho vína | biele víno | vino_biele | 100 | ml
+korenie v keramickom mlynčeku | čierne korenie | korenie | 0 |
+1 plechovka (400 g) krájaných paradajok | krájané paradajky | paradajky_kraj | 400 | g
+hrsť čerstvej bazalky | bazalka | bazalka | 1 | hrst
+syr s modrou plesňou na posypanie | plesňový syr | syr_plesnivy | 0 |
+[postup]
+Špagety uvaríme vo vriacej osolenej vode al dente a priebežne miešame.
+Medzitým na panvici s rozohriatym olivovým olejom zľahka dozlatista orestujeme na tenké plátky nakrájané strúčiky cesnaku. Pridáme na rezančeky nakrájanú pálivú papričku, na kúsky nakrájanú vínnu klobásu a krátko zarestujeme. Podlejeme bielym vínom, okoreníme, opatrne osolíme a necháme odpariť alkohol. Následne ochutíme krájanými paradajkami a krátko povaríme. Pred koncom pridáme skoro uvarené špagety a dovaríme v paradajkovej omáčke. Nakoniec pridáme natrhanú čerstvú bazalku.
+Servírujeme na hlbokom tanieri, posypané strúhaným syrom a čerstvo namletým korením, pokvapkané olivovým olejom a ozdobené lístkami bazalky.

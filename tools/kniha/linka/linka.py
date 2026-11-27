@@ -17,7 +17,7 @@ Formát receptu:
 
 python3 linka.py <pracovný priečinok> <výstup.json>
 """
-import glob, io, json, os, re, sys
+import glob, io, json, os, re, subprocess, sys
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
@@ -164,6 +164,10 @@ def photos(rid, fotodir, outdir, choice=None, small=False, seen=False):
         pick.append(c)
         if len(pick) == 3:
             break
+    # poistka: fotka už uložená v gite patrí receptu z inej dávky (rovnaké id) – neprepisovať
+    first = f"{outdir}/{rid}_p-1.webp"
+    if not os.environ.get("LINKA_PREPIS") and subprocess.run(["git", "ls-files", "--error-unmatch", first], cwd=outdir, capture_output=True).returncode == 0:
+        raise SystemExit(f"{rid}: fotka {first} už je v repozitári – id má iný recept? Premenuj id, alebo pri oprave tej istej dávky spusti s LINKA_PREPIS=1")
     for k, c in enumerate(pick, 1):
         im = Image.open(c["file"]).convert("RGB")
         for w, suf in ((2000, f"-{k}"), (800, f"-{k}s")):

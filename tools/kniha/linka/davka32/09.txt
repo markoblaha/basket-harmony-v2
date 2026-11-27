@@ -1,0 +1,167 @@
+=== chia_pudink
+nazov: Chia puding
+pod: kase
+vytazok: 2 porcie | porcie: 2 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/chia-pudink | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+2 lyžice chia semienok | chia semienka | chia | 2 | lyzica
+2 lyžice strúhaného kokosu | strúhaný kokos | kokos | 2 | lyzica
+200 ml plnotučného mlieka | mlieko | mlieko | 200 | ml
+sladidlo podľa chuti (med, trstinový cukor, …) | med | med | 0 |
+ragú z lesného ovocia | ovocné ragú | ovocie | 0 |
+lesné plody (maliny) | maliny | maliny | 0 |
+čerstvé bylinky (medovka alebo mäta) | mäta | mata | 0 |
+granola | granola | granola | 0 |
+[postup]
+Vlažné mlieko zmiešame s chia semienkami, strúhaným kokosom a dvoma lyžicami medu. Dáme do pohárov a necháme v chladničke napučať ideálne 4 – 5 hodín. Najmä zo začiatku priebežne premiešavame.
+Po odstátí dochutíme ovocným ragú, ovocím a medovkou či mätou.
+Na dochutenie môžeme použiť aj domácu granolu.
+
+=== domaci_krupave_bananovo_cokoladove_muesli
+nazov: Domáce chrumkavé banánovo-čokoládové müsli
+pod: kase
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/domaci-krupave-bananovo-cokoladove-muesli | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+2 banány | banány | banan | 2 | ks
+2 lyžice kakaa | kakao | kakao | 2 | lyzica
+2 lyžice javorového sirupu | javorový sirup | javorovy_sirup | 2 | lyzica
+160 g celozrnných ovsených vločiek | ovsené vločky | ovsene_vlocky | 160 | g
+3 lyžice kokosového oleja | kokosový olej | kokosovy_olej | 3 | lyzica
+[postup]
+Zrelé banány roztlačíme vidličkou a kašu ochutíme kakaom a javorovým sirupom. Následne pridáme ovsené vločky a dobre premiešame.
+Zmes orestujeme na panvici s rozohriatym kokosovým olejom dochrumkava.
+Podávame v miske zaliate mliekom či s jogurtom. Hodí sa však aj ako posýpka raňajkových kaší, rýchla desiata na cesty alebo sladké chrúmanie k filmu.
+TIP: Misu, v ktorej ste suroviny miešali, hneď neumývajte. Nalejte do nej najskôr (rastlinné) mlieko, poriadne zamiešajte a získate chutný nápoj.
+
+=== bilkovinova_bomba_vajickova_pomazanka_na_pro
+nazov: Bielkovinová bomba: Vajíčková nátierka na proteínovom chlebe
+pod: slane_ranajky
+vytazok: 15 porcií | porcie: 15 | scale: free
+stranka: cas=30 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/bilkovinova-bomba-vajickova-pomazanka-na-proteinovem-chlebu | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+## Vajíčková nátierka
+4 vajcia „M“ | vajcia | vajce | 4 | ks | Vajíčková nátierka
+100 g reďkoviek | reďkovky | redkovka | 100 | g | Vajíčková nátierka
+10 g pažítky | pažítka | pazitka | 10 | g | Vajíčková nátierka
+30 g citróna (šťava) | citrón | citron | 30 | g | Vajíčková nátierka
+soľ | soľ | sol | 0 |  | Vajíčková nátierka
+sušené chilli z mlynčeka | chilli | chilli | 0 |  | Vajíčková nátierka
+korenie | čierne korenie | korenie | 0 |  | Vajíčková nátierka
+50 g bieleho jogurtu | biely jogurt | jogurt_biely | 50 | g | Vajíčková nátierka
+150 g čerstvého syra | čerstvý syr | kremovy_syr | 150 | g | Vajíčková nátierka
+## Proteínová desiata
+na podávanie proteínový chlebík | chlieb | chlieb | 0 |  | Proteínová desiata
+na ozdobu restovaná slnečnica s chilli | slnečnicové semienka | slnecnicove_semienka | 0 |  | Proteínová desiata
+na ozdobu siata žerucha | žerucha | rukola | 0 |  | Proteínová desiata
+[postup]
+### Vajíčková nátierka
+[Vajíčková nátierka] Vajcia uvaríme natvrdo, necháme vychladnúť a nastrúhame. Reďkovky očistíme a tiež nastrúhame.
+[Vajíčková nátierka] V mise premiešame nastrúhané vajcia a reďkovky, nasekanú pažítku, citrónovú šťavu. Ochutíme soľou, chilli, korením a doplníme jogurtom a čerstvým syrom.
+[Vajíčková nátierka] Dobre premiešame, ochutnáme a v prípade potreby dochutíme.
+[Vajíčková nátierka] Pred podávaním necháme krátko odležať.
+### Proteínová desiata
+[Proteínová desiata] Krajce proteínového chleba opečieme nasucho na rozpálenej panvici.
+[Proteínová desiata] Porciu nátierky nanesieme na opečený chlieb, ochutíme pikantnými chilli semienkami a naklíčenou žeruchou.
+
+=== zdrava_snidane_celozrnny_chleb_s_avokadem_a_
+nazov: Zdravé raňajky – celozrnný chlieb s avokádom a vajcom
+pod: slane_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=25 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/zdrava-snidane-celozrnny-chleb-s-avokadem-a-vejcem | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+## Avokádová pasta
+2 zrelé avokáda | avokádo | avokado | 2 | ks | Avokádová pasta
+korenie | čierne korenie | korenie | 0 |  | Avokádová pasta
+soľ | soľ | sol | 0 |  | Avokádová pasta
+1 limetka (šťava) | limetka | limetka | 1 | ks | Avokádová pasta
+0,5 červenej cibule | červená cibuľa | cervena_cibula | 0.5 | ks | Avokádová pasta
+hrsť čerstvého koriandra | koriander | koriander | 1 | hrst | Avokádová pasta
+0,5 pálivej papričky | pálivá paprička | chilli_paprika | 0.5 | ks | Avokádová pasta
+## Servírovanie
+4 vajcia „M“ | vajcia | vajce | 4 | ks | Servírovanie
+8 plátkov celozrnného chleba | celozrnný chlieb | chlieb | 8 | ks | Servírovanie
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |  | Servírovanie
+0,5 červenej cibule | červená cibuľa | cervena_cibula | 0.5 | ks | Servírovanie
+1 lyžička čierneho sezamu | sezam | sezam | 1 | lyzicka | Servírovanie
+1 lyžička bieleho sezamu | sezam | sezam | 1 | lyzicka | Servírovanie
+1 hrsť výhonkov (reďkovkové, žeruchové alebo iné drobné klíčky) | klíčky | klicky_mungo | 1 | hrst | Servírovanie
+[postup]
+### Avokádová pasta
+[Avokádová pasta] Avokádo pozdĺžne rozkrojíme, odstránime kôstku a lyžicou vydlabeme dužinu, ktorú roztlačíme vidličkou tak, aby v paste zostali malé hrudky. Okoreníme, osolíme, pridáme limetkovú šťavu, najemno nakrájanú červenú cibuľu, nasekaný koriander, nasekanú pálivú papričku, premiešame a ihneď podávame.
+### Servírovanie
+[Servírovanie] Vajíčka izbovej teploty vložíme do vriacej vody a varíme 6 minút. Potom ich ihneď preložíme na pár minút do studenej vody a ošúpeme.
+[Servírovanie] Plátok chleba rozrežeme na dve polovice, potrieme avokádovou pastou, pokvapkáme olivovým olejom, položíme naň široké kolieska vajíčka namäkko, osolíme, posypeme nadrobno nakrájanou červenou cibuľou, sezamovými semienkami a ozdobíme čerstvými výhonkami.
+
+=== snidane_s_quinoou_a_ovocem
+nazov: Raňajky s quinoou a ovocím
+pod: kase
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=25 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/snidane-s-quinoou-a-ovocem | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+240 g varenej červenej quinoy | quinoa | quinoa | 240 | g
+240 g varenej bielej quinoy | quinoa | quinoa | 240 | g
+1 banán | banán | banan | 1 | ks
+4 lyžice javorového sirupu | javorový sirup | javorovy_sirup | 4 | lyzica
+1 mango | mango | mango | 1 | ks
+hrsť vlašských orechov | vlašské orechy | orechy | 1 | hrst
+4 lyžičky tekvicových semienok | tekvicové semienka | tekvicove_semienka | 4 | lyzicka
+hrsť čučoriedok | čučoriedky | cucoriedky | 1 | hrst
+hrsť malín | maliny | maliny | 1 | hrst
+½ kokosového orecha | kokos | kokos | 0.5 | ks
+čerstvá mäta | mäta | mata | 0 |
+[postup]
+Quinoy uvaríme podľa návodu.
+Obe ešte teplé quinoy dáme do misky, pridáme na kúsky pokrájaný zrelý banán, javorový sirup, polovicu manga nakrájaného na malé kúsky a dobre premiešame.
+Tento základ rozdelíme do 4 misiek a každú z nich dozdobíme orechmi, semienkami, čučoriedkami, malinami, na plátky pokrájanou druhou polovicou manga, plátkami kokosovej dužiny, lístkami čerstvej mäty a prípadne ešte dochutíme javorovým sirupom.
+
+=== smoothie_s_mangem_a_chia_seminky
+nazov: Smoothie s mangom a chia semienkami
+pod: sladke_ranajky
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/smoothie-s-mangem-a-chia-seminky | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+## Smoothie s mangom a chia semienkami
+150 g dužiny z čerstvého manga | mango | mango | 150 | g | Smoothie s mangom a chia semienkami
+400 g banánu | banán | banan | 400 | g | Smoothie s mangom a chia semienkami
+400 g pomaranča | pomaranč | pomaranc | 400 | g | Smoothie s mangom a chia semienkami
+ľadová triešť | ľad | lad | 0 |  | Smoothie s mangom a chia semienkami
+30 g čerstvého baby špenátu | baby špenát | spenat | 30 | g | Smoothie s mangom a chia semienkami
+2 lyžice chia semienok | chia semienka | chia | 2 | lyzica | Smoothie s mangom a chia semienkami
+zväzok čerstvej mäty | mäta | mata | 1 | ks | Smoothie s mangom a chia semienkami
+[postup]
+Mango, banány a pomaranč ošúpeme, mango zbavíme kôstky, nakrájame všetku dužinu na menšie kúsky a vložíme do mixéra. Pridáme pár lístkov mäty, hrsť ľadovej trieště, čerstvé špenátové listy a mixujeme na hladkú hmotu. Potom pridáme chia semienka, podľa potreby ľadovú triešť a krátko znova premixujeme.
+Podávame vo vysokých pohároch a môžeme ozdobiť lístkom mäty.
+
+=== omeleta
+nazov: Omeleta
+pod: slane_ranajky
+vytazok: 1 porcia | porcie: 1 | scale: free
+stranka: cas=15 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/omeleta | Kuchyně Lidlu | Roman Paulus | 5 | 3
+jazyk: cs
+[suroviny]
+3 vajcia „M“ | vajcia | vajce | 3 | ks
+soľ | soľ | sol | 0 |
+mleté čierne korenie | čierne korenie | korenie | 0 |
+0,5 lyžičky rastlinného oleja | olej | olej | 0.5 | lyzicka
+0,5 lyžičky masla | maslo | maslo | 0.5 | lyzicka
+[postup]
+Vajcia rozbijeme do misky, ochutíme soľou a korením a metličkou ručne dobre premiešame.
+Panvicu s trochou oleja a masla zohrejeme na strednú teplotu a vlejeme do nej vaječnú zmes. Stíšime plameň na minimum a pomaly zo strán zľahka premiešavame, kým omeleta napoly nestuhne.
+Následne už do omelety nesiahame a necháme ju pomaly opiecť.
+Tesne pred koncom polovicu prehneme a priklopíme ňou druhú polovicu. Tú pomaly dopečieme z oboch strán. Dávame pozor, aby omeleta zostala vnútri stále krémová.
+Podávame na raňajky ideálne s maslom a bielym čerstvým pečivom.
+TIP: Omeletu si môžete spestriť rôznymi ingredienciami, zeleninou alebo zemiakmi, a pripraviť tak jednoduché hlavné jedlo.

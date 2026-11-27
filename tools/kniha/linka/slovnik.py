@@ -118,3 +118,10 @@ IGN |= set("paloucku palouckem castello trawlic soave arriba gross atco alpengut
 EQ += [("pres","cez"),("oloup","osup"),("dzus","stav"),("chrest","sparg"),("lilek","baklazan"),("sladk","batat"),("brambor","batat"),("cizrn","cicer"),("jahl","psen"),("neboli","alias"),
  ("skopov","baran"),("vykap","odkvap"),("pulmesic","mesiac"),("castecn","ciastocn"),("klink","mesiac"),("cel","cel"),("hrnk","hrnc")]
 IGN |= set("znacka apetina alnatura".split())
+# davka32 (Kuchyně Lidlu CZ)
+EQ += [("jahel","psen"),("kvetak","karfiol"),("kedlub","kalerab"),("pecek","kost"),("pecky","kost"),("barv","farb"),("zitn","razn"),("blum","sliv"),("rapik","stopk"),
+       ("tunak","tuniak"),("jater","pecen"),("prsou","prs"),("lanyz","hluzov"),("selsk","sedliack"),("zrajic","zrejuc"),("set","siat"),("duznin","duzin"),("okurcick","uhor")]
+IGN |= set("lovillio nas kraj next level meat icefield keramicky".split())
+EQ += [("jodem","jodovan"),("kelimk","teglik"),("trist","triest"),("kaderav","kucerav"),("kaderav","kel"),("boruv","cucoried"),("piskavic","senovk"),("ridk","riedk"),
+       ("lak","nalev"),("okurek","uhor"),("lilk","baklazan"),("svazek","zvazk")]
+IGN |= set("italliamo gieroy mutenice".split())

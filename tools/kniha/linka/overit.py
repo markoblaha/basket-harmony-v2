@@ -97,9 +97,10 @@ def page_parts(d):
     if "kuchynelidlu" in u:
         # Kuchyně Lidlu CZ: „Počet porcí“ / „Doba přípravy“ / „Obtížnost“ s hodnotou na ďalšom riadku.
         for k, l in enumerate(L[:-1]):
-            if l == "Počet porcí": meta["portions"] = (re.search(r"\d+", L[k + 1]) or [None])[0]
-            if l == "Doba přípravy": meta["time"] = L[k + 1]
-            if l == "Obtížnost": meta["difficulty"] = {"Začátečník": 1, "Pokročilý": 2, "Expert": 3, "Mistr": 3}.get(L[k + 1])
+            u = l.upper()  # nový vzhľad stránky píše nadpisy veľkými písmenami (PORCE / ČAS / NÁROČNOST)
+            if u in ("POČET PORCÍ", "PORCE") and "portions" not in meta: meta["portions"] = (re.search(r"\d+", L[k + 1]) or [None])[0]
+            if u in ("DOBA PŘÍPRAVY", "ČAS") and "time" not in meta: meta["time"] = L[k + 1]
+            if u in ("OBTÍŽNOST", "NÁROČNOST") and "difficulty" not in meta: meta["difficulty"] = {"ZAČÁTEČNÍK": 1, "POKROČILÝ": 2, "EXPERT": 3, "MISTR": 3}.get(L[k + 1].upper())
         a = next((k for k, l in enumerate(L) if l.startswith("Zadejte počet porcí")), None)
         b = next((k for k, l in enumerate(L) if l.startswith("Přidat recept do nákupního")), None)
         ing = [l for l in L[a + 1:b] if not re.match(r"^Recept na ", l)] if a is not None and b else []

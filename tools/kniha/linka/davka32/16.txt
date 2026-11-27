@@ -1,0 +1,131 @@
+=== smazena_kureci_prsa_s_bylinkovym_maslem
+nazov: Vyprážané kuracie prsia s bylinkovým maslom
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/smazena-kureci-prsa-s-bylinkovym-maslem | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+## Kuracie prsia
+720 g kuracích pŕs s kosťou bez kože (4 rezne) | kuracie prsia | kuracie_prsia | 720 | g | Kuracie prsia
+100 g bylinkového masla (4 lyžice masla, 1 lyžička worcesterovej omáčky, soľ, korenie, 2 lyžičky dijonskej horčice, 2 strúčiky cesnaku, listová petržlenová vňať, čerstvá bazalka, citrónová šťava) | bylinkové maslo | maslo | 100 | g | Kuracie prsia
+keramický mlynček s morskou soľou | soľ | sol | 0 |  | Kuracie prsia
+keramický mlynček s korením | čierne korenie | korenie | 0 |  | Kuracie prsia
+hladká múka na obaľovanie | hladká múka | muka | 0 |  | Kuracie prsia
+1 vajce „M“ na obaľovanie | vajce | vajce | 1 | ks | Kuracie prsia
+strúhanka na obaľovanie | strúhanka | struhanka | 0 |  | Kuracie prsia
+prepustené maslo na vyprážanie | prepustené maslo | maslo | 0 |  | Kuracie prsia
+## Opečené zemiaky
+200 g varených zemiakov v šupke (menšie kusy) | zemiaky | zemiaky | 200 | g | Opečené zemiaky
+repkový olej | olej | olej | 0 |  | Opečené zemiaky
+listová petržlenová vňať | petržlenová vňať | petrzlenova_vnat | 0 |  | Opečené zemiaky
+## Omáčka
+2 lyžice majonézy | majonéza | majoneza | 2 | lyzica | Omáčka
+2 lyžice smotanového bieleho jogurtu (10 % tuku) | biely jogurt | jogurt_biely | 2 | lyzica | Omáčka
+2 lyžice francúzskej hrubozrnnej horčice | horčica | horcica | 2 | lyzica | Omáčka
+biely vínny ocot na zriedenie v prípade potreby | vínny ocot | ocot | 0 |  | Omáčka
+## Šalát
+400 g mixu listových šalátov (poľníček, rukola, insalatina) | listové šaláty | salat_ladovy | 400 | g | Šalát
+100 g cherry paradajok | cherry paradajky | paradajky | 100 | g | Šalát
+1 citrón (šťava) | citrón | citron | 1 | ks | Šalát
+kryštálový cukor | cukor | cukor | 0 |  | Šalát
+čerstvá bazalka | bazalka | bazalka | 0 |  | Šalát
+[postup]
+[Kuracie prsia] Kuracie prsia vykostíme a získame tak 4 rezne, ktoré narežeme tak, že vznikne vrecko. Vzniknuté vrecko naplníme pomocou cukrárskeho vrecka bylinkovým maslom, uzavrieme špáradlami, osolíme, okoreníme a obalíme v trojobale (hladká múka, rozšľahané vajce, strúhanka). Vyprážame pomaly na prepustenom masle, potom ešte dopečieme 7 – 10 minút v rúre predhriatej na 160 °C.
+[Opečené zemiaky] Zemiaky uvaríme v šupke, nakrájame na štvrtiny a opečieme na panvici s prepusteným maslom, osolíme a pred dokončením pridáme nasekanú listovú petržlenovú vňať.
+[Omáčka] Majonézu zmiešame s jogurtom a horčicou, osolíme, okoreníme a prilejeme trochu octu.
+[Šalát] Listové šaláty zmiešame s paradajkami nakrájanými na kúsky a namarinujeme zálievkou, ktorú pripravíme z citrónovej šťavy, olivového oleja, soli, korenia a cukru. Pridáme bazalku a listovú petržlenovú vňať natrhané na menšie kúsky a zamiešame.
+### Servírovanie
+Z kuracích pŕs odstránime špáradlá a podávame s listovým šalátom a pečenými zemiakmi s petržlenovou vňaťou, omáčku podávame v miske zvlášť.
+
+=== dusena_kureci_stehna_se_zeleninou
+nazov: Dusené kuracie stehná so zeleninou
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/dusena-kureci-stehna-se-zeleninou | Kuchyně Lidlu | Marcel Ihnačák | 5 | 5
+jazyk: cs
+[suroviny]
+600 g kuracích stehien | kuracie stehná | kuracie_stehna | 600 | g
+morská soľ v mlynčeku | soľ | sol | 0 |
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+hladká múka (na obalenie) | hladká múka | muka | 0 |
+extra panenský olivový olej | olivový olej | olivovy_olej | 0 |
+1 zväzok petržlenu | petržlen | petrzlen | 1 | ks
+1 zväzok mrkvy | mrkva | mrkva | 1 | ks
+3 bobkové listy | bobkový list | bobkovy_list | 3 | ks
+čerstvá šalvia | šalvia | salvia | 0 |
+1 cibuľa | cibuľa | cibula | 1 | ks
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+250 g hnedých šampiňónov | hnedé šampiňóny | sampinony | 250 | g
+150 ml suchého bieleho vína | biele víno | vino_biele | 150 | ml
+300 g pšena | pšeno | pseno | 300 | g
+1 lyžica masla | maslo | maslo | 1 | lyzica
+1 hrsť čerstvej petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 1 | hrst
+[postup]
+Umyté a osušené kuracie mäso vykostíme a nakrájame na menšie kúsky, ktoré osolíme a okoreníme.
+Mäso obalíme v hladkej múke a restujeme v hrnci s väčším množstvom rozpáleného olivového oleja dozlatista, pridáme mrkvu a petržlen nakrájaný na hranolčeky. Osolíme, okoreníme a ochutíme bobkovým listom a lístkami šalvie. Pridáme nadrobno nakrájanú cibuľu a cesnak, premiešame a chvíľu opekáme. Pridáme na väčšie kúsky nakrájané šampiňóny a podlejeme vínom. Počkáme, až sa odparí alkohol, prilejeme vodu a varíme pod pokrievkou na miernom plameni asi 30 minút domäkka.
+TIP: Ak je šťava príliš riedka, môžeme ju zahustiť tmavšou zápražkou, ktorú pripravíme z 2 lyžíc hladkej múky.
+Pšeno uvaríme podľa návodu na obale, scedíme a necháme odkvapkať. Preložíme do misy, pridáme pár kvapiek olivového oleja, 1 lyžicu masla a nadrobno nasekanú petržlenovú vňať. Osolíme, okoreníme a zľahka premiešame.
+### Servírovanie
+Dusené kuracie kúsky s koreňovou zeleninou a hubami podávame s pšenom.
+
+=== kureci_prsni_rizky_s_rajcaty_a_balsamicem
+nazov: Kuracie prsné rezne s paradajkami a balzamikom
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=50 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/kureci-prsni-rizky-s-rajcaty-a-balsamicem | Kuchyně Lidlu | Roman Paulus | 5 | 5
+jazyk: cs
+[suroviny]
+4 kuracie prsné rezne | kuracie prsia | kuracie_prsia | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 |
+čierne korenie v mlynčeku | čierne korenie | korenie | 0 |
+olivový olej | olivový olej | olivovy_olej | 0 |
+100 g cibule | cibuľa | cibula | 100 | g
+3 strúčiky cesnaku | cesnak | cesnak | 3 | ks
+2 lyžice kryštálového cukru | cukor | cukor | 2 | lyzica
+200 g lúpaných paradajok | lúpané paradajky | paradajky_kraj | 200 | g
+100 ml balzamika | balzamikový ocot | balsamico | 100 | ml
+100 ml kuracieho vývaru | kurací vývar | vyvar | 100 | ml
+12 cherry paradajok | cherry paradajky | paradajky | 12 | ks
+čerstvá bazalka | bazalka | bazalka | 0 |
+20 g masla | maslo | maslo | 20 | g
+[postup]
+### Kuracie prsné rezne
+Umyté kuracie prsia nakrájame na menšie kúsky, osolíme, okoreníme a prudko opečieme v hlbokej panvici na troche olivového oleja z oboch strán. Mäso preložíme na tanier, do výpeku v panvici prilejeme trochu olivového oleja a orestujeme dosklovita na rezančeky nakrájanú cibuľu a na plátky nakrájaný cesnak. Posypeme cukrom a necháme skaramelizovať. Pridáme nakrájané paradajky, premiešame a podlejeme balzamikom. Krátko povaríme a vložíme späť kuracie mäso. Podlejeme vývarom a varíme pod pokrievkou 8 až 10 minút. V prípade potreby podlejeme kuracím vývarom. Nakoniec pridáme na polovice nakrájané cherry paradajky, asi hrsť nakrájanej bazalky a zjemníme kúskom masla.
+### Servírovanie
+Servírujeme v hlbokom tanieri ozdobené lístkami čerstvej bazalky. Ako príloha sa výborne hodí varená brokolica a ryža.
+
+=== karibske_kure_s_ryzi
+nazov: Karibské kurča s ryžou
+pod: kuracie
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=45 min; narocnost=1
+zdroj: https://kuchynelidlu.cz/recept/karibske-kure-s-ryzi | Kuchyně Lidlu | Roman Paulus | 5 | 4
+jazyk: cs
+[suroviny]
+bio panenský kokosový olej | kokosový olej | kokosovy_olej | 0 |
+30 g zázvoru | zázvor | zazvor | 30 | g
+300 g kuracích pŕs | kuracie prsia | kuracie_prsia | 300 | g
+1 cibuľa | cibuľa | cibula | 1 | ks
+2 strúčiky cesnaku | cesnak | cesnak | 2 | ks
+soľ | soľ | sol | 0 |
+mleté čierne korenie | čierne korenie | korenie | 0 |
+1 pálivá paprička | pálivá paprička | chilli_paprika | 1 | ks
+1 červená paprika | červená paprika | paprika_cervena | 1 | ks
+1 žltá paprika | žltá paprika | paprika | 1 | ks
+100 g červenej fazule Kidney | červená fazuľa | fazula | 100 | g
+2 lyžice kari korenia | kari korenie | kari_korenie | 2 | lyzica
+100 ml kokosového mlieka | kokosové mlieko | kokosove_mlieko | 100 | ml
+400 g jazmínovej ryže | jazmínová ryža | ryza | 400 | g
+4 vajcia „M“ | vajcia | vajce | 4 | ks
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+[postup]
+V rozohriatej panvici necháme rozpustiť kokosový olej, pridáme zázvor, po chvíli aj kuracie prsia, ktoré sme nakrájali na rezančeky, a dobre opečieme.
+Pridáme cibuľu nakrájanú na kocky a cesnak nadrobno a ešte chvíľku restujeme.
+Osolíme, okoreníme a pridáme ďalšie suroviny – pálivú papričku nakrájanú na malé rezančeky, červenú a žltú papriku na kocky a červenú fazuľu a chvíľu restujeme.
+Prisypeme kari korenie a podlejeme kokosovým mliekom. Vmiešame varenú ryžu a necháme prehrievať.
+TIP: Do tohto jedla môžete spotrebovať ryžu z minulého dňa.
+V rozohriatej panvici pripravíme volské oko, ktoré osolíme.
+Podávame posypané nakrájanou lahôdkovou cibuľkou.
