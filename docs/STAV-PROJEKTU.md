@@ -1354,6 +1354,9 @@ FLOW=basics|rest|all), `napovedy.cjs` („?“ na 13 obrazovkách), `pridavanie.
     omáčky, kocky ľadu nie sú voda. Fotky skontrolované na kontaktných hárkoch (pár Lidl fotiek má vianočnú stužku).
     **Spolu 1207 receptov** (Sladké 348, Polievky 141, Mäso 180, Hydina 109 + kategórie vyššie). Tenké podkategórie:
     pirohy 3, slané koláče 4, knedle 6, kaše 6, zapekané cestoviny 6, halušky 7 – Lidl ich viac nemá, doplniť z Apetitu.
+    **Oprava: kniha sa čítala len do 1000 receptov** (predvolený limit Supabase) – nad 1000 chýbali kategórie aj recepty.
+    `useBookRecipes` teraz číta `book_recipes` aj `book_sources` po stránkach. Overené v testovacej appke: 12 kategórií,
+    spolu 1 207 receptov, otvorené recepty z ryby/múčne/raňajky/pizza.
     **Nové zdroje (26. 11., majiteľ povolil iné profesionálne stránky):** posúdené – Rohlík Chef nevhodný (suroviny sú
     produkty obchodu, postup skrytý za tlačidlom), Dobrú chuť (Aktuality) z veľkej časti recepty čitateľov. BBC Good Food
     (testovacia kuchyňa, angličtina) je kvalitný zdroj pre zahraničné jedlá, ale kontroly (`slovnik.py`, `presne.py`)
