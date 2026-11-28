@@ -7,7 +7,7 @@ Aktualizované 20. 11. 2026 (kniha receptov: šarža 4 ako presná kópia zdroja
 práca z vetvy `claude/focused-dijkstra-j60n2h` (13.–15. 11.: hlas, rozpočet AI, zmena hesla – v testovacej DB bežala,
 do testovacej appky sa nezlúčila; zlúčená do auditnej vetvy 28. 11. na pokyn majiteľa) a v ostrej DB
 oprava SECURITY-001 (vnútorné funkcie párovania bločkov spustiteľné každým prihláseným), migrácie `20261128125237_ai_global_cap_household_limit` (strop AI 10 $/deň, 3 domácnosti na účet)
-a `20261128125441_client_errors` (hlásenie chýb) a edge funkcie s novým `_shared/guard.ts` (AI_GLOBAL_LIMIT). `.env.development` už ukazuje
+a `20261128125441_client_errors` + `20261128131722_client_errors_retention` (hlásenie chýb, mazanie po 30 dňoch) a edge funkcie s novým `_shared/guard.ts` (AI_GLOBAL_LIMIT). `.env.development` už ukazuje
 na testovaciu DB.
 
 ## Kde čo beží

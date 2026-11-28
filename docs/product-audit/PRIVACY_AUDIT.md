@@ -14,7 +14,7 @@ bezpečnostná kontrola (`SECURITY_AUDIT.md`). Cieľ majiteľa: produkt pre tis�
 | Hlas (nahrávka vety, živý prepis) | Gemini (Google) | – | appka nahrávku neukladá, ukladá výsledok |
 | Spotreba AI (`ai_usage`) | DB | služba | na limity a náklady |
 | Upozornenia do telefónu | `push_subscriptions` | služba | |
-| Chyby appky (od 28. 11.) | `client_errors`: druh, text chyby, stopa, obrazovka bez id, verzia, prehliadač, id používateľa | len majiteľ (Supabase) | bez obsahu zoznamov; najviac 30/h na používateľa; čistenie po 30 dňoch čaká na súhlas – doplniť do zásad súkromia |
+| Chyby appky (od 28. 11.) | `client_errors`: druh, text chyby, stopa, obrazovka bez id, verzia, prehliadač, id používateľa | len majiteľ (Supabase) | bez obsahu zoznamov; najviac 30/h na používateľa; mažú sa po 30 dňoch (pg_cron) – doplniť do zásad súkromia |
 | Nastavenia v zariadení | localStorage `bh.*` (19 kľúčov: vzhľad, jazyk, nápovedy, „mám doma“, poloha posúvania…), IndexedDB (kniha receptov) | len zariadenie | žiadne sledovacie údaje |
 
 **Analytika a sledovanie:** v kóde nie je žiadna analytika, reklamné ani sledovacie skripty (hľadané gtag, GA, Plausible, PostHog,

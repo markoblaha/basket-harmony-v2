@@ -3,7 +3,9 @@
 Väčšie zmeny, ktoré podľa zadania (§28) nerobím bez súhlasu majiteľa. Každý návrh sa dá schváliť samostatne – stačí napísať
 číslo (napr. „N-1 áno, N-3 nie“). Poradie = odporúčaná priorita pre appku pre tisíce ľudí.
 
-**Rozhodnutie majiteľa 28. 11.:** N-1, N-2, N-3 schválené a vykonané (testovacia DB + kód); N-7 netreba (majiteľ testuje s druhou osobou sám).
+**Rozhodnutie majiteľa 28. 11.:** N-2, N-3 schválené a vykonané (aj mazanie hlásení chýb po 30 dňoch); N-7 netreba (majiteľ testuje s druhou
+osobou sám). N-1: náklady AI rieši majiteľ na konci (cca 5 €/mesiac na domácnosť podľa prepočtu) – poistka 10 $/deň a 3 domácnosti
+zatiaľ ostáva v testovacej DB, konečné hodnoty neskôr.
 
 | # | Návrh | Prečo (zistenie) | Prínos | Nevýhoda / riziko | Náročnosť | Pred vydaním? |
 |---|---|---|---|---|---|---|

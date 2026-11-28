@@ -166,7 +166,7 @@
    "id": "DEVOPS-002",
    "category": "DEVOPS",
    "severity": "P2",
-   "status": "Fixed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie)",
    "area": "Celá appka",
@@ -177,7 +177,7 @@
    "risk": "nízke",
    "complexity": "S–M",
    "source": "Zadanie §24",
-   "notes": "N-3 schválené 28. 11.: tabuľka client_errors + log_client_error (migrácia 20261128125441, testovacia DB), src/lib/errorReport.ts, hlásenie z ErrorBoundary a window error/unhandledrejection. Overené: lokálny build zapísal pád obrazovky aj chybu mimo Reactu; prístup len pre majiteľa. Čistenie starých záznamov (delete po 30 dňoch) čaká na súhlas majiteľa."
+   "notes": "N-3 schválené 28. 11.: tabuľka client_errors + log_client_error (migrácia 20261128125441, testovacia DB), src/lib/errorReport.ts, hlásenie z ErrorBoundary a window error/unhandledrejection. Overené: lokálny build zapísal pád obrazovky aj chybu mimo Reactu; prístup len pre majiteľa. Čistenie: majiteľ schválil 28. 11. – migrácia 20261128131722, pg_cron „purge-client-errors“ denne 03:17 UTC maže záznamy staršie ako 30 dní (test v bloku vrátenom späť: 31-dňový zmazaný, 29-dňový ostal)."
   },
   {
    "id": "DEVOPS-003",
@@ -330,7 +330,7 @@
    "id": "SECURITY-004",
    "category": "SECURITY",
    "severity": "P2",
-   "status": "Fixed",
+   "status": "Requires Approval",
    "confidence": "hypothesis",
    "title": "Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia",
    "area": "`ai_allow`, `create_household`, Storage politika bločkov",
@@ -338,7 +338,7 @@
    "fix": "Pre jednu domácnosť: vypnúť registráciu (pozvánky fungujú). Pre komerčnú appku: globálny denný/mesačný strop v `ai_allow`, limit domácností na účet, nahrávanie len do registrovaných ciest. Závisí od otázky O-1.",
    "risk": "stredné",
    "evidence": "SECURITY_AUDIT.md – SEC-04",
-   "notes": "N-1 schválené 28. 11.: migrácia 20261128125237 v testovacej DB – globálny denný strop AI 10 $ (ai_allow → AI_GLOBAL_LIMIT, bločky → RECEIPT_LIMIT), najviac 3 vlastné domácnosti (HOUSEHOLD_LIMIT). Test v testovacej DB 5/5. Hodnoty potvrdí majiteľ; edge funkcie s novým guard.ts treba ešte nasadiť (dovtedy pri strope „AI sa teraz nedá overiť“). Úložisko bez kvóty ostáva (nahrávanie len do vlastného priečinka, 10 MB/súbor)."
+   "notes": "ROZHODNUTIE MAJITEĽA 28. 11.: náklady AI sa budú riešiť na konci (rozpočet na domácnosť cca 5 €/mesiac podľa prepočtu nákladov a zisku). Dovtedy ostáva v testovacej DB poistka z N-1 (migrácia 20261128125237): globálny strop 10 $/deň a najviac 3 vlastné domácnosti – nič nestojí a chráni účet Gemini pri testovaní; dá sa odstrániť jednou migráciou. Konečné limity na domácnosť a globálny strop nastaviť pri riešení nákladov."
   },
   {
    "id": "SECURITY-005",
