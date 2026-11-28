@@ -3,6 +3,8 @@
 Väčšie zmeny, ktoré podľa zadania (§28) nerobím bez súhlasu majiteľa. Každý návrh sa dá schváliť samostatne – stačí napísať
 číslo (napr. „N-1 áno, N-3 nie“). Poradie = odporúčaná priorita pre appku pre tisíce ľudí.
 
+**Rozhodnutie majiteľa 28. 11.:** N-1, N-2, N-3 schválené a vykonané (testovacia DB + kód); N-7 netreba (majiteľ testuje s druhou osobou sám).
+
 | # | Návrh | Prečo (zistenie) | Prínos | Nevýhoda / riziko | Náročnosť | Pred vydaním? |
 |---|---|---|---|---|---|---|
 | **N-1** | **Globálny strop nákladov AI + limit domácností na účet** (napr. 2) | SECURITY-004: limity sú na domácnosť; kto si založí viac účtov a domácností, dostane násobný rozpočet AI a neobmedzené úložisko | Náklady na Gemini sa nedajú vyhnať do neznáma; ochrana pred zneužitím | Príliš nízky strop by v špičke zablokoval AI aj poctivým (preto strop + upozornenie, nie tvrdé vypnutie) | M (migrácia + core_test) | **áno** |

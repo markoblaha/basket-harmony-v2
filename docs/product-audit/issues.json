@@ -150,7 +150,7 @@
    "id": "DEVOPS-001",
    "category": "DEVOPS",
    "severity": "P2",
-   "status": "Requires Approval",
+   "status": "Fixed",
    "confidence": "confirmed",
    "title": "Chýba automatická kontrola pred nasadením (CI) a lint",
    "area": "Nasadenie (Cloudflare Workers Builds), `package.json`",
@@ -159,13 +159,14 @@
    "fix": "Návrh: GitHub Action `npm ci && npm run check` na každý push (zadarmo pre súkromný repozitár v rámci minút) + ESLint s pravidlami react-hooks a jsx-a11y (najprv len hlásenie). Nový nástroj → na schválenie.",
    "risk": "nízke",
    "complexity": "S",
-   "source": "Zadanie §24, §33; https://docs.github.com/actions"
+   "source": "Zadanie §24, §33; https://docs.github.com/actions",
+   "notes": "N-2 schválené 28. 11.: npm run build = typy + testy + zostavenie (Cloudflare nenasadí verziu s padajúcim testom), .github/workflows/kontrola.yml (check + ESLint ako hlásenie), ESLint 9 – 70 chýb prístupnosti a 13 varovaní na postupné opravy. Commit čaká na odoslanie (GitHub 403)."
   },
   {
    "id": "DEVOPS-002",
    "category": "DEVOPS",
    "severity": "P2",
-   "status": "Requires Approval",
+   "status": "Fixed",
    "confidence": "confirmed",
    "title": "Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie)",
    "area": "Celá appka",
@@ -175,7 +176,8 @@
    "fix": "Návrh: najlacnejšie – tabuľka `client_errors` + RPC s limitom (bez novej služby), alebo Sentry free tier. Nová služba/tabuľka → na schválenie.",
    "risk": "nízke",
    "complexity": "S–M",
-   "source": "Zadanie §24"
+   "source": "Zadanie §24",
+   "notes": "N-3 schválené 28. 11.: tabuľka client_errors + log_client_error (migrácia 20261128125441, testovacia DB), src/lib/errorReport.ts, hlásenie z ErrorBoundary a window error/unhandledrejection. Overené: lokálny build zapísal pád obrazovky aj chybu mimo Reactu; prístup len pre majiteľa. Čistenie starých záznamov (delete po 30 dňoch) čaká na súhlas majiteľa."
   },
   {
    "id": "DEVOPS-003",
@@ -328,14 +330,15 @@
    "id": "SECURITY-004",
    "category": "SECURITY",
    "severity": "P2",
-   "status": "Requires Approval",
+   "status": "Fixed",
    "confidence": "hypothesis",
    "title": "Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia",
    "area": "`ai_allow`, `create_household`, Storage politika bločkov",
    "actual": "N účtov × N domácností = N-násobný rozpočet AI a neobmedzené úložisko; globálny strop chýba.",
    "fix": "Pre jednu domácnosť: vypnúť registráciu (pozvánky fungujú). Pre komerčnú appku: globálny denný/mesačný strop v `ai_allow`, limit domácností na účet, nahrávanie len do registrovaných ciest. Závisí od otázky O-1.",
    "risk": "stredné",
-   "evidence": "SECURITY_AUDIT.md – SEC-04"
+   "evidence": "SECURITY_AUDIT.md – SEC-04",
+   "notes": "N-1 schválené 28. 11.: migrácia 20261128125237 v testovacej DB – globálny denný strop AI 10 $ (ai_allow → AI_GLOBAL_LIMIT, bločky → RECEIPT_LIMIT), najviac 3 vlastné domácnosti (HOUSEHOLD_LIMIT). Test v testovacej DB 5/5. Hodnoty potvrdí majiteľ; edge funkcie s novým guard.ts treba ešte nasadiť (dovtedy pri strope „AI sa teraz nedá overiť“). Úložisko bez kvóty ostáva (nahrávanie len do vlastného priečinka, 10 MB/súbor)."
   },
   {
    "id": "SECURITY-005",

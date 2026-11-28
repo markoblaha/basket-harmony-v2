@@ -6,7 +6,7 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 |---|---|---|---|---|---|---|
 | Počet | 0 | 4 | 12 | 21 | 5 | 42 |
 
-Stavy: Open 14, Confirmed 3, In Progress 2, Fixed 3, Verified 11, Requires Approval 9.  
+Stavy: Open 14, Confirmed 3, In Progress 2, Fixed 6, Verified 11, Requires Approval 6.  
 Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 3, CONTENT 2, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
@@ -16,15 +16,15 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [SECURITY-001](#security-001) | P1 | Requires Approval | OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti) | confirmed |
 | [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
 | [A11Y-001](#a11y-001) | P2 | Verified | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
-| [DEVOPS-001](#devops-001) | P2 | Requires Approval | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
-| [DEVOPS-002](#devops-002) | P2 | Requires Approval | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
+| [DEVOPS-001](#devops-001) | P2 | Fixed | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
+| [DEVOPS-002](#devops-002) | P2 | Fixed | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
 | [FRONTEND-001](#frontend-001) | P2 | Verified | Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka) | confirmed |
 | [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
 | [PERFORMANCE-005](#performance-005) | P2 | Verified | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
 | [PERFORMANCE-006](#performance-006) | P2 | Open | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
 | [SECURITY-003](#security-003) | P2 | Fixed | read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu) | confirmed |
-| [SECURITY-004](#security-004) | P2 | Requires Approval | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
+| [SECURITY-004](#security-004) | P2 | Fixed | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
 | [SECURITY-005](#security-005) | P2 | In Progress | Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy) | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
@@ -122,7 +122,7 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 
 ## DEVOPS-001
 
-**Chýba automatická kontrola pred nasadením (CI) a lint** · DEVOPS · P2 · Requires Approval · istota: confirmed
+**Chýba automatická kontrola pred nasadením (CI) a lint** · DEVOPS · P2 · Fixed · istota: confirmed
 
 - **Oblasť / komponent:** Nasadenie (Cloudflare Workers Builds), `package.json`
 - **Aktuálne:** Repozitár nemá `.github/workflows` ani ESLint. Cloudflare pri pushi spúšťa build (tsc + vite), nie testy (458) – vetva sa nasadí aj s padajúcim testom. Definition of Done v zadaní vyžaduje lint.
@@ -131,10 +131,11 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** Zadanie §24, §33; https://docs.github.com/actions
+- **Poznámky:** N-2 schválené 28. 11.: npm run build = typy + testy + zostavenie (Cloudflare nenasadí verziu s padajúcim testom), .github/workflows/kontrola.yml (check + ESLint ako hlásenie), ESLint 9 – 70 chýb prístupnosti a 13 varovaní na postupné opravy. Commit čaká na odoslanie (GitHub 403).
 
 ## DEVOPS-002
 
-**Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie)** · DEVOPS · P2 · Requires Approval · istota: confirmed
+**Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie)** · DEVOPS · P2 · Fixed · istota: confirmed
 
 - **Oblasť / komponent:** Celá appka
 - **Aktuálne:** Chyby JS u používateľov (biela obrazovka, výnimka) sa nikam nehlásia – v kóde nie je window.onerror / unhandledrejection ani služba typu Sentry.
@@ -144,6 +145,7 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S–M
 - **Zdroj:** Zadanie §24
+- **Poznámky:** N-3 schválené 28. 11.: tabuľka client_errors + log_client_error (migrácia 20261128125441, testovacia DB), src/lib/errorReport.ts, hlásenie z ErrorBoundary a window error/unhandledrejection. Overené: lokálny build zapísal pád obrazovky aj chybu mimo Reactu; prístup len pre majiteľa. Čistenie starých záznamov (delete po 30 dňoch) čaká na súhlas majiteľa.
 
 ## DEVOPS-004
 
@@ -223,13 +225,14 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 
 ## SECURITY-004
 
-**Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia** · SECURITY · P2 · Requires Approval · istota: hypothesis
+**Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia** · SECURITY · P2 · Fixed · istota: hypothesis
 
 - **Oblasť / komponent:** `ai_allow`, `create_household`, Storage politika bločkov
 - **Aktuálne:** N účtov × N domácností = N-násobný rozpočet AI a neobmedzené úložisko; globálny strop chýba.
 - **Dôkaz:** SECURITY_AUDIT.md – SEC-04
 - **Oprava:** Pre jednu domácnosť: vypnúť registráciu (pozvánky fungujú). Pre komerčnú appku: globálny denný/mesačný strop v `ai_allow`, limit domácností na účet, nahrávanie len do registrovaných ciest. Závisí od otázky O-1.
 - **Riziko opravy:** stredné
+- **Poznámky:** N-1 schválené 28. 11.: migrácia 20261128125237 v testovacej DB – globálny denný strop AI 10 $ (ai_allow → AI_GLOBAL_LIMIT, bločky → RECEIPT_LIMIT), najviac 3 vlastné domácnosti (HOUSEHOLD_LIMIT). Test v testovacej DB 5/5. Hodnoty potvrdí majiteľ; edge funkcie s novým guard.ts treba ešte nasadiť (dovtedy pri strope „AI sa teraz nedá overiť“). Úložisko bez kvóty ostáva (nahrávanie len do vlastného priečinka, 10 MB/súbor).
 
 ## SECURITY-005
 
