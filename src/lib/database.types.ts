@@ -545,6 +545,7 @@ export type Database = {
       revoke_invitation: { Args: { p_invitation_id: string }; Returns: undefined };
       start_shopping: { Args: { p_list_id: string }; Returns: SessionRow };
       log_voice_live: { Args: { p_household_id: string; p_seconds: number }; Returns: undefined };
+      log_client_error: { Args: { p_kind: string; p_message: string; p_stack: string; p_route: string; p_build: string; p_agent: string }; Returns: undefined };
     };
     Enums: {
       invitation_status: "PENDING" | "ACCEPTED" | "REVOKED";

@@ -5,6 +5,7 @@
  */
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { t } from "@/i18n";
+import { reportError } from "@/lib/errorReport";
 import { Banner, Button } from "./ui";
 
 type Props = { children: ReactNode };
@@ -18,8 +19,9 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    // Hlásenie chýb z prevádzky zatiaľ nie je (DEVOPS-002) – aspoň do konzoly prehliadača.
     console.error("Chyba obrazovky", error, info.componentStack);
+    // Hlásenie do client_errors (audit N-3) – majiteľ uvidí, kde a prečo obrazovka spadla.
+    reportError("render", error);
   }
 
   render() {

@@ -6,6 +6,7 @@ import { AuthProvider } from "./features/auth/AuthProvider";
 import { ToastProvider } from "./components/toast";
 import { TestEnvBadge } from "./components/ui";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { installErrorReporting } from "./lib/errorReport";
 import { I18nProvider, getLocale } from "./i18n";
 import { loadLocale, setActiveLocale } from "./i18n/core";
 import { ThemeProvider } from "./theme/ThemeProvider";
@@ -68,6 +69,8 @@ window.addEventListener("vite:preloadError", (e) => {
   e.preventDefault();
   location.reload();
 });
+// Chyby z prevádzky do client_errors (audit N-3) – len v zostavenej appke, nie pri vývoji.
+if (import.meta.env.PROD) installErrorReporting();
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => void navigator.serviceWorker.register("/sw.js").catch(() => undefined));
 }
