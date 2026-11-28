@@ -123,6 +123,8 @@
 /* Mesiac: kým súčet nie je načítaný, miesto pre porovnanie s minulým mesiacom nad riadkom rozpočtu (inak karta narastie
    a obsah pod ňou skočí – CLS 0,48, audit PERFORMANCE-005). Riadok rozpočtu ostáva dole, aby sa neposunul. */
 .bhm .an-sumr.wait { min-height: 93px; justify-content: flex-end; }
+/* Miesto pre obsah Výdavkov počas prvého načítania (nič viditeľné, len aby stránka neskočila na výšku obrazovky). */
+.bhm .an-wait { min-height: 60vh; }
 .bhm .an-cr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
 .bhm .an-cr button { color: var(--acc); font-weight: 650; font-size: inherit; min-width: 44px; text-align: left; }
 .bhm .an-cr .ico { width: 11px; height: 11px; color: var(--ter); }

@@ -62,6 +62,7 @@ export function MoneyPage() {
   const total = o?.total ?? 0;
   // Kým sa súčet nenačíta, „–“ namiesto „0 €“ (nula by tvrdila, že sa nič neminulo).
   const sumText = o ? eur0(total).replace(/\s?€/, "") : "–";
+  const ready = !!o && !tl.loading;
   const budget = o?.budgets.find((b) => b.category_id === null)?.amount ?? null;
   const stores = o?.stores ?? [];
   const openCat = (id: string) => navigate(`/analytics/category/${id}${qs}`);
@@ -247,92 +248,101 @@ export function MoneyPage() {
               set(p);
             }}
           />
-          {tl.items.length > 0 && <Timeline title={per === "week" ? t("mn.tlWeeks") : t("mn.tlMonths")} items={tl.items} budget={per === "month" ? budget : null} legendTap={per === "year" ? t("mn.tlTap") : undefined} />}
-          <MissingReceipts g={g} />
-          {pace && total > 0 && (
-            <PaceCard
-              from={period.from}
-              days={pace.days}
-              daily={pace.daily}
-              prevDaily={pace.prevDaily}
-              prevDays={pace.prevDays}
-              partial={period.current}
-              budget={budget}
-              total={total}
-              monthName={monthName(Number(period.month.slice(5)))}
-              prevName={pace.prevName}
-              onBudget={() => setBudgetOpen(true)}
-            />
-          )}
-          {weekDays && total > 0 && <DaysCard items={weekDays} />}
-          {empty || (
+          {/* Prvé načítanie: obsah pod súhrnom sa ukáže naraz, až keď prídu údaje (graf, pásik bločkov a karty by inak
+              pribúdali postupne a posúvali, čo už je na obrazovke – CLS, audit PERFORMANCE-005). Pri zmene obdobia ostávajú
+              predchádzajúce údaje (placeholderData), takže sa nič neschová. */}
+          {ready ? (
             <>
-              <div className="h2">{t("mn.whereMoney")}</div>
-              <Seg<"cat" | "store">
-                items={[
-                  ["cat", t("mn.lensCats")],
-                  ["store", t("mn.stores")],
-                ]}
-                value={lens}
-                onChange={setLens}
+            {tl.items.length > 0 && <Timeline title={per === "week" ? t("mn.tlWeeks") : t("mn.tlMonths")} items={tl.items} budget={per === "month" ? budget : null} legendTap={per === "year" ? t("mn.tlTap") : undefined} />}
+            <MissingReceipts g={g} />
+            {pace && total > 0 && (
+              <PaceCard
+                from={period.from}
+                days={pace.days}
+                daily={pace.daily}
+                prevDaily={pace.prevDaily}
+                prevDays={pace.prevDays}
+                partial={period.current}
+                budget={budget}
+                total={total}
+                monthName={monthName(Number(period.month.slice(5)))}
+                prevName={pace.prevName}
+                onBudget={() => setBudgetOpen(true)}
               />
-              {lens === "cat" ? (
-                <div key="cat" className="an-z an-fade">
-                  {cats.length > 1 && (
-                    <div className={`card cats${g ? " glass2" : ""}`}>
-                      <Donut rows={cats} sel={dsel} onSel={setDsel} onOpen={(id) => (id === "_rest" ? (setAllCats(true), setDsel(null)) : openCat(id))} />
+            )}
+            {weekDays && total > 0 && <DaysCard items={weekDays} />}
+            {empty || (
+              <>
+                <div className="h2">{t("mn.whereMoney")}</div>
+                <Seg<"cat" | "store">
+                  items={[
+                    ["cat", t("mn.lensCats")],
+                    ["store", t("mn.stores")],
+                  ]}
+                  value={lens}
+                  onChange={setLens}
+                />
+                {lens === "cat" ? (
+                  <div key="cat" className="an-z an-fade">
+                    {cats.length > 1 && (
+                      <div className={`card cats${g ? " glass2" : ""}`}>
+                        <Donut rows={cats} sel={dsel} onSel={setDsel} onOpen={(id) => (id === "_rest" ? (setAllCats(true), setDsel(null)) : openCat(id))} />
+                      </div>
+                    )}
+                    <CatRows cats={cats} onOpen={openCat} g={g} sel={dsel} all={allCats} onAll={setAllCats} />
+                  </div>
+                ) : (
+                  <div key="store" className="an-z an-fade">
+                    <div className="storeg">
+                      {stores.map((s) => (
+                        <button type="button" key={s.key} className={`card stc tapc${g ? " glass2" : ""}`} onClick={() => openStore(s.key)}>
+                          <StoreTile k={storeKeyOf(s.name)} n={s.name} s={40} />
+                          <b>{s.name}</b>
+                          <span className="v">{eur0(s.amount)}</span>
+                          <small>{tn("mn.trips", s.receipts)}</small>
+                        </button>
+                      ))}
                     </div>
-                  )}
-                  <CatRows cats={cats} onOpen={openCat} g={g} sel={dsel} all={allCats} onAll={setAllCats} />
-                </div>
-              ) : (
-                <div key="store" className="an-z an-fade">
-                  <div className="storeg">
-                    {stores.map((s) => (
-                      <button type="button" key={s.key} className={`card stc tapc${g ? " glass2" : ""}`} onClick={() => openStore(s.key)}>
-                        <StoreTile k={storeKeyOf(s.name)} n={s.name} s={40} />
-                        <b>{s.name}</b>
-                        <span className="v">{eur0(s.amount)}</span>
-                        <small>{tn("mn.trips", s.receipts)}</small>
-                      </button>
-                    ))}
                   </div>
-                </div>
-              )}
-            </>
-          )}
-          {ins.length > 0 && (
-            <>
-              <div className="h2">{t("mn.worthKnowing")}</div>
-              {ins.map((x) => (
-                <button type="button" key={x.key} className={`card insight tapc${g ? " glass2" : ""}`} onClick={() => navigate(x.to)}>
-                  <span className="tile">
-                    <E k={x.e} />
-                  </span>
-                  <div className="grow">
-                    <div className="ib-t">{x.t}</div>
-                    <div className="meta">{x.d}</div>
-                  </div>
-                  <I n="caret-right" w="bold" cls="chev" />
-                </button>
-              ))}
-            </>
-          )}
-          <div className={`lst${g ? " glass2" : ""}`}>
-            <button type="button" className="row tap" onClick={() => navigate("/receipts")}>
-              <span className="th">
-                <E k="receipt" />
-              </span>
-              <div className="tx">
-                <b>{t("mn.receipts")}</b>
-                <span className="sub">
-                  {tn("mn.receiptsN", o?.receipts ?? 0)} · {perTitle(per, off).toLowerCase()}
+                )}
+              </>
+            )}
+            {ins.length > 0 && (
+              <>
+                <div className="h2">{t("mn.worthKnowing")}</div>
+                {ins.map((x) => (
+                  <button type="button" key={x.key} className={`card insight tapc${g ? " glass2" : ""}`} onClick={() => navigate(x.to)}>
+                    <span className="tile">
+                      <E k={x.e} />
+                    </span>
+                    <div className="grow">
+                      <div className="ib-t">{x.t}</div>
+                      <div className="meta">{x.d}</div>
+                    </div>
+                    <I n="caret-right" w="bold" cls="chev" />
+                  </button>
+                ))}
+              </>
+            )}
+            <div className={`lst${g ? " glass2" : ""}`}>
+              <button type="button" className="row tap" onClick={() => navigate("/receipts")}>
+                <span className="th">
+                  <E k="receipt" />
                 </span>
-              </div>
-              <I n="caret-right" w="bold" cls="chev" />
-            </button>
-          </div>
-          <p className="src-note">{t("mn.srcNote")}</p>
+                <div className="tx">
+                  <b>{t("mn.receipts")}</b>
+                  <span className="sub">
+                    {tn("mn.receiptsN", o?.receipts ?? 0)} · {perTitle(per, off).toLowerCase()}
+                  </span>
+                </div>
+                <I n="caret-right" w="bold" cls="chev" />
+              </button>
+            </div>
+            <p className="src-note">{t("mn.srcNote")}</p>
+            </>
+          ) : (
+            <div className="an-wait" aria-busy="true" />
+          )}
         </div>
       </div>
       <BudgetSheet key={String(budget)} open={budgetOpen} onClose={() => setBudgetOpen(false)} budget={budget} spent={per === "month" ? total : 0} />
