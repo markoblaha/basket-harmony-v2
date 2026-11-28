@@ -28,14 +28,14 @@ zmien v ostrej DB, nič nenasadené do Supabase. Push vetvy postaví v Cloudflar
 - `core_test.sql` – čaká na O-2. Ostrá DB – len advisors.
 - Inventár obrazoviek a kontrola kódu frontendu: recenzent spadol na limit používania → `PROJECT_INVENTORY.md`
   a `ARCHITECTURE_REVIEW.md` ešte nevznikli.
-- Čítačka obrazovky, zväčšené písmo, 200 % zoom, predplatné/obchody s appkami (čaká na O-1).
+- Čítačka obrazovky, zväčšené písmo, 200 % zoom, predplatné a obchody s appkami (zatiaľ neexistujú – budúce).
 
 ### Otázky pre majiteľa
 
-- **O-1** Cieľ: appka pre vašu domácnosť, alebo komerčný produkt pre platiacich? (mení priority GDPR, škálovania, obchodov)
+- ~~O-1~~ **Rozhodnuté 28. 11.:** konečný produkt pre tisíce ľudí; teraz len testovacia verzia, zlúčenie neskôr.
 - **O-2** Smiem spustiť `supabase/tests/core_test.sql` v testovacej DB? (obsahuje `delete` vo vnútri bloku, ktorý sa vráti späť)
 - **O-3** Smiem v testovacej DB vytvoriť 2. testovací účet ako člena testovacej domácnosti?
-- **O-4** Ostrá DB: súhlas s okamžitou opravou SECURITY-001 (jeden `revoke`) a vypnutím registrácie nových účtov (SECURITY-002/004)?
+- **O-4** Ostrá DB: majiteľ teraz pracuje len na testovacej verzii – SECURITY-001/002 sa riešia pri zlúčení (alebo skôr na jeho pokyn).
 - **O-5** Pridať GitHub kontrolu pred nasadením + ESLint (DEVOPS-001)? Hlásenie chýb z prevádzky (DEVOPS-002)?
 
 ### Ďalší konkrétny krok (relácia 2)
