@@ -18,7 +18,7 @@ const BASE = (process.argv[2] || "https://design-v2-mobile-redesign-basket-harmo
 const OUT = process.argv[3] || path.join(__dirname, "vysledky");
 const EMAIL = process.env.E2E_EMAIL;
 const PASSWORD = process.env.E2E_PASSWORD;
-if (!EMAIL || !PASSWORD) {
+if ((!EMAIL || !PASSWORD) && require.main === module) {
   console.error("Chýba E2E_EMAIL alebo E2E_PASSWORD (testovací účet z trezoru testovacej DB).");
   process.exit(2);
 }
@@ -73,9 +73,9 @@ function screens(id) {
     ["recepty-plan", "/recipes?t=plan"],
     ["recepty-kategoria", "/recipes/c/cat/all"],
     ["ochutnavac", "/recipes/taste"],
-    ["varenie", `/recipes/r/${process.env.RECEPT || "svieckova"}/cook`],
+    ["varenie", `/recipes/r/${process.env.RECEPT || "svieckova_na_smotane_s_brusnicami_a_domacou"}/cook`],
     ["recepty-hladat", "/recipes/search"],
-    ["recept", `/recipes/r/${process.env.RECEPT || "svieckova"}`],
+    ["recept", `/recipes/r/${process.env.RECEPT || "svieckova_na_smotane_s_brusnicami_a_domacou"}`],
     ["doklady", "/receipts"],
     id.receipt && ["doklad", `/receipts/${id.receipt}`],
     id.receipt && ["parovanie", `/receipts/${id.receipt}/match`],
@@ -143,7 +143,10 @@ const CHECK = () => {
   return out;
 };
 
-(async () => {
+// Obrazovky, kontrolu rozloženia a načítanie id používa aj testy/audit-ui.cjs.
+module.exports = { screens, CHECK, ids, LOOKS };
+
+if (require.main === module) (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const id = await ids();
   // ONLY=nakupy,parovanie – len vybrané obrazovky (rýchla kontrola jednej zmeny)

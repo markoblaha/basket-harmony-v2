@@ -11,7 +11,7 @@ const path = require("path");
 const fs = require("fs");
 
 const BASE = (process.argv[2] || "https://design-v2-mobile-redesign-basket-harmony-v2.markoblaha.workers.dev").replace(/\/$/, "");
-const OUT = process.argv[3] || path.join(__dirname, "vysledky-nakup");
+const OUT = process.argv[3] || path.join(__dirname, "vysledky", "nakup");
 const { E2E_EMAIL: EMAIL, E2E_PASSWORD: PASSWORD } = process.env;
 if (!EMAIL || !PASSWORD) {
   console.error("Chýba E2E_EMAIL alebo E2E_PASSWORD (testovací účet z trezoru testovacej DB).");
