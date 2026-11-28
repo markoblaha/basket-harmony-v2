@@ -4,8 +4,8 @@
  * Naplánované recepty · Rýchlo. Každý riadok má jednu hlavnú akciu vpravo.
  * Dáta: zoznamy, nákupy a bločky z features/lists/api, recepty z features/recipes/api.
  */
-import { Fragment, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
-import { useNavigate } from "react-router";
+import { Fragment, useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { ErrorState, Spinner } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
@@ -42,10 +42,33 @@ function HSec({ title, link, onLink, children }: { title: string; link?: string;
   );
 }
 
-function HRow({ lead, title, sub, action, onClick, warn, g, label }: { lead: ReactNode; title: string; sub?: string; action?: ReactNode; onClick?: () => void; warn?: boolean; g: boolean; label?: string }) {
+function HRow({
+  lead,
+  title,
+  sub,
+  action,
+  onClick,
+  warn,
+  g,
+  label,
+  fresh,
+}: {
+  lead: ReactNode;
+  title: string;
+  sub?: string;
+  action?: ReactNode;
+  onClick?: () => void;
+  warn?: boolean;
+  g: boolean;
+  label?: string;
+  /** Práve pridané (napr. nákup a recept z Receptov): riadok sa rozsvieti so štítkom „Nové“; číslo = poradie animácie. */
+  fresh?: number;
+}) {
   return (
     <div
-      className={`card hrow${g ? " glass2" : ""}${warn ? " warn" : ""}${onClick ? " tapc" : ""}`}
+      className={`card hrow${g ? " glass2" : ""}${warn ? " warn" : ""}${onClick ? " tapc" : ""}${fresh ? " hhl" : ""}`}
+      style={fresh ? ({ "--hd": `${(fresh - 1) * 420}ms` } as React.CSSProperties) : undefined}
+      ref={fresh === 1 ? (n) => void (n && setTimeout(() => n.scrollIntoView({ block: "center", behavior: "smooth" }), 350)) : undefined}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
       aria-label={label}
@@ -54,7 +77,10 @@ function HRow({ lead, title, sub, action, onClick, warn, g, label }: { lead: Rea
     >
       {lead}
       <div className="grow">
-        <b>{title}</b>
+        <b>
+          {fresh ? <span className="hnew">{t("home.freshTag")}</span> : null}
+          {title}
+        </b>
         {sub && (
           <small>
             {sub.split(" · ").map((x, i, all) => (
@@ -99,6 +125,21 @@ export function HomePage() {
   const names = useProfiles().data;
   // panel akcií naplánovaného receptu (ťuk na riadok)
   const [planOpen, setPlanOpen] = useState<string | null>(null);
+  // Práve pridaný nákup a naplánovaný recept (z Receptov): na Domove sa rozsvietia. Stav z navigácie sa hneď zmaže,
+  // aby sa pri návrate späť nerozsvietili znova.
+  const location = useLocation();
+  const [fresh, setFresh] = useState<{ list: string | null; recipe: string | null; at: number } | null>(null);
+  useEffect(() => {
+    const f = (location.state as { fresh?: { list?: string | null; recipe?: string | null } } | null)?.fresh;
+    if (!f) return;
+    setFresh({ list: f.list ?? null, recipe: f.recipe ?? null, at: Date.now() });
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!fresh) return;
+    const tm = setTimeout(() => setFresh(null), 9000);
+    return () => clearTimeout(tm);
+  }, [fresh]);
 
   const { open, missing } = useMemo(() => {
     const all = lists.data ?? [];
@@ -116,14 +157,18 @@ export function HomePage() {
 
   const live = (sessions.data ?? []).find((s) => open.some((l) => l.id === s.list_id));
   const liveList = live ? open.find((l) => l.id === live.list_id) : undefined;
-  const next = open.find((l) => l.id !== liveList?.id && (stats.data?.get(l.id)?.open ?? 0) > 0) ?? open.find((l) => l.id !== liveList?.id);
+  // práve vytvorený nákup sa ukáže namiesto najbližšieho (inak by ho na Domove nebolo vidno)
+  const freshList = fresh?.list ? open.find((l) => l.id === fresh.list && l.id !== liveList?.id) : undefined;
+  const next = freshList ?? open.find((l) => l.id !== liveList?.id && (stats.data?.get(l.id)?.open ?? 0) > 0) ?? open.find((l) => l.id !== liveList?.id);
   const mySession = (sessions.data ?? []).find((s) => s.shopper_id === me && s.list_id === next?.id);
   const listById = new Map((lists.data ?? []).map((l) => [l.id, l]));
   // dva najbližšie neuvarené (podľa dňa v pláne alebo dňa nákupu, bez dňa na konci)
-  const planned = (plans.data ?? [])
+  const pendingPlans = (plans.data ?? [])
     .filter((p) => p.status === "PENDING")
-    .sort((a, b) => planSortKey(a, a.list_id ? listById.get(a.list_id)?.planned_for : null).localeCompare(planSortKey(b, b.list_id ? listById.get(b.list_id)?.planned_for : null)))
-    .slice(0, 2);
+    .sort((a, b) => planSortKey(a, a.list_id ? listById.get(a.list_id)?.planned_for : null).localeCompare(planSortKey(b, b.list_id ? listById.get(b.list_id)?.planned_for : null)));
+  // práve naplánovaný recept je vždy medzi dvoma ukázanými (prvý)
+  const freshPlan = fresh?.recipe ? pendingPlans.find((p) => p.recipe_key === fresh.recipe) : undefined;
+  const planned = (freshPlan ? [freshPlan, ...pendingPlans.filter((p) => p !== freshPlan)] : pendingPlans).slice(0, 2);
 
   const quick: [string, string, () => void][] = [
     ["plus", t("home.qaAdd"), () => (next ? navigate(`/lists/${next.id}`) : navigate("/lists?novy=1"))],
@@ -183,7 +228,7 @@ export function HomePage() {
               />
             )}
             {next ? (
-              <NextRow list={next} g={g} open={stats.data?.get(next.id)?.open ?? 0} going={!!mySession} />
+              <NextRow list={next} g={g} open={stats.data?.get(next.id)?.open ?? 0} going={!!mySession} fresh={freshList === next ? 1 : undefined} key={freshList === next && fresh ? `${next.id}-${fresh.at}` : next.id} />
             ) : (
               !liveList && (
                 <HRow
@@ -209,13 +254,16 @@ export function HomePage() {
                 const r = recipes.find(p.recipe_key);
                 const art = recipeArt(p.recipe_key, p.recipe_name);
                 const list = p.list_id ? listById.get(p.list_id) : undefined;
-                const sub = [planDayText(p, list?.planned_for), list ? t("rk.ingIn", { name: list.name }) : r ? recipeTime(r) : ""].filter(Boolean).join(" · ");
+                // nákup s rovnakým názvom ako recept (zoznam z receptu) netreba opakovať
+                const inList = list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: list.name })) : "";
+                const sub = [planDayText(p, list?.planned_for), inList || (r ? recipeTime(r) : "")].filter(Boolean).join(" · ");
                 return (
                   <HRow
                     key={p.id}
                     g={g}
                     lead={art.pic ? <span className={`th tph pic-${art.pic}`} /> : <span className={`th bg-${art.bg}`}><E k={art.e} /></span>}
                     onClick={() => setPlanOpen(p.id)}
+                    fresh={p === freshPlan ? (freshList ? 2 : 1) : undefined}
                     label={t("rk.paAria", { name: p.recipe_name })}
                     title={p.recipe_name}
                     sub={sub}
@@ -280,7 +328,7 @@ function LiveRow({ session, list, g, mine, shopper }: { session: Session; list: 
 }
 
 /** Najbližší zoznam: deň, počet položiek, odhad ceny a tlačidlo Nakupovať / Pokračovať. */
-function NextRow({ list, g, open, going }: { list: ShoppingList; g: boolean; open: number; going: boolean }) {
+function NextRow({ list, g, open, going, fresh }: { list: ShoppingList; g: boolean; open: number; going: boolean; fresh?: number }) {
   const navigate = useNavigate();
   const toast = useToast();
   const start = useStartShopping(list.id);
@@ -303,6 +351,7 @@ function NextRow({ list, g, open, going }: { list: ShoppingList; g: boolean; ope
       g={g}
       lead={<StoreTile k={k} n={list.name} s={40} />}
       onClick={() => navigate(`/lists/${list.id}`)}
+      fresh={fresh}
       label={t("home.listAria", { name: list.name })}
       title={list.name}
       sub={sub}

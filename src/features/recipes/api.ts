@@ -400,7 +400,8 @@ export function usePlanRecipes(householdId: string) {
         qc.invalidateQueries({ queryKey: ["lists"] }),
         qc.invalidateQueries({ queryKey: ["items"] }),
         qc.invalidateQueries({ queryKey: ["requests"] }),
-        qc.invalidateQueries({ queryKey: ["list-stats"] }),
+        // aj keď Domov ešte nie je otvorený – po návrate z receptu ukáže nový nákup hneď so správnym počtom
+        qc.invalidateQueries({ queryKey: ["list-stats"], refetchType: "all" }),
       ]),
   });
 }

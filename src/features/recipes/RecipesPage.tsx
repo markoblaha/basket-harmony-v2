@@ -116,7 +116,7 @@ export function RecipesPage() {
       {
         onSuccess: () => {
           toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: target.name }), "success");
-          navigate("/lists", { state: { highlight: target.id } });
+          navigate("/", { state: { fresh: { list: target.id, recipe: planned[0]?.r?.id ?? null } } });
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
       },

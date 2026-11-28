@@ -34,6 +34,7 @@ export const enCommon: Record<keyof typeof skCommon, string> = {
   "home.listAria": "List {name}",
   "home.noList": "No open list",
   "home.noListSub": "Start a new shopping trip",
+  "home.freshTag": "New",
   "home.new": "New",
   "home.planned": "Planned recipes",
   "home.weekPlan": "Week plan",

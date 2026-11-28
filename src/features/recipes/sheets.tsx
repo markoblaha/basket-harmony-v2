@@ -232,7 +232,8 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
       {
         onSuccess: (res) => {
           onClose();
-          navigate("/lists", { state: { highlight: res.list_id } });
+          // späť na Domov: nákup aj naplánovaný recept sa tam rozsvietia
+          navigate("/", { state: { fresh: { list: res.list_id, recipe: r.id } } });
           toast.show(
             L ? t("rk.addedTo", { items: tn("rk.ingredients", cand.length), name: L.name }) : t("rk.newListMade", { name: title, items: tn("rk.ingredients", cand.length) }),
             "success",

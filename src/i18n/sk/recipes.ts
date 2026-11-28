@@ -487,6 +487,7 @@ export const skRecipes = {
   "rk.allHome": "všetko máš",
   "rk.overdue": "Z minulých dní",
   "rk.setDay": "Určiť deň",
+  "rk.ingInSame": "suroviny v nákupe",
   "rk.ingIn": "suroviny v nákupe: {name}",
   "rk.wasOn": "bolo na {day}",
   "rk.dayTaken": "Na tento deň je naplánované: {name}. Nahradí sa.",

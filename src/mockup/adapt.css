@@ -510,3 +510,12 @@ body.kb-typing .bhm-tabs {
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
 }
+
+/* Domov: práve pridaný nákup a naplánovaný recept (z Receptov) – vstup a pulz ako nový zoznam v Nákupoch (.lcard.lhl),
+   recept s oneskorením (--hd), štítok „Nové“ pred názvom. */
+.bhm .hrow.hhl { position: relative; animation: mk-lhlin var(--dur-5) var(--ease-out) calc(.45s + var(--hd, 0ms)) both, mk-lhlpulse 1.4s ease-in-out calc(1.15s + var(--hd, 0ms)) 2; }
+.bhm .hrow .hnew { display: inline-block; vertical-align: 2px; margin-right: 7px; padding: 2px 8px; border-radius: 99px; background: var(--acc); color: var(--onacc, #fff); font-family: var(--font); font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; animation: mk-rchin var(--dur-5) var(--ease-spring) calc(.75s + var(--hd, 0ms)) both; }
+@media (prefers-reduced-motion: reduce) {
+  .bhm .hrow.hhl { animation: none; box-shadow: 0 0 0 3px var(--acc), var(--sh, none); }
+  .bhm .hrow .hnew { animation: none; }
+}

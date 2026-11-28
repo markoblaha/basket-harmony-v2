@@ -33,6 +33,7 @@ export const skCommon = {
   "home.listAria": "Zoznam {name}",
   "home.noList": "Žiadny otvorený zoznam",
   "home.noListSub": "Začni nový nákup",
+  "home.freshTag": "Nové",
   "home.new": "Nový",
   "home.planned": "Naplánované recepty",
   "home.weekPlan": "Plán týždňa",

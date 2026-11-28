@@ -477,6 +477,7 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "rk.allHome": "you have everything",
   "rk.overdue": "From past days",
   "rk.setDay": "Set day",
+  "rk.ingInSame": "ingredients on the list",
   "rk.ingIn": "ingredients in shopping: {name}",
   "rk.wasOn": "was for {day}",
   "rk.dayTaken": "Already planned for this day: {name}. It will be replaced.",

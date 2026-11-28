@@ -344,6 +344,14 @@ nepreskočí; `napovedy.cjs` a celá ukážka `sprievodca.cjs FLOW=all` (37 krok
 
 ## Otvorené (návrhy čakajú na rozhodnutie majiteľa)
 
+- **Po pridaní receptu do nákupu → Domov s rozsvietením (28. 11., pokyn majiteľa):** panel Pridať suroviny
+  (`AddRecipeSheet`) aj „Pridať chýbajúce“ v Pláne týždňa idú po úspechu na Domov (`navigate("/", { state: { fresh:
+  { list, recipe } } })`). Domov ukáže práve vytvorený/doplnený nákup namiesto najbližšieho a naplánovaný recept ako
+  prvý; oba riadky dostanú štítok „Nové“ a vstup + pulz (`.hrow.hhl` v `adapt.css`, rovnaké animácie ako nový zoznam
+  v Nákupoch), recept o 0,42 s neskôr, po 9 s zhasnú, pri návrate späť sa neopakujú (stav navigácie sa zmaže).
+  `usePlanRecipes` načíta počty zoznamov aj keď Domov nie je otvorený (inak nový nákup chvíľu ukazoval „0 položiek“).
+  Riadok receptu: „suroviny v nákupe“ bez opakovania názvu, keď sa nákup volá ako recept. Overené na testovacej DB.
+
 - **Naplánované recepty – akcie (28. 11., pokyn majiteľa „neviem vymazať recept, ku ktorému mám nákup“):** ťuk na
   naplánovaný recept (Domov, Recepty → Kniha → nová sekcia **Naplánované** hore, Plán týždňa – dni aj „Bez dňa“ /
   „Z minulých dní“) otvorí panel `features/recipes/PlanActions.tsx`: fotka, názov, deň (minulý oranžovo) a nákup,
