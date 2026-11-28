@@ -12,3 +12,10 @@
 | DEVOPS-005, SECURITY-003 | Obnovené 3 migrácie z testovacej DB; read-statement s poistkou AI; `cached` v gemini.ts; text `error.AI_MONTH_LIMIT`; import výpisu ukáže presnú chybu limitu | `supabase/migrations/20261115*`, `supabase/functions/read-statement`, `supabase/functions/_shared/{guard,gemini}.ts`, `src/i18n/*/errors.ts`, `src/features/receipts/api.ts` | MD5 migrácií = testovacia DB ✅, esbuild syntax ✅, i18n test ✅ |
 | DEVOPS-003 | Preklikanie: platné id receptu; fotky toku nákupu mimo gitu; zdieľané funkcie | `testy/preklikanie.cjs`, `testy/nakup.cjs` | E2E nákup ✅ |
 | – | Nový nástroj: audit rozhrania v 11 veľkostiach + axe + rýchlosť | `testy/audit-ui.cjs` | 396 kontrol prebehlo ✅ |
+| DEVOPS-005 | Zlúčená vetva `claude/focused-dijkstra-j60n2h` (13.–15. 11.), obnovené kópie migrácií nahradené originálmi vetvy | 49 súborov (hlas, AI, Viac, migrácie 20261114000043 / 20261115000044 / 45) | hlas 13/13, nákup 8/8, pridávanie 13/13, preklikanie 0 nálezov ✅ |
+| A11Y-001 | Karty Domova a Nákupov: tlačidlo `.hit` cez celú plochu, žiadne tlačidlo v tlačidle | `src/features/home/HomePage.tsx`, `src/features/lists/ShoppingHub.tsx`, `src/mockup/adapt.css` | ťuk/Enter/dlhé podržanie + axe na náhľade ✅ |
+| A11Y-002 | Tmavé Sklo: kontrast odznaku a počtov | `prototyp/css/polish.css` → `src/mockup/mockup.css` | axe na náhľade ✅ |
+| A11Y-003 | Galéria fotiek: fokus klávesnicou | `src/features/recipes/Photos.tsx`, `src/mockup/adapt.css` | axe na náhľade ✅ |
+| UI-001 | Domov 320 px: nadpis sekcie sa zalomí, odkaz ostane v riadku | `prototyp/css/polish.css` → `src/mockup/mockup.css` | 320×568 na náhľade ✅ |
+| PERFORMANCE-005 | Mesačný súhrn Výdavkov rezervuje miesto počas načítania | `src/features/analytics/MoneyPage.tsx`, `src/styles/analytics-v2.css` | CLS 0,63–0,69 → 0,12–0,20 (čiastočne) |
+| DEVOPS-007 | Preklikanie porovnáva len viditeľnú časť textu | `testy/preklikanie.cjs` | 4 × 36 obrazoviek 0 falošných nálezov ✅ |

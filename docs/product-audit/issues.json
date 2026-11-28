@@ -73,7 +73,7 @@
    "id": "A11Y-001",
    "category": "A11Y",
    "severity": "P2",
-   "status": "Confirmed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty",
    "area": "Nákupy (`ShoppingHub` .lcard), Domov (karta zoznamu, upozornenie .warn)",
@@ -89,7 +89,8 @@
    "fix": "Karta ako bežný kontajner; názov zoznamu ako skutočné tlačidlo/odkaz roztiahnuté cez kartu (::after), tlačidlo Nakupovať nad ním; aria-label odstrániť. Vzhľad sa nemení. Treba zachovať dlhé podržanie.",
    "risk": "stredné (dotyk a dlhé podržanie na karte)",
    "complexity": "M",
-   "source": "WCAG 2.2 SC 4.1.2 Name, Role, Value; ARIA APG – no interactive content inside role=button; https://dequeuniversity.com/rules/axe/4.10/nested-interactive"
+   "source": "WCAG 2.2 SC 4.1.2 Name, Role, Value; ARIA APG – no interactive content inside role=button; https://dequeuniversity.com/rules/axe/4.10/nested-interactive",
+   "notes": "Karta má tlačidlo `.hit` cez celú plochu pod obsahom (HomePage HRow, ShoppingHub). Overené (náhľadová adresa vetvy 28. 11.): ťuk otvorí zoznam raz (+1 v histórii), Enter otvorí, rámček fokusu, dlhé podržanie otvorí ponuku, axe na Domove/Nákupoch/Uvítaní 0 nálezov."
   },
   {
    "id": "PERFORMANCE-001",
@@ -125,7 +126,8 @@
    "evidence": "Zoznam volaní pri otvorení Domova (22 volaní).",
    "fix": "Zistiť, ktorý kľúč dotazu/obnova to spôsobuje (pravdepodobne obnovenie cache z telefónu + refetch) – overiť pred opravou.",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Príčina neistá: jeden dotaz useHouseholds, AuthProvider ani realtime pri štarte neinvaliduje. Hypotéza: obnovenie cache z telefónu + refetch po mount. Malý dopad (1 malá požiadavka)."
   },
   {
    "id": "PERFORMANCE-003",
@@ -212,7 +214,7 @@
    "id": "UI-001",
    "category": "UI",
    "severity": "P3",
-   "status": "Open",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Šírka 320 px: orezané texty na Domove a v poli zoznamu",
    "area": "Domov (karta Nákupy, Treba vybaviť), zoznam (pole Napíš alebo nadiktuj)",
@@ -222,7 +224,8 @@
    "fix": "Kratší placeholder na úzkych displejoch / menšie tlačidlo Nakupovať (len ikona pod 340 px). Overiť s majiteľom, či je 320 px cieľová veľkosť (najmenší podporovaný iPhone má 375 px).",
    "risk": "nízke",
    "complexity": "S",
-   "source": "WCAG 2.2 SC 1.4.10 Reflow (320 CSS px)"
+   "source": "WCAG 2.2 SC 1.4.10 Reflow (320 CSS px)",
+   "notes": "Prekryv nadpisu a odkazu opravený v prototype (polish.css, `.hsec-h`), overené: 320×568 Domov 0 nálezov (náhľadová adresa vetvy 28. 11.). Orezanie s „…“ pri 320 px (placeholder, „7 polož…“) ostáva – zámerné skracovanie, nie chyba."
   },
   {
    "id": "CONTENT-001",
@@ -290,7 +293,7 @@
    "id": "DEVOPS-005",
    "category": "DEVOPS",
    "severity": "P1",
-   "status": "In Progress",
+   "status": "Fixed",
    "confidence": "confirmed",
    "title": "Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement)",
    "area": "Testovacia DB (3 migrácie z 15. 11.), edge funkcia read-statement v4, `_shared/guard.ts`, `_shared/gemini.ts`",
@@ -298,16 +301,13 @@
    "fix": "Obnoviť presný SQL z histórie migrácií testovacej DB a nasadený kód funkcií do repozitára (nič sa nenasadzuje) + texty chyby. Robí to implementačný agent, kontroluje hlavný.",
    "risk": "nízke",
    "evidence": "SECURITY_AUDIT.md – DEV-01",
-   "notes": "28. 11.: 3 migrácie obnovené z histórie testovacej DB, zhoda bajt po bajte (MD5 = schema_migrations.statements); neskoršie migrácie ai_allow/queue_receipt neprepisujú – poradie súborov sedí. read-statement v4 + _shared/guard.ts (nadmnožina repozitára) + `cached` v _shared/gemini.ts prenesené; text error.AI_MONTH_LIMIT (sk/en) a mapovanie v importe výpisu. ZOSTÁVA: porovnať nasadené parse-voice v13 a voice-live-token v9 (15. 11.) s repozitárom; tabuľka _upload_steps (SECURITY-007).",
+   "notes": "28. 11.: nájdená nezlúčená vetva `claude/focused-dijkstra-j60n2h` (13.–15. 11.) – zdroj kódu nasadeného v testovacej DB; na pokyn majiteľa zlúčená do auditnej vetvy (5 konfliktov, mockup.css vygenerovaný znova). Migrácie: ponechané originály vetvy 20261114000043/20261115000044/45 (SQL = história testovacej DB), obnovené kópie odstránené. voice-live-token = nasadená v9 (overené kľúčové riadky), read-statement/guard/gemini = nasadené. parse-voice v13 bajtovo neporovnaný. Overené na náhľadovej adrese: test hlasu 13/13 (podvrhnutá AI), nákup 8/8, pridávanie 13/13, preklikanie 4 vzhľady × 36 obrazoviek 0 nálezov; npm run check 471 testov. Otvorené: tabuľka _upload_steps (SECURITY-007).",
    "files": [
-    "supabase/migrations/20261115101327_ai_household_budget.sql",
-    "supabase/migrations/20261115122459_ai_daily_refill.sql",
-    "supabase/migrations/20261115173440_ai_cost_guards.sql",
-    "supabase/functions/read-statement/index.ts",
-    "supabase/functions/_shared/guard.ts",
-    "supabase/functions/_shared/gemini.ts",
-    "src/i18n/sk/errors.ts",
-    "src/features/receipts/api.ts"
+    "supabase/migrations/20261114000043_ai_household_budget.sql",
+    "supabase/migrations/20261115000044_ai_daily_refill.sql",
+    "supabase/migrations/20261115000045_ai_cost_guards.sql",
+    "supabase/functions/*",
+    "src/features/voice/*"
    ]
   },
   {
@@ -322,7 +322,7 @@
    "fix": "Súčasť obnovy DEVOPS-005.",
    "risk": "nízke",
    "evidence": "SECURITY_AUDIT.md – SEC-03",
-   "notes": "Repozitár = nasadená verzia v4 (guardAi). Overené: esbuild syntax OK; v testovacej DB už beží. Do ostrej až pri zlúčení."
+   "notes": "Repozitár = nasadená verzia v4 (guardAi); zhodné s vetvou focused-dijkstra. Do ostrej až pri zlúčení."
   },
   {
    "id": "SECURITY-004",
@@ -533,7 +533,7 @@
    "id": "A11Y-002",
    "category": "A11Y",
    "severity": "P3",
-   "status": "Open",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku",
    "area": "Bločky (`.h2 .cnt`), Výdavky (`.mrc-i b` – odznak chýbajúcich bločkov) vo vzhľade Sklo tmavé",
@@ -546,13 +546,14 @@
    "fix": "V prototype (jediný vzor) tmavší podklad odznaku v `.g.t-d` (napr. #d13b40 ≈ 4,6 : 1) a svetlejší `--ter` pre `.h2 .cnt`; potom `python3 prototyp/do-appky.py`. Mení farbu odznaku → ukázať majiteľovi.",
    "risk": "nízke",
    "complexity": "S",
-   "source": "WCAG 2.2 SC 1.4.3 Contrast (Minimum)"
+   "source": "WCAG 2.2 SC 1.4.3 Contrast (Minimum)",
+   "notes": "Tmavé Sklo: odznak #d13b40 (4,8 : 1), počty v nadpisoch a skupinách farbou --sec. Overené axe (náhľadová adresa vetvy 28. 11.): Bločky, Výdavky 0 nálezov kontrastu."
   },
   {
    "id": "A11Y-003",
    "category": "A11Y",
    "severity": "P3",
-   "status": "Open",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou",
    "area": "Ochutnávač (`.phs-s[aria-roledescription=carousel]`)",
@@ -560,7 +561,8 @@
    "fix": "tabindex=0 na galériu + šípky vľavo/vpravo (ťuk vľavo/vpravo už existuje).",
    "risk": "nízke",
    "complexity": "S",
-   "source": "WCAG 2.2 SC 2.1.1 Keyboard"
+   "source": "WCAG 2.2 SC 2.1.1 Keyboard",
+   "notes": "Galéria: role=region, názov receptu, tabIndex=0, rámček fokusu; šípky fungovali už predtým. axe Ochutnávač 0 nálezov (náhľadová adresa vetvy 28. 11.)."
   },
   {
    "id": "PERFORMANCE-004",
@@ -583,7 +585,7 @@
    "id": "PERFORMANCE-005",
    "category": "PERFORMANCE",
    "severity": "P2",
-   "status": "Open",
+   "status": "In Progress",
    "confidence": "confirmed",
    "title": "Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1)",
    "area": "`/analytics`, `/analytics?o=-1`, `/recipes/c/cat/all`",
@@ -593,7 +595,7 @@
    "risk": "nízke",
    "complexity": "S–M",
    "source": "https://web.dev/articles/cls",
-   "notes": "Príčina zatiaľ hypotéza (karty a graf sa doplnia až s údajmi)."
+   "notes": "Mesačný súhrn rezervuje miesto pre porovnanie (MoneyPage `.an-sumr.wait`). Rovnaké meranie (cls.cjs, 2 behy): pred 0,63–0,69 → lokálne 0,087, na náhľadovej adrese 0,12–0,20. Zvyšok: bloky nižšie (karta kategórií, prepínač) sa posunú, keď sa načíta graf mesiacov – treba rezervovať aj ich výšku. Minulý mesiac 0,02 → 0,00, týždeň 0,00 → 0,00–0,03. Kategória receptov 0,26 nepreverená."
   },
   {
    "id": "A11Y-004",
@@ -614,14 +616,15 @@
    "id": "DEVOPS-007",
    "category": "DEVOPS",
    "severity": "P4",
-   "status": "Open",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou",
    "area": "testy/preklikanie.cjs (CHECK) – varenie vo vzhľade Sklo",
    "actual": "Odsek dlhého kroku presahuje do orezanej (posúvanej) časti pod tlačidlami; detektor porovnáva celé obdĺžniky a hlási prekrytie s „Späť“ a „Ďalší krok“, hoci na obrazovke sa nič neprekrýva (overené fotkou).",
    "fix": "Pri prekrytí orezať obdĺžnik prvku hranicami najbližšieho posuvného predka (overflow auto/hidden).",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Detektor porovnáva len viditeľnú časť (orezanú posuvným predkom). Preklikanie zlúčenej verzie: 4 vzhľady × 36 obrazoviek, 0 nálezov."
   }
  ]
 }

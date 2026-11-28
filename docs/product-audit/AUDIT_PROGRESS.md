@@ -1,6 +1,31 @@
 # Priebeh auditu a checkpoint
 
-## Checkpoint – 28. 11. 2026, relácia 1 (koniec)
+## Checkpoint – 28. 11. 2026, relácia 1 – pokračovanie (posledný stav)
+
+**Rozhodnutie majiteľa:** cieľ je produkt pre tisíce ľudí; teraz sa pracuje len na testovacej verzii, zlúčenie do `main`
+až keď bude spokojný. Vetva `claude/elegant-faraday-o3dy12`, náhľad: https://claude-elegant-faraday-o3dy12-basket-harmony-v2.markoblaha.workers.dev
+(testovacia DB). Testovacia appka `design-v2-mobile-redesign…` zatiaľ zmeny nemá – prenesú sa, keď ich majiteľ schváli.
+
+### Hotovo v pokračovaní
+- **Nezlúčená vetva `claude/focused-dijkstra-j60n2h` (13.–15. 11.)** – zdroj kódu, ktorý bežal v testovacej DB, ale nie v appke
+  (hlas: len nákup, slovník domácnosti, lacnejší model, „Kam uložiť“; rozpočet AI; zmena hesla; opravy z kontroly backendu).
+  Na pokyn majiteľa zlúčená do auditnej vetvy, konflikty vyriešené, zdvojené migrácie odstránené (DEVOPS-005 → Fixed).
+- Overené na náhľadovej adrese: hlas 13/13 (podvrhnutá AI, bez nákladov), nákup 8/8, pridávanie 13/13, preklikanie
+  4 vzhľady × 36 obrazoviek 0 nálezov, `npm run check` 471 testov.
+- **Opravy overené na náhľadovej adrese:** A11Y-001 karty (tlačidlo v tlačidle), A11Y-002 kontrast tmavého Skla,
+  A11Y-003 galéria fotiek a klávesnica, UI-001 prekryv pri 320 px, DEVOPS-007 detektor prekrytí.
+- **Čiastočne:** PERFORMANCE-005 Výdavky CLS 0,63–0,69 → 0,12–0,20 (cieľ 0,1; zvyšok = bloky pod grafom mesiacov).
+- Register: 39 zistení (P1 4, P2 10, P3 21, P4 4); Verified 9, Fixed 3, In Progress 2, Requires Approval 9, Open/Confirmed 16.
+
+### Ďalší konkrétny krok (relácia 2)
+1. PERFORMANCE-005 dokončiť (rezervovať výšku grafu mesiacov a karty kategórií; kategória receptov CLS 0,26 – obrázky bez rozmerov?).
+2. Inventár (`PROJECT_INVENTORY.md`) a kontrola kódu frontendu (chyby bez hlášky, texty mimo `t()`, mŕtvy kód, cleanup efektov).
+3. PERFORMANCE-004: čo je v hlavnom balíku 780 kB (zdrojové mapy) a návrh rozdelenia.
+4. Funkčný audit ďalších tokov: bloček, recepty → nákup, pozvánka, plán týždňa, zmena hesla (nová z vetvy 15. 11.).
+5. Návrhy na schválenie (`PROPOSED_CHANGES.md`): CI + ESLint, hlásenie chýb, úplná CSP, globálny strop AI a limit domácností
+   (SECURITY-004 – pre tisíce používateľov dôležité), kontrolný zoznam pre iPhone.
+
+## Checkpoint – 28. 11. 2026, relácia 1 (prvá časť)
 
 **Vetva:** `claude/elegant-faraday-o3dy12` (vychádza z `design/v2-mobile-redesign` @ `caf9a3a`). Bez Pull Requestu, bez
 zmien v ostrej DB, nič nenasadené do Supabase. Push vetvy postaví v Cloudflare vlastnú náhľadovú adresu

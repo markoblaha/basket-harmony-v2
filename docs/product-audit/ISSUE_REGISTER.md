@@ -6,27 +6,27 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 |---|---|---|---|---|---|---|
 | Počet | 0 | 4 | 10 | 21 | 4 | 39 |
 
-Stavy: Open 18, Confirmed 4, In Progress 2, Fixed 2, Verified 4, Requires Approval 9.  
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 3, Verified 9, Requires Approval 9.  
 Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 3, CONTENT 2, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
-| [DEVOPS-005](#devops-005) | P1 | In Progress | Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement) | confirmed |
+| [DEVOPS-005](#devops-005) | P1 | Fixed | Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement) | confirmed |
 | [PRIVACY-001](#privacy-001) | P1 | Requires Approval | Zásady súkromia nemajú prevádzkovateľa ani kontakt; nepotvrdený platený plán Gemini API | confirmed |
 | [SECURITY-001](#security-001) | P1 | Requires Approval | OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti) | confirmed |
 | [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
-| [A11Y-001](#a11y-001) | P2 | Confirmed | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
+| [A11Y-001](#a11y-001) | P2 | Verified | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
 | [DEVOPS-001](#devops-001) | P2 | Requires Approval | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
 | [DEVOPS-002](#devops-002) | P2 | Requires Approval | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
 | [PERFORMANCE-004](#performance-004) | P2 | Open | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
-| [PERFORMANCE-005](#performance-005) | P2 | Open | Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1) | confirmed |
+| [PERFORMANCE-005](#performance-005) | P2 | In Progress | Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1) | confirmed |
 | [SECURITY-003](#security-003) | P2 | Fixed | read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu) | confirmed |
 | [SECURITY-004](#security-004) | P2 | Requires Approval | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
 | [SECURITY-005](#security-005) | P2 | In Progress | Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy) | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
-| [A11Y-002](#a11y-002) | P3 | Open | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
-| [A11Y-003](#a11y-003) | P3 | Open | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
+| [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
+| [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
 | [A11Y-004](#a11y-004) | P3 | Open | Varenie vo vzhľade Sklo: oranžové množstvá surovín na fotke sú ťažko čitateľné | hypothesis |
 | [CONTENT-001](#content-001) | P3 | Requires Approval | Rovnaký zdroj receptov pod rôznymi názvami (Apetit / apetitonline.cz …) | confirmed |
 | [DATABASE-001](#database-001) | P3 | Open | Chýbajú kontroly (CHECK) na sumy a množstvá bločkov a nákladov AI | confirmed |
@@ -43,26 +43,26 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 | [SECURITY-008](#security-008) | P3 | Open | Edge funkcie vracajú klientovi vnútorný text chyby (`detail`) | confirmed |
 | [SECURITY-009](#security-009) | P3 | Open | Import receptu z odkazu: ochrana pred SSRF len podľa mena servera, presmerovania sa sledujú pred kontrolou | hypothesis |
 | [SECURITY-010](#security-010) | P3 | Requires Approval | Vypnutá ochrana pred uniknutými heslami (test aj ostrá) | confirmed |
-| [UI-001](#ui-001) | P3 | Open | Šírka 320 px: orezané texty na Domove a v poli zoznamu | confirmed |
+| [UI-001](#ui-001) | P3 | Verified | Šírka 320 px: orezané texty na Domove a v poli zoznamu | confirmed |
 | [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
 | [DATABASE-003](#database-003) | P4 | Open | Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra | confirmed |
-| [DEVOPS-007](#devops-007) | P4 | Open | Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou | confirmed |
+| [DEVOPS-007](#devops-007) | P4 | Verified | Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou | confirmed |
 | [SECURITY-011](#security-011) | P4 | Open | Drobnosti edge funkcií a RPC: idempotencia `add_item` pred kontrolou prístupu, CORS *, service-role kľúč ako apikey, prevzatie push endpointu, pozvať môže každý člen | hypothesis |
 
 
 ## DEVOPS-005
 
-**Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement)** · DEVOPS · P1 · In Progress · istota: confirmed
+**Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement)** · DEVOPS · P1 · Fixed · istota: confirmed
 
 - **Oblasť / komponent:** Testovacia DB (3 migrácie z 15. 11.), edge funkcia read-statement v4, `_shared/guard.ts`, `_shared/gemini.ts`
 - **Aktuálne:** Zlúčenie „nasadiť všetko z repozitára“ by do ostrej poslalo read-statement bez limitu a bez mesačného rozpočtu AI; ďalšie nasadenie do testovacej by poistku potichu vrátilo späť. Appka nemá text pre AI_MONTH_LIMIT.
-- **Súbory:** `supabase/migrations/20261115101327_ai_household_budget.sql`, `supabase/migrations/20261115122459_ai_daily_refill.sql`, `supabase/migrations/20261115173440_ai_cost_guards.sql`, `supabase/functions/read-statement/index.ts`, `supabase/functions/_shared/guard.ts`, `supabase/functions/_shared/gemini.ts`, `src/i18n/sk/errors.ts`, `src/features/receipts/api.ts`
+- **Súbory:** `supabase/migrations/20261114000043_ai_household_budget.sql`, `supabase/migrations/20261115000044_ai_daily_refill.sql`, `supabase/migrations/20261115000045_ai_cost_guards.sql`, `supabase/functions/*`, `src/features/voice/*`
 - **Dôkaz:** SECURITY_AUDIT.md – DEV-01
 - **Oprava:** Obnoviť presný SQL z histórie migrácií testovacej DB a nasadený kód funkcií do repozitára (nič sa nenasadzuje) + texty chyby. Robí to implementačný agent, kontroluje hlavný.
 - **Riziko opravy:** nízke
-- **Poznámky:** 28. 11.: 3 migrácie obnovené z histórie testovacej DB, zhoda bajt po bajte (MD5 = schema_migrations.statements); neskoršie migrácie ai_allow/queue_receipt neprepisujú – poradie súborov sedí. read-statement v4 + _shared/guard.ts (nadmnožina repozitára) + `cached` v _shared/gemini.ts prenesené; text error.AI_MONTH_LIMIT (sk/en) a mapovanie v importe výpisu. ZOSTÁVA: porovnať nasadené parse-voice v13 a voice-live-token v9 (15. 11.) s repozitárom; tabuľka _upload_steps (SECURITY-007).
+- **Poznámky:** 28. 11.: nájdená nezlúčená vetva `claude/focused-dijkstra-j60n2h` (13.–15. 11.) – zdroj kódu nasadeného v testovacej DB; na pokyn majiteľa zlúčená do auditnej vetvy (5 konfliktov, mockup.css vygenerovaný znova). Migrácie: ponechané originály vetvy 20261114000043/20261115000044/45 (SQL = história testovacej DB), obnovené kópie odstránené. voice-live-token = nasadená v9 (overené kľúčové riadky), read-statement/guard/gemini = nasadené. parse-voice v13 bajtovo neporovnaný. Overené na náhľadovej adrese: test hlasu 13/13 (podvrhnutá AI), nákup 8/8, pridávanie 13/13, preklikanie 4 vzhľady × 36 obrazoviek 0 nálezov; npm run check 471 testov. Otvorené: tabuľka _upload_steps (SECURITY-007).
 
 ## PRIVACY-001
 
@@ -102,7 +102,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 
 ## A11Y-001
 
-**Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty** · A11Y · P2 · Confirmed · istota: confirmed
+**Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty** · A11Y · P2 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** Nákupy (`ShoppingHub` .lcard), Domov (karta zoznamu, upozornenie .warn)
 - **Očakávané:** Čítačka prečíta názov, deň, odhad a počet položiek; vnorené tlačidlo Nakupovať je samostatne dostupné.
@@ -115,6 +115,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** stredné (dotyk a dlhé podržanie na karte)
 - **Náročnosť:** M
 - **Zdroj:** WCAG 2.2 SC 4.1.2 Name, Role, Value; ARIA APG – no interactive content inside role=button; https://dequeuniversity.com/rules/axe/4.10/nested-interactive
+- **Poznámky:** Karta má tlačidlo `.hit` cez celú plochu pod obsahom (HomePage HRow, ShoppingHub). Overené (náhľadová adresa vetvy 28. 11.): ťuk otvorí zoznam raz (+1 v histórii), Enter otvorí, rámček fokusu, dlhé podržanie otvorí ponuku, axe na Domove/Nákupoch/Uvítaní 0 nálezov.
 
 ## DEVOPS-001
 
@@ -168,7 +169,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 
 ## PERFORMANCE-005
 
-**Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1)** · PERFORMANCE · P2 · Open · istota: confirmed
+**Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1)** · PERFORMANCE · P2 · In Progress · istota: confirmed
 
 - **Oblasť / komponent:** `/analytics`, `/analytics?o=-1`, `/recipes/c/cat/all`
 - **Aktuálne:** Performance API (layout-shift) v Chromiu 390×844 po prihlásení: analytika 0,518, analytika minulý mesiac 0,476, recepty-kategoria 0,263. Ostatných 33 obrazoviek ≤ 0,032. Medián LCP 36 obrazoviek 654 ms (rýchla sieť), najpomalší Domov 1 748 ms s 21 volaniami Supabase.
@@ -177,7 +178,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S–M
 - **Zdroj:** https://web.dev/articles/cls
-- **Poznámky:** Príčina zatiaľ hypotéza (karty a graf sa doplnia až s údajmi).
+- **Poznámky:** Mesačný súhrn rezervuje miesto pre porovnanie (MoneyPage `.an-sumr.wait`). Rovnaké meranie (cls.cjs, 2 behy): pred 0,63–0,69 → lokálne 0,087, na náhľadovej adrese 0,12–0,20. Zvyšok: bloky nižšie (karta kategórií, prepínač) sa posunú, keď sa načíta graf mesiacov – treba rezervovať aj ich výšku. Minulý mesiac 0,02 → 0,00, týždeň 0,00 → 0,00–0,03. Kategória receptov 0,26 nepreverená.
 
 ## SECURITY-003
 
@@ -188,7 +189,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Dôkaz:** SECURITY_AUDIT.md – SEC-03
 - **Oprava:** Súčasť obnovy DEVOPS-005.
 - **Riziko opravy:** nízke
-- **Poznámky:** Repozitár = nasadená verzia v4 (guardAi). Overené: esbuild syntax OK; v testovacej DB už beží. Do ostrej až pri zlúčení.
+- **Poznámky:** Repozitár = nasadená verzia v4 (guardAi); zhodné s vetvou focused-dijkstra. Do ostrej až pri zlúčení.
 
 ## SECURITY-004
 
@@ -232,7 +233,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 
 ## A11Y-002
 
-**Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku** · A11Y · P3 · Open · istota: confirmed
+**Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku** · A11Y · P3 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** Bločky (`.h2 .cnt`), Výdavky (`.mrc-i b` – odznak chýbajúcich bločkov) vo vzhľade Sklo tmavé
 - **Aktuálne:** axe color-contrast: `.h2 .cnt` #727273 na #050506 = 4,23 : 1; odznak biely text na #ff6b6f = 2,76 : 1 (potrebné 4,5 : 1 pri 13 px). Ostatné 3 vzhľady bez nálezu.
@@ -242,10 +243,11 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** WCAG 2.2 SC 1.4.3 Contrast (Minimum)
+- **Poznámky:** Tmavé Sklo: odznak #d13b40 (4,8 : 1), počty v nadpisoch a skupinách farbou --sec. Overené axe (náhľadová adresa vetvy 28. 11.): Bločky, Výdavky 0 nálezov kontrastu.
 
 ## A11Y-003
 
-**Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou** · A11Y · P3 · Open · istota: confirmed
+**Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou** · A11Y · P3 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** Ochutnávač (`.phs-s[aria-roledescription=carousel]`)
 - **Aktuálne:** axe scrollable-region-focusable (serious): posuvná galéria nemá fokusovateľný obsah ani tabindex.
@@ -253,6 +255,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** WCAG 2.2 SC 2.1.1 Keyboard
+- **Poznámky:** Galéria: role=region, názov receptu, tabIndex=0, rámček fokusu; šípky fungovali už predtým. axe Ochutnávač 0 nálezov (náhľadová adresa vetvy 28. 11.).
 
 ## A11Y-004
 
@@ -347,6 +350,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Oprava:** Zistiť, ktorý kľúč dotazu/obnova to spôsobuje (pravdepodobne obnovenie cache z telefónu + refetch) – overiť pred opravou.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
+- **Poznámky:** Príčina neistá: jeden dotaz useHouseholds, AuthProvider ani realtime pri štarte neinvaliduje. Hypotéza: obnovenie cache z telefónu + refetch po mount. Malý dopad (1 malá požiadavka).
 
 ## PERFORMANCE-003
 
@@ -435,7 +439,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 
 ## UI-001
 
-**Šírka 320 px: orezané texty na Domove a v poli zoznamu** · UI · P3 · Open · istota: confirmed
+**Šírka 320 px: orezané texty na Domove a v poli zoznamu** · UI · P3 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** Domov (karta Nákupy, Treba vybaviť), zoznam (pole Napíš alebo nadiktuj)
 - **Aktuálne:** „7 polož…“, „Najnovší: T…“, placeholder „Napíš alebo nadiktuj položk“ orezaný; nadpis „Naplánované recepty“ a „Plán týždňa“ sa zalomia na 2 riadky. Preklikanie 11 veľkostí: jediný nález rozloženia celej appky – na Domove pri 320 px sa prekrýva nadpis „NAPLÁNOVANÉ RECEPTY“ s tlačidlom „Plán týždňa“.
@@ -445,6 +449,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** WCAG 2.2 SC 1.4.10 Reflow (320 CSS px)
+- **Poznámky:** Prekryv nadpisu a odkazu opravený v prototype (polish.css, `.hsec-h`), overené: 320×568 Domov 0 nálezov (náhľadová adresa vetvy 28. 11.). Orezanie s „…“ pri 320 px (placeholder, „7 polož…“) ostáva – zámerné skracovanie, nie chyba.
 
 ## UX-001
 
@@ -502,13 +507,14 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 
 ## DEVOPS-007
 
-**Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou** · DEVOPS · P4 · Open · istota: confirmed
+**Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou** · DEVOPS · P4 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** testy/preklikanie.cjs (CHECK) – varenie vo vzhľade Sklo
 - **Aktuálne:** Odsek dlhého kroku presahuje do orezanej (posúvanej) časti pod tlačidlami; detektor porovnáva celé obdĺžniky a hlási prekrytie s „Späť“ a „Ďalší krok“, hoci na obrazovke sa nič neprekrýva (overené fotkou).
 - **Oprava:** Pri prekrytí orezať obdĺžnik prvku hranicami najbližšieho posuvného predka (overflow auto/hidden).
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
+- **Poznámky:** Detektor porovnáva len viditeľnú časť (orezanú posuvným predkom). Preklikanie zlúčenej verzie: 4 vzhľady × 36 obrazoviek, 0 nálezov.
 
 ## SECURITY-011
 
