@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 10 | 20 | 3 | 37 |
+| Počet | 0 | 4 | 10 | 21 | 4 | 39 |
 
-Stavy: Open 16, Confirmed 4, In Progress 2, Fixed 3, Verified 3, Requires Approval 9.  
-Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 3, CONTENT 2, DEVOPS 6.
+Stavy: Open 18, Confirmed 4, In Progress 2, Fixed 2, Verified 4, Requires Approval 9.  
+Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 3, CONTENT 2, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -27,10 +27,11 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Open | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Open | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
+| [A11Y-004](#a11y-004) | P3 | Open | Varenie vo vzhľade Sklo: oranžové množstvá surovín na fotke sú ťažko čitateľné | hypothesis |
 | [CONTENT-001](#content-001) | P3 | Requires Approval | Rovnaký zdroj receptov pod rôznymi názvami (Apetit / apetitonline.cz …) | confirmed |
 | [DATABASE-001](#database-001) | P3 | Open | Chýbajú kontroly (CHECK) na sumy a množstvá bločkov a nákladov AI | confirmed |
 | [DATABASE-002](#database-002) | P3 | Open | Cudzie kľúče bez indexu (31 test / 25 ostrá) a RLS politiky s `auth.uid()` vyhodnocovaným pre každý riadok (11 / 4) | confirmed |
-| [DEVOPS-003](#devops-003) | P3 | Fixed | Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu) | confirmed |
+| [DEVOPS-003](#devops-003) | P3 | Verified | Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu) | confirmed |
 | [DEVOPS-006](#devops-006) | P3 | Open | npm audit: zraniteľnosti len vo vývojových knižniciach (vitest/tinypool, undici cez wrangler) | confirmed |
 | [PERFORMANCE-001](#performance-001) | P3 | Confirmed | Nákupy: samostatný dotaz na položky za každý zoznam (N+1) | confirmed |
 | [PERFORMANCE-002](#performance-002) | P3 | Confirmed | Pri štarte sa domácnosti načítajú dvakrát | confirmed |
@@ -47,6 +48,7 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
 | [DATABASE-003](#database-003) | P4 | Open | Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra | confirmed |
+| [DEVOPS-007](#devops-007) | P4 | Open | Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou | confirmed |
 | [SECURITY-011](#security-011) | P4 | Open | Drobnosti edge funkcií a RPC: idempotencia `add_item` pred kontrolou prístupu, CORS *, service-role kľúč ako apikey, prevzatie push endpointu, pozvať môže každý člen | hypothesis |
 
 
@@ -209,6 +211,7 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Oprava:** Pridané `public/_headers`: nosniff, X-Frame-Options SAMEORIGIN + frame-ancestors 'self' (vlastná ukážka v iframe ostáva), Referrer-Policy, Permissions-Policy (mikrofón/fotoaparát len appka). Úplná CSP (script-src, connect-src) → návrh, najprv v režime Report-Only.
 - **Riziko opravy:** nízke (bez úplnej CSP)
 - **Zdroj:** OWASP Secure Headers Project; https://developers.cloudflare.com/workers/static-assets/headers/
+- **Poznámky:** Overené 28. 11. na náhľadovej adrese vetvy (`curl -sI`): všetkých 5 hlavičiek prítomných. Úplná CSP zostáva → návrh.
 
 ## UX-002
 
@@ -225,6 +228,7 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** Nielsen #9; OWASP ASVS V3 (session management) – relácia odmietnutá serverom sa má ukončiť aj v klientovi
+- **Poznámky:** Overené aj na nasadenej náhľadovej adrese vetvy 28. 11. (Playwright).
 
 ## A11Y-002
 
@@ -249,6 +253,18 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** WCAG 2.2 SC 2.1.1 Keyboard
+
+## A11Y-004
+
+**Varenie vo vzhľade Sklo: oranžové množstvá surovín na fotke sú ťažko čitateľné** · A11Y · P3 · Open · istota: hypothesis
+
+- **Oblasť / komponent:** Varenie (`/recipes/r/:id/cook`), vzhľad Sklo (fotka jedla v pozadí)
+- **Aktuálne:** Množstvá „(z 100 g)“, „(1 kg)“, „(60 g)“ v oranžovo-červenej farbe na hnedej fotke; biely text kroku je čitateľný vďaka tieňu, množstvá nie. axe kontrast textu na obrázku nemeria (výsledok „incomplete“), preto len vizuálne zistenie.
+- **Reprodukcia:** Preklikanie vzhľad sklo-svetla, obrazovka varenie (fotka sklo-svetla-varenie.png).
+- **Oprava:** Množstvám na fotke dať rovnaký tieň/podklad ako textu kroku alebo svetlejší odtieň akcentu. Zmena v prototype → ukázať majiteľovi.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** WCAG 2.2 SC 1.4.3
 
 ## CONTENT-001
 
@@ -285,7 +301,7 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 
 ## DEVOPS-003
 
-**Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu)** · DEVOPS · P3 · Fixed · istota: confirmed
+**Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu)** · DEVOPS · P3 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** testy/preklikanie.cjs
 - **Aktuálne:** Predvolený recept `svieckova` v knihe už nie je → obrazovky „recept“ a „varenie“ ukazovali „Recept sa nenašiel“ / prázdno a test to nehlásil.
@@ -293,7 +309,7 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Oprava:** Predvolené id `svieckova_na_smotane_s_brusnicami_a_domacou` (overené v testovacej DB).
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
-- **Poznámky:** Overí sa pri ďalšom preklikaní.
+- **Poznámky:** Overené 28. 11. na náhľadovej adrese vetvy: recept aj varenie sa vykreslia (preklikanie ONLY=recept,varenie).
 
 ## DEVOPS-006
 
@@ -445,6 +461,7 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** Nielsen #3 User control and freedom, #9 Help users recover from errors
+- **Poznámky:** Overené aj na nasadenej náhľadovej adrese vetvy 28. 11. (Playwright).
 
 ## UX-003
 
@@ -482,6 +499,16 @@ Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Dôkaz:** SECURITY_AUDIT.md – DB-03, DB-04, DB-05, SEC-16
 - **Oprava:** Unikátny index (user, household, position), `set search_path = ''`.
 - **Riziko opravy:** nízke
+
+## DEVOPS-007
+
+**Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou** · DEVOPS · P4 · Open · istota: confirmed
+
+- **Oblasť / komponent:** testy/preklikanie.cjs (CHECK) – varenie vo vzhľade Sklo
+- **Aktuálne:** Odsek dlhého kroku presahuje do orezanej (posúvanej) časti pod tlačidlami; detektor porovnáva celé obdĺžniky a hlási prekrytie s „Späť“ a „Ďalší krok“, hoci na obrazovke sa nič neprekrýva (overené fotkou).
+- **Oprava:** Pri prekrytí orezať obdĺžnik prvku hranicami najbližšieho posuvného predka (overflow auto/hidden).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
 
 ## SECURITY-011
 

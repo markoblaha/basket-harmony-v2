@@ -20,7 +20,8 @@
    "fix": "Rovnaká obrazovka „Recept sa nenašiel“ s tlačidlom Späť ako v RecipePage.",
    "risk": "nízke",
    "complexity": "S",
-   "source": "Nielsen #3 User control and freedom, #9 Help users recover from errors"
+   "source": "Nielsen #3 User control and freedom, #9 Help users recover from errors",
+   "notes": "Overené aj na nasadenej náhľadovej adrese vetvy 28. 11. (Playwright)."
   },
   {
    "id": "UX-002",
@@ -44,7 +45,8 @@
    "fix": "`isAuthError()` v lib/errors.ts; ErrorState má voliteľné `onSignIn`; brána appky pri chybe prihlásenia odhlási v zariadení (`signOutHere`) → AuthProvider otvorí prihlásenie.",
    "risk": "nízke",
    "complexity": "S",
-   "source": "Nielsen #9; OWASP ASVS V3 (session management) – relácia odmietnutá serverom sa má ukončiť aj v klientovi"
+   "source": "Nielsen #9; OWASP ASVS V3 (session management) – relácia odmietnutá serverom sa má ukončiť aj v klientovi",
+   "notes": "Overené aj na nasadenej náhľadovej adrese vetvy 28. 11. (Playwright)."
   },
   {
    "id": "UX-003",
@@ -177,7 +179,7 @@
    "id": "DEVOPS-003",
    "category": "DEVOPS",
    "severity": "P3",
-   "status": "Fixed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu)",
    "area": "testy/preklikanie.cjs",
@@ -188,7 +190,7 @@
    "fix": "Predvolené id `svieckova_na_smotane_s_brusnicami_a_domacou` (overené v testovacej DB).",
    "risk": "nízke",
    "complexity": "S",
-   "notes": "Overí sa pri ďalšom preklikaní."
+   "notes": "Overené 28. 11. na náhľadovej adrese vetvy: recept aj varenie sa vykreslia (preklikanie ONLY=recept,varenie)."
   },
   {
    "id": "PRIVACY-001",
@@ -350,7 +352,8 @@
    "files": [
     "public/_headers"
    ],
-   "source": "OWASP Secure Headers Project; https://developers.cloudflare.com/workers/static-assets/headers/"
+   "source": "OWASP Secure Headers Project; https://developers.cloudflare.com/workers/static-assets/headers/",
+   "notes": "Overené 28. 11. na náhľadovej adrese vetvy (`curl -sI`): všetkých 5 hlavičiek prítomných. Úplná CSP zostáva → návrh."
   },
   {
    "id": "DEVOPS-004",
@@ -591,6 +594,34 @@
    "complexity": "S–M",
    "source": "https://web.dev/articles/cls",
    "notes": "Príčina zatiaľ hypotéza (karty a graf sa doplnia až s údajmi)."
+  },
+  {
+   "id": "A11Y-004",
+   "category": "A11Y",
+   "severity": "P3",
+   "status": "Open",
+   "confidence": "hypothesis",
+   "title": "Varenie vo vzhľade Sklo: oranžové množstvá surovín na fotke sú ťažko čitateľné",
+   "area": "Varenie (`/recipes/r/:id/cook`), vzhľad Sklo (fotka jedla v pozadí)",
+   "actual": "Množstvá „(z 100 g)“, „(1 kg)“, „(60 g)“ v oranžovo-červenej farbe na hnedej fotke; biely text kroku je čitateľný vďaka tieňu, množstvá nie. axe kontrast textu na obrázku nemeria (výsledok „incomplete“), preto len vizuálne zistenie.",
+   "repro": "Preklikanie vzhľad sklo-svetla, obrazovka varenie (fotka sklo-svetla-varenie.png).",
+   "fix": "Množstvám na fotke dať rovnaký tieň/podklad ako textu kroku alebo svetlejší odtieň akcentu. Zmena v prototype → ukázať majiteľovi.",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "WCAG 2.2 SC 1.4.3"
+  },
+  {
+   "id": "DEVOPS-007",
+   "category": "DEVOPS",
+   "severity": "P4",
+   "status": "Open",
+   "confidence": "confirmed",
+   "title": "Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou",
+   "area": "testy/preklikanie.cjs (CHECK) – varenie vo vzhľade Sklo",
+   "actual": "Odsek dlhého kroku presahuje do orezanej (posúvanej) časti pod tlačidlami; detektor porovnáva celé obdĺžniky a hlási prekrytie s „Späť“ a „Ďalší krok“, hoci na obrazovke sa nič neprekrýva (overené fotkou).",
+   "fix": "Pri prekrytí orezať obdĺžnik prvku hranicami najbližšieho posuvného predka (overflow auto/hidden).",
+   "risk": "nízke",
+   "complexity": "S"
   }
  ]
 }
