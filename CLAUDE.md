@@ -10,6 +10,10 @@ a pri krokoch, ktoré musí urobiť on, píš presne kam kliknúť a prečo.
 zhodnoť návrh aj vlastné riešenie – je to správne, najlepšie, dá sa to urobiť kvalitnejšie či profesionálnejšie?
 Ak nie, povedz to otvorene s dôvodom a navrhni lepšiu cestu. Rovnako priznaj slabiny vlastného riešenia.
 
+**Audit appky (pokyn majiteľa 28. 11.):** pri audite, stabilizácii alebo testovaní celej appky najprv načítaj
+`docs/product-audit/MASTER_AUDIT_INSTRUCTIONS.md` (záväzné zadanie), potom `AUDIT_PROGRESS.md` (posledný checkpoint)
+a `ISSUE_REGISTER.md` v tom istom priečinku. Zistenia sa zapisujú do `docs/product-audit/issues.json`.
+
 ## Princípy
 
 - **Jednoduchosť.** Aplikácia je pre jednu domácnosť. Nepridávaj vrstvy, verzie,
