@@ -106,6 +106,8 @@ export async function functionErrorCode(error: unknown): Promise<string | null> 
   if (!res?.json) return null;
   try {
     const body = (await res.json()) as { error?: unknown } | null;
+    // Denný strop AI celej appky (audit N-1) sa pre človeka správa ako vyčerpaná rezerva: do zajtra sa píše ručne.
+    if (body?.error === "AI_GLOBAL_LIMIT") return "AI_MONTH_LIMIT";
     return typeof body?.error === "string" ? body.error : null;
   } catch {
     return null;

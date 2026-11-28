@@ -40,6 +40,8 @@ export async function guardAi(
     if (code === "AI_LIMIT") return { error: "AI_LIMIT", status: 429 };
     // Rezerva rozpočtu AI domácnosti je vyčerpaná (dopĺňa sa denne, migrácia 044) – appka prepne na písanie.
     if (code === "AI_MONTH_LIMIT") return { error: "AI_MONTH_LIMIT", status: 429 };
+    // Denný strop nákladov AI celej appky (audit N-1, migrácia 20261128125237).
+    if (code === "AI_GLOBAL_LIMIT") return { error: "AI_GLOBAL_LIMIT", status: 429 };
     if (code === "NOT_FOUND") return { error: "NOT_FOUND", status: 403 };
     console.error(fn, "ai_allow", code);
     return { error: "AI_GUARD_FAILED", status: 500 };

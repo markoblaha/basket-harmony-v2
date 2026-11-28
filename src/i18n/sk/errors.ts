@@ -27,6 +27,8 @@ export const skErrors = {
   "error.DELETE_FAILED": "Účet sa nepodarilo zmazať. Skús to znova o chvíľu.",
   "error.AI_LIMIT": "Domácnosť už použila AI priveľakrát. Skús to neskôr.",
   "error.AI_MONTH_LIMIT": "Domácnosť na dnes vyčerpala rezervu AI. Zajtra sa doplní.",
+  "error.AI_GLOBAL_LIMIT": "AI je na dnes vyťažená. Skús to zajtra – dovtedy môžeš písať ručne.",
+  "error.HOUSEHOLD_LIMIT": "Založiť sa dajú najviac 3 vlastné domácnosti. Do ďalších sa dá pridať cez pozvánku.",
   "error.AI_GUARD_FAILED": "AI sa teraz nedá overiť. Skús to o chvíľu znova.",
   "error.RECIPE_AI_FAILED": "Gemini teraz recept nespracoval. Skús to o chvíľu znova.",
   // Supabase Auth
