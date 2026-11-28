@@ -9,6 +9,7 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { t, tn, type Key } from "@/i18n";
 import { E, Back, MkHeader, Seg } from "@/mockup/ui";
 import { eur } from "@/mockup/kit";
+import { Spinner } from "@/components/ui";
 import { useFavorites, useRecipes } from "./api";
 import { CHEAP, RCATS, RCOLS, RCard, SUBCATS, isCheap, knownCost, useRecipeFacts } from "./mk";
 import type { Recipe } from "./types";
@@ -65,13 +66,19 @@ export function CollectionPage() {
     );
   }, [list, sort, facts]);
   const { shown, sentinel } = useIncremental(sorted, `col/${kind}/${id}/${subSel ?? ""}/${sort}`);
+  // Mriežka a podkategórie sa ukážu, až keď sú recepty načítané a (pri triedení podľa surovín či ceny) dopočítané –
+  // inak sa najprv ukáže „0 receptov“, potom sa vloží riadok podkategórií a karty sa ešte raz preusporiadajú pod prstom
+  // (CLS 0,71 na Polievkach, audit PERFORMANCE-006). Triedenie podľa času údaje nepotrebuje.
+  const ready = !recipes.isPending && (sort === "fast" || facts.done);
+  // Riadok podkategórií je tam od začiatku (pevný zoznam kategórie, bez počtov), aby obsah pod ním neskočil.
+  const chips: { s: string; n?: number }[] = ready ? subs : kind === "cat" ? (SUBCATS[id] ?? []).map((s) => ({ s })) : [];
 
   return (
     <div className="stack">
       <MkHeader title={title} back={<Back label={t("recipes.title")} onClick={() => navigate(-1)} />}>
         <p className="meta">
-          {tn("rk.recipes", list.length)}
-          {sub ? ` · ${sub}` : ""}
+          {recipes.isPending ? "\u00a0" : tn("rk.recipes", list.length)}
+          {sub && !recipes.isPending ? ` · ${sub}` : ""}
         </p>
         <Seg<Sort>
           items={[
@@ -82,15 +89,15 @@ export function CollectionPage() {
           value={sort}
           onChange={setSort}
         />
-        {subs.length > 1 && (
+        {chips.length > 1 && (
           <div className="chips">
-            <button type="button" className={`chip${subSel ? "" : " on"}`} aria-pressed={!subSel} onClick={() => setSubSel(null)}>
+            <button type="button" className={`chip${subSel ? "" : " on"}`} aria-pressed={!subSel} disabled={!ready} onClick={() => setSubSel(null)}>
               {t("rk.subAll")}
             </button>
-            {subs.map(({ s, n }) => (
-              <button type="button" key={s} className={`chip${subSel === s ? " on" : ""}`} aria-pressed={subSel === s} onClick={() => setSubSel(subSel === s ? null : s)}>
+            {chips.map(({ s, n }) => (
+              <button type="button" key={s} className={`chip${subSel === s ? " on" : ""}`} aria-pressed={subSel === s} disabled={!ready} onClick={() => setSubSel(subSel === s ? null : s)}>
                 {t(`rk.sub.${s}` as Key)}
-                <span className="cn">{n}</span>
+                {n !== undefined && <span className="cn">{n}</span>}
               </button>
             ))}
           </div>
@@ -98,7 +105,9 @@ export function CollectionPage() {
       </MkHeader>
       <div className="bhm bhm-list">
         <div className="body">
-          {sorted.length ? (
+          {!ready ? (
+            <Spinner />
+          ) : sorted.length ? (
             <div className="rgrid2">
               {shown.map((r) => (
                 <RCard
