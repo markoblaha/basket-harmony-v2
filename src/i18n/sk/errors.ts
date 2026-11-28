@@ -27,6 +27,7 @@ export const skErrors = {
   "error.DELETE_FAILED": "Účet sa nepodarilo zmazať. Skús to znova o chvíľu.",
   "error.AI_LIMIT": "Domácnosť už použila AI priveľakrát. Skús to neskôr.",
   "error.AI_GUARD_FAILED": "AI sa teraz nedá overiť. Skús to o chvíľu znova.",
+  "error.AI_MONTH_LIMIT": "Rozpočet AI domácnosti na tento mesiac je zatiaľ minutý – každý deň sa trochu doplní. Dovtedy môžeš písať ručne.",
   "error.RECIPE_AI_FAILED": "Gemini teraz recept nespracoval. Skús to o chvíľu znova.",
   // Supabase Auth
   "error.invalid_credentials": "Nesprávny e-mail alebo heslo.",

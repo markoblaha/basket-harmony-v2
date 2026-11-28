@@ -1,4 +1,4 @@
-// Poistka pre AI funkcie volané z aplikácie (parse-voice, recipe-ai).
+// Poistka pre AI funkcie volané z aplikácie (parse-voice, recipe-ai, voice-live-token, read-statement).
 // Pravidlo je v databáze (ai_allow): volajúci musí byť členom domácnosti a domácnosť
 // nesmie prekročiť limit volaní. Funkcia sa pýta s oprávneniami prihláseného človeka.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
@@ -19,7 +19,7 @@ export type Guarded = {
 export async function guardAi(
   req: Request,
   householdId: unknown,
-  fn: "parse-voice" | "recipe-ai" | "voice-live",
+  fn: "parse-voice" | "recipe-ai" | "voice-live" | "read-statement",
 ): Promise<Guarded | { error: string; status: number }> {
   const url = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -38,6 +38,8 @@ export async function guardAi(
   if (allowed.error) {
     const code = allowed.error.message;
     if (code === "AI_LIMIT") return { error: "AI_LIMIT", status: 429 };
+    // Rezerva rozpočtu AI domácnosti je vyčerpaná (dopĺňa sa denne, migrácia 044) – appka prepne na písanie.
+    if (code === "AI_MONTH_LIMIT") return { error: "AI_MONTH_LIMIT", status: 429 };
     if (code === "NOT_FOUND") return { error: "NOT_FOUND", status: 403 };
     console.error(fn, "ai_allow", code);
     return { error: "AI_GUARD_FAILED", status: 500 };
