@@ -120,6 +120,9 @@
 .bhm .an-big { font-size: 44px; font-weight: 250; letter-spacing: -1.8px; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bhm .an-big small { font-size: 20px; font-weight: 500; letter-spacing: 0; color: var(--sec); margin-left: 2px; }
 .bhm .an-sumr { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; font-size: 13px; color: var(--sec); }
+/* Mesiac: kým súčet nie je načítaný, miesto pre porovnanie s minulým mesiacom nad riadkom rozpočtu (inak karta narastie
+   a obsah pod ňou skočí – CLS 0,48, audit PERFORMANCE-005). Riadok rozpočtu ostáva dole, aby sa neposunul. */
+.bhm .an-sumr.wait { min-height: 93px; justify-content: flex-end; }
 .bhm .an-cr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
 .bhm .an-cr button { color: var(--acc); font-weight: 650; font-size: inherit; min-width: 44px; text-align: left; }
 .bhm .an-cr .ico { width: 11px; height: 11px; color: var(--ter); }

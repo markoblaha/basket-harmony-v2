@@ -191,7 +191,7 @@ export function MoneyPage() {
             <small>€</small>
           </div>
         </div>
-        <div className="an-sumr">
+        <div className={`an-sumr${!o && per === "month" ? " wait" : ""}`}>
           {cmp && cmp.dir ? (
             <span className={`an-tag ${cmp.dir > 0 ? "up" : "good"}`}>
               {cmp.dir > 0 ? "▲" : "▼"} {cmp.amt}

@@ -128,7 +128,19 @@ const CHECK = () => {
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i], c = texts[j];
     if (a.contains(c) || c.contains(a)) continue;
-    const A = a.getBoundingClientRect(), C = c.getBoundingClientRect();
+    // Viditeľná časť: obdĺžnik orezaný posuvnými/orezávajúcimi predkami (dlhý krok varenia pod tlačidlami nie je prekrytie).
+    const seen = (el) => {
+      const r = el.getBoundingClientRect();
+      let L = r.left, T = r.top, R = r.right, B = r.bottom;
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (cs.overflowX === "visible" && cs.overflowY === "visible") continue;
+        const q = p.getBoundingClientRect();
+        L = Math.max(L, q.left); T = Math.max(T, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom);
+      }
+      return { left: L, top: T, right: R, bottom: B };
+    };
+    const A = seen(a), C = seen(c);
     const ix = Math.min(A.right, C.right) - Math.max(A.left, C.left), iy = Math.min(A.bottom, C.bottom) - Math.max(A.top, C.top);
     if (ix > 3 && iy > 3) {
       // Pripnuté vrstvy (hlavička, lišta) prekrývajú obsah pri posúvaní zámerne.

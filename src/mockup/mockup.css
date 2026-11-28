@@ -2310,6 +2310,11 @@
 .bhm .vx-skip-row button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
 .bhm .tx-full > .tx-foot { padding-bottom: calc(var(--sab, 0px) + 64px); }
 .bhm .pw-a { font-size: clamp(14px, 4.6vw, 19px); }
+.bhm .hsec-h { gap: 12px; }
+.bhm .hsec-h h2 { min-width: 0; }
+.bhm .hsec-h button { flex: none; white-space: nowrap; }
+.g.t-d .bhm .mrc-i b { background: #d13b40; }
+.g.t-d .bhm .h2 .cnt, .g.t-d .bhm .group .cnt { color: var(--sec); }
 .w { --f-ink: 84 62 30;
   --sh: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .06), 0 1px 2px rgb(var(--f-ink) / .05), 0 6px 14px -8px rgb(var(--f-ink) / .12), 0 22px 40px -24px rgb(var(--f-ink) / .34);
   --sh-hi: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .07), 0 2px 4px rgb(var(--f-ink) / .06), 0 10px 22px -10px rgb(var(--f-ink) / .18), 0 30px 54px -28px rgb(var(--f-ink) / .4);

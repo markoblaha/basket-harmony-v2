@@ -955,3 +955,13 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .tx-full > .tx-foot { padding-bottom: calc(var(--sab, 0px) + 64px); }
 /* Náhľad témy vo Viac: pozdrav sa na úzkom telefóne (360 px) nezmestil vedľa ikony („Dobrý veče“). */
 .pw-a { font-size: clamp(14px, 4.6vw, 19px); }
+
+/* ===== Audit 28. 11. 2026 – drobné opravy rozloženia a kontrastu (docs/product-audit/issues.json) =====
+   UI-001: Domov pri 320 px – dlhý nadpis sekcie („Naplánované recepty“) sa prekrýval s odkazom („Plán týždňa“).
+   Odkaz ostáva v jednom riadku, nadpis sa radšej zalomí. */
+.hsec-h { gap: 12px; }
+.hsec-h h2 { min-width: 0; }
+.hsec-h button { flex: none; white-space: nowrap; }
+/* A11Y-002: tmavé Sklo – červený odznak (biely text 13 px) mal kontrast 2,8 : 1 a počet v nadpise 4,2 : 1 (WCAG AA 4,5 : 1). */
+.g.t-d .mrc-i b { background: #d13b40; }
+.g.t-d .h2 .cnt, .g.t-d .group .cnt { color: var(--sec); }
