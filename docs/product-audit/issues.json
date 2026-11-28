@@ -568,7 +568,7 @@
    "id": "PERFORMANCE-004",
    "category": "PERFORMANCE",
    "severity": "P2",
-   "status": "Open",
+   "status": "In Progress",
    "confidence": "confirmed",
    "title": "Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie",
    "area": "Štart appky (Lighthouse na /auth – jediná verejná obrazovka)",
@@ -579,23 +579,23 @@
    "risk": "stredné",
    "complexity": "M",
    "source": "https://web.dev/articles/vitals (LCP ≤ 2,5 s na 75. percentile)",
-   "notes": "Laboratórne meranie, nie dáta reálnych používateľov (appka nemá meranie v prevádzke)."
+   "notes": "Rozbor zdrojových máp (28. 11.): hlavný súbor obsahoval react-dom/client (~180 kB min., v balíku react chýbal – samostatný vstup), ďalej ikony mockupu (icons.ts 65 kB zdroj), databázu potravín foods.ts (61 kB), kniha.ts, logic.ts, slovník receptov, lucide-react, ListParts, ShopScreen, itemCatalog – veľa kódu receptov a zoznamu sa sťahuje už na prihlásení. Hotovo: react-dom/client do balíka react → hlavný súbor 784 → 573 kB (gzip 257 → 191 kB), lepšie ukladanie medzi nasadeniami (prvé načítanie rovnako veľké). Ďalej (návrh): recepty (foods, kniha, logic) a ikony načítať lenivo; CSS rozdeliť podľa obrazoviek. Lighthouse po zmene ešte nezmeraný."
   },
   {
    "id": "PERFORMANCE-005",
    "category": "PERFORMANCE",
    "severity": "P2",
-   "status": "In Progress",
+   "status": "Fixed",
    "confidence": "confirmed",
-   "title": "Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1)",
-   "area": "`/analytics`, `/analytics?o=-1`, `/recipes/c/cat/all`",
+   "title": "Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1)",
+   "area": "`/analytics` (všetky obdobia)",
    "actual": "Performance API (layout-shift) v Chromiu 390×844 po prihlásení: analytika 0,518, analytika minulý mesiac 0,476, recepty-kategoria 0,263. Ostatných 33 obrazoviek ≤ 0,032. Medián LCP 36 obrazoviek 654 ms (rýchla sieť), najpomalší Domov 1 748 ms s 21 volaniami Supabase.",
    "repro": "testy/audit-ui.cjs – report.json → perf",
    "fix": "Rezervovať miesto pre karty/graf, kým prídu údaje (skeleton s rovnakou výškou), obrázkom kategórií dať rozmery. Over pred/po rovnakým skriptom.",
    "risk": "nízke",
    "complexity": "S–M",
    "source": "https://web.dev/articles/cls",
-   "notes": "Mesačný súhrn rezervuje miesto pre porovnanie (MoneyPage `.an-sumr.wait`). Rovnaké meranie (cls.cjs, 2 behy): pred 0,63–0,69 → lokálne 0,087, na náhľadovej adrese 0,12–0,20. Zvyšok: bloky nižšie (karta kategórií, prepínač) sa posunú, keď sa načíta graf mesiacov – treba rezervovať aj ich výšku. Minulý mesiac 0,02 → 0,00, týždeň 0,00 → 0,00–0,03. Kategória receptov 0,26 nepreverená."
+   "notes": "Súhrn mesiaca rezervuje miesto (`.an-sumr.wait`) a obsah pod súhrnom sa pri prvom načítaní ukáže naraz (`ready`), pri zmene obdobia ostávajú predchádzajúce údaje. cls.cjs lokálne, 2 behy: mesiac 0,63–0,69 → 0,000; minulý mesiac, týždeň, rok 0,000; vzhľad overený fotkami (mesiac, týždeň, rok). Na náhľadovej adrese overiť po pushi. Kategória receptov presunutá do PERFORMANCE-006."
   },
   {
    "id": "A11Y-004",
@@ -625,6 +625,22 @@
    "risk": "nízke",
    "complexity": "S",
    "notes": "Detektor porovnáva len viditeľnú časť (orezanú posuvným predkom). Preklikanie zlúčenej verzie: 4 vzhľady × 36 obrazoviek, 0 nálezov."
+  },
+  {
+   "id": "PERFORMANCE-006",
+   "category": "PERFORMANCE",
+   "severity": "P2",
+   "status": "Open",
+   "confidence": "confirmed",
+   "title": "Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26)",
+   "area": "`/recipes/c/cat/:id` (CollectionPage)",
+   "actual": "cls.cjs (lokálne, 2 behy): Polievky 0,706 – ~0,7 s po otvorení sa karty posunú o ~420 px nadol a zmenšia (obrázok 200 → 178 px, karta 196 → 164 px); Všetky 0,061 – po ~3,5 s sa karta posunie o 190 px. Preklikanie na nasadenej adrese: 0,263.",
+   "repro": "node cls.cjs <adresa> \"/recipes/c/cat/polievky\" (scratchpad tools) – Layout Instability API so zdrojmi posunu.",
+   "root_cause": "Neznáma. Overené, že to NIE JE načítanie cien (čakanie na item_catalog pred vykreslením mriežky nič nezmenilo – zmena vrátená). Podozrenie: zmena rozloženia mriežky/hlavičky (MkHeader, podkategórie) alebo obnova polohy posúvania po prechode.",
+   "fix": "Zaznamenať sériu snímok počas prvej sekundy a zistiť, čo pribudne nad mriežkou; potom rezervovať miesto.",
+   "risk": "nízke",
+   "complexity": "S–M",
+   "source": "https://web.dev/articles/cls"
   }
  ]
 }

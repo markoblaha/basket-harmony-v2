@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 10 | 21 | 4 | 39 |
+| Počet | 0 | 4 | 11 | 21 | 4 | 40 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 3, Verified 9, Requires Approval 9.  
-Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 3, CONTENT 2, DEVOPS 7.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 4, Verified 9, Requires Approval 9.  
+Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 3, CONTENT 2, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -19,8 +19,9 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 | [DEVOPS-001](#devops-001) | P2 | Requires Approval | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
 | [DEVOPS-002](#devops-002) | P2 | Requires Approval | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
-| [PERFORMANCE-004](#performance-004) | P2 | Open | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
-| [PERFORMANCE-005](#performance-005) | P2 | In Progress | Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1) | confirmed |
+| [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
+| [PERFORMANCE-005](#performance-005) | P2 | Fixed | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
+| [PERFORMANCE-006](#performance-006) | P2 | Open | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
 | [SECURITY-003](#security-003) | P2 | Fixed | read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu) | confirmed |
 | [SECURITY-004](#security-004) | P2 | Requires Approval | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
 | [SECURITY-005](#security-005) | P2 | In Progress | Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy) | confirmed |
@@ -155,7 +156,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 
 ## PERFORMANCE-004
 
-**Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie** · PERFORMANCE · P2 · Open · istota: confirmed
+**Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie** · PERFORMANCE · P2 · In Progress · istota: confirmed
 
 - **Oblasť / komponent:** Štart appky (Lighthouse na /auth – jediná verejná obrazovka)
 - **Aktuálne:** Lighthouse 12.6 mobil (simulovaný pomalý 4G, 4× CPU), 3 merania: výkon 85/88/85, FCP 3,0 s, LCP 3,5/3,2/3,5 s, TBT 50–110 ms, CLS 0,016, spolu ~655 KiB. Hlavný JS (index-*.js) 257 KiB prenos / 780 kB, z toho ~119 KiB nepoužitých na prihlásení; CSS 395 kB (82 KiB prenos) – všetkých 20 súborov štýlov sa načíta naraz, 69 KiB nepoužitých; 2 písma × 2 sady znakov (~217 KiB). Prístupnosť 100, best practices 100.
@@ -165,20 +166,33 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 
 - **Riziko opravy:** stredné
 - **Náročnosť:** M
 - **Zdroj:** https://web.dev/articles/vitals (LCP ≤ 2,5 s na 75. percentile)
-- **Poznámky:** Laboratórne meranie, nie dáta reálnych používateľov (appka nemá meranie v prevádzke).
+- **Poznámky:** Rozbor zdrojových máp (28. 11.): hlavný súbor obsahoval react-dom/client (~180 kB min., v balíku react chýbal – samostatný vstup), ďalej ikony mockupu (icons.ts 65 kB zdroj), databázu potravín foods.ts (61 kB), kniha.ts, logic.ts, slovník receptov, lucide-react, ListParts, ShopScreen, itemCatalog – veľa kódu receptov a zoznamu sa sťahuje už na prihlásení. Hotovo: react-dom/client do balíka react → hlavný súbor 784 → 573 kB (gzip 257 → 191 kB), lepšie ukladanie medzi nasadeniami (prvé načítanie rovnako veľké). Ďalej (návrh): recepty (foods, kniha, logic) a ikony načítať lenivo; CSS rozdeliť podľa obrazoviek. Lighthouse po zmene ešte nezmeraný.
 
 ## PERFORMANCE-005
 
-**Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1)** · PERFORMANCE · P2 · In Progress · istota: confirmed
+**Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1)** · PERFORMANCE · P2 · Fixed · istota: confirmed
 
-- **Oblasť / komponent:** `/analytics`, `/analytics?o=-1`, `/recipes/c/cat/all`
+- **Oblasť / komponent:** `/analytics` (všetky obdobia)
 - **Aktuálne:** Performance API (layout-shift) v Chromiu 390×844 po prihlásení: analytika 0,518, analytika minulý mesiac 0,476, recepty-kategoria 0,263. Ostatných 33 obrazoviek ≤ 0,032. Medián LCP 36 obrazoviek 654 ms (rýchla sieť), najpomalší Domov 1 748 ms s 21 volaniami Supabase.
 - **Reprodukcia:** testy/audit-ui.cjs – report.json → perf
 - **Oprava:** Rezervovať miesto pre karty/graf, kým prídu údaje (skeleton s rovnakou výškou), obrázkom kategórií dať rozmery. Over pred/po rovnakým skriptom.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S–M
 - **Zdroj:** https://web.dev/articles/cls
-- **Poznámky:** Mesačný súhrn rezervuje miesto pre porovnanie (MoneyPage `.an-sumr.wait`). Rovnaké meranie (cls.cjs, 2 behy): pred 0,63–0,69 → lokálne 0,087, na náhľadovej adrese 0,12–0,20. Zvyšok: bloky nižšie (karta kategórií, prepínač) sa posunú, keď sa načíta graf mesiacov – treba rezervovať aj ich výšku. Minulý mesiac 0,02 → 0,00, týždeň 0,00 → 0,00–0,03. Kategória receptov 0,26 nepreverená.
+- **Poznámky:** Súhrn mesiaca rezervuje miesto (`.an-sumr.wait`) a obsah pod súhrnom sa pri prvom načítaní ukáže naraz (`ready`), pri zmene obdobia ostávajú predchádzajúce údaje. cls.cjs lokálne, 2 behy: mesiac 0,63–0,69 → 0,000; minulý mesiac, týždeň, rok 0,000; vzhľad overený fotkami (mesiac, týždeň, rok). Na náhľadovej adrese overiť po pushi. Kategória receptov presunutá do PERFORMANCE-006.
+
+## PERFORMANCE-006
+
+**Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26)** · PERFORMANCE · P2 · Open · istota: confirmed
+
+- **Oblasť / komponent:** `/recipes/c/cat/:id` (CollectionPage)
+- **Aktuálne:** cls.cjs (lokálne, 2 behy): Polievky 0,706 – ~0,7 s po otvorení sa karty posunú o ~420 px nadol a zmenšia (obrázok 200 → 178 px, karta 196 → 164 px); Všetky 0,061 – po ~3,5 s sa karta posunie o 190 px. Preklikanie na nasadenej adrese: 0,263.
+- **Reprodukcia:** node cls.cjs <adresa> "/recipes/c/cat/polievky" (scratchpad tools) – Layout Instability API so zdrojmi posunu.
+- **Príčina:** Neznáma. Overené, že to NIE JE načítanie cien (čakanie na item_catalog pred vykreslením mriežky nič nezmenilo – zmena vrátená). Podozrenie: zmena rozloženia mriežky/hlavičky (MkHeader, podkategórie) alebo obnova polohy posúvania po prechode.
+- **Oprava:** Zaznamenať sériu snímok počas prvej sekundy a zistiť, čo pribudne nad mriežkou; potom rezervovať miesto.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S–M
+- **Zdroj:** https://web.dev/articles/cls
 
 ## SECURITY-003
 
