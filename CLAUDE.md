@@ -14,6 +14,9 @@ Ak nie, povedz to otvorene s dôvodom a navrhni lepšiu cestu. Rovnako priznaj s
 `docs/product-audit/MASTER_AUDIT_INSTRUCTIONS.md` (záväzné zadanie), potom `AUDIT_PROGRESS.md` (posledný checkpoint)
 a `ISSUE_REGISTER.md` v tom istom priečinku. Zistenia sa zapisujú do `docs/product-audit/issues.json`.
 
+**Nasadenie do testovacej appky (pokyn majiteľa 28. 11.):** hotovú a overenú prácu vždy hneď pošli aj do testovacej appky
+(vetva `design/v2-mobile-redesign`, push spustí nasadenie), aby ju majiteľ mohol vyskúšať. Do `main` a ostrej DB len na jeho pokyn.
+
 ## Princípy
 
 - **Jednoduchosť.** Aplikácia je pre jednu domácnosť. Nepridávaj vrstvy, verzie,
