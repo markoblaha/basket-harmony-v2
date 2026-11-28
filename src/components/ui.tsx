@@ -196,17 +196,22 @@ export function EmptyState({ icon, title, children }: { icon: ReactNode; title: 
   );
 }
 
-export function ErrorState({ error, onRetry }: { error: string; onRetry?: () => void }) {
+/** Chyba načítania. Pri chybe prihlásenia (onSignIn) je hlavná akcia „Prihlásiť sa“ – opakovanie by nepomohlo. */
+export function ErrorState({ error, onRetry, onSignIn }: { error: string; onRetry?: () => void; onSignIn?: () => void }) {
   return (
     <div className="p-4">
       <Banner
         tone="danger"
         title={t("common.loadFailed")}
         action={
-          onRetry && (
-            <Button variant="secondary" onClick={onRetry}>
-              {t("common.retry")}
-            </Button>
+          onSignIn ? (
+            <Button onClick={onSignIn}>{t("auth.signIn")}</Button>
+          ) : (
+            onRetry && (
+              <Button variant="secondary" onClick={onRetry}>
+                {t("common.retry")}
+              </Button>
+            )
           )
         }
       >

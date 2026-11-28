@@ -4,7 +4,8 @@
  */
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Navigate, useLocation } from "react-router";
-import { errorMessage } from "@/lib/errors";
+import { errorMessage, isAuthError } from "@/lib/errors";
+import { signOutHere } from "@/features/auth/api";
 import { ErrorState, Spinner } from "@/components/ui";
 import { useHouseholds, type Household } from "./api";
 import { setCurrentHouseholdId } from "./current";
@@ -51,7 +52,11 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
   }, [household]);
 
   if (households.isPending) return <Spinner />;
-  if (households.isError) return <ErrorState error={errorMessage(households.error)} onRetry={() => households.refetch()} />;
+  if (households.isError) {
+    // Zrušená/vypršaná relácia: odhlásiť v zariadení → AuthProvider otvorí prihlásenie (inak slepá ulička so „Skúsiť znova“).
+    const signIn = isAuthError(households.error) ? () => void signOutHere() : undefined;
+    return <ErrorState error={errorMessage(households.error)} onRetry={() => households.refetch()} onSignIn={signIn} />;
+  }
   if (!household) {
     // Ešte nie je v žiadnej domácnosti -> úvodné nastavenie.
     return <Navigate to="/onboarding" replace state={{ from: location.pathname }} />;

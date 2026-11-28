@@ -16,3 +16,8 @@ export async function deleteAccount(): Promise<void> {
   if (!data?.ok) throw new Error("DELETE_FAILED");
   await supabase.auth.signOut({ scope: "local" });
 }
+
+/** Odhlásenie len v tomto zariadení (aj keď server reláciu už nepozná – napr. vypršala alebo bola zrušená). */
+export async function signOutHere(): Promise<void> {
+  await supabase.auth.signOut({ scope: "local" });
+}

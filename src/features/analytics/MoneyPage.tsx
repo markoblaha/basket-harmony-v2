@@ -60,6 +60,8 @@ export function MoneyPage() {
   const o = ov.data;
   const cats = (o?.categories ?? []).filter((c) => !c.id.startsWith("_") && c.amount > 0.5).sort((a, b) => b.amount - a.amount);
   const total = o?.total ?? 0;
+  // Kým sa súčet nenačíta, „–“ namiesto „0 €“ (nula by tvrdila, že sa nič neminulo).
+  const sumText = o ? eur0(total).replace(/\s?€/, "") : "–";
   const budget = o?.budgets.find((b) => b.category_id === null)?.amount ?? null;
   const stores = o?.stores ?? [];
   const openCat = (id: string) => navigate(`/analytics/category/${id}${qs}`);
@@ -172,7 +174,7 @@ export function MoneyPage() {
     <div className="wx an-hero" {...swipe}>
       {perNav}
       <span className="temp">
-        {eur0(total).replace(/\s?€/, "")}
+        {sumText}
         <small>€</small>
       </span>
       {cond}
@@ -185,7 +187,7 @@ export function MoneyPage() {
         <div>
           <div className="k">{t("mn.spent")}</div>
           <div className="an-big">
-            {eur0(total).replace(/\s?€/, "")}
+            {sumText}
             <small>€</small>
           </div>
         </div>

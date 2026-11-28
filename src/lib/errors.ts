@@ -31,6 +31,17 @@ export function errorMessage(error: unknown): string {
   return t("error.generic");
 }
 
+/**
+ * Chyba prihlásenia (vypršaná alebo zrušená relácia): opakovanie nepomôže, treba sa prihlásiť znova.
+ * PostgREST vracia PGRST301/PGRST303 („JWT expired“), databázové funkcie NOT_AUTHENTICATED.
+ */
+export function isAuthError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const e = error as { code?: unknown; message?: unknown; status?: unknown };
+  if (e.code === "PGRST301" || e.code === "PGRST303" || e.code === "NOT_AUTHENTICATED" || e.status === 401) return true;
+  return typeof e.message === "string" && (e.message === "NOT_AUTHENTICATED" || /jwt|token.*expired/i.test(e.message));
+}
+
 export function errorCode(error: unknown): string | undefined {
   if (error && typeof error === "object" && "message" in error) {
     const m = (error as { message: unknown }).message;
