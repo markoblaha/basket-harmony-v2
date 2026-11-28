@@ -2,6 +2,13 @@
 
 Aktualizované 20. 11. 2026 (kniha receptov: šarža 4 ako presná kópia zdroja v pôvodnom jazyku, stĺpec `lang`). Pred prácou si prečítaj celé – je to krátke.
 
+**Audit appky (od 28. 11. 2026):** zadanie, plán, register zistení a checkpoint sú v `docs/product-audit/`
+(začni `AUDIT_PROGRESS.md`). Práca vo vetve `claude/elegant-faraday-o3dy12`. Pred zlúčením do `main` navyše:
+migrácie `20261115101327_ai_household_budget`, `20261115122459_ai_daily_refill`, `20261115173440_ai_cost_guards`
+(v testovacej DB boli od 15. 11., v repozitári chýbali – obnovené 28. 11.), read-statement s poistkou AI a v ostrej DB
+oprava SECURITY-001 (vnútorné funkcie párovania bločkov spustiteľné každým prihláseným). `.env.development` už ukazuje
+na testovaciu DB.
+
 ## Kde čo beží
 
 | Čo | Kde |

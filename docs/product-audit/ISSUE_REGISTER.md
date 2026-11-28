@@ -1,0 +1,494 @@
+# Register zistení
+
+Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **needitovať ručne**. Stav k 2026-11-28.
+
+| Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
+|---|---|---|---|---|---|---|
+| Počet | 0 | 4 | 10 | 20 | 3 | 37 |
+
+Stavy: Open 16, Confirmed 4, In Progress 2, Fixed 3, Verified 3, Requires Approval 9.  
+Kategórie: UI 1, UX 3, A11Y 3, DATABASE 3, SECURITY 11, PERFORMANCE 5, PRIVACY 3, CONTENT 2, DEVOPS 6.
+
+| ID | Záv. | Stav | Názov | Istota |
+|---|---|---|---|---|
+| [DEVOPS-005](#devops-005) | P1 | In Progress | Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement) | confirmed |
+| [PRIVACY-001](#privacy-001) | P1 | Requires Approval | Zásady súkromia nemajú prevádzkovateľa ani kontakt; nepotvrdený platený plán Gemini API | confirmed |
+| [SECURITY-001](#security-001) | P1 | Requires Approval | OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti) | confirmed |
+| [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
+| [A11Y-001](#a11y-001) | P2 | Confirmed | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
+| [DEVOPS-001](#devops-001) | P2 | Requires Approval | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
+| [DEVOPS-002](#devops-002) | P2 | Requires Approval | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
+| [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
+| [PERFORMANCE-004](#performance-004) | P2 | Open | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
+| [PERFORMANCE-005](#performance-005) | P2 | Open | Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1) | confirmed |
+| [SECURITY-003](#security-003) | P2 | Fixed | read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu) | confirmed |
+| [SECURITY-004](#security-004) | P2 | Requires Approval | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
+| [SECURITY-005](#security-005) | P2 | In Progress | Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy) | confirmed |
+| [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
+| [A11Y-002](#a11y-002) | P3 | Open | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
+| [A11Y-003](#a11y-003) | P3 | Open | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
+| [CONTENT-001](#content-001) | P3 | Requires Approval | Rovnaký zdroj receptov pod rôznymi názvami (Apetit / apetitonline.cz …) | confirmed |
+| [DATABASE-001](#database-001) | P3 | Open | Chýbajú kontroly (CHECK) na sumy a množstvá bločkov a nákladov AI | confirmed |
+| [DATABASE-002](#database-002) | P3 | Open | Cudzie kľúče bez indexu (31 test / 25 ostrá) a RLS politiky s `auth.uid()` vyhodnocovaným pre každý riadok (11 / 4) | confirmed |
+| [DEVOPS-003](#devops-003) | P3 | Fixed | Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu) | confirmed |
+| [DEVOPS-006](#devops-006) | P3 | Open | npm audit: zraniteľnosti len vo vývojových knižniciach (vitest/tinypool, undici cez wrangler) | confirmed |
+| [PERFORMANCE-001](#performance-001) | P3 | Confirmed | Nákupy: samostatný dotaz na položky za každý zoznam (N+1) | confirmed |
+| [PERFORMANCE-002](#performance-002) | P3 | Confirmed | Pri štarte sa domácnosti načítajú dvakrát | confirmed |
+| [PERFORMANCE-003](#performance-003) | P3 | Confirmed | Prvé spustenie stiahne celú knihu receptov (~4,9 MB údajov) už na Domove | confirmed |
+| [PRIVACY-002](#privacy-002) | P3 | Open | Súkromný zoznam: iný člen domácnosti môže cez `list_price_hints` vidieť jeho položky | hypothesis |
+| [PRIVACY-003](#privacy-003) | P3 | Open | Po odchode posledného člena ostanú fotky bločkov v úložisku navždy | hypothesis |
+| [SECURITY-006](#security-006) | P3 | Requires Approval | Predvolené práva: nové tabuľky dostanú ALL pre anon aj authenticated, nové funkcie EXECUTE | confirmed |
+| [SECURITY-007](#security-007) | P3 | Open | Testovacia DB: pomocná tabuľka `_upload_steps` s plnými právami pre anon, mimo migrácií | confirmed |
+| [SECURITY-008](#security-008) | P3 | Open | Edge funkcie vracajú klientovi vnútorný text chyby (`detail`) | confirmed |
+| [SECURITY-009](#security-009) | P3 | Open | Import receptu z odkazu: ochrana pred SSRF len podľa mena servera, presmerovania sa sledujú pred kontrolou | hypothesis |
+| [SECURITY-010](#security-010) | P3 | Requires Approval | Vypnutá ochrana pred uniknutými heslami (test aj ostrá) | confirmed |
+| [UI-001](#ui-001) | P3 | Open | Šírka 320 px: orezané texty na Domove a v poli zoznamu | confirmed |
+| [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
+| [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
+| [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
+| [DATABASE-003](#database-003) | P4 | Open | Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra | confirmed |
+| [SECURITY-011](#security-011) | P4 | Open | Drobnosti edge funkcií a RPC: idempotencia `add_item` pred kontrolou prístupu, CORS *, service-role kľúč ako apikey, prevzatie push endpointu, pozvať môže každý člen | hypothesis |
+
+
+## DEVOPS-005
+
+**Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement)** · DEVOPS · P1 · In Progress · istota: confirmed
+
+- **Oblasť / komponent:** Testovacia DB (3 migrácie z 15. 11.), edge funkcia read-statement v4, `_shared/guard.ts`, `_shared/gemini.ts`
+- **Aktuálne:** Zlúčenie „nasadiť všetko z repozitára“ by do ostrej poslalo read-statement bez limitu a bez mesačného rozpočtu AI; ďalšie nasadenie do testovacej by poistku potichu vrátilo späť. Appka nemá text pre AI_MONTH_LIMIT.
+- **Súbory:** `supabase/migrations/20261115101327_ai_household_budget.sql`, `supabase/migrations/20261115122459_ai_daily_refill.sql`, `supabase/migrations/20261115173440_ai_cost_guards.sql`, `supabase/functions/read-statement/index.ts`, `supabase/functions/_shared/guard.ts`, `supabase/functions/_shared/gemini.ts`, `src/i18n/sk/errors.ts`, `src/features/receipts/api.ts`
+- **Dôkaz:** SECURITY_AUDIT.md – DEV-01
+- **Oprava:** Obnoviť presný SQL z histórie migrácií testovacej DB a nasadený kód funkcií do repozitára (nič sa nenasadzuje) + texty chyby. Robí to implementačný agent, kontroluje hlavný.
+- **Riziko opravy:** nízke
+- **Poznámky:** 28. 11.: 3 migrácie obnovené z histórie testovacej DB, zhoda bajt po bajte (MD5 = schema_migrations.statements); neskoršie migrácie ai_allow/queue_receipt neprepisujú – poradie súborov sedí. read-statement v4 + _shared/guard.ts (nadmnožina repozitára) + `cached` v _shared/gemini.ts prenesené; text error.AI_MONTH_LIMIT (sk/en) a mapovanie v importe výpisu. ZOSTÁVA: porovnať nasadené parse-voice v13 a voice-live-token v9 (15. 11.) s repozitárom; tabuľka _upload_steps (SECURITY-007).
+
+## PRIVACY-001
+
+**Zásady súkromia nemajú prevádzkovateľa ani kontakt; nepotvrdený platený plán Gemini API** · PRIVACY · P1 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** /privacy, /terms (`src/i18n/sk/legal.ts`)
+- **Aktuálne:** `legal.operator` = „doplní sa pred zverejnením“. Komentár v kóde: overiť platený plán Gemini API (pri bezplatnom pláne môže Google obsah použiť na zlepšovanie služieb – fotky bločkov a nahrávky hlasu).
+- **Dôkaz:** src/i18n/sk/legal.ts:4, :9
+- **Dopad:** Blokuje verejné vydanie (GDPR čl. 13 – totožnosť a kontakt prevádzkovateľa). Pre jednu domácnosť nevadí.
+- **Oprava:** Majiteľ doplní prevádzkovateľa a kontakt; overí plán Gemini API. Právne posúdenie mimo technického auditu.
+- **Riziko opravy:** –
+- **Náročnosť:** S
+- **Zdroj:** GDPR čl. 13 (EUR-Lex 32016R0679); Gemini API Additional Terms
+
+## SECURITY-001
+
+**OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti)** · SECURITY · P1 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** Ostrá DB – `_auto_match_receipt(uuid)`, `_receipt_list_score(uuid,uuid)` (SECURITY DEFINER)
+- **Aktuálne:** Bezpečnostný poradca Supabase v ostrej DB ich hlási ako spustiteľné pre `authenticated`; funkcia bez kontroly členstva priradí cudzí bloček k nákupu. Treba poznať UUID cudzieho bločku (neuhádnuteľné), preto nie P0.
+- **Reprodukcia:** Len popis, v ostrej DB sa nespúšťalo (zákaz testovania na ostrých dátach).
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-01
+- **Oprava:** Oprava už existuje (`20261102000030_ai_guard.sql:45-48`), v ostrej DB nie je. Hneď: jednoriadkový `revoke execute … from public, anon, authenticated` v ostrej DB – produkčná zmena, čaká na súhlas majiteľa.
+- **Riziko opravy:** nízke
+- **Zdroj:** https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable; OWASP A01 Broken Access Control
+
+## SECURITY-002
+
+**OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini** · SECURITY · P1 · Requires Approval · istota: hypothesis
+
+- **Oblasť / komponent:** Ostrá DB + edge funkcie parse-voice, recipe-ai, read-statement
+- **Aktuálne:** V ostrej DB chýba `ai_allow` (poistka AI); registrácia je otvorená (e-mail aj Google). Nový účet tak môže volať AI na účet majiteľa bez limitu. Verzie funkcií v ostrej neoverené (zákaz).
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-02
+- **Oprava:** Pri zlúčení nasadiť poistku AI. Hneď a zadarmo: v ostrej Supabase vypnúť registráciu nových používateľov (appka je pre jednu domácnosť) – krok pre majiteľa.
+- **Riziko opravy:** nízke
+- **Zdroj:** OWASP API4:2023 Unrestricted Resource Consumption
+
+## A11Y-001
+
+**Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty** · A11Y · P2 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** Nákupy (`ShoppingHub` .lcard), Domov (karta zoznamu, upozornenie .warn)
+- **Očakávané:** Čítačka prečíta názov, deň, odhad a počet položiek; vnorené tlačidlo Nakupovať je samostatne dostupné.
+- **Aktuálne:** Karta je `div role=button` s `aria-label=„Lidl, otvoriť zoznam“` (čítačka nepočuje cenu, deň ani počet) a obsahuje `<button>` Nakupovať → axe `nested-interactive` (serious): Nákupy 16 prvkov, Domov 2.
+- **Reprodukcia:** testy/audit-ui.cjs (axe-core 4.10, 390×844).
+- **Súbory:** `src/features/lists/ShoppingHub.tsx:251`, `src/features/home/HomePage.tsx`
+- **Dôkaz:** axe: nested-interactive – `.lcard[aria-label="Lidl, otvoriť zoznam"][role="button"]` „Element has focusable descendants“.
+- **Príčina:** Celá karta je klikateľná cez role=button, aby fungoval ťuk aj dlhé podržanie (`lp`).
+- **Oprava:** Karta ako bežný kontajner; názov zoznamu ako skutočné tlačidlo/odkaz roztiahnuté cez kartu (::after), tlačidlo Nakupovať nad ním; aria-label odstrániť. Vzhľad sa nemení. Treba zachovať dlhé podržanie.
+- **Riziko opravy:** stredné (dotyk a dlhé podržanie na karte)
+- **Náročnosť:** M
+- **Zdroj:** WCAG 2.2 SC 4.1.2 Name, Role, Value; ARIA APG – no interactive content inside role=button; https://dequeuniversity.com/rules/axe/4.10/nested-interactive
+
+## DEVOPS-001
+
+**Chýba automatická kontrola pred nasadením (CI) a lint** · DEVOPS · P2 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** Nasadenie (Cloudflare Workers Builds), `package.json`
+- **Aktuálne:** Repozitár nemá `.github/workflows` ani ESLint. Cloudflare pri pushi spúšťa build (tsc + vite), nie testy (458) – vetva sa nasadí aj s padajúcim testom. Definition of Done v zadaní vyžaduje lint.
+- **Dôkaz:** `ls .github` – neexistuje; package.json bez eslint; skripty: dev/build/preview/typecheck/test/check.
+- **Oprava:** Návrh: GitHub Action `npm ci && npm run check` na každý push (zadarmo pre súkromný repozitár v rámci minút) + ESLint s pravidlami react-hooks a jsx-a11y (najprv len hlásenie). Nový nástroj → na schválenie.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** Zadanie §24, §33; https://docs.github.com/actions
+
+## DEVOPS-002
+
+**Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie)** · DEVOPS · P2 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** Celá appka
+- **Aktuálne:** Chyby JS u používateľov (biela obrazovka, výnimka) sa nikam nehlásia – v kóde nie je window.onerror / unhandledrejection ani služba typu Sentry.
+- **Dôkaz:** grep `onerror|unhandledrejection|sentry|reportError` v src – len lokálne handlery (WebSocket, FileReader).
+- **Dopad:** Chyby po vydaní ostanú nepovšimnuté, kým sa niekto nesťažuje.
+- **Oprava:** Návrh: najlacnejšie – tabuľka `client_errors` + RPC s limitom (bez novej služby), alebo Sentry free tier. Nová služba/tabuľka → na schválenie.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S–M
+- **Zdroj:** Zadanie §24
+
+## DEVOPS-004
+
+**`npm run dev` sa pripájal na OSTRÚ databázu** · DEVOPS · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `.env.development`
+- **Aktuálne:** Súbor mal adresu ostrého projektu – lokálny vývoj či AI asistent mohli čítať a zapisovať ostré údaje (v rozpore s CLAUDE.md: každá vetva okrem main = testovacia DB).
+- **Súbory:** `.env.development`
+- **Dôkaz:** SECURITY_AUDIT.md – DEV-02
+- **Oprava:** `.env.development` = hodnoty z `.env.staging` (testovacia DB). Ostrá zostáva len pre zostavenie main (`.env.production`). Pozor: `vite build` bez `--mode staging` stále berie ostrú (tak to má byť pre main).
+- **Riziko opravy:** nízke
+
+## PERFORMANCE-004
+
+**Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie** · PERFORMANCE · P2 · Open · istota: confirmed
+
+- **Oblasť / komponent:** Štart appky (Lighthouse na /auth – jediná verejná obrazovka)
+- **Aktuálne:** Lighthouse 12.6 mobil (simulovaný pomalý 4G, 4× CPU), 3 merania: výkon 85/88/85, FCP 3,0 s, LCP 3,5/3,2/3,5 s, TBT 50–110 ms, CLS 0,016, spolu ~655 KiB. Hlavný JS (index-*.js) 257 KiB prenos / 780 kB, z toho ~119 KiB nepoužitých na prihlásení; CSS 395 kB (82 KiB prenos) – všetkých 20 súborov štýlov sa načíta naraz, 69 KiB nepoužitých; 2 písma × 2 sady znakov (~217 KiB). Prístupnosť 100, best practices 100.
+- **Reprodukcia:** npx lighthouse <testovacia adresa>/auth --only-categories=performance,accessibility,best-practices (CHROME_PATH=/opt/pw-browsers/…/chrome)
+- **Dôkaz:** lh-auth-1..3.json (scratchpad), build log `npm run check` 28. 11.
+- **Oprava:** Najprv zistiť, čo je v hlavnom balíku (pravdepodobne katalóg/mockup ikony a recepty), presunúť do lenivých častí; štýly obrazoviek načítať s obrazovkou. Merať pred/po rovnakým postupom. Zmena štruktúry balíčkov → návrh.
+- **Riziko opravy:** stredné
+- **Náročnosť:** M
+- **Zdroj:** https://web.dev/articles/vitals (LCP ≤ 2,5 s na 75. percentile)
+- **Poznámky:** Laboratórne meranie, nie dáta reálnych používateľov (appka nemá meranie v prevádzke).
+
+## PERFORMANCE-005
+
+**Výdavky a kategória receptov: obsah pri načítaní poskakuje (CLS 0,52 / 0,48 / 0,26, cieľ ≤ 0,1)** · PERFORMANCE · P2 · Open · istota: confirmed
+
+- **Oblasť / komponent:** `/analytics`, `/analytics?o=-1`, `/recipes/c/cat/all`
+- **Aktuálne:** Performance API (layout-shift) v Chromiu 390×844 po prihlásení: analytika 0,518, analytika minulý mesiac 0,476, recepty-kategoria 0,263. Ostatných 33 obrazoviek ≤ 0,032. Medián LCP 36 obrazoviek 654 ms (rýchla sieť), najpomalší Domov 1 748 ms s 21 volaniami Supabase.
+- **Reprodukcia:** testy/audit-ui.cjs – report.json → perf
+- **Oprava:** Rezervovať miesto pre karty/graf, kým prídu údaje (skeleton s rovnakou výškou), obrázkom kategórií dať rozmery. Over pred/po rovnakým skriptom.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S–M
+- **Zdroj:** https://web.dev/articles/cls
+- **Poznámky:** Príčina zatiaľ hypotéza (karty a graf sa doplnia až s údajmi).
+
+## SECURITY-003
+
+**read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu)** · SECURITY · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `supabase/functions/read-statement/index.ts:121-149`
+- **Aktuálne:** Overí len členstvo, potom volá Gemini pri každej požiadavke. V testovacej DB už nasadená verzia s `guardAi` (pozri DEVOPS-005).
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-03
+- **Oprava:** Súčasť obnovy DEVOPS-005.
+- **Riziko opravy:** nízke
+- **Poznámky:** Repozitár = nasadená verzia v4 (guardAi). Overené: esbuild syntax OK; v testovacej DB už beží. Do ostrej až pri zlúčení.
+
+## SECURITY-004
+
+**Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia** · SECURITY · P2 · Requires Approval · istota: hypothesis
+
+- **Oblasť / komponent:** `ai_allow`, `create_household`, Storage politika bločkov
+- **Aktuálne:** N účtov × N domácností = N-násobný rozpočet AI a neobmedzené úložisko; globálny strop chýba.
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-04
+- **Oprava:** Pre jednu domácnosť: vypnúť registráciu (pozvánky fungujú). Pre komerčnú appku: globálny denný/mesačný strop v `ai_allow`, limit domácností na účet, nahrávanie len do registrovaných ciest. Závisí od otázky O-1.
+- **Riziko opravy:** stredné
+
+## SECURITY-005
+
+**Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy)** · SECURITY · P2 · In Progress · istota: confirmed
+
+- **Oblasť / komponent:** Cloudflare – odpovede appky
+- **Aktuálne:** `curl -sI` testovacej adresy: len content-type, cache-control, x-robots-tag. Token prihlásenia je v localStorage → prípadné XSS = prevzatie účtu; súčasné XSS miesto sa nenašlo.
+- **Súbory:** `public/_headers`
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-05
+- **Oprava:** Pridané `public/_headers`: nosniff, X-Frame-Options SAMEORIGIN + frame-ancestors 'self' (vlastná ukážka v iframe ostáva), Referrer-Policy, Permissions-Policy (mikrofón/fotoaparát len appka). Úplná CSP (script-src, connect-src) → návrh, najprv v režime Report-Only.
+- **Riziko opravy:** nízke (bez úplnej CSP)
+- **Zdroj:** OWASP Secure Headers Project; https://developers.cloudflare.com/workers/static-assets/headers/
+
+## UX-002
+
+**Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie** · UX · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** Brána appky (HouseholdProvider) – celá appka
+- **Očakávané:** Keď server reláciu odmietne (401 / JWT expired), appka ponúkne „Prihlásiť sa“ a otvorí prihlásenie.
+- **Aktuálne:** Celá obrazovka je len hláška „Nepodarilo sa načítať údaje – Prihlásenie vypršalo. Prihlás sa znova.“ a tlačidlo „Skúsiť znova“, ktoré stále zlyhá (bez lišty, bez odhlásenia) – slepá ulička.
+- **Reprodukcia:** Prihlásiť sa, potom všetky odpovede /rest/v1 podvrhnúť na 401 PGRST301 (`states.cjs`, krok 3). V praxi: relácia zrušená na serveri (zmena hesla, odhlásenie všade, zmazaný účet) kým je prístupový token ešte platný.
+- **Súbory:** `src/features/household/HouseholdProvider.tsx`, `src/components/ui.tsx`, `src/lib/errors.ts`, `src/features/auth/api.ts`
+- **Dôkaz:** Pred: fotka state-401.png. Po: `signin401.cjs` – tlačidlo „Prihlásiť sa“, ťuk → /auth s formulárom. Unit test `src/lib/errors.test.ts` (isAuthError).
+- **Príčina:** ErrorState vedel len „Skúsiť znova“; chyba prihlásenia sa neodlišovala.
+- **Oprava:** `isAuthError()` v lib/errors.ts; ErrorState má voliteľné `onSignIn`; brána appky pri chybe prihlásenia odhlási v zariadení (`signOutHere`) → AuthProvider otvorí prihlásenie.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** Nielsen #9; OWASP ASVS V3 (session management) – relácia odmietnutá serverom sa má ukončiť aj v klientovi
+
+## A11Y-002
+
+**Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku** · A11Y · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** Bločky (`.h2 .cnt`), Výdavky (`.mrc-i b` – odznak chýbajúcich bločkov) vo vzhľade Sklo tmavé
+- **Aktuálne:** axe color-contrast: `.h2 .cnt` #727273 na #050506 = 4,23 : 1; odznak biely text na #ff6b6f = 2,76 : 1 (potrebné 4,5 : 1 pri 13 px). Ostatné 3 vzhľady bez nálezu.
+- **Reprodukcia:** LOOK=sklo-tmava VIEWPORTS=390x844 node testy/audit-ui.cjs
+- **Súbory:** `prototyp/css/g.css`, `prototyp/css/polish.css`
+- **Oprava:** V prototype (jediný vzor) tmavší podklad odznaku v `.g.t-d` (napr. #d13b40 ≈ 4,6 : 1) a svetlejší `--ter` pre `.h2 .cnt`; potom `python3 prototyp/do-appky.py`. Mení farbu odznaku → ukázať majiteľovi.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** WCAG 2.2 SC 1.4.3 Contrast (Minimum)
+
+## A11Y-003
+
+**Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou** · A11Y · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** Ochutnávač (`.phs-s[aria-roledescription=carousel]`)
+- **Aktuálne:** axe scrollable-region-focusable (serious): posuvná galéria nemá fokusovateľný obsah ani tabindex.
+- **Oprava:** tabindex=0 na galériu + šípky vľavo/vpravo (ťuk vľavo/vpravo už existuje).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** WCAG 2.2 SC 2.1.1 Keyboard
+
+## CONTENT-001
+
+**Rovnaký zdroj receptov pod rôznymi názvami (Apetit / apetitonline.cz …)** · CONTENT · P3 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** Kniha receptov – `book_sources.site` (zobrazenie „Fotka z …“, súhrn kontroly „z N webov“)
+- **Aktuálne:** Apetit 213 × apetitonline.cz 88; Víkendové pečení 15 × vikendovepeceni.cz 13; recepty.cz 17 × Recepty.cz 5; Kuchyňa Lidla 876 × kuchynalidla.sk 3. Počet „webov“ v súhrne kontroly (`new Set(site)`) potom započíta jeden web dvakrát.
+- **Reprodukcia:** SQL: select site, count(*) from book_sources group by 1 (testovacia DB, 28. 11.).
+- **Súbory:** `src/features/recipes/kniha.ts:508`, `src/features/recipes/book.tsx:323`, `tools/kniha/`
+- **Oprava:** Jednotný názov webu v linke (`tools/kniha`) + úprava existujúcich riadkov (UPDATE v testovacej DB). Dotýka sa pravidiel knihy → na schválenie.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+
+## DATABASE-001
+
+**Chýbajú kontroly (CHECK) na sumy a množstvá bločkov a nákladov AI** · DATABASE · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** `receipt_items`, `receipts.total`, `ai_usage`
+- **Aktuálne:** Ukladanie výsledku AI hodnoty neoveruje; dnešné dáta sú v poriadku (8 záporných riadkov = vratky/zálohy, legitímne).
+- **Dôkaz:** SECURITY_AUDIT.md – DB-01
+- **Oprava:** CHECK s rozumnými hranicami (záporné povoliť pre vratky) – migrácia na schválenie.
+- **Riziko opravy:** nízke
+
+## DATABASE-002
+
+**Cudzie kľúče bez indexu (31 test / 25 ostrá) a RLS politiky s `auth.uid()` vyhodnocovaným pre každý riadok (11 / 4)** · DATABASE · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** Poradca výkonu Supabase
+- **Aktuálne:** Pri raste dát pomalšie mazanie a dotazy; dnes pri malých dátach bez merateľného dopadu.
+- **Dôkaz:** SECURITY_AUDIT.md – DB-02
+- **Oprava:** Indexy len tam, kde to ukáže plán dotazu; `(select auth.uid())` v politikách.
+- **Riziko opravy:** nízke
+- **Zdroj:** https://supabase.com/docs/guides/database/database-linter?lint=0001_unindexed_foreign_keys
+
+## DEVOPS-003
+
+**Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu)** · DEVOPS · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** testy/preklikanie.cjs
+- **Aktuálne:** Predvolený recept `svieckova` v knihe už nie je → obrazovky „recept“ a „varenie“ ukazovali „Recept sa nenašiel“ / prázdno a test to nehlásil.
+- **Súbory:** `testy/preklikanie.cjs`
+- **Oprava:** Predvolené id `svieckova_na_smotane_s_brusnicami_a_domacou` (overené v testovacej DB).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Overí sa pri ďalšom preklikaní.
+
+## DEVOPS-006
+
+**npm audit: zraniteľnosti len vo vývojových knižniciach (vitest/tinypool, undici cez wrangler)** · DEVOPS · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** devDependencies
+- **Aktuálne:** Produkčné závislosti: 0 nálezov. Vývojové: 2 critical, 1 high, 3 moderate – do appky v prehliadači sa nedostanú.
+- **Dôkaz:** SECURITY_AUDIT.md – DEV-03
+- **Oprava:** Aktualizovať vitest a wrangler samostatne s kontrolou (nie hromadne).
+- **Riziko opravy:** nízke
+
+## PERFORMANCE-001
+
+**Nákupy: samostatný dotaz na položky za každý zoznam (N+1)** · PERFORMANCE · P3 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** Nákupy (`/lists`) – `useItems(list.id)` v každej karte
+- **Aktuálne:** 15 otvorených zoznamov = 15 súbežných GET shopping_list_items (spolu 18 volaní pri otvorení obrazovky).
+- **Reprodukcia:** `calls.cjs /lists` – zoznam volaní Supabase pri otvorení obrazovky.
+- **Súbory:** `src/features/lists/ShoppingHub.tsx:186`, `src/features/lists/api.ts:52`
+- **Dôkaz:** 18 volaní, z toho 15× `shopping_list_items?list_id=eq.<id>` v tej istej milisekunde.
+- **Dopad:** Volania bežia súbežne (HTTP/2), takže latencia rastie málo; zato pri realtime zmene sa obnovia všetky a výhodou je okamžité otvorenie zoznamu z cache. Pri desiatkach zoznamov / tisícoch domácností to je zbytočná záťaž.
+- **Oprava:** Jeden dotaz `list_id=in.(…)` a naplnenie cache jednotlivých zoznamov (setQueryData) – až s meraním; zatiaľ nízka priorita.
+- **Riziko opravy:** stredné (cache a realtime invalidácia)
+- **Náročnosť:** M
+- **Zdroj:** TanStack Query – Seeding the query cache
+
+## PERFORMANCE-002
+
+**Pri štarte sa domácnosti načítajú dvakrát** · PERFORMANCE · P3 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** Štart appky (Domov)
+- **Aktuálne:** GET households?select=id,name,created_at v 13. a 384. ms toho istého štartu.
+- **Reprodukcia:** `calls.cjs /` po prihlásení.
+- **Dôkaz:** Zoznam volaní pri otvorení Domova (22 volaní).
+- **Oprava:** Zistiť, ktorý kľúč dotazu/obnova to spôsobuje (pravdepodobne obnovenie cache z telefónu + refetch) – overiť pred opravou.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+
+## PERFORMANCE-003
+
+**Prvé spustenie stiahne celú knihu receptov (~4,9 MB údajov) už na Domove** · PERFORMANCE · P3 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** Domov / kniha receptov (`useBookRecipes`, `loadBook`)
+- **Aktuálne:** Pri prvom prihlásení: book_recipes 3 409 kB + 1 180 kB a book_sources 249 kB + 105 kB (veľkosť rozbalených údajov). Ďalšie štarty používajú kópiu v zariadení (IndexedDB, odtlačok knihy) – to je dobre vyriešené.
+- **Reprodukcia:** `calls.cjs /` v novom prehliadači (bez IndexedDB).
+- **Dôkaz:** Veľkosti odpovedí z Playwright `response.body()`.
+- **Dopad:** Prvý dojem na mobilných dátach (pomalý štart, spotreba dát); pri 3 000 receptoch (cieľ) ~12 MB.
+- **Oprava:** Návrh: na Domove knihu nesťahovať (len naplánované recepty), zoznam knihy bez `ingredients/steps` (detail až pri otvorení). Zmena dátového toku → na schválenie.
+- **Riziko opravy:** stredné
+- **Náročnosť:** M
+- **Poznámky:** Skutočný prenos (gzip) nezmeraný – Resource Timing nevidí cudziu doménu bez Timing-Allow-Origin.
+
+## PRIVACY-002
+
+**Súkromný zoznam: iný člen domácnosti môže cez `list_price_hints` vidieť jeho položky** · PRIVACY · P3 · Open · istota: hypothesis
+
+- **Oblasť / komponent:** DB funkcia `list_price_hints`
+- **Aktuálne:** Kontroluje členstvo v domácnosti namiesto `can_access_list`; id súkromného zoznamu je viditeľné cez `receipts.list_id`. Neoverené – v testovacej DB nie je domácnosť s 2 členmi (otázka O-3).
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-10
+- **Oprava:** Použiť `can_access_list`; regresný test v core_test.
+- **Riziko opravy:** nízke
+
+## PRIVACY-003
+
+**Po odchode posledného člena ostanú fotky bločkov v úložisku navždy** · PRIVACY · P3 · Open · istota: hypothesis
+
+- **Oblasť / komponent:** `leave_household` vs. `delete-account`
+- **Aktuálne:** Riadky sa zmažú, súbory v Storage nie (to robí len zmazanie účtu).
+- **Dôkaz:** SECURITY_AUDIT.md – PRIV-01
+- **Oprava:** Mazanie súborov aj pri zániku domácnosti odchodom.
+- **Riziko opravy:** nízke
+
+## SECURITY-006
+
+**Predvolené práva: nové tabuľky dostanú ALL pre anon aj authenticated, nové funkcie EXECUTE** · SECURITY · P3 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** DB – `pg_default_acl` (príčina SECURITY-001 a SECURITY-007)
+- **Aktuálne:** Ochranu tak drží len RLS a ručné `revoke` v každej migrácii – zabudnutie = diera.
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-06
+- **Oprava:** Migrácia `alter default privileges … revoke` + explicitné granty len tam, kde treba. Zmena práv DB → na schválenie, najprv testovacia DB + core_test.
+- **Riziko opravy:** stredné
+
+## SECURITY-007
+
+**Testovacia DB: pomocná tabuľka `_upload_steps` s plnými právami pre anon, mimo migrácií** · SECURITY · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** Testovacia DB
+- **Aktuálne:** RLS ju zatiaľ blokuje, ale nie je v repozitári ani v migráciách.
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-07
+- **Oprava:** Zistiť pôvod (DEVOPS-005) a buď zahrnúť do migrácie, alebo zmazať (zmazanie = súhlas majiteľa).
+- **Riziko opravy:** nízke
+
+## SECURITY-008
+
+**Edge funkcie vracajú klientovi vnútorný text chyby (`detail`)** · SECURITY · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** parse-voice:219, recipe-ai:403, read-statement:182, normalize-products:284
+- **Aktuálne:** Používateľovi aj prípadnému útočníkovi sa môžu ukázať interné detaily (Gemini, SQL).
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-08
+- **Oprava:** Klientovi len kód chyby, detail do logu.
+- **Riziko opravy:** nízke
+
+## SECURITY-009
+
+**Import receptu z odkazu: ochrana pred SSRF len podľa mena servera, presmerovania sa sledujú pred kontrolou** · SECURITY · P3 · Open · istota: hypothesis
+
+- **Oblasť / komponent:** `supabase/functions/recipe-ai/index.ts:207-233`
+- **Aktuálne:** Odkaz môže cez presmerovanie viesť na vnútornú adresu.
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-09
+- **Oprava:** Kontrolovať každé presmerovanie (redirect: manual) a IP po DNS.
+- **Riziko opravy:** nízke
+
+## SECURITY-010
+
+**Vypnutá ochrana pred uniknutými heslami (test aj ostrá)** · SECURITY · P3 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** Supabase Auth – nastavenie
+- **Aktuálne:** Pri registrácii e-mailom môže používateľ zvoliť heslo známe z únikov.
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-14
+- **Oprava:** Supabase → Authentication → Policies/Passwords → „Leaked password protection“ zapnúť (krok pre majiteľa; v niektorých plánoch je platená).
+- **Riziko opravy:** nízke
+- **Zdroj:** https://supabase.com/docs/guides/auth/password-security
+
+## UI-001
+
+**Šírka 320 px: orezané texty na Domove a v poli zoznamu** · UI · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** Domov (karta Nákupy, Treba vybaviť), zoznam (pole Napíš alebo nadiktuj)
+- **Aktuálne:** „7 polož…“, „Najnovší: T…“, placeholder „Napíš alebo nadiktuj položk“ orezaný; nadpis „Naplánované recepty“ a „Plán týždňa“ sa zalomia na 2 riadky. Preklikanie 11 veľkostí: jediný nález rozloženia celej appky – na Domove pri 320 px sa prekrýva nadpis „NAPLÁNOVANÉ RECEPTY“ s tlačidlom „Plán týždňa“.
+- **Reprodukcia:** testy/audit-ui.cjs, 320×568 (iPhone SE 1. gen.) – fotky domov.png, zoznam.png.
+- **Dôkaz:** Fotky 320×568 z 28. 11.
+- **Oprava:** Kratší placeholder na úzkych displejoch / menšie tlačidlo Nakupovať (len ikona pod 340 px). Overiť s majiteľom, či je 320 px cieľová veľkosť (najmenší podporovaný iPhone má 375 px).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** WCAG 2.2 SC 1.4.10 Reflow (320 CSS px)
+
+## UX-001
+
+**Varenie neznámeho receptu = prázdna obrazovka bez cesty späť** · UX · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** Recepty → Varenie (`/recipes/r/:id/cook`)
+- **Očakávané:** Pri neznámom recepte (starý odkaz, zmazaný recept) správa „Recept sa nenašiel“ a tlačidlo späť – ako na detaile receptu.
+- **Aktuálne:** Úplne prázdna obrazovka (varenie skrýva lištu), jediná cesta je gesto späť.
+- **Reprodukcia:** Otvoriť /recipes/r/neexistujuci-recept/cook (preklikanie 320×568 – fotka varenie.png).
+- **Súbory:** `src/features/recipes/CookPage.tsx`
+- **Dôkaz:** Pred opravou: preklikanie 28. 11. (prázdna fotka). Po oprave: lokálny build staging + Playwright `cook404.cjs`: text „Recepty · Recept sa nenašiel“, ťuk na Späť → /recipes.
+- **Príčina:** `if (!r) return recipes.isPending ? <Spinner /> : null;`
+- **Oprava:** Rovnaká obrazovka „Recept sa nenašiel“ s tlačidlom Späť ako v RecipePage.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** Nielsen #3 User control and freedom, #9 Help users recover from errors
+
+## UX-003
+
+**Výdavky počas načítania ukazujú „Minuté 0 €“** · UX · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** Výdavky (`/analytics`) – súčet obdobia (oba vzhľady)
+- **Očakávané:** Kým súčet nie je načítaný, neukazovať nulu (napr. „–“).
+- **Aktuálne:** Pri pomalej sieti sa ukáže „MINUTÉ 0 €“ a prázdny graf – vyzerá to, že sa nič neminulo.
+- **Reprodukcia:** Spomaliť /rest/v1 o 4 s, otvoriť /analytics, fotka po 1,5 s (`states.cjs`, krok 4).
+- **Súbory:** `src/features/analytics/MoneyPage.tsx`
+- **Dôkaz:** Pred: state-slow.png „MINUTÉ 0€“. Po: text „MINUTÉ –€“.
+- **Príčina:** `const total = o?.total ?? 0` sa vykreslí aj bez údajov.
+- **Oprava:** `sumText` = „–“, kým nie sú údaje.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** Nielsen #1 Visibility of system status
+
+## CONTENT-002
+
+**Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša)** · CONTENT · P4 · Open · istota: confirmed
+
+- **Oblasť / komponent:** Kniha receptov
+- **Aktuálne:** `hraskova_polievka` (Apetit) a `hraskova_polievka_batat` (Kuchyňa Lidla) majú v appke rovnaký názov; podobne `krupicova_kasa` (sladké) a `krupicova_kasa_ranajky` (raňajky). Vo výsledkoch hľadania sa nedajú rozlíšiť. 1 recept bez fotky (`cokoladove_muffiny`). Inak: 1 422 receptov, všetky so zdrojom, postupom aj surovinami.
+- **Reprodukcia:** SQL nad book_recipes (testovacia DB, 28. 11.).
+- **Oprava:** Ponechať názov zo zdroja (pravidlo presnej kópie), v zozname ukázať rozlišovací údaj (zdroj alebo kategóriu). Na rozhodnutie majiteľa.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+
+## DATABASE-003
+
+**Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra** · DATABASE · P4 · Open · istota: confirmed
+
+- **Oblasť / komponent:** DB
+- **Aktuálne:** Drobné nekonzistencie; žiadny vplyv na bezpečnosť izolácie.
+- **Dôkaz:** SECURITY_AUDIT.md – DB-03, DB-04, DB-05, SEC-16
+- **Oprava:** Unikátny index (user, household, position), `set search_path = ''`.
+- **Riziko opravy:** nízke
+
+## SECURITY-011
+
+**Drobnosti edge funkcií a RPC: idempotencia `add_item` pred kontrolou prístupu, CORS *, service-role kľúč ako apikey, prevzatie push endpointu, pozvať môže každý člen** · SECURITY · P4 · Open · istota: hypothesis
+
+- **Oblasť / komponent:** add_item, edge funkcie, save_push_subscription
+- **Aktuálne:** Bez praktického dopadu pri dnešnom použití; podrobnosti v správe.
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-11, SEC-12, SEC-13, SEC-15, SEC-17
+- **Oprava:** Postupne pri ďalšej práci na týchto častiach.
+- **Riziko opravy:** nízke
