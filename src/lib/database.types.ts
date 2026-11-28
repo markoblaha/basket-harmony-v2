@@ -531,6 +531,7 @@ export type Database = {
         Returns: string;
       };
       set_recipe_plan_status: { Args: { p_plan_id: string; p_status: string }; Returns: undefined };
+      remove_recipe_plan: { Args: { p_plan_id: string; p_item_ids?: string[] }; Returns: Json };
       reply_request: { Args: { p_message: string; p_request_id: string }; Returns: undefined };
       frequent_items: {
         Args: { p_household_id: string; p_limit?: number };

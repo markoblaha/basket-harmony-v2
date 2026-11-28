@@ -23,6 +23,7 @@ import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendatio
 import { MIN_SHOW } from "./catalog";
 import { RCATS, RCOLS, RCard, art, isCheap, recipeRows, useRecipeFacts } from "./mk";
 import { PlanSheet } from "./sheets";
+import { PlanActions, planDayText, planSortKey } from "./PlanActions";
 import type { Recipe } from "./types";
 
 type Tab = "discover" | "mine" | "plan";
@@ -53,6 +54,8 @@ export function RecipesPage() {
   const [voice, setVoice] = useState(false);
   const [importing, setImporting] = useState<"photo" | "link" | null>(null);
   const [planDay, setPlanDay] = useState<string | null>(null);
+  // panel akcií naplánovaného receptu
+  const [planOpen, setPlanOpen] = useState<string | null>(null);
 
   const open = (r: Recipe, list: Recipe[]) => navigate(`/recipes/r/${encodeURIComponent(r.id)}`, { state: { ids: list.map((x) => x.id) } });
   const card = (r: Recipe, list: Recipe[], wide?: boolean) => <RCard key={r.id} r={r} wide={wide} fav={favs.has(r.id)} fact={facts.get(r.id)} onOpen={() => open(r, list)} />;
@@ -95,6 +98,11 @@ export function RecipesPage() {
   const undated = plans.filter((p) => p.status === "PENDING" && !p.planned_on);
   const overdue = plans.filter((p) => p.status === "PENDING" && !!p.planned_on && p.planned_on < todayK);
   const [moving, setMoving] = useState<{ id: string; key: string } | null>(null);
+  // Naplánované (deň v pláne alebo suroviny v nákupe) – hore v Knihe, najbližšie prvé
+  const listDay = (id: string | null) => (id ? lists.find((l) => l.id === id)?.planned_for : null);
+  const pending = plans
+    .filter((p) => p.status === "PENDING")
+    .sort((a, b) => planSortKey(a, listDay(a.list_id)).localeCompare(planSortKey(b, listDay(b.list_id))));
   const missingRows = planned.flatMap((x) => recipeRows(x.r!, x.p!.portions, recipes.find, est, isHome).filter((row) => !row.home));
   const addPlanned = () => {
     if (!target) return;
@@ -231,6 +239,43 @@ export function RecipesPage() {
                 </>
               ) : (
                 <>
+                  {pending.length > 0 && (
+                    <>
+                      <div className="h2">
+                        {t("rk.plannedSec")}
+                        <button type="button" className="a" onClick={() => setSec("plan")}>
+                          {t("rk.plan")}
+                        </button>
+                      </div>
+                      <div className="rpl" role="list">
+                        {pending.map((p) => {
+                          const r = recipes.find(p.recipe_key);
+                          const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
+                          const list = p.list_id ? lists.find((l) => l.id === p.list_id) : undefined;
+                          const d = p.planned_on || list?.planned_for;
+                          const late = !!d && d < todayK;
+                          return (
+                            <button type="button" role="listitem" key={p.id} className={`rpl-c${g ? " glass2" : ""}`} onClick={() => setPlanOpen(p.id)} aria-label={t("rk.paAria", { name: p.recipe_name })}>
+                              <span className={`rpl-ph${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} s={44} />}</span>
+                              <span className="rpl-tx">
+                                <b>{p.recipe_name}</b>
+                                <small className={late ? "late" : undefined}>
+                                  <I n="calendar-blank" />
+                                  {planDayText(p, list?.planned_for)}
+                                </small>
+                                {list && (
+                                  <small>
+                                    <I n="basket" />
+                                    {list.name}
+                                  </small>
+                                )}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
                   {shots.length > 0 && (
                   <button type="button" className="tentry" onClick={() => navigate("/recipes/taste")}>
                     <span className="te-ph">
@@ -376,7 +421,7 @@ export function RecipesPage() {
                       key={x.k}
                       className="row tap"
                       onClick={() =>
-                        x.r ? navigate(`/recipes/r/${encodeURIComponent(x.r.id)}`, { state: { ids: planned.map((y) => y.r!.id) } }) : setPlanDay(x.k)
+                        x.p ? setPlanOpen(x.p.id) : setPlanDay(x.k)
                       }
                     >
                       <span className="dayc">
@@ -425,7 +470,7 @@ export function RecipesPage() {
                           .join(" · ");
                         return (
                           <div key={p.id} className="row">
-                            <button type="button" className="rmain" onClick={() => r && navigate(`/recipes/r/${encodeURIComponent(r.id)}`)} disabled={!r}>
+                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-label={t("rk.paAria", { name: p.recipe_name })}>
                               <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
                               <div className="tx">
                                 <b>{p.recipe_name}</b>
@@ -476,6 +521,7 @@ export function RecipesPage() {
       <ImportSheet open={!!importing} source={importing ?? "photo"} onClose={() => setImporting(null)} />
       <PlanSheet open={!!planDay} day={planDay} onClose={() => setPlanDay(null)} />
       <PlanSheet open={!!moving} rid={moving?.key} planId={moving?.id} onClose={() => setMoving(null)} />
+      <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
     </div>
   );
 }

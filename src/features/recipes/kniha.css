@@ -239,3 +239,47 @@
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .bhm .tr-b.on .ico { background: #fff; color: #ff375f; box-shadow: 0 8px 22px -8px rgb(255 55 95 / .7); }
+
+/* ---------- Naplánované recepty (Recepty → Kniha, hore): vodorovné karty, ťuk = panel akcií (PlanActions) */
+.bhm .rpl { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: -2px -18px 0; padding: 2px 18px 6px; scroll-snap-type: x proximity; scroll-padding: 0 18px; }
+.bhm .rpl::-webkit-scrollbar { display: none; }
+.bhm .rpl-c { flex: none; width: 236px; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 22px; background: var(--card); box-shadow: var(--sh); text-align: left; color: inherit; scroll-snap-align: start; transition: transform 300ms var(--ease-spring); }
+.bhm .rpl-c:active { transform: scale(.97); transition-duration: 90ms; }
+.g .bhm .rpl-c { background: var(--glass2); -webkit-backdrop-filter: blur(30px) saturate(1.9); backdrop-filter: blur(30px) saturate(1.9); }
+.bhm .rpl-ph { flex: none; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background-size: cover; background-position: center; overflow: hidden; }
+.bhm .rpl-tx { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bhm .rpl-tx b { font-size: 15.5px; font-weight: 700; line-height: 1.2; letter-spacing: -.2px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.bhm .rpl-tx small { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; color: var(--sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bhm .rpl-tx small .ico { width: 14px; height: 14px; flex: none; }
+.bhm .rpl-tx small.late { color: var(--honey); font-weight: 650; }
+
+/* ---------- Panel akcií naplánovaného receptu */
+.bhm .pa-head { align-items: center; gap: 14px; }
+.bhm .pa-head .th.lg { background-size: cover; background-position: center; }
+.bhm .pa-head h2 { text-wrap: balance; }
+.bhm .pa-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.bhm .pa-tag { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 4px 10px 4px 8px; border-radius: 99px; background: var(--card2); color: var(--sec); font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bhm .pa-tag .ico { width: 14px; height: 14px; flex: none; }
+.bhm .pa-tag.warn { background: var(--honeys, var(--card2)); color: var(--honey); }
+.bhm .pa-sheet .sh-body > .btn.full { margin-bottom: 12px; }
+.bhm .pa-menu > button .chev { margin-left: auto; width: 16px; height: 16px; color: var(--ter); }
+.bhm .pa-menu > button:disabled { opacity: .5; }
+.bhm .pa-q { font-size: 18px !important; font-weight: 750; letter-spacing: -.3px; margin-bottom: 6px !important; text-wrap: balance; }
+.bhm .pa-ing { display: flex; flex-direction: column; margin: 4px 0 16px; border-radius: 18px; background: var(--card); overflow: hidden; max-height: 42vh; overflow-y: auto; }
+.bhm .pa-it { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; text-align: left; color: inherit; }
+.bhm .pa-it + .pa-it { border-top: 1px solid var(--line); }
+.bhm .pa-box { flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--line2, var(--ter)); color: var(--onpri); transition: background-color var(--dur-2), box-shadow var(--dur-2); }
+.bhm .pa-box .ico { width: 14px; height: 14px; }
+.bhm .pa-it.on .pa-box { background: var(--danger); box-shadow: none; color: #fff; }
+.bhm .pa-it.bought { opacity: .55; }
+.bhm .pa-it.bought .pa-box { background: var(--card2); box-shadow: none; color: var(--sec); }
+.bhm .pa-it-t { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.bhm .pa-it-t b { font-size: 16px; font-weight: 620; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bhm .pa-it-t small { font-size: 13px; color: var(--sec); }
+.bhm .pa-it-t small:empty { display: none; }
+.bhm .pa-it.on .pa-it-t b { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--danger) 70%, transparent); text-decoration-thickness: 1.5px; }
+.bhm .pa-menu > button .mv { max-width: 52%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.bhm .pa-sel { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 2px 8px; font-size: 13.5px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .pa-sel button { min-height: 36px; padding: 0 4px; font-weight: 700; color: var(--acc); }
+.bhm .pa-act { display: flex; flex-direction: column; gap: 10px; }
+.bhm .pa-act .btn { white-space: normal; text-align: center; line-height: 1.2; }

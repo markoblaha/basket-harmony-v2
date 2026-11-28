@@ -344,6 +344,19 @@ nepreskočí; `napovedy.cjs` a celá ukážka `sprievodca.cjs FLOW=all` (37 krok
 
 ## Otvorené (návrhy čakajú na rozhodnutie majiteľa)
 
+- **Naplánované recepty – akcie (28. 11., pokyn majiteľa „neviem vymazať recept, ku ktorému mám nákup“):** ťuk na
+  naplánovaný recept (Domov, Recepty → Kniha → nová sekcia **Naplánované** hore, Plán týždňa – dni aj „Bez dňa“ /
+  „Z minulých dní“) otvorí panel `features/recipes/PlanActions.tsx`: fotka, názov, deň (minulý oranžovo) a nákup,
+  Variť, Otvoriť recept, Otvoriť nákup, Zmeniť deň (`PlanSheet`), Označiť ako uvarené (`cook_recipe`), Odstrániť
+  z plánu. Odstránenie ukáže suroviny receptu v jeho nákupe (položky s poznámkou „na <recept>“): nekúpené označené,
+  spoločné s iným receptom nie, kúpené len na ukážku; „Nič nemazať / Označiť všetko“. Plán aj vybrané suroviny zmizne
+  jednou akciou v DB – nová migrácia `20261128000051_remove_recipe_plan` (`remove_recipe_plan(p_plan_id, p_item_ids)`:
+  člen domácnosti, len PENDING, maže len OPEN položky zo zoznamu plánu, vráti zmazané). Hláška má „Vrátiť“ (plán znova
+  PENDING + suroviny späť cez add_item). ▶ na Domove ostáva (rovno Variť); Domov ukazuje 2 najbližšie podľa dňa.
+  Migrácia je nasadená v testovacej DB, **do ostrej treba pri zlúčení**. Overené na testovacej DB s testovacím účtom
+  (recept → nákup 23 surovín → Domov → panel → odstrániť 22 → plán DISMISSED, 1 ostala → Vrátiť → 23 a PENDING →
+  Recepty → Naplánované), Teplá tmavá a Sklo svetlé. Ukážka v appke (prototyp) túto novinku zatiaľ nemá.
+
 - **Zoznam z receptu má názov receptu (27. 11., pokyn majiteľa):** v paneli Pridať suroviny (`AddRecipeSheet` v
   `features/recipes/sheets.tsx`) je predvolený názov nového zoznamu názov receptu (predtým „Nákup k receptu“), dá sa
   prepísať; rovnako v ukážke (`prototyp/src/recipes.jsx`, text sprievodcu). Overené v appke s testovacím účtom.

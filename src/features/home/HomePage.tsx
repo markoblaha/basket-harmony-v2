@@ -4,7 +4,7 @@
  * Naplánované recepty · Rýchlo. Každý riadok má jednu hlavnú akciu vpravo.
  * Dáta: zoznamy, nákupy a bločky z features/lists/api, recepty z features/recipes/api.
  */
-import { Fragment, useMemo, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { ErrorState, Spinner } from "@/components/ui";
 import { useToast } from "@/components/toast";
@@ -14,6 +14,7 @@ import { useProfiles } from "@/features/household/api";
 import { useListEstimate } from "@/features/lists/estimate";
 import { useRecipePlans, useRecipes } from "@/features/recipes/api";
 import { recipeTime } from "@/features/recipes/logic";
+import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanActions";
 import { useHubSessions, useItems, useListStats, useLists, useStartShopping, type Session, type ShoppingList } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
@@ -96,6 +97,8 @@ export function HomePage() {
   const plans = useRecipePlans(household.id);
   const recipes = useRecipes(household.id, { defer: true });
   const names = useProfiles().data;
+  // panel akcií naplánovaného receptu (ťuk na riadok)
+  const [planOpen, setPlanOpen] = useState<string | null>(null);
 
   const { open, missing } = useMemo(() => {
     const all = lists.data ?? [];
@@ -115,8 +118,12 @@ export function HomePage() {
   const liveList = live ? open.find((l) => l.id === live.list_id) : undefined;
   const next = open.find((l) => l.id !== liveList?.id && (stats.data?.get(l.id)?.open ?? 0) > 0) ?? open.find((l) => l.id !== liveList?.id);
   const mySession = (sessions.data ?? []).find((s) => s.shopper_id === me && s.list_id === next?.id);
-  const planned = (plans.data ?? []).filter((p) => p.status === "PENDING").slice(0, 2);
   const listById = new Map((lists.data ?? []).map((l) => [l.id, l]));
+  // dva najbližšie neuvarené (podľa dňa v pláne alebo dňa nákupu, bez dňa na konci)
+  const planned = (plans.data ?? [])
+    .filter((p) => p.status === "PENDING")
+    .sort((a, b) => planSortKey(a, a.list_id ? listById.get(a.list_id)?.planned_for : null).localeCompare(planSortKey(b, b.list_id ? listById.get(b.list_id)?.planned_for : null)))
+    .slice(0, 2);
 
   const quick: [string, string, () => void][] = [
     ["plus", t("home.qaAdd"), () => (next ? navigate(`/lists/${next.id}`) : navigate("/lists?novy=1"))],
@@ -201,15 +208,15 @@ export function HomePage() {
               planned.map((p) => {
                 const r = recipes.find(p.recipe_key);
                 const art = recipeArt(p.recipe_key, p.recipe_name);
-                const day = p.list_id && listById.get(p.list_id)?.planned_for;
-                const sub = [relDay(day || p.created_at), r ? recipeTime(r) : ""].filter(Boolean).join(" · ");
+                const list = p.list_id ? listById.get(p.list_id) : undefined;
+                const sub = [planDayText(p, list?.planned_for), list ? t("rk.ingIn", { name: list.name }) : r ? recipeTime(r) : ""].filter(Boolean).join(" · ");
                 return (
                   <HRow
                     key={p.id}
                     g={g}
                     lead={art.pic ? <span className={`th tph pic-${art.pic}`} /> : <span className={`th bg-${art.bg}`}><E k={art.e} /></span>}
-                    onClick={() => navigate(`/recipes/r/${encodeURIComponent(p.recipe_key)}`)}
-                    label={t("home.recipeAria", { name: p.recipe_name })}
+                    onClick={() => setPlanOpen(p.id)}
+                    label={t("rk.paAria", { name: p.recipe_name })}
                     title={p.recipe_name}
                     sub={sub}
                     action={
@@ -246,6 +253,7 @@ export function HomePage() {
           </HSec>
       </MkHeader>
       <div className="tab-space" />
+      <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
     </div>
   );
 }

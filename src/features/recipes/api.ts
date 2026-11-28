@@ -433,6 +433,28 @@ export function useSetPlanStatus(householdId: string) {
   });
 }
 
+/** Položka zmazaná spolu s receptom z plánu – na „Vrátiť“. */
+export type RemovedItem = { name: string; quantity: number | null; unit: string | null; note: string | null; category_id: string };
+
+/** Odstránenie receptu z plánu aj s vybranými (nekúpenými) surovinami v jeho nákupe – jednou akciou v DB. */
+export function useRemovePlan(householdId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { id: string; itemIds: string[] }) => {
+      const { data, error } = await supabase.rpc("remove_recipe_plan", { p_plan_id: v.id, p_item_ids: v.itemIds });
+      if (error) throw error;
+      return ((data as { removed?: RemovedItem[] } | null)?.removed ?? []) as RemovedItem[];
+    },
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: recipeKeys.plans(householdId) }),
+        qc.invalidateQueries({ queryKey: ["items"] }),
+        qc.invalidateQueries({ queryKey: ["lists"] }),
+        qc.invalidateQueries({ queryKey: ["list-stats"] }),
+      ]),
+  });
+}
+
 /* ------------------------------------------------------------------ Gemini (edge funkcia recipe-ai) */
 /** Zoznam potravín pre Gemini, aby suroviny priradil ku kľúčom (kvôli výžive a baleniam). */
 const FOOD_LIST = Object.entries(FOODS).map(([k, f]) => `${k}=${f.name}`).join("; ");

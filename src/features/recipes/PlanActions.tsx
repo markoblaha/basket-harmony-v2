@@ -1,0 +1,280 @@
+/**
+ * Panel akcií naplánovaného receptu (Domov, Recepty → Naplánované, Plán týždňa).
+ *
+ * Hlavička: fotka, názov, deň a nákup. Hlavná akcia Variť, potom Otvoriť recept, Otvoriť nákup, Zmeniť deň,
+ * Označiť ako uvarené a Odstrániť z plánu. Odstránenie ukáže suroviny receptu v nákupe (nekúpené predvolene
+ * označené, spoločné s iným receptom nie, kúpené len na ukážku) – recept aj vybrané suroviny zmizne jednou akciou
+ * v databáze (`remove_recipe_plan`), hláška má „Vrátiť“.
+ */
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router";
+import { useToast } from "@/components/toast";
+import { haptic } from "@/components/kit";
+import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useAddItem, useItems, useLists } from "@/features/lists/api";
+import { fmtQty } from "@/features/lists/ListParts";
+import { dayLabel, isoDay } from "@/features/lists/dates";
+import { errorMessage } from "@/lib/errors";
+import { formatDateTime, t, tn } from "@/i18n";
+import { Sheet } from "@/mockup/Sheet";
+import { E, I } from "@/mockup/ui";
+import { Btn } from "@/mockup/kit";
+import { useCookRecipe, useRecipePlans, useRecipes, useRemovePlan, useSetPlanStatus, type RecipePlan } from "./api";
+import { art } from "./mk";
+import { PlanSheet } from "./sheets";
+
+/** Deň plánu: deň v pláne týždňa, inak deň nákupu, inak „Bez dňa“; minulé dni ako „bolo na pi 21. 11.“. */
+export function planDayText(p: RecipePlan, listDay?: string | null) {
+  const d = p.planned_on || listDay || null;
+  if (!d) return t("rk.noDay");
+  if (d < isoDay(new Date())) return t("rk.wasOn", { day: formatDateTime(`${d}T12:00:00`, { weekday: "short", day: "numeric", month: "numeric" }) });
+  return dayLabel(d);
+}
+
+/** Poradie naplánovaných: najprv s dňom (od najskoršieho), potom bez dňa. */
+export function planSortKey(p: RecipePlan, listDay?: string | null) {
+  return p.planned_on || listDay || "9999-12-31";
+}
+
+export function PlanActions({ planId, onClose }: { planId: string | null; onClose: () => void }) {
+  const { household } = useHousehold();
+  const navigate = useNavigate();
+  const toast = useToast();
+  const plans = useRecipePlans(household.id).data ?? [];
+  const recipes = useRecipes(household.id);
+  const lists = useLists(household.id).data ?? [];
+  const cook = useCookRecipe(household.id);
+  const removePlan = useRemovePlan(household.id);
+  const setStatus = useSetPlanStatus(household.id);
+  const addItem = useAddItem();
+
+  // Počas zatvárania ostane posledný plán (panel pri animácii nezmení obsah).
+  const found = planId ? plans.find((p) => p.id === planId) : undefined;
+  const last = useRef<RecipePlan | undefined>(undefined);
+  if (found) last.current = found;
+  const p = found ?? last.current;
+  const open = !!planId && !!found && found.status === "PENDING";
+
+  const list = p?.list_id ? lists.find((l) => l.id === p.list_id) : undefined;
+  const items = useItems(list?.id).data ?? [];
+  const r = p ? recipes.find(p.recipe_key) : undefined;
+  const a = art(r ?? { id: p?.recipe_key ?? "", name: p?.recipe_name ?? "", mine: false });
+
+  // Suroviny receptu v jeho nákupe: poznámka „… · na <recept>“ (rovnako ich zoskupuje zoznam).
+  const others = plans.filter((x) => x.status === "PENDING" && x.id !== p?.id).map((x) => x.recipe_name);
+  const ing = useMemo(
+    () =>
+      p
+        ? items
+            .filter((it) => !!it.note && it.note.includes(p.recipe_name))
+            .map((it) => ({ it, bought: it.status !== "OPEN", shared: others.find((o) => o !== p.recipe_name && it.note!.includes(o)) ?? null }))
+        : [],
+    [items, p?.recipe_name, others.join("|")], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const openIng = ing.filter((x) => !x.bought);
+
+  const [mode, setMode] = useState<"menu" | "remove">("menu");
+  const [pick, setPick] = useState<Set<string>>(new Set());
+  const [moving, setMoving] = useState<{ id: string; key: string } | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    setMode("menu");
+  }, [open, planId]);
+  // nekúpené suroviny len tohto receptu sú predvolene označené; spoločné s iným receptom nie
+  useEffect(() => {
+    if (mode === "remove") setPick(new Set(openIng.filter((x) => !x.shared).map((x) => x.it.id)));
+  }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const fail = (e: unknown) => toast.show(errorMessage(e), "error");
+  const go = (to: string) => {
+    onClose();
+    navigate(to);
+  };
+
+  const markCooked = () => {
+    if (!p) return;
+    cook.mutate(
+      { key: p.recipe_key, name: p.recipe_name, portions: p.portions, seconds: -1 },
+      {
+        onSuccess: () => {
+          haptic([8, 40, 14]);
+          toast.show(t("rk.paCookedDone", { name: p.recipe_name }), "success");
+          onClose();
+        },
+        onError: fail,
+      },
+    );
+  };
+
+  const remove = () => {
+    if (!p) return;
+    const ids = openIng.filter((x) => pick.has(x.it.id)).map((x) => x.it.id);
+    const listId = p.list_id;
+    removePlan.mutate(
+      { id: p.id, itemIds: ids },
+      {
+        onSuccess: (removed) => {
+          haptic([8, 40, 14]);
+          onClose();
+          toast.show(
+            removed.length ? t("rk.paRemovedWith", { name: p.recipe_name, items: tn("rk.ingredientsAcc", removed.length) }) : t("rk.paRemoved", { name: p.recipe_name }),
+            "info",
+            {
+              // Vrátiť: plán znova čaká a zmazané suroviny sa pridajú späť do toho istého nákupu
+              undo: () => {
+                setStatus.mutate({ id: p.id, status: "PENDING" }, { onError: fail });
+                if (listId)
+                  for (const it of removed)
+                    addItem.mutate({ listId, name: it.name, quantity: it.quantity, unit: it.unit, note: it.note, categoryId: it.category_id }, { onError: fail });
+              },
+            },
+          );
+        },
+        onError: fail,
+      },
+    );
+  };
+
+  const nPick = openIng.filter((x) => pick.has(x.it.id)).length;
+  const day = p ? planDayText(p, list?.planned_for) : "";
+  const dd = p ? p.planned_on || list?.planned_for : null;
+  const overdue = !!dd && dd < isoDay(new Date());
+
+  return (
+    <>
+      <Sheet open={open} onClose={onClose} label={p ? t("rk.paAria", { name: p.recipe_name }) : ""} cls="pa-sheet">
+        {p && (
+          <>
+            <div className="sh-head pa-head">
+              <span className={`th lg${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} s={40} />}</span>
+              <div className="grow">
+                <h2>{p.recipe_name}</h2>
+                <div className="pa-tags">
+                  <span className={`pa-tag${overdue ? " warn" : ""}`}>
+                    <I n="calendar-blank" />
+                    {day}
+                  </span>
+                  <span className="pa-tag">
+                    <I n="basket" />
+                    {list ? `${list.name}${openIng.length ? ` · ${tn("rk.ingredients", openIng.length)}` : ""}` : t("rk.paNoList")}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="sh-body">
+              {mode === "menu" ? (
+                <>
+                  {r ? (
+                    <Btn cls="pri full" onClick={() => go(`/recipes/r/${encodeURIComponent(p.recipe_key)}/cook`)}>
+                      <I n="play" />
+                      {t("rk.paCook")}
+                    </Btn>
+                  ) : (
+                    <p className="meta">{t("rk.paGone")}</p>
+                  )}
+                  <div className="menu pa-menu">
+                    {r && (
+                      <button type="button" onClick={() => go(`/recipes/r/${encodeURIComponent(p.recipe_key)}`)}>
+                        <I n="book-open-text" />
+                        {t("rk.paOpen")}
+                        <I n="caret-right" w="bold" cls="chev" />
+                      </button>
+                    )}
+                    {list && (
+                      <button type="button" onClick={() => go(`/lists/${list.id}`)}>
+                        <I n="basket" />
+                        {t("rk.paList")}
+                        <span className="mv">{list.name}</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMoving({ id: p.id, key: p.recipe_key });
+                        onClose();
+                      }}
+                    >
+                      <I n="calendar-blank" />
+                      {t("rk.paDay")}
+                      <span className="mv">{day}</span>
+                    </button>
+                    <button type="button" onClick={markCooked} disabled={cook.isPending}>
+                      <I n="check-circle" />
+                      {t("rk.paCooked")}
+                    </button>
+                    <button type="button" className="dng" onClick={() => setMode("remove")}>
+                      <I n="trash" />
+                      {t("rk.paRemove")}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="confirm pa-confirm">
+                  <p className="pa-q">{t("rk.paRemoveQ", { name: p.recipe_name })}</p>
+                  {ing.length > 0 && list ? (
+                    <>
+                      <p className="meta">{t("rk.paIngHint", { name: list.name })}</p>
+                      {openIng.length > 1 && (
+                        <div className="pa-sel">
+                          <span>{t("rk.paPicked", { n: nPick, of: openIng.length })}</span>
+                          <button type="button" onClick={() => setPick(nPick ? new Set() : new Set(openIng.map((x) => x.it.id)))}>
+                            {nPick ? t("rk.paNone") : t("rk.paAll")}
+                          </button>
+                        </div>
+                      )}
+                      <div className="pa-ing" role="group" aria-label={t("rk.paIngHint", { name: list.name })}>
+                        {ing.map(({ it, bought, shared }) => {
+                          const on = !bought && pick.has(it.id);
+                          return (
+                            <button
+                              type="button"
+                              key={it.id}
+                              role="checkbox"
+                              aria-checked={on}
+                              disabled={bought}
+                              className={`pa-it${on ? " on" : ""}${bought ? " bought" : ""}`}
+                              onClick={() =>
+                                setPick((s) => {
+                                  const n = new Set(s);
+                                  if (n.has(it.id)) n.delete(it.id);
+                                  else n.add(it.id);
+                                  return n;
+                                })
+                              }
+                            >
+                              <span className="pa-box">{(on || bought) && <I n="check" w="bold" />}</span>
+                              <span className="pa-it-t">
+                                <b>{it.name}</b>
+                                <small>
+                                  {[it.quantity && (it.quantity !== 1 || (it.unit && it.unit !== "ks")) ? fmtQty(it.quantity, it.unit) : null, bought ? t("rk.paInCart") : shared ? t("rk.paShared", { name: shared }) : null]
+                                    .filter(Boolean)
+                                    .join(" · ")}
+                                </small>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  ) : (
+                    <p className="meta">{t("rk.paRemoveInfo")}</p>
+                  )}
+                  <div className="pa-act">
+                    <Btn cls="danger full" onClick={remove} disabled={removePlan.isPending}>
+                      <I n="trash" />
+                      {nPick ? t("rk.paRemoveWith", { items: tn("rk.ingredientsAcc", nPick) }) : t("rk.paRemoveBtn")}
+                    </Btn>
+                    <Btn cls="soft full" onClick={() => setMode("menu")}>
+                      {t("rk.paBack")}
+                    </Btn>
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </Sheet>
+      <PlanSheet open={!!moving} rid={moving?.key} planId={moving?.id} onClose={() => setMoving(null)} />
+    </>
+  );
+}
