@@ -633,17 +633,18 @@
    "id": "PERFORMANCE-006",
    "category": "PERFORMANCE",
    "severity": "P2",
-   "status": "Open",
+   "status": "Fixed",
    "confidence": "confirmed",
    "title": "Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26)",
    "area": "`/recipes/c/cat/:id` (CollectionPage)",
    "actual": "cls.cjs (lokálne, 2 behy): Polievky 0,706 – ~0,7 s po otvorení sa karty posunú o ~420 px nadol a zmenšia (obrázok 200 → 178 px, karta 196 → 164 px); Všetky 0,061 – po ~3,5 s sa karta posunie o 190 px. Preklikanie na nasadenej adrese: 0,263.",
    "repro": "node cls.cjs <adresa> \"/recipes/c/cat/polievky\" (scratchpad tools) – Layout Instability API so zdrojmi posunu.",
-   "root_cause": "Neznáma. Overené, že to NIE JE načítanie cien (čakanie na item_catalog pred vykreslením mriežky nič nezmenilo – zmena vrátená). Podozrenie: zmena rozloženia mriežky/hlavičky (MkHeader, podkategórie) alebo obnova polohy posúvania po prechode.",
+   "root_cause": "Snímky prvých sekúnd: (1) kým sa kniha načíta z IndexedDB, „0 receptov · Zatiaľ prázdne“; (2) riadok podkategórií sa vloží nad karty ~0,75 s; (3) poradie „Z toho, čo mám“ sa po dopočítaní surovín na pozadí (facts.peek → done) zmení ~1,2 s.",
    "fix": "Zaznamenať sériu snímok počas prvej sekundy a zistiť, čo pribudne nad mriežkou; potom rezervovať miesto.",
    "risk": "nízke",
    "complexity": "S–M",
-   "source": "https://web.dev/articles/cls"
+   "source": "https://web.dev/articles/cls",
+   "notes": "Oprava v CollectionPage: podkategórie od začiatku z pevného zoznamu SUBCATS, mriežka až po načítaní a facts.done (pri triedení podľa času hneď). Lokálne (staging build): Polievky, Sladké, Všetky CLS 0. Na nasadenej adrese overiť po pushi (GitHub blokovaný)."
   },
   {
    "id": "FRONTEND-001",
@@ -677,6 +678,32 @@
    "area": "`src/features/voice/live.ts:177`, `src/features/more/push.ts`",
    "actual": "Pravidlo CLAUDE.md „prístup k dátam v features/*/api.ts“: 4 volania RPC sú v iných súboroch (push.ts funguje ako api modul). Inak kód drží pravidlá: 1 výskyt `any`, 19 prázdnych catch (takmer všetky okolo localStorage – zámerne).",
    "fix": "Presunúť do api.ts pri najbližšej úprave týchto častí.",
+   "risk": "nízke",
+   "complexity": "S"
+  },
+  {
+   "id": "PERFORMANCE-007",
+   "category": "PERFORMANCE",
+   "severity": "P2",
+   "status": "Open",
+   "confidence": "confirmed",
+   "title": "Recepty (pri prvom načítaní) a varenie: obsah poskakuje (CLS 0,29 a 0,46)",
+   "area": "`/recipes`, `/recipes/r/:id/cook`",
+   "actual": "audit-ui.cjs lokálne 390 px: recepty 0,285 (prvá obrazovka po prihlásení – kniha sa ešte načítava), varenie 0,46. Predtým neotestované (varenie malo v preklikaní neplatný recept).",
+   "fix": "Rovnaký postup ako PERFORMANCE-005/006: snímky prvých sekúnd (frames.cjs), rezervovať miesto alebo ukázať obsah naraz.",
+   "risk": "nízke",
+   "complexity": "S–M"
+  },
+  {
+   "id": "UI-002",
+   "category": "UI",
+   "severity": "P3",
+   "status": "Open",
+   "confidence": "hypothesis",
+   "title": "Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami",
+   "area": "`/recipes/r/:id/cook` (zvýraznenie surovín a množstiev v texte kroku)",
+   "actual": "Preklikanie 320×568: prekrytie „mrkvy“ a „Hovädzie (1 kg)“ – pravdepodobne podklad zvýraznenia s okrajom zasahuje do susedného riadku. Overiť fotkou.",
+   "fix": "Zvýrazneniu dať `box-decoration-break: clone` a menší zvislý okraj alebo väčší riadkovanie.",
    "risk": "nízke",
    "complexity": "S"
   }

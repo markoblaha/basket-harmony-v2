@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 12 | 21 | 5 | 42 |
+| Počet | 0 | 4 | 13 | 22 | 5 | 44 |
 
-Stavy: Open 14, Confirmed 3, In Progress 2, Fixed 4, Verified 12, Requires Approval 7.  
-Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 3, CONTENT 2, DEVOPS 7.
+Stavy: Open 15, Confirmed 3, In Progress 2, Fixed 5, Verified 12, Requires Approval 7.  
+Kategórie: UI 2, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, PRIVACY 3, CONTENT 2, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -22,7 +22,8 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [FRONTEND-001](#frontend-001) | P2 | Verified | Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka) | confirmed |
 | [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
 | [PERFORMANCE-005](#performance-005) | P2 | Verified | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
-| [PERFORMANCE-006](#performance-006) | P2 | Open | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
+| [PERFORMANCE-006](#performance-006) | P2 | Fixed | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
+| [PERFORMANCE-007](#performance-007) | P2 | Open | Recepty (pri prvom načítaní) a varenie: obsah poskakuje (CLS 0,29 a 0,46) | confirmed |
 | [SECURITY-003](#security-003) | P2 | Fixed | read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu) | confirmed |
 | [SECURITY-004](#security-004) | P2 | Requires Approval | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
 | [SECURITY-005](#security-005) | P2 | In Progress | Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy) | confirmed |
@@ -46,6 +47,7 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [SECURITY-009](#security-009) | P3 | Open | Import receptu z odkazu: ochrana pred SSRF len podľa mena servera, presmerovania sa sledujú pred kontrolou | hypothesis |
 | [SECURITY-010](#security-010) | P3 | Requires Approval | Vypnutá ochrana pred uniknutými heslami (test aj ostrá) | confirmed |
 | [UI-001](#ui-001) | P3 | Verified | Šírka 320 px: orezané texty na Domove a v poli zoznamu | confirmed |
+| [UI-002](#ui-002) | P3 | Open | Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami | hypothesis |
 | [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
@@ -201,16 +203,27 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 
 ## PERFORMANCE-006
 
-**Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26)** · PERFORMANCE · P2 · Open · istota: confirmed
+**Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26)** · PERFORMANCE · P2 · Fixed · istota: confirmed
 
 - **Oblasť / komponent:** `/recipes/c/cat/:id` (CollectionPage)
 - **Aktuálne:** cls.cjs (lokálne, 2 behy): Polievky 0,706 – ~0,7 s po otvorení sa karty posunú o ~420 px nadol a zmenšia (obrázok 200 → 178 px, karta 196 → 164 px); Všetky 0,061 – po ~3,5 s sa karta posunie o 190 px. Preklikanie na nasadenej adrese: 0,263.
 - **Reprodukcia:** node cls.cjs <adresa> "/recipes/c/cat/polievky" (scratchpad tools) – Layout Instability API so zdrojmi posunu.
-- **Príčina:** Neznáma. Overené, že to NIE JE načítanie cien (čakanie na item_catalog pred vykreslením mriežky nič nezmenilo – zmena vrátená). Podozrenie: zmena rozloženia mriežky/hlavičky (MkHeader, podkategórie) alebo obnova polohy posúvania po prechode.
+- **Príčina:** Snímky prvých sekúnd: (1) kým sa kniha načíta z IndexedDB, „0 receptov · Zatiaľ prázdne“; (2) riadok podkategórií sa vloží nad karty ~0,75 s; (3) poradie „Z toho, čo mám“ sa po dopočítaní surovín na pozadí (facts.peek → done) zmení ~1,2 s.
 - **Oprava:** Zaznamenať sériu snímok počas prvej sekundy a zistiť, čo pribudne nad mriežkou; potom rezervovať miesto.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S–M
 - **Zdroj:** https://web.dev/articles/cls
+- **Poznámky:** Oprava v CollectionPage: podkategórie od začiatku z pevného zoznamu SUBCATS, mriežka až po načítaní a facts.done (pri triedení podľa času hneď). Lokálne (staging build): Polievky, Sladké, Všetky CLS 0. Na nasadenej adrese overiť po pushi (GitHub blokovaný).
+
+## PERFORMANCE-007
+
+**Recepty (pri prvom načítaní) a varenie: obsah poskakuje (CLS 0,29 a 0,46)** · PERFORMANCE · P2 · Open · istota: confirmed
+
+- **Oblasť / komponent:** `/recipes`, `/recipes/r/:id/cook`
+- **Aktuálne:** audit-ui.cjs lokálne 390 px: recepty 0,285 (prvá obrazovka po prihlásení – kniha sa ešte načítava), varenie 0,46. Predtým neotestované (varenie malo v preklikaní neplatný recept).
+- **Oprava:** Rovnaký postup ako PERFORMANCE-005/006: snímky prvých sekúnd (frames.cjs), rezervovať miesto alebo ukázať obsah naraz.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S–M
 
 ## SECURITY-003
 
@@ -483,6 +496,16 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Náročnosť:** S
 - **Zdroj:** WCAG 2.2 SC 1.4.10 Reflow (320 CSS px)
 - **Poznámky:** Prekryv nadpisu a odkazu opravený v prototype (polish.css, `.hsec-h`), overené: 320×568 Domov 0 nálezov (náhľadová adresa vetvy 28. 11.). Orezanie s „…“ pri 320 px (placeholder, „7 polož…“) ostáva – zámerné skracovanie, nie chyba.
+
+## UI-002
+
+**Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami** · UI · P3 · Open · istota: hypothesis
+
+- **Oblasť / komponent:** `/recipes/r/:id/cook` (zvýraznenie surovín a množstiev v texte kroku)
+- **Aktuálne:** Preklikanie 320×568: prekrytie „mrkvy“ a „Hovädzie (1 kg)“ – pravdepodobne podklad zvýraznenia s okrajom zasahuje do susedného riadku. Overiť fotkou.
+- **Oprava:** Zvýrazneniu dať `box-decoration-break: clone` a menší zvislý okraj alebo väčší riadkovanie.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
 
 ## UX-001
 

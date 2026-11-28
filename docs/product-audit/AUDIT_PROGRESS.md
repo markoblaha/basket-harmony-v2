@@ -1,6 +1,28 @@
 # Priebeh auditu a checkpoint
 
-## Checkpoint – 28. 11. 2026, relácia 1 – tretia časť (posledný stav)
+## Checkpoint – 28. 11. 2026, relácia 1 – štvrtá časť (posledný stav)
+
+**BLOKOVANÉ: GitHub účet majiteľa je označený (flagged)** – „This account is flagged, and therefore cannot authorize a third party
+application“. Push aj čítanie z GitHubu vracia 403, testovaciu appku nejde aktualizovať. Majiteľ píše podpore GitHubu; dovtedy sa
+pracuje lokálne a commity sa zálohujú do balíka (`git bundle`, posielaný majiteľovi). Rozhodnutie majiteľa: počkať, nie obchádzať cez
+Cloudflare API.
+
+- Neodoslané commity od `37ddac8` (posledný na GitHube): N-2 (CI, ESLint, testy v zostavení), N-1 (strop AI, 3 domácnosti), N-3
+  (client_errors + mazanie po 30 dňoch, súhlas majiteľa), PERFORMANCE-006 (kategória receptov CLS 0), dokumentácia.
+- Testovacia appka (`design/v2-mobile-redesign`) dostala push `37ddac8`, ale Cloudflare ho nepostavil (rovnaký commit už postavený pre
+  auditnú vetvu) – stále beží ranná verzia. Prvý ďalší push by mal spustiť zostavenie; overiť `index-*.js` na testovacej adrese.
+- Databáza (testovacia) už má: `20261128125237_ai_global_cap_household_limit`, `20261128125441_client_errors`,
+  `20261128131722_client_errors_retention`. Edge funkcie s novým `guard.ts` (AI_GLOBAL_LIMIT) ešte nenasadené.
+- Náklady AI: majiteľ rieši na konci (cca 5 €/mesiac na domácnosť); poistka N-1 zatiaľ ostáva.
+
+### Ďalší konkrétny krok
+1. Po odznačení GitHubu: `git push origin claude/elegant-faraday-o3dy12` a `git push origin HEAD:design/v2-mobile-redesign`, počkať na nové
+   `index-*.js` na testovacej adrese, spustiť `testy/nakup.cjs` a preklikanie; ak Cloudflare nestavia, majiteľ pozrie Workers → Deployments.
+2. PERFORMANCE-007 (Recepty 0,29, varenie 0,46), UI-002 (varenie 320 px).
+3. Funkčný audit: bloček, recepty → nákup, plán týždňa, zmena hesla, výpis z banky.
+4. ESLint: 70 chýb prístupnosti (klikateľné prvky bez klávesnice) postupne opraviť.
+
+## Checkpoint – 28. 11. 2026, relácia 1 – tretia časť
 
 Majiteľ: „Pokračuj“ (bez pokynu na prenos do testovacej appky, 2. účet ani core_test → nerobené).
 
