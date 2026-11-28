@@ -1,0 +1,12 @@
+# Bezpečnostné hlavičky, ktoré Cloudflare pridá ku každej odpovedi appky (zistenie auditu SECURITY-005, 28. 11. 2026).
+# - nosniff: prehliadač nehádá typ súboru (súbor sa nespustí ako skript, keď ním nie je)
+# - SAMEORIGIN / frame-ancestors 'self': appku nemôže vložiť cudzia stránka (clickjacking); vlastná ukážka v iframe funguje
+# - Referrer-Policy: cudzím stránkam sa neposiela celá adresa (napr. /join/<pozvánka>)
+# - Permissions-Policy: mikrofón a fotoaparát len pre appku samotnú, poloha a platby vypnuté
+# Úplná CSP (skripty, spojenia) je návrh na schválenie – zlé nastavenie by mohlo vypnúť hlas alebo fotky.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=()
