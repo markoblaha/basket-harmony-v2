@@ -57,6 +57,9 @@ export const enCommon: Record<keyof typeof skCommon, string> = {
   "common.loading": "Loading…",
   "common.retry": "Try again",
   "common.loadFailed": "Couldn't load the data",
+  "common.crashTitle": "Something went wrong",
+  "common.crashBody": "This screen couldn't be shown. Your data is safe – try reloading the app or go somewhere else.",
+  "common.reload": "Reload",
 
   "common.undo": "Undo",
   "kit.remove": "Remove",

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
+import { ErrorBoundary } from "./ErrorBoundary";
 import { I } from "@/mockup/ui";
 import { animateChange, setNextTransition } from "./navMotion";
 import { useToast } from "./toast";
@@ -119,7 +120,10 @@ export function AppShell() {
         {/* Čakanie na kód obrazovky je mimo obrazovky: pri prechode ostane stará, kým nie je nová hotová. */}
         <Suspense fallback={null}>
           <div key={screenKey(pathname)} ref={screen} className="screen-in">
-            <Outlet />
+            {/* Chyba jednej obrazovky nezhodí lištu ani appku; po prechode inam sa poistka obnoví (kľúč obrazovky). */}
+            <ErrorBoundary>
+              <Outlet />
+            </ErrorBoundary>
           </div>
         </Suspense>
       </main>

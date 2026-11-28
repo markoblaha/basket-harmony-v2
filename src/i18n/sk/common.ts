@@ -56,6 +56,9 @@ export const skCommon = {
   "common.loading": "Načítavam…",
   "common.retry": "Skúsiť znova",
   "common.loadFailed": "Nepodarilo sa načítať údaje",
+  "common.crashTitle": "Niečo sa pokazilo",
+  "common.crashBody": "Táto obrazovka sa nedala zobraziť. Tvoje údaje sú v poriadku – skús appku obnoviť alebo prejdi inam.",
+  "common.reload": "Obnoviť",
 
   "common.undo": "Vrátiť",
   "kit.remove": "Odstrániť",

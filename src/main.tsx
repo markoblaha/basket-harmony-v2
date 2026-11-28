@@ -5,6 +5,7 @@ import { App } from "./App";
 import { AuthProvider } from "./features/auth/AuthProvider";
 import { ToastProvider } from "./components/toast";
 import { TestEnvBadge } from "./components/ui";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { I18nProvider, getLocale } from "./i18n";
 import { loadLocale, setActiveLocale } from "./i18n/core";
 import { ThemeProvider } from "./theme/ThemeProvider";
@@ -85,7 +86,9 @@ function render() {
         <AuthProvider>
           <ToastProvider>
             <I18nProvider>
-              <App />
+              <ErrorBoundary>
+                <App />
+              </ErrorBoundary>
               <TestEnvBadge />
             </I18nProvider>
           </ToastProvider>
