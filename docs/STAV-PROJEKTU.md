@@ -39,7 +39,7 @@ z prerušeného behu na začiatku ukončí (`end_shopping`).
 1. ~~`main` má 1 zmenu navyše (`9aba9fb`)~~ – HOTOVO 2. 11.: zlúčená do testovacej vetvy, migrácie `receipt_queue`
    a `worker_secret` nasadené v testovacej DB, v trezore testovacej DB je `project_url`. Čítanie bločku na pozadí overené
    (nahratie → databáza → extract-receipt → zjednotenie produktov za ~10 s, náklady v `ai_usage`).
-2. Do ostrej DB chýbajú migrácie testovacej vetvy: `20261021000024_item_unavailable`,
+2. Do ostrej DB chýbajú migrácie testovacej vetvy (aj `20261128000051_remove_recipe_plan` z 28. 11.): `20261021000024_item_unavailable`,
    `…025_shopping_time_finish`, `…026_receipt_match`, `…027_recipes`, `20261022000028_staple_items`,
    `20261030000029_product_kinds` (v testovacej DB nasadená ako 3 kroky: product_kinds, product_kinds_units,
    product_kinds_by_name – súbor v repozitári je ich súčet). Funkciu `normalize-products` v3 (druh) nasadiť aj do ostrej.
