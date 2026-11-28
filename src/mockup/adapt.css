@@ -519,3 +519,10 @@ body.kb-typing .bhm-tabs {
   .bhm .hrow.hhl { animation: none; box-shadow: 0 0 0 3px var(--acc), var(--sh, none); }
   .bhm .hrow .hnew { animation: none; }
 }
+
+/* Karta s akciou (Domov, Nákupy): plocha karty je skutočné tlačidlo .hit pod obsahom, vnorené tlačidlá sú nad ním
+   (prístupnosť: žiadne „tlačidlo v tlačidle“, audit A11Y-001). Vzhľad sa nemení. */
+.bhm .has-hit { position: relative; }
+.bhm .has-hit > .hit { position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bhm .has-hit > .hit:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--acc); }
+.bhm .has-hit button:not(.hit) { position: relative; z-index: 1; }

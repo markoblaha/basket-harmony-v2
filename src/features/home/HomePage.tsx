@@ -4,7 +4,7 @@
  * Naplánované recepty · Rýchlo. Každý riadok má jednu hlavnú akciu vpravo.
  * Dáta: zoznamy, nákupy a bločky z features/lists/api, recepty z features/recipes/api.
  */
-import { Fragment, useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { ErrorState, Spinner } from "@/components/ui";
 import { useToast } from "@/components/toast";
@@ -66,15 +66,13 @@ function HRow({
 }) {
   return (
     <div
-      className={`card hrow${g ? " glass2" : ""}${warn ? " warn" : ""}${onClick ? " tapc" : ""}${fresh ? " hhl" : ""}`}
+      className={`card hrow${g ? " glass2" : ""}${warn ? " warn" : ""}${onClick ? " tapc has-hit" : ""}${fresh ? " hhl" : ""}`}
       style={fresh ? ({ "--hd": `${(fresh - 1) * 420}ms` } as React.CSSProperties) : undefined}
       ref={fresh === 1 ? (n) => void (n && setTimeout(() => n.scrollIntoView({ block: "center", behavior: "smooth" }), 350)) : undefined}
-      role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      aria-label={label}
-      onClick={onClick}
-      onKeyDown={onClick ? (e: KeyboardEvent) => e.key === "Enter" && onClick() : undefined}
     >
+      {/* Klikateľná plocha celej karty ako skutočné tlačidlo pod obsahom – akcia (napr. Nakupovať) je nad ním,
+          takže nie je „tlačidlo v tlačidle“ (audit A11Y-001). Klávesnica aj čítačka ho nájdu, ťuk funguje všade. */}
+      {onClick && <button type="button" className="hit" aria-label={label ?? title} onClick={onClick} />}
       {lead}
       <div className="grow">
         <b>

@@ -249,13 +249,20 @@ function ListCard({
 
   return (
     <div
-      className={`card lcard tapc${g ? " glass2" : ""}${fresh ? " lhl" : ""}`}
-      role="button"
-      tabIndex={0}
+      className={`card lcard tapc has-hit${g ? " glass2" : ""}${fresh ? " lhl" : ""}`}
       {...lp}
-      aria-label={t("ls.openListAria", { name: list.name })}
       ref={fresh ? (n) => void (n && setTimeout(() => n.scrollIntoView({ block: "center", behavior: "smooth" }), 450)) : undefined}
     >
+      {/* Tlačidlo cez celú kartu pre klávesnicu a čítačku (audit A11Y-001). Ťuk a dlhé podržanie rieši karta (lp),
+          preto tu len aktivácia bez ukazovateľa (Enter, medzerník, čítačka: detail === 0) – inak by sa otvorilo dvakrát. */}
+      <button
+        type="button"
+        className="hit"
+        aria-label={t("ls.openListAria", { name: list.name })}
+        onClick={(e) => {
+          if (e.detail === 0) navigate(`/lists/${list.id}`);
+        }}
+      />
       <div className="rowc">
         <div className="grow">
           <div className="ttl tw">
