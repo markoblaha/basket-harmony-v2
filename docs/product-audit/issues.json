@@ -579,13 +579,13 @@
    "risk": "stredné",
    "complexity": "M",
    "source": "https://web.dev/articles/vitals (LCP ≤ 2,5 s na 75. percentile)",
-   "notes": "Rozbor zdrojových máp (28. 11.): hlavný súbor obsahoval react-dom/client (~180 kB min., v balíku react chýbal – samostatný vstup), ďalej ikony mockupu (icons.ts 65 kB zdroj), databázu potravín foods.ts (61 kB), kniha.ts, logic.ts, slovník receptov, lucide-react, ListParts, ShopScreen, itemCatalog – veľa kódu receptov a zoznamu sa sťahuje už na prihlásení. Hotovo: react-dom/client do balíka react → hlavný súbor 784 → 573 kB (gzip 257 → 191 kB), lepšie ukladanie medzi nasadeniami (prvé načítanie rovnako veľké). Ďalej (návrh): recepty (foods, kniha, logic) a ikony načítať lenivo; CSS rozdeliť podľa obrazoviek. Lighthouse po zmene ešte nezmeraný."
+   "notes": "Rozbor zdrojových máp (28. 11.): hlavný súbor obsahoval react-dom/client (~180 kB min., v balíku react chýbal – samostatný vstup), ďalej ikony mockupu (icons.ts 65 kB zdroj), databázu potravín foods.ts (61 kB), kniha.ts, logic.ts, slovník receptov, lucide-react, ListParts, ShopScreen, itemCatalog – veľa kódu receptov a zoznamu sa sťahuje už na prihlásení. Hotovo: react-dom/client do balíka react → hlavný súbor 784 → 573 kB (gzip 257 → 191 kB), lepšie ukladanie medzi nasadeniami (prvé načítanie rovnako veľké). Ďalej (návrh): recepty (foods, kniha, logic) a ikony načítať lenivo; CSS rozdeliť podľa obrazoviek. Lighthouse po zmene ešte nezmeraný. Lighthouse po zmene (náhľad, 3×): výkon 83–85, LCP 3,5–3,6 s, CLS 0 – prvé načítanie podľa očakávania bez zmeny; úspora je pri aktualizáciách."
   },
   {
    "id": "PERFORMANCE-005",
    "category": "PERFORMANCE",
    "severity": "P2",
-   "status": "Fixed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1)",
    "area": "`/analytics` (všetky obdobia)",
@@ -595,7 +595,7 @@
    "risk": "nízke",
    "complexity": "S–M",
    "source": "https://web.dev/articles/cls",
-   "notes": "Súhrn mesiaca rezervuje miesto (`.an-sumr.wait`) a obsah pod súhrnom sa pri prvom načítaní ukáže naraz (`ready`), pri zmene obdobia ostávajú predchádzajúce údaje. cls.cjs lokálne, 2 behy: mesiac 0,63–0,69 → 0,000; minulý mesiac, týždeň, rok 0,000; vzhľad overený fotkami (mesiac, týždeň, rok). Na náhľadovej adrese overiť po pushi. Kategória receptov presunutá do PERFORMANCE-006."
+   "notes": "Súhrn mesiaca rezervuje miesto (`.an-sumr.wait`) a obsah pod súhrnom sa pri prvom načítaní ukáže naraz (`ready`), pri zmene obdobia ostávajú predchádzajúce údaje. cls.cjs lokálne, 2 behy: mesiac 0,63–0,69 → 0,000; minulý mesiac, týždeň, rok 0,000; vzhľad overený fotkami (mesiac, týždeň, rok). Na náhľadovej adrese overiť po pushi. Kategória receptov presunutá do PERFORMANCE-006. Overené na náhľadovej adrese vetvy: mesiac, týždeň, rok CLS 0,000."
   },
   {
    "id": "A11Y-004",
@@ -641,6 +641,41 @@
    "risk": "nízke",
    "complexity": "S–M",
    "source": "https://web.dev/articles/cls"
+  },
+  {
+   "id": "FRONTEND-001",
+   "category": "FRONTEND",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka)",
+   "area": "`src/main.tsx`, `src/components/AppShell.tsx`",
+   "actual": "V kóde nebol žiadny ErrorBoundary ani errorElement. React 19 pri nezachytenej chybe vykresľovania odstráni celý strom – používateľ vidí prázdnu obrazovku bez cesty ďalej a chyba sa nikam nenahlási (DEVOPS-002).",
+   "repro": "Podstrčiť obrazovke padajúci kód (crash.cjs: page.route na chunk MorePage, service worker blokovaný).",
+   "files": [
+    "src/components/ErrorBoundary.tsx",
+    "src/components/AppShell.tsx",
+    "src/main.tsx",
+    "src/i18n/*/common.ts"
+   ],
+   "evidence": "Po oprave lokálne: „Niečo sa pokazilo · Táto obrazovka sa nedala zobraziť… · Obnoviť“, lišta viditeľná, prechod na Domov funguje.",
+   "fix": "ErrorBoundary okolo celej appky a okolo obrazovky v AppShell (kľúč obrazovky ho po prechode obnoví).",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary"
+  },
+  {
+   "id": "FRONTEND-002",
+   "category": "FRONTEND",
+   "severity": "P4",
+   "status": "Open",
+   "confidence": "confirmed",
+   "title": "Volania servera mimo `api.ts` (log_voice_live, push)",
+   "area": "`src/features/voice/live.ts:177`, `src/features/more/push.ts`",
+   "actual": "Pravidlo CLAUDE.md „prístup k dátam v features/*/api.ts“: 4 volania RPC sú v iných súboroch (push.ts funguje ako api modul). Inak kód drží pravidlá: 1 výskyt `any`, 19 prázdnych catch (takmer všetky okolo localStorage – zámerne).",
+   "fix": "Presunúť do api.ts pri najbližšej úprave týchto častí.",
+   "risk": "nízke",
+   "complexity": "S"
   }
  ]
 }

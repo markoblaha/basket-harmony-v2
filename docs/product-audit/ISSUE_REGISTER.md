@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 11 | 21 | 4 | 40 |
+| Počet | 0 | 4 | 12 | 21 | 5 | 42 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 4, Verified 9, Requires Approval 9.  
-Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 3, CONTENT 2, DEVOPS 7.
+Stavy: Open 14, Confirmed 3, In Progress 2, Fixed 4, Verified 10, Requires Approval 9.  
+Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 3, CONTENT 2, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -19,8 +19,9 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 
 | [DEVOPS-001](#devops-001) | P2 | Requires Approval | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
 | [DEVOPS-002](#devops-002) | P2 | Requires Approval | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
+| [FRONTEND-001](#frontend-001) | P2 | Fixed | Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka) | confirmed |
 | [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
-| [PERFORMANCE-005](#performance-005) | P2 | Fixed | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
+| [PERFORMANCE-005](#performance-005) | P2 | Verified | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
 | [PERFORMANCE-006](#performance-006) | P2 | Open | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
 | [SECURITY-003](#security-003) | P2 | Fixed | read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu) | confirmed |
 | [SECURITY-004](#security-004) | P2 | Requires Approval | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
@@ -50,6 +51,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
 | [DATABASE-003](#database-003) | P4 | Open | Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra | confirmed |
 | [DEVOPS-007](#devops-007) | P4 | Verified | Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou | confirmed |
+| [FRONTEND-002](#frontend-002) | P4 | Open | Volania servera mimo `api.ts` (log_voice_live, push) | confirmed |
 | [SECURITY-011](#security-011) | P4 | Open | Drobnosti edge funkcií a RPC: idempotencia `add_item` pred kontrolou prístupu, CORS *, service-role kľúč ako apikey, prevzatie push endpointu, pozvať môže každý člen | hypothesis |
 
 
@@ -154,6 +156,20 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 
 - **Oprava:** `.env.development` = hodnoty z `.env.staging` (testovacia DB). Ostrá zostáva len pre zostavenie main (`.env.production`). Pozor: `vite build` bez `--mode staging` stále berie ostrú (tak to má byť pre main).
 - **Riziko opravy:** nízke
 
+## FRONTEND-001
+
+**Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka)** · FRONTEND · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `src/main.tsx`, `src/components/AppShell.tsx`
+- **Aktuálne:** V kóde nebol žiadny ErrorBoundary ani errorElement. React 19 pri nezachytenej chybe vykresľovania odstráni celý strom – používateľ vidí prázdnu obrazovku bez cesty ďalej a chyba sa nikam nenahlási (DEVOPS-002).
+- **Reprodukcia:** Podstrčiť obrazovke padajúci kód (crash.cjs: page.route na chunk MorePage, service worker blokovaný).
+- **Súbory:** `src/components/ErrorBoundary.tsx`, `src/components/AppShell.tsx`, `src/main.tsx`, `src/i18n/*/common.ts`
+- **Dôkaz:** Po oprave lokálne: „Niečo sa pokazilo · Táto obrazovka sa nedala zobraziť… · Obnoviť“, lišta viditeľná, prechod na Domov funguje.
+- **Oprava:** ErrorBoundary okolo celej appky a okolo obrazovky v AppShell (kľúč obrazovky ho po prechode obnoví).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary
+
 ## PERFORMANCE-004
 
 **Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie** · PERFORMANCE · P2 · In Progress · istota: confirmed
@@ -166,11 +182,11 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 
 - **Riziko opravy:** stredné
 - **Náročnosť:** M
 - **Zdroj:** https://web.dev/articles/vitals (LCP ≤ 2,5 s na 75. percentile)
-- **Poznámky:** Rozbor zdrojových máp (28. 11.): hlavný súbor obsahoval react-dom/client (~180 kB min., v balíku react chýbal – samostatný vstup), ďalej ikony mockupu (icons.ts 65 kB zdroj), databázu potravín foods.ts (61 kB), kniha.ts, logic.ts, slovník receptov, lucide-react, ListParts, ShopScreen, itemCatalog – veľa kódu receptov a zoznamu sa sťahuje už na prihlásení. Hotovo: react-dom/client do balíka react → hlavný súbor 784 → 573 kB (gzip 257 → 191 kB), lepšie ukladanie medzi nasadeniami (prvé načítanie rovnako veľké). Ďalej (návrh): recepty (foods, kniha, logic) a ikony načítať lenivo; CSS rozdeliť podľa obrazoviek. Lighthouse po zmene ešte nezmeraný.
+- **Poznámky:** Rozbor zdrojových máp (28. 11.): hlavný súbor obsahoval react-dom/client (~180 kB min., v balíku react chýbal – samostatný vstup), ďalej ikony mockupu (icons.ts 65 kB zdroj), databázu potravín foods.ts (61 kB), kniha.ts, logic.ts, slovník receptov, lucide-react, ListParts, ShopScreen, itemCatalog – veľa kódu receptov a zoznamu sa sťahuje už na prihlásení. Hotovo: react-dom/client do balíka react → hlavný súbor 784 → 573 kB (gzip 257 → 191 kB), lepšie ukladanie medzi nasadeniami (prvé načítanie rovnako veľké). Ďalej (návrh): recepty (foods, kniha, logic) a ikony načítať lenivo; CSS rozdeliť podľa obrazoviek. Lighthouse po zmene ešte nezmeraný. Lighthouse po zmene (náhľad, 3×): výkon 83–85, LCP 3,5–3,6 s, CLS 0 – prvé načítanie podľa očakávania bez zmeny; úspora je pri aktualizáciách.
 
 ## PERFORMANCE-005
 
-**Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1)** · PERFORMANCE · P2 · Fixed · istota: confirmed
+**Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1)** · PERFORMANCE · P2 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `/analytics` (všetky obdobia)
 - **Aktuálne:** Performance API (layout-shift) v Chromiu 390×844 po prihlásení: analytika 0,518, analytika minulý mesiac 0,476, recepty-kategoria 0,263. Ostatných 33 obrazoviek ≤ 0,032. Medián LCP 36 obrazoviek 654 ms (rýchla sieť), najpomalší Domov 1 748 ms s 21 volaniami Supabase.
@@ -179,7 +195,7 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S–M
 - **Zdroj:** https://web.dev/articles/cls
-- **Poznámky:** Súhrn mesiaca rezervuje miesto (`.an-sumr.wait`) a obsah pod súhrnom sa pri prvom načítaní ukáže naraz (`ready`), pri zmene obdobia ostávajú predchádzajúce údaje. cls.cjs lokálne, 2 behy: mesiac 0,63–0,69 → 0,000; minulý mesiac, týždeň, rok 0,000; vzhľad overený fotkami (mesiac, týždeň, rok). Na náhľadovej adrese overiť po pushi. Kategória receptov presunutá do PERFORMANCE-006.
+- **Poznámky:** Súhrn mesiaca rezervuje miesto (`.an-sumr.wait`) a obsah pod súhrnom sa pri prvom načítaní ukáže naraz (`ready`), pri zmene obdobia ostávajú predchádzajúce údaje. cls.cjs lokálne, 2 behy: mesiac 0,63–0,69 → 0,000; minulý mesiac, týždeň, rok 0,000; vzhľad overený fotkami (mesiac, týždeň, rok). Na náhľadovej adrese overiť po pushi. Kategória receptov presunutá do PERFORMANCE-006. Overené na náhľadovej adrese vetvy: mesiac, týždeň, rok CLS 0,000.
 
 ## PERFORMANCE-006
 
@@ -529,6 +545,16 @@ Kategórie: UI 1, UX 3, A11Y 4, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Detektor porovnáva len viditeľnú časť (orezanú posuvným predkom). Preklikanie zlúčenej verzie: 4 vzhľady × 36 obrazoviek, 0 nálezov.
+
+## FRONTEND-002
+
+**Volania servera mimo `api.ts` (log_voice_live, push)** · FRONTEND · P4 · Open · istota: confirmed
+
+- **Oblasť / komponent:** `src/features/voice/live.ts:177`, `src/features/more/push.ts`
+- **Aktuálne:** Pravidlo CLAUDE.md „prístup k dátam v features/*/api.ts“: 4 volania RPC sú v iných súboroch (push.ts funguje ako api modul). Inak kód drží pravidlá: 1 výskyt `any`, 19 prázdnych catch (takmer všetky okolo localStorage – zámerne).
+- **Oprava:** Presunúť do api.ts pri najbližšej úprave týchto častí.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
 
 ## SECURITY-011
 
