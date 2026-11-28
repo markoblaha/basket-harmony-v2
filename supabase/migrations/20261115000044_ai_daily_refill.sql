@@ -1,6 +1,15 @@
--- Obnovené 28. 11. 2026 (audit DEVOPS-005) z histórie migrácií testovacej DB (verzia 20261115122459) – v testovacej DB
--- nasadené 15. 11., v repozitári chýbalo. Znenie bez zmeny.
--- Rozpočet AI domácnosti sa dopĺňa každý deň (súbor 20261115000044_ai_daily_refill.sql).
+-- =============================================================================
+-- Rozpočet AI domácnosti sa dopĺňa každý deň (ako dáta v mobile s prenosom do ďalšieho dňa).
+-- Predtým: mesačný strop naraz – keby ho niekto (napr. dieťa) minul v prvý týždeň, rodina by bola
+-- bez hlasu do konca mesiaca. Teraz: k danému dňu smie domácnosť minúť len pomernú časť stropu
+-- s rezervou 4 dní, čo nevyužije, ostáva jej. Posledný deň mesiaca je k dispozícii celý strop,
+-- takže mesačný maximálny náklad (a zisk z predplatného) sa nemení.
+--   1. deň (30-dňový mesiac): 5/30 stropu = 0,20 $ na hlas ≈ 20 nákupov hlasom
+--   každý ďalší deň: +0,04 $ ≈ 4 nákupy (bežná rodina minie ~1 nákup denne)
+-- Po vyčerpaní ai_allow hlási AI_MONTH_LIMIT ako doteraz (appka: „zajtra sa doplní“) – edge funkcie sa nemenia.
+-- =============================================================================
+
+-- Podiel mesačného stropu, ktorý smie byť minutý k dnešnému dňu (0–1). Rovnaké hranice mesiaca ako _ai_month_cost (UTC).
 create or replace function public._ai_month_share() returns numeric
 language sql stable set search_path = '' as $$
   select least(1, (extract(day from now()) + 4)

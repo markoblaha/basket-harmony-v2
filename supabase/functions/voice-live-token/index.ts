@@ -2,13 +2,13 @@
 // (gemini-3.5-transcribe-live), aby sa telefón pripojil priamo a kľúč Gemini ostal na serveri.
 //
 // Tok: appka pošle { household_id, locale }. Funkcia overí člena a limit (ai_allow 'voice-live'),
-// zostaví slovník domácnosti (často kupované položky a značky – lepšie rozpozná „Kaiserka“, „Radegast“),
+// zostaví slovník domácnosti (40 najčastejšie kupovaných položiek – lepšie rozpozná „Kaiserka“, „Radegast“),
 // a vytvorí token s pevne zamknutým nastavením (model, jazyk, slovník, len text). Token platí
 // 1 minútu na pripojenie a 6 minút celkovo (najviac ~5 centov), použiť sa dá raz.
 // Odpoveď: { token, model, expiresAt } alebo { error: KÓD }.
 //
 // Náklady: model účtuje ~0,9 centa za minútu streamovaného zvuku. Appka posiela zvuk len počas reči.
-// Do ai_usage sa pri vydaní tokenu zapíše odhad 1 minúty (skutočnú dĺžku server nevidí).
+// Do ai_usage sa pri vydaní tokenu zapíše 15 s; skutočnú dlhšiu reč appka nahlási po relácii (log_voice_live).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { guardAi } from "../_shared/guard.ts";
 
@@ -26,7 +26,13 @@ const CORS = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
-/** Slovník domácnosti: často kupované položky + značky z bločkov (najviac 100 krátkych výrazov). */
+/**
+ * Slovník: položky, ktoré domácnosť kupuje najčastejšie (najviac 40 krátkych výrazov), v NÁHODNOM poradí.
+ * Len to, čo AI sama nepozná (názvy domácnosti); bežné slová pozná aj bez slovníka. Väčší slovník (značky z bločkov,
+ * 500 bežných potravín) sa neosvedčil: pri šume ho model vypisoval ako vetu („Max - Golden Turtle - …“, 13. 11. 2026)
+ * a nezrozumiteľnú reč zvádzal na tovar („ty kokos…“ → „Tekvicové semienka“, 14. 11. 2026).
+ * Zamiešané poradie: keď model slovník predsa vypíše, výrazy prídu v jeho poradí a appka to spozná (isVocabEcho).
+ */
 async function vocabulary(req: Request, householdId: string): Promise<string[]> {
   const url = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -36,22 +42,20 @@ async function vocabulary(req: Request, householdId: string): Promise<string[]> 
   const add = (s: unknown) => {
     if (typeof s !== "string") return;
     const v = s.trim().replace(/\s+/g, " ");
-    if (v.length >= 3 && v.length <= 40 && out.size < 100) out.add(v);
+    if (v.length >= 3 && v.length <= 30 && out.size < 40) out.add(v);
   };
   try {
-    // Súbežne: často kupované položky a značky z výrobkov domácnosti (ľahký dopyt, nie celý katalóg).
-    const [freq, prod] = await Promise.all([
-      asUser.rpc("frequent_items", { p_household_id: householdId, p_limit: 60 }),
-      asUser.from("products").select("brand").eq("household_id", householdId).is("merged_into", null).not("brand", "is", null).limit(400),
-    ]);
+    const freq = await asUser.rpc("frequent_items", { p_household_id: householdId, p_limit: 40 });
     for (const r of (freq.data as { name?: string }[] | null) ?? []) add(r.name);
-    const brands = new Map<string, number>();
-    for (const p of (prod.data as { brand: string }[] | null) ?? []) brands.set(p.brand, (brands.get(p.brand) ?? 0) + 1);
-    for (const [b] of [...brands.entries()].sort((a, b) => b[1] - a[1])) add(b);
   } catch (e) {
     console.error("voice-live-token vocab", String(e));
   }
-  return [...out];
+  const list = [...out];
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j]!, list[i]!];
+  }
+  return list;
 }
 
 Deno.serve(async (req) => {
@@ -63,8 +67,8 @@ Deno.serve(async (req) => {
   const [g, vocab] = await Promise.all([guardAi(req, body?.household_id, "voice-live"), vocabulary(req, hid)]);
   if ("error" in g) return json({ error: g.error }, g.status);
 
-  const key = Deno.env.get("GEMINI_API_KEY");
-  if (!key) return json({ error: "AI_UNAVAILABLE" }, 500);
+  const apiKey = Deno.env.get("GEMINI_API_KEY");
+  if (!apiKey) return json({ error: "AI_UNAVAILABLE" }, 500);
   const lang = body?.locale === "en" ? "en-US" : "sk-SK";
   const now = Date.now();
   const expiresAt = new Date(now + SESSION_MS).toISOString();
@@ -84,7 +88,7 @@ Deno.serve(async (req) => {
   for (const v of ["v1beta", "v1alpha"]) {
     res = await fetch(`https://generativelanguage.googleapis.com/${v}/auth_tokens`, {
       method: "POST",
-      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+      headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
       body: tokenBody,
       signal: AbortSignal.timeout(10_000),
     }).catch((e) => {
@@ -97,7 +101,7 @@ Deno.serve(async (req) => {
   if (!res || !res.ok) return json({ error: "AI_UNAVAILABLE" }, 502);
   const data = await res.json();
   if (typeof data?.name !== "string") return json({ error: "AI_UNAVAILABLE" }, 502);
-  // Odhad 1 minúty (25 zvukových tokenov/s, ~175 tokenov textu/min) – pre limity a prehľad nákladov.
-  g.log(MODEL, { input: 1500, output: 175, thinking: 0 }, true);
+  // 15 s reči (25 zvukových tokenov/s, ~175 tokenov textu/min); zvyšok nahlási appka po relácii (log_voice_live).
+  g.log(MODEL, { input: 375, output: 44, thinking: 0 }, true);
   return json({ token: data.name, model: MODEL, setup, expiresAt, vocab: vocab.length });
 });

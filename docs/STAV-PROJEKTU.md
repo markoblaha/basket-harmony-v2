@@ -4,8 +4,8 @@ Aktualizované 20. 11. 2026 (kniha receptov: šarža 4 ako presná kópia zdroja
 
 **Audit appky (od 28. 11. 2026):** zadanie, plán, register zistení a checkpoint sú v `docs/product-audit/`
 (začni `AUDIT_PROGRESS.md`). Práca vo vetve `claude/elegant-faraday-o3dy12`. Pred zlúčením do `main` navyše:
-migrácie `20261115101327_ai_household_budget`, `20261115122459_ai_daily_refill`, `20261115173440_ai_cost_guards`
-(v testovacej DB boli od 15. 11., v repozitári chýbali – obnovené 28. 11.), read-statement s poistkou AI a v ostrej DB
+práca z vetvy `claude/focused-dijkstra-j60n2h` (13.–15. 11.: hlas, rozpočet AI, zmena hesla – v testovacej DB bežala,
+do testovacej appky sa nezlúčila; zlúčená do auditnej vetvy 28. 11. na pokyn majiteľa) a v ostrej DB
 oprava SECURITY-001 (vnútorné funkcie párovania bločkov spustiteľné každým prihláseným). `.env.development` už ukazuje
 na testovaciu DB.
 
@@ -40,6 +40,13 @@ servera, chybové hlásenia, pretekanie, text mimo obrazovky a prekrytia. Fotky 
 **Test toku nákupu:** `testy/nakup.cjs` (rovnaké premenné) – nový zoznam → 3 položky písaním → Nakupovať → všetko do košíka →
 Dokončiť nákup → Teraz nie → zoznam je v Histórii. Zapisuje do testovacej DB (zoznam „Tok nákupu …“); rozbehnutý nákup
 z prerušeného behu na začiatku ukončí (`end_shopping`).
+**Test hlasu:** `testy/hlas.cjs` (rovnaké premenné) – falošný mikrofón (zvukové úseky) + falošný živý prepis „povie“ vety:
+rozhovor → nič a „Nepridané · Pridať aj tak“ (ťuk pridá), nákup → položky, „hm“ → bez volania AI, „bol som v Bille“ → obchod
+sa nezmení, 4 vety rozhovoru za sebou → mikrofón sa sám pozastaví, známe položky a „nie, tri“ bez AI, nové otvorenie =
+prázdny zoznam + „Obnoviť“, Hotovo → „Kam uložiť“ → Nákupy so zvýraznením (kontrola v DB, zoznam „Hlas test …“ sa na
+konci archivuje). Rozbor viet je podvrhnutý; `REAL=1` volá skutočnú parse-voice v testovacej DB (~8 volaní AI).
+**Test viet hlasu:** `node testy/hlas-vety.mjs` (rovnaké premenné) – 58 viet z `testy/hlas-vety.json` cez parse-voice:
+presnosť (nákup / povel / rozhovor), čas odpovede; ~5 centov. Spustiť po každej zmene pokynov pre AI.
 
 ## Pred zlúčením testovacej vetvy do `main` (nedokončené)
 
@@ -63,10 +70,13 @@ z prerušeného behu na začiatku ukončí (`end_shopping`).
    `20261120000045_book_recipe_images` (počet fotiek, stav 'source') a `20261120000046_book_recipe_subcategory_yield`,
    `20261126000047_recipe_taxonomy` (nové kategórie receptov – pozri „Nová štruktúra kategórií“; staré „hlavne“ sa preradí
    podľa mäsa, aj vo vlastných receptoch domácností).
+   Rozpočet AI domácnosti (15. 11.): `20261114000043_ai_household_budget` (v testovacej DB ako `ai_household_budget`)
+   a `20261115000044_ai_daily_refill` (ako `ai_daily_refill`), kontrola backendu `20261115000045_ai_cost_guards`
+   (ako `ai_cost_guards`).
 3. Edge funkcie: pri zlúčení nasadiť do ostrej všetky z repozitára aj so spoločnými súbormi `_shared/` (gemini, receipt, guard).
-   Nasadzujú sa s cestami `<funkcia>/index.ts` + `_shared/*.ts` (vstup `<funkcia>/index.ts`). V testovacej DB: parse-voice v5,
-   recipe-ai v8 (nové kategórie; obe s `guard.ts` – vyžadujú `household_id`, inak NOT_FOUND), extract-receipt v3, normalize-products v4,
-   read-statement v3. Funkciu `proto-images` (vypnutá, 410) možno zmazať.
+   Nasadzujú sa s cestami `<funkcia>/index.ts` + `_shared/*.ts` (vstup `<funkcia>/index.ts`). V testovacej DB: parse-voice v13 (krátke pokyny, 15. 11.) a voice-live-token v9 (účtuje 15 s, 15. 11.),
+   recipe-ai v8 (nové kategórie), read-statement v4 (všetky s `guard.ts` – vyžadujú `household_id`, inak NOT_FOUND; AI_MONTH_LIMIT), extract-receipt v3, normalize-products v4.
+   Funkciu `proto-images` (vypnutá, 410) možno zmazať.
 4. `supabase/tests/core_test.sql` celý nebežal (obsahuje `delete` testovacích riadkov vo vnútri bloku, ktorý sa celý vráti
    späť → treba súhlas majiteľa). Nové časti (fronta dokladov, poistka AI, katalóg položiek) overené samostatným blokom:
    všetko ok (katalóg: člen vidí, cudzí NOT_FOUND, neprihlásený nemá prístup; koniec nákupu MOVE: nákup v histórii,
@@ -99,6 +109,108 @@ z prerušeného behu na začiatku ukončí (`end_shopping`).
   mikrofónom bez automatickej hlasitosti aj so stálym hlukom; pri dlhom diktovaní odošle úsek už po krátkej pauze.
   Ak iPhone zvuk appky nepustí (prišlo 0 nahrávok od 926f665), do 1,5 s sa ukáže „Ťukni kamkoľvek“ a ťuk ho rozbehne
   (`stalled`/`wake` v `useRecorder`). Overiť na skutočnom iPhone: v záznamoch parse-voice musia pribúdať „audio“.
+- **Hlas – len nákup, nie rozhovor (14. 11. 2026, pokyn majiteľa „aby nepridával hocijaké slová, len produkty“):**
+  Príčina: keď AI vetu nevyhodnotila ako nákup (prázdny výsledok), appka použila svoj jednoduchý miestny rozbor, ktorý
+  každé slovo považuje za položku; AI navyše nezmyselné slová vracala ako „nejasné“ položky. Teraz: parse-voice (v8) najprv
+  určí `intent` („list“ / „other“ = rozhovor, otázka, televízor, šum) a pri každej položke `is_product`; z rozhovoru nepridá
+  nič (ani recept, ani obchod). Appka rozhodnutie AI rešpektuje (už žiadna náhrada miestnym rozborom), samé výplňové slová
+  a výmysly prepisu („hm“, „ďakujem“, „[hudba]“) ani neposiela (`isChatter` v `parse.ts`), mazanie/premenovanie a recept
+  z hovorenej vety čakajú na AI, obchod z vety („bol som v Bille“) sa nastaví až po potvrdení. Bez AI (výpadok) pridá len to,
+  čo pozná katalóg alebo kategórie. Nepridaná veta sa ukáže s „Nepridané – neznie to ako nákup · Pridať aj tak“ (ťuk ju
+  spracuje ako napísanú). Po 4 vetách rozhovoru za sebou sa mikrofón sám pozastaví (šetrí AI – limit 120 viet/hod. – a nič
+  náhodné nepribudne). Napísaný text sa nefiltruje (`source: "typed"`). Overené: sada 40 viet na testovacej DB 40/40
+  (15 nákupov, 25 rozhovorov), doplnková sada 10/10 (recepty „upečiem bábovku“ áno, „urobím ti čaj“ nie),
+  `testy/hlas.cjs` na adrese vetvy s podvrhnutou aj skutočnou AI (`REAL=1`) 10/10. Neoverené: skutočný iPhone so živým rozhovorom.
+- **Hlas – oprava podľa fotiek majiteľa + nový tok (14. 11. 2026):** Fotky z 13. 11. 23:08 (stará verzia, 65 viet) ukázali:
+  (1) živý prepis pri šume vypísal celý svoj slovník ako vetu („Max - Golden Turtle - Finish - …“ = značky z bločkov) →
+  `voice-live-token` v4 posiela len 40 často kupovaných položiek, žiadne značky; appka výrazy oddelené pomlčkami zahodí
+  (`isChatter`); (2) „ty kokos“ → Kokos, „Ale to je“, „Ja som nič nevidel“ → citoslovcia v `isChatter`, hovorená veta
+  sa ukáže až po AI (už žiadne okamžité zobrazenie miestneho rozboru), celá veta ako názov sa zahodí (`tooLong`);
+  (3) recept „Jedlo“ → všeobecné jedlo nie je recept (`isRealDish`, prompt); (4) hlavička karty receptu „Varíš / názov“
+  bola v krúžkoch – trieda `.stack` je v novom dizajne skupina avatarov, karta má teraz `v-col`/`v-row`; (5) obchod „.“ →
+  `cleanStore`; (6) riadky v okne zoznamov sa prekrývali (stláčanie v rolujúcom okne). parse-voice v9 (príklady z fotiek).
+  Overené: 19 viet z fotiek a bežných nákupov so skutočnou AI 19/19.
+  **Nový tok:** hlas z lišty otvorí vždy prázdny nový zoznam („Do: nový zoznam“); neuložený zoznam z minula ponúkne
+  „Obnoviť“ (neobnoví sa sám). Hotovo → okno „Kam uložiť N položiek?“: Nový zoznam (vlastný názov, obchod alebo
+  „Zatiaľ neviem“ – predvolené, deň, kto ho uvidí) / Existujúci (dnešné a budúce navrchu, zoznam na recept má ikonu hrnca
+  a „Na recept: …“). Nový zoznam sa vytvorí vždy nový (už sa nespája s rovnako nazvaným). Po uložení appka prejde na
+  Nákupy a zoznam sa na pár sekúnd rozsvieti (`lhl`, rovnako ako pri receptoch); otvorené zo zoznamu → späť do zoznamu.
+  `testy/hlas.cjs` to celé prejde (11 krokov, aj kontrola v DB).
+- **Hlas – ladenie podľa merania (14. 11. 2026, pokyn „čo najlepšie, lacno, profesionálne, dôkladne otestované“):**
+  *Diagnostika zo záznamov:* 13. 11. išlo všetkých 65 viet cez živý prepis (spoľahlivý), rozbor AI 0,6–1,0 s; problém
+  bol v appke, nie v prepise. *Slovník:* pokus s 500 bežnými potravinami (aj koreniny) zrušený – AI bežné slová pozná,
+  dlhý slovník zvádza nezrozumiteľnú reč na tovar („ty kokos…“ → „Tekvicové semienka“) a pravdepodobne predražuje reláciu.
+  `voice-live-token` v8 posiela len 40 položiek domácnosti v náhodnom poradí; `isVocabEcho` (parse.ts) zahodí prepis
+  s výrazmi v poradí slovníka (výpis pri šume). Koreniny ostali len v kategóriách (`categories.ts`).
+  *Lacnejšie a rýchlejšie:* rýchla cesta bez AI – hovorená veta len zo známych položiek katalógu („dve mlieka a chlieb“,
+  `catalogOnly` v engine.ts, slová z rozhovoru ako „je“, „kde“ ju vypnú) a oprava množstva („nie, tri“) idú rovno do
+  zoznamu. parse-voice v10: každá veta začína lacným flash-lite (predtým si inštancia po jednom oneskorení zapamätala
+  2× drahší 3.6-flash – 16 z 58 viet), limit 4,5 s, záznam „parse-voice záloha“ s dôvodom; anglické názvy ostanú
+  anglické. Appka čaká na AI 8 s (server najviac 7 s).
+  *Merania (testovacia DB):* `testy/hlas-vety.mjs` + `hlas-vety.json` – 58 viet s očakávaným výsledkom: **58/58**
+  (nákup 21, povel 7, rozhovor 30), medián 1,16 s, 90 % do 1,7 s, 0,076 centa za vetu, všetko flash-lite.
+  Náklady: živý prepis ~0,9 c za otvorenie (odhad), rozbor 0,076 c za vetu (známe položky 0) → bežné diktovanie ~1–1,5 c.
+  `testy/hlas.cjs` 12/12. *Cena (cenník Google 14. 11.):* flash-lite vstup $0,30 / výstup $2,50 za 1M tokenov, cache $0,03;
+  živý prepis ~$0,009/min reči. Rozbor vety: ~1 650 tokenov vstupu (64 % ceny) + ~110 výstupu; implicitná cache sa NEdeje
+  (log „parse-voice tokeny … z cache 0“) – úspora len skrátením pokynov (~30 %) alebo explicitnou cache (~1 $/mes. za celú
+  appku, oplatí sa od ~3 000 viet/mes.). Strop AI na domácnosť znížený 15. 11. (pozri nižšie). Najväčšia úspora do budúcna: v natívnej appke rozpoznávanie reči priamo v telefóne
+  (zadarmo) namiesto živého prepisu. Neoverené: skutočná reč (prirodzený syntetický hlas Piper sa nepodarilo stiahnuť – prostredie
+  to nepovolilo; espeak je príliš robotický) a iPhone.
+- **Hlas – náklady pre rodinu 3–4 ľudí (15. 11. 2026, predplatné 4 €/mes. za domácnosť):**
+  *Rozpočet patrí domácnosti, nie osobe* (migrácia `20261114000043_ai_household_budget`): hlas + recepty (voice-live,
+  voice-live-audio, parse-voice, recipe-ai) najviac **1,20 $/mes.** (`_ai_voice_month_cap`), všetka AI spolu (aj bločky)
+  najviac **2 $/mes.** (`_ai_month_cap`, predtým 5 $). Po vyčerpaní `ai_allow` hlási `AI_MONTH_LIMIT` (guard.ts → 429):
+  appka zastaví mikrofón (bledý, neaktívny), ukáže „Hlas má tento mesiac vyčerpaný rozpočet domácnosti…“ a otvorí písanie –
+  písanie aj známe položky fungujú bez AI; obnoví sa 1. dňa mesiaca. Bločky tým nie sú dotknuté (majú vlastný RECEIPT_LIMIT).
+  Hodinový limit (`AI_LIMIT`) má vlastnú správu a ďalší ťuk skúsi znova.
+  *Presné účtovanie živého prepisu:* predtým sa každé otvorenie rátalo ako minúta. Teraz `voice-live-token` v9 započíta 15 s
+  a appka po relácii nahlási skutočné sekundy reči (`log_voice_live`, riadok `voice-live-audio`, najviac 6 min).
+  *Kratšie pokyny pre AI* (parse-voice v13): vstup z ~1 650 na ~930 tokenov, pri texte sa nevracia prepis →
+  **0,051 c za vetu** (predtým 0,076, −33 %); sada viet 58/58, medián 1,2 s, všetko flash-lite. Názov jedla z AI dostane
+  veľké písmeno v appke (`api.ts`).
+  *Denné dopĺňanie (migrácia 044, pokyn „plnohodnotne využívať, ale so stropom, aby som zarobil“):* k danému dňu smie
+  domácnosť minúť len `strop × (deň + 4) / dní v mesiaci` (`_ai_month_share`), nevyužité ostáva. 1. deň 20 c na hlas
+  (≈ 20 nákupov hlasom), každý ďalší deň +4 c (≈ 4 nákupy; bežná rodina ~1 denne), posledný deň celý strop – mesačný
+  maximálny náklad sa nemení. Nikto (napr. dieťa) tak nevyčerpá hlas rodine na celý mesiac, po vyčerpaní „zajtra sa hlas
+  doplní“. Kód ostal `AI_MONTH_LIMIT` (edge funkcie bez zmeny). Overené blokom s vrátením (`fails=0`: 15. 11. podiel 0,633
+  = 0,76 $, nad ním AI_MONTH_LIMIT, cudzí NOT_FOUND) a `testy/hlas.cjs` 13/13 aj s `REAL=1`.
+  *Ekonomika (4 €/mes.):* po DPH 23 % a poplatku obchodu 15 % ostane ~2,75 €; servery (Supabase Pro ~25 $/mes.) pri 100
+  rodinách ~0,23 €/rodinu. AI bežnej rodiny ~0,15–0,40 €, najviac (strop hlasu 1,20 $ + bločky) ~1,20 € → aj najnáročnejšia
+  rodina je v zisku (~1,30 €), bežná ~2,1–2,4 €.
+  *Kontrola celého backendu a frontendu (15. 11., pokyn „skontroluj backend a frontend, nájdi chyby a oprav“):*
+  Záznamy oboch DB za 24 h bez chýb; všetkých 61 funkcií volateľných z appky overuje prihlásenie aj členstvo, vnútorné
+  funkcie sú zamknuté, všetky majú `search_path = ''`; RLS na všetkých tabuľkách (súkromný zoznam vidí len autor).
+  Opravené (migrácia 045 + read-statement v4): (1) `queue_receipt` („Prečítať znova“, pridanie strany, spojenie) spúšťala
+  AI bez limitu → mesačný rozpočet + najviac 80 čítaní za 24 h (`RECEIPT_LIMIT`); (2) člen mohol priamo meniť všetky
+  stĺpce bločku (stav → plánovač čítal znova bez limitu; `image_path` → AI by prečítala súbor inej domácnosti) → priamo
+  len `store_name, purchased_on, total, category_id`; (3) import výpisu posielal PDF do AI bez limitu → `guardAi`
+  ('read-statement': 10/h, 30/deň, celkový rozpočet; hlasový ho neblokuje), appka ukáže dôvod (`readStatement`);
+  (4) anon bez práv na tabuľky. Frontend: zoznam bločkov pri chybe načítania ukáže chybu (nie „žiadne bločky“),
+  „Späť“ pri „bez bločku“ ukáže chybu, `useUserId` hádže kód NOT_AUTHENTICATED, os grafu cien a veľkosti balení cez
+  `formatNumber` (v angličtine bodka). Overené: blok s vrátením `fails=0`, preklikanie 4 vzhľady × 36 obrazoviek 0 nálezov,
+  `nakup.cjs` 8/8, `hlas.cjs` 13/13, bloček od nahratia po potvrdenie (testovací bloček „Lidl (E2E test)“ z 15. 1. 2020
+  ostal v testovacej domácnosti), `deno check` všetkých funkcií (push-send má len typové upozornenie novšieho Dena).
+  Bez zmeny (zámerné / nízky dopad): upozornenia advisora na SECURITY DEFINER funkcie (pravidlá sú v DB), nezaindexované
+  cudzie kľúče a `auth.uid()` v RLS pri receptoch (malé dáta domácnosti). Ochranu pred uniknutými heslami zapína majiteľ
+  v Supabase (Authentication → Sign In / Providers → Email; vyžaduje platený plán).
+  *Kontrola rozhrania (15. 11., pokyn „prihlásenie, nápovedy, animácie, notifikácie, responzivita, ovládanie,
+  nastavenia – navrhni a vyrieš, čo chýba“):* Prihlásenie (automatické dopĺňanie hesiel, odkazy na podmienky, chyby)
+  a upozornenia (stavy nepodporované / pridať na plochu / zakázané / zapnúť) sú v poriadku; tlačidlá na hlavných
+  obrazovkách majú ≥ 40 px; toasty majú `aria-live`; animácie rešpektujú „obmedziť pohyb“. Opravené: **20 pravidiel
+  hlasu (okno „Kam uložiť“, „Nepridané“, nedostupný mikrofón) bolo len v generovanom `mockup.css`** – presunuté do
+  `prototyp/css/polish.css` (pravidlo doplnené do CLAUDE.md); prepínač „Svetlý | Tmavý | Podľa systému“ pretekal
+  v Skle (`.seg > button` podľa obsahu); náhľad témy „Dobrý veče“ na 360 px; spodný text uvítania sa kryl s lištou;
+  Viac: horná sekcia „Treba vybaviť“ (predtým druhé „Upozornenia“), „Chýba 14 bločkov · odfoť ich“, riadok „O aplikácii“
+  (predtým druhá „Pomoc“), šípka pri mene (profil), **Zmeniť heslo** v profile (odkaz e-mailom, len účty s heslom);
+  nápoveda „?“ pre Bločky (3 tipy + kapitola ukážky); zoznam bločkov s jednotnými názvami obchodov (LIDL = Lidl);
+  karta Odhad pri prázdnom zozname vysvetlí „všetko je v košíku“ / „pridaj položky dole“. Overené: preklikanie
+  4 vzhľady × 36 obrazoviek pri 393 aj 360 px 0 nálezov, `hlas.cjs` 13/13, nápovedy bločkov (fotky prezreté).
+  Návrhy na rozhodnutie majiteľa (v appke nie sú): chýbajúce bločky staršie ako ~14 dní nepripomínať (dnes 4 miesta:
+  bodka na avatare, Domov, odznak 9+ na Výdavkoch, Viac); pri vydaní v App Store pridať „Prihlásiť cez Apple“ (Apple
+  to vyžaduje, ak appka ponúka Google); na Domove pri 360 px sa skracuje „7 položiek · ~9 €“ (užšie tlačidlo).
+  *Odhad:* rodina 4 ľudí ~2–3 nákupy týždenne hlasom ≈ 0,30–0,60 $/mes. (živý prepis ~0,9 c/min reči je väčšina ceny),
+  strop 1,20 $ dosiahne len extrémne používanie. `testy/hlas.cjs` 13/13 aj s `REAL=1` (krok 13: vyčerpaný rozpočet).
+  Najväčšia ďalšia úspora: natívna appka s rozpoznávaním reči v telefóne (zadarmo) – živý prepis by odpadol.
 - **Viac:** hlavné prepínače + „Rozšírené“, rozpočet cez list z Analytiky, poradie obchodov ťahaním,
   vibrácie na iPhone cez systémový prepínač (`haptic()` v `components/kit.tsx`).
 - Systémová lišta iPhonu vo farbe témy, plynulejšie animácie (`components/motion.ts`: FLIP, animateOut, collapseOut).

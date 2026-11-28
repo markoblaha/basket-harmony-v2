@@ -1,6 +1,15 @@
--- Obnovené 28. 11. 2026 (audit DEVOPS-005) z histórie migrácií testovacej DB (supabase_migrations.schema_migrations,
--- verzia 20261115101327) – v testovacej DB nasadené 15. 11., v repozitári chýbalo. Znenie bez zmeny.
--- Mesačný rozpočet AI domácnosti: strop 2 $ spolu, z toho hlas 1,2 $; ai_allow pri prekročení vráti AI_MONTH_LIMIT.
+-- =============================================================================
+-- Mesačný rozpočet AI na domácnosť. Predplatné je 4 €/mes. za celú rodinu a hlas môžu používať 3–4 ľudia,
+-- preto rozpočet patrí domácnosti (nie osobe) a náklady musia byť pod kontrolou aj pri najhoršom používaní.
+--  - Hlas a recepty (voice-live, voice-live-audio, parse-voice, recipe-ai): najviac 1,20 $ mesačne. Po vyčerpaní
+--    ai_allow hlási AI_MONTH_LIMIT – appka prepne na písanie (funguje bez AI), obnoví sa 1. dňa mesiaca.
+--    Čítanie bločkov tým nie je dotknuté.
+--  - Všetka AI spolu (aj bločky): najviac 2 $ mesačne (predtým 5 $).
+--  - Živý prepis: Google účtuje skutočné sekundy reči. Token (voice-live-token) započíta 15 s, appka po relácii
+--    nahlási skutočnú dĺžku (log_voice_live) a doplní sa zvyšok. Predtým sa každé otvorenie hlasu rátalo ako minúta.
+-- Bežná rodina (aj 4 ľudia) minie 0,30–0,80 $ mesačne, takže sa k stropom nepriblíži.
+-- =============================================================================
+
 create or replace function public._ai_month_cap() returns numeric
 language sql immutable set search_path = '' as $$ select 2.0::numeric $$;
 revoke execute on function public._ai_month_cap() from public, anon, authenticated;
@@ -50,6 +59,8 @@ begin
   end if;
 end $$;
 
+-- Skutočná dĺžka reči v jednej relácii živého prepisu (nahlási appka). Prvých 15 s už započítal token,
+-- relácia trvá najviac 6 minút. Cena ako u Google: 25 zvukových tokenov/s (3,50 $/M) + 175 tokenov textu/min (21 $/M).
 create or replace function public.log_voice_live(p_household_id uuid, p_seconds numeric) returns void
 language plpgsql security definer set search_path = '' as $$
 declare

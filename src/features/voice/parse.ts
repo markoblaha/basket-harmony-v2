@@ -318,3 +318,69 @@ export function keepSaidWords(name: string, said: string): string {
   const out = keep.join(" ").trim();
   return out ? out.charAt(0).toUpperCase() + out.slice(1) : name;
 }
+
+/**
+ * Slová, ktoré samy osebe nie sú nákup: citoslovcia, súhlas, pozdravy, poďakovanie (aj anglicky).
+ * Hovorená veta len z nich („hm“, „dobre, jasné“, „ďakujem“) sa ani neposiela na server.
+ */
+const CHATTER = new Set([
+  "hm", "hmm", "hmmm", "ehm", "eh", "ee", "eee", "mm", "mmm", "mhm", "aha", "aa", "aaa", "oh", "och", "jaj", "joj", "fuj", "au", "wow",
+  "no", "nuz", "tak", "takze", "teda", "proste", "vlastne", "dobre", "dobra", "jasne", "ok", "okej", "oki", "ano", "hej", "nie", "neviem",
+  "ahoj", "cau", "cauko", "dakujem", "dakujeme", "vdaka", "diky", "prosim", "pockaj", "moment", "super", "fajn", "presne", "halo",
+  "vidis", "vies", "ja", "ty", "to", "ze", "a", "aj", "tu", "tam", "uz", "este", "teraz", "potom",
+  "um", "uh", "yeah", "yes", "okay", "thanks", "hello", "hi", "hey", "so", "well", "the",
+]);
+/** Typické výmysly prepisu pri šume či hudbe („Titulky vytvoril…“, „[hudba]“). */
+const NOISE = /^(titulky|hudba|potlesk|smiech|music|applause|laughter|thanks for watching|dakujem za pozornost|dakujem za pozretie)/;
+/** Citoslovcia a reakcie z rozhovoru („ty kokos“ nie je kokos, „ale to je“ nie je víno). */
+const EXCLAIM = /^(ty kokos|ty vole|ty brdo|do kelu|do pekla|do frasa|boze moj|boze|paneboze|jezis maria|jezismaria|jezis|no teda|no nazdar|no to je|ale to je|to je ale|to snad nie|to je super|to je dobre|to je jedno|fakt|naozaj|vazne)\b/;
+
+/**
+ * Hovorená veta, ktorá určite nie je nákup – netreba ju ani rozoberať:
+ * šum a výmysly prepisu, samé výplňové slová, citoslovcia („ty kokos“) a ozvena slovníka živého prepisu
+ * (pri šume model niekedy vypíše výrazy oddelené pomlčkami: „Max - Golden Turtle - Finish - …“).
+ */
+export function isChatter(text: string): boolean {
+  if (/^\s*[[(*].*[\])*]\s*$/.test(text)) return true;
+  if ((text.match(/\s[-–—](\s|$)/g) ?? []).length >= 2) return true;
+  const k = normalizeName(text).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!k || NOISE.test(k)) return true;
+  const ex = EXCLAIM.exec(k);
+  const rest = ex ? k.slice(ex[0].length).trim() : k;
+  return !rest || rest.split(" ").every((w) => CHATTER.has(w));
+}
+
+/** Názov položky z hovorenej vety, ktorý je skôr celá veta než tovar (najviac 40 znakov a 6 slov). */
+export const tooLong = (name: string) => name.length > 40 || name.trim().split(/\s+/).length > 6;
+
+/** Obchod, ktorý dáva zmysel (aspoň 2 písmená, nie „.“ ani celá veta). */
+export function cleanStore(s: string | null | undefined): string | null {
+  const v = (s ?? "").trim().replace(/[.,!?;:]+$/, "");
+  return v.length <= 30 && /\p{L}{2,}/u.test(v) ? v : null;
+}
+
+/**
+ * Ozvena slovníka živého prepisu: pri šume model niekedy namiesto reči vypíše výrazy zo slovníka za sebou.
+ * Slovník sa pri každom spojení náhodne zamieša (voice-live-token), takže výrazy v jeho poradí (4 a viac za sebou)
+ * alebo priveľa výrazov naraz (12+) znamenajú výpis, nie diktovanie.
+ */
+export function isVocabEcho(text: string, vocab: string[]): boolean {
+  if (vocab.length < 8) return false;
+  const clean = (s: string) => normalizeName(s).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  const t = ` ${clean(text)} `;
+  const hits: { at: number; idx: number }[] = [];
+  vocab.forEach((v, idx) => {
+    const k = clean(v);
+    const at = k.length >= 3 ? t.indexOf(` ${k} `) : -1;
+    if (at >= 0) hits.push({ at, idx });
+  });
+  if (hits.length >= 12) return true;
+  hits.sort((a, b) => a.at - b.at);
+  let run = 1;
+  for (let i = 1; i < hits.length; i++) {
+    const d = hits[i]!.idx - hits[i - 1]!.idx;
+    run = d >= 1 && d <= 3 ? run + 1 : 1;
+    if (run >= 4) return true;
+  }
+  return false;
+}

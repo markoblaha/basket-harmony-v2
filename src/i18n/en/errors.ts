@@ -24,8 +24,8 @@ export const enErrors: Record<keyof typeof skErrors, string> = {
   "error.RECEIPT_LIMIT": "Your household has uploaded too many receipts today. Try again tomorrow.",
   "error.DELETE_FAILED": "The account couldn't be deleted. Try again in a moment.",
   "error.AI_LIMIT": "Your household has reached the AI limit. Try again later.",
+  "error.AI_MONTH_LIMIT": "Your household has used up today’s AI allowance. It tops up tomorrow.",
   "error.AI_GUARD_FAILED": "AI can't be verified right now. Try again in a moment.",
-  "error.AI_MONTH_LIMIT": "Your household's AI budget for this month is used up for now – it refills a little every day. Meanwhile you can type by hand.",
   "error.RECIPE_AI_FAILED": "Gemini couldn't process the recipe right now. Try again in a moment.",
   // Supabase Auth
   "error.invalid_credentials": "Incorrect email or password.",

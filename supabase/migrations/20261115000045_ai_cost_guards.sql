@@ -1,6 +1,16 @@
--- Obnovené 28. 11. 2026 (audit DEVOPS-005) z histórie migrácií testovacej DB (verzia 20261115173440) – v testovacej DB
--- nasadené 15. 11., v repozitári chýbalo. Znenie bez zmeny.
--- Kontrola backendu 15. 11. 2026 (súbor 20261115000045_ai_cost_guards.sql).
+-- =============================================================================
+-- Kontrola backendu 15. 11. 2026: tri cesty, ktorými sa dala míňať AI bez limitu, a sprísnenie práv.
+--  1. queue_receipt („Prečítať znova“, pridanie strany, spojenie bločkov) spúšťala čítanie bločku cez AI
+--     bez akéhokoľvek limitu. Teraz rovnaký strop ako pri nahratí (mesačný rozpočet domácnosti) a najviac
+--     80 čítaní za 24 h, inak RECEIPT_LIMIT.
+--  2. Bločky: člen mohol priamo meniť všetky stĺpce (stav, počet pokusov, cestu k fotke…). Zmenou stavu sa dalo
+--     prinútiť plánovač čítať bloček znova (AI bez limitu) a zmenou cesty k fotke by AI prečítala súbor inej
+--     domácnosti. Appka priamo mení len obchod, dátum, sumu a kategóriu – ostatné ide cez funkcie databázy.
+--  3. Import bankového výpisu (read-statement) posielal celé PDF do AI bez limitu: ai_allow pozná 'read-statement'
+--     (10 za hodinu, 30 za deň, celkový rozpočet AI). Hlasový rozpočet výpis neblokuje.
+--  4. Neprihlásený návštevník (anon) nepotrebuje žiadnu tabuľku – práva odobraté (dáta chránili už pravidlá RLS).
+-- =============================================================================
+
 create or replace function public.queue_receipt(p_receipt_id uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 declare r public.receipts;
@@ -21,6 +31,7 @@ begin
   perform public._dispatch_receipt(p_receipt_id);
 end $$;
 
+-- Bločky: priamo len polia, ktoré človek opravuje v detaile bločku (useUpdateReceipt).
 revoke insert, update on public.receipts from authenticated;
 grant update (store_name, purchased_on, total, category_id) on public.receipts to authenticated;
 
@@ -53,6 +64,7 @@ begin
   if v_hour >= v_max_hour or v_day >= v_max_day then
     raise exception 'AI_LIMIT';
   end if;
+  -- Rozpočet sa dopĺňa denne (migrácia 044). Hlasový strop sa týka len hlasu a receptov.
   v_share := public._ai_month_share();
   if (p_fn <> 'read-statement' and public._ai_voice_month_cost(p_household_id) >= public._ai_voice_month_cap() * v_share)
      or public._ai_month_cost(p_household_id) >= public._ai_month_cap() * v_share then

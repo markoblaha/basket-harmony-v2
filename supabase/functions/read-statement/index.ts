@@ -91,7 +91,7 @@ const MODELS: { model: string; thinking: ThinkingLevel }[] = [
 
 async function askGemini(
   parts: unknown[],
-  log: (model: string, usage: Usage | null, ok: boolean) => Promise<void>,
+  log: (model: string, usage: Usage | null, ok: boolean) => void | Promise<void>,
 ): Promise<Record<string, unknown>> {
   let lastError = "GEMINI_UNKNOWN";
   for (const cfg of MODELS) {

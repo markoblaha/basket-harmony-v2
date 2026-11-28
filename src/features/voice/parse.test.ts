@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { keepSaidWords, matchStore, parseLocal, splitStore } from "./parse";
+import { cleanStore, isChatter, isVocabEcho, keepSaidWords, matchStore, parseLocal, splitStore, tooLong } from "./parse";
+import { catalogOnly } from "./engine";
 
 const add = (text: string) => parseLocal(text).filter((o) => o.op === "add");
 
@@ -90,5 +91,71 @@ describe("keepSaidWords – AI nedomýšľa", () => {
   });
   it("preklad značky nechá", () => {
     expect(keepSaidWords("Pilsner Urquell", "šesť plzní")).toBe("Pilsner Urquell");
+  });
+});
+
+describe("isChatter", () => {
+  it("výplňové slová, pozdravy a výmysly prepisu nie sú nákup", () => {
+    for (const x of ["hm", "Hmm…", "dobre, jasné", "Áno áno.", "ďakujem", "ahoj", "no tak", "OK", "[hudba]", "(smiech)", "Titulky vytvoril JohnyX", "Ďakujem za pozornosť.", "  ", "Ty kokos!", "Ale to je.", "no teda, áno"])
+      expect(isChatter(x), x).toBe(true);
+  });
+  it("veta s tovarom alebo číslom ide ďalej (rozhodne AI)", () => {
+    for (const x of ["mlieko", "dve", "nie, tri", "hotovo", "zmaž banány", "ahoj, kúp mlieko", "kde máš kľúče", "jasné, a ešte chlieb"])
+      expect(isChatter(x), x).toBe(false);
+  });
+});
+
+describe("ozvena slovníka, dlhé názvy, obchod", () => {
+  it("výrazy oddelené pomlčkami sú ozvena slovníka živého prepisu", () => {
+    expect(isChatter("Max - Golden Turtle - Finish - Gimbap Gim - FeverMates - Nongshim")).toBe(true);
+    expect(isChatter("Olej - Batat -")).toBe(true);
+    expect(isChatter("mlieko, chlieb a maslo")).toBe(false);
+    expect(isChatter("kokos")).toBe(false);
+  });
+  it("celá veta nie je názov položky", () => {
+    expect(tooLong("Ja som nič nevidel a ani nepočul nič")).toBe(true);
+    expect(tooLong("Mlieko polotučné 1,5 %")).toBe(false);
+  });
+  it("obchod musí mať aspoň dve písmená", () => {
+    expect(cleanStore(".")).toBe(null);
+    expect(cleanStore("  ")).toBe(null);
+    expect(cleanStore("Lidl.")).toBe("Lidl");
+    expect(cleanStore("dm")).toBe("dm");
+  });
+});
+
+describe("isVocabEcho", () => {
+  const vocab = ["kapary", "mlieko", "šafran", "rožky", "chlieb", "kurkuma", "maslo", "banány", "olej", "vajcia", "syr", "cukor", "múka", "ryža"];
+  it("výrazy v poradí (zamiešaného) slovníka sú ozvena", () => {
+    expect(isVocabEcho("Kapary, mlieko, šafran, rožky", vocab)).toBe(true);
+    expect(isVocabEcho("mlieko rožky chlieb maslo", vocab)).toBe(true);
+  });
+  it("bežné diktovanie nie je ozvena", () => {
+    expect(isVocabEcho("maslo, mlieko a chlieb", vocab)).toBe(false);
+    expect(isVocabEcho("dve mlieka a chlieb", vocab)).toBe(false);
+    expect(isVocabEcho("ryža, cukor, múka a olej", vocab)).toBe(false);
+  });
+  it("priveľa výrazov naraz je ozvena", () => {
+    expect(isVocabEcho("ryža syr maslo kapary mlieko šafran olej cukor múka vajcia rožky banány", vocab)).toBe(true);
+  });
+});
+
+describe("catalogOnly – rýchla cesta bez AI", () => {
+  const catalog = new Set(["mlieko", "mlieka", "chlieb", "maslo", "masla", "kyslu smotanu", "pivo", "piva", "kokos"]);
+  const known = (name: string) => catalog.has(name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+  const fast = (text: string) => catalogOnly(text, parseLocal(text), known);
+  it("výpočet známych položiek ide bez AI", () => {
+    expect(fast("mlieko, chlieb a maslo")).toBe(true);
+    expect(fast("dve mlieka a chlieb")).toBe(true);
+    expect(fast("kyslú smotanu")).toBe(true);
+    expect(fast("šesť pív")).toBe(false); // „pív“ katalóg nepozná → AI
+  });
+  it("rozhovor, neznáme slová, mazanie a dlhé vety idú cez AI", () => {
+    expect(fast("to je pivo")).toBe(false);
+    expect(fast("mlieko je v chladničke")).toBe(false);
+    expect(fast("zmaž mlieko")).toBe(false);
+    expect(fast("mlieko a rajčiny")).toBe(false);
+    expect(fast("kde je maslo")).toBe(false);
+    expect(fast("mlieko chlieb maslo mlieko chlieb maslo mlieko")).toBe(false);
   });
 });
