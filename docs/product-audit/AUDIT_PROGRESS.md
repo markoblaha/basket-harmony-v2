@@ -12,6 +12,8 @@ Majiteľ: „Pokračuj“ (bez pokynu na prenos do testovacej appky, 2. účet a
 - **PERFORMANCE-006** (nové) kategória receptov CLS až 0,71 – príčina nie sú ceny (overené a vrátené), treba snímky.
 - `PROJECT_INVENTORY.md` (routy, roly, dáta, siroty), `PROPOSED_CHANGES.md` (N-1 až N-9 na schválenie), FRONTEND-002.
 - Register: 42 zistení – stav v `ISSUE_REGISTER.md`.
+- Regresia na náhľadovej adrese po všetkých zmenách: preklikanie 4 vzhľady × 36 obrazoviek **0 nálezov**, tok nákupu 8/8,
+  `npm run check` 471 testov. Texty mimo `t()`: len názov značky a vzor adresy (pravidlo dodržané). `PRIVACY_AUDIT.md` – prvá verzia.
 
 ### Ďalší konkrétny krok (relácia 2)
 1. Čakať na rozhodnutia k `PROPOSED_CHANGES.md` (najmä N-1 strop AI, N-2 CI, N-3 hlásenie chýb, N-7 druhý účet) a k prenosu
