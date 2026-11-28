@@ -22,7 +22,9 @@ export default defineConfig({
         // Knižnice v samostatných súboroch: pri aktualizácii aplikácie si ich
         // prehliadač nemusí sťahovať znova.
         manualChunks: {
-          react: ["react", "react-dom", "react-router"],
+          // react-dom/client je samostatný vstup balíka (~180 kB) – bez neho ostal v hlavnom súbore, ktorý sa mení
+          // pri každom nasadení, a telefón si ho sťahoval znova (audit PERFORMANCE-004).
+          react: ["react", "react-dom", "react-dom/client", "react-router"],
           supabase: ["@supabase/supabase-js"],
           query: ["@tanstack/react-query"],
         },
