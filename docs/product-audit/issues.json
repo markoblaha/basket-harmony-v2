@@ -646,7 +646,7 @@
    "id": "FRONTEND-001",
    "category": "FRONTEND",
    "severity": "P2",
-   "status": "Fixed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka)",
    "area": "`src/main.tsx`, `src/components/AppShell.tsx`",
@@ -658,7 +658,7 @@
     "src/main.tsx",
     "src/i18n/*/common.ts"
    ],
-   "evidence": "Po oprave lokálne: „Niečo sa pokazilo · Táto obrazovka sa nedala zobraziť… · Obnoviť“, lišta viditeľná, prechod na Domov funguje.",
+   "evidence": "Po oprave lokálne: „Niečo sa pokazilo · Táto obrazovka sa nedala zobraziť… · Obnoviť“, lišta viditeľná, prechod na Domov funguje. Overené aj na náhľadovej adrese vetvy 28. 11.",
    "fix": "ErrorBoundary okolo celej appky a okolo obrazovky v AppShell (kľúč obrazovky ho po prechode obnoví).",
    "risk": "nízke",
    "complexity": "S",

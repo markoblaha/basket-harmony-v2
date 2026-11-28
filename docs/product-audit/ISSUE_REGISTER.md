@@ -6,7 +6,7 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 |---|---|---|---|---|---|---|
 | Počet | 0 | 4 | 12 | 21 | 5 | 42 |
 
-Stavy: Open 14, Confirmed 3, In Progress 2, Fixed 4, Verified 10, Requires Approval 9.  
+Stavy: Open 14, Confirmed 3, In Progress 2, Fixed 3, Verified 11, Requires Approval 9.  
 Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 6, PRIVACY 3, CONTENT 2, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
@@ -19,7 +19,7 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [DEVOPS-001](#devops-001) | P2 | Requires Approval | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
 | [DEVOPS-002](#devops-002) | P2 | Requires Approval | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
-| [FRONTEND-001](#frontend-001) | P2 | Fixed | Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka) | confirmed |
+| [FRONTEND-001](#frontend-001) | P2 | Verified | Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka) | confirmed |
 | [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
 | [PERFORMANCE-005](#performance-005) | P2 | Verified | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
 | [PERFORMANCE-006](#performance-006) | P2 | Open | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
@@ -158,13 +158,13 @@ Kategórie: UI 1, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 
 ## FRONTEND-001
 
-**Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka)** · FRONTEND · P2 · Fixed · istota: confirmed
+**Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka)** · FRONTEND · P2 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `src/main.tsx`, `src/components/AppShell.tsx`
 - **Aktuálne:** V kóde nebol žiadny ErrorBoundary ani errorElement. React 19 pri nezachytenej chybe vykresľovania odstráni celý strom – používateľ vidí prázdnu obrazovku bez cesty ďalej a chyba sa nikam nenahlási (DEVOPS-002).
 - **Reprodukcia:** Podstrčiť obrazovke padajúci kód (crash.cjs: page.route na chunk MorePage, service worker blokovaný).
 - **Súbory:** `src/components/ErrorBoundary.tsx`, `src/components/AppShell.tsx`, `src/main.tsx`, `src/i18n/*/common.ts`
-- **Dôkaz:** Po oprave lokálne: „Niečo sa pokazilo · Táto obrazovka sa nedala zobraziť… · Obnoviť“, lišta viditeľná, prechod na Domov funguje.
+- **Dôkaz:** Po oprave lokálne: „Niečo sa pokazilo · Táto obrazovka sa nedala zobraziť… · Obnoviť“, lišta viditeľná, prechod na Domov funguje. Overené aj na náhľadovej adrese vetvy 28. 11.
 - **Oprava:** ErrorBoundary okolo celej appky a okolo obrazovky v AppShell (kľúč obrazovky ho po prechode obnoví).
 - **Riziko opravy:** nízke
 - **Náročnosť:** S

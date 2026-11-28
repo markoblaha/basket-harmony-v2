@@ -1,6 +1,28 @@
 # Priebeh auditu a checkpoint
 
-## Checkpoint – 28. 11. 2026, relácia 1 – pokračovanie (posledný stav)
+## Checkpoint – 28. 11. 2026, relácia 1 – tretia časť (posledný stav)
+
+Majiteľ: „Pokračuj“ (bez pokynu na prenos do testovacej appky, 2. účet ani core_test → nerobené).
+
+### Hotovo
+- **FRONTEND-001** ErrorBoundary pre appku aj obrazovku – overené na náhľade (podstrčený pád → hláška, lišta, Domov).
+- **PERFORMANCE-005** Výdavky: obsah pod súhrnom sa ukáže naraz → CLS 0,000 vo všetkých obdobiach (náhľad) – Verified.
+- **PERFORMANCE-004** react-dom/client v balíku `react`: hlavný súbor 784 → 573 kB (gzip 257 → 191 kB); Lighthouse prvé
+  načítanie bez zmeny (LCP 3,5 s) – úspora pri aktualizáciách. Ďalej návrh N-5.
+- **PERFORMANCE-006** (nové) kategória receptov CLS až 0,71 – príčina nie sú ceny (overené a vrátené), treba snímky.
+- `PROJECT_INVENTORY.md` (routy, roly, dáta, siroty), `PROPOSED_CHANGES.md` (N-1 až N-9 na schválenie), FRONTEND-002.
+- Register: 42 zistení – stav v `ISSUE_REGISTER.md`.
+
+### Ďalší konkrétny krok (relácia 2)
+1. Čakať na rozhodnutia k `PROPOSED_CHANGES.md` (najmä N-1 strop AI, N-2 CI, N-3 hlásenie chýb, N-7 druhý účet) a k prenosu
+   do testovacej appky; schválené vykonať.
+2. PERFORMANCE-006 (snímky prvej sekundy kategórie receptov), PERFORMANCE-002.
+3. Funkčný audit: bloček (nahratie súboru v testovacej DB – stojí 1 volanie AI), recepty → nákup, plán týždňa, zmena hesla,
+   pozvánka (po N-7), výpis z banky.
+4. Hlbšia kontrola kódu frontendu: texty mimo `t()`, chyby bez hlášky v mutáciách, cleanup efektov, mŕtvy kód (siroty z inventára).
+5. Súkromie (`PRIVACY_AUDIT.md`): spracúvané údaje, Gemini, vymazanie účtu, export; otázky pre právnika.
+
+## Checkpoint – 28. 11. 2026, relácia 1 – druhá časť
 
 **Rozhodnutie majiteľa:** cieľ je produkt pre tisíce ľudí; teraz sa pracuje len na testovacej verzii, zlúčenie do `main`
 až keď bude spokojný. Vetva `claude/elegant-faraday-o3dy12`, náhľad: https://claude-elegant-faraday-o3dy12-basket-harmony-v2.markoblaha.workers.dev
