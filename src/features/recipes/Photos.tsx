@@ -124,7 +124,8 @@ export function PhotoSwiper({ r, feed = false, active = true, near = true }: Pro
 
   return (
     <div className={`gal phs${feed ? " feed" : ""}`} onPointerDown={() => setHold(true)}>
-      <div className="phs-s" ref={sc} onScroll={onScroll} onClick={tap} aria-roledescription="carousel">
+      {/* Klávesnica: galéria sa dá zamerať (Tab) a fotky meniť šípkami (audit A11Y-003). */}
+      <div className="phs-s" ref={sc} onScroll={onScroll} onClick={tap} role="region" aria-roledescription="carousel" aria-label={r.name} tabIndex={0}>
         {urls.map((u, k) => (
           <div
             key={u}
