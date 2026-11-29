@@ -1,6 +1,23 @@
 # Priebeh auditu a checkpoint
 
-## Checkpoint – 29. 11. 2026, popoludní (posledný stav)
+## Checkpoint – 29. 11. 2026, večer (posledný stav)
+
+Podnet majiteľa (snímky z iPhonu): text mimo bublín a krivé prvky. Opravené a nasadené do testovacej appky:
+- **UI-003** prepínač – rovnaké šírky, text v strede posuvnej plochy (predtým až 11 px vedľa), písmo clamp(13–15 px).
+- **UI-004** tlačidlá s dlhým textom sa zalomia (panel Pridať suroviny).
+- **UI-005** Plán týždňa pri 320 px, **UI-006** riadok jazyka pri 320 px.
+- **DEVOPS-008** nová kontrola „text mimo bubliny“ v preklikaní + `testy/panely.cjs` (8 panelov). Celá appka: 36 obrazoviek
+  × 320/390/430 px + Sklo tmavé 360/430 px a 8 panelov × 320/390 px = **0 nálezov**.
+- Overené na testovacej appke: prepínač zarovnaný, tlačidlo panela drží text, tok nákupu 8/8.
+
+Obmedzenie: kontroly bežia v Chromiu, nie v Safari na iPhone – písmo môže byť na iPhone o pár pixelov širšie. Ak majiteľ nájde
+ďalšie miesto, stačí snímka.
+
+### Ďalší konkrétny krok
+1. Funkčný audit: bloček (1 volanie AI), plán týždňa (Určiť deň, Odstrániť), Ochutnávač (Chcem), zmena hesla.
+2. ESLint – 70 chýb prístupnosti po obrazovkách. CONTENT-003 čaká na rozhodnutie majiteľa.
+
+## Checkpoint – 29. 11. 2026, popoludní
 
 - **Opravené (lokálne overené, nasadené do testovacej appky v tomto pushi):** PERFORMANCE-007 (varenie – preload písma Fraunces,
   CLS 0,46 → 0; Recepty – „Načítavam…“ namiesto „0 receptov“, CLS 0,29 → 0), UX-004 (História po znovunačítaní – nakup.cjs 3/3).

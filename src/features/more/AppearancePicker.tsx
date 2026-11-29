@@ -92,7 +92,8 @@ export function LanguagePicker({ style }: { style?: React.CSSProperties }) {
   const { locale, setLocale } = useLocale();
   return (
     <KitSeg
-      style={{ width: 170, ...style }}
+      // Na úzkom displeji (320 px) užší, aby sa zmestil aj názov riadku (inak „J a…“, audit 29. 11.).
+      style={{ width: "clamp(136px, 44vw, 170px)", ...style }}
       options={LOCALES.map((code) => ({ value: code, label: t(LANGUAGE_LABEL[code]) }))}
       value={locale}
       onChange={(v) => setLocale(v)}

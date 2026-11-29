@@ -736,6 +736,73 @@
    "fix": "Rozhodnutie majiteľa: je spájanie a zaokrúhlenie na nákupné množstvo želané, alebo má ostať pôvodné množstvo (pravidlo „appka nič nedomýšľa“)?",
    "risk": "–",
    "complexity": "S"
+  },
+  {
+   "id": "UI-003",
+   "category": "UI",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Prepínač (Z toho, čo mám | Najrýchlejšie | Najlacnejšie a ďalšie) krivý – zvolená plocha nesedí na texte",
+   "area": "`Seg` (všetky prepínače mockupu), prototyp finish.css + polish.css",
+   "actual": "Snímky majiteľa z iPhonu 29. 11.: text zvolenej voľby mimo bielej plochy. Meranie v Chromiu 430 px: posuvná plocha 150–280 px, tlačidlo 164–289 px, text 180–273 px (stred o 11 px vedľa).",
+   "root_cause": "Posuvná plocha (finish.css, ::before) má šírku 1/n, tlačidlá mali flex: 1 1 auto (šírka podľa textu).",
+   "fix": "polish.css: tlačidlá flex: 1 1 0 (rovnaké šírky), text v strede, písmo clamp(13–15 px), „…“ ako poistka. Po oprave stred textu = stred plochy na pixel pri všetkých voľbách.",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "Apple HIG – Segmented controls (rovnaké šírky segmentov)"
+  },
+  {
+   "id": "UI-004",
+   "category": "UI",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Dlhý text v tlačidle vyteká mimo tlačidla (Vytvoriť zoznam „…dlhý názov receptu…“)",
+   "area": "`.btn` (všetky hlavné tlačidlá), panel Pridať suroviny",
+   "actual": "Snímka majiteľa z iPhonu: text tlačidla orezaný na oboch stranách. Príčina: .btn height 50 px + white-space: nowrap.",
+   "fix": "polish.css: .btn sa zalomí (min-height 50 px, malé .btn.sm 44 px ostávajú). Overené: tlačidlo panela 2 riadky vnútri, text v hraniciach tlačidla.",
+   "risk": "nízke",
+   "complexity": "S"
+  },
+  {
+   "id": "UI-005",
+   "category": "UI",
+   "severity": "P3",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Plán týždňa pri 320 px: názov receptu sa láme uprostred slova, podnadpis 9 riadkov",
+   "area": "Recepty → Plán týždňa → Bez dňa / Z minulých dní",
+   "fix": "adapt.css: názov a podnadpis max. 2 riadky s „…“ bez lámania slov; pod 375 px tlačidlo „Určiť deň“ len ikona (meno v aria-label).",
+   "risk": "nízke",
+   "complexity": "S"
+  },
+  {
+   "id": "DEVOPS-008",
+   "category": "DEVOPS",
+   "severity": "P3",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Automatická kontrola nevidela text mimo bubliny (tlačidlá, štítky, prepínače)",
+   "area": "testy/preklikanie.cjs, testy/audit-ui.cjs",
+   "actual": "Majiteľ našiel na iPhone chyby, ktoré preklikanie nehlásilo – kontrolovalo len text mimo obrazovky a prekrytia.",
+   "fix": "Nová kontrola textOutside (viditeľný text vs. okraj tlačidla/štítku/prepínača) + prekrytia po riadkoch textu. Celá appka: 36 obrazoviek × 320/390/430 px + Sklo tmavé 360/430 px = 0 nálezov po opravách.",
+   "notes": "Pribudlo testy/panely.cjs – 8 panelov (Pridať suroviny, Naplánovať, menu zoznamu, detail položky, Nová domácnosť, Rozpočet, Export, O aplikácii) pri 390 a 320 px: 0 nálezov. Neprekryté: skutočný iPhone/Safari (emulácia Chromium).",
+   "risk": "nízke",
+   "complexity": "S"
+  },
+  {
+   "id": "UI-006",
+   "category": "UI",
+   "severity": "P3",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Viac pri 320 px: názov riadku jazyka skrátený na „J a…“",
+   "area": "Viac → Nastavenia → Jazyk (`LanguagePicker`)",
+   "fix": "Prepínač jazyka clamp(136px, 44vw, 170px) namiesto pevných 170 px – „Jazyk“ sa zmestí celý.",
+   "evidence": "Fotka panelov pri 320 px (testy/panely.cjs) pred a po.",
+   "risk": "nízke",
+   "complexity": "S"
   }
  ]
 }

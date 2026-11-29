@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 13 | 23 | 6 | 46 |
+| Počet | 0 | 4 | 15 | 26 | 6 | 51 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 7, Verified 12, Requires Approval 8, Not Applicable 1.  
-Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, PRIVACY 3, CONTENT 3, DEVOPS 7.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 12, Verified 12, Requires Approval 8, Not Applicable 1.  
+Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, PRIVACY 3, CONTENT 3, DEVOPS 8.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -27,6 +27,8 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [SECURITY-003](#security-003) | P2 | Fixed | read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu) | confirmed |
 | [SECURITY-004](#security-004) | P2 | Requires Approval | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
 | [SECURITY-005](#security-005) | P2 | In Progress | Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy) | confirmed |
+| [UI-003](#ui-003) | P2 | Fixed | Prepínač (Z toho, čo mám | Najrýchlejšie | Najlacnejšie a ďalšie) krivý – zvolená plocha nesedí na texte | confirmed |
+| [UI-004](#ui-004) | P2 | Fixed | Dlhý text v tlačidle vyteká mimo tlačidla (Vytvoriť zoznam „…dlhý názov receptu…“) | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
@@ -36,6 +38,7 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [DATABASE-002](#database-002) | P3 | Open | Cudzie kľúče bez indexu (31 test / 25 ostrá) a RLS politiky s `auth.uid()` vyhodnocovaným pre každý riadok (11 / 4) | confirmed |
 | [DEVOPS-003](#devops-003) | P3 | Verified | Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu) | confirmed |
 | [DEVOPS-006](#devops-006) | P3 | Open | npm audit: zraniteľnosti len vo vývojových knižniciach (vitest/tinypool, undici cez wrangler) | confirmed |
+| [DEVOPS-008](#devops-008) | P3 | Fixed | Automatická kontrola nevidela text mimo bubliny (tlačidlá, štítky, prepínače) | confirmed |
 | [PERFORMANCE-001](#performance-001) | P3 | Confirmed | Nákupy: samostatný dotaz na položky za každý zoznam (N+1) | confirmed |
 | [PERFORMANCE-002](#performance-002) | P3 | Confirmed | Pri štarte sa domácnosti načítajú dvakrát | confirmed |
 | [PERFORMANCE-003](#performance-003) | P3 | Confirmed | Prvé spustenie stiahne celú knihu receptov (~4,9 MB údajov) už na Domove | confirmed |
@@ -48,6 +51,8 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [SECURITY-010](#security-010) | P3 | Requires Approval | Vypnutá ochrana pred uniknutými heslami (test aj ostrá) | confirmed |
 | [UI-001](#ui-001) | P3 | Verified | Šírka 320 px: orezané texty na Domove a v poli zoznamu | confirmed |
 | [UI-002](#ui-002) | P3 | Not Applicable | Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami | hypothesis |
+| [UI-005](#ui-005) | P3 | Fixed | Plán týždňa pri 320 px: názov receptu sa láme uprostred slova, podnadpis 9 riadkov | confirmed |
+| [UI-006](#ui-006) | P3 | Fixed | Viac pri 320 px: názov riadku jazyka skrátený na „J a…“ | confirmed |
 | [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
 | [UX-004](#ux-004) | P3 | Fixed | Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup | confirmed |
@@ -263,6 +268,28 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Zdroj:** OWASP Secure Headers Project; https://developers.cloudflare.com/workers/static-assets/headers/
 - **Poznámky:** Overené 28. 11. na náhľadovej adrese vetvy (`curl -sI`): všetkých 5 hlavičiek prítomných. Úplná CSP zostáva → návrh.
 
+## UI-003
+
+**Prepínač (Z toho, čo mám | Najrýchlejšie | Najlacnejšie a ďalšie) krivý – zvolená plocha nesedí na texte** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `Seg` (všetky prepínače mockupu), prototyp finish.css + polish.css
+- **Aktuálne:** Snímky majiteľa z iPhonu 29. 11.: text zvolenej voľby mimo bielej plochy. Meranie v Chromiu 430 px: posuvná plocha 150–280 px, tlačidlo 164–289 px, text 180–273 px (stred o 11 px vedľa).
+- **Príčina:** Posuvná plocha (finish.css, ::before) má šírku 1/n, tlačidlá mali flex: 1 1 auto (šírka podľa textu).
+- **Oprava:** polish.css: tlačidlá flex: 1 1 0 (rovnaké šírky), text v strede, písmo clamp(13–15 px), „…“ ako poistka. Po oprave stred textu = stred plochy na pixel pri všetkých voľbách.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** Apple HIG – Segmented controls (rovnaké šírky segmentov)
+
+## UI-004
+
+**Dlhý text v tlačidle vyteká mimo tlačidla (Vytvoriť zoznam „…dlhý názov receptu…“)** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `.btn` (všetky hlavné tlačidlá), panel Pridať suroviny
+- **Aktuálne:** Snímka majiteľa z iPhonu: text tlačidla orezaný na oboch stranách. Príčina: .btn height 50 px + white-space: nowrap.
+- **Oprava:** polish.css: .btn sa zalomí (min-height 50 px, malé .btn.sm 44 px ostávajú). Overené: tlačidlo panela 2 riadky vnútri, text v hraniciach tlačidla.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+
 ## UX-002
 
 **Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie** · UX · P2 · Verified · istota: confirmed
@@ -372,6 +399,17 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Dôkaz:** SECURITY_AUDIT.md – DEV-03
 - **Oprava:** Aktualizovať vitest a wrangler samostatne s kontrolou (nie hromadne).
 - **Riziko opravy:** nízke
+
+## DEVOPS-008
+
+**Automatická kontrola nevidela text mimo bubliny (tlačidlá, štítky, prepínače)** · DEVOPS · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** testy/preklikanie.cjs, testy/audit-ui.cjs
+- **Aktuálne:** Majiteľ našiel na iPhone chyby, ktoré preklikanie nehlásilo – kontrolovalo len text mimo obrazovky a prekrytia.
+- **Oprava:** Nová kontrola textOutside (viditeľný text vs. okraj tlačidla/štítku/prepínača) + prekrytia po riadkoch textu. Celá appka: 36 obrazoviek × 320/390/430 px + Sklo tmavé 360/430 px = 0 nálezov po opravách.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Pribudlo testy/panely.cjs – 8 panelov (Pridať suroviny, Naplánovať, menu zoznamu, detail položky, Nová domácnosť, Rozpočet, Export, O aplikácii) pri 390 a 320 px: 0 nálezov. Neprekryté: skutočný iPhone/Safari (emulácia Chromium).
 
 ## PERFORMANCE-001
 
@@ -510,6 +548,25 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Falošný nález detektora: „Hovädzie (1 kg)“ pokračuje na ďalší riadok a obdĺžnik okolo oboch riadkov zasiahol „mrkvy“; na obrázku sa nič neprekrýva. Detektor teraz porovnáva jednotlivé riadky (getClientRects).
+
+## UI-005
+
+**Plán týždňa pri 320 px: názov receptu sa láme uprostred slova, podnadpis 9 riadkov** · UI · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** Recepty → Plán týždňa → Bez dňa / Z minulých dní
+- **Oprava:** adapt.css: názov a podnadpis max. 2 riadky s „…“ bez lámania slov; pod 375 px tlačidlo „Určiť deň“ len ikona (meno v aria-label).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+
+## UI-006
+
+**Viac pri 320 px: názov riadku jazyka skrátený na „J a…“** · UI · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** Viac → Nastavenia → Jazyk (`LanguagePicker`)
+- **Dôkaz:** Fotka panelov pri 320 px (testy/panely.cjs) pred a po.
+- **Oprava:** Prepínač jazyka clamp(136px, 44vw, 170px) namiesto pevných 170 px – „Jazyk“ sa zmestí celý.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
 
 ## UX-001
 
