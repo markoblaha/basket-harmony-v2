@@ -123,6 +123,17 @@ const CHECK = () => {
     if ((r.right > W + 1 || r.left < -1) && !inScroller(el)) out.push(["offscreen", name(el), `${Math.round(r.left)}..${Math.round(r.right)}`]);
     if (/hidden|clip/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 2 && cs.textOverflow !== "ellipsis") out.push(["clipX", name(el), `${el.scrollWidth}>${el.clientWidth}`]);
   }
+  // Text mimo vlastnej bubliny (tlačidlo, štítok, prepínač): text nesmie presahovať okraj prvku s pozadím (audit 29. 11.).
+  for (const el of all) {
+    if (!el.matches('button, a.btn, .btn, .chip, [role="tab"], .pill, .tag, .an-tag')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 8 || r.right < 0 || r.left > W) continue;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const t = range.getBoundingClientRect();
+    if (t.width < 1 || !(el.innerText || "").trim()) continue;
+    if (t.left < r.left - 1 || t.right > r.right + 1) out.push(["textOutside", name(el), `text ${Math.round(t.left)}..${Math.round(t.right)} / prvok ${Math.round(r.left)}..${Math.round(r.right)}`]);
+  }
   // Texty v grafoch (svg) sa kontrolujú len na pretekanie, nie na prekrytie.
   const texts = all.filter((el) => ownText(el) && !el.closest("[aria-live]") && !el.closest("svg"));
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {

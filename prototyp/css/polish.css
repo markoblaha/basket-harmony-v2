@@ -965,3 +965,12 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 /* A11Y-002: tmavé Sklo – červený odznak (biely text 13 px) mal kontrast 2,8 : 1 a počet v nadpise 4,2 : 1 (WCAG AA 4,5 : 1). */
 .g.t-d .mrc-i b { background: #d13b40; }
 .g.t-d .h2 .cnt, .g.t-d .group .cnt { color: var(--sec); }
+/* Audit 29. 11. (snímky majiteľa z iPhonu): text mimo bublín a krivý prepínač.
+   Prepínač: posuvná zvolená plocha (finish.css) predpokladá rovnako široké tlačidlá, ale tlačidlá sa rozťahovali
+   podľa textu (flex auto) – plocha nesedela na texte. Teraz rovnaké šírky a text v strede (ako prepínač v iOS);
+   písmo sa na úzkom displeji mierne zmenší, aby sa zmestilo, inak „…“. */
+.seg > button { flex: 1 1 0; padding-left: 4px; padding-right: 4px; font-size: clamp(13px, 3.7vw, 15px); }
+/* Tlačidlá s dlhým textom (napr. „Vytvoriť zoznam „…dlhý názov receptu…““): zalomiť do riadkov, nie vytiecť von. */
+.btn { white-space: normal; text-align: center; line-height: 1.2; overflow-wrap: break-word; }
+.btn:not(.sm) { height: auto; min-height: 50px; padding-top: 6px; padding-bottom: 6px; }
+.btn.sm { height: auto; min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
