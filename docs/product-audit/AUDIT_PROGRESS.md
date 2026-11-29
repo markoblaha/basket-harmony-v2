@@ -1,6 +1,20 @@
 # Priebeh auditu a checkpoint
 
-## Checkpoint – 29. 11. 2026 (posledný stav)
+## Checkpoint – 29. 11. 2026, popoludní (posledný stav)
+
+- **Opravené (lokálne overené, nasadené do testovacej appky v tomto pushi):** PERFORMANCE-007 (varenie – preload písma Fraunces,
+  CLS 0,46 → 0; Recepty – „Načítavam…“ namiesto „0 receptov“, CLS 0,29 → 0), UX-004 (História po znovunačítaní – nakup.cjs 3/3).
+- UI-002 = falošný nález (detektor porovnáva už po riadkoch textu).
+- **Funkčný test recept → nákup:** nový zoznam na zajtra s 18 položkami, plán receptu, Domov so štítkom Nové; otázka CONTENT-003
+  (spájanie a zaokrúhľovanie množstiev).
+- Pushe po väčších celkoch (po označení GitHub účtu 28. 11.).
+
+### Ďalší konkrétny krok
+1. Funkčný audit: bloček (1 volanie AI), plán týždňa (Určiť deň, Odstrániť z plánu), Ochutnávač (Chcem), zmena hesla (bez odoslania e-mailu).
+2. ESLint – 70 chýb prístupnosti (klikateľné div/span bez klávesnice) postupne.
+3. Edge funkcie s novým guard.ts nasadiť pri ďalšej zmene AI; nákladové limity rieši majiteľ na konci.
+
+## Checkpoint – 29. 11. 2026 (ráno)
 
 GitHub opäť funguje (majiteľ účet odblokoval a pripojil). Všetko odoslané: `claude/elegant-faraday-o3dy12` aj testovacia appka
 `design/v2-mobile-redesign` = `4428c57` + tento checkpoint. Testovacia appka nasadená (index-CzgLiDMu.js, ~3 min po pushi), hlavičky OK,

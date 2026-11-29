@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 13 | 23 | 5 | 45 |
+| Počet | 0 | 4 | 13 | 23 | 6 | 46 |
 
-Stavy: Open 16, Confirmed 3, In Progress 2, Fixed 5, Verified 12, Requires Approval 7.  
-Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, PRIVACY 3, CONTENT 2, DEVOPS 7.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 7, Verified 12, Requires Approval 8, Not Applicable 1.  
+Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, PRIVACY 3, CONTENT 3, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
 | [PERFORMANCE-005](#performance-005) | P2 | Verified | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
 | [PERFORMANCE-006](#performance-006) | P2 | Fixed | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
-| [PERFORMANCE-007](#performance-007) | P2 | Open | Recepty (pri prvom načítaní) a varenie: obsah poskakuje (CLS 0,29 a 0,46) | confirmed |
+| [PERFORMANCE-007](#performance-007) | P2 | Fixed | Recepty (pri prvom načítaní) a varenie: obsah poskakuje (CLS 0,29 a 0,46) | confirmed |
 | [SECURITY-003](#security-003) | P2 | Fixed | read-statement v repozitári nemá poistku AI (12 MB volania Gemini bez limitu) | confirmed |
 | [SECURITY-004](#security-004) | P2 | Requires Approval | Limity AI a úložiska sú na domácnosť – otvorená registrácia a neobmedzené domácnosti ich násobia | hypothesis |
 | [SECURITY-005](#security-005) | P2 | In Progress | Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy) | confirmed |
@@ -47,11 +47,12 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [SECURITY-009](#security-009) | P3 | Open | Import receptu z odkazu: ochrana pred SSRF len podľa mena servera, presmerovania sa sledujú pred kontrolou | hypothesis |
 | [SECURITY-010](#security-010) | P3 | Requires Approval | Vypnutá ochrana pred uniknutými heslami (test aj ostrá) | confirmed |
 | [UI-001](#ui-001) | P3 | Verified | Šírka 320 px: orezané texty na Domove a v poli zoznamu | confirmed |
-| [UI-002](#ui-002) | P3 | Open | Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami | hypothesis |
+| [UI-002](#ui-002) | P3 | Not Applicable | Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami | hypothesis |
 | [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
-| [UX-004](#ux-004) | P3 | Open | Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup | confirmed |
+| [UX-004](#ux-004) | P3 | Fixed | Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup | confirmed |
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
+| [CONTENT-003](#content-003) | P4 | Requires Approval | Suroviny z receptu sa v nákupe spájajú a zaokrúhľujú (2 mrkvy + 75 g → 0,25 kg) | confirmed |
 | [DATABASE-003](#database-003) | P4 | Open | Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra | confirmed |
 | [DEVOPS-007](#devops-007) | P4 | Verified | Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou | confirmed |
 | [FRONTEND-002](#frontend-002) | P4 | Open | Volania servera mimo `api.ts` (log_voice_live, push) | confirmed |
@@ -218,13 +219,14 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 
 ## PERFORMANCE-007
 
-**Recepty (pri prvom načítaní) a varenie: obsah poskakuje (CLS 0,29 a 0,46)** · PERFORMANCE · P2 · Open · istota: confirmed
+**Recepty (pri prvom načítaní) a varenie: obsah poskakuje (CLS 0,29 a 0,46)** · PERFORMANCE · P2 · Fixed · istota: confirmed
 
 - **Oblasť / komponent:** `/recipes`, `/recipes/r/:id/cook`
 - **Aktuálne:** audit-ui.cjs lokálne 390 px: recepty 0,285 (prvá obrazovka po prihlásení – kniha sa ešte načítava), varenie 0,46. Predtým neotestované (varenie malo v preklikaní neplatný recept).
 - **Oprava:** Rovnaký postup ako PERFORMANCE-005/006: snímky prvých sekúnd (frames.cjs), rezervovať miesto alebo ukázať obsah naraz.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S–M
+- **Poznámky:** Varenie: písmo Fraunces sa po „Načítavam…“ stiahlo neskoro a text sa prelomil → preload pri štarte (CLS 0,46 → 0, 2 behy bez cache). Recepty: prázdne nadpisy a „0 receptov“ počas sťahovania knihy → „Načítavam…“ (CLS 0,29 → 0, so aj bez cache). Lokálny staging build.
 
 ## SECURITY-003
 
@@ -500,13 +502,14 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 
 ## UI-002
 
-**Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami** · UI · P3 · Open · istota: hypothesis
+**Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami** · UI · P3 · Not Applicable · istota: hypothesis
 
 - **Oblasť / komponent:** `/recipes/r/:id/cook` (zvýraznenie surovín a množstiev v texte kroku)
 - **Aktuálne:** Preklikanie 320×568: prekrytie „mrkvy“ a „Hovädzie (1 kg)“ – pravdepodobne podklad zvýraznenia s okrajom zasahuje do susedného riadku. Overiť fotkou.
 - **Oprava:** Zvýrazneniu dať `box-decoration-break: clone` a menší zvislý okraj alebo väčší riadkovanie.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
+- **Poznámky:** Falošný nález detektora: „Hovädzie (1 kg)“ pokračuje na ďalší riadok a obdĺžnik okolo oboch riadkov zasiahol „mrkvy“; na obrázku sa nič neprekrýva. Detektor teraz porovnáva jednotlivé riadky (getClientRects).
 
 ## UX-001
 
@@ -543,7 +546,7 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 
 ## UX-004
 
-**Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup** · UX · P3 · Open · istota: confirmed
+**Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup** · UX · P3 · Fixed · istota: confirmed
 
 - **Oblasť / komponent:** `/history` + uložená kópia údajov v zariadení (`lib/offlineCache.ts`)
 - **Aktuálne:** testy/nakup.cjs na testovacej appke 29. 11.: 2 z 3 behov krok 8 zlyhal – po dokončení nákupu a znovunačítaní /history do 10 s chýbal nový nákup (v DB bol ukončený správne). V novom okne sa ukáže do 2 s. Pri bežnom používaní bez znovunačítania sa zoznam obnoví (mutácia ho invaliduje).
@@ -551,6 +554,7 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Oprava:** Obnovené údaje označiť ako staré (refetch po štarte) alebo pri dokončení nákupu uložiť kópiu hneď.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
+- **Poznámky:** restoreCache: po obnovení kópie invalidateQueries({refetchType:'none'}) – údaje sa ukážu hneď, obrazovky sa dopýtajú servera. testy/nakup.cjs 3/3 (predtým 1/3), offline režim funguje.
 
 ## CONTENT-002
 
@@ -561,6 +565,16 @@ Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Reprodukcia:** SQL nad book_recipes (testovacia DB, 28. 11.).
 - **Oprava:** Ponechať názov zo zdroja (pravidlo presnej kópie), v zozname ukázať rozlišovací údaj (zdroj alebo kategóriu). Na rozhodnutie majiteľa.
 - **Riziko opravy:** nízke
+- **Náročnosť:** S
+
+## CONTENT-003
+
+**Suroviny z receptu sa v nákupe spájajú a zaokrúhľujú (2 mrkvy + 75 g → 0,25 kg)** · CONTENT · P4 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** Recept → Pridať suroviny → nový zoznam
+- **Aktuálne:** Funkčný test 29. 11. (sviečková): 18 položiek v novom zozname (zhodne s panelom), plán receptu na zajtra, Domov so štítkom Nové. Množstvá: „2 mrkvy“ + „75 g mrkvy“ → Mrkva 0,250 kg; petržlen 65 g → 0,100 kg; zeler 60 g → 0,100 kg.
+- **Oprava:** Rozhodnutie majiteľa: je spájanie a zaokrúhlenie na nákupné množstvo želané, alebo má ostať pôvodné množstvo (pravidlo „appka nič nedomýšľa“)?
+- **Riziko opravy:** –
 - **Náročnosť:** S
 
 ## DATABASE-003
