@@ -8,7 +8,7 @@ import { useNavigate } from "react-router";
 import { ErrorState } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { errorMessage } from "@/lib/errors";
-import { formatCalendarDate, t, tn } from "@/i18n";
+import { formatCalendarDate, formatNumber, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
@@ -27,7 +27,7 @@ function insights(o: Overview, missing: number) {
     out.push({
       key: `c${p.product_id}`,
       e: pct > 0 ? "up" : "down",
-      t: pct > 0 ? t("mn.insUp", { name: p.name, pct }) : t("mn.insDown", { name: p.name, pct: -pct }),
+      t: pct > 0 ? t("mn.insUp", { name: p.name, pct: formatNumber(pct) }) : t("mn.insDown", { name: p.name, pct: formatNumber(-pct) }),
       d: t("mn.insPrice", { store: p.store_name, old: eur(p.old_price), now: eur(p.new_price) }),
       to: `/analytics/product/${p.product_id}`,
     });
@@ -37,7 +37,7 @@ function insights(o: Overview, missing: number) {
       key: `r${r.product_id}`,
       e: cat(r.category_id).e,
       t: t("mn.insRestock", { name: r.name }),
-      d: t("mn.insRestockD", { every: r.interval_days, since: r.days_since }),
+      d: t("mn.insRestockD", { every: formatNumber(r.interval_days, { maximumFractionDigits: 1 }), since: r.days_since }),
       to: `/analytics/product/${r.product_id}`,
     });
   }

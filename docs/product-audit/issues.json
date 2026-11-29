@@ -897,6 +897,76 @@
    "risk": "nízke",
    "complexity": "S",
    "notes": "axe na Domove, Nákupoch a Receptoch: 0 nálezov."
+  },
+  {
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "risk": "nízke",
+   "complexity": "S",
+   "id": "UI-010",
+   "category": "UI",
+   "severity": "P2",
+   "title": "Hľadanie receptov: všetky výsledky s rovnakou ikonou hrnca, hoci recepty z knihy majú fotky",
+   "area": "`recipes/common.tsx` RecipeRow, `design.css`",
+   "actual": "Kontrolný hárok obrazoviek 29. 11.",
+   "fix": "Riadok ukáže fotku z knihy (rovnakú ako karty), ilustrácia len pre vlastné recepty.",
+   "notes": "Overené pred/po."
+  },
+  {
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "risk": "nízke",
+   "complexity": "S",
+   "id": "UI-011",
+   "category": "UI",
+   "severity": "P3",
+   "title": "Nákupy: dlhý názov zoznamu zalomený do 5 riadkov (vedľa avatar, cena a košík)",
+   "area": "`lists/ShoppingHub.tsx`, `polish.css`",
+   "actual": "Kontrolný hárok obrazoviek.",
+   "fix": "Avatar / zámok pri dátume, názov má celú šírku (5 → 3 riadky).",
+   "notes": "Overené pred/po."
+  },
+  {
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "risk": "nízke",
+   "complexity": "S",
+   "id": "UI-012",
+   "category": "UI",
+   "severity": "P3",
+   "title": "Zoznam (Sklo): dlhý názov receptu VEĽKÝMI PÍSMENAMI na 3 riadky",
+   "area": "`polish.css` (`.g button.group .gl`)",
+   "actual": "Kontrolný hárok obrazoviek.",
+   "fix": "Názov receptu bežnými písmenami 15 px (ako v Teplej kuchyni); krátke nadpisy kategórií ostávajú veľkými.",
+   "notes": "Overené pred/po."
+  },
+  {
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "risk": "nízke",
+   "complexity": "S",
+   "id": "CONTENT-005",
+   "category": "CONTENT",
+   "severity": "P2",
+   "title": "Texty: dátum „19. 9.“ rozdelený na dva riadky, „každých 2.4 dní“ s bodkou, „Sviečka zdražel“ (zlý rod), „1150 %“ bez medzery",
+   "area": "`i18n/core.ts` (formatDateTime, formatCalendarDate), `analytics/MoneyPage.tsx`, `i18n/sk/analytics.ts`",
+   "actual": "Kontrolný hárok obrazoviek (Výdavky – produkty, Oplatí sa vedieť).",
+   "fix": "Pevná medzera v dátumoch v celej appke; čísla cez formatNumber (2,4 · 1 150); text bez rodu „{názov}: o {pct} % drahšie / lacnejšie“.",
+   "notes": "Test dátumov upravený na pevnú medzeru."
+  },
+  {
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "risk": "nízke",
+   "complexity": "S",
+   "id": "A11Y-006",
+   "category": "A11Y",
+   "severity": "P3",
+   "title": "Typografia: najmenšie písmo 10,5 px, sivý text ilustrácie bločku s kontrastom 3,4:1",
+   "area": "`polish.css`, `kniha.css`",
+   "actual": "Inventár typografie: 4 612 textov na 36 obrazovkách × 2 vzhľady; 30 veľkostí, väčšina z jednotnej škály (11,5 / 12,5 štítky / 13 / 15 / 17 / 22 / 28 / 34), odchýlky sú logá obchodov, avatary, grafy a varenie.",
+   "fix": "Minimum 11 px („Často kupuješ“, upozornenie v tabuľke); ilustrácia bločku kontrast 4,5:1.",
+   "notes": "Zvyšok axe (popisy stĺpcov grafov „aug: 36 €“, časté položky „ťukaním pridáš kusy“, riadok Bez dňa) je len pre čítačku obrazovky, nie vizuálny – nechané na fázu prístupnosti."
   }
  ]
 }

@@ -9,6 +9,7 @@
 | UI-009 | Domov prepracovaný: jedno Nakupovať (najbližší nákup), košík namiesto písmen, recept s fotkou bez opakovania názvu nákupu, Variť až v deň varenia, fotoaparát pri bločku | `src/features/home/HomePage.tsx`, `prototyp/css/polish.css` → `src/mockup/mockup.css` | 4 vzhľady × 3 veľkosti 0 nálezov, axe 0, funkčne 8/8, tok nákupu 8/8 ✅ |
 | A11Y-005 | Odznak dolnej lišty len vizuálny, počet pre čítačku v skrytom texte | `src/components/AppShell.tsx`, `src/design.css` (`.sr-only`) | axe 0 ✅ |
 | UI-009 | Nákup na 2+ recepty: „Nákup na recepty“ a recepty pod sebou (Domov aj Nákupy) | `src/features/lists/recipeTrip.ts` (+ test), `HomePage.tsx`, `ShoppingHub.tsx`, `polish.css`, i18n `shop.recipesTrip` | unit test, 2 vzhľady × 320/393 px 0 nálezov, axe 0 ✅ |
+| UI-010 – UI-012, CONTENT-005, A11Y-006 | Kontrola typografie a dizajnu všetkých obrazoviek: fotky v hľadaní, karta Nákupov, názov receptu v zozname, dátumy bez rozdelenia, čiarka v číslach, texty bez rodu, minimum 11 px, kontrast ilustrácie | `recipes/common.tsx`, `lists/ShoppingHub.tsx`, `i18n/core.ts`, `analytics/MoneyPage.tsx`, `i18n/sk/analytics.ts`, `polish.css`, `kniha.css`, `design.css` | 2 vzhľady × 320/393 px × 36 obrazoviek 0 nálezov rozloženia, 8 panelov 0, pred/po fotky ✅ |
 
 ## 28. 11. 2026
 

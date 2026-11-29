@@ -269,6 +269,10 @@ function ListCard({
         <div className="grow">
           <div className="ttl tw">
             <span>{trip.title}</span>
+          </div>
+          {/* Kto nakupuje / súkromný zoznam pri dátume – názov má celú šírku (dlhé názvy sa nelámu do 5 riadkov). */}
+          <div className="meta mrow">
+            <span>{listDay(list)}</span>
             {list.is_private ? (
               <span className="prv" role="img" aria-label={t("trip.onlyMe")}>
                 <I n="lock-simple" />
@@ -277,7 +281,6 @@ function ListCard({
               <Avatars people={people.slice(0, 3)} sm />
             )}
           </div>
-          <div className="meta">{listDay(list)}</div>
         </div>
         <div className="ra">
           <div className="price">{showEstimate && est?.priced ? `~${eur0(est.v)}` : "–"}</div>

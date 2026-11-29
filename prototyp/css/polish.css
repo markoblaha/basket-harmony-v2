@@ -1004,3 +1004,15 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .hplay.cam .ico { width: 21px; height: 21px; margin-left: 0; }
 /* Nákup na viac receptov: recepty pod sebou v malých pásikoch (Domov aj Nákupy). */
 .hrow .hrc.col, .lcard .lrec.col { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; }
+/* Nákupy: avatar pri dátume, názov zoznamu má celú šírku. */
+.lcard .meta.mrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* Zoznam (Sklo): názov receptu nad jeho surovinami bez veľkých písmen – dlhý názov veľkými písmenami sa zle číta. */
+.g button.group .gl { text-transform: none; font-size: 15px; letter-spacing: -.1px; }
+/* Najmenšie písmo v appke 11 px (hranica čitateľnosti podľa Apple) – „Často kupuješ“ bolo 10,5 px. */
+.bb-lab:not(.wide) { font-size: 11px; }
+.lcard .tw > span:only-child { flex: 1 1 auto; }
+.lcard .meta .avs > i { width: 20px; height: 20px; font-size: 11px; margin-left: -5px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg) 12%, transparent); }
+.lcard .meta .avs > i:first-child { margin-left: 0; }
+.lcard .meta .prv .ico { width: 14px; height: 14px; }
+/* Ilustrácia bločku: sivý text čitateľnejší (kontrast 3,4 → 4,5:1). */
+.paper .o { opacity: .72; }

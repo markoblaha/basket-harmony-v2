@@ -155,13 +155,16 @@ export function formatEuro(n: number): string {
   return f.format(n);
 }
 
+/** Dátum „19. 9.“ sa nikdy nerozdelí na dva riadky (pevná medzera medzi dňom a mesiacom). */
+const glue = (s: string) => s.replace(/(\d\.) (?=\d)/g, "$1\u00a0");
+
 /** Dátum alebo čas z `Date`/ISO reťazca s plným časom (v časovom pásme zariadenia). */
 export function formatDateTime(value: Date | string | number, options: Intl.DateTimeFormatOptions): string {
-  return dateFormat(options).format(new Date(value));
+  return glue(dateFormat(options).format(new Date(value)));
 }
 
 /** Čistý dátum "2026-09-13" bez posunu časového pásma. */
 export function formatCalendarDate(iso: string, options: Intl.DateTimeFormatOptions): string {
   const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
-  return dateFormat({ ...options, timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+  return glue(dateFormat({ ...options, timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d))));
 }

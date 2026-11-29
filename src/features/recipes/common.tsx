@@ -14,6 +14,7 @@ import { useFavorites, useRecipes, useToggleFavorite } from "./api";
 import { useCart } from "./cart";
 import { DISHES, Dish } from "./dishes";
 import { mergeIngredients, recipeMeta } from "./logic";
+import { art } from "./mk";
 import type { Recipe } from "./types";
 
 const ICONS: Record<string, LucideIcon> = { CookingPot, UtensilsCrossed, Soup, CakeSlice, Egg, Salad, Timer, Baby, Beef, Ham, Drumstick, Wheat, Croissant, Fish, Carrot, Pizza };
@@ -40,9 +41,11 @@ export function Cover({ recipe, size = "md" }: { recipe: Pick<Recipe, "id" | "hu
 
 export function RecipeRow({ recipe, right }: { recipe: Recipe; right?: React.ReactNode }) {
   const navigate = useNavigate();
+  // Recept z knihy má fotku (rovnakú ako na kartách) – inak ilustrácia.
+  const pic = art(recipe).pic;
   return (
     <button type="button" className="cell" onClick={() => navigate(`/recipes/r/${recipe.id}`)}>
-      <Cover recipe={recipe} size="sm" />
+      {pic ? <span className={`rc-cover sm rc-pic pic-${pic}`} aria-hidden /> : <Cover recipe={recipe} size="sm" />}
       <span className="grow stack g-2" style={{ minWidth: 0 }}>
         <span className="t-body fw-6 wrap-text">{recipe.name}</span>
         <span className="t-sm t-2">{recipeMeta(recipe)}</span>

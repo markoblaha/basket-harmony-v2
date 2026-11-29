@@ -10,7 +10,8 @@ describe("dátumy nákupov", () => {
   });
 
   it("vzdialenejší deň so skratkou dňa", () => {
-    expect(dayLabel("2031-03-15")).toBe("so 15. 3.");
+    // medzi dňom a mesiacom pevná medzera – dátum sa nerozdelí na dva riadky
+    expect(dayLabel("2031-03-15")).toBe("so 15.\u00a03.");
   });
 
   it("najbližšia sobota", () => {

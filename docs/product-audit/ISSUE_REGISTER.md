@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 18 | 30 | 6 | 58 |
+| Počet | 0 | 4 | 20 | 33 | 6 | 63 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 19, Verified 12, Requires Approval 8, Not Applicable 1.  
-Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 4, DEVOPS 8.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 24, Verified 12, Requires Approval 8, Not Applicable 1.  
+Kategórie: UI 12, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 5, DEVOPS 8.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -16,6 +16,7 @@ Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [SECURITY-001](#security-001) | P1 | Requires Approval | OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti) | confirmed |
 | [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
 | [A11Y-001](#a11y-001) | P2 | Verified | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
+| [CONTENT-005](#content-005) | P2 | Fixed | Texty: dátum „19. 9.“ rozdelený na dva riadky, „každých 2.4 dní“ s bodkou, „Sviečka zdražel“ (zlý rod), „1150 %“ bez medzery | confirmed |
 | [DEVOPS-001](#devops-001) | P2 | Fixed | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
 | [DEVOPS-002](#devops-002) | P2 | Verified | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
@@ -32,11 +33,13 @@ Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [UI-004](#ui-004) | P2 | Fixed | Dlhý text v tlačidle vyteká mimo tlačidla (Vytvoriť zoznam „…dlhý názov receptu…“) | confirmed |
 | [UI-008](#ui-008) | P2 | Fixed | Názvy receptov, zoznamov a produktov skrátené „…“ (pôsobí neprofesionálne) | confirmed |
 | [UI-009](#ui-009) | P2 | Fixed | Domov: karty preplnené a neprehľadné (tlačidlo Nakupovať pri každom zozname, písmená ako avatary, názov nákupu zopakovaný pri recepte, ▶ bez významu) | confirmed |
+| [UI-010](#ui-010) | P2 | Fixed | Hľadanie receptov: všetky výsledky s rovnakou ikonou hrnca, hoci recepty z knihy majú fotky | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
 | [A11Y-004](#a11y-004) | P3 | Open | Varenie vo vzhľade Sklo: oranžové množstvá surovín na fotke sú ťažko čitateľné | hypothesis |
 | [A11Y-005](#a11y-005) | P3 | Fixed | Dolná lišta: odznak „9+“ nesedí s textom pre čítačku („Výdavky, 27 čaká“) | confirmed |
+| [A11Y-006](#a11y-006) | P3 | Fixed | Typografia: najmenšie písmo 10,5 px, sivý text ilustrácie bločku s kontrastom 3,4:1 | confirmed |
 | [CONTENT-001](#content-001) | P3 | Requires Approval | Rovnaký zdroj receptov pod rôznymi názvami (Apetit / apetitonline.cz …) | confirmed |
 | [CONTENT-004](#content-004) | P3 | Fixed | Suroviny bez množstva mali v nákupe poznámku „potrebné 0 undefined“ | confirmed |
 | [DATABASE-001](#database-001) | P3 | Open | Chýbajú kontroly (CHECK) na sumy a množstvá bločkov a nákladov AI | confirmed |
@@ -59,6 +62,8 @@ Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [UI-005](#ui-005) | P3 | Fixed | Plán týždňa pri 320 px: názov receptu sa láme uprostred slova, podnadpis 9 riadkov | confirmed |
 | [UI-006](#ui-006) | P3 | Fixed | Viac pri 320 px: názov riadku jazyka skrátený na „J a…“ | confirmed |
 | [UI-007](#ui-007) | P3 | Fixed | Položka z receptu: mätúce dve čísla („250 g · potrebné 65 g“), cena za jednotku len pri vážených | confirmed |
+| [UI-011](#ui-011) | P3 | Fixed | Nákupy: dlhý názov zoznamu zalomený do 5 riadkov (vedľa avatar, cena a košík) | confirmed |
+| [UI-012](#ui-012) | P3 | Fixed | Zoznam (Sklo): dlhý názov receptu VEĽKÝMI PÍSMENAMI na 3 riadky | confirmed |
 | [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
 | [UX-004](#ux-004) | P3 | Fixed | Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup | confirmed |
@@ -135,6 +140,17 @@ Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Náročnosť:** M
 - **Zdroj:** WCAG 2.2 SC 4.1.2 Name, Role, Value; ARIA APG – no interactive content inside role=button; https://dequeuniversity.com/rules/axe/4.10/nested-interactive
 - **Poznámky:** Karta má tlačidlo `.hit` cez celú plochu pod obsahom (HomePage HRow, ShoppingHub). Overené (náhľadová adresa vetvy 28. 11.): ťuk otvorí zoznam raz (+1 v histórii), Enter otvorí, rámček fokusu, dlhé podržanie otvorí ponuku, axe na Domove/Nákupoch/Uvítaní 0 nálezov.
+
+## CONTENT-005
+
+**Texty: dátum „19. 9.“ rozdelený na dva riadky, „každých 2.4 dní“ s bodkou, „Sviečka zdražel“ (zlý rod), „1150 %“ bez medzery** · CONTENT · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `i18n/core.ts` (formatDateTime, formatCalendarDate), `analytics/MoneyPage.tsx`, `i18n/sk/analytics.ts`
+- **Aktuálne:** Kontrolný hárok obrazoviek (Výdavky – produkty, Oplatí sa vedieť).
+- **Oprava:** Pevná medzera v dátumoch v celej appke; čísla cez formatNumber (2,4 · 1 150); text bez rodu „{názov}: o {pct} % drahšie / lacnejšie“.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Test dátumov upravený na pevnú medzeru.
 
 ## DEVOPS-001
 
@@ -329,6 +345,17 @@ Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Náročnosť:** S
 - **Poznámky:** Overené lokálne: 4 vzhľady × 320/393/430 px 0 nálezov rozloženia, axe 0; funkčne 8/8 (ťuk na kartu, šípku, recept, fotoaparát, Nakupovať spustí nákup); tok nákupu 8/8. Úprava podľa majiteľa 29. 11.: nákup na 2 a viac receptov (zoznam pomenovaný podľa jedného z nich) sa volá „Nákup na recepty“ a všetky recepty sú pod sebou v malých pásikoch – Domov aj Nákupy (`lists/recipeTrip.ts` + test). Vlastný názov zoznamu ostáva.
 
+## UI-010
+
+**Hľadanie receptov: všetky výsledky s rovnakou ikonou hrnca, hoci recepty z knihy majú fotky** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `recipes/common.tsx` RecipeRow, `design.css`
+- **Aktuálne:** Kontrolný hárok obrazoviek 29. 11.
+- **Oprava:** Riadok ukáže fotku z knihy (rovnakú ako karty), ilustrácia len pre vlastné recepty.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Overené pred/po.
+
 ## UX-002
 
 **Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie** · UX · P2 · Verified · istota: confirmed
@@ -394,6 +421,17 @@ Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** axe na Domove, Nákupoch a Receptoch: 0 nálezov.
+
+## A11Y-006
+
+**Typografia: najmenšie písmo 10,5 px, sivý text ilustrácie bločku s kontrastom 3,4:1** · A11Y · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `polish.css`, `kniha.css`
+- **Aktuálne:** Inventár typografie: 4 612 textov na 36 obrazovkách × 2 vzhľady; 30 veľkostí, väčšina z jednotnej škály (11,5 / 12,5 štítky / 13 / 15 / 17 / 22 / 28 / 34), odchýlky sú logá obchodov, avatary, grafy a varenie.
+- **Oprava:** Minimum 11 px („Často kupuješ“, upozornenie v tabuľke); ilustrácia bločku kontrast 4,5:1.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Zvyšok axe (popisy stĺpcov grafov „aug: 36 €“, časté položky „ťukaním pridáš kusy“, riadok Bez dňa) je len pre čítačku obrazovky, nie vizuálny – nechané na fázu prístupnosti.
 
 ## CONTENT-001
 
@@ -636,6 +674,28 @@ Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Pokyn majiteľa 29. 11. Úplné riešenie (jeden riadok na produkt, vaša hodnota hlavná, recepty pod ňou, upozornenie keď nestačí) čaká na súhlas – CONTENT-003.
+
+## UI-011
+
+**Nákupy: dlhý názov zoznamu zalomený do 5 riadkov (vedľa avatar, cena a košík)** · UI · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `lists/ShoppingHub.tsx`, `polish.css`
+- **Aktuálne:** Kontrolný hárok obrazoviek.
+- **Oprava:** Avatar / zámok pri dátume, názov má celú šírku (5 → 3 riadky).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Overené pred/po.
+
+## UI-012
+
+**Zoznam (Sklo): dlhý názov receptu VEĽKÝMI PÍSMENAMI na 3 riadky** · UI · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `polish.css` (`.g button.group .gl`)
+- **Aktuálne:** Kontrolný hárok obrazoviek.
+- **Oprava:** Názov receptu bežnými písmenami 15 px (ako v Teplej kuchyni); krátke nadpisy kategórií ostávajú veľkými.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Overené pred/po.
 
 ## UX-001
 
