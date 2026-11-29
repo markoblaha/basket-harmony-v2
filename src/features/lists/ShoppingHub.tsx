@@ -18,6 +18,7 @@ import { useRecipePlans } from "@/features/recipes/api";
 import { useHubSessions, useItems, useListStats, useLists, useStartShopping, type ListStats, type Session, type ShoppingList } from "./api";
 import { isoDay, listDay } from "./dates";
 import { ListMenuSheet } from "./ListMenuSheet";
+import { recipeTrip } from "./recipeTrip";
 import { NewListSheet } from "./NewListSheet";
 import { useSetting } from "@/lib/settings";
 
@@ -109,7 +110,7 @@ export function ShoppingHub() {
       stats={stats.data?.get(l.id)}
       session={sessionByList.get(l.id)}
       people={participants(l, stats.data?.get(l.id)?.adders ?? [], people)}
-      recipes={recipesOf(l.id).filter((n) => n.trim() !== l.name.trim())}
+      recipes={recipesOf(l.id)}
       fresh={fresh?.id === l.id && Date.now() - fresh.at < 7000}
       onActions={() => setActionsFor(l)}
     />
@@ -223,6 +224,7 @@ function ListCard({
   onActions: () => void;
 }) {
   const navigate = useNavigate();
+  const trip = recipeTrip(list.name, recipes);
   const toast = useToast();
   const me = useUserId();
   const start = useStartShopping(list.id);
@@ -266,7 +268,7 @@ function ListCard({
       <div className="rowc">
         <div className="grow">
           <div className="ttl tw">
-            <span>{list.name}</span>
+            <span>{trip.title}</span>
             {list.is_private ? (
               <span className="prv" role="img" aria-label={t("trip.onlyMe")}>
                 <I n="lock-simple" />
@@ -298,9 +300,9 @@ function ListCard({
           </button>
         )}
       </div>
-      {recipes.length > 0 && (
-        <div className="lrec">
-          {recipes.map((name) => {
+      {trip.recipes.length > 0 && (
+        <div className={`lrec${trip.recipes.length > 1 ? " col" : ""}`}>
+          {trip.recipes.map((name) => {
             const art = recipeArt("", name);
             return (
               <span key={name} className="rch">

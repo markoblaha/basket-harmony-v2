@@ -1002,3 +1002,5 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .hrow .hfoot { flex: 1 0 100%; display: flex; }
 .hrow .hfoot .btn { flex: 1; min-height: 50px; font-size: 16.5px; }
 .hplay.cam .ico { width: 21px; height: 21px; margin-left: 0; }
+/* Nákup na viac receptov: recepty pod sebou v malých pásikoch (Domov aj Nákupy). */
+.hrow .hrc.col, .lcard .lrec.col { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; }

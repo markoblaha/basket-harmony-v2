@@ -17,6 +17,7 @@ import { recipeTime } from "@/features/recipes/logic";
 import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanActions";
 import { art } from "@/features/recipes/mk";
 import { isoDay } from "@/features/lists/dates";
+import { recipeTrip } from "@/features/lists/recipeTrip";
 import { useHubSessions, useItems, useListStats, useLists, useStartShopping, type Session, type ShoppingList } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
@@ -247,7 +248,7 @@ export function HomePage() {
                   open={stats.data?.get(l.id)?.open ?? 0}
                   going={myListSession(l.id)}
                   featured={i === 0 && !liveList}
-                  recipes={[...new Set(pendingPlans.filter((p) => p.list_id === l.id).map((p) => p.recipe_name.trim()))].filter((n) => n !== l.name.trim())}
+                  recipes={pendingPlans.filter((p) => p.list_id === l.id).map((p) => p.recipe_name)}
                   fresh={freshList === l ? 1 : undefined}
                   key={freshList === l && fresh ? `${l.id}-${fresh.at}` : l.id}
                 />
@@ -360,7 +361,7 @@ function LiveRow({ session, list, g, mine, shopper }: { session: Session; list: 
 /**
  * Nákup na Domove. Najbližší (featured) má jedinú hlavnú akciu obrazovky – Nakupovať cez celú šírku pod obsahom,
  * ostatné len šípku (nákup sa začne v zozname). Ikona: logo obchodu, inak košík (nie písmeno – vyzeralo ako avatar človeka).
- * Recepty v nákupe sa ukážu, len ak sa volajú inak ako zoznam (zoznam z receptu nesie jeho názov).
+ * Názov a recepty pod ním: recipeTrip (2+ recepty v zozname z receptu = „Nákup na recepty“, recepty pod sebou).
  */
 function NextRow({ list, g, open, going, featured, recipes, fresh }: { list: ShoppingList; g: boolean; open: number; going: boolean; featured: boolean; recipes: string[]; fresh?: number }) {
   const navigate = useNavigate();
@@ -371,6 +372,7 @@ function NextRow({ list, g, open, going, featured, recipes, fresh }: { list: Sho
   const k = storeKeyOf(list.name);
   const day = list.planned_for ? relDay(list.planned_for) : t("trip.noDay");
   const sub = cap([day, tn("shop.itemCount", open), est?.priced ? `~${eur0(est.v)}` : ""].filter(Boolean).join(" · "));
+  const trip = recipeTrip(list.name, recipes);
   async function go() {
     if (going) return navigate(`/lists/${list.id}`);
     try {
@@ -388,12 +390,12 @@ function NextRow({ list, g, open, going, featured, recipes, fresh }: { list: Sho
       onClick={() => navigate(`/lists/${list.id}`)}
       fresh={fresh}
       label={t("home.listAria", { name: list.name })}
-      title={list.name}
+      title={trip.title}
       sub={sub}
       extra={
-        recipes.length > 0 && (
-          <span className="hrc">
-            {recipes.map((n) => (
+        trip.recipes.length > 0 && (
+          <span className={`hrc${trip.recipes.length > 1 ? " col" : ""}`}>
+            {trip.recipes.map((n) => (
               <span key={n}>
                 <I n="cooking-pot" />
                 {n}

@@ -22,6 +22,7 @@ export const enLists: Record<keyof typeof skLists, string> = {
   "shop.tapToRestore": "Tap an item to put it back on the list.",
   "shop.continue": "Continue shopping",
   "shop.start": "Start shopping",
+  "shop.recipesTrip": "Shopping for recipes",
   "shop.itemCount.one": "{n} item",
   "shop.itemCount.few": "{n} items",
   "shop.itemCount.other": "{n} items",

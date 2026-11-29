@@ -21,6 +21,7 @@ export const skLists = {
   "shop.tapToRestore": "Ťuknutím položku vrátiš do zoznamu.",
   "shop.continue": "Pokračovať v nákupe",
   "shop.start": "Začať nákup",
+  "shop.recipesTrip": "Nákup na recepty",
   "shop.itemCount.one": "{n} položka",
   "shop.itemCount.few": "{n} položky",
   "shop.itemCount.other": "{n} položiek",

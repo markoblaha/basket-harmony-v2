@@ -327,7 +327,7 @@ Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Oprava:** Jedna hlavná akcia obrazovky: Nakupovať cez celú šírku len pri najbližšom nákupe, ostatné nákupy so šípkou. Ikona košíka (alebo logo obchodu) namiesto písmena. Recept: fotka z knihy, „Zajtra · suroviny v nákupe“ bez názvu nákupu; Variť sa ukáže až v deň varenia, inak šípka (ťuk = možnosti). Recepty v nákupe s iným názvom ako zoznam ako bublina v karte nákupu. Chýbajúci bloček: okrúhle tlačidlo s fotoaparátom. Podnadpis veľkým písmenom.
 - **Riziko opravy:** nízke – len Domov; nákup iného ako najbližšieho zoznamu sa začína v zozname
 - **Náročnosť:** S
-- **Poznámky:** Overené lokálne: 4 vzhľady × 320/393/430 px 0 nálezov rozloženia, axe 0; funkčne 8/8 (ťuk na kartu, šípku, recept, fotoaparát, Nakupovať spustí nákup); tok nákupu 8/8.
+- **Poznámky:** Overené lokálne: 4 vzhľady × 320/393/430 px 0 nálezov rozloženia, axe 0; funkčne 8/8 (ťuk na kartu, šípku, recept, fotoaparát, Nakupovať spustí nákup); tok nákupu 8/8. Úprava podľa majiteľa 29. 11.: nákup na 2 a viac receptov (zoznam pomenovaný podľa jedného z nich) sa volá „Nákup na recepty“ a všetky recepty sú pod sebou v malých pásikoch – Domov aj Nákupy (`lists/recipeTrip.ts` + test). Vlastný názov zoznamu ostáva.
 
 ## UX-002
 

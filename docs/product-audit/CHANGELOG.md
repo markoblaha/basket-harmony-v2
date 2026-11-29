@@ -8,6 +8,7 @@
 | UI-008 | Názvy bez „…“ – zalomia sa; karta plánu širšia; zdvojený názov (zoznam = recept) sa neopakuje | `prototyp/css/{polish,finish}.css` → `src/mockup/mockup.css`, `src/mockup/adapt.css`, `src/design.css` (`.wrap-text`), `src/features/recipes/kniha.css`, `src/styles/{voice,analytics-v2}.css`, 9 komponentov | skrátené texty 42 → 6 zámerných; audit rozhrania 3 × 36 obrazoviek a 8 panelov 0 nálezov ✅ |
 | UI-009 | Domov prepracovaný: jedno Nakupovať (najbližší nákup), košík namiesto písmen, recept s fotkou bez opakovania názvu nákupu, Variť až v deň varenia, fotoaparát pri bločku | `src/features/home/HomePage.tsx`, `prototyp/css/polish.css` → `src/mockup/mockup.css` | 4 vzhľady × 3 veľkosti 0 nálezov, axe 0, funkčne 8/8, tok nákupu 8/8 ✅ |
 | A11Y-005 | Odznak dolnej lišty len vizuálny, počet pre čítačku v skrytom texte | `src/components/AppShell.tsx`, `src/design.css` (`.sr-only`) | axe 0 ✅ |
+| UI-009 | Nákup na 2+ recepty: „Nákup na recepty“ a recepty pod sebou (Domov aj Nákupy) | `src/features/lists/recipeTrip.ts` (+ test), `HomePage.tsx`, `ShoppingHub.tsx`, `polish.css`, i18n `shop.recipesTrip` | unit test, 2 vzhľady × 320/393 px 0 nálezov, axe 0 ✅ |
 
 ## 28. 11. 2026
 
