@@ -1,5 +1,12 @@
 # Zmeny z auditu
 
+## 29. 11. 2026
+
+| Zistenie | Zmena | Súbory | Overenie |
+|---|---|---|---|
+| UI-003 – UI-007 | Prepínače, tlačidlá s dlhým textom, 320 px, položky z receptu (oranžovo len potreba, cena za kg/l/ks), Domov 3 zoznamy | podrobne v `issues.json` | nasadené, overené v testovacej appke ✅ |
+| UI-008 | Názvy bez „…“ – zalomia sa; karta plánu širšia; zdvojený názov (zoznam = recept) sa neopakuje | `prototyp/css/{polish,finish}.css` → `src/mockup/mockup.css`, `src/mockup/adapt.css`, `src/design.css` (`.wrap-text`), `src/features/recipes/kniha.css`, `src/styles/{voice,analytics-v2}.css`, 9 komponentov | skrátené texty 42 → 6 zámerných; audit rozhrania 3 × 36 obrazoviek a 8 panelov 0 nálezov ✅ |
+
 ## 28. 11. 2026
 
 | Zistenie | Zmena | Súbory | Overenie |

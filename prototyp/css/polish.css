@@ -974,3 +974,16 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .btn { white-space: normal; text-align: center; line-height: 1.2; overflow-wrap: break-word; }
 .btn:not(.sm) { height: auto; min-height: 50px; padding-top: 6px; padding-bottom: 6px; }
 .btn.sm { height: auto; min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+/* Celé názvy receptov, zoznamov a výrobkov (pokyn majiteľa 29. 11.: „…“ pôsobí neprofesionálne) – zalomiť do riadkov.
+   Skracuje sa len malý nadpis v hornej lište pri posúvaní (štandard iOS – celý názov je hneď pod ním). */
+.group .gl { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+.lcard .tw > span:first-child { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+.lcard .rch { height: auto; min-height: 28px; padding-top: 4px; padding-bottom: 4px; border-radius: 14px; }
+.lcard .rch > span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+.sub .mk { white-space: normal; overflow: visible; text-overflow: clip; border-radius: 10px; }
+.hrow .grow b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+/* Domov: dlhý úsek podriadku (napr. názov zoznamu) sa zalomí, neskráti sa „…“; krátke úseky ostanú celé na jednom riadku. */
+.hrow small .nw { white-space: normal; overflow: visible; text-overflow: clip; vertical-align: top; }
+/* Domov: podriadok bez orezania na 2 riadky (úseky sa zalamujú celé). Späť: bežné názvy obrazoviek sa zmestia celé. */
+.hrow .grow small { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.back { max-width: min(200px, 50vw); }

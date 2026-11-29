@@ -1,6 +1,17 @@
 # Priebeh auditu a checkpoint
 
-## Checkpoint – 29. 11. 2026, večer (posledný stav)
+## Checkpoint – 29. 11. 2026, neskoro večer (posledný stav)
+
+Podnet majiteľa: názvy receptov v bublinách skrátené „…“ pôsobia amatérsky; náhľad návrhu „jeden riadok na produkt“.
+- **UI-008** hotové: nový skript `tools/trunc.cjs` (scratchpad) prejde všetky obrazovky a nájde skrátený text – 42 → 6 (zámerné:
+  malý nadpis lišty, náhľad kroku pri varení). Názvy sa zalamujú, karta plánu širšia, zdvojený názov zoznamu a receptu sa neopakuje.
+- **CONTENT-003** spresnené (dopísanie sčíta, recept po vlastnej položke = 2 riadky); náhľad návrhu poslaný – čaká na súhlas (zmena DB).
+
+### Ďalší konkrétny krok
+1. Po súhlase s CONTENT-003: migrácia (add_item spojí riadok, hodnota používateľa hlavná, potreby receptov v poznámke), core_test, UI upozornenie.
+2. Funkčný audit: bloček, plán týždňa, Ochutnávač, zmena hesla; ESLint (70 chýb prístupnosti).
+
+## Checkpoint – 29. 11. 2026, večer
 
 Podnet majiteľa (snímky z iPhonu): text mimo bublín a krivé prvky. Opravené a nasadené do testovacej appky:
 - **UI-003** prepínač – rovnaké šírky, text v strede posuvnej plochy (predtým až 11 px vedľa), písmo clamp(13–15 px).

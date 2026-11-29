@@ -114,8 +114,8 @@ function RequestBody({ group, listId, onClose }: { group: Group; listId: string;
             <div key={r.id} className="cell">
               <CatIcon id={r.category_id} size="sm" />
               <span className="grow stack g-2" style={{ minWidth: 0 }}>
-                <span className="t-body fw-5 ellipsis">{r.name}</span>
-                <span className="t-sm t-2 num ellipsis">{[qtyLabel(r.quantity, r.unit), r.note].filter(Boolean).join(" · ")}</span>
+                <span className="t-body fw-5 wrap-text">{r.name}</span>
+                <span className="t-sm t-2 num wrap-text">{[qtyLabel(r.quantity, r.unit), r.note].filter(Boolean).join(" · ")}</span>
               </span>
               <div className="seg" style={{ width: 150 }}>
                 <button type="button" className={dec[r.id] ? "on" : ""} aria-pressed={dec[r.id]} onClick={() => setDec({ ...dec, [r.id]: true })}>
@@ -164,7 +164,7 @@ export function MyRequests({ requests, shopperName }: { requests: AdditionReques
         {requests.map((r) => (
           <div key={r.id} className="stack g-6" style={{ padding: "12px 14px" }}>
             <div className="row g-8">
-              <span className="grow t-body fw-5 ellipsis">
+              <span className="grow t-body fw-5 wrap-text">
                 {r.name}
                 {r.note ? <span className="t-2 fw-5"> · {r.note}</span> : null}
               </span>

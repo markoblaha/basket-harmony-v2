@@ -90,6 +90,8 @@
 .center { display: grid; place-items: center; }
 .between { justify-content: space-between; }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Názvy sa nikdy neskracujú „…“ – zalomia sa (pokyn majiteľa 29. 11.). */
+.wrap-text { min-width: 0; overflow-wrap: break-word; }
 .tab-space { height: 104px; flex: none; }
 
 /* ------------------------------------------------------------- text */

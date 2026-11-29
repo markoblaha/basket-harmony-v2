@@ -200,8 +200,9 @@
 .w .empty b { font-family: var(--serif); font-weight: 560; font-variation-settings: "opsz" 36; }
 
 /* ---------- texty: nič nepreteká, dlhé názvy na dva riadky ---------- */
+/* Celé názvy bez „…“ (pokyn majiteľa 29. 11.: skrátené názvy pôsobia neprofesionálne) – zalomia sa do riadkov. */
 .tx > b, .hrow .grow b, .mrc-r .grow b, .lcard .tw > span:first-child {
-  white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: break-word; line-height: 1.22; }
+  white-space: normal; display: block; overflow-wrap: break-word; line-height: 1.22; }
 .lt, .h2, .ttl, .empty b { text-wrap: balance; }
 .meta, .sub, .empty p, .hint, .tip span { text-wrap: pretty; }
 .price, .sub, .stat, .amt { font-variant-numeric: tabular-nums; }

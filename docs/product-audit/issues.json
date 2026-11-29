@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "issues": [
   {
    "id": "UX-001",
@@ -736,7 +736,7 @@
    "fix": "Rozhodnutie majiteľa: je spájanie a zaokrúhlenie na nákupné množstvo želané, alebo má ostať pôvodné množstvo (pravidlo „appka nič nedomýšľa“)?",
    "risk": "–",
    "complexity": "S",
-   "notes": "29. 11.: majiteľ chce, aby oranžovo bolo len množstvo na recept (hotové, UI-007). Návrh úplného riešenia (jeden riadok na produkt, hodnota majiteľa hlavná, recepty pod ňou, upozornenie „recepty potrebujú viac“, odstránenie receptu zoberie len jeho časť) – čaká na súhlas; vyžaduje zmenu DB."
+   "notes": "29. 11.: majiteľ chce, aby oranžovo bolo len množstvo na recept (hotové, UI-007). Návrh úplného riešenia (jeden riadok na produkt, hodnota majiteľa hlavná, recepty pod ňou, upozornenie „recepty potrebujú viac“, odstránenie receptu zoberie len jeho časť) – čaká na súhlas; vyžaduje zmenu DB. Spresnenie 29. 11. (overené v testovacej appke): dopísanie produktu, ktorý už v zozname je, ho nespojí s „mojou hodnotou“, ale sčíta (recept 1 ks maslo + napísané „maslo 2“ → 3 ks); recept pridaný až po vlastnej položke vytvorí druhý riadok s rovnakým názvom (databázové `add_item` nespája). Náhľad návrhu (vaše číslo platí, recept ukáže potrebu, upozornenie + „Zvýšiť na 2 ks“) poslaný majiteľovi."
   },
   {
    "id": "UI-003",
@@ -855,6 +855,20 @@
    "fix": "Bez množstva bez „potrebné …“; staršie položky sa pri zobrazení vyčistia. Testy v logic.test.ts a recipeNote.test.ts.",
    "risk": "nízke",
    "complexity": "S"
+  },
+  {
+   "id": "UI-008",
+   "category": "UI",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Názvy receptov, zoznamov a produktov skrátené „…“ (pôsobí neprofesionálne)",
+   "area": "Nákupy (karta, bublina receptu), zoznam (nadpis skupiny, položky), Domov, Recepty (kniha, plán, hľadanie, Ochutnávač), Výdavky (produkty, druh), hlas, žiadosti, tlačidlo Späť",
+   "actual": "Nový nástroj (prejde 36 obrazoviek a nájde text skrátený „…“ alebo orezaný na počet riadkov) našiel 42 miest; v karte naplánovaného receptu bol názov zoznamu odrezaný aj bez troch bodiek.",
+   "fix": "Názvy sa zalomia do riadkov (CSS: polish/finish → mockup.css, adapt.css, kniha.css, voice.css, analytics-v2.css; nová trieda `.wrap-text` namiesto `.ellipsis` pri názvoch). Karta naplánovaného receptu širšia (300 px). Keď sa zoznam volá rovnako ako recept, nezobrazí sa ten istý názov druhý raz (Nákupy: bublina receptu; Recepty: „suroviny v nákupe“, rovnako ako Domov). Ponechané zámerne: malý nadpis v hornej lište pri posúvaní (správanie iPhonu, celý názov je pod ním) a náhľad ďalšieho kroku pri varení.",
+   "risk": "nízke – dlhé názvy zaberú viac riadkov",
+   "complexity": "S",
+   "notes": "Pokyn majiteľa 29. 11. Overené lokálne (staging build): skrátené texty 42 → 6 (len zámerné), audit rozhrania 3 veľkosti × 36 obrazoviek 0 nálezov, 8 panelov × 320/390 px 0 nálezov, svetlý aj tmavý vzhľad. Porovnanie pred/po v správe majiteľovi."
   }
  ]
 }

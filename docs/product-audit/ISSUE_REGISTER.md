@@ -1,13 +1,13 @@
 # Register zistení
 
-Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **needitovať ručne**. Stav k 2026-11-28.
+Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **needitovať ručne**. Stav k 2026-11-29.
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 16 | 29 | 6 | 55 |
+| Počet | 0 | 4 | 17 | 29 | 6 | 56 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 16, Verified 12, Requires Approval 8, Not Applicable 1.  
-Kategórie: UI 7, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 4, DEVOPS 8.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 17, Verified 12, Requires Approval 8, Not Applicable 1.  
+Kategórie: UI 8, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 4, DEVOPS 8.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -30,6 +30,7 @@ Kategórie: UI 7, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [SECURITY-005](#security-005) | P2 | In Progress | Appka neposiela bezpečnostné hlavičky (CSP, clickjacking, nosniff, Referrer/Permissions-Policy) | confirmed |
 | [UI-003](#ui-003) | P2 | Fixed | Prepínač (Z toho, čo mám | Najrýchlejšie | Najlacnejšie a ďalšie) krivý – zvolená plocha nesedí na texte | confirmed |
 | [UI-004](#ui-004) | P2 | Fixed | Dlhý text v tlačidle vyteká mimo tlačidla (Vytvoriť zoznam „…dlhý názov receptu…“) | confirmed |
+| [UI-008](#ui-008) | P2 | Fixed | Názvy receptov, zoznamov a produktov skrátené „…“ (pôsobí neprofesionálne) | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
@@ -303,6 +304,17 @@ Kategórie: UI 7, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Oprava:** polish.css: .btn sa zalomí (min-height 50 px, malé .btn.sm 44 px ostávajú). Overené: tlačidlo panela 2 riadky vnútri, text v hraniciach tlačidla.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
+
+## UI-008
+
+**Názvy receptov, zoznamov a produktov skrátené „…“ (pôsobí neprofesionálne)** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** Nákupy (karta, bublina receptu), zoznam (nadpis skupiny, položky), Domov, Recepty (kniha, plán, hľadanie, Ochutnávač), Výdavky (produkty, druh), hlas, žiadosti, tlačidlo Späť
+- **Aktuálne:** Nový nástroj (prejde 36 obrazoviek a nájde text skrátený „…“ alebo orezaný na počet riadkov) našiel 42 miest; v karte naplánovaného receptu bol názov zoznamu odrezaný aj bez troch bodiek.
+- **Oprava:** Názvy sa zalomia do riadkov (CSS: polish/finish → mockup.css, adapt.css, kniha.css, voice.css, analytics-v2.css; nová trieda `.wrap-text` namiesto `.ellipsis` pri názvoch). Karta naplánovaného receptu širšia (300 px). Keď sa zoznam volá rovnako ako recept, nezobrazí sa ten istý názov druhý raz (Nákupy: bublina receptu; Recepty: „suroviny v nákupe“, rovnako ako Domov). Ponechané zámerne: malý nadpis v hornej lište pri posúvaní (správanie iPhonu, celý názov je pod ním) a náhľad ďalšieho kroku pri varení.
+- **Riziko opravy:** nízke – dlhé názvy zaberú viac riadkov
+- **Náročnosť:** S
+- **Poznámky:** Pokyn majiteľa 29. 11. Overené lokálne (staging build): skrátené texty 42 → 6 (len zámerné), audit rozhrania 3 veľkosti × 36 obrazoviek 0 nálezov, 8 panelov × 320/390 px 0 nálezov, svetlý aj tmavý vzhľad. Porovnanie pred/po v správe majiteľovi.
 
 ## UX-002
 
@@ -676,7 +688,7 @@ Kategórie: UI 7, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Oprava:** Rozhodnutie majiteľa: je spájanie a zaokrúhlenie na nákupné množstvo želané, alebo má ostať pôvodné množstvo (pravidlo „appka nič nedomýšľa“)?
 - **Riziko opravy:** –
 - **Náročnosť:** S
-- **Poznámky:** 29. 11.: majiteľ chce, aby oranžovo bolo len množstvo na recept (hotové, UI-007). Návrh úplného riešenia (jeden riadok na produkt, hodnota majiteľa hlavná, recepty pod ňou, upozornenie „recepty potrebujú viac“, odstránenie receptu zoberie len jeho časť) – čaká na súhlas; vyžaduje zmenu DB.
+- **Poznámky:** 29. 11.: majiteľ chce, aby oranžovo bolo len množstvo na recept (hotové, UI-007). Návrh úplného riešenia (jeden riadok na produkt, hodnota majiteľa hlavná, recepty pod ňou, upozornenie „recepty potrebujú viac“, odstránenie receptu zoberie len jeho časť) – čaká na súhlas; vyžaduje zmenu DB. Spresnenie 29. 11. (overené v testovacej appke): dopísanie produktu, ktorý už v zozname je, ho nespojí s „mojou hodnotou“, ale sčíta (recept 1 ks maslo + napísané „maslo 2“ → 3 ks); recept pridaný až po vlastnej položke vytvorí druhý riadok s rovnakým názvom (databázové `add_item` nespája). Náhľad návrhu (vaše číslo platí, recept ukáže potrebu, upozornenie + „Zvýšiť na 2 ks“) poslaný majiteľovi.
 
 ## DATABASE-003
 

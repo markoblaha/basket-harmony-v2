@@ -127,7 +127,7 @@ export function ImportSheet({ open, source: initial, onClose }: { open: boolean;
           <div className="card row g-12" style={{ padding: 10 }}>
             <Cover recipe={{ id: "draft", hue: 30, icon: draft.icon || "CookingPot", mine: true }} size="sm" />
             <span className="grow stack g-2" style={{ minWidth: 0 }}>
-              <span className="t-h ellipsis">{draft.name}</span>
+              <span className="t-h wrap-text">{draft.name}</span>
               <span className="t-sm t-2">
                 {tn("rc.ingredientCount", draft.ingredients.length)} · {tn("rc.stepCount", draft.steps.length)} · {t("rc.minutes", { n: draft.minutes })}
               </span>

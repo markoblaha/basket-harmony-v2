@@ -267,7 +267,7 @@ export function RecipeCardView({
         </span>
         <span className="grow v-col g-2" style={{ minWidth: 0 }}>
           <span className="t-xs t-2 fw-6">{t("voice.rc.cooking")}</span>
-          <span className="t-h ellipsis">{card.query}</span>
+          <span className="t-h wrap-text">{card.query}</span>
         </span>
         <button type="button" className="ibtn sm" onClick={onClose} aria-label={t("voice.rc.close")}>
           <X size={18} />
@@ -350,9 +350,9 @@ export function RecipeCardView({
                     <button key={r.key} type="button" className={cx("v-rc-ing", !checked && "off")} onClick={() => onToggle(r.key)} aria-pressed={checked}>
                       <span className={cx("v-check", checked && "on")}>{checked && <Check size={14} strokeWidth={3} />}</span>
                       <span className="grow v-col g-1" style={{ minWidth: 0 }}>
-                        <span className="t-body fw-5 ellipsis">{r.buy.name}</span>
+                        <span className="t-body fw-5 wrap-text">{r.buy.name}</span>
                         {(detailOf(r) || (r.staple && !checked)) && (
-                          <span className="t-xs t-2 ellipsis">{!checked && r.staple ? t("voice.rc.usuallyHome") : detailOf(r)}</span>
+                          <span className="t-xs t-2 wrap-text">{!checked && r.staple ? t("voice.rc.usuallyHome") : detailOf(r)}</span>
                         )}
                       </span>
                       <span className="t-sm fw-6 num" style={{ whiteSpace: "nowrap" }}>{r.buy.buyLabel}</span>
@@ -382,7 +382,7 @@ export function PlanRow({ plan, count, onEdit, onRemove }: { plan: VoicePlan; co
         <Check size={18} strokeWidth={2.6} />
       </span>
       <span className="grow v-col g-2" style={{ minWidth: 0 }}>
-        <span className="t-body fw-6 ellipsis">{plan.name}</span>
+        <span className="t-body fw-6 wrap-text">{plan.name}</span>
         <span className="t-xs t-2">
           {tn("voice.rc.portionsN", plan.portions)} · {tn("voice.rc.ingCount", count)}
         </span>

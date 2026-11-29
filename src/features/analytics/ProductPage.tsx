@@ -449,8 +449,8 @@ function MergeProductSheet({ d, onClose }: { d: ProductDetail; onClose: () => vo
               <button key={x.id} type="button" className="cell" disabled={merge.isPending} onClick={() => void pick(x.id, x.name)}>
                 <CatIcon id={x.category_id} size="sm" />
                 <span className="grow stack" style={{ minWidth: 0 }}>
-                  <span className="t-body fw-5 ellipsis">{x.name}</span>
-                  <span className="t-xs t-2 num ellipsis">
+                  <span className="t-body fw-5 wrap-text">{x.name}</span>
+                  <span className="t-xs t-2 num wrap-text">
                     {[x.brand, sizeLabel(x.size_value, x.size_unit), `${x.purchases}×`, storeLabel(x.last_store)].filter(Boolean).join(" · ")}
                   </span>
                 </span>

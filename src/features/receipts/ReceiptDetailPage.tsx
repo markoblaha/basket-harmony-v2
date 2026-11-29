@@ -105,7 +105,7 @@ export function ReceiptDetailPage() {
             <div className="row g-12">
               <CatIcon id={r.category_id ?? "other"} />
               <span className="grow stack" style={{ minWidth: 0 }}>
-                <span className="t-h ellipsis">{r.store_name}</span>
+                <span className="t-h wrap-text">{r.store_name}</span>
                 <span className="t-sm t-2">
                   {formatLongDate(r.purchased_on)}
                   {r.category_id ? ` · ${category(r.category_id).name}` : ""}

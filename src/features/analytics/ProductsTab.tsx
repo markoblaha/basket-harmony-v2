@@ -85,8 +85,8 @@ export function ProductsTab() {
               <button key={p.id} type="button" className="cell" onClick={() => navigate(`/analytics/product/${p.id}${search}`)}>
                 <CatIcon id={p.category_id} size="sm" />
                 <span className="grow stack" style={{ minWidth: 0 }}>
-                  <span className="t-body fw-5 ellipsis">{p.name}</span>
-                  <span className="t-xs t-2 num ellipsis">
+                  <span className="t-body fw-5 wrap-text">{p.name}</span>
+                  <span className="t-xs t-2 num wrap-text">
                     {t("an.productLine", { n: p.purchases, price: formatEuro(p.last_price), store: storeLabel(p.last_store), date: formatShortDate(p.last_date) })}
                   </span>
                 </span>

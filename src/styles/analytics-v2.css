@@ -110,7 +110,7 @@
 .bhm .an-tag.mu { background: var(--card2); color: var(--sec); }
 .bhm .an-r { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; text-align: right; }
 .bhm .an-r .sub { justify-content: flex-end; }
-.bhm .tx > b.w2 { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.bhm .tx > b.w2 { white-space: normal; display: block; overflow-wrap: break-word; }
 .bhm .tx .sub.w2 { display: block; }
 .bhm .row.hl { background: var(--selbg); }
 .bhm .an-old { color: var(--honey); }

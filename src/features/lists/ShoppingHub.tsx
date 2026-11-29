@@ -109,7 +109,7 @@ export function ShoppingHub() {
       stats={stats.data?.get(l.id)}
       session={sessionByList.get(l.id)}
       people={participants(l, stats.data?.get(l.id)?.adders ?? [], people)}
-      recipes={recipesOf(l.id)}
+      recipes={recipesOf(l.id).filter((n) => n.trim() !== l.name.trim())}
       fresh={fresh?.id === l.id && Date.now() - fresh.at < 7000}
       onActions={() => setActionsFor(l)}
     />

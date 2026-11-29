@@ -267,7 +267,7 @@ export function RecipesPage() {
                                 {list && (
                                   <small>
                                     <I n="basket" />
-                                    {list.name}
+                                    {list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : list.name}
                                   </small>
                                 )}
                               </span>
@@ -473,7 +473,7 @@ export function RecipesPage() {
                         const miss = r ? recipeRows(r, p.portions, recipes.find, est, isHome).filter((x) => !x.home).length : 0;
                         const sub = [
                           p.planned_on ? t("rk.wasOn", { day: formatDateTime(`${p.planned_on}T12:00:00`, { weekday: "short", day: "numeric", month: "numeric" }) }) : null,
-                          list ? t("rk.ingIn", { name: list.name }) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
+                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: list.name })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
                         ]
                           .filter(Boolean)
                           .join(" · ");

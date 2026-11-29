@@ -44,7 +44,7 @@ export function RecipeRow({ recipe, right }: { recipe: Recipe; right?: React.Rea
     <button type="button" className="cell" onClick={() => navigate(`/recipes/r/${recipe.id}`)}>
       <Cover recipe={recipe} size="sm" />
       <span className="grow stack g-2" style={{ minWidth: 0 }}>
-        <span className="t-body fw-6 ellipsis">{recipe.name}</span>
+        <span className="t-body fw-6 wrap-text">{recipe.name}</span>
         <span className="t-sm t-2">{recipeMeta(recipe)}</span>
       </span>
       {right}

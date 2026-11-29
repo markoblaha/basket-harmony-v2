@@ -504,7 +504,8 @@ body.kb-typing .bhm-tabs {
 .bhm .undated .rmain { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .bhm .undated .rmain .tx { min-width: 0; flex: 1; }
 /* Úzky displej (audit 29. 11.): názov a podnadpis najviac 2 riadky s „…“, slová sa nelámu uprostred („Sviečko-vá“). */
-.bhm .undated .rmain .tx b, .bhm .undated .rmain .tx .sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: normal; word-break: normal; }
+.bhm .undated .rmain .tx b { display: block; overflow: visible; overflow-wrap: normal; word-break: normal; }
+.bhm .undated .rmain .tx .sub { display: block; overflow-wrap: normal; word-break: normal; }
 @media (max-width: 374px) {
   /* Pod 375 px len ikona kalendára – text receptu dostane miesto (meno tlačidla ostáva pre čítačku v aria-label). */
   .bhm .undated .row > .btn .bl { display: none; }
@@ -535,3 +536,6 @@ body.kb-typing .bhm-tabs {
 .bhm .has-hit button:not(.hit) { position: relative; z-index: 1; }
 /* Galéria fotiek receptu zameraná klávesnicou (A11Y-003). */
 .bhm .phs-s:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+
+/* Celé názvy receptov aj na kartách a v pláne (pokyn majiteľa 29. 11.: „…“ pôsobí neprofesionálne). */
+.bhm .rtxt b { display: block; -webkit-line-clamp: unset; overflow: visible; }
