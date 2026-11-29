@@ -33,6 +33,9 @@ export function restoreCache(qc: QueryClient) {
     const saved = JSON.parse(raw, revive) as { at: number; state: unknown };
     if (!saved?.state || Date.now() - saved.at > MAX_AGE) return localStorage.removeItem(KEY);
     hydrate(qc, saved.state);
+    // Kópia sa ukáže hneď, ale berie sa ako stará: obrazovky sa po otvorení dopýtajú servera. Inak by po znovunačítaní
+    // do 10 s (staleTime) ostal napr. v Histórii stav spred dokončenia nákupu (audit UX-004). Bez signálu dopyt počká.
+    void qc.invalidateQueries({ refetchType: "none" });
   } catch {
     /* poškodená alebo nedostupná pamäť – appka si údaje načíta zo servera */
   }
