@@ -8,6 +8,7 @@ Podnet majiteľa: názvy receptov v bublinách skrátené „…“ pôsobia ama
 - **UI-009** Domov prepracovaný podľa snímky majiteľa (jedna hlavná akcia, celé názvy, jasné ikony, bez opakovania), **A11Y-005**.
   Na telefóne majiteľa bola ešte stará verzia (service worker použije uloženú kópiu, keď sieť neodpovie do 1,2 s) – stačí appku zavrieť a otvoriť.
 - **Kontrola typografie a dizajnu** (pokyn majiteľa): inventár 4 612 textov (`tools/typo.cjs`), kontrolné hárky všetkých obrazoviek, opravy UI-010–012, CONTENT-005, A11Y-006.
+- **N-10 Dizajn 2.0:** prvý mockup (artefakt) odmietnutý – robený bez vizuálnej kontroly (poučenie: nikdy neposielať dizajn bez vlastných fotiek). Nový náhľad `/dizajn` (src/features/dizajn) nad skutočnými dátami, 3 témy, overený fotkami; čaká na názor majiteľa.
 - **CONTENT-003** spresnené (dopísanie sčíta, recept po vlastnej položke = 2 riadky); náhľad návrhu poslaný – čaká na súhlas (zmena DB).
 
 ### Ďalší konkrétny krok

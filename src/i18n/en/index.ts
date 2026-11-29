@@ -15,8 +15,9 @@ import { enLs } from "./ls";
 import { enAn } from "./an";
 import { enHelp } from "./help";
 import { enLegal } from "./legal";
+import { enDz } from "./dz";
 
-export const enModules = [enCommon, enMore, enVoice, enTrips, enAnalytics, enLists, enAuth, enReceipts, enRecipes, enLs, enAn, enHelp, enLegal, enErrors, enCategories] as const;
+export const enModules = [enCommon, enMore, enVoice, enTrips, enAnalytics, enLists, enAuth, enReceipts, enRecipes, enLs, enAn, enHelp, enLegal, enDz, enErrors, enCategories] as const;
 
 export const en: Record<keyof typeof sk, string> = {
   ...enCommon,
@@ -32,6 +33,7 @@ export const en: Record<keyof typeof sk, string> = {
   ...enAn,
   ...enHelp,
   ...enLegal,
+  ...enDz,
   ...enErrors,
   ...enCategories,
 };

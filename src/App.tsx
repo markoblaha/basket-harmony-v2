@@ -94,6 +94,8 @@ const RecipeCartPage = page(() => import("@/features/recipes/CartPage"), "CartPa
 const CookPage = page(() => import("@/features/recipes/CookPage"), "CookPage");
 const PrivacyPage = page(() => import("@/features/legal/LegalPage"), "PrivacyPage");
 const TermsPage = page(() => import("@/features/legal/LegalPage"), "TermsPage");
+// Náhľad nového dizajnu nad skutočnými dátami (len testovacia vetva; bez lišty appky).
+const DizajnPage = page(() => import("@/features/dizajn/DizajnPage"), "DizajnPage");
 
 /** Stránky dostupné iba po prihlásení. Neprihláseného pošle na prihlásenie a potom späť. */
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -132,6 +134,7 @@ export function App() {
         <Route path="/terms" element={<Suspense fallback={<Spinner />}><TermsPage /></Suspense>} />
         <Route path="/join/:token" element={<RequireAuth><JoinPage /></RequireAuth>} />
         <Route path="/onboarding" element={<RequireAuth><OnboardingPage /></RequireAuth>} />
+        <Route path="/dizajn" element={<RequireAuth><HouseholdProvider><Suspense fallback={<Spinner />}><DizajnPage /></Suspense></HouseholdProvider></RequireAuth>} />
         <Route
           element={
             <RequireAuth>
