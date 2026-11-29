@@ -486,9 +486,9 @@ export function RecipesPage() {
                                 {sub && <span className="sub">{sub}</span>}
                               </div>
                             </button>
-                            <Btn cls="soft sm" onClick={() => setMoving({ id: p.id, key: p.recipe_key })}>
+                            <Btn cls="soft sm" label={t("rk.setDay")} onClick={() => setMoving({ id: p.id, key: p.recipe_key })}>
                               <I n="calendar-blank" />
-                              {t("rk.setDay")}
+                              <span className="bl">{t("rk.setDay")}</span>
                             </Btn>
                           </div>
                         );

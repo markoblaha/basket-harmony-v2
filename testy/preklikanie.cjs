@@ -126,13 +126,31 @@ const CHECK = () => {
   // Text mimo vlastnej bubliny (tlačidlo, štítok, prepínač): text nesmie presahovať okraj prvku s pozadím (audit 29. 11.).
   for (const el of all) {
     if (!el.matches('button, a.btn, .btn, .chip, [role="tab"], .pill, .tag, .an-tag')) continue;
-    const r = el.getBoundingClientRect();
+    const r = el.getBoundingClientRect(), ecs = getComputedStyle(el);
     if (r.width < 8 || r.right < 0 || r.left > W) continue;
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const t = range.getBoundingClientRect();
-    if (t.width < 1 || !(el.innerText || "").trim()) continue;
-    if (t.left < r.left - 1 || t.right > r.right + 1) out.push(["textOutside", name(el), `text ${Math.round(t.left)}..${Math.round(t.right)} / prvok ${Math.round(r.left)}..${Math.round(r.right)}`]);
+    // Prvok, ktorý text sám orezáva (overflow hidden, „…“), ho von pustiť nevie – to stráži clipX.
+    if (!(ecs.overflowX === "visible" && ecs.overflowY === "visible")) continue;
+    // Len viditeľná časť textu: orezaná vnútornými prvkami so skrytým pretekaním (napr. názov receptu s „…“).
+    let bad = null;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n && !bad; n = walker.nextNode()) {
+      if (!n.textContent.trim()) continue;
+      let L = -Infinity, R = Infinity;
+      for (let q = n.parentElement; q && q !== el; q = q.parentElement) {
+        const cs = getComputedStyle(q);
+        if (cs.overflowX === "visible" && cs.overflowY === "visible") continue;
+        const b = q.getBoundingClientRect();
+        L = Math.max(L, b.left); R = Math.min(R, b.right);
+      }
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const t of range.getClientRects()) {
+        const tl = Math.max(t.left, L), tr = Math.min(t.right, R);
+        if (tr - tl < 2) continue;
+        if (tl < r.left - 1 || tr > r.right + 1) { bad = `text ${Math.round(tl)}..${Math.round(tr)} / prvok ${Math.round(r.left)}..${Math.round(r.right)}`; break; }
+      }
+    }
+    if (bad) out.push(["textOutside", name(el), bad]);
   }
   // Texty v grafoch (svg) sa kontrolujú len na pretekanie, nie na prekrytie.
   const texts = all.filter((el) => ownText(el) && !el.closest("[aria-live]") && !el.closest("svg"));
