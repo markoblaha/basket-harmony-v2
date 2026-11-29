@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 13 | 22 | 5 | 44 |
+| Počet | 0 | 4 | 13 | 23 | 5 | 45 |
 
-Stavy: Open 15, Confirmed 3, In Progress 2, Fixed 5, Verified 12, Requires Approval 7.  
-Kategórie: UI 2, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, PRIVACY 3, CONTENT 2, DEVOPS 7.
+Stavy: Open 16, Confirmed 3, In Progress 2, Fixed 5, Verified 12, Requires Approval 7.  
+Kategórie: UI 2, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, PRIVACY 3, CONTENT 2, DEVOPS 7.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -50,6 +50,7 @@ Kategórie: UI 2, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [UI-002](#ui-002) | P3 | Open | Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami | hypothesis |
 | [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
+| [UX-004](#ux-004) | P3 | Open | Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup | confirmed |
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
 | [DATABASE-003](#database-003) | P4 | Open | Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra | confirmed |
 | [DEVOPS-007](#devops-007) | P4 | Verified | Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou | confirmed |
@@ -133,7 +134,7 @@ Kategórie: UI 2, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** Zadanie §24, §33; https://docs.github.com/actions
-- **Poznámky:** N-2 schválené 28. 11.: npm run build = typy + testy + zostavenie (Cloudflare nenasadí verziu s padajúcim testom), .github/workflows/kontrola.yml (check + ESLint ako hlásenie), ESLint 9 – 70 chýb prístupnosti a 13 varovaní na postupné opravy. Commit čaká na odoslanie (GitHub 403).
+- **Poznámky:** N-2 schválené 28. 11.: npm run build = typy + testy + zostavenie (Cloudflare nenasadí verziu s padajúcim testom), .github/workflows/kontrola.yml (check + ESLint ako hlásenie), ESLint 9 – 70 chýb prístupnosti a 13 varovaní na postupné opravy. Commit čaká na odoslanie (GitHub 403). Nasadené v testovacej appke 29. 11. (index-CzgLiDMu.js).
 
 ## DEVOPS-002
 
@@ -147,7 +148,7 @@ Kategórie: UI 2, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S–M
 - **Zdroj:** Zadanie §24
-- **Poznámky:** N-3 schválené 28. 11.: tabuľka client_errors + log_client_error (migrácia 20261128125441, testovacia DB), src/lib/errorReport.ts, hlásenie z ErrorBoundary a window error/unhandledrejection. Overené: lokálny build zapísal pád obrazovky aj chybu mimo Reactu; prístup len pre majiteľa. Čistenie: majiteľ schválil 28. 11. – migrácia 20261128131722, pg_cron „purge-client-errors“ denne 03:17 UTC maže záznamy staršie ako 30 dní (test v bloku vrátenom späť: 31-dňový zmazaný, 29-dňový ostal).
+- **Poznámky:** N-3 schválené 28. 11.: tabuľka client_errors + log_client_error (migrácia 20261128125441, testovacia DB), src/lib/errorReport.ts, hlásenie z ErrorBoundary a window error/unhandledrejection. Overené: lokálny build zapísal pád obrazovky aj chybu mimo Reactu; prístup len pre majiteľa. Čistenie: majiteľ schválil 28. 11. – migrácia 20261128131722, pg_cron „purge-client-errors“ denne 03:17 UTC maže záznamy staršie ako 30 dní (test v bloku vrátenom späť: 31-dňový zmazaný, 29-dňový ostal). Nasadené v testovacej appke 29. 11. (index-CzgLiDMu.js).
 
 ## DEVOPS-004
 
@@ -213,7 +214,7 @@ Kategórie: UI 2, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S–M
 - **Zdroj:** https://web.dev/articles/cls
-- **Poznámky:** Oprava v CollectionPage: podkategórie od začiatku z pevného zoznamu SUBCATS, mriežka až po načítaní a facts.done (pri triedení podľa času hneď). Lokálne (staging build): Polievky, Sladké, Všetky CLS 0. Na nasadenej adrese overiť po pushi (GitHub blokovaný).
+- **Poznámky:** Oprava v CollectionPage: podkategórie od začiatku z pevného zoznamu SUBCATS, mriežka až po načítaní a facts.done (pri triedení podľa času hneď). Lokálne (staging build): Polievky, Sladké, Všetky CLS 0. Na nasadenej adrese overiť po pushi (GitHub blokovaný). Nasadené v testovacej appke 29. 11. (index-CzgLiDMu.js).
 
 ## PERFORMANCE-007
 
@@ -539,6 +540,17 @@ Kategórie: UI 2, UX 3, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** Nielsen #1 Visibility of system status
+
+## UX-004
+
+**Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup** · UX · P3 · Open · istota: confirmed
+
+- **Oblasť / komponent:** `/history` + uložená kópia údajov v zariadení (`lib/offlineCache.ts`)
+- **Aktuálne:** testy/nakup.cjs na testovacej appke 29. 11.: 2 z 3 behov krok 8 zlyhal – po dokončení nákupu a znovunačítaní /history do 10 s chýbal nový nákup (v DB bol ukončený správne). V novom okne sa ukáže do 2 s. Pri bežnom používaní bez znovunačítania sa zoznam obnoví (mutácia ho invaliduje).
+- **Príčina:** Hypotéza: obnovená kópia z localStorage sa berie ako čerstvá (staleTime 10 s), preto sa po znovunačítaní hneď nedopytuje.
+- **Oprava:** Obnovené údaje označiť ako staré (refetch po štarte) alebo pri dokončení nákupu uložiť kópiu hneď.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
 
 ## CONTENT-002
 

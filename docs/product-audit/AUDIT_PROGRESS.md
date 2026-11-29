@@ -1,6 +1,18 @@
 # Priebeh auditu a checkpoint
 
-## Checkpoint – 28. 11. 2026, relácia 1 – štvrtá časť (posledný stav)
+## Checkpoint – 29. 11. 2026 (posledný stav)
+
+GitHub opäť funguje (majiteľ účet odblokoval a pripojil). Všetko odoslané: `claude/elegant-faraday-o3dy12` aj testovacia appka
+`design/v2-mobile-redesign` = `4428c57` + tento checkpoint. Testovacia appka nasadená (index-CzgLiDMu.js, ~3 min po pushi), hlavičky OK,
+preklikanie 4 vzhľady × 36 obrazoviek 0 nálezov, tok nákupu 8/8 (2 z 3 behov krok 8 – UX-004, načasovanie po znovunačítaní).
+
+### Ďalší konkrétny krok
+1. PERFORMANCE-007 (Recepty 0,29, varenie 0,46), UI-002 (varenie 320 px), UX-004.
+2. Funkčný audit: bloček, recepty → nákup, plán týždňa, zmena hesla, výpis z banky.
+3. ESLint: 70 chýb prístupnosti postupne; edge funkcie s novým guard.ts nasadiť pri ďalšej zmene AI.
+4. Menej pushov (po väčších celkoch) a upratať staré vetvy `claude/…` – po označení účtu GitHubom (28. 11.).
+
+## Checkpoint – 28. 11. 2026, relácia 1 – štvrtá časť
 
 **BLOKOVANÉ: GitHub účet majiteľa je označený (flagged)** – „This account is flagged, and therefore cannot authorize a third party
 application“. Push aj čítanie z GitHubu vracia 403, testovaciu appku nejde aktualizovať. Majiteľ píše podpore GitHubu; dovtedy sa
