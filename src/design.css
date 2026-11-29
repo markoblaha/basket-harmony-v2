@@ -92,6 +92,8 @@
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Názvy sa nikdy neskracujú „…“ – zalomia sa (pokyn majiteľa 29. 11.). */
 .wrap-text { min-width: 0; overflow-wrap: break-word; }
+/* Text len pre čítačku obrazovky (napr. presný počet pri odznaku „9+“). */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .tab-space { height: 104px; flex: none; }
 
 /* ------------------------------------------------------------- text */

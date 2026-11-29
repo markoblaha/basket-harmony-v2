@@ -869,6 +869,34 @@
    "risk": "nízke – dlhé názvy zaberú viac riadkov",
    "complexity": "S",
    "notes": "Pokyn majiteľa 29. 11. Overené lokálne (staging build): skrátené texty 42 → 6 (len zámerné), audit rozhrania 3 veľkosti × 36 obrazoviek 0 nálezov, 8 panelov × 320/390 px 0 nálezov, svetlý aj tmavý vzhľad. Porovnanie pred/po v správe majiteľovi."
+  },
+  {
+   "id": "UI-009",
+   "category": "UI",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Domov: karty preplnené a neprehľadné (tlačidlo Nakupovať pri každom zozname, písmená ako avatary, názov nákupu zopakovaný pri recepte, ▶ bez významu)",
+   "area": "Domov – sekcie Treba vybaviť, Nákupy, Naplánované recepty (`HomePage.tsx`, `polish.css`)",
+   "actual": "Snímka majiteľa 29. 11.: tri veľké tlačidlá Nakupovať (40 % šírky) stláčali názvy a údaje na „…“, nákupy mali písmená C/Z (vyzerali ako ľudia), recept opakoval celý názov nákupu („suroviny v nákupe: Znojemsk…“), ▶ pri recepte na zajtra.",
+   "fix": "Jedna hlavná akcia obrazovky: Nakupovať cez celú šírku len pri najbližšom nákupe, ostatné nákupy so šípkou. Ikona košíka (alebo logo obchodu) namiesto písmena. Recept: fotka z knihy, „Zajtra · suroviny v nákupe“ bez názvu nákupu; Variť sa ukáže až v deň varenia, inak šípka (ťuk = možnosti). Recepty v nákupe s iným názvom ako zoznam ako bublina v karte nákupu. Chýbajúci bloček: okrúhle tlačidlo s fotoaparátom. Podnadpis veľkým písmenom.",
+   "risk": "nízke – len Domov; nákup iného ako najbližšieho zoznamu sa začína v zozname",
+   "complexity": "S",
+   "notes": "Overené lokálne: 4 vzhľady × 320/393/430 px 0 nálezov rozloženia, axe 0; funkčne 8/8 (ťuk na kartu, šípku, recept, fotoaparát, Nakupovať spustí nákup); tok nákupu 8/8."
+  },
+  {
+   "id": "A11Y-005",
+   "category": "A11Y",
+   "severity": "P3",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Dolná lišta: odznak „9+“ nesedí s textom pre čítačku („Výdavky, 27 čaká“)",
+   "area": "`AppShell.tsx` – karty dolnej lišty",
+   "actual": "axe: label-content-name-mismatch na každej obrazovke, keď čaká viac ako 9 bločkov.",
+   "fix": "Odznak skrytý pre čítačku, presný počet v skrytom texte za názvom karty (trieda `.sr-only`), bez aria-label.",
+   "risk": "nízke",
+   "complexity": "S",
+   "notes": "axe na Domove, Nákupoch a Receptoch: 0 nálezov."
   }
  ]
 }

@@ -987,3 +987,18 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 /* Domov: podriadok bez orezania na 2 riadky (úseky sa zalamujú celé). Späť: bežné názvy obrazoviek sa zmestia celé. */
 .hrow .grow small { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .back { max-width: min(200px, 50vw); }
+/* Domov – prepracované karty (pokyn majiteľa 29. 11.): celé názvy, jedna hlavná akcia na obrazovke, jasné ikony. */
+.hrow { gap: 14px; padding: 12px 14px; min-height: 68px; }
+.hrow .th, .hrow .stile { width: 44px; height: 44px; border-radius: 14px; }
+.hrow .th[class*="pic-kb_"] { background-size: cover; background-position: center; }
+.hrow .grow { gap: 3px; }
+.hrow .chev { flex: none; width: 16px; height: 16px; color: var(--ter); }
+.hrow .hrc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.hrow .hrc > span { display: inline-flex; align-items: flex-start; gap: 5px; max-width: 100%; padding: 4px 10px 4px 8px; border-radius: 12px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent); color: var(--sec); font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.hrow .hrc .ico { width: 15px; height: 15px; flex: none; margin-top: 1px; color: var(--acc); }
+/* Najbližší nákup: obsah hore, Nakupovať cez celú šírku karty dole. */
+.hrow.hfeat { flex-wrap: wrap; row-gap: 12px; padding: 14px; }
+.hrow .hfoot { flex: 1 0 100%; display: flex; }
+.hrow .hfoot .btn { flex: 1; min-height: 50px; font-size: 16.5px; }
+.hplay.cam .ico { width: 21px; height: 21px; margin-left: 0; }

@@ -2328,6 +2328,19 @@
 .bhm .hrow small .nw { white-space: normal; overflow: visible; text-overflow: clip; vertical-align: top; }
 .bhm .hrow .grow small { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .bhm .back { max-width: min(200px, 50vw); }
+.bhm .hrow { gap: 14px; padding: 12px 14px; min-height: 68px; }
+.bhm .hrow .th, .bhm .hrow .stile { width: 44px; height: 44px; border-radius: 14px; }
+.bhm .hrow .th[class*="pic-kb_"] { background-size: cover; background-position: center; }
+.bhm .hrow .grow { gap: 3px; }
+.bhm .hrow .chev { flex: none; width: 16px; height: 16px; color: var(--ter); }
+.bhm .hrow .hrc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.bhm .hrow .hrc > span { display: inline-flex; align-items: flex-start; gap: 5px; max-width: 100%; padding: 4px 10px 4px 8px; border-radius: 12px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent); color: var(--sec); font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.bhm .hrow .hrc .ico { width: 15px; height: 15px; flex: none; margin-top: 1px; color: var(--acc); }
+.bhm .hrow.hfeat { flex-wrap: wrap; row-gap: 12px; padding: 14px; }
+.bhm .hrow .hfoot { flex: 1 0 100%; display: flex; }
+.bhm .hrow .hfoot .btn { flex: 1; min-height: 50px; font-size: 16.5px; }
+.bhm .hplay.cam .ico { width: 21px; height: 21px; margin-left: 0; }
 .w { --f-ink: 84 62 30;
   --sh: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .06), 0 1px 2px rgb(var(--f-ink) / .05), 0 6px 14px -8px rgb(var(--f-ink) / .12), 0 22px 40px -24px rgb(var(--f-ink) / .34);
   --sh-hi: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .07), 0 2px 4px rgb(var(--f-ink) / .06), 0 10px 22px -10px rgb(var(--f-ink) / .18), 0 30px 54px -28px rgb(var(--f-ink) / .4);

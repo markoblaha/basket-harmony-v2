@@ -5,6 +5,8 @@
 Podnet majiteľa: názvy receptov v bublinách skrátené „…“ pôsobia amatérsky; náhľad návrhu „jeden riadok na produkt“.
 - **UI-008** hotové: nový skript `tools/trunc.cjs` (scratchpad) prejde všetky obrazovky a nájde skrátený text – 42 → 6 (zámerné:
   malý nadpis lišty, náhľad kroku pri varení). Názvy sa zalamujú, karta plánu širšia, zdvojený názov zoznamu a receptu sa neopakuje.
+- **UI-009** Domov prepracovaný podľa snímky majiteľa (jedna hlavná akcia, celé názvy, jasné ikony, bez opakovania), **A11Y-005**.
+  Na telefóne majiteľa bola ešte stará verzia (service worker použije uloženú kópiu, keď sieť neodpovie do 1,2 s) – stačí appku zavrieť a otvoriť.
 - **CONTENT-003** spresnené (dopísanie sčíta, recept po vlastnej položke = 2 riadky); náhľad návrhu poslaný – čaká na súhlas (zmena DB).
 
 ### Ďalší konkrétny krok

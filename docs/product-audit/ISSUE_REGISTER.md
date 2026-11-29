@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 17 | 29 | 6 | 56 |
+| Počet | 0 | 4 | 18 | 30 | 6 | 58 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 17, Verified 12, Requires Approval 8, Not Applicable 1.  
-Kategórie: UI 8, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 4, DEVOPS 8.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 19, Verified 12, Requires Approval 8, Not Applicable 1.  
+Kategórie: UI 9, UX 5, A11Y 5, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 4, DEVOPS 8.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -31,10 +31,12 @@ Kategórie: UI 8, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [UI-003](#ui-003) | P2 | Fixed | Prepínač (Z toho, čo mám | Najrýchlejšie | Najlacnejšie a ďalšie) krivý – zvolená plocha nesedí na texte | confirmed |
 | [UI-004](#ui-004) | P2 | Fixed | Dlhý text v tlačidle vyteká mimo tlačidla (Vytvoriť zoznam „…dlhý názov receptu…“) | confirmed |
 | [UI-008](#ui-008) | P2 | Fixed | Názvy receptov, zoznamov a produktov skrátené „…“ (pôsobí neprofesionálne) | confirmed |
+| [UI-009](#ui-009) | P2 | Fixed | Domov: karty preplnené a neprehľadné (tlačidlo Nakupovať pri každom zozname, písmená ako avatary, názov nákupu zopakovaný pri recepte, ▶ bez významu) | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
 | [A11Y-004](#a11y-004) | P3 | Open | Varenie vo vzhľade Sklo: oranžové množstvá surovín na fotke sú ťažko čitateľné | hypothesis |
+| [A11Y-005](#a11y-005) | P3 | Fixed | Dolná lišta: odznak „9+“ nesedí s textom pre čítačku („Výdavky, 27 čaká“) | confirmed |
 | [CONTENT-001](#content-001) | P3 | Requires Approval | Rovnaký zdroj receptov pod rôznymi názvami (Apetit / apetitonline.cz …) | confirmed |
 | [CONTENT-004](#content-004) | P3 | Fixed | Suroviny bez množstva mali v nákupe poznámku „potrebné 0 undefined“ | confirmed |
 | [DATABASE-001](#database-001) | P3 | Open | Chýbajú kontroly (CHECK) na sumy a množstvá bločkov a nákladov AI | confirmed |
@@ -316,6 +318,17 @@ Kategórie: UI 8, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Náročnosť:** S
 - **Poznámky:** Pokyn majiteľa 29. 11. Overené lokálne (staging build): skrátené texty 42 → 6 (len zámerné), audit rozhrania 3 veľkosti × 36 obrazoviek 0 nálezov, 8 panelov × 320/390 px 0 nálezov, svetlý aj tmavý vzhľad. Porovnanie pred/po v správe majiteľovi.
 
+## UI-009
+
+**Domov: karty preplnené a neprehľadné (tlačidlo Nakupovať pri každom zozname, písmená ako avatary, názov nákupu zopakovaný pri recepte, ▶ bez významu)** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** Domov – sekcie Treba vybaviť, Nákupy, Naplánované recepty (`HomePage.tsx`, `polish.css`)
+- **Aktuálne:** Snímka majiteľa 29. 11.: tri veľké tlačidlá Nakupovať (40 % šírky) stláčali názvy a údaje na „…“, nákupy mali písmená C/Z (vyzerali ako ľudia), recept opakoval celý názov nákupu („suroviny v nákupe: Znojemsk…“), ▶ pri recepte na zajtra.
+- **Oprava:** Jedna hlavná akcia obrazovky: Nakupovať cez celú šírku len pri najbližšom nákupe, ostatné nákupy so šípkou. Ikona košíka (alebo logo obchodu) namiesto písmena. Recept: fotka z knihy, „Zajtra · suroviny v nákupe“ bez názvu nákupu; Variť sa ukáže až v deň varenia, inak šípka (ťuk = možnosti). Recepty v nákupe s iným názvom ako zoznam ako bublina v karte nákupu. Chýbajúci bloček: okrúhle tlačidlo s fotoaparátom. Podnadpis veľkým písmenom.
+- **Riziko opravy:** nízke – len Domov; nákup iného ako najbližšieho zoznamu sa začína v zozname
+- **Náročnosť:** S
+- **Poznámky:** Overené lokálne: 4 vzhľady × 320/393/430 px 0 nálezov rozloženia, axe 0; funkčne 8/8 (ťuk na kartu, šípku, recept, fotoaparát, Nakupovať spustí nákup); tok nákupu 8/8.
+
 ## UX-002
 
 **Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie** · UX · P2 · Verified · istota: confirmed
@@ -370,6 +383,17 @@ Kategórie: UI 8, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** WCAG 2.2 SC 1.4.3
+
+## A11Y-005
+
+**Dolná lišta: odznak „9+“ nesedí s textom pre čítačku („Výdavky, 27 čaká“)** · A11Y · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `AppShell.tsx` – karty dolnej lišty
+- **Aktuálne:** axe: label-content-name-mismatch na každej obrazovke, keď čaká viac ako 9 bločkov.
+- **Oprava:** Odznak skrytý pre čítačku, presný počet v skrytom texte za názvom karty (trieda `.sr-only`), bez aria-label.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** axe na Domove, Nákupoch a Receptoch: 0 nálezov.
 
 ## CONTENT-001
 

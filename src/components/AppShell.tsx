@@ -316,7 +316,6 @@ function TabBar({ pathname, badges, voiceOn, onVoice }: { pathname: string; badg
         key={tab.to}
         className={on ? "on" : ""}
         aria-current={on ? "page" : undefined}
-        aria-label={n ? `${t(tab.label)}, ${tab.badge === "lists" ? t("nav.request") : tn("nav.waiting", n)}` : undefined}
         onClick={() => {
           // Ťuk na aktívnu kartu = späť na jej začiatok a navrch.
           if (on && pathname === tab.to) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -326,12 +325,14 @@ function TabBar({ pathname, badges, voiceOn, onVoice }: { pathname: string; badg
         <span className="tic">
           <I n={tab.icon} />
           {n > 0 && (
-            <span className="tbadge" key={n}>
+            // Odznak je len vizuálny („9+“); čítačka prečíta presný počet zo skrytého textu za názvom karty.
+            <span className="tbadge" key={n} aria-hidden="true">
               {n > 9 ? "9+" : n}
             </span>
           )}
         </span>
         {t(tab.label)}
+        {n > 0 && <span className="sr-only">, {tab.badge === "lists" ? t("nav.request") : tn("nav.waiting", n)}</span>}
       </button>
     );
   };
