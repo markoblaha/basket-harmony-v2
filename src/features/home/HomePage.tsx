@@ -26,6 +26,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader } from "@/mockup/ui";
 import { FirstSteps, HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur0, relDay, storeKeyOf } from "@/mockup/kit";
+import { BistroHome } from "./BistroHome";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -131,6 +132,12 @@ function byPlan(a: ShoppingList, b: ShoppingList) {
 }
 
 export function HomePage() {
+  const { style } = useTheme();
+  // Téma Bistro má vlastné rozloženie Domova (fotka receptu, kruh nákupu, rady kariet).
+  return style === "bistro" ? <BistroHome /> : <ClassicHome />;
+}
+
+function ClassicHome() {
   const { household } = useHousehold();
   const me = useUserId();
   const navigate = useNavigate();

@@ -91,3 +91,13 @@ html.w.b.t-d body { background: radial-gradient(130% 55% at 50% -12%, rgb(220 18
 
 /* Noc: červený odznak s bielym číslom (kontrast 4,5:1). */
 .w.b.t-d .bhm .mrc-i b { background: #c8453a; }
+
+/* Recept: fotka vyššia, bez zaoblenia, plynulo sa stratí do pozadia (ako náhľad Bistro). */
+.w.b .bhm .rhero2 {
+  height: calc(var(--sat) + 400px); border-radius: 0;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 100%); mask-image: linear-gradient(#000 62%, transparent 100%);
+}
+.w.b .bhm .rhero2 + * { margin-top: -30px; position: relative; }
+/* Popis zdroja fotky a bodky galérie nad miestom, kde fotka mizne. */
+.w.b .bhm .rhero2 .gal-l { bottom: 128px; }
+.w.b .bhm .rhero2 .gal-d { bottom: 104px; }

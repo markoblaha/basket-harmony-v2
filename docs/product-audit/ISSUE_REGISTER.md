@@ -391,7 +391,7 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Oprava:** Viac → Vzhľad → Bistro: kostra Teplej kuchyne (html.w) + trieda html.b; Ľan (ľan, terakota) a Noc (teplá čierna, šampanská); Fraunces na nadpisy (aj sekcie Domova), Inter na rozhranie, jemné okraje kariet, prechod tlačidiel, sklenená lišta. Kontrast opravený (med, červený odznak).
 - **Riziko opravy:** nízke – len nová voľba, Teplá kuchyňa a Sklo bez zmeny
 - **Náročnosť:** M
-- **Poznámky:** Overené: 36 obrazoviek × 320/393 px × Ľan/Noc 0 nálezov rozloženia, kontrast 0; fotky obrazoviek. Zvyšné nálezy axe (popisy grafov) sú staršie, len pre čítačku.
+- **Poznámky:** Overené: 36 obrazoviek × 320/393 px × Ľan/Noc 0 nálezov rozloženia, kontrast 0; fotky obrazoviek. Zvyšné nálezy axe (popisy grafov) sú staršie, len pre čítačku. Doplnené 29. 11.: Domov v Bistre má rozloženie z náhľadu (BistroHome: fotka naplánovaného receptu s Variť/Recept, najbližší nákup s kruhom a Začať nákup, prebiehajúci nákup, chýbajúce bločky, rady nákupov a receptov, výdavky) so skutočnými akciami (7/7 ťuknutí, tok nákupu 8/8); recept s fotkou, ktorá sa stráca do pozadia.
 
 ## UX-002
 
