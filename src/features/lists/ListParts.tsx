@@ -56,8 +56,24 @@ function StoreMark({ store }: { store: string }) {
   );
 }
 
+/**
+ * Orientačná cena za jednotku k cene položky (pokyn majiteľa 29. 11.): vážené €/kg, balené podľa veľkosti balenia
+ * výrobku €/kg alebo €/l, kusové balenia (vajcia 10 ks) €/ks; pri viac kusoch bez veľkosti cena za kus.
+ */
+export function unitPriceLabel(e: Estimate, qty = 1): string | null {
+  if (e.perKg) return `${eur(e.price.up)}/kg`;
+  const v = e.price.product.size_value, u = e.price.product.size_unit;
+  if (v && v > 0) {
+    if (u === "g") return `${eur((e.price.up / v) * 1000)}/kg`;
+    if (u === "ml") return `${eur((e.price.up / v) * 1000)}/l`;
+    if (u === "ks" && v > 1) return `${eur(e.price.up / v)}/ks`;
+  }
+  return qty > 1 ? `${eur(e.price.up)}/ks` : null;
+}
+
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
-export function PriceLine({ e, kinds, listStore, note, by, bare }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean }) {
+export function PriceLine({ e, kinds, listStore, note, by, bare, qty }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number }) {
+  const unit = e ? unitPriceLabel(e, qty) : null;
   return (
     <span className={bare ? "sub-in" : "sub"}>
       {!e ? (
@@ -66,7 +82,7 @@ export function PriceLine({ e, kinds, listStore, note, by, bare }: { e: Estimate
         <>
           <span>
             ~{eur(e.v)}
-            {e.perKg ? <small className="pk"> · {eur(e.price.up)}/kg</small> : null}
+            {unit ? <small className="pk"> · {unit}</small> : null}
           </span>
           {/* s akým výrobkom odhad počíta; obchod len keď cena nie je z obchodu zoznamu */}
           {kinds > 0 || e.price.product.brand ? <span className="mk ap">{productTag(e.price.product)}</span> : null}
@@ -131,7 +147,7 @@ export function ItemRow({
         </span>
         <div className="tx">
           <b>{label}</b>
-          <PriceLine e={e} kinds={kinds} listStore={listStore} note={note} by={by} />
+          <PriceLine e={e} kinds={kinds} listStore={listStore} note={note} by={by} qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1} />
         </div>
         {sel ? (
           <Stepper label={fmtQty(q, u)} minDisabled={atMin} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />

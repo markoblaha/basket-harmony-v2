@@ -55,6 +55,11 @@ describe("recepty", () => {
     expect(rows.find((r) => r.food === "sol")?.staple).toBe(true);
   });
 
+  it("surovina bez množstva nemá v poznámke „potrebné 0 undefined“ (audit 29. 11.)", () => {
+    const row = { name: "Ocot", food: undefined, qty: 0, unit: undefined, cat: "pantry", sources: [] } as unknown as Parameters<typeof buyPlan>[0];
+    expect(buyPlan(row).detail).toBe("");
+  });
+
   it("navrhne balenie a váhu na nákup", () => {
     const rows = mergeIngredients([{ recipeId: "segedin", portions: 4 }], find);
     const meat = buyPlan(rows.find((r) => r.food === "pliecko")!);

@@ -160,9 +160,19 @@ function brandMatch(c: ItemCatalog, ws: string[]): Resolved | null {
  * Všeobecná položka: druhy, ktoré obsahujú všetky napísané slová, v kategórii hlavného druhu.
  * Keď také slovo nie je v žiadnom druhu, hľadá sa v názvoch produktov („kofola“ → Kofola Cirkulka).
  */
+/**
+ * Hlava názvu výrobku: slová pred prvou predložkou. „Bageta s maslom a cesnakom“ je bageta, nie maslo;
+ * „Jogurt s jahodami“ nie sú jahody (audit 29. 11.: „Maslo“ sa odhadovalo z bagety).
+ */
+const PREP = new Set(["s", "so", "z", "zo", "na", "v", "vo", "bez", "do", "pre", "k", "ku", "od", "po"]);
+const headToks = (toks: string[]) => {
+  const i = toks.findIndex((t, k) => k > 0 && PREP.has(t));
+  return i < 0 ? toks : toks.slice(0, i);
+};
+
 function generalFor(c: ItemCatalog, ws: string[]): { prim: Group; members: Group[] } | null {
   let cands = c.kinds.filter((k) => ws.every((w) => hits(w, k.toks)));
-  if (!cands.length) cands = c.names.filter((k) => ws.every((w) => hits(w, k.toks)));
+  if (!cands.length) cands = c.names.filter((k) => ws.every((w) => hits(w, headToks(k.toks))));
   if (!cands.length) return null;
   const exact = (k: Group) => (qual(k.toks).length === ws.length && ws.every((w) => k.toks.includes(w)) ? 1 : 0);
   const head = (k: Group) => (ws.some((w) => wordScore(w, qual(k.toks)[0] ?? "") > 0) ? 1 : 0);

@@ -200,3 +200,11 @@ describe("porovnanie obchodov pre zoznam (13. 11.)", () => {
     expect(compareStores(items.slice(3), resolve, "kaufland", keyOf)).toEqual([]);
   });
 });
+
+describe("hlava názvu výrobku (audit 29. 11.)", () => {
+  it("maslo sa neodhaduje z bagety s maslom", () => {
+    const c = buildCatalog([{ ...P("Bageta s maslom a cesnakom", "Bageta", null, "bakery"), buys: [] }]);
+    expect(resolveName(c, "maslo")).toBeNull();
+    expect(resolveName(c, "bageta")?.label.toLowerCase()).toContain("bageta");
+  });
+});

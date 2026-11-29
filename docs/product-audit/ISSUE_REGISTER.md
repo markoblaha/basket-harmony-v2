@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 15 | 26 | 6 | 51 |
+| Počet | 0 | 4 | 16 | 29 | 6 | 55 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 12, Verified 12, Requires Approval 8, Not Applicable 1.  
-Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, PRIVACY 3, CONTENT 3, DEVOPS 8.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 16, Verified 12, Requires Approval 8, Not Applicable 1.  
+Kategórie: UI 7, UX 5, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 4, DEVOPS 8.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@ Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [DEVOPS-002](#devops-002) | P2 | Verified | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
 | [FRONTEND-001](#frontend-001) | P2 | Verified | Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka) | confirmed |
+| [FUNCTIONAL-001](#functional-001) | P2 | Fixed | Odhad ceny „Maslo“ z výrobku „Bageta s maslom a cesnakom“ | confirmed |
 | [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
 | [PERFORMANCE-005](#performance-005) | P2 | Verified | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
 | [PERFORMANCE-006](#performance-006) | P2 | Fixed | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
@@ -34,6 +35,7 @@ Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
 | [A11Y-004](#a11y-004) | P3 | Open | Varenie vo vzhľade Sklo: oranžové množstvá surovín na fotke sú ťažko čitateľné | hypothesis |
 | [CONTENT-001](#content-001) | P3 | Requires Approval | Rovnaký zdroj receptov pod rôznymi názvami (Apetit / apetitonline.cz …) | confirmed |
+| [CONTENT-004](#content-004) | P3 | Fixed | Suroviny bez množstva mali v nákupe poznámku „potrebné 0 undefined“ | confirmed |
 | [DATABASE-001](#database-001) | P3 | Open | Chýbajú kontroly (CHECK) na sumy a množstvá bločkov a nákladov AI | confirmed |
 | [DATABASE-002](#database-002) | P3 | Open | Cudzie kľúče bez indexu (31 test / 25 ostrá) a RLS politiky s `auth.uid()` vyhodnocovaným pre každý riadok (11 / 4) | confirmed |
 | [DEVOPS-003](#devops-003) | P3 | Verified | Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu) | confirmed |
@@ -53,9 +55,11 @@ Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 | [UI-002](#ui-002) | P3 | Not Applicable | Varenie pri 320 px: zvýraznené suroviny v kroku sa prekrývajú medzi riadkami | hypothesis |
 | [UI-005](#ui-005) | P3 | Fixed | Plán týždňa pri 320 px: názov receptu sa láme uprostred slova, podnadpis 9 riadkov | confirmed |
 | [UI-006](#ui-006) | P3 | Fixed | Viac pri 320 px: názov riadku jazyka skrátený na „J a…“ | confirmed |
+| [UI-007](#ui-007) | P3 | Fixed | Položka z receptu: mätúce dve čísla („250 g · potrebné 65 g“), cena za jednotku len pri vážených | confirmed |
 | [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
 | [UX-004](#ux-004) | P3 | Fixed | Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup | confirmed |
+| [UX-005](#ux-005) | P3 | Fixed | Domov ukazoval len jeden zoznam – majiteľ musel prechádzať do Nákupov | confirmed |
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
 | [CONTENT-003](#content-003) | P4 | Requires Approval | Suroviny z receptu sa v nákupe spájajú a zaokrúhľujú (2 mrkvy + 75 g → 0,25 kg) | confirmed |
 | [DATABASE-003](#database-003) | P4 | Open | Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra | confirmed |
@@ -180,6 +184,16 @@ Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary
+
+## FUNCTIONAL-001
+
+**Odhad ceny „Maslo“ z výrobku „Bageta s maslom a cesnakom“** · FUNCTIONAL · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `itemCatalog.ts` – všeobecná položka bez druhu hľadala slovo v celom názve výrobku
+- **Aktuálne:** Snímka majiteľa: Maslo ~0,56 € so štítkom „Bageta s maslom a ce…“ (domácnosť bez výrobku Maslo).
+- **Oprava:** Pri hľadaní v názvoch výrobkov sa berú len slová pred prvou predložkou (s, so, z, na, bez…): bageta s maslom je bageta. Regresný test v itemCatalog.test.ts.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
 
 ## PERFORMANCE-004
 
@@ -354,6 +368,15 @@ Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Reprodukcia:** SQL: select site, count(*) from book_sources group by 1 (testovacia DB, 28. 11.).
 - **Súbory:** `src/features/recipes/kniha.ts:508`, `src/features/recipes/book.tsx:323`, `tools/kniha/`
 - **Oprava:** Jednotný názov webu v linke (`tools/kniha`) + úprava existujúcich riadkov (UPDATE v testovacej DB). Dotýka sa pravidiel knihy → na schválenie.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+
+## CONTENT-004
+
+**Suroviny bez množstva mali v nákupe poznámku „potrebné 0 undefined“** · CONTENT · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `buyPlan` (ocot podľa chuti, knedle na výber)
+- **Oprava:** Bez množstva bez „potrebné …“; staršie položky sa pri zobrazení vyčistia. Testy v logic.test.ts a recipeNote.test.ts.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 
@@ -568,6 +591,16 @@ Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 
+## UI-007
+
+**Položka z receptu: mätúce dve čísla („250 g · potrebné 65 g“), cena za jednotku len pri vážených** · UI · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** Zoznam – riadok položky (`ListView`, `PriceLine`), `buyPlan`
+- **Oprava:** Oranžovo len koľko chce recept („potrebné 80 g“) – nové položky aj staršie (zobrazenie `needOnly`); v riadku s cenou orientačná cena za kg/l (balené podľa veľkosti výrobku), €/ks pri kusových baleniach a pri viac kusoch. Overené: „~2,49 € · 9,96 €/kg … potrebné 80 g“.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Pokyn majiteľa 29. 11. Úplné riešenie (jeden riadok na produkt, vaša hodnota hlavná, recepty pod ňou, upozornenie keď nestačí) čaká na súhlas – CONTENT-003.
+
 ## UX-001
 
 **Varenie neznámeho receptu = prázdna obrazovka bez cesty späť** · UX · P3 · Verified · istota: confirmed
@@ -613,6 +646,16 @@ Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Náročnosť:** S
 - **Poznámky:** restoreCache: po obnovení kópie invalidateQueries({refetchType:'none'}) – údaje sa ukážu hneď, obrazovky sa dopýtajú servera. testy/nakup.cjs 3/3 (predtým 1/3), offline režim funguje.
 
+## UX-005
+
+**Domov ukazoval len jeden zoznam – majiteľ musel prechádzať do Nákupov** · UX · P3 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** Domov → Nákupy (`HomePage`)
+- **Oprava:** Tri najbližšie otvorené zoznamy (práve vytvorený, potom s položkami, potom prázdne) + prebiehajúci nákup navrchu. Overené: 3 riadky s počtom položiek a odhadom.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Pokyn majiteľa 29. 11.
+
 ## CONTENT-002
 
 **Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša)** · CONTENT · P4 · Open · istota: confirmed
@@ -633,6 +676,7 @@ Kategórie: UI 6, UX 4, A11Y 4, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE
 - **Oprava:** Rozhodnutie majiteľa: je spájanie a zaokrúhlenie na nákupné množstvo želané, alebo má ostať pôvodné množstvo (pravidlo „appka nič nedomýšľa“)?
 - **Riziko opravy:** –
 - **Náročnosť:** S
+- **Poznámky:** 29. 11.: majiteľ chce, aby oranžovo bolo len množstvo na recept (hotové, UI-007). Návrh úplného riešenia (jeden riadok na produkt, hodnota majiteľa hlavná, recepty pod ňou, upozornenie „recepty potrebujú viac“, odstránenie receptu zoberie len jeho časť) – čaká na súhlas; vyžaduje zmenu DB.
 
 ## DATABASE-003
 

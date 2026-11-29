@@ -382,10 +382,12 @@ const packLabel = (p: { g?: number; ml?: number; ks?: number }) =>
 
 export function buyPlan(row: Row): BuyPlan {
   const food = row.food ? FOODS[row.food] : undefined;
-  const need = formatAmount(row.qty, row.unit);
+  // Surovina bez množstva („ocot podľa chuti“, knedle na výber) – bez „potrebné …“ (predtým „potrebné 0 undefined“).
+  const hasAmount = (row.qty > 0 && !!row.unit) || isFreeAmount(row.unit);
+  const need = hasAmount ? formatAmount(row.qty, row.unit) : "";
   const name = food?.name || row.name;
   const cat = row.cat;
-  if (isFreeAmount(row.unit)) return { name, cat, qty: 1, unit: "ks", detail: need, buyLabel: `${formatAmount(1, "ks")} · ${need}` };
+  if (isFreeAmount(row.unit)) return { name, cat, qty: 1, unit: "ks", detail: need, buyLabel: need ? `${formatAmount(1, "ks")} · ${need}` : formatAmount(1, "ks") };
   if (!food) {
     const simple = ["ks", "g", "ml"].includes(row.unit);
     return {
@@ -403,7 +405,8 @@ export function buyPlan(row: Row): BuyPlan {
       return { name, cat, qty: n, unit: "ks", detail: "", buyLabel: formatAmount(n, "ks") };
     }
     const kg = Math.round(Math.ceil((grams ?? row.qty) / 50) * 0.05 * 100) / 100;
-    return { name, cat, qty: kg, unit: "kg", detail: "", buyLabel: formatAmount(kg, "kg") };
+    // V poznámke koľko chce recept (zaokrúhlené na nákup je hore v množstve), pokyn majiteľa 29. 11.
+    return { name, cat, qty: kg, unit: "kg", detail: need ? t("rc.needed", { qty: need }) : "", buyLabel: formatAmount(kg, "kg") };
   }
   if (food.pack) {
     const p = food.pack;
@@ -419,13 +422,12 @@ export function buyPlan(row: Row): BuyPlan {
     }
     const label = packLabel(p);
     const buyLabel = p.ks === 1 ? formatAmount(packs, "ks") : packs > 1 ? `${formatNumber(packs)} × ${label}` : label;
-    const exact = (p.g && grams === packs * p.g) || (p.ml && row.unit === "ml" && row.qty === packs * p.ml) || (p.ks && row.unit === "ks" && row.qty === packs * p.ks);
-    const needed = exact ? "" : t("rc.needed", { qty: need });
-    const detail = p.ks === 1 ? needed : [label, needed].filter(Boolean).join(" · ");
-    return { name, cat, qty: packs, unit: "ks", detail, buyLabel };
+    // V poznámke len koľko chce recept – veľkosť balenia („250 g“) mätie a cena za kg je v riadku s cenou (pokyn majiteľa 29. 11.).
+    const exactPieces = p.ks === 1 && row.unit === "ks" && row.qty === packs;
+    return { name, cat, qty: packs, unit: "ks", detail: exactPieces || !need ? "" : t("rc.needed", { qty: need }), buyLabel };
   }
   const n = row.unit === "ks" ? Math.ceil(row.qty) : food.g && grams != null ? Math.max(1, Math.ceil(grams / food.g)) : 1;
-  return { name, cat, qty: n, unit: "ks", detail: row.unit === "ks" ? "" : t("rc.needed", { qty: need }), buyLabel: formatAmount(n, "ks") };
+  return { name, cat, qty: n, unit: "ks", detail: row.unit === "ks" || !need ? "" : t("rc.needed", { qty: need }), buyLabel: formatAmount(n, "ks") };
 }
 
 /** Položka do zoznamu (plan_recipes). Poznámka hovorí, na ktorý recept to je. */

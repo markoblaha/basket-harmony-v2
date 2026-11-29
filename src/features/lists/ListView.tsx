@@ -22,6 +22,7 @@ import { listTotals, useEstimator } from "./estimate";
 import { StoreCompareTip } from "./StoreCompare";
 import { Composer, ItemRow, ItemSheet, PriceLine, useRestoreItem } from "./ListParts";
 import { ListMenuSheet } from "./ListMenuSheet";
+import { needOnly } from "./recipeNote";
 import { qtyLabel } from "./qty";
 import type { AddOutcome, FailedAdd } from "./useSmartAdd";
 
@@ -161,7 +162,7 @@ export function ListView({
       const label = hit.map((p) => p.recipe_name).join(", ");
       const tag = t("rc.forRecipe", { names: label });
       const rest = it.note.includes(tag) ? it.note.replace(tag, "").replace(/^\s*·\s*|\s*·\s*$/g, "").trim() : it.note;
-      m.set(it.id, { label, plan: hit[0]!, note: rest || null });
+      m.set(it.id, { label, plan: hit[0]!, note: needOnly(rest) || null });
     }
     return m;
   }, [open, recipePlans]);

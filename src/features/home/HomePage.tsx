@@ -157,8 +157,11 @@ export function HomePage() {
   const liveList = live ? open.find((l) => l.id === live.list_id) : undefined;
   // práve vytvorený nákup sa ukáže namiesto najbližšieho (inak by ho na Domove nebolo vidno)
   const freshList = fresh?.list ? open.find((l) => l.id === fresh.list && l.id !== liveList?.id) : undefined;
-  const next = freshList ?? open.find((l) => l.id !== liveList?.id && (stats.data?.get(l.id)?.open ?? 0) > 0) ?? open.find((l) => l.id !== liveList?.id);
-  const mySession = (sessions.data ?? []).find((s) => s.shopper_id === me && s.list_id === next?.id);
+  // Tri najbližšie otvorené zoznamy (pokyn majiteľa 29. 11.: jeden je málo): práve vytvorený, potom s položkami, potom prázdne.
+  const others = open.filter((l) => l.id !== liveList?.id && l.id !== freshList?.id);
+  const hasItems = (l: { id: string }) => (stats.data?.get(l.id)?.open ?? 0) > 0;
+  const nextLists = [...(freshList ? [freshList] : []), ...others.filter(hasItems), ...others.filter((l) => !hasItems(l))].slice(0, 3);
+  const myListSession = (id: string) => (sessions.data ?? []).some((s) => s.shopper_id === me && s.list_id === id);
   const listById = new Map((lists.data ?? []).map((l) => [l.id, l]));
   // dva najbližšie neuvarené (podľa dňa v pláne alebo dňa nákupu, bez dňa na konci)
   const pendingPlans = (plans.data ?? [])
@@ -169,7 +172,7 @@ export function HomePage() {
   const planned = (freshPlan ? [freshPlan, ...pendingPlans.filter((p) => p !== freshPlan)] : pendingPlans).slice(0, 2);
 
   const quick: [string, string, () => void][] = [
-    ["plus", t("home.qaAdd"), () => (next ? navigate(`/lists/${next.id}`) : navigate("/lists?novy=1"))],
+    ["plus", t("home.qaAdd"), () => (nextLists[0] ? navigate(`/lists/${nextLists[0].id}`) : navigate("/lists?novy=1"))],
     ["camera", t("home.qaScan"), () => navigate("/scan")],
     ["cooking-pot", t("home.qaCook"), () => navigate("/recipes")],
   ];
@@ -225,8 +228,10 @@ export function HomePage() {
                 shopper={shortName(names?.get(live.shopper_id) ?? t("done.memberFallback"))}
               />
             )}
-            {next ? (
-              <NextRow list={next} g={g} open={stats.data?.get(next.id)?.open ?? 0} going={!!mySession} fresh={freshList === next ? 1 : undefined} key={freshList === next && fresh ? `${next.id}-${fresh.at}` : next.id} />
+            {nextLists.length ? (
+              nextLists.map((l) => (
+                <NextRow list={l} g={g} open={stats.data?.get(l.id)?.open ?? 0} going={myListSession(l.id)} fresh={freshList === l ? 1 : undefined} key={freshList === l && fresh ? `${l.id}-${fresh.at}` : l.id} />
+              ))
             ) : (
               !liveList && (
                 <HRow

@@ -735,7 +735,8 @@
    "actual": "Funkčný test 29. 11. (sviečková): 18 položiek v novom zozname (zhodne s panelom), plán receptu na zajtra, Domov so štítkom Nové. Množstvá: „2 mrkvy“ + „75 g mrkvy“ → Mrkva 0,250 kg; petržlen 65 g → 0,100 kg; zeler 60 g → 0,100 kg.",
    "fix": "Rozhodnutie majiteľa: je spájanie a zaokrúhlenie na nákupné množstvo želané, alebo má ostať pôvodné množstvo (pravidlo „appka nič nedomýšľa“)?",
    "risk": "–",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "29. 11.: majiteľ chce, aby oranžovo bolo len množstvo na recept (hotové, UI-007). Návrh úplného riešenia (jeden riadok na produkt, hodnota majiteľa hlavná, recepty pod ňou, upozornenie „recepty potrebujú viac“, odstránenie receptu zoberie len jeho časť) – čaká na súhlas; vyžaduje zmenu DB."
   },
   {
    "id": "UI-003",
@@ -801,6 +802,57 @@
    "area": "Viac → Nastavenia → Jazyk (`LanguagePicker`)",
    "fix": "Prepínač jazyka clamp(136px, 44vw, 170px) namiesto pevných 170 px – „Jazyk“ sa zmestí celý.",
    "evidence": "Fotka panelov pri 320 px (testy/panely.cjs) pred a po.",
+   "risk": "nízke",
+   "complexity": "S"
+  },
+  {
+   "id": "UX-005",
+   "category": "UX",
+   "severity": "P3",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Domov ukazoval len jeden zoznam – majiteľ musel prechádzať do Nákupov",
+   "area": "Domov → Nákupy (`HomePage`)",
+   "fix": "Tri najbližšie otvorené zoznamy (práve vytvorený, potom s položkami, potom prázdne) + prebiehajúci nákup navrchu. Overené: 3 riadky s počtom položiek a odhadom.",
+   "risk": "nízke",
+   "complexity": "S",
+   "notes": "Pokyn majiteľa 29. 11."
+  },
+  {
+   "id": "UI-007",
+   "category": "UI",
+   "severity": "P3",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Položka z receptu: mätúce dve čísla („250 g · potrebné 65 g“), cena za jednotku len pri vážených",
+   "area": "Zoznam – riadok položky (`ListView`, `PriceLine`), `buyPlan`",
+   "fix": "Oranžovo len koľko chce recept („potrebné 80 g“) – nové položky aj staršie (zobrazenie `needOnly`); v riadku s cenou orientačná cena za kg/l (balené podľa veľkosti výrobku), €/ks pri kusových baleniach a pri viac kusoch. Overené: „~2,49 € · 9,96 €/kg … potrebné 80 g“.",
+   "risk": "nízke",
+   "complexity": "S",
+   "notes": "Pokyn majiteľa 29. 11. Úplné riešenie (jeden riadok na produkt, vaša hodnota hlavná, recepty pod ňou, upozornenie keď nestačí) čaká na súhlas – CONTENT-003."
+  },
+  {
+   "id": "FUNCTIONAL-001",
+   "category": "FUNCTIONAL",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Odhad ceny „Maslo“ z výrobku „Bageta s maslom a cesnakom“",
+   "area": "`itemCatalog.ts` – všeobecná položka bez druhu hľadala slovo v celom názve výrobku",
+   "actual": "Snímka majiteľa: Maslo ~0,56 € so štítkom „Bageta s maslom a ce…“ (domácnosť bez výrobku Maslo).",
+   "fix": "Pri hľadaní v názvoch výrobkov sa berú len slová pred prvou predložkou (s, so, z, na, bez…): bageta s maslom je bageta. Regresný test v itemCatalog.test.ts.",
+   "risk": "nízke",
+   "complexity": "S"
+  },
+  {
+   "id": "CONTENT-004",
+   "category": "CONTENT",
+   "severity": "P3",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Suroviny bez množstva mali v nákupe poznámku „potrebné 0 undefined“",
+   "area": "`buyPlan` (ocot podľa chuti, knedle na výber)",
+   "fix": "Bez množstva bez „potrebné …“; staršie položky sa pri zobrazení vyčistia. Testy v logic.test.ts a recipeNote.test.ts.",
    "risk": "nízke",
    "complexity": "S"
   }
