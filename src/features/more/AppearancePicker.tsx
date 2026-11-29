@@ -11,6 +11,7 @@ import { useTheme, type ThemePreference, type ThemeStyle } from "@/theme/ThemePr
 const STYLES: { id: ThemeStyle; label: Key; sub: Key }[] = [
   { id: "warm", label: "more.appearance.warm", sub: "more.appearance.warmSub" },
   { id: "glass", label: "more.appearance.glass", sub: "more.appearance.glassSub" },
+  { id: "bistro", label: "more.appearance.bistro", sub: "more.appearance.bistroSub" },
 ];
 
 /** Výber témy a režimu presne ako v mockupe (prototyp/src/more.jsx ThemePicker + Vzhľad). */
@@ -25,15 +26,26 @@ export function ThemePicker({ name }: { name: string }) {
             <button
               type="button"
               key={id}
-              className={`tp${style === id ? " on" : ""}`}
+              className={`tp${style === id ? " on" : ""}${id === "bistro" ? " tp-wide" : ""}`}
               aria-pressed={style === id}
               onClick={() => {
                 setStyle(id);
                 toast.show(t("more.appearance.picked", { name: t(label) }));
               }}
             >
-              <span className={`tprev tp-${id === "warm" ? "w" : "g"}`}>
-                {id === "warm" ? (
+              <span className={`tprev tp-${id === "warm" ? "w" : id === "glass" ? "g" : "b"}`}>
+                {id === "bistro" ? (
+                  <>
+                    <span className="pb-p pic-p_steak" />
+                    <span className="pb-t">
+                      {t("more.appearance.previewHello")} <em>{name}</em>
+                    </span>
+                    <span className="pb-s">
+                      <i />
+                      <i />
+                    </span>
+                  </>
+                ) : id === "warm" ? (
                   <>
                     <span className="pw-a">
                       {t("more.appearance.previewHello")}

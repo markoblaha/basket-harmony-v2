@@ -21,6 +21,8 @@ export const skMore = {
   "more.appearance.warmSub": "Pokojná a domácka. Krémové farby, elegantné písmo, ilustrácie jedál.",
   "more.appearance.glass": "Fotky a sklo",
   "more.appearance.glassSub": "Fotky jedál cez celú obrazovku a sklenené panely ako v nových Apple appkách.",
+  "more.appearance.bistro": "Bistro",
+  "more.appearance.bistroSub": "Elegantné písmo, fotky jedál a pokojné farby – Ľan cez deň, Noc večer.",
   "more.appearance.previewHello": "Dobrý večer,",
   "more.appearance.picked": "Téma: {name}",
   "more.appearance.nowLight": "Zariadenie je teraz vo svetlom režime.",

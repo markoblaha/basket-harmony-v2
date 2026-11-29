@@ -22,6 +22,8 @@ export const enMore: Record<keyof typeof skMore, string> = {
   "more.appearance.warmSub": "Calm and homely. Cream colours, elegant type, food illustrations.",
   "more.appearance.glass": "Photos & glass",
   "more.appearance.glassSub": "Food photos across the whole screen and glass panels like in new Apple apps.",
+  "more.appearance.bistro": "Bistro",
+  "more.appearance.bistroSub": "Elegant type, food photos and calm colours – Linen by day, Night in the evening.",
   "more.appearance.previewHello": "Good evening,",
   "more.appearance.picked": "Theme: {name}",
   "more.appearance.nowLight": "Your device is currently in light mode.",

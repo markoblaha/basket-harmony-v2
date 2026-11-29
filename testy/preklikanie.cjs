@@ -27,12 +27,14 @@ const env = Object.fromEntries(
     .filter((l) => /^VITE_/.test(l)).map((l) => l.split(/=(.*)/s).slice(0, 2)),
 );
 
-// Vzhľady: obe témy z mockupu (Teplá kuchyňa, Fotky a sklo), každá svetlá a tmavá.
+// Vzhľady: Teplá kuchyňa, Fotky a sklo a Bistro (Ľan / Noc), každá svetlá a tmavá.
 const LOOKS = [
   { name: "tepla-svetla", style: "warm", theme: "light", scheme: "light" },
   { name: "tepla-tmava", style: "warm", theme: "dark", scheme: "dark" },
   { name: "sklo-svetla", style: "glass", theme: "light", scheme: "light" },
   { name: "sklo-tmava", style: "glass", theme: "dark", scheme: "dark" },
+  { name: "bistro-svetla", style: "bistro", theme: "light", scheme: "light" },
+  { name: "bistro-tmava", style: "bistro", theme: "dark", scheme: "dark" },
 ];
 
 /** Id-čka pre obrazovky s detailom – načítané cez API ako testovací účet (len čítanie). */

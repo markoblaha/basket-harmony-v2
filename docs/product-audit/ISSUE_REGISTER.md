@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 22 | 33 | 7 | 66 |
+| Počet | 0 | 4 | 23 | 33 | 7 | 67 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 27, Verified 12, Requires Approval 8, Not Applicable 1.  
-Kategórie: UI 14, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 6, DEVOPS 8.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 28, Verified 12, Requires Approval 8, Not Applicable 1.  
+Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 6, DEVOPS 8.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -36,6 +36,7 @@ Kategórie: UI 14, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 | [UI-009](#ui-009) | P2 | Fixed | Domov: karty preplnené a neprehľadné (tlačidlo Nakupovať pri každom zozname, písmená ako avatary, názov nákupu zopakovaný pri recepte, ▶ bez významu) | confirmed |
 | [UI-010](#ui-010) | P2 | Fixed | Hľadanie receptov: všetky výsledky s rovnakou ikonou hrnca, hoci recepty z knihy majú fotky | confirmed |
 | [UI-013](#ui-013) | P2 | Fixed | Postup a varenie: surovina podfarbená, množstvá inou farbou a menším písmom, zvýraznené aj v náhľade ďalšieho kroku | confirmed |
+| [UI-015](#ui-015) | P2 | Fixed | Nová skupina tém Bistro (Ľan / Noc) – dospelý editoriálny vzhľad | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
@@ -380,6 +381,17 @@ Kategórie: UI 14, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Overené v 4 vzhľadoch pred/po; axe bez nálezu kontrastu.
+
+## UI-015
+
+**Nová skupina tém Bistro (Ľan / Noc) – dospelý editoriálny vzhľad** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `src/styles/bistro.css`, `theme/ThemeProvider.tsx`, `more/AppearancePicker.tsx`, i18n `more.appearance.bistro*`, `testy/preklikanie.cjs` (LOOKS)
+- **Aktuálne:** Pokyn majiteľa 29. 11.: z náhľadu /dizajn spraviť pomenovanú skupinu tém v appke.
+- **Oprava:** Viac → Vzhľad → Bistro: kostra Teplej kuchyne (html.w) + trieda html.b; Ľan (ľan, terakota) a Noc (teplá čierna, šampanská); Fraunces na nadpisy (aj sekcie Domova), Inter na rozhranie, jemné okraje kariet, prechod tlačidiel, sklenená lišta. Kontrast opravený (med, červený odznak).
+- **Riziko opravy:** nízke – len nová voľba, Teplá kuchyňa a Sklo bez zmeny
+- **Náročnosť:** M
+- **Poznámky:** Overené: 36 obrazoviek × 320/393 px × Ľan/Noc 0 nálezov rozloženia, kontrast 0; fotky obrazoviek. Zvyšné nálezy axe (popisy grafov) sú staršie, len pre čítačku.
 
 ## UX-002
 

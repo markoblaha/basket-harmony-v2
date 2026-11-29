@@ -1009,6 +1009,20 @@
    "actual": "Kontrola dizajnu 29. 11.",
    "fix": "Prepínače farbou témy; tmavší odtieň ceny (4,5:1). Pozor: generátor mockup.css nepozná :not() – použitá trieda .t-l.",
    "notes": ""
+  },
+  {
+   "id": "UI-015",
+   "category": "UI",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Nová skupina tém Bistro (Ľan / Noc) – dospelý editoriálny vzhľad",
+   "area": "`src/styles/bistro.css`, `theme/ThemeProvider.tsx`, `more/AppearancePicker.tsx`, i18n `more.appearance.bistro*`, `testy/preklikanie.cjs` (LOOKS)",
+   "actual": "Pokyn majiteľa 29. 11.: z náhľadu /dizajn spraviť pomenovanú skupinu tém v appke.",
+   "fix": "Viac → Vzhľad → Bistro: kostra Teplej kuchyne (html.w) + trieda html.b; Ľan (ľan, terakota) a Noc (teplá čierna, šampanská); Fraunces na nadpisy (aj sekcie Domova), Inter na rozhranie, jemné okraje kariet, prechod tlačidiel, sklenená lišta. Kontrast opravený (med, červený odznak).",
+   "risk": "nízke – len nová voľba, Teplá kuchyňa a Sklo bez zmeny",
+   "complexity": "M",
+   "notes": "Overené: 36 obrazoviek × 320/393 px × Ľan/Noc 0 nálezov rozloženia, kontrast 0; fotky obrazoviek. Zvyšné nálezy axe (popisy grafov) sú staršie, len pre čítačku."
   }
  ]
 }

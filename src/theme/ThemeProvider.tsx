@@ -13,7 +13,7 @@ import { syncStatusBar } from "./statusBar";
 
 export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
-export type ThemeStyle = "warm" | "glass";
+export type ThemeStyle = "warm" | "glass" | "bistro";
 
 const MODE_KEY = "bh.theme";
 const STYLE_KEY = "bh.style";
@@ -44,7 +44,8 @@ function readPreference(): ThemePreference {
 }
 
 function readStyle(): ThemeStyle {
-  return read(STYLE_KEY) === "glass" ? "glass" : "warm";
+  const v = read(STYLE_KEY);
+  return v === "glass" || v === "bistro" ? v : "warm";
 }
 
 type ThemeState = {
@@ -94,7 +95,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.dataset.theme = resolved;
     root.dataset.style = style;
     // Triedy témy z mockupu (w = Teplá kuchyňa, g = Fotky a sklo, t-d = tmavý režim) – štýly src/mockup/mockup.css.
-    root.classList.toggle("w", style === "warm");
+    // Bistro stojí na kostre Teplej kuchyne (trieda w) a mení farby, písmo a detaily (trieda b, src/styles/bistro.css).
+    root.classList.toggle("w", style === "warm" || style === "bistro");
+    root.classList.toggle("b", style === "bistro");
     root.classList.toggle("g", style === "glass");
     root.classList.toggle("t-d", resolved === "dark");
     root.classList.toggle("t-l", resolved === "light");
