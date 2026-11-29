@@ -328,6 +328,14 @@ export function rowKey(ing: Pick<Ingredient, "food" | "label">) {
   return FOODS[ing.food] ? ing.food : `x:${normalizeName(ing.label || ing.food)}`;
 }
 
+/**
+ * Jednotka na nákup. Kniha ukladá „4 strúčiky cesnaku“ ako 4 ks (~670 receptov) – kúpiť treba hlavičku, nie 4 hlavičky.
+ * Kusy cesnaku sú preto strúčiky, okrem riadkov s hlávkou („1 hlávka cesnaku“).
+ */
+export function shopUnit(ing: Pick<Ingredient, "food" | "unit" | "orig">): string {
+  return ing.food === "cesnak" && ing.unit === "ks" && !/hl[aá]v|hlavi/i.test(ing.orig ?? "") ? "strucik" : ing.unit;
+}
+
 export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe | undefined): Row[] {
   const groups = new Map<string, { food: string | null; name: string; cat: string; sources: Source[] }>();
   for (const entry of cart) {
@@ -338,7 +346,7 @@ export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe
       if (food?.free) continue; // voda sa nekupuje
       const gk = rowKey(ing);
       if (!groups.has(gk)) groups.set(gk, { food: food ? ing.food : null, name: ingName(ing), cat: food?.cat || "other", sources: [] });
-      groups.get(gk)!.sources.push({ recipeId: r.id, recipeName: r.name, qty: ing.qty, unit: ing.unit, note: ing.note || "" });
+      groups.get(gk)!.sources.push({ recipeId: r.id, recipeName: r.name, qty: ing.qty, unit: shopUnit(ing), note: ing.note || "" });
     }
   }
   const rows: Row[] = [];
@@ -394,7 +402,7 @@ export function buyPlan(row: Row): BuyPlan {
       name, cat,
       qty: simple ? row.qty : 1,
       unit: simple ? row.unit : "ks",
-      detail: simple ? "" : need,
+      detail: !need ? "" : simple ? t("rc.needed", { qty: need }) : need,
       buyLabel: simple ? need : `${formatAmount(1, "ks")} · ${need}`,
     };
   }
@@ -402,7 +410,7 @@ export function buyPlan(row: Row): BuyPlan {
   if (food.loose) {
     if (row.unit === "ks") {
       const n = Math.ceil(row.qty);
-      return { name, cat, qty: n, unit: "ks", detail: "", buyLabel: formatAmount(n, "ks") };
+      return { name, cat, qty: n, unit: "ks", detail: need ? t("rc.needed", { qty: need }) : "", buyLabel: formatAmount(n, "ks") };
     }
     const kg = Math.round(Math.ceil((grams ?? row.qty) / 50) * 0.05 * 100) / 100;
     // V poznámke koľko chce recept (zaokrúhlené na nákup je hore v množstve), pokyn majiteľa 29. 11.
@@ -422,12 +430,12 @@ export function buyPlan(row: Row): BuyPlan {
     }
     const label = packLabel(p);
     const buyLabel = p.ks === 1 ? formatAmount(packs, "ks") : packs > 1 ? `${formatNumber(packs)} × ${label}` : label;
-    // V poznámke len koľko chce recept – veľkosť balenia („250 g“) mätie a cena za kg je v riadku s cenou (pokyn majiteľa 29. 11.).
-    const exactPieces = p.ks === 1 && row.unit === "ks" && row.qty === packs;
-    return { name, cat, qty: packs, unit: "ks", detail: exactPieces || !need ? "" : t("rc.needed", { qty: need }), buyLabel };
+    // V poznámke vždy koľko chce recept, aj keď sa rovná nákupu (pokyn majiteľa 29. 11.: jednotne pri všetkých surovinách).
+    // Veľkosť balenia („250 g“) mätie – cena za kg je v riadku s cenou.
+    return { name, cat, qty: packs, unit: "ks", detail: need ? t("rc.needed", { qty: need }) : "", buyLabel };
   }
   const n = row.unit === "ks" ? Math.ceil(row.qty) : food.g && grams != null ? Math.max(1, Math.ceil(grams / food.g)) : 1;
-  return { name, cat, qty: n, unit: "ks", detail: row.unit === "ks" || !need ? "" : t("rc.needed", { qty: need }), buyLabel: formatAmount(n, "ks") };
+  return { name, cat, qty: n, unit: "ks", detail: need ? t("rc.needed", { qty: need }) : "", buyLabel: formatAmount(n, "ks") };
 }
 
 /** Položka do zoznamu (plan_recipes). Poznámka hovorí, na ktorý recept to je. */

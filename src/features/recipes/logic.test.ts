@@ -70,6 +70,22 @@ describe("recepty", () => {
     expect(garlic).toMatchObject({ qty: 1, unit: "ks" });
   });
 
+  it("kusy cesnaku z knihy sú strúčiky – kúpi sa hlavička, nie 4 hlavičky (audit 29. 11.)", () => {
+    const one = (orig: string): Recipe => ({ ...base, id: "x", name: "X", category: "maso", meat: "bez", ingredients: [{ ...ing("cesnak", 4, "ks"), orig }] });
+    const cloves = buyPlan(mergeIngredients([{ recipeId: "x", portions: 4 }], () => one("4 strúčiky cesnaku"))[0]!);
+    expect(cloves).toMatchObject({ qty: 1, unit: "ks" });
+    expect(cloves.detail).toContain("4 strúčiky");
+    const heads = buyPlan(mergeIngredients([{ recipeId: "x", portions: 4 }], () => one("4 hlávky cesnaku"))[0]!);
+    expect(heads).toMatchObject({ qty: 4, unit: "ks" });
+  });
+
+  it("potrebné množstvo je pri každej surovine, aj keď sa rovná nákupu (pokyn majiteľa 29. 11.)", () => {
+    const rows = mergeIngredients([{ recipeId: "segedin", portions: 4 }], find);
+    const onion = buyPlan(rows.find((r) => r.food === "cibula")!);
+    expect(onion.qty).toBe(2);
+    expect(onion.detail).toContain("2 ks");
+  });
+
   it("rozumie vete pri hľadaní", () => {
     const q = interpretQuery("niečo rýchle s kuracím");
     expect(q.filters).toMatchObject({ time: 30, meat: "kuracie" });

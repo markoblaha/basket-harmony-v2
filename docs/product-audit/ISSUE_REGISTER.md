@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 20 | 33 | 6 | 63 |
+| Počet | 0 | 4 | 22 | 33 | 7 | 66 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 24, Verified 12, Requires Approval 8, Not Applicable 1.  
-Kategórie: UI 12, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 5, DEVOPS 8.
+Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 27, Verified 12, Requires Approval 8, Not Applicable 1.  
+Kategórie: UI 14, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 6, DEVOPS 8.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ Kategórie: UI 12, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 | [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
 | [A11Y-001](#a11y-001) | P2 | Verified | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
 | [CONTENT-005](#content-005) | P2 | Fixed | Texty: dátum „19. 9.“ rozdelený na dva riadky, „každých 2.4 dní“ s bodkou, „Sviečka zdražel“ (zlý rod), „1150 %“ bez medzery | confirmed |
+| [CONTENT-006](#content-006) | P2 | Fixed | Recept → nákup: „4 strúčiky cesnaku“ kúpi 4 hlavičky; pri presnom množstve (4 cibule, 750 g mäsa) chýba „potrebné“ | confirmed |
 | [DEVOPS-001](#devops-001) | P2 | Fixed | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
 | [DEVOPS-002](#devops-002) | P2 | Verified | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
@@ -34,6 +35,7 @@ Kategórie: UI 12, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 | [UI-008](#ui-008) | P2 | Fixed | Názvy receptov, zoznamov a produktov skrátené „…“ (pôsobí neprofesionálne) | confirmed |
 | [UI-009](#ui-009) | P2 | Fixed | Domov: karty preplnené a neprehľadné (tlačidlo Nakupovať pri každom zozname, písmená ako avatary, názov nákupu zopakovaný pri recepte, ▶ bez významu) | confirmed |
 | [UI-010](#ui-010) | P2 | Fixed | Hľadanie receptov: všetky výsledky s rovnakou ikonou hrnca, hoci recepty z knihy majú fotky | confirmed |
+| [UI-013](#ui-013) | P2 | Fixed | Postup a varenie: surovina podfarbená, množstvá inou farbou a menším písmom, zvýraznené aj v náhľade ďalšieho kroku | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
@@ -74,6 +76,7 @@ Kategórie: UI 12, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 | [DEVOPS-007](#devops-007) | P4 | Verified | Kontrola prekrytí v preklikaní hlási falošný nález pri texte orezanom posuvnou oblasťou | confirmed |
 | [FRONTEND-002](#frontend-002) | P4 | Open | Volania servera mimo `api.ts` (log_voice_live, push) | confirmed |
 | [SECURITY-011](#security-011) | P4 | Open | Drobnosti edge funkcií a RPC: idempotencia `add_item` pred kontrolou prístupu, CORS *, service-role kľúč ako apikey, prevzatie push endpointu, pozvať môže každý člen | hypothesis |
+| [UI-014](#ui-014) | P4 | Fixed | Prepínače zelené (iOS) mimo farby témy; svetlé Sklo: cena receptu pri nadpise skupiny s kontrastom 3,4:1 | confirmed |
 
 
 ## DEVOPS-005
@@ -151,6 +154,17 @@ Kategórie: UI 12, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Test dátumov upravený na pevnú medzeru.
+
+## CONTENT-006
+
+**Recept → nákup: „4 strúčiky cesnaku“ kúpi 4 hlavičky; pri presnom množstve (4 cibule, 750 g mäsa) chýba „potrebné“** · CONTENT · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `recipes/logic.ts` (shopUnit, buyPlan)
+- **Aktuálne:** Snímka majiteľa 29. 11. (Znojemský guláš): Cesnak 4 ks, Cibuľa 4 ks bez potreby; kniha ukladá strúčiky ako ks (~670 riadkov).
+- **Oprava:** Kusy cesnaku = strúčiky (okrem hlávky) → 1 hlavička, „potrebné 4 strúčiky“; „potrebné …“ pri každej surovine z receptu. Testovací zoznam majiteľa opravený (cesnak 1 ks, doplnené potreby).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Nové testy v logic.test.ts.
 
 ## DEVOPS-001
 
@@ -355,6 +369,17 @@ Kategórie: UI 12, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Overené pred/po.
+
+## UI-013
+
+**Postup a varenie: surovina podfarbená, množstvá inou farbou a menším písmom, zvýraznené aj v náhľade ďalšieho kroku** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `recipes/kniha.css`
+- **Aktuálne:** Pokyn majiteľa 29. 11. („pôsobí otrasne“).
+- **Oprava:** Surovina aj množstvo jedným štýlom – farba témy, bez podfarbenia, rovnaká veľkosť; v zozname krokov polotučné, vo varení hrúbka textu; svetlé Sklo tmavší odtieň (4,5:1); náhľad ďalšieho kroku bez zvýraznenia.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Overené v 4 vzhľadoch pred/po; axe bez nálezu kontrastu.
 
 ## UX-002
 
@@ -814,3 +839,13 @@ Kategórie: UI 12, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Dôkaz:** SECURITY_AUDIT.md – SEC-11, SEC-12, SEC-13, SEC-15, SEC-17
 - **Oprava:** Postupne pri ďalšej práci na týchto častiach.
 - **Riziko opravy:** nízke
+
+## UI-014
+
+**Prepínače zelené (iOS) mimo farby témy; svetlé Sklo: cena receptu pri nadpise skupiny s kontrastom 3,4:1** · UI · P4 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `polish.css`
+- **Aktuálne:** Kontrola dizajnu 29. 11.
+- **Oprava:** Prepínače farbou témy; tmavší odtieň ceny (4,5:1). Pozor: generátor mockup.css nepozná :not() – použitá trieda .t-l.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S

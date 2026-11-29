@@ -967,6 +967,48 @@
    "actual": "Inventár typografie: 4 612 textov na 36 obrazovkách × 2 vzhľady; 30 veľkostí, väčšina z jednotnej škály (11,5 / 12,5 štítky / 13 / 15 / 17 / 22 / 28 / 34), odchýlky sú logá obchodov, avatary, grafy a varenie.",
    "fix": "Minimum 11 px („Často kupuješ“, upozornenie v tabuľke); ilustrácia bločku kontrast 4,5:1.",
    "notes": "Zvyšok axe (popisy stĺpcov grafov „aug: 36 €“, časté položky „ťukaním pridáš kusy“, riadok Bez dňa) je len pre čítačku obrazovky, nie vizuálny – nechané na fázu prístupnosti."
+  },
+  {
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "risk": "nízke",
+   "complexity": "S",
+   "id": "CONTENT-006",
+   "category": "CONTENT",
+   "severity": "P2",
+   "title": "Recept → nákup: „4 strúčiky cesnaku“ kúpi 4 hlavičky; pri presnom množstve (4 cibule, 750 g mäsa) chýba „potrebné“",
+   "area": "`recipes/logic.ts` (shopUnit, buyPlan)",
+   "actual": "Snímka majiteľa 29. 11. (Znojemský guláš): Cesnak 4 ks, Cibuľa 4 ks bez potreby; kniha ukladá strúčiky ako ks (~670 riadkov).",
+   "fix": "Kusy cesnaku = strúčiky (okrem hlávky) → 1 hlavička, „potrebné 4 strúčiky“; „potrebné …“ pri každej surovine z receptu. Testovací zoznam majiteľa opravený (cesnak 1 ks, doplnené potreby).",
+   "notes": "Nové testy v logic.test.ts."
+  },
+  {
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "risk": "nízke",
+   "complexity": "S",
+   "id": "UI-013",
+   "category": "UI",
+   "severity": "P2",
+   "title": "Postup a varenie: surovina podfarbená, množstvá inou farbou a menším písmom, zvýraznené aj v náhľade ďalšieho kroku",
+   "area": "`recipes/kniha.css`",
+   "actual": "Pokyn majiteľa 29. 11. („pôsobí otrasne“).",
+   "fix": "Surovina aj množstvo jedným štýlom – farba témy, bez podfarbenia, rovnaká veľkosť; v zozname krokov polotučné, vo varení hrúbka textu; svetlé Sklo tmavší odtieň (4,5:1); náhľad ďalšieho kroku bez zvýraznenia.",
+   "notes": "Overené v 4 vzhľadoch pred/po; axe bez nálezu kontrastu."
+  },
+  {
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "risk": "nízke",
+   "complexity": "S",
+   "id": "UI-014",
+   "category": "UI",
+   "severity": "P4",
+   "title": "Prepínače zelené (iOS) mimo farby témy; svetlé Sklo: cena receptu pri nadpise skupiny s kontrastom 3,4:1",
+   "area": "`polish.css`",
+   "actual": "Kontrola dizajnu 29. 11.",
+   "fix": "Prepínače farbou témy; tmavší odtieň ceny (4,5:1). Pozor: generátor mockup.css nepozná :not() – použitá trieda .t-l.",
+   "notes": ""
   }
  ]
 }

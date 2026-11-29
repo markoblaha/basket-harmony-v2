@@ -173,8 +173,20 @@
 
 /* Množstvo suroviny priamo v postupe („múku (500 g)“). */
 /* Postup: surovina zo zoznamu jemne podfarbená spolu s množstvom; množstvá s jednotkou farebne, nie tučne. */
-.bhm .ingm { background: var(--accs); border-radius: 6px; padding: 1px 4px; margin: 0 -1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.bhm .bsteps .amt, .bhm .cook .amt, .bhm .bsteps .q, .bhm .cook .q { font-weight: 600; color: var(--acc); white-space: nowrap; }
+/* Postup: surovina aj jej množstvo jedným štýlom – farba témy, bez podfarbenia (pokyn majiteľa 29. 11.: „čo a koľko“ na prvý pohľad,
+   jednotne a pokojne). Hrúbka: v zozname krokov polotučné, vo varení ako okolitý text (rozlišuje farba). */
+.bhm .ingm { background: none; padding: 0; margin: 0; }
+.bhm :is(.bsteps, .cook) :is(.ingm, .amt, .q) { color: var(--acc); font-weight: 650; }
+.bhm .bsteps .amt, .bhm .cook .amt, .bhm .bsteps .q, .bhm .cook .q { white-space: nowrap; }
+/* Doplnené množstvo („(z 100 g)“) rovnako veľké ako text kroku – globálna trieda .amt (ceny) má pevných 17 px. */
+.bhm :is(.bsteps, .cook) .amt { font-size: inherit; }
+.g .bhm .cook :is(.ingm, .amt, .q) { font-weight: inherit; }
+.w .bhm .cook :is(.ingm, .amt, .q) { font-weight: 560; }
+/* Svetlé Sklo: oranžová na bielom je pre bežný text slabá – tmavší odtieň (kontrast 4,5:1); na fotke vo varení svetlý. */
+.g:not(.t-d) .bhm :is(.bsteps, .cook) :is(.ingm, .amt, .q) { color: #b9450e; }
+.g .bhm .cook:has(.bgl) :is(.ingm, .amt, .q) { color: var(--acc2); }
+/* Náhľad ďalšieho kroku: obyčajný text, nič zvýraznené. */
+.bhm .ck-peek :is(.ingm, .amt, .q), :is(.g, .w) .bhm .cook .ck-peek :is(.ingm, .amt, .q) { color: inherit; font-weight: inherit; font-size: inherit; }
 /* Nadpis časti receptu (Korpus, Krém, Poleva…) v surovinách aj v postupe: väčší, s farebným pruhom. */
 .bhm .bgh.part { font-family: var(--serif, var(--font)); font-size: 20px; font-weight: 560; letter-spacing: -.3px; text-transform: none; color: var(--fg); display: flex; align-items: center; gap: 10px; margin: 8px 2px 8px; line-height: 1.2; }
 .bhm .bgh.part::before { content: ""; width: 4px; height: 22px; border-radius: 4px; background: var(--acc); flex: none; }

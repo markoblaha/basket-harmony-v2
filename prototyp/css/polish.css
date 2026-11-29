@@ -1016,3 +1016,7 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .lcard .meta .prv .ico { width: 14px; height: 14px; }
 /* Ilustrácia bločku: sivý text čitateľnejší (kontrast 3,4 → 4,5:1). */
 .paper .o { opacity: .72; }
+/* Prepínače vo farbe témy (Sklo oranžová, Teplá kuchyňa zelená) – jednotne s tlačidlami appky. */
+.tgl.on, .g .tgl.on { background: var(--acc); }
+/* Svetlé Sklo: cena receptu pri nadpise skupiny – nadpis je stlmený (opacity), tmavší odtieň drží kontrast 4,5:1. */
+.g.t-l .group .tag { color: #5e3205; }
