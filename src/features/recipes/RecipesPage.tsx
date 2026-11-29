@@ -16,6 +16,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
+import { Spinner } from "@/components/ui";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
 import { ImportSheet } from "./ImportSheet";
@@ -276,6 +277,12 @@ export function RecipesPage() {
                       </div>
                     </>
                   )}
+                  {/* Kým sa kniha načítava (prvé spustenie ~3 s), len „Načítavam…“ – inak prázdne nadpisy a „0 receptov“,
+                      potom by sa nad ne vložil Ochutnávač a kategórie a všetko by skočilo (CLS 0,29, audit PERFORMANCE-007). */}
+                  {recipes.isPending ? (
+                    <Spinner />
+                  ) : (
+                  <>
                   {shots.length > 0 && (
                   <button type="button" className="tentry" onClick={() => navigate("/recipes/taste")}>
                     <span className="te-ph">
@@ -349,6 +356,8 @@ export function RecipesPage() {
                       </button>
                     ))}
                   </div>
+                  </>
+                  )}
                 </>
               )}
             </>

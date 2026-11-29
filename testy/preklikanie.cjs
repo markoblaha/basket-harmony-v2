@@ -129,20 +129,19 @@ const CHECK = () => {
     const a = texts[i], c = texts[j];
     if (a.contains(c) || c.contains(a)) continue;
     // Viditeľná časť: obdĺžnik orezaný posuvnými/orezávajúcimi predkami (dlhý krok varenia pod tlačidlami nie je prekrytie).
+    // Riadkový text cez viac riadkov má obdĺžnik okolo všetkých riadkov – porovnávajú sa jednotlivé riadky (getClientRects).
     const seen = (el) => {
-      const r = el.getBoundingClientRect();
-      let L = r.left, T = r.top, R = r.right, B = r.bottom;
+      let L = -Infinity, T = -Infinity, R = Infinity, B = Infinity;
       for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
         const cs = getComputedStyle(p);
         if (cs.overflowX === "visible" && cs.overflowY === "visible") continue;
         const q = p.getBoundingClientRect();
         L = Math.max(L, q.left); T = Math.max(T, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom);
       }
-      return { left: L, top: T, right: R, bottom: B };
+      return [...el.getClientRects()].map((r) => ({ left: Math.max(r.left, L), top: Math.max(r.top, T), right: Math.min(r.right, R), bottom: Math.min(r.bottom, B) }));
     };
-    const A = seen(a), C = seen(c);
-    const ix = Math.min(A.right, C.right) - Math.max(A.left, C.left), iy = Math.min(A.bottom, C.bottom) - Math.max(A.top, C.top);
-    if (ix > 3 && iy > 3) {
+    const hits = (A, C) => A.some((x) => C.some((y) => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 3 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 3));
+    if (hits(seen(a), seen(c))) {
       // Pripnuté vrstvy (hlavička, lišta) prekrývajú obsah pri posúvaní zámerne.
       const layer = (el) => { for (let p = el; p; p = p.parentElement) if (/fixed|sticky/.test(getComputedStyle(p).position)) return p; return null; };
       // Text zakrytý inou vrstvou (napr. podklad riadku, ktorý sa ukáže až pri potiahnutí) sa nepočíta.
