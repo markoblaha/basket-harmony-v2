@@ -1,5 +1,11 @@
 # Zmeny z auditu
 
+## 30. 11. 2026
+
+| Zistenie | Zmena | Súbory | Overenie |
+|---|---|---|---|
+| UI-016 | 5 farebných tém (Jantár, Oceán, Smaragd, Indigo, Grafit) namiesto Teplej kuchyne, Skla a Bistra; odstránené Bistro, náhľad /dizajn a experiment „pro“ | `src/styles/palettes.css`, `public/bg/*.webp` (`tools/pozadia.py`), `theme/ThemeProvider.tsx`, `theme/statusBar.ts`, `index.html`, `more/AppearancePicker.tsx`, i18n, `testy/*.cjs` | 10 vzhľadov × 36 obrazoviek × 320/390 px 0 nálezov rozloženia, kontrast (axe) 0, `npm run check` ✅ |
+
 ## 29. 11. 2026
 
 | Zistenie | Zmena | Súbory | Overenie |
