@@ -50,7 +50,11 @@ export function Seg<V extends string>({ items, value, onChange }: { items: [V, s
   );
 }
 
-/** Profil a nastavenia – rovnaké miesto na každej hlavnej záložke (začiatočné písmeno mena). */
+/**
+ * Nastavenia a profil – rovnaké miesto na každej hlavnej záložke: okrúhle tlačidlo s ozubeným kolieskom (je jasné,
+ * že tu sú nastavenia) a šikmo hore malý kruh so začiatočným písmenom (vidno, kto je prihlásený). Nové upozornenia
+ * = červená bodka na písmene.
+ */
 export function MeBtn() {
   const navigate = useNavigate();
   const me = useUserId();
@@ -59,9 +63,12 @@ export function MeBtn() {
   const name = profiles.data?.get(me) || user?.email?.split("@")[0] || "?";
   const unread = useUnread();
   return (
-    <button type="button" className="mebtn" style={me ? { background: memberColor(me) } : undefined} onClick={() => navigate("/more")} aria-label={unread ? t("nt.meUnread") : t("nav.me")}>
-      {name.trim().charAt(0).toUpperCase()}
-      {unread && <i className="mdot" aria-hidden="true" />}
+    <button type="button" className="mebtn" onClick={() => navigate("/more")} aria-label={unread ? t("nt.meUnread") : t("nav.me")}>
+      <I n="gear-six" />
+      <span className="me-av" style={me ? { background: memberColor(me) } : undefined} aria-hidden="true">
+        {name.trim().charAt(0).toUpperCase()}
+        {unread && <i className="mdot" />}
+      </span>
     </button>
   );
 }
@@ -110,19 +117,32 @@ export function MkHeader({ title, back, right, children, style, bodyClass = "" }
     <>
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
-          <header className="nb">
-            {back ?? <MeBtn />}
-            <span className="nbt">{title}</span>
-            {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
-          </header>
+          {back ? (
+            <header className="nb">
+              {back}
+              <span className="nbt">{title}</span>
+              {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
+            </header>
+          ) : (
+            // Hlavná záložka: nastavenia a názov obrazovky v jednom riadku navrchu, vpravo akcie.
+            <header className="nb nb-main">
+              <div className="nbm">
+                <MeBtn />
+                <h1 className="nbm-t">{title}</h1>
+              </div>
+              {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
+            </header>
+          )}
         </div>
       </div>
-      <div className="bhm bhm-title" style={style}>
-        <div className={`body ${bodyClass}`}>
-          <h1 className="lt">{title}</h1>
-          {children}
+      {(back || children) && (
+        <div className="bhm bhm-title" style={style}>
+          <div className={`body ${bodyClass}`}>
+            {back && <h1 className="lt">{title}</h1>}
+            {children}
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

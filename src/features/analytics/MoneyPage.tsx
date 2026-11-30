@@ -220,8 +220,7 @@ export function MoneyPage() {
   return (
     <div className="stack">
       <MkHeader
-        title={g ? title : t("mn.title")}
-        style={g ? { display: "none" } : undefined}
+        title={t("mn.title")}
         right={
           <>
             <IB n="magnifying-glass" label={t("mn.search")} onClick={() => navigate("/analytics/products")} />
