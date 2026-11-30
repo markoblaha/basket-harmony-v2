@@ -27,6 +27,7 @@ import { E, I, MkHeader } from "@/mockup/ui";
 import { FirstSteps, HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur0, relDay, storeKeyOf } from "@/mockup/kit";
 import { BistroHome } from "./BistroHome";
+import { LiveMeter } from "@/components/LiveMeter";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -58,6 +59,7 @@ function HRow({
   fresh,
   extra,
   foot,
+  live,
 }: {
   lead: ReactNode;
   title: string;
@@ -67,6 +69,8 @@ function HRow({
   extra?: ReactNode;
   /** Hlavná akcia cez celú šírku karty pod obsahom (len najbližší nákup – jedna hlavná akcia na obrazovke). */
   foot?: ReactNode;
+  /** Prebiehajúci nákup: obiehajúci svetelný okraj a pulzovanie (src/styles/live.css). */
+  live?: boolean;
   onClick?: () => void;
   warn?: boolean;
   g: boolean;
@@ -76,7 +80,7 @@ function HRow({
 }) {
   return (
     <div
-      className={`card hrow${g ? " glass2" : ""}${warn ? " warn" : ""}${onClick ? " tapc has-hit" : ""}${fresh ? " hhl" : ""}${foot ? " hfeat" : ""}`}
+      className={`card hrow${g ? " glass2" : ""}${warn ? " warn" : ""}${onClick ? " tapc has-hit" : ""}${fresh ? " hhl" : ""}${foot ? " hfeat" : ""}${live ? " hlive" : ""}`}
       style={fresh ? ({ "--hd": `${(fresh - 1) * 420}ms` } as React.CSSProperties) : undefined}
       ref={fresh === 1 ? (n) => void (n && setTimeout(() => n.scrollIntoView({ block: "center", behavior: "smooth" }), 350)) : undefined}
     >
@@ -355,7 +359,13 @@ function LiveRow({ session, list, g, mine, shopper }: { session: Session; list: 
   return (
     <HRow
       g={g}
-      lead={<StoreTile k={k} n={list.name} s={40} />}
+      live
+      lead={
+        <span className="lv-lead">
+          <StoreTile k={k} n={list.name} s={40} />
+        </span>
+      }
+      extra={<LiveMeter done={done} n={n} />}
       onClick={() => navigate(`/lists/${list.id}`)}
       label={t("home.liveAria", { name: list.name })}
       title={mine ? t("home.youShop") : t("home.shopperLive", { name: shopper })}

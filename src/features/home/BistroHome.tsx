@@ -124,7 +124,7 @@ export function BistroHome() {
           </p>
 
           {live && liveList && (
-            <section className="dz-card dz-live dz-rise">
+            <section className="dz-card dz-live dz-rise lv-card lv-pulse">
               <button type="button" className="dz-hit" onClick={() => navigate(`/lists/${liveList.id}`)} aria-label={liveList.name} />
               <span className="dz-pulse" aria-hidden="true" />
               <div className="dz-live-tx">

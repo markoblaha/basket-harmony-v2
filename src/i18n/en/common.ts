@@ -28,6 +28,7 @@ export const enCommon: Record<keyof typeof skCommon, string> = {
   "home.shopperLive": "Shopping: {name}",
   "home.inCart": "{done} of {n} in the cart",
   "home.watch": "Follow",
+  "home.liveBadge": "Live",
   "home.continue": "Continue",
   "home.goShop": "Shop",
   "home.liveAria": "Shopping in progress: {name}",

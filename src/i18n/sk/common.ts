@@ -27,6 +27,7 @@ export const skCommon = {
   "home.shopperLive": "Nakupuje: {name}",
   "home.inCart": "{done} z {n} v košíku",
   "home.watch": "Sledovať",
+  "home.liveBadge": "Naživo",
   "home.continue": "Pokračovať",
   "home.goShop": "Nakupovať",
   "home.liveAria": "Prebiehajúci nákup: {name}",

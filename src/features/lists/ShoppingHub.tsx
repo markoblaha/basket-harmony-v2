@@ -19,6 +19,7 @@ import { useHubSessions, useItems, useListStats, useLists, useStartShopping, typ
 import { isoDay, listDay } from "./dates";
 import { ListMenuSheet } from "./ListMenuSheet";
 import { recipeTrip } from "./recipeTrip";
+import { LiveMeter } from "@/components/LiveMeter";
 import { NewListSheet } from "./NewListSheet";
 import { useSetting } from "@/lib/settings";
 
@@ -189,7 +190,7 @@ function LiveMini({ session, list, g, mine, shopper }: { session: Session; list:
   const done = items.filter((i) => i.status !== "OPEN" && new Date(i.purchased_at ?? 0).getTime() >= since).length;
   const n = done + items.filter((i) => i.status === "OPEN").length;
   return (
-    <button type="button" className={`card row-card tapc livemini${g ? " glass2" : ""}`} onClick={() => navigate(`/lists/${list.id}`)}>
+    <button type="button" className={`card row-card tapc livemini lv-card${g ? " glass2" : ""}`} onClick={() => navigate(`/lists/${list.id}`)}>
       <div className="grow">
         <div className="t1">
           {mine ? t("home.youShop") : t("home.shopperLive", { name: shopper })} <span className="dot" />
@@ -197,6 +198,7 @@ function LiveMini({ session, list, g, mine, shopper }: { session: Session; list:
         <div className="meta">
           {list.name} · {t("home.inCart", { done, n })}
         </div>
+        <LiveMeter done={done} n={n} />
       </div>
       <I n="caret-right" w="bold" cls="chev" />
     </button>
@@ -251,7 +253,7 @@ function ListCard({
 
   return (
     <div
-      className={`card lcard tapc has-hit${g ? " glass2" : ""}${fresh ? " lhl" : ""}`}
+      className={`card lcard tapc has-hit${g ? " glass2" : ""}${fresh ? " lhl" : ""}${session ? " lv-card" : ""}`}
       {...lp}
       ref={fresh ? (n) => void (n && setTimeout(() => n.scrollIntoView({ block: "center", behavior: "smooth" }), 450)) : undefined}
     >
@@ -303,6 +305,7 @@ function ListCard({
           </button>
         )}
       </div>
+      {session && <LiveMeter done={stats?.bought ?? 0} n={(stats?.bought ?? 0) + open} />}
       {trip.recipes.length > 0 && (
         <div className={`lrec${trip.recipes.length > 1 ? " col" : ""}`}>
           {trip.recipes.map((name) => {
