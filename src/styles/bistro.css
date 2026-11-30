@@ -101,3 +101,23 @@ html.w.b.t-d body { background: radial-gradient(130% 55% at 50% -12%, rgb(220 18
 /* Popis zdroja fotky a bodky galérie nad miestom, kde fotka mizne. */
 .w.b .bhm .rhero2 .gal-l { bottom: 128px; }
 .w.b .bhm .rhero2 .gal-d { bottom: 104px; }
+
+/* ---------- Nákupný zoznam ako náhľad Bistro ---------- */
+html.w.b { --track: rgb(72 48 22 / .12); }
+html.w.b.t-d { --track: rgb(255 244 228 / .1); }
+.w.b .dz-ring b { font-family: var(--serif); font-weight: 420; }
+.w.b .dz-ring small { color: var(--ter); font-family: var(--font); }
+.w.b .bhm-list .bz-lhead { display: flex; align-items: center; gap: 16px; }
+.w.b .bhm-list .bz-over { font-size: 11.5px; line-height: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ter); margin-bottom: 4px; }
+.w.b .bhm-list .bz-lhead .meta { margin-top: 6px; color: var(--sec); font-size: 15px; }
+.w.b .bhm-list .bz-act .btn { width: 100%; height: 54px; font-size: 16px; }
+/* Riadky: obrázok v dlaždici, názov, cena drobne, množstvo ako text – bez štítkov (výrobok a obchod sú v detaile položky). */
+.w.b .bhm-list .lst { border-radius: 26px; padding: 4px; }
+.w.b .bhm-list .row { border-radius: 20px; }
+.w.b .bhm-list .row .th { width: 48px; height: 48px; border-radius: 16px; background: var(--card2); box-shadow: none; }
+.w.b .bhm-list .row .th .em { width: 32px; height: 32px; }
+.w.b .bhm-list .row .tx > b { font-size: 16.5px; font-weight: 600; }
+.w.b .bhm-list .row .sub .mk { display: none; }
+.w.b .bhm-list .row .qty { background: transparent; box-shadow: none; color: var(--sec); font-weight: 500; font-size: 15px; min-width: 0; padding: 0 6px; }
+/* Nadpisy skupín: malé verzálky s rozostupom (kategórie), recept ostáva v serife. */
+.w.b .bhm-list .group.plain { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ter); padding: 14px 6px 6px; }

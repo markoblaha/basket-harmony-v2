@@ -11,6 +11,7 @@ import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
 import { useSetting } from "@/lib/settings";
 import { useTheme } from "@/theme/ThemeProvider";
+import { Ring } from "@/features/home/BistroHome";
 import { E, I, IB, Back, useScrolled } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Avatars, Btn, eur, eur0, relDay, storeName } from "@/mockup/kit";
@@ -92,7 +93,10 @@ export function ListView({
   const navigate = useNavigate();
   const toast = useToast();
   const scrolled = useScrolled();
-  const g = useTheme().style === "glass";
+  const themeStyle = useTheme().style;
+  const g = themeStyle === "glass";
+  // Bistro: hlavička ako v náhľade (dátum, názov, počet a odhad, kruh postupu) a tlačidlo nákupu cez celú šírku.
+  const bistro = themeStyle === "bistro";
   const gl = g ? " glass2" : "";
   const estimator = useEstimator(householdId);
   const [showEstimate] = useSetting("estimate");
@@ -272,6 +276,27 @@ export function ListView({
   const sheetItem = sheet ? (items.find((i) => i.id === sheet.id) ?? null) : null;
   const avatars = list.is_private ? people.filter((p) => p.id === me) : people;
 
+  // Tlačidlo nákupu: v karte odhadu (klasické témy) alebo cez celú šírku pod hlavičkou (Bistro).
+  const shopBtn = (
+    <>
+      {someoneElse ? (
+              <Btn cls="pri sm" onClick={onWatch}>
+                <span className="live" />
+                {t("ls.watchShort")}
+              </Btn>
+            ) : elsewhere ? (
+              <Btn cls="soft sm" onClick={() => navigate(`/lists/${elsewhere.id}`)} label={t("ls.finishFirst", { name: elsewhere.name })}>
+                <I n="basket" />
+                {t("ls.otherTrip")}
+              </Btn>
+            ) : (
+              <Btn cls={`pri sm${g ? " a" : ""}`} onClick={onShop} disabled={startPending || (!iAmShopping && !open.length)}>
+                <I n="basket" />
+                {iAmShopping ? t("ls.continueShort") : t("li.shop")}
+              </Btn>
+            )}
+    </>
+  );
   return (
     <>
       <div className="bhm bhm-top">
@@ -289,12 +314,23 @@ export function ListView({
       </div>
       <div className="bhm bhm-list" onClick={() => sel && setSel(null)}>
         <div className="body" style={{ paddingBottom: dockH + 24 }}>
-          <div className="lhead">
-            <div className="grow">
-              <h1 className="lt">{list.name}</h1>
-              <div className="meta">{meta}</div>
+          {bistro ? (
+            <div className="lhead bz-lhead">
+              <div className="grow">
+                <div className="bz-over">{meta}</div>
+                <h1 className="lt">{list.name}</h1>
+                <div className="meta">{[tn("shop.itemCount", open.length), showEstimate && tot.priced ? `~${eur0(tot.v)}` : ""].filter(Boolean).join(" · ")}</div>
+              </div>
+              <Ring pct={open.length + done.length ? Math.round((done.length / (open.length + done.length)) * 100) : 0} size={84} />
             </div>
-          </div>
+          ) : (
+            <div className="lhead">
+              <div className="grow">
+                <h1 className="lt">{list.name}</h1>
+                <div className="meta">{meta}</div>
+              </div>
+            </div>
+          )}
           {someoneElse && (
             <div className="callout">
               <span className="live" />
@@ -302,6 +338,7 @@ export function ListView({
             </div>
           )}
           {requestsTop}
+          {bistro ? <div className="bz-act">{shopBtn}</div> : (
           <div className={`card est${gl}`}>
             <div className="grow estc">
               <div className="k">{t("li.estimate")}</div>
@@ -313,23 +350,9 @@ export function ListView({
                 {showEstimate && tot.n > 0 && <span className="nw sm">{tot.priced === tot.n ? t("li.allPriced") : t("li.priced", { priced: tot.priced, n: tot.n })}</span>}
               </div>
             </div>
-            {someoneElse ? (
-              <Btn cls="pri sm" onClick={onWatch}>
-                <span className="live" />
-                {t("ls.watchShort")}
-              </Btn>
-            ) : elsewhere ? (
-              <Btn cls="soft sm" onClick={() => navigate(`/lists/${elsewhere.id}`)} label={t("ls.finishFirst", { name: elsewhere.name })}>
-                <I n="basket" />
-                {t("ls.otherTrip")}
-              </Btn>
-            ) : (
-              <Btn cls={`pri sm${g ? " a" : ""}`} onClick={onShop} disabled={startPending || (!iAmShopping && !open.length)}>
-                <I n="basket" />
-                {iAmShopping ? t("ls.continueShort") : t("li.shop")}
-              </Btn>
-            )}
+            {shopBtn}
           </div>
+          )}
           {showEstimate && !iAmShopping && <StoreCompareTip items={open} estimator={estimator} storeKey={storeKey} gl={gl} />}
 
           {itemsState === "loading" ? null : itemsState === "error" ? (

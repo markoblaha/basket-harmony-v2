@@ -29,7 +29,8 @@ import "@/features/dizajn/dizajn.css";
 
 const MONTH_MS = 30 * 86_400_000;
 
-function Ring({ pct, size = 76 }: { pct: number; size?: number }) {
+/** Kruh postupu (Bistro: Domov a hlavička zoznamu). */
+export function Ring({ pct, size = 76 }: { pct: number; size?: number }) {
   const r = (size - 8) / 2;
   const c = 2 * Math.PI * r;
   return (
