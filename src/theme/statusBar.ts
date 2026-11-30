@@ -46,6 +46,31 @@ export function syncStatusBar() {
   else document.body.prepend(bar);
 }
 
+/** Appka spustená z plochy iPhonu (nie v Safari). */
+function iosHomeScreenApp(): boolean {
+  return (navigator as Navigator & { standalone?: boolean }).standalone === true;
+}
+
+/**
+ * iPhone si farbu lišty v appke z plochy prečíta pri spustení a po ručnej zmene témy či režimu ju už nezmení
+ * (lišta ostala vo farbe predchádzajúcej témy – nahlásené 30. 11.). Appka sa preto po zmene načíta znova
+ * (voľba je už uložená v zariadení); v prehliadači a na Androide netreba – tam farba zaberie hneď.
+ */
+export function refreshStatusBarAfterThemeChange() {
+  if (!iosHomeScreenApp()) return;
+  // Krátka pauza: dobehne prelínanie farieb a ťuk sa stihne ukázať. Appka na pozadí sa načíta až po návrate.
+  const reload = () => window.setTimeout(() => window.location.reload(), 400);
+  if (document.visibilityState === "visible") reload();
+  else {
+    const onShow = () => {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", onShow);
+      reload();
+    };
+    document.addEventListener("visibilitychange", onShow);
+  }
+}
+
 /** Kým je obrazovka otvorená (a on = true), lišta je čierna – pre tmavé fotky cez celú plochu. */
 export function useStatusBarPhoto(on = true) {
   useEffect(() => {

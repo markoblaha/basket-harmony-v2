@@ -6,6 +6,7 @@ Aktualizované 30. 11. 2026 (vzhľad: 5 farebných tém namiesto Teplej kuchyne,
 Jantár (predvolená, pôvodná oranžová), Oceán, Smaragd, Indigo, Grafit – každú svetlú aj tmavú (Viac → Vzhľad).
 Farby, prechody tlačidiel, tiene a pozadia sú v `src/styles/palettes.css` (téma = `data-pal` na `<html>`), pozadia
 `public/bg/<téma>-<dark|light>.webp` (navrhnuté, nie fotky), farba lišty iPhonu v `src/theme/statusBar.ts` a `index.html`.
+iPhone farbu lišty v appke z plochy prečíta len pri spustení – po zmene témy/režimu sa appka sama načíta znova (`refreshStatusBarAfterThemeChange`).
 Pôvodné témy Teplá kuchyňa, Fotky a sklo a Bistro sú odstránené (uložená voľba sa zmení na Jantár), náhľad `/dizajn` tiež.
 Štýly `.w` v `src/mockup/mockup.css` ostali len kvôli prototypu (ukážky v Pomocníkovi) – appka ich už nepoužije.
 

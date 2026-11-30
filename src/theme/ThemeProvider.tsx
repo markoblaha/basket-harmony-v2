@@ -9,7 +9,7 @@
  * pred prvým vykreslením, aby pri tmavom režime nebliklo svetlé pozadie.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { syncStatusBar } from "./statusBar";
+import { refreshStatusBarAfterThemeChange, syncStatusBar } from "./statusBar";
 
 export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
@@ -72,7 +72,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const query = window.matchMedia(DARK_QUERY);
-    const onChange = () => setSystemDark(query.matches);
+    const onChange = () => {
+      setSystemDark(query.matches);
+      // Režim „Podľa systému“: iPhone sa sám prepol (napr. večer na tmavý) – lištu treba prečítať znova.
+      if (readPreference() === "system") refreshStatusBarAfterThemeChange();
+    };
     query.addEventListener("change", onChange);
     return () => query.removeEventListener("change", onChange);
   }, []);
@@ -113,11 +117,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const setPreference = useCallback((next: ThemePreference) => {
     write(MODE_KEY, next);
     setPreferenceState(next);
+    refreshStatusBarAfterThemeChange();
   }, []);
 
   const setPalette = useCallback((next: Palette) => {
     write(STYLE_KEY, next);
     setPaletteState(next);
+    refreshStatusBarAfterThemeChange();
   }, []);
 
   const value = useMemo(
