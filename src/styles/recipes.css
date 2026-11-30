@@ -12,91 +12,61 @@
   .rc-full > .bottom-cta.no-tab { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
 }
 
-/* Ochutnávač – hlavný vstup stránky Recepty (30. 11.). Spoločný základ: tmavá karta s farebným svetlom
- * z rozmazanej fotky jedla (th-amb), ručne vybrané fotky (th-ph), názov a biele tlačidlo ▶.
- * Mimo @layer – musí prebiť štýly mockupu (.tentry). Varianty rozloženia thv-a … thv-d. */
-.bhm .tentry.thero { display: block; padding: 0; border-radius: 28px; background: #100c0a; isolation: isolate; color: #fff;
+/* Ochutnávač – hlavný vstup stránky Recepty (30. 11., vybraný návrh D „Balíček kariet“).
+ * Tmavá karta s farebným svetlom z rozmazanej fotky stredovej karty (th-amb), päť fotiek ako balíček
+ * (pri každom otvorení stránky iný výber, RecipesPage), názov a biele tlačidlo ▶.
+ * Pohyb: karty sa pri otvorení rozdajú z balíčka, potom sa každá jemne vznáša vlastným rytmom,
+ * stredovou kartou občas prebehne lesk a svetlo pozadia pomaly pláva. Mimo @layer – prebíja mockup (.tentry). */
+.bhm .tentry.thero { display: block; height: 304px; padding: 0; border-radius: 28px; background: #100c0a; isolation: isolate; color: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 24px 48px -24px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(255 255 255 / .08); }
 .bhm .tentry.thero::before { content: none; }
-.bhm .tentry.thero.sk { height: 210px; background: color-mix(in srgb, var(--fg) 8%, transparent); box-shadow: none; }
+.bhm .tentry.thero.sk { background: color-mix(in srgb, var(--fg) 8%, transparent); box-shadow: none; }
 .bhm .thero .th-amb { position: absolute; inset: -30%; z-index: -2; }
 .bhm .thero .th-amb i { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(42px) saturate(1.5) brightness(.62); }
 .bhm .thero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / .1), transparent 55%), linear-gradient(180deg, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .45) 100%); }
-.bhm .thero .th-ph { position: absolute; }
-.bhm .thero .th-ph i { position: absolute; display: block; background-size: cover; background-position: center; border-radius: 16px;
-  box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 16px 32px -12px rgb(0 0 0 / .7); outline: 1.5px solid rgb(255 255 255 / .85); outline-offset: -1.5px; }
-.bhm .thero .te-tx { position: absolute; gap: 5px; }
-.bhm .thero .te-tx b { font-size: 28px; line-height: 1.05; letter-spacing: -.6px; font-weight: 800; }
+
+/* Balíček: karta 1 na stred, 2–3 vedľa, 4–5 vzadu. Poloha je v premenných, aby ju mohol použiť aj pohyb. */
+.bhm .thero .th-ph { position: absolute; left: 50%; top: 18px; width: 0; height: 176px; }
+.bhm .thero .th-ph i { position: absolute; display: block; top: 6px; left: -62px; width: 124px; height: 166px; border-radius: 16px; overflow: hidden;
+  background-size: cover; background-position: center; outline: 1.5px solid rgb(255 255 255 / .85); outline-offset: -1.5px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 16px 32px -12px rgb(0 0 0 / .7);
+  --x: 0px; --r: 0deg; --s: 1; --w: 1.5deg; --up: -7px; transform: translateX(var(--x)) rotate(var(--r)) scale(var(--s)); }
+.bhm .thero .th-ph i:nth-child(1) { z-index: 3; top: 0; left: -66px; width: 132px; height: 176px; --w: .8deg; --up: -6px; }
+.bhm .thero .th-ph i:nth-child(2) { z-index: 2; --x: -74px; --r: -8deg; --s: .88; filter: brightness(.8); }
+.bhm .thero .th-ph i:nth-child(3) { z-index: 2; --x: 74px; --r: 8deg; --s: .88; filter: brightness(.8); --w: -1.5deg; }
+.bhm .thero .th-ph i:nth-child(4) { z-index: 1; --x: -136px; --r: -14deg; --s: .76; filter: brightness(.6); --w: 2deg; --up: -9px; }
+.bhm .thero .th-ph i:nth-child(5) { z-index: 1; --x: 136px; --r: 14deg; --s: .76; filter: brightness(.6); --w: -2deg; --up: -9px; }
+/* Lesk na stredovej karte. */
+.bhm .thero .th-ph i:nth-child(1)::after { content: ""; position: absolute; inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .28) 50%, transparent 60%); transform: translateX(-120%); }
+
+.bhm .thero .te-tx { position: absolute; left: 18px; right: 84px; bottom: 18px; gap: 5px; }
+.bhm .thero .te-tx b { font-size: 26px; line-height: 1.05; letter-spacing: -.6px; font-weight: 800; }
 .bhm .thero .te-tx small { font-size: 14px; line-height: 1.38; color: rgb(255 255 255 / .82); text-wrap: pretty; }
-.bhm .thero .te-go { position: absolute; width: 54px; height: 54px; background: #fff; color: #111;
+.bhm .thero .te-go { position: absolute; right: 16px; bottom: 20px; width: 54px; height: 54px; background: #fff; color: #111;
   box-shadow: 0 0 0 6px rgb(255 255 255 / .14), 0 12px 24px -8px rgb(0 0 0 / .6); }
 .bhm .thero .te-go .ico { width: 22px; height: 22px; }
 
-/* A · Vejár: tri fotky ako vejár vľavo (pôvodný nápad, väčší a čistejší), text vpravo. */
-.bhm .thero.thv-a { height: 210px; }
-.bhm .thv-a .th-ph { left: 10px; top: 0; bottom: 0; width: 150px; }
-.bhm .thv-a .th-ph i { width: 98px; height: 132px; top: 38px; opacity: 0; }
-.bhm .thv-a .th-ph i:nth-child(-n+3) { opacity: 1; }
-.bhm .thv-a .th-ph i:nth-child(1) { left: 0; transform: rotate(-11deg) translateY(8px); }
-.bhm .thv-a .th-ph i:nth-child(3) { left: 50px; transform: rotate(11deg) translateY(8px); }
-.bhm .thv-a .th-ph i:nth-child(2) { left: 22px; top: 28px; width: 104px; height: 140px; z-index: 2; }
-.bhm .thv-a .te-tx { left: 184px; right: 14px; top: 32px; }
-.bhm .thv-a .te-tx b { font-size: 25px; }
-.bhm .thv-a .te-tx small { font-size: 13.5px; }
-.bhm .thv-a .te-go { right: 16px; bottom: 16px; }
-
-/* B · Celá fotka: veľká fotka cez celú kartu, prelínajú sa; text na sklenenom pruhu. */
-.bhm .thero.thv-b { height: 248px; }
-.bhm .thv-b .th-amb { display: none; }
-.bhm .thv-b .th-ph { inset: 0; z-index: -2; }
-.bhm .thv-b .th-ph i { inset: 0; border-radius: 0; box-shadow: none; outline: 0; opacity: 0; }
-.bhm .thv-b .th-ph i:first-child { opacity: 1; }
-.bhm .thv-b::after { background: linear-gradient(180deg, rgb(0 0 0 / .12) 0%, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .55) 100%); }
-.bhm .thv-b .te-tx { left: 10px; right: 10px; bottom: 10px; padding: 14px 84px 14px 16px; border-radius: 20px; background: rgb(20 16 14 / .38);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16); }
-.bhm .thv-b .te-tx b { font-size: 24px; }
-.bhm .thv-b .te-go { right: 22px; bottom: 24px; width: 50px; height: 50px; }
-
-/* C · Filmový pás: rad fotiek sa pomaly posúva, pod ním text. */
-.bhm .thero.thv-c { height: 252px; }
-.bhm .thv-c .th-ph { left: 0; top: 16px; height: 132px; display: flex; gap: 10px; padding-left: 14px; width: max-content; }
-.bhm .thv-c .th-ph i { position: relative; flex: none; width: 104px; height: 132px; }
-.bhm .thv-c .te-tx { left: 18px; right: 84px; bottom: 18px; }
-.bhm .thv-c .te-tx b { font-size: 26px; }
-.bhm .thv-c .te-go { right: 16px; bottom: 20px; }
-
-/* D · Balíček: fotky ako balíček kariet na stred, text pod ním (najvýraznejšia). */
-.bhm .thero.thv-d { height: 304px; }
-.bhm .thv-d .th-ph { left: 50%; top: 18px; width: 0; height: 176px; }
-.bhm .thv-d .th-ph i { width: 124px; height: 166px; top: 6px; left: -62px; opacity: 0; }
-.bhm .thv-d .th-ph i:nth-child(-n+5) { opacity: 1; }
-.bhm .thv-d .th-ph i:nth-child(1) { z-index: 3; top: 0; width: 132px; height: 176px; left: -66px; }
-.bhm .thv-d .th-ph i:nth-child(2) { z-index: 2; transform: translateX(-74px) rotate(-8deg) scale(.88); filter: brightness(.8); }
-.bhm .thv-d .th-ph i:nth-child(3) { z-index: 2; transform: translateX(74px) rotate(8deg) scale(.88); filter: brightness(.8); }
-.bhm .thv-d .th-ph i:nth-child(4) { z-index: 1; transform: translateX(-136px) rotate(-14deg) scale(.76); filter: brightness(.6); }
-.bhm .thv-d .th-ph i:nth-child(5) { z-index: 1; transform: translateX(136px) rotate(14deg) scale(.76); filter: brightness(.6); }
-.bhm .thv-d .te-tx { left: 18px; right: 84px; bottom: 18px; }
-.bhm .thv-d .te-tx b { font-size: 26px; }
-.bhm .thv-d .te-go { right: 16px; bottom: 20px; }
-
 @media (prefers-reduced-motion: no-preference) {
-  .bhm .thv-a .th-ph i:nth-child(2) { animation: th-float 6s ease-in-out infinite; }
-  .bhm .thv-a .th-ph i:nth-child(1) { animation: th-float-l 6s ease-in-out infinite; }
-  .bhm .thv-a .th-ph i:nth-child(3) { animation: th-float-r 6s ease-in-out infinite; }
-  .bhm .thv-b .th-ph i { animation: th-fade 24s ease-in-out infinite; }
-  .bhm .thv-b .th-ph i:nth-child(2) { animation-delay: 3s; } .bhm .thv-b .th-ph i:nth-child(3) { animation-delay: 6s; }
-  .bhm .thv-b .th-ph i:nth-child(4) { animation-delay: 9s; } .bhm .thv-b .th-ph i:nth-child(5) { animation-delay: 12s; }
-  .bhm .thv-b .th-ph i:nth-child(6) { animation-delay: 15s; } .bhm .thv-b .th-ph i:nth-child(7) { animation-delay: 18s; }
-  .bhm .thv-b .th-ph i:nth-child(8) { animation-delay: 21s; } .bhm .thv-b .th-ph i:nth-child(n+9) { display: none; }
-  .bhm .thv-c .th-ph { animation: th-marquee 48s linear infinite; }
+  /* rozdanie z balíčka (zo stredu von), potom nekonečné jemné vznášanie – každá karta iným tempom */
+  .bhm .thero .th-ph i { animation: th-deal 900ms cubic-bezier(.2, .9, .25, 1.15) backwards, th-hover 6s ease-in-out 900ms infinite; }
+  .bhm .thero .th-ph i:nth-child(1) { animation-duration: 700ms, 5.2s; }
+  .bhm .thero .th-ph i:nth-child(2) { animation-delay: 120ms, 1.1s; animation-duration: 900ms, 6.4s; }
+  .bhm .thero .th-ph i:nth-child(3) { animation-delay: 160ms, 1.6s; animation-duration: 900ms, 5.8s; }
+  .bhm .thero .th-ph i:nth-child(4) { animation-delay: 240ms, 2.2s; animation-duration: 900ms, 7.2s; }
+  .bhm .thero .th-ph i:nth-child(5) { animation-delay: 280ms, 1.4s; animation-duration: 900ms, 6.8s; }
+  .bhm .thero .th-ph i:nth-child(1)::after { animation: th-sheen 7s ease-in-out 1.4s infinite; }
+  .bhm .thero .th-amb i { animation: th-glow 18s ease-in-out infinite alternate; }
+  .bhm .thero .te-go { animation: th-pulse 2.8s ease-in-out 1.2s infinite; }
   .bhm .tentry.thero.sk { animation: th-sk 1.4s ease-in-out infinite; }
 }
-@keyframes th-float { 50% { transform: translateY(-6px); } }
-@keyframes th-float-l { 0%, 100% { transform: rotate(-11deg) translateY(8px); } 50% { transform: rotate(-9deg) translateY(4px); } }
-@keyframes th-float-r { 0%, 100% { transform: rotate(11deg) translateY(8px); } 50% { transform: rotate(9deg) translateY(4px); } }
-/* 8 fotiek × 3 s, každá sa prelinie do ďalšej a pomaly sa priblíži. */
-@keyframes th-fade { 0% { opacity: 0; transform: scale(1.02); } 3% { opacity: 1; } 12.5% { opacity: 1; } 16% { opacity: 0; transform: scale(1.08); } 100% { opacity: 0; } }
-/* Fotky sú v pase dvakrát za sebou – posun o polovicu nadväzuje bez skoku. */
-@keyframes th-marquee { to { transform: translateX(-50%); } }
+@keyframes th-deal { from { opacity: 0; transform: translateX(0) translateY(24px) rotate(0deg) scale(.7); } }
+@keyframes th-hover {
+  0%, 100% { transform: translateX(var(--x)) translateY(0) rotate(var(--r)) scale(var(--s)); }
+  50% { transform: translateX(var(--x)) translateY(var(--up)) rotate(calc(var(--r) + var(--w))) scale(var(--s)); }
+}
+@keyframes th-sheen { 0% { transform: translateX(-120%); } 22%, 100% { transform: translateX(120%); } }
+@keyframes th-glow { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.15) translate(4%, -3%); } }
+@keyframes th-pulse { 0%, 100% { box-shadow: 0 0 0 6px rgb(255 255 255 / .14), 0 12px 24px -8px rgb(0 0 0 / .6); } 50% { box-shadow: 0 0 0 11px rgb(255 255 255 / .06), 0 12px 24px -8px rgb(0 0 0 / .6); } }
 @keyframes th-sk { 50% { opacity: .55; } }

@@ -44,6 +44,38 @@ const TASTE_PICKS = [
   "torta_red_velvet",
 ];
 
+/** Náhodné číslo pre zamiešanie kariet; stredová karta sa nezopakuje dvakrát po sebe (pamätá sa v tejto relácii). */
+function tasteSeed(): number {
+  let last = -1;
+  try {
+    last = Number(sessionStorage.getItem("bh.tasteFirst") ?? -1);
+  } catch {
+    /* bez úložiska stačí náhoda */
+  }
+  let seed = Math.floor(Math.random() * 1e9);
+  if (seed % TASTE_PICKS.length === last) seed += 1;
+  try {
+    sessionStorage.setItem("bh.tasteFirst", String(seed % TASTE_PICKS.length));
+  } catch {
+    /* */
+  }
+  return seed;
+}
+
+/** Zamiešanie podľa čísla: prvá položka = seed mod dĺžka, zvyšok premiešaný jednoduchým generátorom. */
+function shuffleFrom<T>(items: T[], seed: number): T[] {
+  if (!items.length) return items;
+  const first = items[seed % items.length]!;
+  const rest = items.filter((x) => x !== first);
+  let x = seed || 1;
+  for (let i = rest.length - 1; i > 0; i--) {
+    x = (x * 1103515245 + 12345) % 2147483648;
+    const j = x % (i + 1);
+    [rest[i], rest[j]] = [rest[j]!, rest[i]!];
+  }
+  return [first, ...rest];
+}
+
 export function RecipesPage() {
   const { household } = useHousehold();
   const navigate = useNavigate();
@@ -53,12 +85,15 @@ export function RecipesPage() {
   const sec = (params.get("t") as Tab | null) ?? "discover";
   const setSec = (v: Tab) => setParams(v === "discover" ? {} : { t: v }, { replace: true });
   const recipes = useRecipes(household.id);
-  // Karta Ochutnávača: ručne vybrané najkrajšie fotky z knihy (TASTE_PICKS); keď niektorá chýba, doplní sa ďalší recept s fotkou.
+  // Karta Ochutnávača: ručne vybrané najkrajšie fotky z knihy (TASTE_PICKS). Pri každom otvorení stránky sa zamiešajú –
+  // na kartách je zakaždým iný výber a stredová karta sa neopakuje (len vzhľad, ťuk otvorí Ochutnávač).
+  const [seed] = useState(() => tasteSeed());
   const shots = useMemo(() => {
     const picked = TASTE_PICKS.map((id) => recipes.find(id)).filter((r): r is NonNullable<typeof r> => !!r?.book?.photos);
     const rest = recipes.catalog.filter((r) => r.book?.photos && !picked.includes(r));
-    return [...picked, ...rest].slice(0, TASTE_PICKS.length).map((r) => ({ id: r.id, small: art(r).pic!, big: art(r).big! }));
-  }, [recipes.catalog, recipes.find]);
+    const pool = [...picked, ...rest].slice(0, TASTE_PICKS.length);
+    return shuffleFrom(pool, seed).slice(0, 5).map((r) => ({ id: r.id, big: art(r).big! }));
+  }, [recipes.catalog, recipes.find, seed]);
   const favs = useFavorites(household.id).data ?? new Set<string>();
   const plans = useRecipePlans(household.id).data ?? [];
   const lists = useLists(household.id).data ?? [];
@@ -262,14 +297,15 @@ export function RecipesPage() {
                     <div className="tentry thero sk" aria-hidden="true" />
                   ) : (
                     shots.length > 0 && (
-                      <button type="button" className="tentry thero thv-a" onClick={() => navigate("/recipes/taste")}>
-                        {/* rozmazaná veľká fotka – farebné svetlo pozadia karty */}
+                      <button type="button" className="tentry thero" onClick={() => navigate("/recipes/taste")}>
+                        {/* rozmazaná fotka stredovej karty – farebné svetlo pozadia */}
                         <span className="th-amb" aria-hidden="true">
                           <i className={`pic-${shots[0]!.big}`} />
                         </span>
+                        {/* balíček kariet: 1 = stred, 2–3 vedľa, 4–5 vzadu */}
                         <span className="th-ph" aria-hidden="true">
-                          {[...shots, ...shots].map((p, i) => (
-                            <i key={`${p.id}-${i}`} className={`pic-${p.big}`} />
+                          {shots.map((p) => (
+                            <i key={p.id} className={`pic-${p.big}`} />
                           ))}
                         </span>
                         <span className="te-tx">
