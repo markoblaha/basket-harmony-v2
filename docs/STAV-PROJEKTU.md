@@ -1,6 +1,13 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 20. 11. 2026 (kniha receptov: šarža 4 ako presná kópia zdroja v pôvodnom jazyku, stĺpec `lang`). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 30. 11. 2026 (vzhľad: 5 farebných tém namiesto Teplej kuchyne, Skla a Bistra). Pred prácou si prečítaj celé – je to krátke.
+
+**Vzhľad (rozhodnutie majiteľa 30. 11. 2026):** appka má jednu kostru (sklenené panely, trieda `g`) a 5 farebných tém –
+Jantár (predvolená, pôvodná oranžová), Oceán, Smaragd, Indigo, Grafit – každú svetlú aj tmavú (Viac → Vzhľad).
+Farby, prechody tlačidiel, tiene a pozadia sú v `src/styles/palettes.css` (téma = `data-pal` na `<html>`), pozadia
+`public/bg/<téma>-<dark|light>.webp` (navrhnuté, nie fotky), farba lišty iPhonu v `src/theme/statusBar.ts` a `index.html`.
+Pôvodné témy Teplá kuchyňa, Fotky a sklo a Bistro sú odstránené (uložená voľba sa zmení na Jantár), náhľad `/dizajn` tiež.
+Štýly `.w` v `src/mockup/mockup.css` ostali len kvôli prototypu (ukážky v Pomocníkovi) – appka ich už nepoužije.
 
 **Audit appky (od 28. 11. 2026):** zadanie, plán, register zistení a checkpoint sú v `docs/product-audit/`
 (začni `AUDIT_PROGRESS.md`). Práca vo vetve `claude/elegant-faraday-o3dy12`. Pred zlúčením do `main` navyše:
@@ -32,7 +39,7 @@ aliasy, zoznamy, rozpočty) + jeden skúšobný bloček „Lidl 5,01 €“ z ov
 Starší účet `claude-test-recepty@example.com` (heslo neznáme) ostal nepoužitý.
 
 **Automatické preklikanie appky:** `testy/preklikanie.cjs` – prihlási testovací účet cez obrazovku, prejde 32 obrazoviek
-v telefónovej veľkosti v 4 vzhľadoch (Teplá a Sklo, svetlý aj tmavý) a hľadá chyby JS, neúspešné volania
+v telefónovej veľkosti v 10 vzhľadoch (5 tém, svetlý aj tmavý) a hľadá chyby JS, neúspešné volania
 servera, chybové hlásenia, pretekanie, text mimo obrazovky a prekrytia. Fotky + `report.json` do `testy/vysledky/` (mimo gitu).
 `E2E_EMAIL=… E2E_PASSWORD=… node testy/preklikanie.cjs [adresa]` – bez adresy ide na nasadenú testovaciu appku; `ONLY=nakupy,parovanie` preklikne len vybrané obrazovky.
 **Test pridávania:** `testy/pridavanie.cjs` (rovnaké premenné) – nový zoznam → okno pridávania → 3 rýchle ťuky na bublinu

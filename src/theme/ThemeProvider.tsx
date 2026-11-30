@@ -1,9 +1,9 @@
 /**
- * Vzhľad appky = téma × režim.
- *  - téma (bh.style): „warm“ = Teplá kuchyňa, „glass“ = Fotky a sklo,
+ * Vzhľad appky = farebná téma × režim. Kostra je jedna (sklenené panely, trieda g na <html>).
+ *  - téma (bh.style): Jantár, Oceán, Smaragd, Indigo, Grafit – pozadie a farba tlačidiel (src/styles/palettes.css),
  *  - režim (bh.theme): svetlý, tmavý alebo podľa systému.
  * Voľba sa pamätá v zariadení (každý telefón si môže zvoliť inak) a premieta sa do atribútov
- * data-style a data-theme na <html>, podľa ktorých styles.css prepína sadu farieb.
+ * data-pal a data-theme na <html>.
  *
  * Rovnaká logika beží aj v krátkom skripte v index.html – ten nastaví vzhľad ešte
  * pred prvým vykreslením, aby pri tmavom režime nebliklo svetlé pozadie.
@@ -13,7 +13,9 @@ import { syncStatusBar } from "./statusBar";
 
 export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
-export type ThemeStyle = "warm" | "glass" | "bistro";
+/** Farebné témy v poradí, v akom sa ponúkajú. */
+export const PALETTES = ["jantar", "ocean", "smaragd", "indigo", "grafit"] as const;
+export type Palette = (typeof PALETTES)[number];
 
 const MODE_KEY = "bh.theme";
 const STYLE_KEY = "bh.style";
@@ -43,25 +45,28 @@ function readPreference(): ThemePreference {
   return stored === "light" || stored === "dark" ? stored : "system";
 }
 
-function readStyle(): ThemeStyle {
+/** Staré témy (Teplá kuchyňa, Sklo, Bistro) sa zmenia na Jantár – je najbližšie pôvodnej oranžovej. */
+function readPalette(): Palette {
   const v = read(STYLE_KEY);
-  return v === "glass" || v === "bistro" ? v : "warm";
+  return (PALETTES as readonly string[]).includes(v ?? "") ? (v as Palette) : "jantar";
 }
 
 type ThemeState = {
   preference: ThemePreference;
   /** Čo sa skutočne zobrazuje (pri "system" podľa zariadenia). */
   resolved: ResolvedTheme;
-  style: ThemeStyle;
+  /** Kostra vzhľadu – jediná (sklo); komponenty podľa nej volia sklenené varianty. */
+  style: "glass";
+  palette: Palette;
   setPreference: (preference: ThemePreference) => void;
-  setStyle: (style: ThemeStyle) => void;
+  setPalette: (palette: Palette) => void;
 };
 
 const ThemeContext = createContext<ThemeState | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(readPreference);
-  const [style, setStyleState] = useState<ThemeStyle>(readStyle);
+  const [palette, setPaletteState] = useState<Palette>(readPalette);
   const [systemDark, setSystemDark] = useState(() => window.matchMedia(DARK_QUERY).matches);
   const firstRender = useRef(true);
 
@@ -76,7 +81,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === MODE_KEY) setPreferenceState(readPreference());
-      if (e.key === STYLE_KEY) setStyleState(readStyle());
+      if (e.key === STYLE_KEY) setPaletteState(readPalette());
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
@@ -87,38 +92,37 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     // Pri ručnej zmene farby jemne prelínajú; pri štarte appky sa nič neanimuje.
-    if (!firstRender.current && (root.dataset.theme !== resolved || root.dataset.style !== style)) {
+    if (!firstRender.current && (root.dataset.theme !== resolved || root.dataset.pal !== palette)) {
       root.classList.add("theme-fade");
       window.setTimeout(() => root.classList.remove("theme-fade"), 350);
     }
     firstRender.current = false;
     root.dataset.theme = resolved;
-    root.dataset.style = style;
-    // Triedy témy z mockupu (w = Teplá kuchyňa, g = Fotky a sklo, t-d = tmavý režim) – štýly src/mockup/mockup.css.
-    // Bistro stojí na kostre Teplej kuchyne (trieda w) a mení farby, písmo a detaily (trieda b, src/styles/bistro.css).
-    root.classList.toggle("w", style === "warm" || style === "bistro");
-    root.classList.toggle("b", style === "bistro");
-    root.classList.toggle("g", style === "glass");
+    root.dataset.style = "glass";
+    root.dataset.pal = palette;
+    // Triedy z mockupu (g = sklenené panely, t-d / t-l = režim) – štýly src/mockup/mockup.css, farby témy podľa data-pal.
+    root.classList.remove("w", "b");
+    root.classList.add("g");
     root.classList.toggle("t-d", resolved === "dark");
     root.classList.toggle("t-l", resolved === "light");
     root.style.colorScheme = resolved;
     // Lišta iPhonu (hodiny, batéria) vo farbe vrchu obrazovky – src/theme/statusBar.ts.
     syncStatusBar();
-  }, [resolved, style]);
+  }, [resolved, palette]);
 
   const setPreference = useCallback((next: ThemePreference) => {
     write(MODE_KEY, next);
     setPreferenceState(next);
   }, []);
 
-  const setStyle = useCallback((next: ThemeStyle) => {
+  const setPalette = useCallback((next: Palette) => {
     write(STYLE_KEY, next);
-    setStyleState(next);
+    setPaletteState(next);
   }, []);
 
   const value = useMemo(
-    () => ({ preference, resolved, style, setPreference, setStyle }),
-    [preference, resolved, style, setPreference, setStyle],
+    () => ({ preference, resolved, style: "glass" as const, palette, setPreference, setPalette }),
+    [preference, resolved, palette, setPreference, setPalette],
   );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

@@ -1,0 +1,100 @@
+/* Farebné témy (Jantár, Oceán, Smaragd, Indigo, Grafit) nad kostrou sklenených panelov (html.g).
+ * Téma = data-pal na <html> (src/theme/ThemeProvider.tsx), režim = t-d / t-l.
+ * Každá téma: navrhnuté pozadie (public/bg/<téma>-<dark|light>.webp), prechod hlavných tlačidiel
+ * (--pal-a1 → --pal-a2), farba odkazov a ikon (--acc), jemné podfarbenie (--pal-t) a žiara tlačidiel (--pal-g).
+ * Farba lišty iPhonu (hodiny, batéria) sedí s horným okrajom pozadia – BAR v src/theme/statusBar.ts. */
+
+/* ---------------------------------------------------------------- farby tém */
+html.g.t-d[data-pal="jantar"] { --pal-i1: #dd6b33; --pal-i2: #b54a19; --pal-ion: #fff; --pal-iacc: #923a12; --pal-a1: #e8763d; --pal-a2: #c2501c; --pal-on: #fff; --acc: #ff9e6a; --pal-t: 232 118 61; --pal-g: 194 80 28; --pal-bg: url(/bg/jantar-dark.webp); }
+html.g.t-l[data-pal="jantar"] { --pal-i1: #e8763d; --pal-i2: #c2501c; --pal-ion: #fff; --pal-iacc: #ff9e6a; --pal-a1: #dd6b33; --pal-a2: #b54a19; --pal-on: #fff; --acc: #923a12; --pal-t: 200 90 40; --pal-g: 181 74 25; --pal-bg: url(/bg/jantar-light.webp); }
+html.g.t-d[data-pal="ocean"] { --pal-i1: #4c80e6; --pal-i2: #2c59c4; --pal-ion: #fff; --pal-iacc: #244db0; --pal-a1: #5b8cf0; --pal-a2: #3463d2; --pal-on: #fff; --acc: #8fb4ff; --pal-t: 91 140 240; --pal-g: 52 99 210; --pal-bg: url(/bg/ocean-dark.webp); }
+html.g.t-l[data-pal="ocean"] { --pal-i1: #5b8cf0; --pal-i2: #3463d2; --pal-ion: #fff; --pal-iacc: #8fb4ff; --pal-a1: #4c80e6; --pal-a2: #2c59c4; --pal-on: #fff; --acc: #244db0; --pal-t: 60 110 220; --pal-g: 44 89 196; --pal-bg: url(/bg/ocean-light.webp); }
+html.g.t-d[data-pal="smaragd"] { --pal-i1: #219e70; --pal-i2: #127a55; --pal-ion: #fff; --pal-iacc: #0c5f41; --pal-a1: #26a877; --pal-a2: #147f59; --pal-on: #fff; --acc: #6eddb2; --pal-t: 38 168 119; --pal-g: 20 127 89; --pal-bg: url(/bg/smaragd-dark.webp); }
+html.g.t-l[data-pal="smaragd"] { --pal-i1: #26a877; --pal-i2: #147f59; --pal-ion: #fff; --pal-iacc: #6eddb2; --pal-a1: #219e70; --pal-a2: #127a55; --pal-on: #fff; --acc: #0c5f41; --pal-t: 30 150 105; --pal-g: 18 122 85; --pal-bg: url(/bg/smaragd-light.webp); }
+html.g.t-d[data-pal="indigo"] { --pal-i1: #7464e6; --pal-i2: #5241c8; --pal-ion: #fff; --pal-iacc: #5040c6; --pal-a1: #8676ef; --pal-a2: #5e4ad6; --pal-on: #fff; --acc: #b3a7ff; --pal-t: 134 118 239; --pal-g: 94 74 214; --pal-bg: url(/bg/indigo-dark.webp); }
+html.g.t-l[data-pal="indigo"] { --pal-i1: #8676ef; --pal-i2: #5e4ad6; --pal-ion: #fff; --pal-iacc: #b3a7ff; --pal-a1: #7464e6; --pal-a2: #5241c8; --pal-on: #fff; --acc: #5040c6; --pal-t: 110 95 225; --pal-g: 82 65 200; --pal-bg: url(/bg/indigo-light.webp); }
+html.g.t-d[data-pal="grafit"] { --pal-i1: #3b3b41; --pal-i2: #17171a; --pal-ion: #fff; --pal-iacc: #17171a; --pal-a1: #ffffff; --pal-a2: #d9dae0; --pal-on: #131316; --acc: #f4f4f6; --pal-t: 255 255 255; --pal-g: 0 0 0; --pal-bg: url(/bg/grafit-dark.webp); }
+html.g.t-l[data-pal="grafit"] { --pal-i1: #ffffff; --pal-i2: #d9dae0; --pal-ion: #131316; --pal-iacc: #f4f4f6; --pal-a1: #3b3b41; --pal-a2: #17171a; --pal-on: #fff; --acc: #17171a; --pal-t: 20 20 24; --pal-g: 20 20 24; --pal-bg: url(/bg/grafit-light.webp); }
+
+/* Spoločné premenné kostry odvodené z farby témy. */
+html.g.t-d[data-pal] {
+  --acc2: var(--pal-a1); --accs: rgb(var(--pal-t) / .16); --onacc: #111114;
+  --pri: linear-gradient(180deg, var(--pal-a1) 0%, var(--pal-a2) 100%); --onpri: var(--pal-on);
+  --prish: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -1px 0 rgb(0 0 0 / .14), 0 1px 2px rgb(0 0 0 / .2), 0 10px 22px -10px rgb(var(--pal-g) / .85);
+  --f-pri: var(--pri); --f-pri-sh: var(--prish);
+  --selbg: rgb(var(--pal-t) / .1); --toastacc: var(--pal-a1);
+  --glass2: rgb(26 28 34 / .56); --card: var(--glass2);
+  --sh: inset 0 1px 0 rgb(255 255 255 / .09), inset 0 0 0 1px rgb(255 255 255 / .06), 0 1px 1px rgb(0 0 0 / .35), 0 22px 44px -22px rgb(0 0 0 / .75);
+  --pal-qty: rgb(255 255 255 / .07); --pal-qty-b: rgb(255 255 255 / .06); --pal-line: rgb(255 255 255 / .07);
+  --pal-th: inset 0 0 0 1px rgb(255 255 255 / .05), 0 2px 6px -2px rgb(0 0 0 / .35);
+  --pal-veil: rgb(0 0 0 / .1); --pal-tint: .16; --pal-on-tab: .14;
+}
+html.g.t-l[data-pal] {
+  --acc2: var(--pal-a1); --accs: rgb(var(--pal-t) / .11); --onacc: #fff;
+  --pri: linear-gradient(180deg, var(--pal-a1) 0%, var(--pal-a2) 100%); --onpri: var(--pal-on);
+  --prish: inset 0 1px 0 rgb(255 255 255 / .26), inset 0 -1px 0 rgb(0 0 0 / .14), 0 1px 2px rgb(0 0 0 / .2), 0 10px 22px -10px rgb(var(--pal-g) / .6);
+  --f-pri: var(--pri); --f-pri-sh: var(--prish);
+  --selbg: rgb(var(--pal-t) / .1); --toastacc: var(--pal-a1);
+  --glass2: rgb(255 255 255 / .7); --card: var(--glass2);
+  --sh: inset 0 1px 0 rgb(255 255 255 / .95), inset 0 0 0 1px rgb(255 255 255 / .55), 0 1px 2px rgb(16 24 40 / .06), 0 18px 38px -20px rgb(var(--pal-g) / .32);
+  --pal-qty: rgb(17 17 19 / .05); --pal-qty-b: rgb(17 17 19 / .05); --pal-line: rgb(17 17 19 / .07);
+  --pal-th: inset 0 0 0 1px rgb(255 255 255 / .8), 0 2px 6px -2px rgb(0 0 0 / .08);
+  --pal-veil: rgb(255 255 255 / .12); --pal-tint: .11; --pal-on-tab: .1;
+  /* Pozadie témy je sýtejšie ako pôvodná biela – tlmené texty a zelená/červená o odtieň tmavšie (kontrast 4,5 : 1). */
+  --ter: rgb(17 17 19 / .66); --ok: #0b5e35; --danger: #a3242a;
+}
+
+/* Návodné okno má opačné farby ako obrazovka (v tmavom režime svetlé) – tlačidlo v ňom berie farby opačného režimu. */
+html.g[data-pal] .bhm { --gs-acc: var(--pal-iacc); --gs-btn: linear-gradient(180deg, var(--pal-i1), var(--pal-i2)); --gs-onbtn: var(--pal-ion); }
+
+/* ---------------------------------------------------------------- pozadie */
+/* Navrhnuté pozadie namiesto rozmazanej fotky; hore do neho plynulo prechádza lišta iPhonu (--sbar-t). */
+html.g[data-pal] .bhm-bg .bgb { background-image: var(--pal-bg); filter: none; inset: 0; transform: none; }
+html.g[data-pal] .bhm-bg .veil { background: var(--pal-veil); }
+
+/* ---------------------------------------------------------------- panely a tlačidlá */
+html.g[data-pal] .bhm .card, html.g[data-pal] .bhm .lst, html.g[data-pal] .bhm .tabs, html.g[data-pal] .bhm .bb,
+html.g[data-pal] .bhm .field, html.g[data-pal] .bhm .search {
+  -webkit-backdrop-filter: blur(40px) saturate(1.5); backdrop-filter: blur(40px) saturate(1.5); }
+html.g[data-pal] .bhm .card, html.g[data-pal] .bhm .lst, html.g[data-pal] .bhm .tabs, html.g[data-pal] .bhm .ib,
+html.g[data-pal] .bhm .bb, html.g[data-pal] .bhm .dock .field { box-shadow: var(--sh); }
+html.g[data-pal] .bhm .btn.pri, html.g[data-pal] .bhm .pb.pri { background: var(--pri); color: var(--onpri); text-shadow: none; box-shadow: var(--prish); }
+html.g[data-pal] .bhm .tmb, html.g[data-pal] .bhm .tmic.on .tmb { background: var(--pri); color: var(--onpri);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 -2px 4px rgb(0 0 0 / .14), 0 0 0 5px rgb(var(--pal-t) / .16), 0 12px 26px -8px rgb(var(--pal-g) / .8); }
+html.g[data-pal] .bhm .tabs > button.on { color: var(--acc); background: rgb(var(--pal-t) / var(--pal-on-tab)); }
+
+/* Text na farebnom podklade: pôvodne natvrdo biely – pri svetlých farbách (Grafit v tmavom režime) by zmizol.
+ * Na prechode tlačidla (--pri) farba textu tlačidla, na farbe odkazov (--acc, v tmavom režime svetlá) tmavý text. */
+html.g[data-pal] .bhm :is(.tx-ok, .tx-wide.p, .tx-paused .go, .tx-fs .go) { background: var(--pri); }
+html.g[data-pal] .bhm .ph.noph { background: linear-gradient(160deg, var(--pal-a1), var(--pal-a2)); }
+html.g[data-pal] .bhm .tentry::before { background: radial-gradient(circle at 15% 50%, rgb(var(--pal-g) / .42), transparent 60%); }
+html.g[data-pal] .bhm :is(.pb.a, .btn.round.a, .qtyg > button.on, .tx-ok, .tx-paused .go, .tx-fs .go, .tx-wide.p, .an-miss .ib.an-cam) { color: var(--onpri); }
+html.g[data-pal] .bhm :is(.search .m, .timer.on .ico, .vx-qq button.on, .vx-kbd button, .tx-chap .n, .tx-opt.rec .oi, .tx-ghost.hot) { color: var(--onacc); }
+
+/* Riadky: tichý rámček množstva, jemné deliace čiary, ikona s nenápadným tieňom. */
+html.g[data-pal] .bhm .qty { background: var(--pal-qty); box-shadow: inset 0 0 0 1px var(--pal-qty-b); }
+html.g[data-pal] .bhm .lst > .row + .row::before, html.g[data-pal] .bhm .lst > .swr + .swr::before { background: var(--pal-line); }
+html.g[data-pal] .bhm .th { box-shadow: var(--pal-th); }
+
+/* Nadpis skupiny receptu bez priesvitnosti (inak by stlmil aj cenovku vedľa neho). */
+html.g[data-pal] .bhm .group { opacity: 1; color: color-mix(in srgb, var(--fg) 80%, transparent); }
+
+/* Farba témy aj tam, kde bola natvrdo oranžová: cenovka receptu, tlačidlo fotoaparátu na Domove. */
+html.g[data-pal] .bhm .group .tag { color: var(--acc); background: rgb(var(--pal-t) / var(--pal-tint)); }
+html.g[data-pal] .bhm .hplay { background: rgb(var(--pal-t) / var(--pal-tint)); background-image: none; color: var(--acc); box-shadow: inset 0 0 0 1px rgb(var(--pal-t) / .18); }
+
+/* ---------------------------------------------------------------- výber témy (Nastavenia → Vzhľad) */
+.bhm .tpick.pal { grid-template-columns: 1fr; gap: 8px; }
+.bhm .tpick.pal .tp { flex-direction: row; align-items: center; gap: 14px; padding: 8px; border-radius: 20px; }
+.bhm .tpick.pal .tp.on { background: rgb(var(--pal-t, 128 128 128) / .1); }
+.bhm .tpick.pal .tprev { width: 64px; height: 64px; flex: none; border-radius: 16px; background-size: cover; background-position: center 30%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 4px 12px -6px rgb(0 0 0 / .4); }
+.bhm .tpick.pal .tp.on .tprev { box-shadow: 0 0 0 2.5px var(--acc), 0 4px 12px -6px rgb(0 0 0 / .4); }
+/* Malý sklenený panel s tlačidlom vo farbe témy. */
+.bhm .tpick.pal .pp-c { position: absolute; left: 9px; right: 9px; bottom: 9px; height: 26px; border-radius: 9px; display: flex; align-items: center; padding: 0 5px;
+  background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.t-l .bhm .tpick.pal .pp-c { background: rgb(255 255 255 / .7); box-shadow: inset 0 1px 0 #fff, 0 2px 6px -3px rgb(0 0 0 / .2); }
+.bhm .tpick.pal .pp-b { display: block; width: 100%; height: 12px; border-radius: 6px; }
+.bhm .tpick.pal .tpt { flex: 1; min-width: 0; }
+.bhm .tpick.pal .tpt b { display: flex; align-items: center; gap: 6px; font-size: 16px; }
+.bhm .tpick.pal .tpt b .ico { width: 18px; height: 18px; color: var(--acc); }
+.bhm .tpick.pal .tpt small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--sec); }

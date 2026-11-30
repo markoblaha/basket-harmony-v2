@@ -1,85 +1,61 @@
 /**
- * Voľba vzhľadu ako v mockupe: téma (Teplá kuchyňa / Fotky a sklo) s náhľadmi a režim
- * (svetlý / tmavý / podľa systému), a jazyk.
+ * Voľba vzhľadu: farebná téma (Jantár, Oceán, Smaragd, Indigo, Grafit) s náhľadom pozadia a tlačidla,
+ * režim (svetlý / tmavý / podľa systému) a jazyk.
  */
+import type { CSSProperties } from "react";
 import { Seg as KitSeg } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { LOCALES, t, useLocale, type Key, type Locale } from "@/i18n";
-import { E, I, Seg } from "@/mockup/ui";
-import { useTheme, type ThemePreference, type ThemeStyle } from "@/theme/ThemeProvider";
+import { I, Seg } from "@/mockup/ui";
+import { PALETTES, useTheme, type Palette, type ThemePreference } from "@/theme/ThemeProvider";
 
-const STYLES: { id: ThemeStyle; label: Key; sub: Key }[] = [
-  { id: "warm", label: "more.appearance.warm", sub: "more.appearance.warmSub" },
-  { id: "glass", label: "more.appearance.glass", sub: "more.appearance.glassSub" },
-  { id: "bistro", label: "more.appearance.bistro", sub: "more.appearance.bistroSub" },
-];
+/** Farby náhľadu: tlačidlo témy v aktuálnom režime (rovnaké ako v src/styles/palettes.css). */
+const SWATCH: Record<Palette, { light: [string, string]; dark: [string, string] }> = {
+  jantar: { light: ["#dd6b33", "#b54a19"], dark: ["#e8763d", "#c2501c"] },
+  ocean: { light: ["#4c80e6", "#2c59c4"], dark: ["#5b8cf0", "#3463d2"] },
+  smaragd: { light: ["#219e70", "#127a55"], dark: ["#26a877", "#147f59"] },
+  indigo: { light: ["#7464e6", "#5241c8"], dark: ["#8676ef", "#5e4ad6"] },
+  grafit: { light: ["#3b3b41", "#17171a"], dark: ["#ffffff", "#d9dae0"] },
+};
 
-/** Výber témy a režimu presne ako v mockupe (prototyp/src/more.jsx ThemePicker + Vzhľad). */
-export function ThemePicker({ name }: { name: string }) {
-  const { preference, resolved, style, setPreference, setStyle } = useTheme();
+/** Výber farebnej témy a režimu. */
+export function ThemePicker() {
+  const { preference, resolved, palette, setPreference, setPalette } = useTheme();
   const toast = useToast();
+  const mode = resolved === "dark" ? "dark" : "light";
   return (
     <div className="bhm bhm-inline">
       <div className="body" style={{ padding: 0, gap: 12 }}>
-        <div className="tpick">
-          {STYLES.map(({ id, label, sub }) => (
-            <button
-              type="button"
-              key={id}
-              className={`tp${style === id ? " on" : ""}${id === "bistro" ? " tp-wide" : ""}`}
-              aria-pressed={style === id}
-              onClick={() => {
-                setStyle(id);
-                toast.show(t("more.appearance.picked", { name: t(label) }));
-              }}
-            >
-              <span className={`tprev tp-${id === "warm" ? "w" : id === "glass" ? "g" : "b"}`}>
-                {id === "bistro" ? (
-                  <>
-                    <span className="pb-p pic-p_steak" />
-                    <span className="pb-t">
-                      {t("more.appearance.previewHello")} <em>{name}</em>
-                    </span>
-                    <span className="pb-s">
-                      <i />
-                      <i />
-                    </span>
-                  </>
-                ) : id === "warm" ? (
-                  <>
-                    <span className="pw-a">
-                      {t("more.appearance.previewHello")}
-                      <br />
-                      <em>{name}</em>
-                    </span>
-                    <span className="pw-c">
-                      <i />
-                      <b />
-                    </span>
-                    <span className="pw-e">
-                      <E k="pot" s={26} />
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="pg-p pic-gulas_p" />
-                    <span className="pg-c">
-                      <i />
-                      <b />
-                    </span>
-                    <span className="pg-o" />
-                  </>
-                )}
-              </span>
-              <span className="tpt">
-                <b>
-                  {t(label)}
-                  {style === id && <I n="check-circle" />}
-                </b>
-                <small>{t(sub)}</small>
-              </span>
-            </button>
-          ))}
+        <div className="tpick pal">
+          {PALETTES.map((id) => {
+            const label = `more.appearance.${id}` as Key;
+            const [c1, c2] = SWATCH[id][mode];
+            return (
+              <button
+                type="button"
+                key={id}
+                className={`tp${palette === id ? " on" : ""}`}
+                aria-pressed={palette === id}
+                onClick={() => {
+                  setPalette(id);
+                  toast.show(t("more.appearance.picked", { name: t(label) }));
+                }}
+              >
+                <span className="tprev" style={{ backgroundImage: `url(/bg/${id}-${mode}.webp)` } as CSSProperties}>
+                  <span className="pp-c">
+                    <span className="pp-b" style={{ background: `linear-gradient(180deg, ${c1}, ${c2})` }} />
+                  </span>
+                </span>
+                <span className="tpt">
+                  <b>
+                    {t(label)}
+                    {palette === id && <I n="check-circle" />}
+                  </b>
+                  <small>{t(`more.appearance.${id}Sub` as Key)}</small>
+                </span>
+              </button>
+            );
+          })}
         </div>
         <div className="h2 sm">{t("more.appearance.title")}</div>
         <Seg

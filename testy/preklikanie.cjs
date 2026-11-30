@@ -29,12 +29,16 @@ const env = Object.fromEntries(
 
 // Vzhľady: Teplá kuchyňa, Fotky a sklo a Bistro (Ľan / Noc), každá svetlá a tmavá.
 const LOOKS = [
-  { name: "tepla-svetla", style: "warm", theme: "light", scheme: "light" },
-  { name: "tepla-tmava", style: "warm", theme: "dark", scheme: "dark" },
-  { name: "sklo-svetla", style: "glass", theme: "light", scheme: "light" },
-  { name: "sklo-tmava", style: "glass", theme: "dark", scheme: "dark" },
-  { name: "bistro-svetla", style: "bistro", theme: "light", scheme: "light" },
-  { name: "bistro-tmava", style: "bistro", theme: "dark", scheme: "dark" },
+  { name: "jantar-svetla", style: "jantar", theme: "light", scheme: "light" },
+  { name: "jantar-tmava", style: "jantar", theme: "dark", scheme: "dark" },
+  { name: "ocean-svetla", style: "ocean", theme: "light", scheme: "light" },
+  { name: "ocean-tmava", style: "ocean", theme: "dark", scheme: "dark" },
+  { name: "smaragd-svetla", style: "smaragd", theme: "light", scheme: "light" },
+  { name: "smaragd-tmava", style: "smaragd", theme: "dark", scheme: "dark" },
+  { name: "indigo-svetla", style: "indigo", theme: "light", scheme: "light" },
+  { name: "indigo-tmava", style: "indigo", theme: "dark", scheme: "dark" },
+  { name: "grafit-svetla", style: "grafit", theme: "light", scheme: "light" },
+  { name: "grafit-tmava", style: "grafit", theme: "dark", scheme: "dark" },
 ];
 
 /** Id-čka pre obrazovky s detailom – načítané cez API ako testovací účet (len čítanie). */

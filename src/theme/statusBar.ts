@@ -4,27 +4,31 @@
  * Od iOS 26 appka z plochy kreslí aj pod lištu a iPhone jej farbu neberie z <meta name="theme-color">,
  * ale z pevného prvku navrchu stránky (pás #sbar z index.html), inak z pozadia body. Všetky tri miesta
  * (pás, pozadie body/html a theme-color pre Android a staršie iPhony) preto dostanú rovnakú farbu (--sbar):
- *  - bežné obrazovky: farba vrchu témy (Teplá: šalviový nádych, Sklo: pozadie, do ktorého prechádza fotka),
- *  - tmavé celoobrazovkové fotky (Ochutnávač, varenie v Skle): čierna, fotka do pásu plynulo prechádza.
+ *  - bežné obrazovky: farba horného okraja pozadia témy (public/bg), pozadie do nej plynulo prechádza,
+ *  - tmavé celoobrazovkové fotky (Ochutnávač, varenie): čierna, fotka do pásu plynulo prechádza.
  * iPhone farbu znova odčíta, keď sa pás objaví – pri každej zmene ho preto vymeníme za nový prvok.
  * Rovnaké farby nastavuje skript v index.html ešte pred prvým vykreslením.
  */
 import { useEffect } from "react";
 
-/** Farba vrchu bežných obrazoviek: Teplá = šalviový nádych (--tint), Sklo = --bg (fotka v pozadí do nej prechádza). */
+/** Farba vrchu bežných obrazoviek = priemerná farba horného okraja pozadia témy (public/bg/<téma>-<režim>.webp). */
 export const BAR = {
-  warm: { light: "#e5ece1", dark: "#152019" },
-  glass: { light: "#f3f2f0", dark: "#050506" },
+  jantar: { light: "#f0dccd", dark: "#31150a" },
+  ocean: { light: "#cedcf3", dark: "#092252" },
+  smaragd: { light: "#d7e6db", dark: "#073422" },
+  indigo: { light: "#dddaf0", dark: "#191752" },
+  grafit: { light: "#ebebe9", dark: "#16171c" },
 } as const;
 /** Pás nad tmavou fotkou cez celú obrazovku. */
 export const PHOTO_BAR = "#000000";
 
 let photo = 0;
 
-/** Nastaví farbu pásu podľa témy na <html> (data-style, data-theme) a toho, či je otvorená tmavá fotka. */
+/** Nastaví farbu pásu podľa témy na <html> (data-pal, data-theme) a toho, či je otvorená tmavá fotka. */
 export function syncStatusBar() {
   const root = document.documentElement;
-  const theme = BAR[root.dataset.style === "glass" ? "glass" : "warm"][root.dataset.theme === "dark" ? "dark" : "light"];
+  const pal = (root.dataset.pal ?? "") in BAR ? (root.dataset.pal as keyof typeof BAR) : "jantar";
+  const theme = BAR[pal][root.dataset.theme === "dark" ? "dark" : "light"];
   const color = photo > 0 ? PHOTO_BAR : theme;
   root.style.setProperty("--sbar-t", theme);
   root.style.setProperty("--sbar", color);

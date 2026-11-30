@@ -11,7 +11,7 @@
 // Spustenie (axe-core nie je v package.json – stačí ho stiahnuť bez uloženia):
 //   npm i --no-save axe-core
 //   E2E_EMAIL=… E2E_PASSWORD=… node testy/audit-ui.cjs [adresa] [priečinok]
-// Voliteľne: VIEWPORTS=390x844,320x568  LOOK=tepla-svetla|sklo-tmava  AXE_AT=390x844  ONLY=domov,nakupy
+// Voliteľne: VIEWPORTS=390x844,320x568  LOOK=jantar-svetla|ocean-tmava  AXE_AT=390x844  ONLY=domov,nakupy
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -30,7 +30,7 @@ if (!EMAIL || !PASSWORD) {
 const VIEWPORTS = (process.env.VIEWPORTS || "320x568,360x780,375x667,375x812,390x844,414x896,430x932,768x1024,1024x768,1440x900,1920x1080")
   .split(",").map((v) => { const [w, h] = v.split("x").map(Number); return { w, h, key: `${w}x${h}` }; });
 const AXE_AT = (process.env.AXE_AT || "390x844").split(",");
-const look = LOOKS.find((l) => l.name === (process.env.LOOK || "tepla-svetla")) || LOOKS[0];
+const look = LOOKS.find((l) => l.name === (process.env.LOOK || "jantar-svetla")) || LOOKS[0];
 
 let AXE = null;
 try { AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js", { paths: [process.cwd(), __dirname] }), "utf8"); }

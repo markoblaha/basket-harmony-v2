@@ -212,7 +212,7 @@ export function MorePage() {
           </div>
 
           <div className="h2 sm">{t("more.appearance.theme")}</div>
-          <ThemePicker name={shownName} />
+          <ThemePicker />
 
           <div className="h2 sm">{t("more.section.household")}</div>
           <div className={`lst${gl}`}>

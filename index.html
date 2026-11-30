@@ -16,7 +16,7 @@
     <!--
       Vzhľad (téma × režim) a jazyk sa nastavia ešte pred prvým vykreslením, aby pri tmavom
       režime nebliklo svetlé pozadie. Rovnakú logiku má aj src/theme/ThemeProvider.tsx
-      ("bh.style": warm | glass, "bh.theme": light | dark | system) a src/i18n/core.ts ("bh.locale").
+      ("bh.style": jantar | ocean | smaragd | indigo | grafit, "bh.theme": light | dark | system) a src/i18n/core.ts ("bh.locale").
     -->
     <script>
       (function () {
@@ -30,16 +30,18 @@
           locale = localStorage.getItem("bh.locale");
         } catch (e) {}
         var dark = theme === "dark" || (theme !== "light" && theme !== "color" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        var glass = style === "glass";
+        // Staré témy (warm, glass, bistro) sa zmenia na Jantár.
+        var bars = { jantar: ["#f0dccd", "#31150a"], ocean: ["#cedcf3", "#092252"], smaragd: ["#d7e6db", "#073422"], indigo: ["#dddaf0", "#191752"], grafit: ["#ebebe9", "#16171c"] };
+        var pal = bars[style] ? style : "jantar";
         root.dataset.theme = dark ? "dark" : "light";
-        root.dataset.style = glass ? "glass" : "warm";
-        root.classList.add(glass ? "g" : "w");
-        if (dark) root.classList.add("t-d");
+        root.dataset.style = "glass";
+        root.dataset.pal = pal;
+        root.classList.add("g", dark ? "t-d" : "t-l");
         root.style.colorScheme = dark ? "dark" : "light";
         root.lang = locale === "en" ? "en" : "sk";
         // Systémová lišta iPhonu (hodiny, batéria) vo farbe vrchu obrazovky – rovnaké farby ako BAR
         // v src/theme/statusBar.ts (pás #sbar nižšie, pozadie stránky a theme-color pre Android).
-        var sbar = glass ? (dark ? "#050506" : "#f3f2f0") : dark ? "#152019" : "#e5ece1";
+        var sbar = bars[pal][dark ? 1 : 0];
         root.style.setProperty("--sbar", sbar);
         root.style.setProperty("--sbar-t", sbar);
         var bar = document.querySelector('meta[name="theme-color"]');

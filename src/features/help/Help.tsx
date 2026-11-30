@@ -98,7 +98,7 @@ export function HelpMenu() {
 /** Ukážka cez celú plochu (mockup v rámčeku). Zavrie sa, keď mockup ohlási koniec. */
 export function Demo() {
   const { demo } = useHelpUi();
-  const { style, resolved } = useTheme();
+  const { resolved } = useTheme();
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (!demo) return;
@@ -118,7 +118,7 @@ export function Demo() {
     };
   }, [demo]);
   if (!demo) return null;
-  const src = `/prototyp/?ukazka=${demo.run}&tema=${style === "glass" ? "g" : "w"}&vzhlad=${resolved}${demo.fromHelp ? "&z=pomoc" : ""}`;
+  const src = `/prototyp/?ukazka=${demo.run}&tema=g&vzhlad=${resolved}${demo.fromHelp ? "&z=pomoc" : ""}`;
   return (
     <div className="bhm bhm-demo">
       {!ready && (

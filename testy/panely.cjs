@@ -28,7 +28,7 @@ const PANELS = (id) => [
   const b = await chromium.launch();
   const W = Number(process.env.W) || 390, H = Number(process.env.H) || 844;
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: "sk-SK", serviceWorkers: "block", colorScheme: process.env.DARK ? "dark" : "light" });
-  await ctx.addInitScript((dark) => { try { localStorage.setItem("bh.help", JSON.stringify({ started: true, off: true, firstHidden: true })); if (dark) { localStorage.setItem("bh.theme", "dark"); localStorage.setItem("bh.style", "glass"); } } catch { /* */ } }, !!process.env.DARK);
+  await ctx.addInitScript((dark) => { try { localStorage.setItem("bh.help", JSON.stringify({ started: true, off: true, firstHidden: true })); if (dark) { localStorage.setItem("bh.theme", "dark"); localStorage.setItem("bh.style", "jantar"); } } catch { /* */ } }, !!process.env.DARK);
   const p = await ctx.newPage();
   const errs = [];
   p.on("pageerror", (e) => errs.push(`js: ${e.message}`));
