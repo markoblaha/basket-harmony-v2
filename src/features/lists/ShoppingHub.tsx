@@ -19,7 +19,6 @@ import { useHubSessions, useListStats, useLists, useStartShopping, type ListStat
 import { isoDay, listDay } from "./dates";
 import { ListMenuSheet } from "./ListMenuSheet";
 import { recipeTrip } from "./recipeTrip";
-import { LiveMeter } from "@/components/LiveMeter";
 import { LiveShopCard } from "./LiveShopCard";
 import { NewListSheet } from "./NewListSheet";
 import { useSetting } from "@/lib/settings";
@@ -133,7 +132,7 @@ export function ShoppingHub() {
       >
         {lives.length > 0 && (
           <>
-            <div className="hub-g lvx-h">{t("live.section")}</div>
+            <div className="hub-g">{t("live.section")}</div>
             {lives.map((s) => (
               <LiveShopCard key={s.id} session={s} list={open.find((l) => l.id === s.list_id)!} g={g} mine={s.shopper_id === me} shopper={shortName(nameOf(s.shopper_id))} />
             ))}
@@ -292,7 +291,6 @@ function ListCard({
           </button>
         )}
       </div>
-      {session && <LiveMeter done={stats?.bought ?? 0} n={(stats?.bought ?? 0) + open} />}
       {trip.recipes.length > 0 && (
         <div className={`lrec${trip.recipes.length > 1 ? " col" : ""}`}>
           {trip.recipes.map((name) => {

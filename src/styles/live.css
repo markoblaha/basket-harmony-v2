@@ -2,7 +2,7 @@
  * Aktívny nákup – karta, ktorá „žije“ (pokyn majiteľa 30. 11.).
  *  - .lv-card: obiehajúci svetelný okraj vo farbe témy (Nákupy, Domov).
  *  - .hrow.hlive / .lv-pulse: navyše jemné dýchanie žiary (len Domov).
- *  - .lv-lead: vlnky okolo ikony obchodu, .lv-badge: NAŽIVO s blikajúcou bodkou, .lv-bar: pruh postupu s leskom.
+ *  - .lv-lead: vlnky okolo ikony obchodu, .lv-bar: pruh postupu s leskom.
  * Pri „obmedziť pohyb“ v telefóne sa animácie vypnú, ostane statický okraj a pruh.
  */
 @property --lv-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -38,18 +38,7 @@
 .bhm .lv-lead::after { animation-delay: 1.2s; }
 @keyframes lv-ripple { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.55); opacity: 0; } }
 
-/* Odznak NAŽIVO + pruh postupu */
-.bhm .lv-meta { display: flex; align-items: center; gap: 10px; margin-top: 9px; position: relative; z-index: 1; width: 100%; align-self: stretch; }
-.bhm .lv-badge {
-  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 11px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1;
-  background: color-mix(in srgb, var(--acc) 16%, transparent); color: color-mix(in srgb, var(--acc) 62%, var(--fg));
-}
-.bhm .lv-badge i { width: 7px; height: 7px; border-radius: 4px; background: var(--acc); box-shadow: 0 0 0 0 var(--acc); animation: lv-dot 1.6s ease-out infinite; }
-@keyframes lv-dot {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--acc) 70%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 7px transparent; }
-}
+/* Pruh postupu s leskom */
 .bhm .lv-bar { flex: 1; min-width: 40px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .bhm .lv-bar i {
   display: block; height: 100%; min-width: 10px; border-radius: 3px; position: relative; overflow: hidden;
@@ -61,46 +50,11 @@
 }
 @keyframes lv-shine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
 
-/* Karta zoznamu v Nákupoch: pruh pod názvom a cenou. */
-.bhm .lcard .lv-meta { margin-top: 12px; }
-.bhm .livemini .lv-meta { margin-top: 8px; }
-
 @media (prefers-reduced-motion: reduce) {
   .bhm .lv-card::before, .bhm .hrow.hlive::before { animation: none; --lv-a: 90deg; }
-  .bhm .hrow.hlive, .bhm .lv-pulse, .bhm .lv-lead::before, .bhm .lv-lead::after, .bhm .lv-badge i, .bhm .lv-bar i::after { animation: none; }
+  .bhm .hrow.hlive, .bhm .lv-pulse, .bhm .lv-lead::before, .bhm .lv-lead::after, .bhm .lv-bar i::after { animation: none; }
 }
 
-/* ---------- Karta aktívneho nákupu (LiveShopCard) ---------- */
-.bhm .lvx { display: flex; flex-direction: column; gap: 0; padding: 16px 16px 14px; border-radius: 28px; overflow: hidden;
-  background-image: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--acc) 14%, transparent), transparent 60%); }
-.bhm .lvx > :not(.hit) { position: relative; z-index: 1; }
-.bhm .lvx .hit { z-index: 0; }
-.bhm .lvx-top { display: flex; align-items: center; gap: 12px; pointer-events: none; }
-.bhm .lvx-top .lv-lead::before, .bhm .lvx-top .lv-lead::after { border-radius: 16px; }
-.bhm .lvx-av { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 18px; }
-.bhm .lvx-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.bhm .lvx-who b { font-size: 16px; line-height: 20px; font-weight: 700; color: var(--fg); }
-.bhm .lvx-who span { font-size: 13.5px; line-height: 18px; color: var(--sec); font-variant-numeric: tabular-nums; }
-.bhm .lvx .lv-badge { align-self: flex-start; margin-top: 2px; }
-.bhm .lvx-name { margin: 14px 0 0; font-size: 21px; line-height: 26px; font-weight: 700; letter-spacing: -.3px; color: var(--fg); overflow-wrap: break-word; pointer-events: none; }
-.w .bhm .lvx-name { font-family: var(--serif); font-weight: 520; letter-spacing: -.4px; font-size: 23px; line-height: 27px; }
-.bhm .lvx-prog { margin-top: 12px; pointer-events: none; }
-.bhm .lvx-nums { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-.bhm .lvx-big { display: inline-flex; align-items: baseline; gap: 6px; color: var(--sec); font-size: 14px; }
-.bhm .lvx-big b { font-size: 30px; line-height: 30px; font-weight: 750; letter-spacing: -.8px; color: var(--fg); font-variant-numeric: tabular-nums; }
-.w .bhm .lvx-big b { font-family: var(--serif); font-weight: 480; }
-.bhm .lvx-eur { font-size: 14px; font-weight: 650; color: var(--fg); font-variant-numeric: tabular-nums; text-align: right; }
-.bhm .lvx-bar { display: block; height: 10px; border-radius: 5px; }
-.bhm .lvx-bar i { border-radius: 5px; min-width: 14px; }
-.bhm .lvx-next { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 9px 10px; border-radius: 18px; pointer-events: none;
-  background: color-mix(in srgb, var(--fg) 6%, transparent); }
-.bhm .lvx-k { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sec); }
-.bhm .lvx-ems { display: inline-flex; flex: none; }
-.bhm .lvx-em { width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; background: var(--card); box-shadow: 0 0 0 2px var(--card); }
-.bhm .lvx-em + .lvx-em { margin-left: -8px; }
-.bhm .lvx-more { font-size: 12px; font-weight: 700; color: var(--sec); background: var(--card2); font-variant-numeric: tabular-nums; }
-.bhm .lvx-names { flex: 1; min-width: 0; font-size: 13.5px; line-height: 18px; color: var(--sec); overflow-wrap: break-word; }
-.bhm .lvx-go { margin-top: 14px; width: 100%; height: 50px; }
-.bhm .lvx-h { margin-top: 2px; }
+/* ---------- Malý pruh postupu v karte aktívneho nákupu ---------- */
+.bhm .hrow .lv-mini { display: block; flex: none; width: 100%; margin-top: 8px; height: 6px; position: relative; z-index: 1; }
 .dz .dz-lives { display: flex; flex-direction: column; gap: 12px; }
-@media (max-width: 350px) { .bhm .lvx-names { display: none; } }
