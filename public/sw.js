@@ -23,7 +23,7 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-/** Sieť s časovým limitom – pri slabom signáli (obchod) sa po 1,2 s použije uložená kópia (rýchly štart appky). */
+/** Sieť s časovým limitom – pri slabom signáli (obchod) sa po 0,5 s použije uložená kópia (rýchly štart appky; obal stránky má pár kB, pri dobrom signáli príde skôr). */
 function networkFirst(req, key) {
   return new Promise((resolve) => {
     let done = false;
@@ -35,7 +35,7 @@ function networkFirst(req, key) {
         }
         return hit;
       });
-    const timer = setTimeout(fallback, 1200);
+    const timer = setTimeout(fallback, 500);
     fetch(req)
       .then((res) => {
         clearTimeout(timer);

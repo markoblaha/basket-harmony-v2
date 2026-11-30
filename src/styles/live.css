@@ -22,12 +22,15 @@
 }
 @keyframes lv-spin { to { --lv-a: 360deg; } }
 
-/* Domov: karta dýcha – žiara sa nadýchne a odíde (2,6 s), aby bolo jasné, že nákup práve beží. */
-.bhm .hrow.hlive, .bhm .lv-pulse { animation: lv-breathe 2.6s ease-in-out infinite; }
-@keyframes lv-breathe {
-  0%, 100% { box-shadow: var(--sh), 0 0 0 0 color-mix(in srgb, var(--acc) 0%, transparent); }
-  50% { box-shadow: var(--sh), 0 0 0 5px color-mix(in srgb, var(--acc) 16%, transparent), 0 10px 34px -6px color-mix(in srgb, var(--acc) 48%, transparent); }
+/* Domov: karta dýcha – žiara sa nadýchne a odíde (2,6 s), aby bolo jasné, že nákup práve beží.
+ * Výkon: animuje sa len priehľadnosť vrstvy so žiarou (grafický čip), nie tieň (ten by sa prekresľoval v každom snímku). */
+.bhm .hrow.hlive::after, .bhm .lv-pulse::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 16%, transparent), 0 10px 34px -6px color-mix(in srgb, var(--acc) 48%, transparent);
+  animation: lv-breathe 2.6s ease-in-out infinite; will-change: opacity;
 }
+.bhm .lv-pulse { position: relative; isolation: isolate; }
+@keyframes lv-breathe { 50% { opacity: 1; } }
 
 /* Vlnky okolo ikony obchodu (dve, posunuté o polovicu). */
 .bhm .lv-lead { position: relative; display: inline-grid; flex: none; }
@@ -52,7 +55,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bhm .lv-card::before, .bhm .hrow.hlive::before { animation: none; --lv-a: 90deg; }
-  .bhm .hrow.hlive, .bhm .lv-pulse, .bhm .lv-lead::before, .bhm .lv-lead::after, .bhm .lv-bar i::after { animation: none; }
+  .bhm .hrow.hlive::after, .bhm .lv-pulse::after, .bhm .lv-lead::before, .bhm .lv-lead::after, .bhm .lv-bar i::after { animation: none; }
 }
 
 /* ---------- Malý pruh postupu v karte aktívneho nákupu ---------- */

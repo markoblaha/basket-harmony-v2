@@ -76,7 +76,9 @@ function kindOf(u: Update, from: string): Kind {
   const back = u.action === "POP";
   if (isModal(to) && !back) return "up";
   if (isModal(from) && back) return "down";
-  if (section(to) !== section(from)) return "tab";
+  // Medzi záložkami lišty okamžite, ako v appkách iPhonu: bez snímania obrazovky a čakania na novú (pôsobilo to
+  // ako zásek po ťuknutí). Nová obrazovka sa len jemne vynorí (.screen-in).
+  if (section(to) !== section(from)) return "none";
   return back ? "pop" : "push";
 }
 

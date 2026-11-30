@@ -89,7 +89,12 @@ export function PriceLine({ e, kinds, listStore, note, by, bare, qty }: { e: Est
           {e.price.store && !e.price.same && storeKeyOf(e.price.store) !== listStore ? <StoreMark store={e.price.store} /> : null}
         </>
       )}
-      {note ? <span className="note">· {note}</span> : null}
+      {note ? (
+        <span className="note">
+          <i className="nd">· </i>
+          {note}
+        </span>
+      ) : null}
       {by ? (
         <span className="avs sm">
           <i style={{ background: memberColor(by.id) }}>{by.name.trim().charAt(0).toUpperCase() || "?"}</i>

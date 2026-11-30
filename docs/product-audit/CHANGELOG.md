@@ -4,6 +4,8 @@
 
 | Zistenie | Zmena | Súbory | Overenie |
 |---|---|---|---|
+| PERFORMANCE-010 | Rýchly štart (prihlásenie z pamäte, úvodná animácia značky, obal stránky z pamäte po 0,5 s), plynulosť (bez rozmazania pod kartami, animácie na grafickom čipe, záložky okamžite), bez nepoužívaných písiem | `AuthProvider.tsx`, `index.html`, `sw.js`, `palettes.css`, `live.css`, `recipes.css`, `navMotion.tsx`, `styles.css`, `main.tsx` | štart s prepadnutým prihlásením a pomalou sieťou 3 s → 0,16 s; prvé vykreslenie 0,74 → 0,18 s (CPU 4×) ✅ |
+| UI-017 | Jednotné nadpisy; „potrebné …“ vo farbe témy v štítku | `palettes.css`, `ListParts.tsx` | 10 vzhľadov, kontrast ✅ |
 | UI-016 | 5 farebných tém (Jantár, Oceán, Smaragd, Indigo, Grafit) namiesto Teplej kuchyne, Skla a Bistra; odstránené Bistro, náhľad /dizajn a experiment „pro“ | `src/styles/palettes.css`, `public/bg/*.webp` (`tools/pozadia.py`), `theme/ThemeProvider.tsx`, `theme/statusBar.ts`, `index.html`, `more/AppearancePicker.tsx`, i18n, `testy/*.cjs` | 10 vzhľadov × 36 obrazoviek × 320/390 px 0 nálezov rozloženia, kontrast (axe) 0, `npm run check` ✅ |
 
 ## 29. 11. 2026

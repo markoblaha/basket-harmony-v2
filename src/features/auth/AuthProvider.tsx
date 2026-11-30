@@ -6,7 +6,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { useQueryClient } from "@tanstack/react-query";
-import { clearCache } from "@/lib/offlineCache";
+import { clearCache, isNetworkError } from "@/lib/offlineCache";
 import { bigClear } from "@/lib/bigCache";
 import { supabase } from "@/lib/supabase";
 
@@ -21,16 +21,43 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null);
 
+/**
+ * Prihlásenie uložené v telefóne – prečítané hneď, bez čakania na server. Keď prihlásenie prepadlo (appka otvorená
+ * po hodine a viac), getSession() ho najprv obnovuje cez sieť; v obchode so slabým signálom to trvalo sekundy a appka
+ * zatiaľ ukazovala prázdnu obrazovku. Používateľ je známy hneď (id sa nemení), údaje sa ukážu z pamäte telefónu a
+ * dopyty na server počkajú, kým knižnica prihlásenie obnoví. Ak obnovenie zlyhá (odhlásený inde), príde SIGNED_OUT.
+ */
+function storedSession(): Session | null {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !/^sb-.+-auth-token$/.test(k)) continue;
+      const v = JSON.parse(localStorage.getItem(k) ?? "null") as Session | null;
+      if (v?.user?.id && v.refresh_token) return v;
+    }
+  } catch {
+    /* nedostupná pamäť – počká sa na server */
+  }
+  return null;
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const [loading, setLoading] = useState(true);
-  const [session, setSession] = useState<Session | null>(null);
+  const [initial] = useState(storedSession);
+  const [loading, setLoading] = useState(!initial);
+  const [session, setSession] = useState<Session | null>(initial);
   const [passwordRecovery, setPasswordRecovery] = useState(false);
 
   useEffect(() => {
     let active = true;
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getSession().then(({ data, error }) => {
       if (!active) return;
+      // Bez signálu obnovenie prihlásenia zlyhá sieťovou chybou – uložené prihlásenie vtedy ostáva (appka funguje
+      // z pamäte a obnoví ho neskôr sama). Odhlásiť len keď server prihlásenie naozaj odmietol.
+      if (!data.session && error && initial && isNetworkError(error)) {
+        setLoading(false);
+        return;
+      }
       setSession(data.session);
       setLoading(false);
     });
@@ -48,7 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
       data.subscription.unsubscribe();
     };
-  }, [queryClient]);
+  }, [queryClient, initial]);
 
   return (
     <AuthContext.Provider

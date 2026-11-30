@@ -1037,6 +1037,32 @@
    "risk": "stredné – mení vzhľad všetkých obrazoviek; logika bez zmeny",
    "complexity": "M",
    "notes": "Svetlý režim: odkazy a zelená/červená o odtieň tmavšie (pozadie témy je sýtejšie ako pôvodná biela). Štýly .w v mockup.css ostali kvôli prototypu v Pomocníkovi."
+  },
+  {
+   "id": "PERFORMANCE-010",
+   "category": "PERFORMANCE",
+   "severity": "P1",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Pomalý štart (tmavá obrazovka), trhanie pri posúvaní a prepínaní",
+   "area": "`features/auth/AuthProvider.tsx`, `index.html` (#splash), `public/sw.js`, `styles/palettes.css`, `styles/live.css`, `styles/recipes.css`, `components/navMotion.tsx`, `styles.css`, `main.tsx`",
+   "actual": "Majiteľ 30. 11.: appka je extrémne pomalá, pri štarte dlho tmavá obrazovka, prepínanie seká. Meranie: pri prepadnutom prihlásení a pomalej sieti 3 s prázdna obrazovka (čakanie na obnovenie tokenu); 11–21 vrstiev backdrop-filter na obrazovke; nekonečné animácie tieňa (prekresľovanie každý snímok); pri štarte sa sťahovali nepoužívané písma Fraunces a DM Sans; prechod medzi záložkami čakal na snímku obrazovky (až 700 ms).",
+   "fix": "Prihlásenie z pamäte telefónu hneď (obnova tokenu na pozadí, bez signálu ostáva) – 3 s → 0,16 s; úvodná animácia značky v index.html, kým sa načíta prvá obrazovka (až po 0,3 s); obal stránky zo siete max 0,5 s, potom z pamäte; rozmazanie len na lište, hlavičke a poli pridávania, karty plné; animácie tieňa nahradené priehľadnosťou/posunom (grafický čip); záložky bez View Transition (okamžite); odstránené nepoužívané písma.",
+   "risk": "stredné – zmena štartu prihlásenia; pri odmietnutom tokene príde SIGNED_OUT ako doteraz",
+   "complexity": "M"
+  },
+  {
+   "id": "UI-017",
+   "category": "UI",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "Jednotné nadpisy a zvýraznenie potreby do receptu vo farbe témy",
+   "area": "`styles/palettes.css`, `features/lists/ListParts.tsx` (PriceLine .note)",
+   "actual": "Tri štýly nadpisov (VEĽKÉ s bodkou, veľké tučné, dlhé VEĽKÉ v zozname); „potrebné 80 g“ oranžové vo všetkých témach.",
+   "fix": "Nadpis sekcie veta 20 px tučné, podnadpis 15 px polotučné, popisy tlmené; „potrebné …“ tučné vo farbe témy v jemnom štítku (zoznam aj nákup).",
+   "risk": "nízke",
+   "complexity": "S"
   }
  ]
 }

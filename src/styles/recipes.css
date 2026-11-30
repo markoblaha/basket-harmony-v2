@@ -37,7 +37,7 @@
 .bhm .thero .th-ph i { position: absolute; display: block; top: 24px; left: calc(50% - 62px); width: 124px; height: 166px; border-radius: 16px; overflow: hidden;
   background-size: cover; background-position: center; outline: 1.5px solid rgb(255 255 255 / .85); outline-offset: -1.5px;
   box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 16px 32px -12px rgb(0 0 0 / .7);
-  --x: 0px; --r: 0deg; --s: 1; --w: 1.5deg; --up: -7px; transform: translateX(var(--x)) rotate(var(--r)) scale(var(--s)); }
+  will-change: transform; --x: 0px; --r: 0deg; --s: 1; --w: 1.5deg; --up: -7px; transform: translateX(var(--x)) rotate(var(--r)) scale(var(--s)); }
 .bhm .thero .th-ph i:nth-child(1) { z-index: 3; top: 18px; left: calc(50% - 66px); width: 132px; height: 176px; --w: .8deg; --up: -6px; }
 .bhm .thero .th-ph i:nth-child(2) { z-index: 2; --x: -74px; --r: -8deg; --s: .88; filter: brightness(.8); }
 .bhm .thero .th-ph i:nth-child(3) { z-index: 2; --x: 74px; --r: 8deg; --s: .88; filter: brightness(.8); --w: -1.5deg; }
@@ -63,8 +63,8 @@
   .bhm .thero .th-ph i:nth-child(4) { animation-delay: 240ms, 2.2s; animation-duration: 900ms, 7.2s; }
   .bhm .thero .th-ph i:nth-child(5) { animation-delay: 280ms, 1.4s; animation-duration: 900ms, 6.8s; }
   .bhm .thero .th-ph i:nth-child(1)::after { animation: th-sheen 7s ease-in-out 1.4s infinite; }
-  .bhm .thero .th-amb i { animation: th-glow 18s ease-in-out infinite alternate; }
-  .bhm .thero .te-go { animation: th-pulse 2.8s ease-in-out 1.2s infinite; }
+  .bhm .thero .te-go::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; box-shadow: 0 0 0 5px rgb(255 255 255 / .1);
+    animation: th-pulse 2.8s ease-in-out 1.2s infinite; will-change: transform, opacity; pointer-events: none; }
   .bhm .tentry.thero.sk { animation: th-sk 1.4s ease-in-out infinite; }
 }
 @keyframes th-deal { from { opacity: 0; transform: translateX(0) translateY(24px) rotate(0deg) scale(.7); } }
@@ -73,6 +73,5 @@
   50% { transform: translateX(var(--x)) translateY(var(--up)) rotate(calc(var(--r) + var(--w))) scale(var(--s)); }
 }
 @keyframes th-sheen { 0% { transform: translateX(-120%); } 22%, 100% { transform: translateX(120%); } }
-@keyframes th-glow { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.15) translate(4%, -3%); } }
-@keyframes th-pulse { 0%, 100% { box-shadow: 0 0 0 6px rgb(255 255 255 / .14), 0 12px 24px -8px rgb(0 0 0 / .6); } 50% { box-shadow: 0 0 0 11px rgb(255 255 255 / .06), 0 12px 24px -8px rgb(0 0 0 / .6); } }
+@keyframes th-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: 0; } }
 @keyframes th-sk { 50% { opacity: .55; } }

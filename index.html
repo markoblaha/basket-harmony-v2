@@ -42,17 +42,79 @@
         // Systémová lišta iPhonu (hodiny, batéria) vo farbe vrchu obrazovky – rovnaké farby ako BAR
         // v src/theme/statusBar.ts (pás #sbar nižšie, pozadie stránky a theme-color pre Android).
         var sbar = bars[pal][dark ? 1 : 0];
+        // Úvodná obrazovka (#splash nižšie): tapeta a farba tlačidla témy – rovnaké ako src/styles/palettes.css.
+        var acc = { jantar: ["#dd6b33", "#b54a19", "#e8763d", "#c2501c"], ocean: ["#4c80e6", "#2c59c4", "#5b8cf0", "#3463d2"], smaragd: ["#219e70", "#127a55", "#26a877", "#147f59"], indigo: ["#7464e6", "#5241c8", "#8676ef", "#5e4ad6"], grafit: ["#3b3b41", "#17171a", "#ffffff", "#d9dae0"] }[pal];
+        root.style.setProperty("--sp-a1", acc[dark ? 2 : 0]);
+        root.style.setProperty("--sp-a2", acc[dark ? 3 : 1]);
+        root.style.setProperty("--sp-on", pal === "grafit" && dark ? "#131316" : "#fff");
+        root.style.setProperty("--sp-fg", dark ? "#fff" : "#151517");
+        root.style.setProperty("--sp-bg", "url(/bg/" + pal + "-" + (dark ? "dark" : "light") + ".webp)");
         root.style.setProperty("--sbar", sbar);
         root.style.setProperty("--sbar-t", sbar);
         var bar = document.querySelector('meta[name="theme-color"]');
         if (bar) bar.setAttribute("content", sbar);
       })();
     </script>
+    <style>
+      /* Úvodná obrazovka značky: kým sa načíta kód appky a prvá obrazovka (pomalý štart, slabý signál). Ukáže sa až po
+         0,3 s – pri rýchlom štarte ju nevidno. Odstráni ju skript nižšie, keď je na obrazovke prvý skutočný obsah. */
+      #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--sbar) var(--sp-bg) center / cover no-repeat;
+        color: var(--sp-fg); font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; transition: opacity 320ms ease, transform 420ms cubic-bezier(.2,.8,.2,1); }
+      #splash.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+      #splash .sp { display: flex; flex-direction: column; align-items: center; gap: 18px; opacity: 0; animation: sp-in 600ms cubic-bezier(.2,.8,.2,1) 300ms forwards; }
+      #splash .sp-logo { position: relative; width: 96px; height: 96px; border-radius: 28px; display: grid; place-items: center; color: var(--sp-on);
+        background: linear-gradient(180deg, var(--sp-a1), var(--sp-a2));
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 20px 44px -16px var(--sp-a2), 0 0 0 1px rgb(255 255 255 / .08); animation: sp-float 3.2s ease-in-out 900ms infinite; }
+      #splash .sp-logo::after { content: ""; position: absolute; inset: -14px; border-radius: 38px; border: 2px solid var(--sp-a1); opacity: 0; animation: sp-ring 2.4s ease-out 900ms infinite; }
+      #splash svg { width: 58px; height: 58px; overflow: visible; }
+      #splash svg path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: sp-draw 1.1s cubic-bezier(.6,0,.2,1) 380ms forwards; }
+      #splash svg path:nth-child(n+4) { animation-delay: 900ms; animation-duration: .5s; }
+      #splash svg circle { transform-origin: 392px 118px; transform: scale(0); animation: sp-pop .45s cubic-bezier(.3,1.6,.5,1) 1.2s forwards; }
+      #splash b { font-size: 22px; font-weight: 750; letter-spacing: -.4px; }
+      #splash .sp-bar { width: 120px; height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--sp-fg) 14%, transparent); }
+      #splash .sp-bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--sp-a1), var(--sp-a2)); animation: sp-load 1.3s ease-in-out infinite; }
+      @keyframes sp-in { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+      @keyframes sp-draw { to { stroke-dashoffset: 0; } }
+      @keyframes sp-pop { to { transform: scale(1); } }
+      @keyframes sp-float { 50% { transform: translateY(-6px); } }
+      @keyframes sp-ring { 0% { transform: scale(.9); opacity: .55; } 100% { transform: scale(1.25); opacity: 0; } }
+      @keyframes sp-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+      @media (prefers-reduced-motion: reduce) { #splash *, #splash *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; } }
+    </style>
   </head>
   <body>
     <!-- Pás pod systémovou lištou iPhonu; iOS 26 podľa neho farbí lištu (src/theme/statusBar.ts). -->
     <div id="sbar" aria-hidden="true"></div>
+    <div id="splash" aria-hidden="true">
+      <div class="sp">
+        <span class="sp-logo">
+          <svg viewBox="0 0 512 512"><g fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M150 210 L206 120" /><path d="M362 210 L306 120" /><path d="M104 210 H408 L376 380 Q370 404 346 404 H166 Q142 404 136 380 Z" />
+            <path d="M206 270 V340" /><path d="M256 270 V340" /><path d="M306 270 V340" /></g>
+            <circle cx="392" cy="118" r="34" fill="currentColor" opacity=".7" /></svg>
+        </span>
+        <b>Basket Harmony</b>
+        <span class="sp-bar"><i></i></span>
+      </div>
+    </div>
     <div id="root"></div>
+    <script>
+      // Úvodnú obrazovku odstrániť, keď appka ukáže prvý skutočný obsah (nie len „Načítavam…“); poistka 12 s.
+      (function () {
+        var sp = document.getElementById("splash");
+        var done = false;
+        function hide() {
+          if (done) return;
+          done = true;
+          sp.classList.add("out");
+          setTimeout(function () { sp.remove(); }, 450);
+        }
+        var real = "#root .bhm .body, #root .bhm .sc, #root .auth-pg, #root .bhm-full, #root main";
+        var mo = new MutationObserver(function () { if (document.querySelector(real)) { mo.disconnect(); requestAnimationFrame(hide); } });
+        mo.observe(document.getElementById("root"), { childList: true, subtree: true });
+        setTimeout(hide, 12000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

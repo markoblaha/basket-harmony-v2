@@ -23,7 +23,7 @@ html.g.t-d[data-pal] {
   --prish: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -1px 0 rgb(0 0 0 / .14), 0 1px 2px rgb(0 0 0 / .2), 0 10px 22px -10px rgb(var(--pal-g) / .85);
   --f-pri: var(--pri); --f-pri-sh: var(--prish);
   --selbg: rgb(var(--pal-t) / .1); --toastacc: var(--pal-a1);
-  --glass2: rgb(26 28 34 / .56); --card: var(--glass2);
+  --glass2: rgb(26 28 34 / .7); --card: var(--glass2);
   --sh: inset 0 1px 0 rgb(255 255 255 / .09), inset 0 0 0 1px rgb(255 255 255 / .06), 0 1px 1px rgb(0 0 0 / .35), 0 22px 44px -22px rgb(0 0 0 / .75);
   --pal-qty: rgb(255 255 255 / .07); --pal-qty-b: rgb(255 255 255 / .06); --pal-line: rgb(255 255 255 / .07);
   --pal-th: inset 0 0 0 1px rgb(255 255 255 / .05), 0 2px 6px -2px rgb(0 0 0 / .35);
@@ -35,7 +35,7 @@ html.g.t-l[data-pal] {
   --prish: inset 0 1px 0 rgb(255 255 255 / .26), inset 0 -1px 0 rgb(0 0 0 / .14), 0 1px 2px rgb(0 0 0 / .2), 0 10px 22px -10px rgb(var(--pal-g) / .6);
   --f-pri: var(--pri); --f-pri-sh: var(--prish);
   --selbg: rgb(var(--pal-t) / .1); --toastacc: var(--pal-a1);
-  --glass2: rgb(255 255 255 / .7); --card: var(--glass2);
+  --glass2: rgb(255 255 255 / .8); --card: var(--glass2);
   --sh: inset 0 1px 0 rgb(255 255 255 / .95), inset 0 0 0 1px rgb(255 255 255 / .55), 0 1px 2px rgb(16 24 40 / .06), 0 18px 38px -20px rgb(var(--pal-g) / .32);
   --pal-qty: rgb(17 17 19 / .05); --pal-qty-b: rgb(17 17 19 / .05); --pal-line: rgb(17 17 19 / .07);
   --pal-th: inset 0 0 0 1px rgb(255 255 255 / .8), 0 2px 6px -2px rgb(0 0 0 / .08);
@@ -62,9 +62,13 @@ html.g[data-pal] .bgl .bgb:is(.pic-trh_p, .pic-kari_p) { background-image: var(-
 html.g[data-pal] .bgl:has(.pic-trh_p, .pic-kari_p) .veil { background: var(--pal-veil); }
 
 /* ---------------------------------------------------------------- panely a tlačidlá */
-html.g[data-pal] .bhm .card, html.g[data-pal] .bhm .lst, html.g[data-pal] .bhm .tabs, html.g[data-pal] .bhm .bb,
-html.g[data-pal] .bhm .field, html.g[data-pal] .bhm .search {
-  -webkit-backdrop-filter: blur(40px) saturate(1.5); backdrop-filter: blur(40px) saturate(1.5); }
+/* Výkon (30. 11.): rozmazané sklo (backdrop-filter) iPhone prepočítava pri každom posunutí – s 10 až 20 kartami na
+ * obrazovke sa posúvanie a prepínanie trhalo. Pozadie tém je hladký prechod, rozmazanie pod kartami takmer nevidno:
+ * karty sú preto plné (o niečo menej priehľadné) a sklo ostáva len na prvkoch nad posúvaným obsahom –
+ * dolná lišta, hlavička po posunutí, pole a bubliny na pridávanie. */
+html.g[data-pal] .bhm :is(.card, .lst, .glass, .glass2, .chip, .search, .field, .bub, .ib, .btn, .pb, .hqab, .seg, .rpl-c, .wake, .bb,
+  .acts3 > button, .aisles > button, .examples > button, .vx-ib, .lcard, .hrow, .back, .tag) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.g[data-pal] .bhm :is(.tabs, .dock .field, .dock .bb) { -webkit-backdrop-filter: blur(28px) saturate(1.4); backdrop-filter: blur(28px) saturate(1.4); }
 html.g[data-pal] .bhm .card, html.g[data-pal] .bhm .lst, html.g[data-pal] .bhm .tabs, html.g[data-pal] .bhm .ib,
 html.g[data-pal] .bhm .bb, html.g[data-pal] .bhm .dock .field { box-shadow: var(--sh); }
 html.g[data-pal] .bhm .btn.pri, html.g[data-pal] .bhm .pb.pri { background: var(--pri); color: var(--onpri); text-shadow: none; box-shadow: var(--prish); }
@@ -142,3 +146,27 @@ html.g[data-pal] .bhm .aw-bg { bottom: -160px; -webkit-backdrop-filter: none; ba
     var(--pal-bg) center top / 100% 100lvh no-repeat,
     var(--sbar-t); }
 html.g[data-pal] .bhm .dock.addwin::after { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------------------------------------------------------------- jednotné nadpisy (30. 11.)
+ * Predtým tri štýly: malé VEĽKÉ PÍSMENÁ s bodkou (Domov, Nákupy), veľké tučné (Recepty), dlhé VEĽKÉ PÍSMENÁ (zoznam).
+ * Teraz: nadpis sekcie = veta, 20 px, tučné; podnadpis (recept v zozname, oddelenie v obchode) = veta, 15 px, polotučné;
+ * drobný popis (Odhad nákupu, Často kupuješ) = veta, tlmená farba. Odkaz vpravo vo farbe témy. */
+html.g[data-pal] .bhm :is(.h2, .hsec-h h2, .hub-g) { font-size: 20px; font-weight: 750; letter-spacing: -.4px; line-height: 1.2;
+  text-transform: none; color: var(--fg); opacity: 1; }
+html.g[data-pal] .bhm .hsec-h h2::before { display: none; }
+html.g[data-pal] .bhm .hsec-h { align-items: center; padding: 0 4px; }
+html.g[data-pal] .bhm :is(.h2 .a, .hsec-h button) { font-size: 16px; font-weight: 650; letter-spacing: -.2px; color: var(--acc); }
+html.g[data-pal] .bhm .hub-g { margin-top: 8px; }
+html.g[data-pal] .bhm .group { text-transform: none; letter-spacing: -.1px; font-size: 15px; font-weight: 650; line-height: 1.3; color: var(--fg); opacity: 1; }
+html.g[data-pal] .bhm .group .cnt { font-weight: 600; color: var(--sec); }
+html.g[data-pal] .bhm :is(.est .k, .bb-lab:not(.wide)) { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--sec); }
+html.g[data-pal] .bhm .est .k { font-size: 14px; }
+html.g[data-pal] .bhm .bb-lab:not(.wide) { font-size: 12.5px; line-height: 1.25; }
+
+/* Potreba do receptu („potrebné 80 g“) v zozname aj pri nakupovaní: výrazná – farba témy, tučné, jemný štítok –
+ * aby bolo pri regáli hneď vidieť, že z 2 ks smotany ide do receptu len 100 g. */
+html.g[data-pal] .bhm .sub .note { color: var(--acc); font-weight: 700; background: rgb(var(--pal-t) / var(--pal-tint)); padding: 1px 7px; border-radius: 7px;
+  box-shadow: inset 0 0 0 1px rgb(var(--pal-t) / .22); }
+html.g[data-pal] .bhm .sub .note .nd { display: none; }
+html.g[data-pal="grafit"] .bhm .sub .note { background: color-mix(in srgb, var(--fg) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent); }
+.bhm .note .nd { font-style: normal; }

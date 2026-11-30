@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/dm-sans/opsz.css";
-@import "@fontsource-variable/fraunces/opsz.css";
 @import "@fontsource-variable/inter";
 
 /*
@@ -152,8 +150,9 @@
 [data-theme-scope="light"],
 [data-theme-scope="warm-light"] {
   color-scheme: light;
-  --font-ui: "DM Sans Variable", -apple-system, system-ui, sans-serif;
-  --font-display: "Fraunces Variable", Georgia, serif;
+  /* Systémové písmo (iPhone: SF), na Androide a počítači Inter – rovnaké ako vo všetkých obrazovkách appky (--font). */
+  --font-ui: -apple-system, "SF Pro Text", "Inter Variable", system-ui, sans-serif;
+  --font-display: var(--font-ui);
   --bg: #f2ece2;
   --surface: #ffffff;
   --elevated: #ffffff;

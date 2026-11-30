@@ -12,8 +12,6 @@ import { loadLocale, setActiveLocale } from "./i18n/core";
 import { ThemeProvider } from "./theme/ThemeProvider";
 import { isNetworkError, persistCache, restoreCache } from "./lib/offlineCache";
 import "./styles.css";
-import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
-import frauncesLatinExt from "@fontsource-variable/fraunces/files/fraunces-latin-ext-opsz-normal.woff2?url";
 import "./design.css";
 import "./styles/shell.css";
 import "./styles/lists.css";
@@ -73,18 +71,6 @@ window.addEventListener("vite:preloadError", (e) => {
   e.preventDefault();
   location.reload();
 });
-// Písmo nadpisov a krokov varenia (Fraunces) sťahovať hneď pri štarte: obrazovka, ktorá najprv ukazuje len „Načítavam…“
-// (varenie), by inak text vykreslila náhradným písmom a po stiahnutí Fraunces ho celý prelomila (CLS 0,46, audit
-// PERFORMANCE-007). Väčšina obrazoviek písmo aj tak potrebuje, takže sa nič navyše nesťahuje – len skôr.
-for (const href of [frauncesLatin, frauncesLatinExt]) {
-  const link = document.createElement("link");
-  link.rel = "preload";
-  link.as = "font";
-  link.type = "font/woff2";
-  link.crossOrigin = "anonymous";
-  link.href = href;
-  document.head.appendChild(link);
-}
 // Chyby z prevádzky do client_errors (audit N-3) – len v zostavenej appke, nie pri vývoji.
 if (import.meta.env.PROD) installErrorReporting();
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
