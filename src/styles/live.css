@@ -84,37 +84,12 @@
 .bhm .spc.rec { background: color-mix(in srgb, var(--honey) 16%, transparent); color: color-mix(in srgb, var(--honey) 72%, var(--fg)); }
 .bhm .spc.rec .ico { width: 14px; height: 14px; }
 .bhm .spc.note { white-space: normal; height: auto; min-height: 26px; padding: 5px 10px; line-height: 1.25; }
+/* Množstvo: výrazné, vždy vpravo – hneď vidno, koľko kusov vziať. */
+.bhm .spq {
+  flex: none; min-width: 56px; height: 40px; padding: 0 12px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 17px; font-weight: 750; letter-spacing: -.2px; font-variant-numeric: tabular-nums; color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+.bhm .row.spr.ck .spq { opacity: .45; }
 .bhm .sp-hint { margin: 2px 6px 0; font-size: 13.5px; line-height: 18px; color: var(--sec); display: flex; align-items: center; gap: 6px; }
 .bhm .sp-hint::before { content: "←"; font-weight: 700; color: var(--acc); }
-
-/* Riadok: množstvo · cena · cena za jednotku a štítky výrobku/obchodu – kompaktne, zalomí sa bez pretekania. */
-.bhm .row.spr .sub.spl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; line-height: 18px; color: var(--sec); }
-.bhm .row.spr .spq2 { font-weight: 750; color: var(--fg); font-variant-numeric: tabular-nums; }
-.bhm .row.spr .sub-in { display: contents; }
-.bhm .row.spr .sub-in > span:first-child { white-space: nowrap; }
-.bhm .row.spr .sub-in .pk { font-size: 12.5px; }
-.bhm .row.spr .mk { font-size: 12px; height: 22px; padding: 0 8px; max-width: 100%; white-space: normal; line-height: 1.2; min-height: 22px; height: auto; padding-top: 3px; padding-bottom: 3px; }
-.bhm .row.spr .noprice { font-size: 13px; color: var(--ter); }
-.bhm .row.spr .spc { height: 24px; font-size: 12.5px; padding: 0 9px; }
-.bhm .row.spr .spc.note { height: auto; min-height: 24px; }
-
-/* ---------- Hlavička aktívneho nákupu ---------- */
-.bhm .nb.shopnb.shx { gap: 12px; padding-bottom: 14px; }
-.bhm .shx-t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.bhm .shx-k { margin-top: 2px; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bhm .shx-dot { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--ok); animation: lv-dot2 1.6s ease-out infinite; }
-@keyframes lv-dot2 { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 65%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
-.bhm .shx-n { font-size: 18px; line-height: 22px; font-weight: 750; letter-spacing: -.3px; color: var(--fg); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
-.w .bhm .shx-n { font-family: var(--serif); font-weight: 520; font-size: 19px; }
-.bhm .shx-stats { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
-.bhm .shx-stats > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 6%, transparent); min-width: 0; }
-.bhm .shx-stats span { font-size: 11.5px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--sec); white-space: nowrap; }
-.bhm .shx-stats b { font-size: 18px; line-height: 22px; font-weight: 750; letter-spacing: -.3px; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bhm .shx-stats b small { font-size: 13px; font-weight: 600; color: var(--sec); }
-.bhm .shx-stats > div.r { align-items: flex-end; min-width: 78px; }
-.bhm .shx-bar { display: block; height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--fg) 11%, transparent); }
-.bhm .shx-bar i { display: block; height: 100%; min-width: 8px; border-radius: 4px; position: relative; overflow: hidden;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--ok) 70%, #fff), var(--ok)); transition: width .7s cubic-bezier(.2, .8, .2, 1); }
-.bhm .shx-bar i::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent); animation: lv-shine 2.2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .bhm .shx-dot, .bhm .shx-bar i::after { animation: none; } }
-@media (max-width: 350px) { .bhm .shx-stats b { font-size: 16px; } .bhm .shx-stats > div { padding: 7px 9px; } }
