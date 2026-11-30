@@ -19,3 +19,19 @@ export function needOnly(note: string | null | undefined): string {
     .filter((x): x is string => !!x)
     .join(" · ");
 }
+
+/**
+ * Poznámka v režime nákupu (obchod): len krátka potreba receptu („2 ks“) a vlastná poznámka človeka.
+ * Názov receptu („na Znojemský guláš…“) a veľkosť balenia sa vynechajú – v obchode len predlžujú riadok.
+ */
+export function shopNote(note: string | null | undefined): { need: string; extra: string } {
+  const needPrefix = t("rc.needed", { qty: "" }).trim();
+  const forPrefix = t("rc.forRecipe", { names: "" }).trim();
+  const parts = needOnly(note)
+    .split("·")
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const needPart = parts.find((x) => x.startsWith(needPrefix));
+  const extra = parts.filter((x) => x !== needPart && !(forPrefix && x.startsWith(`${forPrefix} `))).join(", ");
+  return { need: needPart ? needPart.slice(needPrefix.length).trim() : "", extra };
+}
