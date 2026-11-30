@@ -293,8 +293,8 @@ export function PaceCard({
           <svg className={`an-svg${go ? " go" : ""}`} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("mn.pace")}>
             <defs>
               <linearGradient id={`${uid}a`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#ffcf5a" />
-                <stop offset="1" stopColor="#ff7a3d" />
+                <stop offset="0" style={{ stopColor: "var(--pal-a1, #ffcf5a)" }} />
+                <stop offset="1" style={{ stopColor: "var(--pal-a2, #ff7a3d)" }} />
               </linearGradient>
               <linearGradient id={`${uid}b`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#ff8a4a" stopOpacity=".42" />
@@ -325,13 +325,13 @@ export function PaceCard({
             {proj && el ? (
               <>
                 <path className="proj" d={`M${np[el - 1]![0].toFixed(1)},${np[el - 1]![1].toFixed(1)}L${X(days - 1).toFixed(1)},${Y(proj).toFixed(1)}`} />
-                <circle className="proj" cx={X(days - 1)} cy={Y(proj)} r={3} fill="#ff9a5c" stroke="none" />
+                <circle className="proj" cx={X(days - 1)} cy={Y(proj)} r={3} style={{ fill: "var(--acc, #ff9a5c)" }} stroke="none" />
               </>
             ) : null}
             {el && partial ? (
               <>
-                <circle className="an-end" cx={np[el - 1]![0]} cy={np[el - 1]![1]} r={6} fill="#ff7a3d" opacity={0.35} />
-                <circle cx={np[el - 1]![0]} cy={np[el - 1]![1]} r={4.5} fill="#fff" stroke="#ff7a3d" strokeWidth={3} />
+                <circle className="an-end" cx={np[el - 1]![0]} cy={np[el - 1]![1]} r={6} style={{ fill: "var(--pal-a2, #ff7a3d)" }} opacity={0.35} />
+                <circle cx={np[el - 1]![0]} cy={np[el - 1]![1]} r={4.5} fill="#fff" style={{ stroke: "var(--pal-a2, #ff7a3d)" }} strokeWidth={3} />
               </>
             ) : null}
             <g className="an-cur">

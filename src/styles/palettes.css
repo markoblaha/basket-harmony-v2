@@ -47,10 +47,19 @@ html.g.t-l[data-pal] {
 /* Návodné okno má opačné farby ako obrazovka (v tmavom režime svetlé) – tlačidlo v ňom berie farby opačného režimu. */
 html.g[data-pal] .bhm { --gs-acc: var(--pal-iacc); --gs-btn: linear-gradient(180deg, var(--pal-i1), var(--pal-i2)); --gs-onbtn: var(--pal-ion); }
 
+/* Staršie premenné (src/styles.css) pre okná mimo mockupu – tiež vo farbe témy. */
+html.g[data-pal][data-theme] {
+  --primary: var(--pal-a2); --primary-pressed: var(--pal-a2); --primary-soft: rgb(var(--pal-t) / .16); --on-primary: var(--pal-on);
+  --accent: var(--acc); --accent-soft: rgb(var(--pal-t) / .16); --accent-text: var(--acc); --on-accent: var(--onacc);
+  --ink-grad: var(--pri);
+}
+
 /* ---------------------------------------------------------------- pozadie */
 /* Navrhnuté pozadie namiesto rozmazanej fotky; hore do neho plynulo prechádza lišta iPhonu (--sbar-t). */
-html.g[data-pal] .bhm-bg .bgb { background-image: var(--pal-bg); filter: none; inset: 0; transform: none; }
-html.g[data-pal] .bhm-bg .veil { background: var(--pal-veil); }
+/* Všade, kde mala appka rozmazanú fotku trhu (hlavné obrazovky, nákup, sledovanie nákupu, prihlásenie) alebo
+ * fotku jedla (hlasový asistent). Fotka receptu pri varení ostáva – je to obsah, nie pozadie. */
+html.g[data-pal] .bgl .bgb:is(.pic-trh_p, .pic-kari_p) { background-image: var(--pal-bg); filter: none; inset: 0; transform: none; }
+html.g[data-pal] .bgl:has(.pic-trh_p, .pic-kari_p) .veil { background: var(--pal-veil); }
 
 /* ---------------------------------------------------------------- panely a tlačidlá */
 html.g[data-pal] .bhm .card, html.g[data-pal] .bhm .lst, html.g[data-pal] .bhm .tabs, html.g[data-pal] .bhm .bb,
@@ -70,6 +79,14 @@ html.g[data-pal] .bhm .ph.noph { background: linear-gradient(160deg, var(--pal-a
 html.g[data-pal] .bhm .tentry::before { background: radial-gradient(circle at 15% 50%, rgb(var(--pal-g) / .42), transparent 60%); }
 html.g[data-pal] .bhm :is(.pb.a, .btn.round.a, .qtyg > button.on, .tx-ok, .tx-paused .go, .tx-fs .go, .tx-wide.p, .an-miss .ib.an-cam) { color: var(--onpri); }
 html.g[data-pal] .bhm :is(.search .m, .timer.on .ico, .vx-qq button.on, .vx-kbd button, .tx-chap .n, .tx-opt.rec .oi, .tx-ghost.hot) { color: var(--onacc); }
+
+/* Slniečko (obrazovka nezhasne) v nákupe, grafy výdavkov a týždňový prehľad – farba témy namiesto oranžovej. */
+html.g[data-pal] .bhm .snb-wake { background: rgb(var(--pal-t) / var(--pal-tint)); color: var(--acc); }
+html.g[data-pal] .bhm .wk .tr i, html.g[data-pal] .bhm .an-lg i { background: linear-gradient(90deg, var(--pal-a1), var(--pal-a2)); }
+html.g[data-pal] .bhm .an-b.on .an-bw i { background: linear-gradient(180deg, var(--pal-a1), var(--pal-a2)); box-shadow: 0 8px 20px -8px rgb(var(--pal-g) / .8), inset 0 1px 0 rgb(255 255 255 / .35); }
+html.g[data-pal] .bhm .an-cur circle { stroke: var(--pal-a2); }
+html.g[data-pal] .bhm .an-svg .ln { filter: drop-shadow(0 5px 10px rgb(var(--pal-g) / .5)); }
+html.g[data-pal] .bhm .an-svg .proj { stroke: var(--acc); }
 
 /* Riadky: tichý rámček množstva, jemné deliace čiary, ikona s nenápadným tieňom. */
 html.g[data-pal] .bhm .qty { background: var(--pal-qty); box-shadow: inset 0 0 0 1px var(--pal-qty-b); }
