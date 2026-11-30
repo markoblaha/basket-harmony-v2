@@ -15,11 +15,12 @@ import { shortName } from "@/lib/shortName";
 import { t, tn, type Key } from "@/i18n";
 import { useListEstimate } from "./estimate";
 import { useRecipePlans } from "@/features/recipes/api";
-import { useHubSessions, useItems, useListStats, useLists, useStartShopping, type ListStats, type Session, type ShoppingList } from "./api";
+import { useHubSessions, useListStats, useLists, useStartShopping, type ListStats, type Session, type ShoppingList } from "./api";
 import { isoDay, listDay } from "./dates";
 import { ListMenuSheet } from "./ListMenuSheet";
 import { recipeTrip } from "./recipeTrip";
 import { LiveMeter } from "@/components/LiveMeter";
+import { LiveShopCard } from "./LiveShopCard";
 import { NewListSheet } from "./NewListSheet";
 import { useSetting } from "@/lib/settings";
 
@@ -78,8 +79,9 @@ export function ShoppingHub() {
   }, [lists.data]);
 
   const sessionByList = new Map((sessions.data ?? []).map((s) => [s.list_id, s]));
-  const live = (sessions.data ?? []).find((s) => open.some((l) => l.id === s.list_id));
-  const liveList = live ? open.find((l) => l.id === live.list_id) : undefined;
+  // Prebiehajúce nákupy majú vlastnú sekciu navrchu a v skupinách podľa dňa sa neopakujú.
+  const lives = (sessions.data ?? []).filter((s) => open.some((l) => l.id === s.list_id));
+  const liveIds = new Set(lives.map((s) => s.list_id));
   const missing = history.filter((l) => l.receipt_state === "LATER").length;
   const nameOf = (id: string) => names?.get(id) ?? t("done.memberFallback");
   // Recepty, na ktoré sa nakupuje (čakajú na uvarenie) – štítok „Z receptu“ na karte.
@@ -99,10 +101,10 @@ export function ShoppingHub() {
     : l.planned_for <= week ? "week"
     : "later";
   const groups: [string, ShoppingList[]][] = (["today", "week", "past", "later", "empty"] as const).map((k) => {
-    const v = open.filter((l) => bucket(l) === k);
+    const v = open.filter((l) => !liveIds.has(l.id) && bucket(l) === k);
     return [k, k === "past" ? v.reverse() : v];
   });
-  const multi = groups.filter(([k, v]) => k !== "empty" && v.length).length > 1;
+  const multi = groups.filter(([k, v]) => k !== "empty" && v.length).length > 1 || lives.length > 0;
   const card = (l: ShoppingList) => (
     <ListCard
       key={fresh?.id === l.id ? `${l.id}-${fresh.at}` : l.id}
@@ -129,7 +131,14 @@ export function ShoppingHub() {
           </>
         }
       >
-        {live && liveList && <LiveMini session={live} list={liveList} g={g} mine={live.shopper_id === me} shopper={shortName(nameOf(live.shopper_id))} />}
+        {lives.length > 0 && (
+          <>
+            <div className="hub-g lvx-h">{t("live.section")}</div>
+            {lives.map((s) => (
+              <LiveShopCard key={s.id} session={s} list={open.find((l) => l.id === s.list_id)!} g={g} mine={s.shopper_id === me} shopper={shortName(nameOf(s.shopper_id))} />
+            ))}
+          </>
+        )}
         {groups.map(([key, items]) =>
           items.length ? (
             <Fragment key={key}>
@@ -183,28 +192,6 @@ export function ShoppingHub() {
 }
 
 /** Prebiehajúci nákup hore (mockup: „Nakupuje: Lucia ●“ · obchod · 5 z 9 v košíku). */
-function LiveMini({ session, list, g, mine, shopper }: { session: Session; list: ShoppingList; g: boolean; mine: boolean; shopper: string }) {
-  const navigate = useNavigate();
-  const items = useItems(list.id).data ?? [];
-  const since = new Date(session.started_at).getTime();
-  const done = items.filter((i) => i.status !== "OPEN" && new Date(i.purchased_at ?? 0).getTime() >= since).length;
-  const n = done + items.filter((i) => i.status === "OPEN").length;
-  return (
-    <button type="button" className={`card row-card tapc livemini lv-card${g ? " glass2" : ""}`} onClick={() => navigate(`/lists/${list.id}`)}>
-      <div className="grow">
-        <div className="t1">
-          {mine ? t("home.youShop") : t("home.shopperLive", { name: shopper })} <span className="dot" />
-        </div>
-        <div className="meta">
-          {list.name} · {t("home.inCart", { done, n })}
-        </div>
-        <LiveMeter done={done} n={n} />
-      </div>
-      <I n="caret-right" w="bold" cls="chev" />
-    </button>
-  );
-}
-
 /** Karta zoznamu (mockup .lcard): názov, ľudia alebo zámok, deň, odhad ceny, počet a košík na štart nákupu. */
 function ListCard({
   list,

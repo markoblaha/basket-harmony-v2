@@ -26,6 +26,7 @@ import { I, MkHeader } from "@/mockup/ui";
 import { eur0, memberColor, relDay, storeKeyOf, StoreTile } from "@/mockup/kit";
 import { formatDateTime, formatEuro, t, tn } from "@/i18n";
 import "@/features/dizajn/dizajn.css";
+import { LiveShopCard } from "@/features/lists/LiveShopCard";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -87,9 +88,9 @@ export function BistroHome() {
     };
   }, [lists.data]);
   const st = (id: string) => stats.data?.get(id);
-  const live = (sessions.data ?? []).find((s) => open.some((l) => l.id === s.list_id));
-  const liveList = live ? open.find((l) => l.id === live.list_id) : undefined;
-  const candidates = open.filter((l) => l.id !== liveList?.id);
+  const lives = (sessions.data ?? []).filter((s) => open.some((l) => l.id === s.list_id));
+  const liveIds = new Set(lives.map((s) => s.list_id));
+  const candidates = open.filter((l) => !liveIds.has(l.id));
   const next = candidates.find((l) => (st(l.id)?.open ?? 0) > 0) ?? candidates[0];
   const others = candidates.filter((l) => l.id !== next?.id).slice(0, 8);
 
@@ -123,17 +124,16 @@ export function BistroHome() {
             {next ? ` · ${t("dz.leadShop", { name: next.name })}` : ""}
           </p>
 
-          {live && liveList && (
-            <section className="dz-card dz-live dz-rise lv-card lv-pulse">
-              <button type="button" className="dz-hit" onClick={() => navigate(`/lists/${liveList.id}`)} aria-label={liveList.name} />
-              <span className="dz-pulse" aria-hidden="true" />
-              <div className="dz-live-tx">
-                <b>{live.shopper_id === me ? t("home.youShop") : t("home.shopperLive", { name: shortName(names?.get(live.shopper_id) ?? "") })}</b>
-                <span className="dz-meta">{liveList.name}</span>
+          {lives.length > 0 && (
+            <section className="dz-sec dz-rise">
+              <div className="dz-sec-h">
+                <h2 className="dz-serif">{t("live.section")}</h2>
               </div>
-              <button type="button" className="dz-btn dz-btn-acc dz-btn-sm dz-above" onClick={() => navigate(`/lists/${liveList.id}`)}>
-                {live.shopper_id === me ? t("home.continue") : t("home.watch")}
-              </button>
+              <div className="dz-lives">
+                {lives.map((s) => (
+                  <LiveShopCard key={s.id} session={s} list={open.find((l) => l.id === s.list_id)!} pulse mine={s.shopper_id === me} shopper={shortName(names?.get(s.shopper_id) ?? "")} />
+                ))}
+              </div>
             </section>
           )}
 

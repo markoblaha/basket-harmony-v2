@@ -18,7 +18,7 @@ import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanAc
 import { art } from "@/features/recipes/mk";
 import { isoDay } from "@/features/lists/dates";
 import { recipeTrip } from "@/features/lists/recipeTrip";
-import { useHubSessions, useItems, useListStats, useLists, useStartShopping, type Session, type ShoppingList } from "@/features/lists/api";
+import { useHubSessions, useListStats, useLists, useStartShopping, type ShoppingList } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
 import { t, tn } from "@/i18n";
@@ -27,7 +27,7 @@ import { E, I, MkHeader } from "@/mockup/ui";
 import { FirstSteps, HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur0, relDay, storeKeyOf } from "@/mockup/kit";
 import { BistroHome } from "./BistroHome";
-import { LiveMeter } from "@/components/LiveMeter";
+import { LiveShopCard } from "@/features/lists/LiveShopCard";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -185,12 +185,14 @@ function ClassicHome() {
   if (lists.isPending) return <Spinner />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
 
-  const live = (sessions.data ?? []).find((s) => open.some((l) => l.id === s.list_id));
-  const liveList = live ? open.find((l) => l.id === live.list_id) : undefined;
+  // Všetky prebiehajúce nákupy domácnosti – vlastná sekcia „Aktívne nákupy“ navrchu.
+  const lives = (sessions.data ?? []).filter((s) => open.some((l) => l.id === s.list_id));
+  const liveIds = new Set(lives.map((s) => s.list_id));
+  const liveList = lives.length ? open.find((l) => l.id === lives[0]!.list_id) : undefined;
   // práve vytvorený nákup sa ukáže namiesto najbližšieho (inak by ho na Domove nebolo vidno)
-  const freshList = fresh?.list ? open.find((l) => l.id === fresh.list && l.id !== liveList?.id) : undefined;
+  const freshList = fresh?.list ? open.find((l) => l.id === fresh.list && !liveIds.has(l.id)) : undefined;
   // Tri najbližšie otvorené zoznamy (pokyn majiteľa 29. 11.: jeden je málo): práve vytvorený, potom s položkami, potom prázdne.
-  const others = open.filter((l) => l.id !== liveList?.id && l.id !== freshList?.id);
+  const others = open.filter((l) => !liveIds.has(l.id) && l.id !== freshList?.id);
   const hasItems = (l: { id: string }) => (stats.data?.get(l.id)?.open ?? 0) > 0;
   const nextLists = [...(freshList ? [freshList] : []), ...others.filter(hasItems), ...others.filter((l) => !hasItems(l))].slice(0, 3);
   const myListSession = (id: string) => (sessions.data ?? []).some((s) => s.shopper_id === me && s.list_id === id);
@@ -214,6 +216,13 @@ function ClassicHome() {
     <div className="stack">
       <MkHeader title={t("nav.home")} bodyClass="home-a" right={<HelpBtn screen="home" />}>
           <FirstSteps g={g} />
+          {lives.length > 0 && (
+            <HSec title={t("live.section")}>
+              {lives.map((s) => (
+                <LiveShopCard key={s.id} session={s} list={open.find((l) => l.id === s.list_id)!} g={g} pulse mine={s.shopper_id === me} shopper={shortName(names?.get(s.shopper_id) ?? t("done.memberFallback"))} />
+              ))}
+            </HSec>
+          )}
           {missing.length > 0 && (
             <HSec title={t("home.todo")}>
               {missing.length === 1 ? (
@@ -242,15 +251,6 @@ function ClassicHome() {
           )}
 
           <HSec title={t("home.shopping")} link={t("home.all")} onLink={() => navigate("/lists")}>
-            {live && liveList && (
-              <LiveRow
-                session={live}
-                list={liveList}
-                g={g}
-                mine={live.shopper_id === me}
-                shopper={shortName(names?.get(live.shopper_id) ?? t("done.memberFallback"))}
-              />
-            )}
             {nextLists.length ? (
               nextLists.map((l, i) => (
                 <NextRow
@@ -345,33 +345,6 @@ function ClassicHome() {
       <div className="tab-space" />
       <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
     </div>
-  );
-}
-
-/** Kto práve nakupuje: postup v košíku, Sledovať (alebo Pokračovať, ak nakupujem ja). */
-function LiveRow({ session, list, g, mine, shopper }: { session: Session; list: ShoppingList; g: boolean; mine: boolean; shopper: string }) {
-  const navigate = useNavigate();
-  const items = useItems(list.id).data ?? [];
-  const since = new Date(session.started_at).getTime();
-  const done = items.filter((i) => i.status !== "OPEN" && new Date(i.purchased_at ?? 0).getTime() >= since).length;
-  const n = done + items.filter((i) => i.status === "OPEN").length;
-  const k = storeKeyOf(list.name);
-  return (
-    <HRow
-      g={g}
-      live
-      lead={
-        <span className="lv-lead">
-          <StoreTile k={k} n={list.name} s={40} />
-        </span>
-      }
-      extra={<LiveMeter done={done} n={n} />}
-      onClick={() => navigate(`/lists/${list.id}`)}
-      label={t("home.liveAria", { name: list.name })}
-      title={mine ? t("home.youShop") : t("home.shopperLive", { name: shopper })}
-      sub={`${list.name} · ${t("home.inCart", { done, n })}`}
-      action={<Btn cls="soft sm">{mine ? t("home.continue") : t("home.watch")}</Btn>}
-    />
   );
 }
 
