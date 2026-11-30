@@ -371,6 +371,7 @@ export const skRecipes = {
   "rk.more": "Ďalšie recepty",
   "rk.tasteT": "Ochutnávač",
   "rk.tasteS": "Listuj recepty ako videá. Čo sa páči tebe aj ostatným doma, appka ukáže.",
+  "rk.tasteHero": "Recepty ako krátke videá – listuj a vyber, na čo máte chuť.",
   "rk.cats": "Kategórie",
   "rk.quick": "Rýchly výber",
   "rk.recommend": "Odporúčame tento týždeň",

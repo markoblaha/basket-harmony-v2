@@ -32,6 +32,18 @@ type Tab = "discover" | "mine" | "plan";
 /** Počet výsledkov hľadania na jednu stránku (ďalšie cez „Ďalšie recepty“). */
 const PAGE = 12;
 
+/** Najkrajšie fotky z knihy pre kartu Ochutnávača (vybrané ručne 30. 11.: jednotný štýl, bez nápisov a log). */
+const TASTE_PICKS = [
+  "sosovicova_polievka_s_kurkumou_zazvorom",
+  "pad_thai_nudle",
+  "cucoriedkovy_cheesecake_panvicky",
+  "pecene_vykostene_kurca_so_zemlovou_plnkou",
+  "krevetovy_salat_s_mangem_a_avokadem",
+  "hovadzia_nozina_na_cesnaku_s_pucenymi_zemiak",
+  "tvarohovy_cheesecake_jahody",
+  "torta_red_velvet",
+];
+
 export function RecipesPage() {
   const { household } = useHousehold();
   const navigate = useNavigate();
@@ -41,8 +53,12 @@ export function RecipesPage() {
   const sec = (params.get("t") as Tab | null) ?? "discover";
   const setSec = (v: Tab) => setParams(v === "discover" ? {} : { t: v }, { replace: true });
   const recipes = useRecipes(household.id);
-  // Náhľad Ochutnávača: fotky prvých troch receptov s fotkou (bez nich sa vstup neukáže).
-  const shots = useMemo(() => recipes.catalog.filter((r) => r.book?.photos).slice(0, 3).map((r) => art(r).pic!), [recipes.catalog]);
+  // Karta Ochutnávača: ručne vybrané najkrajšie fotky z knihy (TASTE_PICKS); keď niektorá chýba, doplní sa ďalší recept s fotkou.
+  const shots = useMemo(() => {
+    const picked = TASTE_PICKS.map((id) => recipes.find(id)).filter((r): r is NonNullable<typeof r> => !!r?.book?.photos);
+    const rest = recipes.catalog.filter((r) => r.book?.photos && !picked.includes(r));
+    return [...picked, ...rest].slice(0, TASTE_PICKS.length).map((r) => ({ id: r.id, small: art(r).pic!, big: art(r).big! }));
+  }, [recipes.catalog, recipes.find]);
   const favs = useFavorites(household.id).data ?? new Set<string>();
   const plans = useRecipePlans(household.id).data ?? [];
   const lists = useLists(household.id).data ?? [];
@@ -246,15 +262,19 @@ export function RecipesPage() {
                     <div className="tentry thero sk" aria-hidden="true" />
                   ) : (
                     shots.length > 0 && (
-                      <button type="button" className="tentry thero" onClick={() => navigate("/recipes/taste")}>
+                      <button type="button" className="tentry thero thv-a" onClick={() => navigate("/recipes/taste")}>
+                        {/* rozmazaná veľká fotka – farebné svetlo pozadia karty */}
+                        <span className="th-amb" aria-hidden="true">
+                          <i className={`pic-${shots[0]!.big}`} />
+                        </span>
                         <span className="th-ph" aria-hidden="true">
-                          {shots.map((p) => (
-                            <i key={p} className={`pic-${p}`} />
+                          {[...shots, ...shots].map((p, i) => (
+                            <i key={`${p.id}-${i}`} className={`pic-${p.big}`} />
                           ))}
                         </span>
                         <span className="te-tx">
                           <b>{t("rk.tasteT")}</b>
-                          <small>{t("rk.tasteS")}</small>
+                          <small>{t("rk.tasteHero")}</small>
                         </span>
                         <span className="te-go">
                           <I n="play" />

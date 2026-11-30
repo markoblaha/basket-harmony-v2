@@ -361,6 +361,7 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "rk.more": "More recipes",
   "rk.tasteT": "Taster",
   "rk.tasteS": "Browse recipes like videos. The app shows what you and others at home like.",
+  "rk.tasteHero": "Recipes like short videos – swipe and pick what you fancy.",
   "rk.cats": "Categories",
   "rk.quick": "Quick picks",
   "rk.recommend": "Recommended this week",
