@@ -30,6 +30,7 @@ import {
 import type { Estimator } from "./estimate";
 import { PriceLine, fmtQty } from "./ListParts";
 import type { AddOutcome } from "./useSmartAdd";
+import { recipeNeed } from "./recipeNote";
 
 const hhmm = (iso: string) => formatDateTime(iso, { hour: "numeric", minute: "2-digit" });
 export function ago(iso: string) {
@@ -323,7 +324,7 @@ export function ShopScreen({
                             <span className="stk">{it.name}</span>
                           </b>
                           <span className="sub">
-                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={it.note} bare />
+                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={recipeNeed(it.note) || null} bare />
                           </span>
                         </div>
                         <button

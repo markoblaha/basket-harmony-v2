@@ -23,7 +23,7 @@ import { listTotals, useEstimator } from "./estimate";
 import { StoreCompareTip } from "./StoreCompare";
 import { Composer, ItemRow, ItemSheet, PriceLine, useRestoreItem } from "./ListParts";
 import { ListMenuSheet } from "./ListMenuSheet";
-import { needOnly } from "./recipeNote";
+import { recipeNeed } from "./recipeNote";
 import { qtyLabel } from "./qty";
 import type { AddOutcome, FailedAdd } from "./useSmartAdd";
 
@@ -166,7 +166,7 @@ export function ListView({
       const label = hit.map((p) => p.recipe_name).join(", ");
       const tag = t("rc.forRecipe", { names: label });
       const rest = it.note.includes(tag) ? it.note.replace(tag, "").replace(/^\s*·\s*|\s*·\s*$/g, "").trim() : it.note;
-      m.set(it.id, { label, plan: hit[0]!, note: needOnly(rest) || null });
+      m.set(it.id, { label, plan: hit[0]!, note: recipeNeed(rest) || null });
     }
     return m;
   }, [open, recipePlans]);
@@ -256,7 +256,7 @@ export function ListView({
   const winList = (
     <>
       {failLst}
-      {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, it.note, true))}</div>}
+      {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null, true))}</div>}
       {[...groups.entries()].map(([label, { items: gi }]) => (
         <Fragment key={label}>
           <div className="group plain">
@@ -367,7 +367,7 @@ export function ListView({
                 </div>
               )}
               {failLst}
-              {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, it.note))}</div>}
+              {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>}
               {[...groups.entries()].map(([label, { plan, items: gi }]) => {
                 const art = recipeArtOf({ id: plan.recipe_key, name: plan.recipe_name });
                 const gs = gi.reduce((a, i) => a + (estimator.est(i, storeKey)?.v ?? 0), 0);
