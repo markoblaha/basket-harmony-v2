@@ -115,3 +115,11 @@ html.g[data-pal] .bhm .hplay { background: rgb(var(--pal-t) / var(--pal-tint)); 
 .bhm .tpick.pal .tpt b { display: flex; align-items: center; gap: 6px; font-size: 16px; }
 .bhm .tpick.pal .tpt b .ico { width: 18px; height: 18px; color: var(--acc); }
 .bhm .tpick.pal .tpt small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--sec); }
+
+/* Karta Ochutnávača na stránke Recepty (src/styles/recipes.css): pozadie v tmavom odtieni farby témy,
+ * svetlo z fotky jedla len jemne (inak by mala vo všetkých témach hnedooranžový nádych). */
+html.g[data-pal] .bhm .tentry.thero:not(.sk) { background:
+  radial-gradient(90% 70% at 50% 30%, color-mix(in srgb, var(--pal-a2) 45%, transparent), transparent 70%),
+  linear-gradient(180deg, color-mix(in srgb, var(--pal-a2) 32%, #07070a) 0%, color-mix(in srgb, var(--pal-a2) 14%, #050507) 100%); }
+html.g[data-pal] .bhm .thero .th-amb { opacity: .28; mix-blend-mode: screen; }
+html.g[data-pal="grafit"] .bhm .tentry.thero:not(.sk) { background: radial-gradient(90% 70% at 50% 30%, rgb(255 255 255 / .12), transparent 70%), linear-gradient(180deg, #232327, #0c0c0e); }
