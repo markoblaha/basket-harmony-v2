@@ -240,6 +240,28 @@ export function RecipesPage() {
                 </>
               ) : (
                 <>
+                  {/* Ochutnávač – hlavný vstup stránky (pokyn majiteľa 30. 11.): veľká karta so striedajúcimi sa fotkami
+                      receptov, nad naplánovanými. Kým sa kniha načítava, drží si miesto (nič neposkočí). */}
+                  {recipes.isPending ? (
+                    <div className="tentry thero sk" aria-hidden="true" />
+                  ) : (
+                    shots.length > 0 && (
+                      <button type="button" className="tentry thero" onClick={() => navigate("/recipes/taste")}>
+                        <span className="th-ph" aria-hidden="true">
+                          {shots.map((p) => (
+                            <i key={p} className={`pic-${p}`} />
+                          ))}
+                        </span>
+                        <span className="te-tx">
+                          <b>{t("rk.tasteT")}</b>
+                          <small>{t("rk.tasteS")}</small>
+                        </span>
+                        <span className="te-go">
+                          <I n="play" />
+                        </span>
+                      </button>
+                    )
+                  )}
                   {pending.length > 0 && (
                     <>
                       <div className="h2">
@@ -283,22 +305,6 @@ export function RecipesPage() {
                     <Spinner />
                   ) : (
                   <>
-                  {shots.length > 0 && (
-                  <button type="button" className="tentry" onClick={() => navigate("/recipes/taste")}>
-                    <span className="te-ph">
-                      {shots.map((p) => (
-                        <i key={p} className={`pic-${p}`} />
-                      ))}
-                    </span>
-                    <span className="te-tx">
-                      <b>{t("rk.tasteT")}</b>
-                      <small>{t("rk.tasteS")}</small>
-                    </span>
-                    <span className="te-go">
-                      <I n="play" />
-                    </span>
-                  </button>
-                  )}
                   <div className="h2">{t("rk.cats")}</div>
                   <div className="cgrid">
                     {catTiles

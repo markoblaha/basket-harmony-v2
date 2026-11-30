@@ -11,3 +11,37 @@
   .rc-full-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .rc-full > .bottom-cta.no-tab { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
 }
+
+/* Ochutnávač ako hlavný vstup stránky Recepty (30. 11.): karta cez celú šírku, fotky receptov sa pomaly
+ * prelínajú a približujú, text a tlačidlo na stmavenom spodku. Mimo @layer – musí prebiť štýly mockupu (.tentry). */
+.bhm .tentry.thero { display: block; height: 232px; padding: 0; border-radius: 26px; background: #120e0b; isolation: isolate; }
+.bhm .tentry.thero::before { content: none; }
+.bhm .tentry.thero.sk { background: color-mix(in srgb, var(--fg) 8%, transparent); box-shadow: none; }
+.bhm .thero .th-ph { position: absolute; inset: 0; z-index: -1; }
+.bhm .thero .th-ph i { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; }
+.bhm .thero .th-ph i:first-child { opacity: 1; }
+/* Stmavenie: spodok pre text, jemná vineta hore pre hĺbku. */
+.bhm .thero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / .18) 0%, rgb(0 0 0 / 0) 34%, rgb(0 0 0 / .35) 58%, rgb(0 0 0 / .82) 100%); }
+.bhm .thero .te-tx { position: absolute; left: 18px; right: 84px; bottom: 16px; gap: 4px; }
+.bhm .thero .te-tx b { font-size: 28px; line-height: 1.1; letter-spacing: -.5px; text-shadow: 0 1px 12px rgb(0 0 0 / .35); }
+.bhm .thero .te-tx small { font-size: 14px; color: rgb(255 255 255 / .86); text-wrap: pretty; }
+.bhm .thero .te-go { position: absolute; right: 16px; bottom: 18px; width: 56px; height: 56px; }
+.bhm .thero .te-go .ico { width: 24px; height: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .bhm .thero .th-ph i { animation: th-fade 15s ease-in-out infinite; }
+  .bhm .thero .th-ph i:nth-child(2) { animation-delay: 5s; }
+  .bhm .thero .th-ph i:nth-child(3) { animation-delay: 10s; }
+  .bhm .thero .th-ph i:only-child { animation: th-zoom 15s ease-in-out infinite alternate; opacity: 1; }
+  .bhm .tentry.thero.sk { animation: th-sk 1.4s ease-in-out infinite; }
+}
+/* Každá fotka: zobrazí sa, pomaly sa priblíži a prelinie do ďalšej (3 fotky × 5 s). */
+@keyframes th-fade {
+  0% { opacity: 0; transform: scale(1.02); }
+  6% { opacity: 1; }
+  33% { opacity: 1; }
+  40% { opacity: 0; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+@keyframes th-sk { 50% { opacity: .55; } }
+@keyframes th-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
