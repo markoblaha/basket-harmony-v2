@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "issues": [
   {
    "id": "UX-001",
@@ -1023,6 +1023,20 @@
    "risk": "nízke – len nová voľba, Teplá kuchyňa a Sklo bez zmeny",
    "complexity": "M",
    "notes": "Overené: 36 obrazoviek × 320/393 px × Ľan/Noc 0 nálezov rozloženia, kontrast 0; fotky obrazoviek. Zvyšné nálezy axe (popisy grafov) sú staršie, len pre čítačku. Doplnené 29. 11.: Domov v Bistre má rozloženie z náhľadu (BistroHome: fotka naplánovaného receptu s Variť/Recept, najbližší nákup s kruhom a Začať nákup, prebiehajúci nákup, chýbajúce bločky, rady nákupov a receptov, výdavky) so skutočnými akciami (7/7 ťuknutí, tok nákupu 8/8); recept s fotkou, ktorá sa stráca do pozadia."
+  },
+  {
+   "id": "UI-016",
+   "category": "UI",
+   "severity": "P2",
+   "status": "Fixed",
+   "confidence": "confirmed",
+   "title": "5 farebných tém (Jantár, Oceán, Smaragd, Indigo, Grafit) namiesto Teplej kuchyne, Skla a Bistra",
+   "area": "`src/styles/palettes.css`, `public/bg/*.webp` (`tools/pozadia.py`), `theme/ThemeProvider.tsx`, `theme/statusBar.ts`, `index.html`, `more/AppearancePicker.tsx`, i18n `more.appearance.*`, `testy/preklikanie.cjs` (LOOKS)",
+   "actual": "Pokyn majiteľa 30. 11.: zo schválených náhľadov dať do testovacej appky všetkých 5 tém a pôvodné témy vymazať.",
+   "fix": "Jedna kostra (sklenené panely) + téma v data-pal: navrhnuté pozadie s hĺbkou a zrnom, prechod hlavných tlačidiel so svetlou hranou a farebným tieňom, sklenené okraje kariet a vrstvené tiene, farba témy aj na miestach natvrdo oranžových (cenovka receptu, fotoaparát, Ochutnávač, návodné okno). Text na farebnom podklade podľa jasu farby (Grafit). Lišta iPhonu vo farbe horného okraja pozadia. Uložené staré témy -> Jantár. Odstránené Bistro (BistroHome, bistro.css), náhľad /dizajn a experiment „pro“.",
+   "risk": "stredné – mení vzhľad všetkých obrazoviek; logika bez zmeny",
+   "complexity": "M",
+   "notes": "Svetlý režim: odkazy a zelená/červená o odtieň tmavšie (pozadie témy je sýtejšie ako pôvodná biela). Štýly .w v mockup.css ostali kvôli prototypu v Pomocníkovi."
   }
  ]
 }
