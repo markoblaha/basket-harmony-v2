@@ -34,17 +34,6 @@ import "./styles/analytics-v2.css";
 import "./styles/perf.css";
 import "./styles/bistro.css";
 import "./styles/live.css";
-import "./styles/pro.css";
-
-// Náhľad vzhľadu „pro“ (zatiaľ len pre tému Sklo): ?pro=1 zapne, ?pro=0 vypne; pamätá sa v zariadení.
-try {
-  const q = new URLSearchParams(location.search).get("pro");
-  if (q === "1") localStorage.setItem("bh.pro", "1");
-  if (q === "0") localStorage.removeItem("bh.pro");
-  document.documentElement.classList.toggle("pro", localStorage.getItem("bh.pro") === "1");
-} catch {
-  /* bez úložiska ostáva pôvodný vzhľad */
-}
 
 const queryClient = new QueryClient({
   defaultOptions: {

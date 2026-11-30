@@ -10,7 +10,6 @@ import { useProfiles } from "@/features/household/api";
 import { t } from "@/i18n";
 import { ICONS } from "./icons";
 import { EXTRA_ICONS } from "./icons-extra";
-import { LINE_ICONS, lineIcon } from "./icons-line";
 import { memberColor } from "./kit";
 import { useUnread } from "@/features/more/notif";
 
@@ -27,27 +26,6 @@ export function I({ n, w = "fill", s, cls = "" }: { n: string; w?: "fill" | "bol
 /** 3D emoji (Fluent) – obrázok z public/mk/em. */
 export function E({ k, s, cls = "" }: { k: string; s?: number; cls?: string }) {
   return <span className={`em em-${k} ${cls}`} style={s ? { width: s, height: s } : undefined} aria-hidden="true" />;
-}
-
-/** Ikona položky: 3D emoji, vo vzhľade „pro“ (html.pro) tenká čiarová ikona – CSS ukáže jednu z nich. */
-export function ItemIcon({ k, cat, s }: { k: string; cat?: string | null; s?: number }) {
-  return (
-    <>
-      <E k={k} s={s} />
-      <span className="lic" data-i={lineIcon(k, cat)} aria-hidden="true">
-        <svg viewBox="0 0 256 256" fill="currentColor" dangerouslySetInnerHTML={{ __html: LINE_ICONS[lineIcon(k, cat)] ?? "" }} />
-      </span>
-    </>
-  );
-}
-
-/** Samostatná čiarová ikona (vzhľad „pro“); mimo neho je skrytá CSS. */
-export function LineIc({ n }: { n: string }) {
-  return (
-    <span className="lic" aria-hidden="true">
-      <svg viewBox="0 0 256 256" fill="currentColor" dangerouslySetInnerHTML={{ __html: LINE_ICONS[n] ?? "" }} />
-    </span>
-  );
 }
 
 /** Okrúhle tlačidlo s ikonou v hlavičke. */

@@ -35,8 +35,6 @@ const LOOKS = [
   { name: "sklo-tmava", style: "glass", theme: "dark", scheme: "dark" },
   { name: "bistro-svetla", style: "bistro", theme: "light", scheme: "light" },
   { name: "bistro-tmava", style: "bistro", theme: "dark", scheme: "dark" },
-  { name: "pro-svetla", style: "glass", theme: "light", scheme: "light", pro: true },
-  { name: "pro-tmava", style: "glass", theme: "dark", scheme: "dark", pro: true },
 ];
 
 /** Id-čka pre obrazovky s detailom – načítané cez API ako testovací účet (len čítanie). */
@@ -204,9 +202,9 @@ if (require.main === module) (async () => {
       viewport: { width: Number(process.env.W) || 393, height: Number(process.env.H) || 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
       colorScheme: look.scheme, locale: "sk-SK",
     });
-    await ctx.addInitScript(([theme, style, pro]) => {
-      try { localStorage.setItem("bh.theme", theme); localStorage.setItem("bh.style", style); if (pro) localStorage.setItem("bh.pro", "1"); else localStorage.removeItem("bh.pro"); localStorage.setItem("bh.locale", "sk"); /* uvítanie len na obrazovke „uvitanie“, inak by prekrylo všetky */ if (location.search.includes("uvitanie")) localStorage.removeItem("bh.help"); else localStorage.setItem("bh.help", JSON.stringify({ started: true, off: true, firstHidden: true })); } catch { /* */ }
-    }, [look.theme, look.style, !!look.pro]);
+    await ctx.addInitScript(([theme, style]) => {
+      try { localStorage.setItem("bh.theme", theme); localStorage.setItem("bh.style", style); localStorage.setItem("bh.locale", "sk"); /* uvítanie len na obrazovke „uvitanie“, inak by prekrylo všetky */ if (location.search.includes("uvitanie")) localStorage.removeItem("bh.help"); else localStorage.setItem("bh.help", JSON.stringify({ started: true, off: true, firstHidden: true })); } catch { /* */ }
+    }, [look.theme, look.style]);
     const page = await ctx.newPage();
     const errs = [];
     page.on("pageerror", (e) => errs.push(`js: ${e.message}`));

@@ -12,7 +12,7 @@ import { t, tn } from "@/i18n";
 import { useSetting } from "@/lib/settings";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Ring } from "@/features/home/BistroHome";
-import { E, I, IB, ItemIcon, LineIc, Back, useScrolled } from "@/mockup/ui";
+import { E, I, IB, Back, useScrolled } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Avatars, Btn, eur, eur0, relDay, storeName } from "@/mockup/kit";
 import { art as recipeArtOf } from "@/features/recipes/mk";
@@ -231,7 +231,7 @@ export function ListView({
   const failRow = (f: FailedAdd) => (
     <div className="row fail" key={f.key} data-keep>
       <span className="th">
-        <ItemIcon k={estimator.emoji(f.name, f.categoryId)} cat={f.categoryId} />
+        <E k={estimator.emoji(f.name, f.categoryId)} />
       </span>
       <div className="tx">
         <b>
@@ -375,7 +375,6 @@ export function ListView({
                   <Fragment key={label}>
                     <button type="button" className="group" onClick={() => navigate(`/recipes/r/${encodeURIComponent(plan.recipe_key)}`)}>
                       {g && art.pic ? <span className={`gth pic-${art.pic}`} /> : <E k={art.e} />}
-                      <LineIc n="cooking-pot" />
                       <span className="gl">{label}</span>
                       {showEstimate && gs > 0 && <span className="tag">~{eur(gs)}</span>}
                     </button>
@@ -398,7 +397,7 @@ export function ListView({
                     {done.map((it) => (
                       <div className="row done" key={it.id}>
                         <span className="th">
-                          <ItemIcon k={estimator.emoji(it.name, it.category_id)} cat={it.category_id} />
+                          <E k={estimator.emoji(it.name, it.category_id)} />
                         </span>
                         <div className="tx">
                           <b>{it.name}</b>

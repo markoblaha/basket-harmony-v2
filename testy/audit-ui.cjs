@@ -100,9 +100,9 @@ const PERF_READ = () => {
       viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile,
       colorScheme: look.scheme, locale: "sk-SK", storageState: state,
     });
-    await ctx.addInitScript(([theme, style, pro]) => {
-      try { localStorage.setItem("bh.theme", theme); localStorage.setItem("bh.style", style); if (pro) localStorage.setItem("bh.pro", "1"); else localStorage.removeItem("bh.pro"); localStorage.setItem("bh.locale", "sk"); if (location.search.includes("uvitanie")) localStorage.removeItem("bh.help"); else localStorage.setItem("bh.help", JSON.stringify({ started: true, off: true, firstHidden: true })); } catch { /* */ }
-    }, [look.theme, look.style, !!look.pro]);
+    await ctx.addInitScript(([theme, style]) => {
+      try { localStorage.setItem("bh.theme", theme); localStorage.setItem("bh.style", style); localStorage.setItem("bh.locale", "sk"); if (location.search.includes("uvitanie")) localStorage.removeItem("bh.help"); else localStorage.setItem("bh.help", JSON.stringify({ started: true, off: true, firstHidden: true })); } catch { /* */ }
+    }, [look.theme, look.style]);
     await ctx.addInitScript(PERF_INIT);
     const page = await ctx.newPage();
     const errs = [];
