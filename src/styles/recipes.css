@@ -17,22 +17,28 @@
  * (pri každom otvorení stránky iný výber, RecipesPage), názov a biele tlačidlo ▶.
  * Pohyb: karty sa pri otvorení rozdajú z balíčka, potom sa každá jemne vznáša vlastným rytmom,
  * stredovou kartou občas prebehne lesk a svetlo pozadia pomaly pláva. Mimo @layer – prebíja mockup (.tentry). */
-.bhm .tentry.thero { display: block; height: 304px; padding: 0; border-radius: 28px; background: #100c0a; isolation: isolate; color: #fff;
+.bhm .tentry.thero { display: block; height: 304px; padding: 0; border-radius: 28px; overflow: hidden; background: #100c0a; isolation: isolate; color: #fff; transform: translateZ(0);
   box-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 24px 48px -24px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(255 255 255 / .08); }
 .bhm .tentry.thero::before { content: none; }
 .bhm .tentry.thero.sk { background: color-mix(in srgb, var(--fg) 8%, transparent); box-shadow: none; }
-.bhm .thero .th-amb { position: absolute; inset: -30%; z-index: -2; }
-.bhm .thero .th-amb i { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(42px) saturate(1.5) brightness(.62); }
+.bhm .thero .th-amb { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; clip-path: inset(0 round 28px); }
+.bhm .thero .th-amb i { position: absolute; inset: -30%; background-size: cover; background-position: center; filter: blur(42px) saturate(1.5) brightness(.62); }
 .bhm .thero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / .1), transparent 55%), linear-gradient(180deg, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .45) 100%); }
 
 /* Balíček: karta 1 na stred, 2–3 vedľa, 4–5 vzadu. Poloha je v premenných, aby ju mohol použiť aj pohyb. */
-.bhm .thero .th-ph { position: absolute; left: 50%; top: 18px; width: 0; height: 176px; }
-.bhm .thero .th-ph i { position: absolute; display: block; top: 6px; left: -62px; width: 124px; height: 166px; border-radius: 16px; overflow: hidden;
+/* Pás kariet cez celú šírku: orezaný do zaoblenia karty (iPhone pri pohybujúcich sa kartách inak orezanie
+ * podľa zaoblenia vynechá) a po stranách sa karty strácajú do stratena. */
+.bhm .thero .th-ph { position: absolute; inset: 0 0 auto; top: 0; height: 214px; overflow: hidden; border-radius: 28px 28px 0 0;
+  clip-path: inset(0 round 28px 28px 0 0);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, #000 80%, transparent 100%);
+  mask-composite: intersect; }
+.bhm .thero .th-ph i { position: absolute; display: block; top: 24px; left: calc(50% - 62px); width: 124px; height: 166px; border-radius: 16px; overflow: hidden;
   background-size: cover; background-position: center; outline: 1.5px solid rgb(255 255 255 / .85); outline-offset: -1.5px;
   box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 16px 32px -12px rgb(0 0 0 / .7);
   --x: 0px; --r: 0deg; --s: 1; --w: 1.5deg; --up: -7px; transform: translateX(var(--x)) rotate(var(--r)) scale(var(--s)); }
-.bhm .thero .th-ph i:nth-child(1) { z-index: 3; top: 0; left: -66px; width: 132px; height: 176px; --w: .8deg; --up: -6px; }
+.bhm .thero .th-ph i:nth-child(1) { z-index: 3; top: 18px; left: calc(50% - 66px); width: 132px; height: 176px; --w: .8deg; --up: -6px; }
 .bhm .thero .th-ph i:nth-child(2) { z-index: 2; --x: -74px; --r: -8deg; --s: .88; filter: brightness(.8); }
 .bhm .thero .th-ph i:nth-child(3) { z-index: 2; --x: 74px; --r: 8deg; --s: .88; filter: brightness(.8); --w: -1.5deg; }
 .bhm .thero .th-ph i:nth-child(4) { z-index: 1; --x: -136px; --r: -14deg; --s: .76; filter: brightness(.6); --w: 2deg; --up: -9px; }
