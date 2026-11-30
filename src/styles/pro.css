@@ -1,0 +1,101 @@
+/* Vzhľad „pro“ – náhľad pre tému Sklo (html.pro.g, zapína ?pro=1).
+ * Zásady: jednofarebné tlačidlá, pokojné pozadie, plné karty s jemnou linkou, čiarové ikony,
+ * jedna informačná linka pod názvom, nadpisy bez veľkých písmen. Farba len tam, kde nesie význam. */
+
+/* Čiarová ikona položky je mimo „pro“ skrytá (ukazuje sa 3D emoji). */
+.bhm .lic { display: none; }
+.bhm .note .nd { font-style: normal; }
+
+/* ---------------------------------------------------------------- farby */
+html.pro.g {
+  --pri: #1c1c1e; --onpri: #fff; --f-pri: #1c1c1e; --prish: 0 1px 2px rgb(0 0 0 / .12);
+  --f-pri-sh: 0 1px 2px rgb(0 0 0 / .12);
+  --acc: #1c1c1e; --acc2: #3a3a3c; --accs: rgb(17 17 19 / .07); --onacc: #fff; --selbg: rgb(17 17 19 / .05);
+  --toastacc: #fff; --veil: rgb(244 243 241 / .8);
+  --glass2: rgb(255 255 255 / .86); --card: rgb(255 255 255 / .86); --card2: rgb(17 17 19 / .05);
+  --sec: rgb(17 17 19 / .62); --ter: rgb(17 17 19 / .45);
+  --pro-line: rgb(17 17 19 / .08); --pro-hair: rgb(17 17 19 / .07); --pro-icon: rgb(17 17 19 / .72); --pro-ibg: rgb(17 17 19 / .045);
+  --gs-acc: #1c1c1e; --gs-btn: #1c1c1e; --gs-onbtn: #fff;
+}
+html.pro.g.t-d {
+  --pri: #f2f2f4; --onpri: #111113; --f-pri: #f2f2f4; --prish: 0 1px 2px rgb(0 0 0 / .4);
+  --f-pri-sh: 0 1px 2px rgb(0 0 0 / .4);
+  --acc: #f2f2f4; --acc2: #d9d9de; --accs: rgb(255 255 255 / .1); --onacc: #111113; --selbg: rgb(255 255 255 / .06);
+  --toastacc: #f2f2f4; --veil: rgb(9 9 11 / .78);
+  --glass2: rgb(30 30 33 / .82); --card: rgb(30 30 33 / .82); --card2: rgb(255 255 255 / .07);
+  --sec: rgb(255 255 255 / .62); --ter: rgb(255 255 255 / .42);
+  --pro-line: rgb(255 255 255 / .08); --pro-hair: rgb(255 255 255 / .09); --pro-icon: rgb(255 255 255 / .78); --pro-ibg: rgb(255 255 255 / .06);
+  --gs-acc: #f2f2f4; --gs-btn: #f2f2f4; --gs-onbtn: #111113;
+}
+
+/* Pozadie: tá istá fotka, ale bez farebného nádychu – len jemná hĺbka. */
+.pro.g .bhm .bgb { filter: blur(60px) saturate(.35); }
+
+/* Tlačidlá: bez prechodov, žiary a tieňa textu. */
+.pro.g .bhm .btn.pri, .pro.g .bhm .tmb, .pro.g .bhm .tmic.on .tmb { background: var(--pri); color: var(--onpri); text-shadow: none; box-shadow: var(--prish); }
+.pro.g .bhm .btn.pri .ico { color: inherit; }
+
+/* Karty: plné, jemná linka namiesto lesku. */
+.pro.g .bhm .card, .pro.g .bhm .lst { background: var(--card); box-shadow: inset 0 0 0 1px var(--pro-hair); border-radius: 20px; }
+
+/* ---------------------------------------------------------------- hlavička zoznamu */
+.pro.g .bhm .lt { font-size: 28px; line-height: 1.12; font-weight: 700; letter-spacing: -.6px; }
+.pro.g .bhm .lhead .meta { font-size: 14px; color: var(--sec); }
+.pro.g .bhm .est { padding: 16px 16px 16px 18px; }
+.pro.g .bhm .est .k { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; color: var(--sec); }
+.pro.g .bhm .est .price { font-size: 30px; font-weight: 700; letter-spacing: -.6px; }
+.pro.g .bhm .estm { font-size: 13px; }
+
+/* Nadpis skupiny (recept): veta, nie VEĽKÉ PÍSMENÁ; cena ako text. */
+.pro.g .bhm .group { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; color: var(--fg); opacity: 1; padding: 14px 4px 2px; gap: 10px; }
+.pro.g .bhm .group .gth { width: 30px; height: 30px; border-radius: 9px; flex: none; }
+.pro.g .bhm .group .gl { line-height: 1.25; }
+.pro.g .bhm .group .tag { background: none; box-shadow: none; padding: 0; color: var(--sec); font-weight: 500; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pro.g .bhm .group .em { display: none; }
+.pro.g .bhm .group .lic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--pro-ibg); color: var(--pro-icon); flex: none; }
+.pro.g .bhm .group .lic svg { width: 18px; height: 18px; }
+.pro.g .bhm .group .gth + .lic { display: none; }
+.pro.g .bhm .group.plain .ico { width: 18px; height: 18px; color: var(--sec); }
+
+/* ---------------------------------------------------------------- riadok položky */
+.pro.g .bhm .lst .row { min-height: 60px; padding: 10px 14px; gap: 12px; }
+.pro.g .bhm .lst > .row + .row::before, .pro.g .bhm .lst > .swr + .swr::before { left: 62px; background: var(--pro-line); }
+.pro.g .bhm .row .th { width: 36px; height: 36px; border-radius: 10px; background: var(--pro-ibg); box-shadow: none; color: var(--pro-icon); }
+.pro.g .bhm .row .th .em { display: none; }
+.pro.g .bhm .row .th .lic { display: grid; place-items: center; width: 22px; height: 22px; }
+.pro.g .bhm .row .th .lic svg { width: 22px; height: 22px; display: block; }
+.pro.g .bhm .row .tx > b { font-size: 16px; font-weight: 600; letter-spacing: -.1px; line-height: 1.25; }
+
+/* Jedna informačná linka: cena · cena za jednotku · výrobok · obchod. Žiadne farebné štítky. */
+.pro.g .bhm .row .sub { font-size: 13px; line-height: 1.35; gap: 0 5px; color: var(--sec); margin-top: 2px; }
+.pro.g .bhm .row .sub .pk { font-size: inherit; color: inherit; }
+.pro.g .bhm .row .sub .mk, .pro.g .bhm .row .sub .smk, .pro.g .bhm .row .sub .ap {
+  background: none; box-shadow: none; padding: 0; height: auto; border-radius: 0; font-size: inherit; font-weight: 400; color: inherit; }
+.pro.g .bhm .row .sub > span:first-child { flex-basis: 100%; }
+.pro.g .bhm .row .sub .mk { color: var(--ter); }
+.pro.g .bhm .row .sub .mk::before { display: none; }
+.pro.g .bhm .row .sub .mk:not(.same) + .mk::before { content: "·"; display: inline; width: auto; height: auto; border-radius: 0; background: none; margin-right: 5px; }
+.pro.g .bhm .row .sub .mk.same { display: none; }
+.pro.g .bhm .row .sub .mk i, .pro.g .bhm .row .sub .smk i { display: none; }
+.pro.g .bhm .row .sub .note { color: var(--fg); font-weight: 500; flex-basis: 100%; }
+.pro.g .bhm .row .sub .note .nd { display: none; }
+.pro.g .bhm .row .sub .note::first-letter { text-transform: uppercase; }
+.pro.g .bhm .row .sub .noprice { color: var(--ter); }
+
+/* Množstvo: tichý obrys namiesto plnej pilulky. */
+.pro.g .bhm .row .qty { height: 32px; min-width: 52px; padding: 0 10px; border-radius: 10px; background: none; box-shadow: inset 0 0 0 1px var(--pro-line); font-size: 14px; font-weight: 600; }
+.pro.g .bhm .row.done .th { opacity: .45; }
+
+/* ---------------------------------------------------------------- pás „Často kupuješ“ a pole */
+.pro.g .bhm .bb-lab:not(.wide) { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--sec); }
+.pro.g .bhm .bb { background: var(--card); box-shadow: inset 0 0 0 1px var(--pro-hair); }
+.pro.g .bhm .bb .em { display: none; }
+.pro.g .bhm .bb .lic { display: grid; place-items: center; width: 20px; height: 20px; color: var(--pro-icon); flex: none; margin: 0 2px 0 4px; }
+.pro.g .bhm .bb .lic svg { width: 20px; height: 20px; display: block; }
+.pro.g .bhm .bb.act { background: color-mix(in srgb, var(--fg) 12%, var(--card)); }
+
+/* ---------------------------------------------------------------- Domov a Nákupy (aby sedeli so zoznamom) */
+.pro.g .bhm .hsec-h h2, .pro.g .bhm .hub-g { text-transform: none; letter-spacing: -.1px; font-size: 17px; font-weight: 650; color: var(--fg); }
+.pro.g .bhm .hsec-h h2::before { display: none; }
+.pro.g .bhm .hsec-h button { font-size: 15px; font-weight: 500; color: var(--sec); }
+.pro.g .bhm .hplay, .pro.g .bhm .lgo { background: var(--pro-ibg); background-image: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--pro-line); }

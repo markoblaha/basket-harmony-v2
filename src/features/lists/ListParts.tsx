@@ -9,7 +9,7 @@ import { category, normalizeName } from "@/lib/categories";
 import { errorMessage } from "@/lib/errors";
 import { parseItemInput, unitLabel } from "@/lib/parseItem";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
-import { E, I, Seg, Stepper, SwipeRow } from "@/mockup/ui";
+import { E, I, ItemIcon, Seg, Stepper, SwipeRow } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, STORES, StoreTile, eur, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
@@ -72,8 +72,9 @@ export function unitPriceLabel(e: Estimate, qty = 1): string | null {
 }
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
-export function PriceLine({ e, kinds, listStore, note, by, bare, qty }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number }) {
+export function PriceLine({ e, kinds, listStore, note, by, bare, qty, name }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number; /** Názov položky – výrobok s rovnakým názvom („Mrkva“ pri Mrkve) je označený `same`. */ name?: string }) {
   const unit = e ? unitPriceLabel(e, qty) : null;
+  const tag = e ? productTag(e.price.product) : "";
   return (
     <span className={bare ? "sub-in" : "sub"}>
       {!e ? (
@@ -85,11 +86,16 @@ export function PriceLine({ e, kinds, listStore, note, by, bare, qty }: { e: Est
             {unit ? <small className="pk"> · {unit}</small> : null}
           </span>
           {/* s akým výrobkom odhad počíta; obchod len keď cena nie je z obchodu zoznamu */}
-          {kinds > 0 || e.price.product.brand ? <span className="mk ap">{productTag(e.price.product)}</span> : null}
+          {kinds > 0 || e.price.product.brand ? <span className={`mk ap${name && sameWord(tag, name) ? " same" : ""}`}>{tag}</span> : null}
           {e.price.store && !e.price.same && storeKeyOf(e.price.store) !== listStore ? <StoreMark store={e.price.store} /> : null}
         </>
       )}
-      {note ? <span className="note">· {note}</span> : null}
+      {note ? (
+        <span className="note">
+          <i className="nd">· </i>
+          {note}
+        </span>
+      ) : null}
       {by ? (
         <span className="avs sm">
           <i style={{ background: memberColor(by.id) }}>{by.name.trim().charAt(0).toUpperCase() || "?"}</i>
@@ -97,6 +103,15 @@ export function PriceLine({ e, kinds, listStore, note, by, bare, qty }: { e: Est
       ) : null}
     </span>
   );
+}
+
+/** Jednoslovný výrobok bez čísel, ktorý je len iným tvarom názvu položky (Citróny / Citrón). */
+export function sameWord(tag: string, name: string): boolean {
+  const a = normalizeName(tag);
+  const b = normalizeName(name);
+  if (!a || !b || /\d/.test(a) || a.includes(" ")) return false;
+  const n = Math.min(5, a.length - 1, b.length - 1);
+  return n >= 3 && a.slice(0, n) === b.slice(0, n);
 }
 
 /* ------------------------------------------------------------------ riadok položky */
@@ -143,11 +158,11 @@ export function ItemRow({
     <SwipeRow atMin={atMin} onPlus={() => onQty(bump(q, u, 1))} onMinus={() => onQty(bump(q, u, -1))} onDelete={onDelete} cls={`${sel ? "sel " : ""}${flash ? "flash" : ""}`} onTap={onOpen}>
       <div className="row" ref={ref}>
         <span className="th">
-          <E k={em} />
+          <ItemIcon k={em} cat={it.category_id} />
         </span>
         <div className="tx">
           <b>{label}</b>
-          <PriceLine e={e} kinds={kinds} listStore={listStore} note={note} by={by} qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1} />
+          <PriceLine e={e} name={label} kinds={kinds} listStore={listStore} note={note} by={by} qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1} />
         </div>
         {sel ? (
           <Stepper label={fmtQty(q, u)} minDisabled={atMin} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />
@@ -782,7 +797,7 @@ export function Composer({
           aria-label={t("li.pickAria", { name: c.name })}
         >
           {showIcon ? (
-            <E k={estimator.emoji(c.name, c.cat)} s={30} key={b ? `e${b.t}` : "e"} />
+            <ItemIcon k={estimator.emoji(c.name, c.cat)} cat={c.cat} s={30} key={b ? `e${b.t}` : "e"} />
           ) : (
             <span className="bb-pl">
               <I n="plus" w="bold" />
