@@ -28,7 +28,8 @@ import {
   type ShoppingList,
 } from "./api";
 import type { Estimator } from "./estimate";
-import { fmtQty } from "./ListParts";
+import type { Estimate } from "./itemCatalog";
+import { PriceLine, fmtQty } from "./ListParts";
 import type { AddOutcome } from "./useSmartAdd";
 import { shopNote } from "./recipeNote";
 
@@ -87,11 +88,12 @@ const qtyOf = (it: Item) => (it.quantity && it.quantity > 0 ? Number(it.quantity
  * poznámka) a vpravo výrazné množstvo. „Nemali“: potiahnutie doľava (aj dlhé podržanie / pravé tlačidlo),
  * pre čítačku skryté tlačidlo. Názov receptu sa tu neukazuje – v obchode len predlžoval riadok (pokyn majiteľa 30. 11.).
  */
-function ShopRow({ it, em, price, pending, onToggle, onNa }: { it: Item; em: string; price: number | null; pending?: "on" | "out"; onToggle: () => void; onNa: () => void }) {
+function ShopRow({ it, em, e, kinds, storeKey, pending, onToggle, onNa }: { it: Item; em: string; e: Estimate | null; kinds: number; storeKey: string | null; pending?: "on" | "out"; onToggle: () => void; onNa: () => void }) {
   const [dx, setDx] = useState(0);
   const drag = useRef<{ x: number; y: number; on: boolean } | null>(null);
   const moved = useRef(false);
   const { need, extra } = shopNote(it.note);
+  const q = qtyOf(it);
   const LIMIT = -84;
   return (
     <div className={`swr spw${dx < -6 ? " mv" : ""}`}>
@@ -104,18 +106,18 @@ function ShopRow({ it, em, price, pending, onToggle, onNa }: { it: Item; em: str
         style={dx ? { transform: `translateX(${dx}px)` } : undefined}
         role="checkbox"
         aria-checked={!!pending}
-        aria-label={`${it.name}, ${fmtQty(qtyOf(it), it.unit)}`}
+        aria-label={`${it.name}, ${fmtQty(q, it.unit)}`}
         tabIndex={0}
-        onKeyDown={(e) => (e.key === " " || e.key === "Enter") && (e.preventDefault(), onToggle())}
-        onPointerDown={(e) => {
-          drag.current = { x: e.clientX, y: e.clientY, on: false };
+        onKeyDown={(ev) => (ev.key === " " || ev.key === "Enter") && (ev.preventDefault(), onToggle())}
+        onPointerDown={(ev) => {
+          drag.current = { x: ev.clientX, y: ev.clientY, on: false };
           moved.current = false;
         }}
-        onPointerMove={(e) => {
+        onPointerMove={(ev) => {
           const d = drag.current;
           if (!d) return;
-          const x = e.clientX - d.x;
-          if (!d.on && Math.abs(x) > 10 && Math.abs(x) > Math.abs(e.clientY - d.y)) d.on = true;
+          const x = ev.clientX - d.x;
+          if (!d.on && Math.abs(x) > 14 && Math.abs(x) > Math.abs(ev.clientY - d.y) * 1.5) d.on = true;
           if (d.on) {
             moved.current = true;
             setDx(Math.max(-140, Math.min(0, x)));
@@ -133,8 +135,8 @@ function ShopRow({ it, em, price, pending, onToggle, onNa }: { it: Item; em: str
         onClick={() => {
           if (!moved.current) onToggle();
         }}
-        onContextMenu={(e) => {
-          e.preventDefault();
+        onContextMenu={(ev) => {
+          ev.preventDefault();
           onNa();
         }}
       >
@@ -143,9 +145,13 @@ function ShopRow({ it, em, price, pending, onToggle, onNa }: { it: Item; em: str
           <b>
             <span className="stk">{it.name}</span>
           </b>
-          {(price != null || need || extra) && (
+          {/* množstvo · odhad ceny · cena za kg/l/ks, výrobok a obchod (ako pôvodne), menším písmom */}
+          <span className="sub spl">
+            <span className="spq2">{fmtQty(q, it.unit)}</span>
+            <PriceLine e={e} kinds={kinds} listStore={storeKey} bare qty={it.unit === "ks" || !it.unit ? q : 1} />
+          </span>
+          {(need || extra) && (
             <span className="spm">
-              {price != null && <span className="spc">~{eur(price)}</span>}
               {need && (
                 <span className="spc rec">
                   <I n="cooking-pot" />
@@ -156,8 +162,7 @@ function ShopRow({ it, em, price, pending, onToggle, onNa }: { it: Item; em: str
             </span>
           )}
         </div>
-        <span className="spq">{fmtQty(qtyOf(it), it.unit)}</span>
-        <button type="button" className="sr-only" onClick={(e) => (e.stopPropagation(), onNa())}>
+        <button type="button" className="sr-only" onClick={(ev) => (ev.stopPropagation(), onNa())}>
           {t("sp.na")}: {it.name}
         </button>
       </div>
@@ -230,6 +235,7 @@ export function ShopScreen({
   const open = all.filter((i) => i.status === "OPEN");
   const done = all.filter((i) => i.status === "PURCHASED").sort((a, b) => (b.purchased_at ?? "").localeCompare(a.purchased_at ?? ""));
   const doneV = done.reduce((a, i) => a + (estimator.est(i, storeKey)?.v ?? 0), 0);
+  const leftV = open.reduce((a, i) => a + (estimator.est(i, storeKey)?.v ?? 0), 0);
   const cats = useMemo(() => [...new Set(all.map((i) => i.category_id))].sort((a, b) => storeRouteOrder(a) - storeRouteOrder(b)), [all]);
   const curCat = cats.find((c) => open.some((i) => i.category_id === c));
 
@@ -329,12 +335,17 @@ export function ShopScreen({
           </div>
         )}
         <div className="sc">
-          <header className="nb shopnb">
+          {/* Hlavička nákupu (pokyn majiteľa 30. 11.): obchod a čas, celý názov zoznamu, tri čísla a plynulý pruh postupu. */}
+          <header className="nb shopnb shx">
             <div className="snb-row">
               <IB n="x" label={t("sp.close")} onClick={close} />
-              <div className="grow snb-t">
-                <div className="t1">{t("sp.youShop", { name: storeName(storeKey) ?? list.name })}</div>
-                <div className="snb-s">{t("sp.sub", { time: hhmm(session.started_at), cart: eur(doneV), n: open.length })}</div>
+              <div className="grow shx-t">
+                <div className="shx-n">{list.name}</div>
+                <div className="shx-k">
+                  <span className="shx-dot" aria-hidden="true" />
+                  {t("sp.kShop")}
+                  {storeName(storeKey) ? ` · ${storeName(storeKey)}` : ""} · {t("sp.since2", { time: hhmm(session.started_at) })}
+                </div>
               </div>
               {wake && (
                 <span className="snb-wake" title={t("sp.wake")} aria-label={t("sp.wake")}>
@@ -343,17 +354,26 @@ export function ShopScreen({
               )}
               <HelpBtn screen="m-shop" />
             </div>
-            <div className="snb-seg" role="progressbar" aria-valuemin={0} aria-valuemax={n} aria-valuenow={done.length} aria-label={t("sp.progress", { done: done.length, n })}>
-              <span className="segs" style={{ gap: n > 40 ? 1.5 : n > 20 ? 2 : 3 }}>
-                {Array.from({ length: n }, (_, k) => (
-                  <i key={k} className={k < done.length ? (k === done.length - 1 && lastFill.current === done.length ? "d n" : "d") : ""} />
-                ))}
-              </span>
-              <b>
-                {done.length}
-                <small>/{n}</small>
-              </b>
+            <div className="shx-stats">
+              <div>
+                <span>{t("sp.kCart")}</span>
+                <b>{eur(doneV)}</b>
+              </div>
+              <div>
+                <span>{t("sp.kLeft")}</span>
+                <b>{leftV > 0 ? `~${eur(leftV)}` : "–"}</b>
+              </div>
+              <div className="r">
+                <span>{t("sp.kItems")}</span>
+                <b>
+                  {done.length}
+                  <small>/{n}</small>
+                </b>
+              </div>
             </div>
+            <span className="shx-bar" role="progressbar" aria-valuemin={0} aria-valuemax={n} aria-valuenow={done.length} aria-label={t("sp.progress", { done: done.length, n })}>
+              <i style={{ width: `${n ? Math.round((done.length / n) * 100) : 0}%` }} />
+            </span>
           </header>
           <div className="body">
             {pending.map((r) => {
@@ -409,7 +429,9 @@ export function ShopScreen({
                         key={it.id}
                         it={it}
                         em={estimator.emoji(it.name, it.category_id)}
-                        price={estimator.est(it, storeKey)?.v ?? null}
+                        e={estimator.est(it, storeKey)}
+                        kinds={estimator.resolve(it.name)?.kinds ?? 1}
+                        storeKey={storeKey}
                         pending={pend[it.id]}
                         onToggle={() => toggle(it)}
                         onNa={() => {
