@@ -7,6 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { ErrorState } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { ManualExpenseSheet } from "@/features/receipts/AddFlow";
 import { errorMessage } from "@/lib/errors";
 import { formatCalendarDate, formatNumber, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -54,6 +55,8 @@ export function MoneyPage() {
   const tl = useTimeline(household.id, per, off, show);
   const missing = useMissingSizes(household.id).data?.length ?? 0;
   const [budgetOpen, setBudgetOpen] = useState(false);
+  // Ručný výdavok bez bločku (trh, hotovosť…) – priamo z Výdavkov, kam patrí.
+  const [manualOpen, setManualOpen] = useState(false);
   const [lens, setLens] = useState<"cat" | "store">("cat");
   const [dsel, setDsel] = useState<string | null>(null);
   const [allCats, setAllCats] = useState(false);
@@ -223,6 +226,7 @@ export function MoneyPage() {
         title={t("mn.title")}
         right={
           <>
+            <IB n="plus" label={t("mn.addManual")} onClick={() => setManualOpen(true)} />
             <IB n="magnifying-glass" label={t("mn.search")} onClick={() => navigate("/analytics/products")} />
             <IB n="camera" label={t("sp.photo")} onClick={() => navigate("/scan")} />
             <HelpBtn screen="money" />
@@ -345,6 +349,7 @@ export function MoneyPage() {
         </div>
       </div>
       <BudgetSheet key={String(budget)} open={budgetOpen} onClose={() => setBudgetOpen(false)} budget={budget} spent={per === "month" ? total : 0} />
+      <ManualExpenseSheet open={manualOpen} onClose={() => setManualOpen(false)} householdId={household.id} />
     </div>
   );
 }

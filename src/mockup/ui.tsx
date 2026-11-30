@@ -124,11 +124,11 @@ export function MkHeader({ title, back, right, children, style, bodyClass = "" }
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
             </header>
           ) : (
-            // Hlavná záložka: nastavenia a názov obrazovky v jednom riadku navrchu, vpravo akcie.
+            // Hlavná záložka: vľavo nastavenia, vpravo akcie. Názov obrazovky je v spodnej lište – navrchu len pre čítačku.
             <header className="nb nb-main">
               <div className="nbm">
                 <MeBtn />
-                <h1 className="nbm-t">{title}</h1>
+                <h1 className="sr-only">{title}</h1>
               </div>
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
             </header>

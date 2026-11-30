@@ -238,6 +238,7 @@ export const skAnalytics = {
   "pp.typePart": "Napíš časť názvu produktu.",
   "period.prevSame": "rovnako dlhé obdobie predtým",
   "mn.title": "Výdavky",
+  "mn.addManual": "Zadať výdavok ručne",
   "mn.titleG": "Výdavky · {per}",
   "mn.week": "Týždeň",
   "mn.year": "Rok",
