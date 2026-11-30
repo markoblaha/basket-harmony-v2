@@ -28,9 +28,8 @@ import {
   type ShoppingList,
 } from "./api";
 import type { Estimator } from "./estimate";
-import { fmtQty } from "./ListParts";
+import { PriceLine, fmtQty } from "./ListParts";
 import type { AddOutcome } from "./useSmartAdd";
-import { shopNote } from "./recipeNote";
 
 const hhmm = (iso: string) => formatDateTime(iso, { hour: "numeric", minute: "2-digit" });
 export function ago(iso: string) {
@@ -81,89 +80,6 @@ function CkIcon({ em, on }: { em: string; on: boolean }) {
 }
 
 const qtyOf = (it: Item) => (it.quantity && it.quantity > 0 ? Number(it.quantity) : 1);
-
-/**
- * Riadok v režime nákupu: obrázok (ťuk = do košíka), názov, malé značky (odhad ceny, potreba receptu, vlastná
- * poznámka) a vpravo výrazné množstvo. „Nemali“: potiahnutie doľava (aj dlhé podržanie / pravé tlačidlo),
- * pre čítačku skryté tlačidlo. Názov receptu sa tu neukazuje – v obchode len predlžoval riadok (pokyn majiteľa 30. 11.).
- */
-function ShopRow({ it, em, price, pending, onToggle, onNa }: { it: Item; em: string; price: number | null; pending?: "on" | "out"; onToggle: () => void; onNa: () => void }) {
-  const [dx, setDx] = useState(0);
-  const drag = useRef<{ x: number; y: number; on: boolean } | null>(null);
-  const moved = useRef(false);
-  const { need, extra } = shopNote(it.note);
-  const LIMIT = -84;
-  return (
-    <div className={`swr spw${dx < -6 ? " mv" : ""}`}>
-      <div className={`spw-bg${dx <= LIMIT ? " arm" : ""}`} aria-hidden="true">
-        <I n="prohibit" w="bold" />
-        {t("sp.naShort")}
-      </div>
-      <div
-        className={`row tap spr${pending ? " ck" : ""}${pending === "out" ? " ckout" : ""}${drag.current?.on ? " drag" : ""}`}
-        style={dx ? { transform: `translateX(${dx}px)` } : undefined}
-        role="checkbox"
-        aria-checked={!!pending}
-        aria-label={`${it.name}, ${fmtQty(qtyOf(it), it.unit)}`}
-        tabIndex={0}
-        onKeyDown={(e) => (e.key === " " || e.key === "Enter") && (e.preventDefault(), onToggle())}
-        onPointerDown={(e) => {
-          drag.current = { x: e.clientX, y: e.clientY, on: false };
-          moved.current = false;
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d) return;
-          const x = e.clientX - d.x;
-          if (!d.on && Math.abs(x) > 10 && Math.abs(x) > Math.abs(e.clientY - d.y)) d.on = true;
-          if (d.on) {
-            moved.current = true;
-            setDx(Math.max(-140, Math.min(0, x)));
-          }
-        }}
-        onPointerUp={() => {
-          if (dx <= LIMIT) onNa();
-          drag.current = null;
-          setDx(0);
-        }}
-        onPointerCancel={() => {
-          drag.current = null;
-          setDx(0);
-        }}
-        onClick={() => {
-          if (!moved.current) onToggle();
-        }}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          onNa();
-        }}
-      >
-        <CkIcon em={em} on={!!pending} />
-        <div className="tx">
-          <b>
-            <span className="stk">{it.name}</span>
-          </b>
-          {(price != null || need || extra) && (
-            <span className="spm">
-              {price != null && <span className="spc">~{eur(price)}</span>}
-              {need && (
-                <span className="spc rec">
-                  <I n="cooking-pot" />
-                  {t("sp.recipeNeed", { qty: need })}
-                </span>
-              )}
-              {extra && <span className="spc note">{extra}</span>}
-            </span>
-          )}
-        </div>
-        <span className="spq">{fmtQty(qtyOf(it), it.unit)}</span>
-        <button type="button" className="sr-only" onClick={(e) => (e.stopPropagation(), onNa())}>
-          {t("sp.na")}: {it.name}
-        </button>
-      </div>
-    </div>
-  );
-}
 const SEEN_REQ = new Set<string>();
 
 export function ShopScreen({
@@ -190,22 +106,6 @@ export function ShopScreen({
   /** Nákup sa začal na otvorenom zozname – okno vyjde zdola (pri príchode z inej obrazovky sa neanimuje). */
   enter?: boolean;
 }) {
-  // Nápoveda „potiahni doľava = nemali“, kým to človek raz neurobí (v zariadení).
-  const [swipeSeen, setSwipeSeen] = useState(() => {
-    try {
-      return localStorage.getItem("bh.shopSwipe") === "1";
-    } catch {
-      return false;
-    }
-  });
-  const seenSwipe = () => {
-    setSwipeSeen(true);
-    try {
-      localStorage.setItem("bh.shopSwipe", "1");
-    } catch {
-      /* bez uloženia nápoveda len ostane */
-    }
-  };
   const g = useTheme().style === "glass";
   const gl = g ? " glass2" : "";
   const toast = useToast();
@@ -219,6 +119,7 @@ export function ShopScreen({
     const id = setInterval(() => tick((x) => x + 1), 60_000);
     return () => clearInterval(id);
   }, []);
+  const [menu, setMenu] = useState<string | null>(null);
   const [showDone, setShowDone] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
 
@@ -328,7 +229,7 @@ export function ShopScreen({
             <div className="veil" />
           </div>
         )}
-        <div className="sc">
+        <div className="sc" onClick={() => menu && setMenu(null)}>
           <header className="nb shopnb">
             <div className="snb-row">
               <IB n="x" label={t("sp.close")} onClick={close} />
@@ -388,7 +289,6 @@ export function ShopScreen({
                 </div>
               );
             })}
-            {open.length > 0 && !swipeSeen && <p className="sp-hint">{t("sp.swipeHint")}</p>}
             {cats.map((c) => {
               const its = open.filter((i) => i.category_id === c);
               if (!its.length) return null;
@@ -405,19 +305,58 @@ export function ShopScreen({
                   </div>
                   <div className={`lst big${gl}`}>
                     {its.map((it) => (
-                      <ShopRow
+                      <div
                         key={it.id}
-                        it={it}
-                        em={estimator.emoji(it.name, it.category_id)}
-                        price={estimator.est(it, storeKey)?.v ?? null}
-                        pending={pend[it.id]}
-                        onToggle={() => toggle(it)}
-                        onNa={() => {
-                          seenSwipe();
-                          update.mutate({ id: it.id, patch: { status: "UNAVAILABLE" } }, { onError: fail });
-                          toast.show(t("sp.naToast", { name: it.name }), "info", { undo: () => update.mutate({ id: it.id, patch: { status: "OPEN" } }, { onError: fail }) });
+                        className={`row tap${pend[it.id] ? " ck" : ""}${pend[it.id] === "out" ? " ckout" : ""}`}
+                        onClick={() => toggle(it)}
+                        onContextMenu={(e) => {
+                          e.preventDefault();
+                          setMenu(it.id);
                         }}
-                      />
+                        role="checkbox"
+                        aria-checked={!!pend[it.id]}
+                        aria-label={it.name}
+                      >
+                        <CkIcon em={estimator.emoji(it.name, it.category_id)} on={!!pend[it.id]} />
+                        <div className="tx">
+                          <b>
+                            <span className="stk">{it.name}</span>
+                          </b>
+                          <span className="sub">
+                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={it.note} bare />
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="more"
+                          aria-label={t("sp.more")}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setMenu(menu === it.id ? null : it.id);
+                          }}
+                        >
+                          <I n="dots-three-vertical" w="bold" />
+                        </button>
+                        {menu === it.id && (
+                          <div className="rmenu" onClick={(e) => e.stopPropagation()}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                update.mutate({ id: it.id, patch: { status: "UNAVAILABLE" } }, { onError: fail });
+                                setMenu(null);
+                                toast.show(t("sp.naToast", { name: it.name }), "info", { undo: () => update.mutate({ id: it.id, patch: { status: "OPEN" } }, { onError: fail }) });
+                              }}
+                            >
+                              <I n="prohibit" />
+                              {t("sp.na")}
+                            </button>
+                            <button type="button" onClick={() => setMenu(null)}>
+                              <I n="x" w="bold" />
+                              {t("sp.cancel")}
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     ))}
                   </div>
                 </Fragment>

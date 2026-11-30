@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { needOnly, shopNote } from "./recipeNote";
+import { needOnly } from "./recipeNote";
 
 describe("needOnly – poznámka suroviny z receptu", () => {
   it("vynechá veľkosť balenia, keď je uvedené potrebné množstvo", () => {
@@ -18,16 +18,5 @@ describe("needOnly – poznámka suroviny z receptu", () => {
     expect(needOnly("potrebné 2 lyžice")).toBe("potrebné 2 lyžice");
     expect(needOnly("bez laktózy")).toBe("bez laktózy");
     expect(needOnly("")).toBe("");
-  });
-});
-
-describe("shopNote", () => {
-  it("v obchode len potreba receptu, bez názvu receptu a balenia", () => {
-    expect(shopNote("670 g · potrebné 2 ks · na Znojemský guláš s parenou knedľou")).toEqual({ need: "2 ks", extra: "" });
-    expect(shopNote("10 g · potrebné 1 lyžička · na Znojemský guláš")).toEqual({ need: "1 lyžička", extra: "" });
-  });
-  it("vlastná poznámka ostane", () => {
-    expect(shopNote("bez laktózy")).toEqual({ need: "", extra: "bez laktózy" });
-    expect(shopNote(null)).toEqual({ need: "", extra: "" });
   });
 });
