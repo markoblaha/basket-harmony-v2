@@ -5,7 +5,7 @@
  * Dáta: zoznamy, nákupy a bločky z features/lists/api, recepty z features/recipes/api.
  */
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { ErrorState, Spinner } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
@@ -143,7 +143,10 @@ export function HomePage() {
   // panel akcií naplánovaného receptu (ťuk na riadok)
   const [planOpen, setPlanOpen] = useState<string | null>(null);
   // panel „Chýbajúce bločky“ (ťuk na kartu Treba vybaviť)
-  const [missOpen, setMissOpen] = useState(false);
+  // Je v adrese (/?bloky=1), aby sa po kroku späť z nákupu alebo fotenia panel otvoril znova (nie holý Domov).
+  const [params, setParams] = useSearchParams();
+  const missOpen = params.get("bloky") === "1";
+  const setMissOpen = (v: boolean) => setParams(v ? { bloky: "1" } : {}, { replace: true });
   // Práve pridaný nákup a naplánovaný recept (z Receptov): na Domove sa rozsvietia. Stav z navigácie sa hneď zmaže,
   // aby sa pri návrate späť nerozsvietili znova.
   const location = useLocation();

@@ -3,7 +3,7 @@
  * Zoznam ukončených nákupov so stavom bločku; detail: spolu, Odfotiť bloček, kúpené položky, Nakúpiť znova.
  */
 import { useMemo, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { ErrorState, Spinner } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -125,7 +125,13 @@ export function HistoryDetailPage() {
   const [busy, setBusy] = useState(false);
   const { drop, busy: busyDrop } = useDropReceipts(household.id);
   const list = (lists.data ?? []).find((l) => l.id === id);
-  const back = <Back label={t("ls.history")} onClick={() => navigate("/history")} />;
+  // Otvorené zo zoznamu chýbajúcich bločkov (Domov / Výdavky) → späť o krok, tam kde zoznam bol.
+  const fromMissing = (useLocation().state as { back?: string } | null)?.back === "missing";
+  const back = fromMissing ? (
+    <Back label={t("home.missingSheet")} onClick={() => navigate(-1)} />
+  ) : (
+    <Back label={t("ls.history")} onClick={() => navigate("/history")} />
+  );
 
   if (lists.isPending || items.isPending) return <Spinner />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;

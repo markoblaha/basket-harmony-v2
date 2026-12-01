@@ -56,9 +56,10 @@ const tripSub = (l: ShoppingList, n: number) =>
 export function MissingRow({ list, bought, onNav, onDrop }: { list: ShoppingList; bought: number; onNav?: () => void; onDrop: () => void }) {
   const navigate = useNavigate();
   const k = storeKeyOf(list.name);
+  // Detail nákupu aj fotenie vedia, že sa vracia sem (krok späť, nie História nákupov).
   const go = (to: string) => {
     onNav?.();
-    navigate(to);
+    navigate(to, { state: { back: "missing" } });
   };
   return (
     <div className="mtrip has-hit">
@@ -109,7 +110,7 @@ export function MissingSheet({ householdId, open, onClose }: { householdId: stri
       <div className="sh-body">
         <div className="lst mlst">
           {trips.map((l) => (
-            <MissingRow key={l.id} list={l} bought={stats?.get(l.id)?.bought ?? 0} onNav={close} onDrop={() => dropOne(l.id)} />
+            <MissingRow key={l.id} list={l} bought={stats?.get(l.id)?.bought ?? 0} onNav={() => setConfirm(false)} onDrop={() => dropOne(l.id)} />
           ))}
         </div>
       </div>

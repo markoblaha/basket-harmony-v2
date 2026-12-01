@@ -6,7 +6,7 @@
  * hneď zavrie – AI číta na pozadí a výsledok sa objaví sám (pokyn majiteľa 1. 12. 2026: nečakať na AI).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { MAX_PAGES, useReceipt, type ReceiptItem } from "@/features/receipts/api";
@@ -89,6 +89,7 @@ export function ScanScreen() {
   const navigate = useNavigate();
   const toast = useToast();
   const [params] = useSearchParams();
+  const location = useLocation();
   const listId = params.get("nakup");
   // Otvorené hneď po ukončení nákupu (Odfotiť bloček): zavretie bez fotky = bloček príde neskôr (Treba vybaviť).
   const afterShop = params.get("po") === "1";
@@ -107,7 +108,8 @@ export function ScanScreen() {
   const storeKey = storeKeyOf(list?.name);
 
   const leave = () => {
-    if (listId) navigate(`/history/${listId}`, { replace: true });
+    // zo zoznamu chýbajúcich bločkov: detail nákupu si pamätá, že späť vedie do zoznamu
+    if (listId) navigate(`/history/${listId}`, { replace: true, state: location.state });
     // Späť len v rámci appky; otvorené priamo (upozornenie, odkaz) → Bločky, kde vidno, ako sa bloček číta.
     else if (((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0) navigate(-1);
     else navigate("/receipts", { replace: true });
