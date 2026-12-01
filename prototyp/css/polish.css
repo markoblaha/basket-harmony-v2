@@ -1034,3 +1034,5 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .mrc .mrc-open { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mrc .mrc-open:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 8px; }
 .mrc .mrc-open:active { opacity: .6; }
+/* Posun z Domova (?chyba=1): karta nákupov bez bločku zastane pod hornou lištou, nie pod ňou. */
+.mrc { scroll-margin-top: calc(env(safe-area-inset-top) + 76px); }
