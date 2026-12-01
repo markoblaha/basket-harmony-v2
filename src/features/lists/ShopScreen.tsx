@@ -32,6 +32,7 @@ import { PriceLine, fmtQty } from "./ListParts";
 import type { AddOutcome } from "./useSmartAdd";
 import { recipeNeed } from "./recipeNote";
 import { ShopBar, type JustAdded } from "./ShopBar";
+import { useRecipePlans } from "@/features/recipes/api";
 
 export function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -108,6 +109,11 @@ export function ShopScreen({
   enter?: boolean;
 }) {
   const g = useTheme().style === "glass";
+  // Recepty, na ktoré sa nakupuje – malý riadok nad lištou postupu (dlhé sa posúvajú). Hore je obchod; bez neho
+  // vlastný názov zoznamu, a keď sa zoznam volá podľa receptu, len „Nákup“ (recept je v riadku pod ním).
+  const plans = useRecipePlans(householdId);
+  const tripRecipes = [...new Set((plans.data ?? []).filter((p) => p.list_id === list.id && p.status === "PENDING").map((p) => p.recipe_name.trim()).filter(Boolean))];
+  const tripLabel = storeName(storeKey) ?? (tripRecipes.includes(list.name.trim()) ? t("sp.trip") : list.name);
   const gl = g ? " glass2" : "";
   const toast = useToast();
   const wake = useWake();
@@ -238,7 +244,8 @@ export function ShopScreen({
           <header className="nb shopnb sbn">
             <ShopBar
               storeKey={storeKey}
-              storeLabel={storeName(storeKey) ?? list.name}
+              storeLabel={tripLabel}
+              recipes={tripRecipes}
               startedAt={session.started_at}
               done={done.length}
               total={n}

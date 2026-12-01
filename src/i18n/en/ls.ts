@@ -365,6 +365,8 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "sp.left": "Left",
   "sp.leftAria": "{n} items left",
   "sp.cartAria": "{cart} in the cart",
+  "sp.trip": "Shopping",
+  "sp.recipes": "Recipes: {names}",
   "sp.now": "Now: {name}",
   "sp.newReq": "New request",
   "sp.add": "Add",

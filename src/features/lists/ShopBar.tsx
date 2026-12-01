@@ -4,7 +4,7 @@
  * v akomkoľvek poradí, s míľnikmi 25/50/75 %). Pri vložení položky sa riadok so stavom na chvíľu vymení za
  * potvrdenie „✓ Chlieb +1,09 €“, kruh pruží a svetelná hlava lišty vyšle vlnu. Štýly: src/styles/shopbar.css.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { t } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { StoreTile, eur } from "@/mockup/kit";
@@ -51,11 +51,72 @@ function useElapsed(startedAt: string) {
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
+/**
+ * Recepty nákupu v jednom riadku malým písmom. Keď sa nezmestia, text sa po chvíli pokojne posunie doľava a plynule
+ * nadviaže od začiatku (ako dlhý názov skladby), s prestávkou na začiatku; ťuknutím sa zastaví. Pri „Obmedziť
+ * pohyb“ sa neposúva (skončí trojbodkou). Čítačka dostane celý text raz.
+ */
+function RecipeLine({ names }: { names: string[] }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const row = useRef<HTMLSpanElement>(null);
+  const txt = useRef<HTMLSpanElement>(null);
+  const anim = useRef<Animation | null>(null);
+  const [moving, setMoving] = useState(false);
+  const text = names.join("  ·  ");
+  useLayoutEffect(() => {
+    const b = box.current, r = row.current, x = txt.current;
+    if (!b || !r || !x) return;
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let w = -1;
+    const measure = () => {
+      const tw = Math.ceil(x.getBoundingClientRect().width);
+      const over = !still && tw - b.clientWidth > 2;
+      if (over === !!anim.current && tw === w) return;
+      w = tw;
+      anim.current?.cancel();
+      anim.current = null;
+      setMoving(over);
+      if (!over || !r.animate) return;
+      // posun o celý text + medzeru (druhá kópia nadviaže), ~32 px/s, na začiatku 2,5 s prestávka
+      const dx = w + 36, move = (dx / 32) * 1000, hold = 2500, dur = move + hold;
+      anim.current = r.animate(
+        [{ transform: "translateX(0)" }, { transform: "translateX(0)", offset: hold / dur }, { transform: `translateX(${-dx}px)` }],
+        { duration: dur, iterations: Infinity, easing: "linear" },
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(b);
+    return () => {
+      ro.disconnect();
+      anim.current?.cancel();
+      anim.current = null;
+    };
+  }, [text]);
+  const toggle = () => {
+    const a = anim.current;
+    if (a) a.playState === "paused" ? a.play() : a.pause();
+  };
+  return (
+    <div className="sb-rc">
+      <I n="cooking-pot" />
+      <span ref={box} className={`sb-rcb${moving ? " mv" : ""}`} onClick={toggle}>
+        <span className="sr-only">{t("sp.recipes", { names: names.join(", ") })}</span>
+        <span ref={row} className="sb-rct" aria-hidden="true">
+          <span ref={txt}>{text}</span>
+          {moving && <span className="cp">{text}</span>}
+        </span>
+      </span>
+    </div>
+  );
+}
+
 export type JustAdded = { key: string; name: string; price: number | null };
 
 export function ShopBar({
   storeKey,
   storeLabel,
+  recipes,
   startedAt,
   done,
   total,
@@ -68,6 +129,8 @@ export function ShopBar({
   storeKey: string | null;
   /** Obchod, inak názov zoznamu. */
   storeLabel: string;
+  /** Recepty, na ktoré sa nakupuje (malý riadok nad lištou postupu). */
+  recipes: string[];
   startedAt: string;
   done: number;
   total: number;
@@ -127,7 +190,7 @@ export function ShopBar({
 
         <div className="sb-l1">
           <span className="live" aria-hidden="true" />
-          <StoreTile k={storeKey} n={storeLabel} s={18} />
+          {storeKey && <StoreTile k={storeKey} n={storeLabel} s={18} />}
           <b className="sb-store">{storeLabel}</b>
           <i className="sep" aria-hidden="true" />
           <span className="tm">
@@ -183,6 +246,8 @@ export function ShopBar({
           <span className="sr-only">{t("sp.cartAria", { cart: eur(cart) })}</span>
         </div>
       </div>
+
+      {recipes.length > 0 && <RecipeLine names={recipes} />}
 
       <div className="sb-pg" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t("sp.progress", { done, n: total })}>
         <i className="fl" style={{ width: `${pct * 100}%` }} />

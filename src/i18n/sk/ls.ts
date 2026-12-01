@@ -363,6 +363,8 @@ export const skLs = {
   "sp.left": "Zostáva",
   "sp.leftAria": "Zostáva {n} položiek",
   "sp.cartAria": "V košíku za {cart}",
+  "sp.trip": "Nákup",
+  "sp.recipes": "Recepty: {names}",
   "sp.now": "Teraz: {name}",
   "sp.newReq": "Nová žiadosť",
   "sp.add": "Pridať",
