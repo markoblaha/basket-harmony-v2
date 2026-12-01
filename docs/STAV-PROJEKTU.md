@@ -2,6 +2,12 @@
 
 Aktualizované 1. 12. 2026 (nasadenie do ostrej verzie). Pred prácou si prečítaj celé – je to krátke.
 
+**„Treba vybaviť“ vedie k nákupu bez bločku (1. 12. 2026, zatiaľ len testovacia – do `main` čaká na pokyn majiteľa):**
+Domov → jeden chýbajúci bloček otvorí priamo nákup (`/history/:id`, tam „Odfotiť bloček“); viac → Výdavky `?chyba=1`,
+karta „Chýbajú bločky“ sa sama rozbalí a posunie pod hornú lištu (`money.tsx` MissingReceipts; zarovná sa znova, keď ju
+dočítané grafy posunú, kým sa používateľ nedotkne obrazovky). Každý nákup v karte sa dá rozkliknúť (`.mrc-open`).
+Overené na testovacej: 49 nákupov rozbalených, karta na 76 px, ťuk otvorí detail, 0 chýb JS.
+
 **Rýchly štart a bloček po častiach (1. 12. 2026 večer, ostrá aj testovacia):** (1) štýly appky (430 kB) už neblokujú
 prvé vykreslenie (`vite.config.ts` asyncCss → preload; úvod v index.html zmizne až po udalosti `bh-css`) – úvod sa pri
 mobilnom pripojení ukáže za ~0,25 s namiesto ~2,2 s; (2) úvodné obrázky iPhonu `public/splash/*.png` (12 veľkostí × svetlý/
