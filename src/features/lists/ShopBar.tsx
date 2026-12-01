@@ -2,14 +2,17 @@
  * Lišta aktívneho nákupu (návrh 1B, schválený 1. 12.): kruh s počtom v košíku, obchod so živým časom nákupu,
  * koľko ešte zostáva a suma; pod tým súvislá lišta postupu vo farbe témy (bez oddelení – postup = vložené / všetky,
  * v akomkoľvek poradí, s míľnikmi 25/50/75 %). Pri vložení položky sa riadok so stavom na chvíľu vymení za
- * potvrdenie „✓ Chlieb +1,09 €“, kruh pruží a svetelná hlava lišty vyšle vlnu. Štýly: src/styles/shopbar.css.
+ * potvrdenie „✓ Chlieb +1,09 €“, kruh pruží a svetelná hlava lišty vyšle vlnu. Ťuknutím na lištu (alebo na štítok
+ * s počtom receptov) sa pod lištou postupu vysunú recepty nákupu s ich značkami (recipeMarks.tsx); dlhé sa posúvajú.
+ * Štýly: src/styles/shopbar.css.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { t } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { StoreTile, eur } from "@/mockup/kit";
+import { RecipeMark, type TripRecipe } from "./recipeMarks";
 
-const R = 24;
+const R = 27;
 const C = 2 * Math.PI * R;
 
 /** Číslo, ktorého číslice sa pri zmene pretočia ako počítadlo (len vzhľad; čítačka dostane celý text). */
@@ -52,20 +55,22 @@ function useElapsed(startedAt: string) {
 }
 
 /**
- * Recepty nákupu v jednom riadku malým písmom. Keď sa nezmestia, text sa po chvíli pokojne posunie doľava a plynule
- * nadviaže od začiatku (ako dlhý názov skladby), s prestávkou na začiatku; ťuknutím sa zastaví. Pri „Obmedziť
- * pohyb“ sa neposúva (skončí trojbodkou). Čítačka dostane celý text raz.
+ * Recepty nákupu v jednom riadku (značka + názov). Keď sa nezmestia, riadok po chvíli pokojne prejde doľava a plynule
+ * nadviaže od začiatku (ako dlhý názov skladby), s prestávkou na začiatku; ťuknutím sa zastaví. Beží len keď je
+ * riadok vysunutý; pri „Obmedziť pohyb“ sa neposúva. Čítačka dostane zoznam receptov raz.
  */
-function RecipeLine({ names }: { names: string[] }) {
-  const box = useRef<HTMLSpanElement>(null);
+function RecipeLine({ recipes, active }: { recipes: TripRecipe[]; active: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLSpanElement>(null);
-  const txt = useRef<HTMLSpanElement>(null);
+  const one = useRef<HTMLSpanElement>(null);
   const anim = useRef<Animation | null>(null);
   const [moving, setMoving] = useState(false);
-  const text = names.join("  ·  ");
+  const sig = recipes.map((r) => r.name).join("|");
   useLayoutEffect(() => {
-    const b = box.current, r = row.current, x = txt.current;
-    if (!b || !r || !x) return;
+    const b = box.current,
+      r = row.current,
+      x = one.current;
+    if (!b || !r || !x || !active) return;
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     let w = -1;
     const measure = () => {
@@ -77,12 +82,16 @@ function RecipeLine({ names }: { names: string[] }) {
       anim.current = null;
       setMoving(over);
       if (!over || !r.animate) return;
-      // posun o celý text + medzeru (druhá kópia nadviaže), ~32 px/s, na začiatku 2,5 s prestávka
-      const dx = w + 36, move = (dx / 32) * 1000, hold = 2500, dur = move + hold;
-      anim.current = r.animate(
-        [{ transform: "translateX(0)" }, { transform: "translateX(0)", offset: hold / dur }, { transform: `translateX(${-dx}px)` }],
-        { duration: dur, iterations: Infinity, easing: "linear" },
-      );
+      // posun o celý obsah + medzeru (druhá kópia nadviaže), ~32 px/s, na začiatku 2,5 s prestávka
+      const dx = w + GAP,
+        move = (dx / 32) * 1000,
+        hold = 2500,
+        dur = move + hold;
+      anim.current = r.animate([{ transform: "translateX(0)" }, { transform: "translateX(0)", offset: hold / dur }, { transform: `translateX(${-dx}px)` }], {
+        duration: dur,
+        iterations: Infinity,
+        easing: "linear",
+      });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -92,24 +101,33 @@ function RecipeLine({ names }: { names: string[] }) {
       anim.current?.cancel();
       anim.current = null;
     };
-  }, [text]);
-  const toggle = () => {
+  }, [sig, active]);
+  const toggle = (e: MouseEvent) => {
     const a = anim.current;
-    if (a) a.playState === "paused" ? a.play() : a.pause();
+    if (!a) return;
+    e.stopPropagation();
+    if (a.playState === "paused") a.play();
+    else a.pause();
   };
+  const items = recipes.map((r) => (
+    <span key={r.name} className="ri">
+      <RecipeMark r={r} />
+      {r.name}
+    </span>
+  ));
   return (
-    <div className="sb-rc">
-      <I n="cooking-pot" />
-      <span ref={box} className={`sb-rcb${moving ? " mv" : ""}`} onClick={toggle}>
-        <span className="sr-only">{t("sp.recipes", { names: names.join(", ") })}</span>
-        <span ref={row} className="sb-rct" aria-hidden="true">
-          <span ref={txt}>{text}</span>
-          {moving && <span className="cp">{text}</span>}
+    <div ref={box} className={`sb-rcb${moving ? " mv" : ""}`} onClick={toggle}>
+      <span className="sr-only">{t("sp.recipes", { names: recipes.map((r) => r.name).join(", ") })}</span>
+      <span ref={row} className="sb-rct" aria-hidden="true">
+        <span ref={one} className="cp1">
+          {items}
         </span>
+        {moving && <span className="cp1">{items}</span>}
       </span>
     </div>
   );
 }
+const GAP = 28;
 
 export type JustAdded = { key: string; name: string; price: number | null };
 
@@ -129,8 +147,8 @@ export function ShopBar({
   storeKey: string | null;
   /** Obchod, inak názov zoznamu. */
   storeLabel: string;
-  /** Recepty, na ktoré sa nakupuje (malý riadok nad lištou postupu). */
-  recipes: string[];
+  /** Recepty nákupu so značkami (vysúvací riadok pod lištou postupu). */
+  recipes: TripRecipe[];
   startedAt: string;
   done: number;
   total: number;
@@ -162,21 +180,44 @@ export function ShopBar({
     return () => clearTimeout(id);
   }, [added]);
 
+  // recepty sa vysunú ťuknutím na lištu (tlačidlá v nej si ťuknutie nechajú)
+  const [open, setOpen] = useState(false);
+  const canOpen = recipes.length > 0;
+  const onCard = (e: MouseEvent) => {
+    if (!canOpen || (e.target as HTMLElement).closest("button, a")) return;
+    setOpen((o) => !o);
+  };
+
   const marks = [0.25, 0.5, 0.75];
   return (
-    <div className={`sbar card${full ? " full" : ""}`}>
+    <div className={`sbar card${full ? " full" : ""}${canOpen ? " can" : ""}${open ? " open" : ""}`} onClick={onCard}>
       <div className="sb-row">
         <div className={`sb-ring${pulse ? (pulse % 2 ? " bump-a" : " bump-b") : ""}`} role="img" aria-label={t("sp.progress", { done, n: total })}>
-          <svg viewBox="0 0 56 56" aria-hidden="true">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
             <defs>
               <linearGradient id="sb-rg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" className="s1" />
                 <stop offset="1" className="s2" />
               </linearGradient>
             </defs>
-            <circle className="rt" cx="28" cy="28" r={R} fill="none" strokeWidth="5" />
-            <circle className="rf" cx="28" cy="28" r={R} fill="none" strokeWidth="5" strokeLinecap="round" stroke="url(#sb-rg)" strokeDasharray={C} strokeDashoffset={C * (1 - pct)} />
+            <circle className="rt" cx="32" cy="32" r={R} fill="none" strokeWidth="6" />
+            <circle
+              className="rf"
+              cx="32"
+              cy="32"
+              r={R}
+              fill="none"
+              strokeWidth="6"
+              strokeLinecap="round"
+              stroke="url(#sb-rg)"
+              strokeDasharray={C}
+              strokeDashoffset={C * (1 - pct)}
+            />
+            <g className={`kb${done === 0 || full ? " off" : ""}`} style={{ transform: `rotate(${pct * 360}deg)` }}>
+              <circle cx={32 + R} cy="32" r="4.6" />
+            </g>
           </svg>
+          <span className="disc" aria-hidden="true" />
           <span className="in" aria-hidden="true">
             <b>
               <Roll text={String(done)} />
@@ -247,17 +288,41 @@ export function ShopBar({
         </div>
       </div>
 
-      {recipes.length > 0 && <RecipeLine names={recipes} />}
-
-      <div className="sb-pg" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t("sp.progress", { done, n: total })}>
-        <i className="fl" style={{ width: `${pct * 100}%` }} />
-        {marks.map((m) => (
-          <span key={m} className={`sb-mk${pct >= m ? " on" : ""}`} style={{ left: `${m * 100}%` }} />
-        ))}
-        <span className={`hd${done === 0 || full ? " off" : ""}`} style={{ left: `${pct * 100}%` }}>
-          {pulse > 0 && <i key={pulse} className="rp" />}
-        </span>
+      <div className="sb-pgr">
+        <div className="sb-pg" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t("sp.progress", { done, n: total })}>
+          <i className="fl" style={{ width: `${pct * 100}%` }} />
+          {marks.map((m) => (
+            <span key={m} className={`sb-mk${pct >= m ? " on" : ""}`} style={{ left: `${m * 100}%` }} />
+          ))}
+          <span className={`hd${done === 0 || full ? " off" : ""}`} style={{ left: `${pct * 100}%` }}>
+            {pulse > 0 && <i key={pulse} className="rp" />}
+          </span>
+        </div>
+        {canOpen && (
+          <button
+            type="button"
+            className="sb-rcn"
+            aria-expanded={open}
+            aria-controls="sb-rcw"
+            aria-label={t(open ? "sp.recipesHide" : "sp.recipesShow", {
+              n: recipes.length,
+            })}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <I n="cooking-pot" w="bold" />
+            {recipes.length}
+            <I n="caret-down" w="bold" />
+          </button>
+        )}
       </div>
+
+      {canOpen && (
+        <div id="sb-rcw" className="sb-rcw" aria-hidden={!open}>
+          <div className="sb-rci">
+            <RecipeLine recipes={recipes} active={open} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

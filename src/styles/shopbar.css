@@ -3,27 +3,36 @@
  * (okrem dĺžky výplne), pri „Obmedziť pohyb“ vypnuté. */
 .bhm .nb.shopnb.sbn { padding-bottom: 10px; }
 .bhm .sbar { padding: 14px 14px 14px 12px; border-radius: 26px; }
-.bhm .sb-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 28px 26px; column-gap: 10px; row-gap: 4px; align-items: center; }
+.bhm .sbar.can { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bhm .sb-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 32px 30px; column-gap: 12px; row-gap: 6px; align-items: center; }
 
-/* kruh s počtom */
-.bhm .sb-ring { grid-row: 1 / 3; position: relative; width: 58px; height: 58px; display: grid; place-items: center; }
+/* kruh s počtom: oblúk v prechode témy so žiarou, gombík na konci oblúka (ako hlava lišty postupu), vnútorný disk */
+.bhm .sb-ring { grid-row: 1 / 3; position: relative; width: 68px; height: 68px; display: grid; place-items: center; }
 .bhm .sb-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .bhm .sb-ring .s1 { stop-color: var(--a1, var(--acc)); }
 .bhm .sb-ring .s2 { stop-color: var(--a2, var(--acc)); }
-.bhm .sb-ring .rt { stroke: color-mix(in srgb, var(--fg) 9%, transparent); }
-.bhm .sb-ring .rf { transition: stroke-dashoffset .9s cubic-bezier(.16, 1, .3, 1); filter: drop-shadow(0 0 5px rgb(var(--pal-t, 128 128 128) / .55)); }
-.bhm .sb-ring .in { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1; font-variant-numeric: tabular-nums; transition: opacity .3s, transform .45s cubic-bezier(.34, 1.4, .64, 1); }
-.bhm .sb-ring .in b { font-size: 19px; font-weight: 800; letter-spacing: -.4px; display: inline-flex; }
-.bhm .sb-ring .in small { font-size: 10px; color: var(--sec); font-weight: 700; margin-top: 3px; }
-.bhm .sb-ring .ok { position: absolute; inset: 8px; border-radius: 99px; display: grid; place-items: center; color: var(--onpri, #fff); background: var(--pri);
+.bhm .sb-ring .rt { stroke: color-mix(in srgb, var(--fg) 8%, transparent); }
+.bhm .sb-ring .rf { transition: stroke-dashoffset .9s cubic-bezier(.34, 1.25, .64, 1); filter: drop-shadow(0 0 6px rgb(var(--pal-t, 128 128 128) / .6)); }
+.bhm .sb-ring .kb { transform-box: view-box; transform-origin: 32px 32px; transition: transform .9s cubic-bezier(.34, 1.25, .64, 1), opacity .3s; }
+.bhm .sb-ring .kb circle { fill: #fff; stroke: var(--a1, var(--acc)); stroke-width: 2.4; filter: drop-shadow(0 0 4px rgb(var(--pal-t, 128 128 128) / .9)); }
+.bhm .sb-ring .kb.off { opacity: 0; }
+html[data-pal="grafit"].t-d .bhm .sb-ring .kb circle { fill: #131316; stroke: #fff; }
+.bhm .sb-ring .disc { position: absolute; inset: 11px; border-radius: 99px; z-index: 0;
+  background: radial-gradient(circle at 34% 28%, rgb(var(--pal-t, 128 128 128) / .30), rgb(var(--pal-t, 128 128 128) / .08) 64%, rgb(var(--pal-t, 128 128 128) / .04));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .10), inset 0 0 0 1px rgb(var(--pal-t, 128 128 128) / .16); }
+.t-l .bhm .sb-ring .disc { background: radial-gradient(circle at 34% 28%, rgb(var(--pal-t, 128 128 128) / .16), rgb(var(--pal-t, 128 128 128) / .05) 64%, transparent); box-shadow: inset 0 0 0 1px rgb(var(--pal-t, 128 128 128) / .14); }
+.bhm .sb-ring .in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; line-height: 1; font-variant-numeric: tabular-nums; transition: opacity .3s, transform .45s cubic-bezier(.34, 1.4, .64, 1); }
+.bhm .sb-ring .in b { font-size: 24px; font-weight: 800; letter-spacing: -.6px; display: inline-flex; }
+.bhm .sb-ring .in small { font-size: 10.5px; color: var(--sec); font-weight: 700; margin-top: 2px; letter-spacing: .2px; }
+.bhm .sb-ring .ok { position: absolute; inset: 10px; z-index: 2; border-radius: 99px; display: grid; place-items: center; color: var(--onpri, #fff); background: var(--pri);
   box-shadow: 0 6px 16px -6px rgb(var(--pal-g, 0 0 0) / .9); transform: scale(0); transition: transform .55s cubic-bezier(.34, 1.4, .64, 1); }
-.bhm .sb-ring .ok .ico { width: 22px; height: 22px; }
+.bhm .sb-ring .ok .ico { width: 24px; height: 24px; }
 .bhm .sbar.full .sb-ring .ok { transform: scale(1); }
 .bhm .sbar.full .sb-ring .in { opacity: 0; transform: scale(.6); }
 .bhm .sb-ring.bump-a { animation: sb-bump-a .55s cubic-bezier(.34, 1.4, .64, 1); }
 .bhm .sb-ring.bump-b { animation: sb-bump-b .55s cubic-bezier(.34, 1.4, .64, 1); }
-@keyframes sb-bump-a { 40% { transform: scale(1.09); } }
-@keyframes sb-bump-b { 40% { transform: scale(1.09); } }
+@keyframes sb-bump-a { 40% { transform: scale(1.08); } }
+@keyframes sb-bump-b { 40% { transform: scale(1.08); } }
 
 /* horný riadok: obchod a čas */
 .bhm .sb-l1 { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; font-size: 13px; font-weight: 650; color: var(--sec); }
@@ -37,6 +46,12 @@
 .bhm .sb-l1 .wk { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; color: var(--acc); }
 .bhm .sb-l1 .wk .ico { width: 14px; height: 14px; }
 html[data-pal="grafit"].t-d .bhm .sb-l1 .tm .ico, html[data-pal="grafit"].t-d .bhm .sb-l1 .wk { color: #ffd466; }
+.bhm .sb-rcn { flex: none; margin: -4px -2px -4px 0; display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0 6px 0 7px; border: 0; border-radius: 99px; cursor: pointer;
+  font: inherit; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--acc); background: rgb(var(--pal-t, 128 128 128) / .16); }
+.bhm .sb-rcn .ico { width: 13px; height: 13px; }
+.bhm .sb-rcn .ico:last-child { width: 10px; height: 10px; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+.bhm .sbar.open .sb-rcn .ico:last-child { transform: rotate(180deg); }
+html[data-pal="grafit"] .bhm .sb-rcn { color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, transparent); }
 
 /* akcie vpravo hore */
 .bhm .sb-act { grid-column: 3; grid-row: 1; display: flex; gap: 6px; justify-self: end; }
@@ -60,7 +75,8 @@ html[data-pal="grafit"].t-d .bhm .sb-l1 .tm .ico, html[data-pal="grafit"].t-d .b
 .bhm .sb-sum { grid-column: 3; grid-row: 2; justify-self: end; font-size: 19px; font-weight: 800; letter-spacing: -.5px; line-height: 1; display: inline-flex; }
 
 /* súvislá lišta postupu */
-.bhm .sb-pg { position: relative; height: 6px; margin: 14px 2px 0; border-radius: 99px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.bhm .sb-pgr { display: flex; align-items: center; gap: 12px; margin: 14px 2px 0; min-height: 22px; }
+.bhm .sb-pg { position: relative; flex: 1; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
 .bhm .sb-pg .fl { position: absolute; inset: 0 auto 0 0; border-radius: 99px; overflow: hidden;
   background: linear-gradient(90deg, rgb(var(--pal-t, 128 128 128) / .55), var(--a1, var(--acc)) 70%, var(--acc)); box-shadow: 0 0 12px -2px rgb(var(--pal-t, 128 128 128) / .75);
   transition: width .9s cubic-bezier(.34, 1.25, .64, 1); }
@@ -79,16 +95,33 @@ html[data-pal="grafit"].t-d .bhm .sb-pg .hd { background: #131316; box-shadow: 0
 .bhm .sbar.full .sb-pg .fl { box-shadow: 0 0 16px 0 rgb(var(--pal-t, 128 128 128) / .9); }
 .bhm .sbar.full .sb-pg .fl::after { animation: sb-shine 1.2s ease-out 1; }
 
-/* recepty nákupu – riadok nad lištou postupu; dlhý text sa pokojne posúva (keyframes s prestávkou na začiatku) */
-.bhm .sb-rc { display: flex; align-items: center; gap: 0; margin: 10px 2px -6px; min-width: 0; color: var(--sec); }
-.bhm .sb-rc > .ico { width: 13px; height: 13px; flex: none; color: var(--acc); }
-html[data-pal="grafit"].t-d .bhm .sb-rc > .ico { color: #ffd466; }
-.bhm .sb-rcb { position: relative; flex: 1; min-width: 0; overflow: hidden; font-size: 12px; font-weight: 650; line-height: 16px; letter-spacing: .1px; padding-left: 7px; }
-.bhm .sb-rcb.mv { cursor: pointer;
-  -webkit-mask-image: linear-gradient(90deg, transparent 1px, #000 7px, #000 calc(100% - 20px), transparent);
-  mask-image: linear-gradient(90deg, transparent 1px, #000 7px, #000 calc(100% - 20px), transparent); }
-.bhm .sb-rct { display: block; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
-.bhm .sb-rcb.mv .sb-rct { display: inline-flex; gap: 36px; overflow: visible; will-change: transform; }
+/* recepty nákupu – vysunú sa pod lištou postupu; dlhý riadok sa pokojne posúva (Web Animations v ShopBar.tsx) */
+.bhm .sb-rcw { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
+.bhm .sbar.open .sb-rcw { grid-template-rows: 1fr; opacity: 1; }
+.bhm .sb-rci { min-height: 0; overflow: hidden; }
+.bhm .sb-rcb { overflow: hidden; margin: 0 0 0 -5px; padding: 12px 2px 0 7px; font-size: 13px; font-weight: 700; line-height: 20px; color: var(--fg); }
+.bhm .sb-rcb.mv { -webkit-mask-image: linear-gradient(90deg, transparent 1px, #000 7px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, transparent 1px, #000 7px, #000 calc(100% - 22px), transparent); }
+.bhm .sb-rct { display: inline-flex; gap: 28px; white-space: nowrap; }
+.bhm .sb-rcb.mv .sb-rct { will-change: transform; }
+.bhm .sb-rct .cp1 { display: inline-flex; gap: 16px; }
+.bhm .sb-rct .ri { display: inline-flex; align-items: center; gap: 6px; }
+.bhm .sb-rcb .rmk { min-width: 19px; height: 19px; font-size: 10.5px; }
+
+/* značka receptu – rovnaká v lište aj pri potrebe suroviny; 6 odlišných farieb */
+.bhm .rmk { --rh: #7c5cff; display: inline-grid; place-items: center; flex: none; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px;
+  font-size: 9.5px; font-weight: 800; line-height: 1; letter-spacing: -.2px; font-style: normal; color: #fff; background: var(--rh);
+  box-shadow: 0 1px 3px -1px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .22); }
+.bhm .rmk[data-h="1"] { --rh: #0d9488; }
+.bhm .rmk[data-h="2"] { --rh: #e5484d; }
+.bhm .rmk[data-h="3"] { --rh: #d97706; }
+.bhm .rmk[data-h="4"] { --rh: #0284c7; }
+.bhm .rmk[data-h="5"] { --rh: #db2777; }
+html.g[data-pal] .bhm .sub .note:has(.rmks) { display: inline-flex; align-items: center; }
+.bhm .note .rmks { display: inline-flex; margin: 0 5px 0 -3px; }
+.bhm .note .rmks .rmk + .rmk { margin-left: -4px; box-shadow: 0 0 0 1.5px var(--card, #1c1c22); }
+html.g[data-pal] .bhm .sub .note.only { background: none; box-shadow: none; padding: 0; }
+html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 
 /* pretáčajúce sa čísla */
 .bhm .roll { display: inline-flex; height: 1.15em; line-height: 1.15em; overflow: hidden; vertical-align: bottom; font-variant-numeric: tabular-nums; }
@@ -97,7 +130,9 @@ html[data-pal="grafit"].t-d .bhm .sb-rc > .ico { color: #ffd466; }
 .bhm .roll .rd i { display: block; font-style: normal; height: 1.15em; line-height: 1.15em; text-align: center; }
 
 @media (max-width: 349px) {
-  .bhm .sb-ring { width: 52px; height: 52px; }
+  .bhm .sb-ring { width: 60px; height: 60px; }
+  .bhm .sb-ring .in b { font-size: 21px; }
+  .bhm .sb-row { column-gap: 10px; }
   .bhm .sb-l2 .nm { font-size: 14.5px; }
   .bhm .sb-sum { font-size: 17px; }
 }

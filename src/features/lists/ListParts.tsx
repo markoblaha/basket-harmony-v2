@@ -72,7 +72,7 @@ export function unitPriceLabel(e: Estimate, qty = 1): string | null {
 }
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
-export function PriceLine({ e, kinds, listStore, note, by, bare, qty }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number }) {
+export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number }) {
   const unit = e ? unitPriceLabel(e, qty) : null;
   return (
     <span className={bare ? "sub-in" : "sub"}>
@@ -89,9 +89,10 @@ export function PriceLine({ e, kinds, listStore, note, by, bare, qty }: { e: Est
           {e.price.store && !e.price.same && storeKeyOf(e.price.store) !== listStore ? <StoreMark store={e.price.store} /> : null}
         </>
       )}
-      {note ? (
-        <span className="note">
+      {note || marks ? (
+        <span className={`note${note ? "" : " only"}`}>
           <i className="nd">· </i>
+          {marks}
           {note}
         </span>
       ) : null}

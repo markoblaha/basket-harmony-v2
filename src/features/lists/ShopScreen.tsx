@@ -33,6 +33,7 @@ import type { AddOutcome } from "./useSmartAdd";
 import { recipeNeed } from "./recipeNote";
 import { ShopBar, type JustAdded } from "./ShopBar";
 import { useRecipePlans } from "@/features/recipes/api";
+import { RecipeMark, recipesOfNote, tripRecipes } from "./recipeMarks";
 
 export function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -109,11 +110,24 @@ export function ShopScreen({
   enter?: boolean;
 }) {
   const g = useTheme().style === "glass";
-  // Recepty, na ktoré sa nakupuje – malý riadok nad lištou postupu (dlhé sa posúvajú). Hore je obchod; bez neho
-  // vlastný názov zoznamu, a keď sa zoznam volá podľa receptu, len „Nákup“ (recept je v riadku pod ním).
+  // Recepty nákupu so značkami: z poznámok surovín („na Guláš“) a z plánov receptov tohto zoznamu. V lište sa vysunú
+  // ťuknutím; tá istá značka je pri potrebe suroviny. Hore je obchod; bez neho vlastný názov zoznamu, a keď sa zoznam
+  // volá podľa receptu, len „Nákup“ (recept je v riadku receptov).
   const plans = useRecipePlans(householdId);
-  const tripRecipes = [...new Set((plans.data ?? []).filter((p) => p.list_id === list.id && p.status === "PENDING").map((p) => p.recipe_name.trim()).filter(Boolean))];
-  const tripLabel = storeName(storeKey) ?? (tripRecipes.includes(list.name.trim()) ? t("sp.trip") : list.name);
+  const planKey = (plans.data ?? []).filter((p) => p.list_id === list.id && p.status === "PENDING").map((p) => p.recipe_name).join("\n");
+  const trip = useMemo(() => tripRecipes(items.map((i) => i.note), planKey ? planKey.split("\n") : []), [items, planKey]);
+  const tripByName = useMemo(() => new Map(trip.map((r) => [r.name, r])), [trip]);
+  const marksOf = (note: string | null) => {
+    const rs = recipesOfNote(note).flatMap((n) => tripByName.get(n) ?? []);
+    return rs.length ? (
+      <span className="rmks">
+        {rs.map((r) => (
+          <RecipeMark key={r.name} r={r} />
+        ))}
+      </span>
+    ) : null;
+  };
+  const tripLabel = storeName(storeKey) ?? (trip.some((r) => r.name === list.name.trim()) ? t("sp.trip") : list.name);
   const gl = g ? " glass2" : "";
   const toast = useToast();
   const wake = useWake();
@@ -245,7 +259,7 @@ export function ShopScreen({
             <ShopBar
               storeKey={storeKey}
               storeLabel={tripLabel}
-              recipes={tripRecipes}
+              recipes={trip}
               startedAt={session.started_at}
               done={done.length}
               total={n}
@@ -323,7 +337,7 @@ export function ShopScreen({
                             <span className="stk">{it.name}</span>
                           </b>
                           <span className="sub">
-                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={recipeNeed(it.note) || null} bare />
+                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={recipeNeed(it.note) || null} marks={marksOf(it.note)} bare />
                           </span>
                         </div>
                         <button
