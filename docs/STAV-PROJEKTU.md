@@ -17,7 +17,9 @@ nastaví „bloček neskôr“ (LATER), aby nákup nezmizol z Treba vybaviť. Ov
 7/7 v troch režimoch – `LIVE=1` (živá falošná kamera v Chromiu, AI prečítala snímku z videa), `MULTI=1` (fotoaparát
 telefónu, 2 časti) aj galéria; panel: Nemám 49→48 a Vrátiť →49; 0 chýb JS. **Neoverené na skutočnom iPhone** –
 iOS sa môže na povolenie kamery v appke z plochy pýtať pri každom spustení; keď ho majiteľ zamietne, funguje záložný
-fotoaparát telefónu.
+fotoaparát telefónu. **Krok späť (pokyn majiteľa):** panel je v adrese `/?bloky=1`; nákup a fotenie otvorené zo
+zoznamu dostanú `state.back = "missing"` → detail nákupu má späť „‹ Chýbajúce bločky“ (`navigate(-1)`), gesto späť
+tiež vráti do otvoreného panelu (overené na testovacej 7/7).
 
 **Rýchly štart a bloček po častiach (1. 12. 2026 večer, ostrá aj testovacia):** (1) štýly appky (430 kB) už neblokujú
 prvé vykreslenie (`vite.config.ts` asyncCss → preload; úvod v index.html zmizne až po udalosti `bh-css`) – úvod sa pri
