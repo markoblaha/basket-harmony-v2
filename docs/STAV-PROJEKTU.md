@@ -675,7 +675,9 @@ nepreskočí; `napovedy.cjs` a celá ukážka `sprievodca.cjs FLOW=all` (37 krok
     Neoverené: skutočný iPhone (zvuk bez pípania, appka z plochy). Migrácia `20261103000036_voice_live` (testovacia DB).
     Pred zlúčením: nasadiť `voice-live-token` aj do ostrej (kľúč Gemini musí byť platený – inak Google údaje použije).
   - **Etapa 5 – HOTOVÁ 3. 11. (čaká na „OK“ a skúšku na iPhone):**
-    *Offline:* `public/sw.js` (obal stránky sieť → po 3,5 s kópia, `/assets` a obrázky z pamäte, Supabase nikdy),
+    *Offline:* `public/sw.js` (obal stránky z pamäte hneď – rýchly štart; od 1. 12. novú verziu hľadá
+    sama stránka v `index.html` pri štarte a návrate z pozadia, prepíše obal v pamäti a obnoví sa, záloha bez SW; čas verzie
+    v Nastaveniach pri Návode, `/assets` a obrázky z pamäte, Supabase nikdy),
     `lib/offlineCache.ts` (zoznamy, položky, nákupy, členovia, katalóg v localStorage `bh.cache.v1`, mapy ako `__map`,
     max. 7 dní, pri odhlásení zmazané), mutácie sa pri chybe spojenia opakujú (8×, odstup), `add_item` má rovnaké
     `client_op_id` aj pri opakovaní, bez signálu sa nová položka ukáže hneď (`tmp-…`). Overené lokálne v prehliadači

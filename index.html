@@ -111,32 +111,60 @@
         var sp = document.getElementById("splash");
         var t0 = Date.now();
         var done = false;
-        // Nová verzia appky (sw.js ju stiahol na pozadí): hneď po otvorení (úvod alebo prvé 4 s bez dotyku) sa appka obnoví
-        // ihneď, inak potichu vo chvíli, keď ju odložíš na pozadie (nie pri rozpísanom texte alebo otvorenom okne).
-        var touched = false, pending = false, lastCheck = 0;
-        addEventListener("pointerdown", function () { touched = true; }, { once: true, capture: true });
+        // Nová verzia appky. Appka sa otvára z pamäte telefónu (rýchly štart), preto sa sama pýta servera, či nevyšla nová
+        // verzia – hneď pri štarte a pri každom návrate z pozadia (iPhone appku často len uspí). Nespolieha sa pritom na
+        // service worker (iOS ho môže zastaviť skôr, než novú verziu uloží): obal stránky v pamäti nahradí sama.
+        // Kedy sa obnoví: hneď po otvorení / návrate (úvod alebo prvých 5 s bez dotyku), inak potichu, keď appku odložíš
+        // na pozadie (nie pri rozpísanom texte alebo otvorenom okne). Ak obnovenie nepomôže, načíta sa bez pamäte zo siete.
+        var cur = (function () { var m = document.querySelector('script[type="module"][src*="/assets/index-"]'); return m ? m.getAttribute("src") : null; })();
+        var pending = false, lastCheck = 0, shownAt = t0, lastTouch = 0;
+        addEventListener("pointerdown", function () { lastTouch = Date.now(); }, { capture: true, passive: true });
+        function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (x) {} return null; }
         function reload() {
+          if (cur && ss("bh.verFrom") === cur && navigator.serviceWorker) {
+            // obnovenie už raz vrátilo tú istú starú verziu → bez service workera, priamo zo siete
+            ss("bh.verFrom", null); ss("bh.verReload", String(Date.now()));
+            navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })
+              .catch(function () {}).then(function () { location.reload(); });
+            return;
+          }
           // poistka proti slučke: najviac raz za minútu
-          try { if (Date.now() - Number(sessionStorage.getItem("bh.verReload") || 0) < 60000) return; sessionStorage.setItem("bh.verReload", String(Date.now())); } catch (x) {}
+          if (Date.now() - Number(ss("bh.verReload") || 0) < 60000) return;
+          ss("bh.verReload", String(Date.now())); ss("bh.verFrom", cur || "");
           location.reload();
         }
         function busy() {
           var a = document.activeElement;
           return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || !!document.querySelector("dialog[open], [role=dialog], [aria-modal=true]");
         }
-        function check() {
-          var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
-          if (sw && Date.now() - lastCheck > 30000) { lastCheck = Date.now(); sw.postMessage("bh-check"); }
-        }
-        if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", function (e) {
-          if (e.data !== "bh-new-version") return;
-          if (!done || (Date.now() - t0 < 4000 && !touched)) reload();
+        function newVersion() {
+          if (!done || (Date.now() - shownAt < 5000 && lastTouch < shownAt)) reload();
           else if (document.hidden && !busy()) reload();
           else pending = true;
-        });
+        }
+        function check(force) {
+          if (!cur || !window.fetch || (!force && Date.now() - lastCheck < 30000)) return;
+          lastCheck = Date.now();
+          fetch("/?bhv=" + Date.now(), { cache: "no-store" }).then(function (r) {
+            if (!r.ok || (r.headers.get("content-type") || "").indexOf("text/html") < 0) return;
+            return r.text().then(function (html) {
+              var m = html.match(/\/assets\/index-[^"']+\.js/);
+              if (!m || m[0] === cur) return;
+              // obal stránky v pamäti telefónu nahradiť novým, inak by appka po obnovení otvorila zas starý
+              var put = window.caches ? caches.keys().then(function (ks) {
+                return Promise.all(ks.filter(function (k) { return k.indexOf("bh-") === 0; }).map(function (k) {
+                  return caches.open(k).then(function (c) { return c.put("/", new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } })); });
+                }));
+              }) : Promise.resolve();
+              return put.catch(function () {}).then(newVersion);
+            });
+          }).catch(function () {});
+        }
+        check(true);
+        if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", function (e) { if (e.data === "bh-new-version") newVersion(); });
         document.addEventListener("visibilitychange", function () {
-          if (document.hidden && pending && !busy()) reload();
-          else check();
+          if (document.hidden) { if (pending && !busy()) reload(); }
+          else { shownAt = Date.now(); check(); }
         });
         function hide() {
           if (done) return;

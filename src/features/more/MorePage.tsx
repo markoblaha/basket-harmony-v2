@@ -116,7 +116,7 @@ export function MorePage() {
   const email = user?.email ?? "";
   const shownName = myName || email.split("@")[0] || "";
   const memberCount = members.data?.length ?? 0;
-  const build = formatDateTime(__BUILD_TIME__, { day: "numeric", month: "numeric", year: "numeric" });
+  const build = formatDateTime(__BUILD_TIME__, { day: "numeric", month: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
   const gl = g ? " glass2" : "";
 
   const invite = async () => {
