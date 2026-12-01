@@ -225,6 +225,8 @@ export function HomePage() {
                   lead={storeKeyOf(missing[0]!.name) ? <StoreTile k={storeKeyOf(missing[0]!.name)} s={40} /> : <span className="th ic"><I n="receipt" /></span>}
                   title={t("home.missingTitle")}
                   sub={`${missing[0]!.name} · ${relDay(missing[0]!.completed_at!)}`}
+                  onClick={() => navigate(`/history/${missing[0]!.id}`)}
+                  label={t("home.missingOpen", { name: missing[0]!.name })}
                   action={<PhotoBtn onClick={stopThen(() => navigate(`/scan?nakup=${missing[0]!.id}`))} />}
                 />
               ) : (
@@ -233,7 +235,7 @@ export function HomePage() {
                   g={g}
                   warn
                   lead={<span className="th ic"><I n="receipt" /></span>}
-                  onClick={() => navigate("/analytics")}
+                  onClick={() => navigate("/analytics?chyba=1")}
                   label={tn("home.missingMany", missing.length)}
                   title={tn("home.missingMany", missing.length)}
                   sub={t("home.missingManySub", { name: missing[0]!.name, day: relDay(missing[0]!.completed_at!) })}

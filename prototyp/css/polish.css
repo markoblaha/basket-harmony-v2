@@ -1030,3 +1030,7 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .scan .shot-t .rm svg { width: 16px; height: 16px; }
 .scan .shots-w .meta { margin: 0; }
 .g .scan .shots-w .meta { color: rgb(255 255 255 / .8); }
+/* Nákup bez bločku vo Výdavkoch sa dá rozkliknúť (1. 12. 2026): názov a dátum sú tlačidlo bez vlastného vzhľadu. */
+.mrc .mrc-open { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mrc .mrc-open:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 8px; }
+.mrc .mrc-open:active { opacity: .6; }

@@ -291,6 +291,7 @@ export const enAnalytics: Record<keyof typeof skAnalytics, string> = {
   "mn.noReceipt": "No receipt – the trip keeps only the estimate",
   "mn.noReceiptAria": "I don't have the receipt: {name}",
   "mn.photoAria": "Photograph the receipt: {name}",
+  "mn.openTrip": "Open the trip: {name}",
   "mn.moreInMoney": "and more in Spending",
   "mn.priceChart": "Price over time",
   "mn.budgetTitle": "Monthly budget",

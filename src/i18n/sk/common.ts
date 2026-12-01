@@ -16,6 +16,7 @@ export const skCommon = {
   "home.todo": "Treba vybaviť",
   "home.allCount": "Všetky ({n})",
   "home.missingTitle": "Chýba bloček",
+  "home.missingOpen": "Otvoriť nákup bez bločku: {name}",
   "home.missingMany.one": "Chýba {n} bloček",
   "home.missingMany.few": "Chýbajú {n} bločky",
   "home.missingMany.other": "Chýba {n} bločkov",

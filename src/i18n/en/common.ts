@@ -17,6 +17,7 @@ export const enCommon: Record<keyof typeof skCommon, string> = {
   "home.todo": "To do",
   "home.allCount": "All ({n})",
   "home.missingTitle": "Receipt missing",
+  "home.missingOpen": "Open the trip without a receipt: {name}",
   "home.missingMany.one": "{n} receipt missing",
   "home.missingMany.few": "{n} receipts missing",
   "home.missingMany.other": "{n} receipts missing",

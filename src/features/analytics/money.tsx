@@ -3,7 +3,7 @@
  * prstenec kategórií, riadky kategórií, chýbajúce bločky, graf ceny v čase a mesačný rozpočet.
  * Všetky čísla počíta databáza (analytics_*), tu sa len zobrazia.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -170,12 +170,20 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
   const stats = useListStats(household.id).data;
   const later = useSetReceiptLater(household.id);
   // Vo Výdavkoch je pásik zbalený do jedného riadku, aby neodtlačil prehľad; nákupy sa ukážu po ťuknutí.
-  const [open, setOpen] = useState(false);
+  // Z Domova („Treba vybaviť“, ?chyba=1) sa rozbalí sám a posunie na obrazovku.
+  const [params] = useSearchParams();
+  const auto = !compact && params.get("chyba") === "1";
+  const [open, setOpen] = useState(auto);
+  const box = useRef<HTMLDivElement>(null);
   const now = Date.now();
   const ms = lists
     .filter((l) => l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= MONTH_MS)
     .sort((a, b) => b.completed_at!.localeCompare(a.completed_at!));
-  if (!ms.length) return null;
+  const has = ms.length > 0;
+  useEffect(() => {
+    if (auto && has) box.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [auto, has]);
+  if (!has) return null;
   const list = compact ? ms.slice(0, 1) : open ? ms : [];
   const drop = (id: string) =>
     later.mutate(
@@ -186,7 +194,7 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
       },
     );
   return (
-    <div className={`card mrc${g ? " glass2" : ""}`} role="region" aria-label={t("mn.missingAria")}>
+    <div ref={box} className={`card mrc${g ? " glass2" : ""}`} role="region" aria-label={t("mn.missingAria")}>
       {(() => {
         const head = (
           <>
@@ -221,14 +229,15 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
                 <I n="basket" />
               </span>
             )}
-            <div className="grow">
+            {/* ťuk na nákup otvorí jeho detail (položky, Odfotiť bloček) */}
+            <button type="button" className="grow mrc-open" aria-label={t("mn.openTrip", { name: l.name })} onClick={() => navigate(`/history/${l.id}`)}>
               <b>{l.name}</b>
               <span className="sub">
                 {/* nezalomiteľné medzery: „7 položiek“ ani dátum sa nerozdelia na dva riadky */}
                 {formatDateTime(l.completed_at!, { weekday: "short", day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0")}
                 {n ? ` · ${tn("li.items", n).replace(/ /g, "\u00a0")}` : ""}
               </span>
-            </div>
+            </button>
             {/* Vo Výdavkoch sú pri každom nákupe dve akcie – ako ikony, aby mal názov nákupu miesto (nepretečie). */}
             {!compact && <IB n="x" cls="flat sm" label={t("mn.noReceiptAria", { name: l.name })} onClick={() => drop(l.id)} />}
             {compact ? (
