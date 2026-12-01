@@ -21,6 +21,14 @@ fotoaparát telefónu. **Krok späť (pokyn majiteľa):** panel je v adrese `/?b
 zoznamu dostanú `state.back = "missing"` → detail nákupu má späť „‹ Chýbajúce bločky“ (`navigate(-1)`), gesto späť
 tiež vráti do otvoreného panelu (overené na testovacej 7/7).
 
+**Dlhé názvy receptov (1. 12. 2026, testovacia):** `src/lib/dishName.ts` rozdelí názov pri zobrazení na jedlo
+a prílohu (prvé „s/so“, zátvorka, pomlčka; jedno slovo pred „s“ sa nedelí – „Rizoto so špargľou“ ostane celé;
+nákup z viacerých receptov = len jedlá „Vyprážaný rezeň, Segedínsky guláš“). Hlavička (`DishTitle` v MkHeader,
+zoznam, recept): jedlo veľkým písmom (dlhé sa zmenší na 28/24 px), príloha pod ním menším tenším písmom; karty
+a riadky (Domov, Nákupy, História, chýbajúce bločky) len jedlo, najviac 2 riadky. Dáta ani názvy v DB sa nemenia.
+V knihe má 807 z 1 422 receptov viac ako 28 znakov; test `dishName.test.ts` na skutočných názvoch. **Doplniť
+veľkosť:** voľba „Na kusy“ (1 ks) a v „Iná…“ prepínač g/ml ↔ ks (set_product_size s jednotkou ks).
+
 **Rýchly štart a bloček po častiach (1. 12. 2026 večer, ostrá aj testovacia):** (1) štýly appky (430 kB) už neblokujú
 prvé vykreslenie (`vite.config.ts` asyncCss → preload; úvod v index.html zmizne až po udalosti `bh-css`) – úvod sa pri
 mobilnom pripojení ukáže za ~0,25 s namiesto ~2,2 s; (2) úvodné obrázky iPhonu `public/splash/*.png` (12 veľkostí × svetlý/
