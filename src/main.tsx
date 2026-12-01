@@ -31,6 +31,7 @@ import "./features/lists/pick.css";
 import "./styles/analytics-v2.css";
 import "./styles/perf.css";
 import "./styles/palettes.css";
+import "./styles/shopbar.css";
 import "./styles/live.css";
 
 const queryClient = new QueryClient({

@@ -8,7 +8,7 @@ import { useNavigate } from "react-router";
 import { useToast } from "@/components/toast";
 import { category, storeRouteOrder } from "@/lib/categories";
 import { errorMessage } from "@/lib/errors";
-import { formatDateTime, t, tn } from "@/i18n";
+import { t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB, Toggle } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
@@ -31,8 +31,8 @@ import type { Estimator } from "./estimate";
 import { PriceLine, fmtQty } from "./ListParts";
 import type { AddOutcome } from "./useSmartAdd";
 import { recipeNeed } from "./recipeNote";
+import { ShopBar, type JustAdded } from "./ShopBar";
 
-const hhmm = (iso: string) => formatDateTime(iso, { hour: "numeric", minute: "2-digit" });
 export function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
   if (m < 1) return t("sp.agoNow");
@@ -135,12 +135,16 @@ export function ShopScreen({
   const cats = useMemo(() => [...new Set(all.map((i) => i.category_id))].sort((a, b) => storeRouteOrder(a) - storeRouteOrder(b)), [all]);
   const curCat = cats.find((c) => open.some((i) => i.category_id === c));
 
-  // Dielik pásika, ktorý práve pribudol, sa naplní s animáciou.
+  // Práve vložená položka (najnovšia v košíku) – lišta ju na chvíľu ukáže s cenou. Pri prvom zobrazení nič.
   const prevDone = useRef<number | null>(null);
-  const lastFill = useRef(0);
-  if (prevDone.current !== null && done.length > prevDone.current) lastFill.current = done.length;
-  else if (prevDone.current !== null && done.length < prevDone.current) lastFill.current = 0;
-  prevDone.current = done.length;
+  const [justAdded, setJustAdded] = useState<JustAdded | null>(null);
+  useEffect(() => {
+    if (prevDone.current !== null && done.length > prevDone.current && done[0]) {
+      const it = done[0];
+      setJustAdded({ key: `${it.id}-${it.purchased_at}`, name: it.name, price: estimator.est(it, storeKey)?.v ?? null });
+    }
+    prevDone.current = done.length;
+  }, [done, estimator, storeKey]);
 
   // Odškrtnutie s animáciou: fajka → prečiarknutie → riadok sa zbalí → položka ide do košíka.
   // Druhé ťuknutie počas animácie ju zruší; pri odchode sa rozbehnuté odškrtnutia dokončia.
@@ -231,31 +235,19 @@ export function ShopScreen({
           </div>
         )}
         <div className="sc" onClick={() => menu && setMenu(null)}>
-          <header className="nb shopnb">
-            <div className="snb-row">
-              <IB n="x" label={t("sp.close")} onClick={close} />
-              <div className="grow snb-t">
-                <div className="t1">{t("sp.youShop", { name: storeName(storeKey) ?? list.name })}</div>
-                <div className="snb-s">{t("sp.sub", { time: hhmm(session.started_at), cart: eur(doneV), n: open.length })}</div>
-              </div>
-              {wake && (
-                <span className="snb-wake" title={t("sp.wake")} aria-label={t("sp.wake")}>
-                  <I n="sun" />
-                </span>
-              )}
-              <HelpBtn screen="m-shop" />
-            </div>
-            <div className="snb-seg" role="progressbar" aria-valuemin={0} aria-valuemax={n} aria-valuenow={done.length} aria-label={t("sp.progress", { done: done.length, n })}>
-              <span className="segs" style={{ gap: n > 40 ? 1.5 : n > 20 ? 2 : 3 }}>
-                {Array.from({ length: n }, (_, k) => (
-                  <i key={k} className={k < done.length ? (k === done.length - 1 && lastFill.current === done.length ? "d n" : "d") : ""} />
-                ))}
-              </span>
-              <b>
-                {done.length}
-                <small>/{n}</small>
-              </b>
-            </div>
+          <header className="nb shopnb sbn">
+            <ShopBar
+              storeKey={storeKey}
+              storeLabel={storeName(storeKey) ?? list.name}
+              startedAt={session.started_at}
+              done={done.length}
+              total={n}
+              cart={doneV}
+              added={justAdded}
+              wake={wake}
+              help={<HelpBtn screen="m-shop" />}
+              onClose={close}
+            />
           </header>
           <div className="body">
             {pending.map((r) => {
