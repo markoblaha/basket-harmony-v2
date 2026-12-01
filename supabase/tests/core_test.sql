@@ -764,7 +764,8 @@ begin
     '[{"name":"Bravčové pliecko","quantity":0.6,"unit":"kg","category_id":"meat_fish"},{"name":"Kyslá kapusta","quantity":1,"unit":"ks","note":"potrebné 500 g"}]',
     jsonb_build_array(jsonb_build_object('key', 'segedin', 'name', 'Segedínsky guláš', 'portions', 4), jsonb_build_object('key', rid::text, 'name', 'Babkino kuracie', 'portions', 2)));
   select count(*) into n from public.shopping_list_items where list_id = (res->>'list_id')::uuid;
-  select count(*) into n2 from public.recipe_plans where household_id = h and status = 'PENDING';
+  -- len plány z tohto volania (plán dňa z testu migrácie 33 vyššie ostáva PENDING)
+  select count(*) into n2 from public.recipe_plans where household_id = h and status = 'PENDING' and recipe_key in ('segedin', rid::text);
   if (res->>'items')::int = 2 and n = 2 and n2 = 2 then report := report || E'ok: suroviny receptov idú do nového zoznamu a recepty čakajú na uvarenie\n';
   else report := report || 'FAIL: plan_recipes nový ' || res::text || ' ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
   s1 := public.start_shopping(l);
@@ -939,6 +940,8 @@ begin
   -- ---------------------------------------------------------------- limity AI a bločkov (etapa 2, 3. 11. 2026)
   execute 'reset role';
   insert into public.ai_usage (household_id, fn, model, cost_usd) select h, 'parse-voice', 'gemini-3.6-flash', 0 from generate_series(1, 120);
+  -- 40 volaní receptov z testu limitu recipe-ai vyššie posunieme mimo 24 h, aby nezablokovali kontrolu „limit hlasu nezastaví recepty“
+  update public.ai_usage set created_at = created_at - interval '2 days' where household_id = h and fn = 'recipe-ai' and model = 'test';
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
   err := null; begin perform public.ai_allow(h, 'parse-voice'); exception when others then err := sqlerrm; end;
@@ -952,7 +955,8 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
   err := null; begin perform public.ai_allow(h, 'recipe-ai'); exception when others then err := sqlerrm; end;
-  if err = 'AI_LIMIT' then report := report || E'ok: mesačný strop 5 $ zastaví AI\n';
+  -- od migrácie 043 (15. 11.) hlási mesačný rozpočet domácnosti vlastný kód AI_MONTH_LIMIT (appka podľa neho prepne na písanie)
+  if err = 'AI_MONTH_LIMIT' then report := report || E'ok: mesačný rozpočet AI domácnosti zastaví AI (AI_MONTH_LIMIT)\n';
   else report := report || 'FAIL: mesačný strop AI -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   err := null; begin perform public.register_receipt(h, repeat('b', 64), 'jpg', 'APP'); exception when others then err := sqlerrm; end;
   if err = 'RECEIPT_LIMIT' then report := report || E'ok: mesačný strop zastaví aj nové bločky\n';

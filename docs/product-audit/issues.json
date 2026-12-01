@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "issues": [
   {
    "id": "UX-001",
@@ -273,7 +273,7 @@
    "actual": "Bezpečnostný poradca Supabase v ostrej DB ich hlási ako spustiteľné pre `authenticated`; funkcia bez kontroly členstva priradí cudzí bloček k nákupu. Treba poznať UUID cudzieho bločku (neuhádnuteľné), preto nie P0.",
    "fix": "Oprava už existuje (`20261102000030_ai_guard.sql:45-48`), v ostrej DB nie je. Hneď: jednoriadkový `revoke execute … from public, anon, authenticated` v ostrej DB – produkčná zmena, čaká na súhlas majiteľa.",
    "risk": "nízke",
-   "evidence": "SECURITY_AUDIT.md – SEC-01",
+   "evidence": "SECURITY_AUDIT.md – SEC-01 | 1. 12. 2026: stále platí v ostrej DB (advisor). Opraví ho zlúčenie: migrácia 030 (overené nanečisto – po migráciách sú vnútorné funkcie zamknuté rovnako ako v testovacej DB) + nasadenie edge funkcií s guard.ts.",
    "repro": "Len popis, v ostrej DB sa nespúšťalo (zákaz testovania na ostrých dátach).",
    "source": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable; OWASP A01 Broken Access Control"
   },
@@ -288,7 +288,7 @@
    "actual": "V ostrej DB chýba `ai_allow` (poistka AI); registrácia je otvorená (e-mail aj Google). Nový účet tak môže volať AI na účet majiteľa bez limitu. Verzie funkcií v ostrej neoverené (zákaz).",
    "fix": "Pri zlúčení nasadiť poistku AI. Hneď a zadarmo: v ostrej Supabase vypnúť registráciu nových používateľov (appka je pre jednu domácnosť) – krok pre majiteľa.",
    "risk": "nízke",
-   "evidence": "SECURITY_AUDIT.md – SEC-02",
+   "evidence": "SECURITY_AUDIT.md – SEC-02 | 1. 12. 2026: stále platí v ostrej DB (advisor). Opraví ho zlúčenie: migrácia 030 (overené nanečisto – po migráciách sú vnútorné funkcie zamknuté rovnako ako v testovacej DB) + nasadenie edge funkcií s guard.ts.",
    "source": "OWASP API4:2023 Unrestricted Resource Consumption"
   },
   {
@@ -1063,6 +1063,86 @@
    "fix": "Nadpis sekcie veta 20 px tučné, podnadpis 15 px polotučné, popisy tlmené; „potrebné …“ tučné vo farbe témy v jemnom štítku (zoznam aj nákup).",
    "risk": "nízke",
    "complexity": "S"
+  },
+  {
+   "id": "FUNCTIONAL-002",
+   "category": "FUNCTIONAL",
+   "severity": "P2",
+   "status": "Verified",
+   "confidence": "confirmed",
+   "title": "Po bločku sa zjednotilo najviac 20 nových produktov – zvyšok ostal so surovým názvom z pokladne",
+   "area": "`supabase/functions/normalize-products/index.ts`, `extract-receipt` (volanie po bločku), `features/analytics/api.ts` (`useProductNormalization` – nikde nepoužité)",
+   "expected": "Všetky nové produkty z bločku dostanú čistý názov, značku, balenie a druh.",
+   "actual": "normalize-products spracuje jednu dávku (20) a dokončenie robila obrazovka Prehľadov, ktorá pri prerobení Výdavkov (Fáza 7) zanikla. Prvý bloček nového používateľa (40+ nových produktov) by ostal z väčšej časti nezjednotený, druhy by sa nedoplnili.",
+   "repro": "`BIG=1 node testy/blocek.cjs` (26 nových produktov) – pred opravou by sa zjednotilo 20/26.",
+   "root_cause": "Regresia prestavby: zrušená obrazovka niesla slučku dávok (`useProductNormalization`).",
+   "fix": "normalize-products pri volaní po bločku (tajný kľúč) spracuje na pozadí všetky dávky (najviac 10 kôl, rozpočet času), odpovie hneď 202. Nasadené v testovacej DB (v5).",
+   "evidence": "1. 12. 2026: bloček 26 položiek → 26/26 zjednotených s druhom (2 dávky 20+6), `testy/blocek.cjs` 7/7.",
+   "impact": "Výdavky, ceny a druhy pri nových produktoch.",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "audit 1. 12. 2026"
+  },
+  {
+   "id": "DEVOPS-009",
+   "category": "DEVOPS",
+   "severity": "P1",
+   "status": "Requires Approval",
+   "confidence": "confirmed",
+   "title": "Migrácia 20261113000042_auto_size nie je v žiadnej DB – rozpracovaná, nikdy netestovaná",
+   "area": "`supabase/migrations/20261113000042_auto_size.sql`",
+   "actual": "Commit 09989f9 (13. 11.) ju uvádza „zatiaľ nepotvrdené nasadenie v testovacej DB“. V testovacej ani ostrej DB nie je (`size_from`, `_fill_sizes`, spúšťače `products_fill_sizes`/`products_size_manual` chýbajú), appka ju nevolá. Pri hromadnom nasadení migrácií by do ostrej DB prišla netestovaná zmena dát (doplnenie veľkostí balení všetkým výrobkom) a nová verzia `set_product_size`.",
+   "fix": "Pri zlúčení ju VYNECHAŤ (odporúčanie) alebo najprv nasadiť a vyskúšať v testovacej DB. Rozhodnutie majiteľa.",
+   "evidence": "Odtlačok schémy: repozitár bez 042 = testovacia DB (99/99 skupín).",
+   "impact": "Dáta výrobkov v ostrej DB.",
+   "risk": "stredné",
+   "complexity": "S",
+   "source": "audit 1. 12. 2026"
+  },
+  {
+   "id": "DEVOPS-010",
+   "category": "DEVOPS",
+   "severity": "P2",
+   "status": "Verified",
+   "confidence": "confirmed",
+   "title": "core_test.sql nikdy nebežal celý – 3 zastarané kontroly; teraz 158 OK na kópii schémy ostrej DB",
+   "area": "`supabase/tests/core_test.sql`, `supabase/tests/skuska_migracii.sh`",
+   "actual": "Plán týždňa (migrácia 33) nechal PENDING plán, ktorý rátala staršia kontrola plan_recipes; 40 testovacích volaní recipe-ai blokovalo kontrolu „limit hlasu nezastaví recepty“; mesačný strop čakal starý kód AI_LIMIT namiesto AI_MONTH_LIMIT (od 15. 11.). Chyby v teste, nie v DB.",
+   "fix": "Kontroly opravené; lokálna skúška (`skuska_migracii.sh`) zostaví čistý PostgreSQL s náhradami Supabase, prehrá migrácie a spustí core_test – bez zápisu do testovacej či ostrej DB.",
+   "evidence": "1. 12. 2026: fails=0, 158 kontrol; price_model_test na testovacej DB ok=16 fails=0.",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "audit 1. 12. 2026"
+  },
+  {
+   "id": "DEVOPS-011",
+   "category": "DEVOPS",
+   "severity": "P2",
+   "status": "Open",
+   "confidence": "confirmed",
+   "title": "6 z 8 edge funkcií v testovacej DB beží so staršími spoločnými súbormi než repozitár",
+   "area": "`supabase/functions/_shared/guard.ts`, `gemini.ts`, `receipt.ts`; recipe-ai v8",
+   "actual": "parse-voice, voice-live-token, read-statement: guard bez AI_GLOBAL_LIMIT (pri dennom strope appky 500 namiesto 429 a všeobecná chyba namiesto správy); recipe-ai: guard bez AI_MONTH_LIMIT a bez „zverina“; extract-receipt a normalize-products: gemini.ts bez zmeny cien 3.6/3.8 Flash od 1. 1. 2027 (ai_usage by ukazovalo polovičné náklady). normalize-products už nasadená (v5).",
+   "fix": "Na začiatku zlúčenia nasadiť všetky funkcie z repozitára najprv do testovacej DB, overiť (blocek, hlas, recepty), potom do ostrej. Najneskôr do 31. 12. 2026.",
+   "evidence": "Porovnanie nasadeného kódu s repozitárom 1. 12. 2026 (get_edge_function + diff).",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "audit 1. 12. 2026"
+  },
+  {
+   "id": "BACKEND-001",
+   "category": "BACKEND",
+   "severity": "P1",
+   "status": "Open",
+   "confidence": "confirmed",
+   "title": "Došiel predplatený kredit Gemini – celá AI (bločky, hlas, recepty) prestala fungovať v oboch DB",
+   "area": "Google AI Studio (Billing), edge funkcie",
+   "actual": "30. 11. 2026 15:02 (test) a 21:44–21:49 (ostrá): GEMINI_402 „Your prepayment credits are depleted“ – v ostrej zlyhali 3 bločky, hlas vrátil 502. 1. 12. ráno už AI funguje (kredit dobitý, bločky prečítané znova). Upozornenie nikomu neprišlo; hláška bločku hovorí „Dobi kredit v Google AI Studio“ – pre majiteľa dobré, pre cudzích používateľov nevhodné.",
+   "fix": "Majiteľ: v Google AI Studio zapnúť automatické dobíjanie alebo upozornenie na nízky zostatok. Pred verejným spustením: všeobecná hláška pre používateľov + upozornenie prevádzkovateľovi.",
+   "impact": "Všetky AI funkcie naraz.",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "záznamy edge funkcií 30. 11. 2026"
   }
  ]
 }

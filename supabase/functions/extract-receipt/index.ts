@@ -172,7 +172,7 @@ async function process(admin: SupabaseClient, receiptId: string, started: number
       headers: { "Content-Type": "application/json", "x-worker-secret": await workerSecret(admin) },
       body: JSON.stringify({ household_id: receipt.household_id }),
       signal: AbortSignal.timeout(5_000),
-    }).then((r) => r.body?.cancel()).catch(() => {/* zjednotenie dobehne aj z Prehľadov */});
+    }).then((r) => r.body?.cancel()).catch(() => {/* zjednotenie dobehne pri ďalšom bločku */});
     console.log("extract-receipt done", receiptId, saved.status, Date.now() - started, "ms");
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);

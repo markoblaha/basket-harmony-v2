@@ -5,7 +5,8 @@
 // (2) cez jeho oprávnenia (RLS) načíta nezjednotené produkty – cudzí nič nevidí,
 // (3) pošle ich názvy Gemini (iba text, žiadne fotky, obmedzené premýšľanie – je to lacné),
 // (4) výsledok odovzdá databázovej funkcii apply_product_normalization, ktorá produkty
-// upraví a rovnaké spojí. Spracuje jednu dávku; aplikácia volá znova, kým niečo zostáva.
+// upraví a rovnaké spojí. Po bločku (tajný kľúč) spracuje na pozadí všetky dávky, kým niečo zostáva;
+// pri volaní s prihlásením spracuje jednu dávku a vráti, koľko ostáva.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { callGemini, GeminiError, isGlobalError, logUsage, type ThinkingLevel, type Usage } from "../_shared/gemini.ts";
 
@@ -164,7 +165,7 @@ Deno.serve(async (req) => {
   if (!householdId || !/^[0-9a-f-]{36}$/i.test(householdId)) return json({ error: "VALIDATION" }, 400);
 
   // Dva spôsoby volania: (a) po prečítaní dokladu na pozadí (tajný kľúč z databázy),
-  // (b) z aplikácie (Prehľady) s prihláseným používateľom – vtedy čítame cez jeho oprávnenia (RLS).
+  // (b) s prihláseným používateľom (appka ho dnes nevolá) – vtedy čítame cez jeho oprávnenia (RLS).
   // deno-lint-ignore no-explicit-any
   let asUser: any;
   const secret = req.headers.get("x-worker-secret");
@@ -187,7 +188,8 @@ Deno.serve(async (req) => {
   const log = (model: string, usage: Usage | null, ok: boolean) =>
     logUsage(admin, { fn: "normalize-products", model, usage, household_id: householdId, ok });
 
-  try {
+  /** Jedna dávka (najviac BATCH produktov). Vráti, koľko sa spracovalo a koľko ešte zostáva. */
+  async function batch(): Promise<{ processed: number; remaining: number }> {
     const todo = await asUser
       .from("products").select("id, name, category_id")
       .eq("household_id", householdId).is("merged_into", null).eq("normalized", false)
@@ -200,7 +202,7 @@ Deno.serve(async (req) => {
         .eq("household_id", householdId).is("merged_into", null).is("kind", null)
         .order("created_at").limit(BATCH * 3);
       if (kindless.error) throw new Error("LOAD_FAILED: " + kindless.error.message);
-      if (!kindless.data || kindless.data.length === 0) return json({ processed: 0, remaining: 0 });
+      if (!kindless.data || kindless.data.length === 0) return { processed: 0, remaining: 0 };
       const used = await asUser
         .from("products").select("kind").eq("household_id", householdId).is("merged_into", null).not("kind", "is", null).limit(400);
       const knownKinds = [...new Set(((used.data ?? []) as { kind: string }[]).map((k) => String(k.kind)))].slice(0, 200);
@@ -220,7 +222,7 @@ Deno.serve(async (req) => {
       const leftK = await asUser
         .from("products").select("id", { count: "exact", head: true })
         .eq("household_id", householdId).is("merged_into", null).is("kind", null);
-      return json({ processed: appliedK.data ?? 0, remaining: leftK.count ?? 0 });
+      return { processed: Number(appliedK.data ?? 0), remaining: leftK.count ?? 0 };
     }
     const todoRows = todo.data as { id: string; name: string; category_id: string }[];
 
@@ -277,7 +279,35 @@ Deno.serve(async (req) => {
     const left = await asUser
       .from("products").select("id", { count: "exact", head: true })
       .eq("household_id", householdId).is("merged_into", null).or("normalized.eq.false,kind.is.null");
-    return json({ processed: applied.data ?? 0, remaining: left.count ?? 0 });
+    return { processed: Number(applied.data ?? 0), remaining: left.count ?? 0 };
+  }
+
+  if (secret) {
+    // Po prečítaní bločku: všetky dávky na pozadí, kým niečo zostáva. Prvý bloček nového človeka má aj 40+ nových
+    // produktov; predtým sa spracovala len prvá dávka a zvyšok dokončovala obrazovka Prehľadov, ktorá už nie je
+    // (audit 1. 12. 2026). Odpoveď hneď – extract-receipt čaká najviac 5 s.
+    const task = (async () => {
+      try {
+        for (let round = 0; round < 10; round++) {
+          const r = await batch();
+          if (r.remaining === 0 || r.processed === 0 || deadline - Date.now() < 40_000) break;
+        }
+      } catch (e) {
+        console.error("normalize-products", householdId, e instanceof Error ? e.message : String(e));
+      }
+    })();
+    // deno-lint-ignore no-explicit-any
+    const runtime = (globalThis as any).EdgeRuntime;
+    if (runtime?.waitUntil) {
+      runtime.waitUntil(task);
+      return json({ status: "ACCEPTED" }, 202);
+    }
+    await task;
+    return json({ status: "DONE" });
+  }
+
+  try {
+    return json(await batch());
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
     console.error("normalize-products", householdId, message);

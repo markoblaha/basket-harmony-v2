@@ -1,6 +1,18 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 30. 11. 2026 (vzhľad: 5 farebných tém namiesto Teplej kuchyne, Skla a Bistra). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 1. 12. 2026 (kontrola backendu pred zlúčením do `main`). Pred prácou si prečítaj celé – je to krátke.
+
+**Kontrola backendu pred zlúčením (1. 12. 2026):** verdikt PODMIENEČNE ÁNO – podmienky, presný postup nasadenia do ostrej
+DB, návrat späť a zoznam pre fyzický test sú v `docs/product-audit/RELEASE_READINESS_REPORT.md` (ten nahrádza starý zoznam
+nižšie). Overené: napojenie appky na DB (všetko existuje), všetky AI funkcie naživo, bloček od fotky cez obrazovku
+(`testy/blocek.cjs`, `BIG=1` = 26 nových produktov), nákup/pridávanie/hlas, `core_test.sql` celý 158/0 (prvýkrát),
+skúška migrácií nanečisto (`supabase/tests/skuska_migracii.sh` – lokálny PostgreSQL s náhradami Supabase, bez zápisu do DB;
+`supabase/tests/odtlacok.sql` porovná schémy): migrácie z repozitára na schéme ostrej DB = presne testovacia DB.
+Opravené: normalize-products po bločku spracuje všetky dávky (predtým 20 produktov, zvyšok dokončovali zrušené Prehľady),
+nasadené v testovacej DB v5. Čaká na majiteľa: migrácia `20261113000042_auto_size` nie je v žiadnej DB (rozpracovaná 13. 11.)
+– odporúčanie vynechať; kredit Gemini 30. 11. došiel (zlyhali bločky aj v ostrej) – zapnúť automatické dobíjanie.
+Ostatné edge funkcie v testovacej DB majú staršie `_shared` (guard bez AI_GLOBAL_LIMIT, recipe-ai bez „zveriny“) –
+nasadiť z repozitára na začiatku zlúčenia (najprv test, potom ostrá).
 
 **Vzhľad (rozhodnutie majiteľa 30. 11. 2026):** appka má jednu kostru (sklenené panely, trieda `g`) a 5 farebných tém –
 Jantár (predvolená, pôvodná oranžová), Oceán, Smaragd, Indigo, Grafit – každú svetlú aj tmavú (Viac → Vzhľad).
@@ -59,6 +71,10 @@ konci archivuje). Rozbor viet je podvrhnutý; `REAL=1` volá skutočnú parse-vo
 presnosť (nákup / povel / rozhovor), čas odpovede; ~5 centov. Spustiť po každej zmene pokynov pre AI.
 
 ## Pred zlúčením testovacej vetvy do `main` (nedokončené)
+
+**Aktuálny postup je v `docs/product-audit/RELEASE_READINESS_REPORT.md` (1. 12. 2026).** Zoznam nižšie je história – pozor,
+nie všetky „súčtové“ migrácie v ňom sú v repozitári presne tak, ako sa púšťali po krokoch; skúška nanečisto 1. 12. potvrdila,
+že súbory z repozitára dajú rovnakú schému ako testovacia DB.
 
 1. ~~`main` má 1 zmenu navyše (`9aba9fb`)~~ – HOTOVO 2. 11.: zlúčená do testovacej vetvy, migrácie `receipt_queue`
    a `worker_secret` nasadené v testovacej DB, v trezore testovacej DB je `project_url`. Čítanie bločku na pozadí overené

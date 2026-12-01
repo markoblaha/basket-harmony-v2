@@ -1,5 +1,22 @@
 # Priebeh auditu a checkpoint
 
+## Checkpoint – 1. 12. 2026 (kontrola backendu pred zlúčením do `main`)
+
+Podnet majiteľa: skontrolovať celý backend testovacej appky, napojenie na frontend, AI, nahrávanie bločkov – podklad
+na zlúčenie do `main`. Výsledok: **`RELEASE_READINESS_REPORT.md` – PODMIENEČNE ÁNO** (5 podmienok, postup v 10 krokoch).
+- Overené: napojenie (typy z DB vs. `database.types.ts`, oprávnenia na stĺpce), RLS a oprávnenia funkcií, záznamy 24 h,
+  všetky AI funkcie naživo, bloček cez obrazovku (`testy/blocek.cjs` – nový, `BIG=1`), nákup 8/8, pridávanie 13/13, hlas 13/13,
+  `npm run check`, `deno check`, advisor oboch DB.
+- Ostrá DB = presne migrácie repozitára po 20. 10. (rozdiely len komentáre a `\r`); skúška nanečisto (`supabase/tests/skuska_migracii.sh`)
+  → 33 migrácií na schéme ostrej DB = testovacia DB (99/99 skupín `odtlacok.sql`), `core_test.sql` 158/0 (opravené 3 zastarané kontroly),
+  `price_model_test.sql` 16/0.
+- Nové zistenia: FUNCTIONAL-002 (opravené, overené), DEVOPS-009 (042 auto_size – rozhodnutie majiteľa), DEVOPS-010 (overené),
+  DEVOPS-011 (staršie `_shared` v 6 funkciách testu), BACKEND-001 (kredit Gemini).
+
+### Ďalší konkrétny krok
+1. Odpoveď majiteľa na DEVOPS-009 (042) a pokyn na nasadenie do ostrej → postup v `RELEASE_READINESS_REPORT.md`.
+2. Pred tým majiteľ: automatické dobíjanie kreditu Gemini (BACKEND-001).
+
 ## Checkpoint – 29. 11. 2026, neskoro večer (posledný stav)
 
 Podnet majiteľa: názvy receptov v bublinách skrátené „…“ pôsobia amatérsky; náhľad návrhu „jeden riadok na produkt“.

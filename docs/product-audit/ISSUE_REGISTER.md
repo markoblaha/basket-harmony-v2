@@ -1,17 +1,20 @@
 # Register zistení
 
-Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **needitovať ručne**. Stav k 2026-11-29.
+Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **needitovať ručne**. Stav k 2026-12-01.
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 4 | 23 | 33 | 7 | 67 |
+| Počet | 0 | 7 | 28 | 33 | 7 | 75 |
 
-Stavy: Open 13, Confirmed 3, In Progress 2, Fixed 28, Verified 12, Requires Approval 8, Not Applicable 1.  
-Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 7, FUNCTIONAL 1, PRIVACY 3, CONTENT 6, DEVOPS 8.
+Stavy: Open 15, Confirmed 3, In Progress 2, Fixed 31, Verified 14, Requires Approval 9, Not Applicable 1.  
+Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 1, DATABASE 3, SECURITY 11, PERFORMANCE 8, FUNCTIONAL 2, PRIVACY 3, CONTENT 6, DEVOPS 11.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
+| [BACKEND-001](#backend-001) | P1 | Open | Došiel predplatený kredit Gemini – celá AI (bločky, hlas, recepty) prestala fungovať v oboch DB | confirmed |
 | [DEVOPS-005](#devops-005) | P1 | Fixed | Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement) | confirmed |
+| [DEVOPS-009](#devops-009) | P1 | Requires Approval | Migrácia 20261113000042_auto_size nie je v žiadnej DB – rozpracovaná, nikdy netestovaná | confirmed |
+| [PERFORMANCE-010](#performance-010) | P1 | Fixed | Pomalý štart (tmavá obrazovka), trhanie pri posúvaní a prepínaní | confirmed |
 | [PRIVACY-001](#privacy-001) | P1 | Requires Approval | Zásady súkromia nemajú prevádzkovateľa ani kontakt; nepotvrdený platený plán Gemini API | confirmed |
 | [SECURITY-001](#security-001) | P1 | Requires Approval | OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti) | confirmed |
 | [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
@@ -21,8 +24,11 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 | [DEVOPS-001](#devops-001) | P2 | Fixed | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
 | [DEVOPS-002](#devops-002) | P2 | Verified | Žiadne hlásenie chýb z prevádzky (frontend ani edge funkcie) | confirmed |
 | [DEVOPS-004](#devops-004) | P2 | Fixed | `npm run dev` sa pripájal na OSTRÚ databázu | confirmed |
+| [DEVOPS-010](#devops-010) | P2 | Verified | core_test.sql nikdy nebežal celý – 3 zastarané kontroly; teraz 158 OK na kópii schémy ostrej DB | confirmed |
+| [DEVOPS-011](#devops-011) | P2 | Open | 6 z 8 edge funkcií v testovacej DB beží so staršími spoločnými súbormi než repozitár | confirmed |
 | [FRONTEND-001](#frontend-001) | P2 | Verified | Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka) | confirmed |
 | [FUNCTIONAL-001](#functional-001) | P2 | Fixed | Odhad ceny „Maslo“ z výrobku „Bageta s maslom a cesnakom“ | confirmed |
+| [FUNCTIONAL-002](#functional-002) | P2 | Verified | Po bločku sa zjednotilo najviac 20 nových produktov – zvyšok ostal so surovým názvom z pokladne | confirmed |
 | [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
 | [PERFORMANCE-005](#performance-005) | P2 | Verified | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
 | [PERFORMANCE-006](#performance-006) | P2 | Fixed | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
@@ -37,6 +43,8 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 | [UI-010](#ui-010) | P2 | Fixed | Hľadanie receptov: všetky výsledky s rovnakou ikonou hrnca, hoci recepty z knihy majú fotky | confirmed |
 | [UI-013](#ui-013) | P2 | Fixed | Postup a varenie: surovina podfarbená, množstvá inou farbou a menším písmom, zvýraznené aj v náhľade ďalšieho kroku | confirmed |
 | [UI-015](#ui-015) | P2 | Fixed | Nová skupina tém Bistro (Ľan / Noc) – dospelý editoriálny vzhľad | confirmed |
+| [UI-016](#ui-016) | P2 | Fixed | 5 farebných tém (Jantár, Oceán, Smaragd, Indigo, Grafit) namiesto Teplej kuchyne, Skla a Bistra | confirmed |
+| [UI-017](#ui-017) | P2 | Fixed | Jednotné nadpisy a zvýraznenie potreby do receptu vo farbe témy | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
@@ -80,6 +88,18 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 | [UI-014](#ui-014) | P4 | Fixed | Prepínače zelené (iOS) mimo farby témy; svetlé Sklo: cena receptu pri nadpise skupiny s kontrastom 3,4:1 | confirmed |
 
 
+## BACKEND-001
+
+**Došiel predplatený kredit Gemini – celá AI (bločky, hlas, recepty) prestala fungovať v oboch DB** · BACKEND · P1 · Open · istota: confirmed
+
+- **Oblasť / komponent:** Google AI Studio (Billing), edge funkcie
+- **Aktuálne:** 30. 11. 2026 15:02 (test) a 21:44–21:49 (ostrá): GEMINI_402 „Your prepayment credits are depleted“ – v ostrej zlyhali 3 bločky, hlas vrátil 502. 1. 12. ráno už AI funguje (kredit dobitý, bločky prečítané znova). Upozornenie nikomu neprišlo; hláška bločku hovorí „Dobi kredit v Google AI Studio“ – pre majiteľa dobré, pre cudzích používateľov nevhodné.
+- **Dopad:** Všetky AI funkcie naraz.
+- **Oprava:** Majiteľ: v Google AI Studio zapnúť automatické dobíjanie alebo upozornenie na nízky zostatok. Pred verejným spustením: všeobecná hláška pre používateľov + upozornenie prevádzkovateľovi.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** záznamy edge funkcií 30. 11. 2026
+
 ## DEVOPS-005
 
 **Kód a migrácie nasadené v testovacej DB nie sú v gite (mesačný rozpočet AI, poistka read-statement)** · DEVOPS · P1 · Fixed · istota: confirmed
@@ -91,6 +111,29 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Oprava:** Obnoviť presný SQL z histórie migrácií testovacej DB a nasadený kód funkcií do repozitára (nič sa nenasadzuje) + texty chyby. Robí to implementačný agent, kontroluje hlavný.
 - **Riziko opravy:** nízke
 - **Poznámky:** 28. 11.: nájdená nezlúčená vetva `claude/focused-dijkstra-j60n2h` (13.–15. 11.) – zdroj kódu nasadeného v testovacej DB; na pokyn majiteľa zlúčená do auditnej vetvy (5 konfliktov, mockup.css vygenerovaný znova). Migrácie: ponechané originály vetvy 20261114000043/20261115000044/45 (SQL = história testovacej DB), obnovené kópie odstránené. voice-live-token = nasadená v9 (overené kľúčové riadky), read-statement/guard/gemini = nasadené. parse-voice v13 bajtovo neporovnaný. Overené na náhľadovej adrese: test hlasu 13/13 (podvrhnutá AI), nákup 8/8, pridávanie 13/13, preklikanie 4 vzhľady × 36 obrazoviek 0 nálezov; npm run check 471 testov. Otvorené: tabuľka _upload_steps (SECURITY-007).
+
+## DEVOPS-009
+
+**Migrácia 20261113000042_auto_size nie je v žiadnej DB – rozpracovaná, nikdy netestovaná** · DEVOPS · P1 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** `supabase/migrations/20261113000042_auto_size.sql`
+- **Aktuálne:** Commit 09989f9 (13. 11.) ju uvádza „zatiaľ nepotvrdené nasadenie v testovacej DB“. V testovacej ani ostrej DB nie je (`size_from`, `_fill_sizes`, spúšťače `products_fill_sizes`/`products_size_manual` chýbajú), appka ju nevolá. Pri hromadnom nasadení migrácií by do ostrej DB prišla netestovaná zmena dát (doplnenie veľkostí balení všetkým výrobkom) a nová verzia `set_product_size`.
+- **Dôkaz:** Odtlačok schémy: repozitár bez 042 = testovacia DB (99/99 skupín).
+- **Dopad:** Dáta výrobkov v ostrej DB.
+- **Oprava:** Pri zlúčení ju VYNECHAŤ (odporúčanie) alebo najprv nasadiť a vyskúšať v testovacej DB. Rozhodnutie majiteľa.
+- **Riziko opravy:** stredné
+- **Náročnosť:** S
+- **Zdroj:** audit 1. 12. 2026
+
+## PERFORMANCE-010
+
+**Pomalý štart (tmavá obrazovka), trhanie pri posúvaní a prepínaní** · PERFORMANCE · P1 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `features/auth/AuthProvider.tsx`, `index.html` (#splash), `public/sw.js`, `styles/palettes.css`, `styles/live.css`, `styles/recipes.css`, `components/navMotion.tsx`, `styles.css`, `main.tsx`
+- **Aktuálne:** Majiteľ 30. 11.: appka je extrémne pomalá, pri štarte dlho tmavá obrazovka, prepínanie seká. Meranie: pri prepadnutom prihlásení a pomalej sieti 3 s prázdna obrazovka (čakanie na obnovenie tokenu); 11–21 vrstiev backdrop-filter na obrazovke; nekonečné animácie tieňa (prekresľovanie každý snímok); pri štarte sa sťahovali nepoužívané písma Fraunces a DM Sans; prechod medzi záložkami čakal na snímku obrazovky (až 700 ms).
+- **Oprava:** Prihlásenie z pamäte telefónu hneď (obnova tokenu na pozadí, bez signálu ostáva) – 3 s → 0,16 s; úvodná animácia značky v index.html, kým sa načíta prvá obrazovka (až po 0,3 s); obal stránky zo siete max 0,5 s, potom z pamäte; rozmazanie len na lište, hlavičke a poli pridávania, karty plné; animácie tieňa nahradené priehľadnosťou/posunom (grafický čip); záložky bez View Transition (okamžite); odstránené nepoužívané písma.
+- **Riziko opravy:** stredné – zmena štartu prihlásenia; pri odmietnutom tokene príde SIGNED_OUT ako doteraz
+- **Náročnosť:** M
 
 ## PRIVACY-001
 
@@ -112,7 +155,7 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Oblasť / komponent:** Ostrá DB – `_auto_match_receipt(uuid)`, `_receipt_list_score(uuid,uuid)` (SECURITY DEFINER)
 - **Aktuálne:** Bezpečnostný poradca Supabase v ostrej DB ich hlási ako spustiteľné pre `authenticated`; funkcia bez kontroly členstva priradí cudzí bloček k nákupu. Treba poznať UUID cudzieho bločku (neuhádnuteľné), preto nie P0.
 - **Reprodukcia:** Len popis, v ostrej DB sa nespúšťalo (zákaz testovania na ostrých dátach).
-- **Dôkaz:** SECURITY_AUDIT.md – SEC-01
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-01 | 1. 12. 2026: stále platí v ostrej DB (advisor). Opraví ho zlúčenie: migrácia 030 (overené nanečisto – po migráciách sú vnútorné funkcie zamknuté rovnako ako v testovacej DB) + nasadenie edge funkcií s guard.ts.
 - **Oprava:** Oprava už existuje (`20261102000030_ai_guard.sql:45-48`), v ostrej DB nie je. Hneď: jednoriadkový `revoke execute … from public, anon, authenticated` v ostrej DB – produkčná zmena, čaká na súhlas majiteľa.
 - **Riziko opravy:** nízke
 - **Zdroj:** https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable; OWASP A01 Broken Access Control
@@ -123,7 +166,7 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 
 - **Oblasť / komponent:** Ostrá DB + edge funkcie parse-voice, recipe-ai, read-statement
 - **Aktuálne:** V ostrej DB chýba `ai_allow` (poistka AI); registrácia je otvorená (e-mail aj Google). Nový účet tak môže volať AI na účet majiteľa bez limitu. Verzie funkcií v ostrej neoverené (zákaz).
-- **Dôkaz:** SECURITY_AUDIT.md – SEC-02
+- **Dôkaz:** SECURITY_AUDIT.md – SEC-02 | 1. 12. 2026: stále platí v ostrej DB (advisor). Opraví ho zlúčenie: migrácia 030 (overené nanečisto – po migráciách sú vnútorné funkcie zamknuté rovnako ako v testovacej DB) + nasadenie edge funkcií s guard.ts.
 - **Oprava:** Pri zlúčení nasadiť poistku AI. Hneď a zadarmo: v ostrej Supabase vypnúť registráciu nových používateľov (appka je pre jednu domácnosť) – krok pre majiteľa.
 - **Riziko opravy:** nízke
 - **Zdroj:** OWASP API4:2023 Unrestricted Resource Consumption
@@ -205,6 +248,30 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Oprava:** `.env.development` = hodnoty z `.env.staging` (testovacia DB). Ostrá zostáva len pre zostavenie main (`.env.production`). Pozor: `vite build` bez `--mode staging` stále berie ostrú (tak to má byť pre main).
 - **Riziko opravy:** nízke
 
+## DEVOPS-010
+
+**core_test.sql nikdy nebežal celý – 3 zastarané kontroly; teraz 158 OK na kópii schémy ostrej DB** · DEVOPS · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `supabase/tests/core_test.sql`, `supabase/tests/skuska_migracii.sh`
+- **Aktuálne:** Plán týždňa (migrácia 33) nechal PENDING plán, ktorý rátala staršia kontrola plan_recipes; 40 testovacích volaní recipe-ai blokovalo kontrolu „limit hlasu nezastaví recepty“; mesačný strop čakal starý kód AI_LIMIT namiesto AI_MONTH_LIMIT (od 15. 11.). Chyby v teste, nie v DB.
+- **Dôkaz:** 1. 12. 2026: fails=0, 158 kontrol; price_model_test na testovacej DB ok=16 fails=0.
+- **Oprava:** Kontroly opravené; lokálna skúška (`skuska_migracii.sh`) zostaví čistý PostgreSQL s náhradami Supabase, prehrá migrácie a spustí core_test – bez zápisu do testovacej či ostrej DB.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** audit 1. 12. 2026
+
+## DEVOPS-011
+
+**6 z 8 edge funkcií v testovacej DB beží so staršími spoločnými súbormi než repozitár** · DEVOPS · P2 · Open · istota: confirmed
+
+- **Oblasť / komponent:** `supabase/functions/_shared/guard.ts`, `gemini.ts`, `receipt.ts`; recipe-ai v8
+- **Aktuálne:** parse-voice, voice-live-token, read-statement: guard bez AI_GLOBAL_LIMIT (pri dennom strope appky 500 namiesto 429 a všeobecná chyba namiesto správy); recipe-ai: guard bez AI_MONTH_LIMIT a bez „zverina“; extract-receipt a normalize-products: gemini.ts bez zmeny cien 3.6/3.8 Flash od 1. 1. 2027 (ai_usage by ukazovalo polovičné náklady). normalize-products už nasadená (v5).
+- **Dôkaz:** Porovnanie nasadeného kódu s repozitárom 1. 12. 2026 (get_edge_function + diff).
+- **Oprava:** Na začiatku zlúčenia nasadiť všetky funkcie z repozitára najprv do testovacej DB, overiť (blocek, hlas, recepty), potom do ostrej. Najneskôr do 31. 12. 2026.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** audit 1. 12. 2026
+
 ## FRONTEND-001
 
 **Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka)** · FRONTEND · P2 · Verified · istota: confirmed
@@ -228,6 +295,22 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Oprava:** Pri hľadaní v názvoch výrobkov sa berú len slová pred prvou predložkou (s, so, z, na, bez…): bageta s maslom je bageta. Regresný test v itemCatalog.test.ts.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
+
+## FUNCTIONAL-002
+
+**Po bločku sa zjednotilo najviac 20 nových produktov – zvyšok ostal so surovým názvom z pokladne** · FUNCTIONAL · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `supabase/functions/normalize-products/index.ts`, `extract-receipt` (volanie po bločku), `features/analytics/api.ts` (`useProductNormalization` – nikde nepoužité)
+- **Očakávané:** Všetky nové produkty z bločku dostanú čistý názov, značku, balenie a druh.
+- **Aktuálne:** normalize-products spracuje jednu dávku (20) a dokončenie robila obrazovka Prehľadov, ktorá pri prerobení Výdavkov (Fáza 7) zanikla. Prvý bloček nového používateľa (40+ nových produktov) by ostal z väčšej časti nezjednotený, druhy by sa nedoplnili.
+- **Reprodukcia:** `BIG=1 node testy/blocek.cjs` (26 nových produktov) – pred opravou by sa zjednotilo 20/26.
+- **Dôkaz:** 1. 12. 2026: bloček 26 položiek → 26/26 zjednotených s druhom (2 dávky 20+6), `testy/blocek.cjs` 7/7.
+- **Príčina:** Regresia prestavby: zrušená obrazovka niesla slučku dávok (`useProductNormalization`).
+- **Dopad:** Výdavky, ceny a druhy pri nových produktoch.
+- **Oprava:** normalize-products pri volaní po bločku (tajný kľúč) spracuje na pozadí všetky dávky (najviac 10 kôl, rozpočet času), odpovie hneď 202. Nasadené v testovacej DB (v5).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** audit 1. 12. 2026
 
 ## PERFORMANCE-004
 
@@ -392,6 +475,27 @@ Kategórie: UI 15, UX 5, A11Y 6, FRONTEND 2, DATABASE 3, SECURITY 11, PERFORMANC
 - **Riziko opravy:** nízke – len nová voľba, Teplá kuchyňa a Sklo bez zmeny
 - **Náročnosť:** M
 - **Poznámky:** Overené: 36 obrazoviek × 320/393 px × Ľan/Noc 0 nálezov rozloženia, kontrast 0; fotky obrazoviek. Zvyšné nálezy axe (popisy grafov) sú staršie, len pre čítačku. Doplnené 29. 11.: Domov v Bistre má rozloženie z náhľadu (BistroHome: fotka naplánovaného receptu s Variť/Recept, najbližší nákup s kruhom a Začať nákup, prebiehajúci nákup, chýbajúce bločky, rady nákupov a receptov, výdavky) so skutočnými akciami (7/7 ťuknutí, tok nákupu 8/8); recept s fotkou, ktorá sa stráca do pozadia.
+
+## UI-016
+
+**5 farebných tém (Jantár, Oceán, Smaragd, Indigo, Grafit) namiesto Teplej kuchyne, Skla a Bistra** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `src/styles/palettes.css`, `public/bg/*.webp` (`tools/pozadia.py`), `theme/ThemeProvider.tsx`, `theme/statusBar.ts`, `index.html`, `more/AppearancePicker.tsx`, i18n `more.appearance.*`, `testy/preklikanie.cjs` (LOOKS)
+- **Aktuálne:** Pokyn majiteľa 30. 11.: zo schválených náhľadov dať do testovacej appky všetkých 5 tém a pôvodné témy vymazať.
+- **Oprava:** Jedna kostra (sklenené panely) + téma v data-pal: navrhnuté pozadie s hĺbkou a zrnom, prechod hlavných tlačidiel so svetlou hranou a farebným tieňom, sklenené okraje kariet a vrstvené tiene, farba témy aj na miestach natvrdo oranžových (cenovka receptu, fotoaparát, Ochutnávač, návodné okno). Text na farebnom podklade podľa jasu farby (Grafit). Lišta iPhonu vo farbe horného okraja pozadia. Uložené staré témy -> Jantár. Odstránené Bistro (BistroHome, bistro.css), náhľad /dizajn a experiment „pro“.
+- **Riziko opravy:** stredné – mení vzhľad všetkých obrazoviek; logika bez zmeny
+- **Náročnosť:** M
+- **Poznámky:** Svetlý režim: odkazy a zelená/červená o odtieň tmavšie (pozadie témy je sýtejšie ako pôvodná biela). Štýly .w v mockup.css ostali kvôli prototypu v Pomocníkovi.
+
+## UI-017
+
+**Jednotné nadpisy a zvýraznenie potreby do receptu vo farbe témy** · UI · P2 · Fixed · istota: confirmed
+
+- **Oblasť / komponent:** `styles/palettes.css`, `features/lists/ListParts.tsx` (PriceLine .note)
+- **Aktuálne:** Tri štýly nadpisov (VEĽKÉ s bodkou, veľké tučné, dlhé VEĽKÉ v zozname); „potrebné 80 g“ oranžové vo všetkých témach.
+- **Oprava:** Nadpis sekcie veta 20 px tučné, podnadpis 15 px polotučné, popisy tlmené; „potrebné …“ tučné vo farbe témy v jemnom štítku (zoznam aj nákup).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
 
 ## UX-002
 
