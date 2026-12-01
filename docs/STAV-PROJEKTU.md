@@ -1,6 +1,21 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 1. 12. 2026 (kontrola backendu pred zlúčením do `main`). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 1. 12. 2026 (nasadenie do ostrej verzie). Pred prácou si prečítaj celé – je to krátke.
+
+**NASADENÉ DO OSTREJ (1. 12. 2026, pokyn majiteľa „kompletne celé nasadiť do ostrej verzie aj všetky recepty a databázy“):**
+`main` = testovacia vetva `design/v2-mobile-redesign` (rýchle zlúčenie). Pôvodný `main` (commit `9aba9fb`, appka pred
+prestavbou) je zachovaný vo vetve **`zaloha/main-pred-v2-2026-12-01`**. Ostrá DB `kjadeylctafnmgembgev`:
+záloha všetkých tabuliek pred zmenou v schéme **`zaloha_20261201`** (21 tabuliek vrátane plánovača, definícií funkcií
+a pravidiel; počty riadkov overené; z appky neprístupná) → 33 migrácií z repozitára (bez `042_auto_size`) → odtlačok
+ostrej = testovacej 98/99 (jediný rozdiel: starší názov cudzieho kľúča `favorite_tiles_*_fk`, definícia rovnaká) →
+trezor `vapid_public` + `vapid_private_jwk` (rovnaký pár ako v testovacej) → 8 edge funkcií z repozitára (najprv do
+testovacej a overené: bloček 7/7, hlas `REAL=1` 13/13, priame volania AI 5/5; v ostrej rovnaký odtlačok balíka
+`ezbr_sha256` ako v testovacej) → kniha receptov (1 525 jedál, 1 417 zverejnených receptov, 1 417 zdrojov; obsah
+zhodný s testovacou, čísla v JSON len bez koncových núl `1.0` → `1`) cez dočasnú funkciu `book-import` (už vypnutá,
+vracia 410 – môže sa zmazať v Supabase → Edge Functions) → druhy produktov doplnené cez normalize-products.
+Stará funkcia `ai-eval` (410) v ostrej ostala – zmazať sa dá v Supabase (MCP to nevie). 5 receptov v karanténe a
+`book_runs` ostali len v testovacej DB (appka ich nepoužíva). Návrat späť: Cloudflare → Workers → basket-harmony-v2 →
+Deployments (predchádzajúca verzia) + dáta zo schémy `zaloha_20261201`.
 
 **Kontrola backendu pred zlúčením (1. 12. 2026):** verdikt PODMIENEČNE ÁNO – podmienky, presný postup nasadenia do ostrej
 DB, návrat späť a zoznam pre fyzický test sú v `docs/product-audit/RELEASE_READINESS_REPORT.md` (ten nahrádza starý zoznam
@@ -35,7 +50,8 @@ na testovaciu DB.
 
 | Čo | Kde |
 |---|---|
-| Ostrá appka | vetva `main` → Cloudflare Worker `basket-harmony-v2`, DB `kjadeylctafnmgembgev` |
+| Ostrá appka | vetva `main` → Cloudflare Worker `basket-harmony-v2`, DB `kjadeylctafnmgembgev` (od 1. 12. 2026 nová appka v2) |
+| Pôvodná appka (záloha) | vetva `zaloha/main-pred-v2-2026-12-01` (commit `9aba9fb`), záloha dát ostrej DB v schéme `zaloha_20261201` |
 | Testovacia appka | vetva `design/v2-mobile-redesign` → https://design-v2-mobile-redesign-basket-harmony-v2.markoblaha.workers.dev, DB `esftqxrdrlldvpmwirrx` (režim „staging“, `.env.staging`) |
 | Nasadenie | každý `push` – Cloudflare postaví vetvu sám (1–3 min). Overenie: zmení sa `assets/index-*.js` v HTML testovacej adresy. |
 | Prototyp v telefóne | https://design-v2-mobile-redesign-basket-harmony-v2.markoblaha.workers.dev/prototyp/ – súbor `public/prototyp/` (vytvorí `python3 prototyp/build.py && python3 prototyp/web.py`). Od Fázy 9 je to aj **ukážka v appke** (`/prototyp/?ukazka=…`), takže musí ísť aj do `main`. |
@@ -70,9 +86,9 @@ konci archivuje). Rozbor viet je podvrhnutý; `REAL=1` volá skutočnú parse-vo
 **Test viet hlasu:** `node testy/hlas-vety.mjs` (rovnaké premenné) – 58 viet z `testy/hlas-vety.json` cez parse-voice:
 presnosť (nákup / povel / rozhovor), čas odpovede; ~5 centov. Spustiť po každej zmene pokynov pre AI.
 
-## Pred zlúčením testovacej vetvy do `main` (nedokončené)
+## Pred zlúčením testovacej vetvy do `main` – HOTOVÉ 1. 12. 2026 (pozri začiatok súboru)
 
-**Aktuálny postup je v `docs/product-audit/RELEASE_READINESS_REPORT.md` (1. 12. 2026).** Zoznam nižšie je história – pozor,
+**Postup bol podľa `docs/product-audit/RELEASE_READINESS_REPORT.md` (1. 12. 2026).** Zoznam nižšie je história – pozor,
 nie všetky „súčtové“ migrácie v ňom sú v repozitári presne tak, ako sa púšťali po krokoch; skúška nanečisto 1. 12. potvrdila,
 že súbory z repozitára dajú rovnakú schému ako testovacia DB.
 

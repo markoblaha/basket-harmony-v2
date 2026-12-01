@@ -1,5 +1,14 @@
 # Pripravenosť na zlúčenie do `main` (kontrola backendu 1. 12. 2026)
 
+> **NASADENÉ 1. 12. 2026 na pokyn majiteľa.** Podmienky: 1. migrácia 042 vynechaná (odporúčanie); 2. Gemini v ten deň
+> fungoval (6 bločkov ráno OK) – automatické dobíjanie kreditu ostáva na majiteľovi; 3. nikto nenakupoval (žiadny aktívny
+> nákup, posledná zmena položiek 25. 11.); 4. záloha v schéme `zaloha_20261201`; 5. pokyn majiteľa. Postup krokov 1–9
+> prebehol bez chyby: skúška nanečisto znova OK (ostrá DB sa od rána nezmenila), edge funkcie overené najprv v testovacej
+> (bloček 7/7, hlas 13/13 so skutočnou AI), migrácie → odtlačok 98/99 (jediný rozdiel názov starého FK `favorite_tiles`),
+> advisor bez nového nálezu (SECURITY-001 zmizol), trezor VAPID, 8 funkcií so zhodným odtlačkom balíka, kniha receptov
+> (1 525 / 1 417 / 1 417, obsah zhodný), druhy produktov, `main` ← testovacia vetva. Pôvodný `main` vo vetve
+> `zaloha/main-pred-v2-2026-12-01`. Ostáva fyzický test majiteľa (nižšie) a sledovanie záznamov prvých 24 h.
+
 **Verdikt: PODMIENEČNE ÁNO (CONDITIONAL GO).** Testovacia appka a jej backend fungujú a sú napojené správne.
 Do `main` sa dá ísť, keď sa splní 5 podmienok nižšie a nasadenie prebehne presne podľa postupu. Bez neho by ostrá
 appka po zlúčení nefungovala – ostrá DB je o 33 migrácií a 4 edge funkcie pozadu.
