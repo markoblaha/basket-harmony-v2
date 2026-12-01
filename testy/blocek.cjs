@@ -46,7 +46,7 @@ const TOTAL_TXT = TOTAL.toFixed(2).replace(".", ",");
 const receiptHtml = `<!doctype html><meta charset="utf-8"><body style="margin:0;background:#ddd">
 <div id="r" style="width:380px;margin:20px;padding:24px 22px;background:#fff;font:15px/1.45 'DejaVu Sans Mono',monospace;color:#111">
 <div style="text-align:center;font-weight:bold;font-size:20px">LIDL</div>
-<div style="text-align:center">Lidl Slovenská republika, v.o.s.<br>Ružinovská 1, Bratislava<br>IČO: 35793783 DIČ: 2020257065</div>
+<div style="text-align:center">Lidl Slovenská republika, v.o.s.<br>Ružinovská 1, Bratislava<br>IČO: 35793783 DIČ: 2020257065<br>ID: ${RUN}</div>
 <div style="margin:10px 0;border-top:1px dashed #000"></div>
 ${LINES.map(([n, q, s]) => `<div style="display:flex;justify-content:space-between"><span>${n}</span><span>${s} A</span></div>${q ? `<div style="padding-left:16px">${q}</div>` : ""}`).join("")}
 <div style="margin:10px 0;border-top:1px dashed #000"></div>

@@ -2,6 +2,15 @@
 
 Aktualizované 1. 12. 2026 (nasadenie do ostrej verzie). Pred prácou si prečítaj celé – je to krátke.
 
+**Rýchly štart a bloček po častiach (1. 12. 2026 večer, ostrá aj testovacia):** (1) štýly appky (430 kB) už neblokujú
+prvé vykreslenie (`vite.config.ts` asyncCss → preload; úvod v index.html zmizne až po udalosti `bh-css`) – úvod sa pri
+mobilnom pripojení ukáže za ~0,25 s namiesto ~2,2 s; (2) úvodné obrázky iPhonu `public/splash/*.png` (12 veľkostí × svetlý/
+tmavý, téma Jantár, `tools/splash/generuj.cjs`) namiesto čiernej obrazovky – **iPhone ich načíta len pri pridaní na plochu,
+appku treba z plochy odstrániť a pridať znova**; (3) bloček: fotoaparát po častiach („Odfotiť ďalšiu časť“, náhľady,
+„Prečítať bloček (N fotky)“ = jeden doklad z viac strán), po nahratí sa obrazovka hneď zavrie („Bloček sa číta na pozadí“;
+späť v appke, inak Bločky); (4) extract-receipt: ak 3.8 Flash neodpovie do 15 s, súbežne beží 3.6 Flash a platí prvý
+výsledok (čítanie za 30 dní: medián 10 s, p90 54 s). Overené: `testy/blocek.cjs` 7/7 aj `MULTI=1` (2 časti) 7/7, `npm run check`.
+
 **NASADENÉ DO OSTREJ (1. 12. 2026, pokyn majiteľa „kompletne celé nasadiť do ostrej verzie aj všetky recepty a databázy“):**
 `main` = testovacia vetva `design/v2-mobile-redesign` (rýchle zlúčenie). Pôvodný `main` (commit `9aba9fb`, appka pred
 prestavbou) je zachovaný vo vetve **`zaloha/main-pred-v2-2026-12-01`**. Ostrá DB `kjadeylctafnmgembgev`:
