@@ -119,7 +119,9 @@ export function ScanScreen() {
 
   const leave = () => {
     if (listId) navigate(`/history/${listId}`, { replace: true });
-    else navigate(-1);
+    // Späť len v rámci appky; otvorené priamo (upozornenie, odkaz) → Bločky, kde vidno, ako sa bloček číta.
+    else if (((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0) navigate(-1);
+    else navigate("/receipts", { replace: true });
   };
   const close = () => {
     if (phase === "reading") toast.show(t("sc.background"));
