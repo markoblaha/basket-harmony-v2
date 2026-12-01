@@ -27,6 +27,7 @@ import { E, I, MkHeader } from "@/mockup/ui";
 import { FirstSteps, HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur0, relDay, storeKeyOf } from "@/mockup/kit";
 import { LiveShopCard } from "@/features/lists/LiveShopCard";
+import { MissingSheet } from "@/features/lists/missing";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -117,13 +118,6 @@ function HRow({
 /** Podnadpis karty začína veľkým písmenom („Zajtra · 21 položiek“), ako je v appkách zvykom. */
 const cap = (s: string) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 const Chev = () => <I n="caret-right" w="bold" cls="chev" />;
-/** Odfotiť bloček – okrúhle tlačidlo s fotoaparátom (karta „Chýba bloček“ hovorí, čo sa fotí; text by stláčal názov). */
-const PhotoBtn = ({ onClick }: { onClick: (e: React.MouseEvent) => void }) => (
-  <button type="button" className="hplay cam" aria-label={t("home.qaScan")} onClick={onClick}>
-    <I n="camera" w="fill" />
-  </button>
-);
-
 const stopThen = (fn: () => void) => (e: React.MouseEvent) => {
   e.stopPropagation();
   fn();
@@ -148,6 +142,8 @@ export function HomePage() {
   const names = useProfiles().data;
   // panel akcií naplánovaného receptu (ťuk na riadok)
   const [planOpen, setPlanOpen] = useState<string | null>(null);
+  // panel „Chýbajúce bločky“ (ťuk na kartu Treba vybaviť)
+  const [missOpen, setMissOpen] = useState(false);
   // Práve pridaný nákup a naplánovaný recept (z Receptov): na Domove sa rozsvietia. Stav z navigácie sa hneď zmaže,
   // aby sa pri návrate späť nerozsvietili znova.
   const location = useLocation();
@@ -218,32 +214,25 @@ export function HomePage() {
           )}
           {missing.length > 0 && (
             <HSec title={t("home.todo")}>
-              {missing.length === 1 ? (
-                <HRow
-                  g={g}
-                  warn
-                  lead={storeKeyOf(missing[0]!.name) ? <StoreTile k={storeKeyOf(missing[0]!.name)} s={40} /> : <span className="th ic"><I n="receipt" /></span>}
-                  title={t("home.missingTitle")}
-                  sub={`${missing[0]!.name} · ${relDay(missing[0]!.completed_at!)}`}
-                  onClick={() => navigate(`/history/${missing[0]!.id}`)}
-                  label={t("home.missingOpen", { name: missing[0]!.name })}
-                  action={<PhotoBtn onClick={stopThen(() => navigate(`/scan?nakup=${missing[0]!.id}`))} />}
-                />
-              ) : (
-                // Viac chýbajúcich bločkov = jeden riadok (nie stena tlačidiel); zoznam je vo Výdavkoch.
-                <HRow
-                  g={g}
-                  warn
-                  lead={<span className="th ic"><I n="receipt" /></span>}
-                  onClick={() => navigate("/analytics?chyba=1")}
-                  label={tn("home.missingMany", missing.length)}
-                  title={tn("home.missingMany", missing.length)}
-                  sub={t("home.missingManySub", { name: missing[0]!.name, day: relDay(missing[0]!.completed_at!) })}
-                  action={<PhotoBtn onClick={stopThen(() => navigate(`/scan?nakup=${missing[0]!.id}`))} />}
-                />
-              )}
+              {/* Celá karta je jedno tlačidlo (žiadne vnorené) → panel so všetkými nákupmi bez bločku a akciami pri každom. */}
+              <HRow
+                g={g}
+                warn
+                lead={
+                  <span className="th ic mtodo-i">
+                    <I n="receipt" />
+                    <b>{missing.length}</b>
+                  </span>
+                }
+                title={missing.length === 1 ? t("home.missingTitle") : tn("home.missingMany", missing.length)}
+                sub={missing.length === 1 ? `${missing[0]!.name} · ${relDay(missing[0]!.completed_at!)}` : t("home.missingManySub", { name: missing[0]!.name, day: relDay(missing[0]!.completed_at!) })}
+                onClick={() => setMissOpen(true)}
+                label={t("home.missingSheetAria", { n: missing.length })}
+                action={<Chev />}
+              />
             </HSec>
           )}
+          <MissingSheet householdId={household.id} open={missOpen} onClose={() => setMissOpen(false)} />
 
           <HSec title={t("home.shopping")} link={t("home.all")} onLink={() => navigate("/lists")}>
             {nextLists.length ? (

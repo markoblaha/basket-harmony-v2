@@ -7,10 +7,11 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
-import { useListStats, useLists, useSetReceiptLater } from "@/features/lists/api";
+import { useListStats, useLists } from "@/features/lists/api";
+import { MissingRow, useDropReceipts } from "@/features/lists/missing";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
-import { E, I, IB } from "@/mockup/ui";
+import { E, I } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { CATS } from "@/mockup/catalog";
 import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
@@ -165,10 +166,8 @@ const MONTH_MS = 30 * 86_400_000;
 export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean }) {
   const { household } = useHousehold();
   const navigate = useNavigate();
-  const toast = useToast();
   const lists = useLists(household.id).data ?? [];
   const stats = useListStats(household.id).data;
-  const later = useSetReceiptLater(household.id);
   // Vo Výdavkoch je pásik zbalený do jedného riadku, aby neodtlačil prehľad; nákupy sa ukážu po ťuknutí.
   // Z Domova („Treba vybaviť“, ?chyba=1) sa rozbalí sám a posunie na obrazovku.
   const [params] = useSearchParams();
@@ -208,14 +207,7 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
   }, [auto, has]);
   if (!has) return null;
   const list = compact ? ms.slice(0, 1) : open ? ms : [];
-  const drop = (id: string) =>
-    later.mutate(
-      { listId: id, later: false },
-      {
-        onSuccess: () => toast.show(t("mn.noReceipt"), "info", { undo: () => later.mutate({ listId: id, later: true }, { onError: (e) => toast.show(errorMessage(e), "error") }) }),
-        onError: (e) => toast.show(errorMessage(e), "error"),
-      },
-    );
+  const { drop: dropMany } = useDropReceipts(household.id);
   return (
     <div ref={box} className={`card mrc${g ? " glass2" : ""}`} role="region" aria-label={t("mn.missingAria")}>
       {(() => {
@@ -240,40 +232,40 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
           </button>
         );
       })()}
-      {list.map((l) => {
-        const k = storeKeyOf(l.name);
-        const n = stats?.get(l.id)?.bought ?? 0;
-        return (
-          <div key={l.id} className="mrc-r">
-            {k ? (
-              <StoreTile k={k} s={36} />
-            ) : (
-              <span className="th ic">
-                <I n="basket" />
-              </span>
-            )}
-            {/* ťuk na nákup otvorí jeho detail (položky, Odfotiť bloček) */}
-            <button type="button" className="grow mrc-open" aria-label={t("mn.openTrip", { name: l.name })} onClick={() => navigate(`/history/${l.id}`)}>
-              <b>{l.name}</b>
-              <span className="sub">
-                {/* nezalomiteľné medzery: „7 položiek“ ani dátum sa nerozdelia na dva riadky */}
-                {formatDateTime(l.completed_at!, { weekday: "short", day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0")}
-                {n ? ` · ${tn("li.items", n).replace(/ /g, "\u00a0")}` : ""}
-              </span>
-            </button>
-            {/* Vo Výdavkoch sú pri každom nákupe dve akcie – ako ikony, aby mal názov nákupu miesto (nepretečie). */}
-            {!compact && <IB n="x" cls="flat sm" label={t("mn.noReceiptAria", { name: l.name })} onClick={() => drop(l.id)} />}
-            {compact ? (
+      {!compact && list.length > 0 && (
+        <div className="lst mlst">
+          {list.map((l) => (
+            <MissingRow key={l.id} list={l} bought={stats?.get(l.id)?.bought ?? 0} onDrop={() => void dropMany([l.id])} />
+          ))}
+        </div>
+      )}
+      {compact &&
+        list.map((l) => {
+          const k = storeKeyOf(l.name);
+          const n = stats?.get(l.id)?.bought ?? 0;
+          return (
+            <div key={l.id} className="mrc-r">
+              {k ? (
+                <StoreTile k={k} s={36} />
+              ) : (
+                <span className="th ic">
+                  <I n="basket" />
+                </span>
+              )}
+              <button type="button" className="grow mrc-open" aria-label={t("mn.openTrip", { name: l.name })} onClick={() => navigate(`/history/${l.id}`)}>
+                <b>{l.name}</b>
+                <span className="sub">
+                  {formatDateTime(l.completed_at!, { weekday: "short", day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0")}
+                  {n ? ` · ${tn("li.items", n).replace(/ /g, "\u00a0")}` : ""}
+                </span>
+              </button>
               <Btn cls="soft sm" onClick={() => navigate(`/scan?nakup=${l.id}`)}>
                 <I n="camera" />
                 {t("mn.photo")}
               </Btn>
-            ) : (
-              <IB n="camera" w="fill" cls="flat mrc-cam" label={t("mn.photoAria", { name: l.name })} onClick={() => navigate(`/scan?nakup=${l.id}`)} />
-            )}
-          </div>
-        );
-      })}
+            </div>
+          );
+        })}
       {compact && ms.length > 1 && <div className="meta sm">{t("mn.moreInMoney")}</div>}
     </div>
   );

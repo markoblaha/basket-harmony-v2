@@ -17,6 +17,7 @@ import { Btn, StoreTile, emojiFor, eur, relDay, storeKeyOf } from "@/mockup/kit"
 import { useAddItem, useCreateList, useListStats, useLists, useTripItems, type ShoppingList } from "./api";
 import { isoDay } from "./dates";
 import { qtyLabel } from "./qty";
+import { useDropReceipts } from "./missing";
 
 export function HistoryPage() {
   const { household } = useHousehold();
@@ -122,6 +123,7 @@ export function HistoryDetailPage() {
   const add = useAddItem();
   const g = useTheme().style === "glass";
   const [busy, setBusy] = useState(false);
+  const { drop, busy: busyDrop } = useDropReceipts(household.id);
   const list = (lists.data ?? []).find((l) => l.id === id);
   const back = <Back label={t("ls.history")} onClick={() => navigate("/history")} />;
 
@@ -174,9 +176,21 @@ export function HistoryDetailPage() {
             <RcptPill list={list} receipt={receipt} />
           </div>
           {list.receipt_state === "LATER" && (
-            <Btn cls={`pri full${g ? " a" : ""}`} onClick={() => navigate(`/scan?nakup=${list.id}`)}>
+            <>
+              <p className="meta sm">{t("hist.missingHint")}</p>
+              <Btn cls={`pri full${g ? " a" : ""}`} onClick={() => navigate(`/scan?nakup=${list.id}`)}>
+                <I n="camera" />
+                {t("hist.photo")}
+              </Btn>
+              <button type="button" className="lnk hno" onClick={() => void drop([list.id])} disabled={busyDrop}>
+                {t("hist.noReceiptBtn")}
+              </button>
+            </>
+          )}
+          {list.receipt_state === "NONE" && (
+            <Btn cls="soft full" onClick={() => navigate(`/scan?nakup=${list.id}`)}>
               <I n="camera" />
-              {t("hist.photo")}
+              {t("hist.addReceipt")}
             </Btn>
           )}
           {list.receipt_state === "ATTACHED" && list.receipt_id && (

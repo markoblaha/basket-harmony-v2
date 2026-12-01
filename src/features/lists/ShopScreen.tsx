@@ -509,7 +509,7 @@ function FinishSheet({
         await later.mutateAsync({ listId: list.id, later: true });
         navigate("/");
         toast.show(t("sp.savedLater"), "success");
-      } else navigate(`/scan?nakup=${list.id}`);
+      } else navigate(`/scan?nakup=${list.id}&po=1`);
     } catch (err) {
       toast.show(errorMessage(err), "error");
       setBusy(false);
