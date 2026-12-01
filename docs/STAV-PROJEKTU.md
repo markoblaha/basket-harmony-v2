@@ -2,11 +2,22 @@
 
 Aktualizované 1. 12. 2026 (nasadenie do ostrej verzie). Pred prácou si prečítaj celé – je to krátke.
 
-**„Treba vybaviť“ vedie k nákupu bez bločku (1. 12. 2026, zatiaľ len testovacia – do `main` čaká na pokyn majiteľa):**
-Domov → jeden chýbajúci bloček otvorí priamo nákup (`/history/:id`, tam „Odfotiť bloček“); viac → Výdavky `?chyba=1`,
-karta „Chýbajú bločky“ sa sama rozbalí a posunie pod hornú lištu (`money.tsx` MissingReceipts; zarovná sa znova, keď ju
-dočítané grafy posunú, kým sa používateľ nedotkne obrazovky). Každý nákup v karte sa dá rozkliknúť (`.mrc-open`).
-Overené na testovacej: 49 nákupov rozbalených, karta na 76 px, ťuk otvorí detail, 0 chýb JS.
+**Treba vybaviť a fotenie bločku nanovo (1. 12. 2026 večer, zatiaľ len testovacia – do `main` čaká na pokyn majiteľa):**
+(1) Domov: karta „Treba vybaviť“ je jedno tlačidlo (žiadne vnorené) → panel `MissingSheet` (`features/lists/missing.tsx`)
+so všetkými nákupmi bez bločku za 30 dní; riadok = ťuk na detail nákupu, vpravo „Nemám“ (set_receipt_later false,
+hláška Vrátiť) a fotoaparát; dole „Nemám žiadny z týchto bločkov“ s potvrdením (hromadne, tiež s Vrátiť). Výdavky
+používajú rovnaký riadok (`MissingRow`). Detail nákupu: „Odfotiť bloček“ + „Nemám bloček“; pri stave NONE „Pridať bloček“.
+(2) Fotenie (`features/lists/ReceiptCapture.tsx`, ScanScreen len nahráva): živý obraz zadného fotoaparátu v appke
+(getUserMedia, až 4K, snímka v plnom rozlíšení kamery), spúšť, svetlo len ak ho telefón cez web dovolí (iPhone zatiaľ nie –
+tlačidlo sa neukáže), viac častí so záchytným pásikom z konca predchádzajúcej fotky, pravý dolný roh = náhľad + počet +
+Hotovo → kontrola fotiek (listovanie, Prefotiť, Odstrániť, Ďalšia časť, „Prečítať bloček (N fotky)“); galéria ide tiež
+cez kontrolu; zatvorenie s fotkami sa pýta „Zahodiť?“. Bez povolenej kamery (alebo počítač bez kamery) obrazovka
+ponúkne fotoaparát telefónu – spúšť ho otvorí tiež. Po ukončení nákupu (`/scan?nakup=…&po=1`) zatvorenie bez fotky
+nastaví „bloček neskôr“ (LATER), aby nákup nezmizol z Treba vybaviť. Overené na testovacej: `testy/blocek.cjs`
+7/7 v troch režimoch – `LIVE=1` (živá falošná kamera v Chromiu, AI prečítala snímku z videa), `MULTI=1` (fotoaparát
+telefónu, 2 časti) aj galéria; panel: Nemám 49→48 a Vrátiť →49; 0 chýb JS. **Neoverené na skutočnom iPhone** –
+iOS sa môže na povolenie kamery v appke z plochy pýtať pri každom spustení; keď ho majiteľ zamietne, funguje záložný
+fotoaparát telefónu.
 
 **Rýchly štart a bloček po častiach (1. 12. 2026 večer, ostrá aj testovacia):** (1) štýly appky (430 kB) už neblokujú
 prvé vykreslenie (`vite.config.ts` asyncCss → preload; úvod v index.html zmizne až po udalosti `bh-css`) – úvod sa pri
