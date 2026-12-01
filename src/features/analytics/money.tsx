@@ -181,7 +181,19 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
     .sort((a, b) => b.completed_at!.localeCompare(a.completed_at!));
   const has = ms.length > 0;
   useEffect(() => {
-    if (auto && has) box.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (!auto || !has) return;
+    // Po prechode z Domova (animácia stránky ~0,4 s) posunúť kartu tesne pod hornú lištu s tlačidlami (~76 px + výrez).
+    const id = window.setTimeout(() => {
+      const el = box.current;
+      if (!el) return;
+      const probe = document.createElement("div");
+      probe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";
+      document.body.appendChild(probe);
+      const sat = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+      probe.remove();
+      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - sat - 76), behavior: "smooth" });
+    }, 450);
+    return () => window.clearTimeout(id);
   }, [auto, has]);
   if (!has) return null;
   const list = compact ? ms.slice(0, 1) : open ? ms : [];
