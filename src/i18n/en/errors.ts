@@ -24,7 +24,7 @@ export const enErrors: Record<keyof typeof skErrors, string> = {
   "error.RECEIPT_LIMIT": "Your household has uploaded too many receipts today. Try again tomorrow.",
   "error.DELETE_FAILED": "The account couldn't be deleted. Try again in a moment.",
   "error.AI_LIMIT": "Your household has reached the AI limit. Try again later.",
-  "error.AI_MONTH_LIMIT": "Your household has used up today’s AI allowance. It tops up tomorrow.",
+  "error.AI_MONTH_LIMIT": "AI is at capacity for today. Try again tomorrow.",
   "error.AI_GLOBAL_LIMIT": "AI is at capacity for today. Try again tomorrow – meanwhile you can type by hand.",
   "error.HOUSEHOLD_LIMIT": "You can create at most 3 households of your own. You can join more through an invitation.",
   "error.AI_GUARD_FAILED": "AI can't be verified right now. Try again in a moment.",

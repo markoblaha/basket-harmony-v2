@@ -16,8 +16,12 @@ vracia 410 – môže sa zmazať v Supabase → Edge Functions) → druhy 585 v�
 (dočasná úloha plánovača `bh-doplnit-druhy`, sama sa zmaže; náklad ~15 c preúčtovaný ako systémový –
 `ai_usage.household_id = null`, aby neubral rozpočet rodiny). Ostrá appka overená: nový `index-*.js` len s ostrou DB,
 prihlasovacia obrazovka bez chýb JS; funkcie appky v mene člena Blahovcov (katalóg, Výdavky rok/mesiac, párovanie,
-kniha 1 417) fungujú. **Nález BACKEND-002:** ranný import ~30 bločkov (34 c) prekročil denný podiel rozpočtu AI
-1. dňa mesiaca (32 c) → hlas a recepty s AI majú do 2. 12. AI_MONTH_LIMIT; návrhy na úpravu pravidla čakajú na majiteľa.
+kniha 1 417) fungujú. **BACKEND-002 (opravené v ten istý deň):** ranný import ~30 bločkov (34 c) prekročil denný podiel
+rozpočtu AI 1. dňa mesiaca (32 c) a vypol rodine hlas a recepty. Na pokyn majiteľa (kredit Gemini dopĺňa ručne) je
+**mesačný rozpočet AI domácnosti zrušený** (migrácia `20261201130000_remove_ai_month_budget`, testovacia aj ostrá DB).
+Ostali len poistky proti zneužitiu: počty volaní za hodinu/deň na domácnosť (hlas 120/h a 400/deň, recepty 20/60,
+živý prepis 30/120, výpis 10/30), 40 nových bločkov a 80 čítaní za 24 h a denný strop celej appky 10 $ (AI_GLOBAL_LIMIT,
+v appke hláška „AI je na dnes vyťažená“). Popis rozpočtu domácnosti nižšie (15. 11.) je už len história.
 Stará funkcia `ai-eval` (410) v ostrej ostala – zmazať sa dá v Supabase (MCP to nevie). 5 receptov v karanténe a
 `book_runs` ostali len v testovacej DB (appka ich nepoužíva). Návrat späť: Cloudflare → Workers → basket-harmony-v2 →
 Deployments (predchádzajúca verzia) + dáta zo schémy `zaloha_20261201`.

@@ -171,7 +171,7 @@ export const enVoice: Record<keyof typeof skVoice, string> = {
   "vx.prevDraft.few": "Unsaved list from before ({n} items)",
   "vx.prevDraft.other": "Unsaved list from before ({n} items)",
   "vx.restore": "Restore",
-  "voice.limitMonth": "Voice has used up today’s household allowance. Type items for now – voice tops up tomorrow.",
+  "voice.limitMonth": "AI is at capacity for today. Type items for now – voice will work again tomorrow.",
   "voice.limitHour": "Voice is taking a short break (many sentences in a short time). Type items for now and tap the mic again in a moment.",
   "vx.unclearHint": "tap the right option",
 };

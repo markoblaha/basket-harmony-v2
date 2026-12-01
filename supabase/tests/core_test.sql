@@ -955,15 +955,26 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
   err := null; begin perform public.ai_allow(h, 'recipe-ai'); exception when others then err := sqlerrm; end;
-  -- od migrácie 043 (15. 11.) hlási mesačný rozpočet domácnosti vlastný kód AI_MONTH_LIMIT (appka podľa neho prepne na písanie)
-  if err = 'AI_MONTH_LIMIT' then report := report || E'ok: mesačný rozpočet AI domácnosti zastaví AI (AI_MONTH_LIMIT)\n';
-  else report := report || 'FAIL: mesačný strop AI -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  -- mesačný rozpočet domácnosti je od 1. 12. 2026 zrušený (BACKEND-002): 5 $ za deň domácnosť nezastaví
+  if err is null then report := report || E'ok: bez mesačného rozpočtu domácnosti – 5 $ AI za deň nezastaví recepty\n';
+  else report := report || 'FAIL: rozpočet domácnosti stále blokuje -> ' || err || E'\n'; fails := fails + 1; end if;
   err := null; begin perform public.register_receipt(h, repeat('b', 64), 'jpg', 'APP'); exception when others then err := sqlerrm; end;
-  if err = 'RECEIPT_LIMIT' then report := report || E'ok: mesačný strop zastaví aj nové bločky\n';
-  else report := report || 'FAIL: strop bločkov -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
-  err := null; begin perform public._ai_month_cost(h); exception when others then err := sqlerrm; end;
+  if err is null then report := report || E'ok: bez mesačného rozpočtu sa bloček nahrá\n';
+  else report := report || 'FAIL: bloček po 5 $ AI -> ' || err || E'\n'; fails := fails + 1; end if;
+  -- denný strop celej appky (10 $) ostáva ako poistka proti zneužitiu
+  execute 'reset role';
+  insert into public.ai_usage (household_id, fn, model, cost_usd) values (null, 'extract-receipt', 'gemini-3.8-flash', 6);
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  err := null; begin perform public.ai_allow(h, 'recipe-ai'); exception when others then err := sqlerrm; end;
+  if err = 'AI_GLOBAL_LIMIT' then report := report || E'ok: denný strop celej appky (10 $) zastaví AI\n';
+  else report := report || 'FAIL: globálny strop AI -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.register_receipt(h, repeat('c', 64), 'jpg', 'APP'); exception when others then err := sqlerrm; end;
+  if err = 'RECEIPT_LIMIT' then report := report || E'ok: denný strop celej appky zastaví aj nové bločky\n';
+  else report := report || 'FAIL: globálny strop bločkov -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public._ai_global_day_exceeded(); exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: vnútorný súčet nákladov AI nie je verejný\n';
-  else report := report || 'FAIL: _ai_month_cost -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  else report := report || 'FAIL: _ai_global_day_exceeded -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
 
   -- ---------------------------------------------------------------- anonym
   execute 'reset role';

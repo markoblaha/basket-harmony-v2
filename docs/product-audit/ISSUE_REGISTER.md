@@ -6,7 +6,7 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 |---|---|---|---|---|---|---|
 | Počet | 0 | 7 | 29 | 33 | 7 | 76 |
 
-Stavy: Open 16, Confirmed 3, In Progress 2, Fixed 31, Verified 14, Requires Approval 9, Not Applicable 1.  
+Stavy: Open 15, Confirmed 3, In Progress 2, Fixed 32, Verified 14, Requires Approval 9, Not Applicable 1.  
 Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 8, FUNCTIONAL 2, PRIVACY 3, CONTENT 6, DEVOPS 11.
 
 | ID | Záv. | Stav | Názov | Istota |
@@ -19,7 +19,7 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 | [SECURITY-001](#security-001) | P1 | Requires Approval | OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti) | confirmed |
 | [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
 | [A11Y-001](#a11y-001) | P2 | Verified | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
-| [BACKEND-002](#backend-002) | P2 | Open | Celkový mesačný rozpočet AI domácnosti (aj bločky a zjednotenie produktov) blokuje hlas a recepty – deň s veľa bločkami na začiatku mesiaca vypne hlas na 1–2 dni | confirmed |
+| [BACKEND-002](#backend-002) | P2 | Fixed | Celkový mesačný rozpočet AI domácnosti (aj bločky a zjednotenie produktov) blokuje hlas a recepty – deň s veľa bločkami na začiatku mesiaca vypne hlas na 1–2 dni | confirmed |
 | [CONTENT-005](#content-005) | P2 | Fixed | Texty: dátum „19. 9.“ rozdelený na dva riadky, „každých 2.4 dní“ s bodkou, „Sviečka zdražel“ (zlý rod), „1150 %“ bez medzery | confirmed |
 | [CONTENT-006](#content-006) | P2 | Fixed | Recept → nákup: „4 strúčiky cesnaku“ kúpi 4 hlavičky; pri presnom množstve (4 cibule, 750 g mäsa) chýba „potrebné“ | confirmed |
 | [DEVOPS-001](#devops-001) | P2 | Fixed | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
@@ -191,12 +191,12 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 
 ## BACKEND-002
 
-**Celkový mesačný rozpočet AI domácnosti (aj bločky a zjednotenie produktov) blokuje hlas a recepty – deň s veľa bločkami na začiatku mesiaca vypne hlas na 1–2 dni** · BACKEND · P2 · Open · istota: confirmed
+**Celkový mesačný rozpočet AI domácnosti (aj bločky a zjednotenie produktov) blokuje hlas a recepty – deň s veľa bločkami na začiatku mesiaca vypne hlas na 1–2 dni** · BACKEND · P2 · Fixed · istota: confirmed
 
 - **Oblasť / komponent:** ai_allow, _ai_month_share, _ai_month_cap (migrácie 043–045)
 - **Aktuálne:** 1. 12. 2026 (ostrá DB, hneď po nasadení): domácnosť Blahovci ráno nahrala ~30 bločkov – čítanie 12 c + zjednotenie produktov 22 c = 34 c. Povolený podiel 1. dňa je 2 $ × 5/31 = 32 c, takže ai_allow vracia AI_MONTH_LIMIT aj pre hlas a recepty (hlas sám minul 0 c). Odblokuje sa 2. 12. (podiel 38,7 c), ak nepribudne ďalšia veľká dávka bločkov. Bločky samé blokované nie sú (register_receipt kontroluje celý mesačný strop). Jednorazové doplnenie druhov pri nasadení (~15 c) je preúčtované ako systémový náklad (ai_usage.household_id = null), aby rodine neubralo.
 - **Dopad:** Hlas a recepty s AI nedostupné 1–2 dni po veľkom importe bločkov; písanie funguje.
-- **Oprava:** Rozhodnutie majiteľa. Návrhy: (a) celkový strop v ai_allow porovnávať s celým mesačným stropom, nie s denným podielom (denný podiel nechať len pre hlas); alebo (b) zjednotenie produktov (normalize-products, beží na pozadí bez zásahu človeka) do rozpočtu domácnosti nepočítať; alebo (c) väčšia rezerva na začiatku mesiaca.
+- **Oprava:** Opravené 1. 12. 2026 na pokyn majiteľa (kredit Gemini dopĺňa ručne): migrácia 20261201130000_remove_ai_month_budget zrušila mesačný rozpočet domácnosti v ai_allow, register_receipt a queue_receipt a jeho pomocné funkcie. Ostali poistky proti zneužitiu: počty volaní za hodinu/deň na domácnosť, 40 bločkov a 80 čítaní za 24 h, denný strop celej appky 10 $ (AI_GLOBAL_LIMIT). Overené: skúška nanečisto + core_test fails=0, testovacia aj ostrá DB (Blahovci: hlas, živý prepis, recepty, výpis povolené), funkcie oboch DB zhodné (120).
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** kontrola ostrej DB po nasadení 1. 12. 2026 (ai_usage, _ai_month_cost)
