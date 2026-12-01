@@ -18,6 +18,7 @@ import { useAddItem, useCreateList, useListStats, useLists, useTripItems, type S
 import { isoDay } from "./dates";
 import { qtyLabel } from "./qty";
 import { useDropReceipts } from "./missing";
+import { shortDish } from "@/lib/dishName";
 
 export function HistoryPage() {
   const { household } = useHousehold();
@@ -81,7 +82,7 @@ export function HistoryPage() {
                   )}
                   {/* Stav bločku pod názvom, nie vedľa neho – dlhý názov nákupu tak nie je odrezaný. */}
                   <div className="tx">
-                    <b>{l.name}</b>
+                    <b>{shortDish(l.name)}</b>
                     <span className="sub">{sub}</span>
                     <RcptPill list={l} receipt={receipt} />
                   </div>

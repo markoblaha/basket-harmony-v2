@@ -6,6 +6,7 @@
 import { useNavigate } from "react-router";
 import { Btn, storeKeyOf, StoreTile } from "@/mockup/kit";
 import { t } from "@/i18n";
+import { shortDish } from "@/lib/dishName";
 import { useItems, type Session, type ShoppingList } from "./api";
 
 export function LiveShopCard({ session, list, mine, shopper, pulse, g }: { session: Session; list: ShoppingList; mine: boolean; shopper: string; pulse?: boolean; g?: boolean }) {
@@ -25,7 +26,7 @@ export function LiveShopCard({ session, list, mine, shopper, pulse, g }: { sessi
       <div className="grow">
         <b>{mine ? t("home.youShop") : t("home.shopperLive", { name: shopper })}</b>
         <small>
-          {list.name} · {t("home.inCart", { done, n })}
+          {shortDish(list.name)} · {t("home.inCart", { done, n })}
         </small>
         <span className="lv-bar lv-mini" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={t("home.inCart", { done, n })}>
           <i style={{ width: `${pct}%` }} />

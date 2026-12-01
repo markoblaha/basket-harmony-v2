@@ -9,6 +9,7 @@ import { useToast } from "@/components/toast";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
+import { shortDish } from "@/lib/dishName";
 import { Btn, StoreTile, storeKeyOf } from "@/mockup/kit";
 import { Sheet } from "@/mockup/Sheet";
 import { useListStats, useLists, useSetReceiptLater, type ShoppingList } from "./api";
@@ -72,7 +73,7 @@ export function MissingRow({ list, bought, onNav, onDrop }: { list: ShoppingList
         </span>
       )}
       <div className="mtrip-t">
-        <b>{list.name}</b>
+        <b>{shortDish(list.name)}</b>
         <span className="sub">{tripSub(list, bought)}</span>
       </div>
       <button type="button" className="mtrip-no" aria-label={t("mn.noReceiptAria", { name: list.name })} onClick={onDrop}>

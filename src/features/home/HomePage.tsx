@@ -28,6 +28,7 @@ import { FirstSteps, HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur0, relDay, storeKeyOf } from "@/mockup/kit";
 import { LiveShopCard } from "@/features/lists/LiveShopCard";
 import { MissingSheet } from "@/features/lists/missing";
+import { shortDish } from "@/lib/dishName";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -289,7 +290,7 @@ export function HomePage() {
                     onClick={() => setPlanOpen(p.id)}
                     fresh={p === freshPlan ? (freshList ? 2 : 1) : undefined}
                     label={t("rk.paAria", { name: p.recipe_name })}
-                    title={p.recipe_name}
+                    title={shortDish(p.recipe_name)}
                     sub={sub}
                     action={
                       due ? (

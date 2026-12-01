@@ -10,7 +10,7 @@ import { useEstimator } from "@/features/lists/estimate";
 import { errorMessage } from "@/lib/errors";
 import { formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, IB, Back, Seg, Stepper, useScrolled } from "@/mockup/ui";
+import { DishTitle, E, I, IB, Back, Seg, Stepper, useScrolled } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur } from "@/mockup/kit";
@@ -190,7 +190,7 @@ export function RecipePage() {
         <div className="body rbody" key={`b${r.id}`}>
           <div>
             <div className="date">{[cat && t(`rk.cat.${cat.id}` as Key), r.book?.cuisine ?? (r.mine ? r.source || t("rk.srcMine") : t("rk.srcBook"))].filter(Boolean).join(" · ")}</div>
-            <h1 className="lt rt">{r.name}</h1>
+            <DishTitle name={r.name} cls="rt" />
           </div>
           <div className="facts">
             {/* Pri receptoch z knihy len to, čo ukazuje stránka zdroja – nič odhadnuté. */}

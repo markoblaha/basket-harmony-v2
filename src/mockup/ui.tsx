@@ -4,6 +4,7 @@
  * Texty idú cez t(), dáta z features/*\/api.ts.
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { shortDish, splitDish, titleSize } from "@/lib/dishName";
 import { useNavigate } from "react-router";
 import { useAuth, useUserId } from "@/features/auth/AuthProvider";
 import { useProfiles } from "@/features/household/api";
@@ -111,6 +112,20 @@ export function useScrolled(at = 8) {
  * Hlavička obrazovky z mockupu: vľavo avatar (koreňová obrazovka) alebo Späť, v strede malý nadpis
  * (ukáže sa pri posúvaní), vpravo tlačidlá; pod tým veľký nadpis. Lepí sa hore pri posúvaní.
  */
+/**
+ * Veľký nadpis obrazovky. Dlhý názov receptu (alebo nákupu podľa receptu) sa rozdelí na jedlo a prílohu:
+ * jedlo veľkým písmom, príloha menším tenším pod ním; dlhé jedlo sa zmenší (src/lib/dishName.ts).
+ */
+export function DishTitle({ name, cls = "" }: { name: string; cls?: string }) {
+  const d = splitDish(name);
+  return (
+    <h1 className={`lt${titleSize(d.main)}${cls ? ` ${cls}` : ""}`}>
+      {d.main}
+      {d.side && <span className="lt-side">{d.side}</span>}
+    </h1>
+  );
+}
+
 export function MkHeader({ title, back, right, children, style, bodyClass = "" }: { title: string; back?: ReactNode; right?: ReactNode; children?: ReactNode; style?: CSSProperties; bodyClass?: string }) {
   const scrolled = useScrolled();
   return (
@@ -120,7 +135,7 @@ export function MkHeader({ title, back, right, children, style, bodyClass = "" }
           {back ? (
             <header className="nb">
               {back}
-              <span className="nbt">{title}</span>
+              <span className="nbt">{shortDish(title)}</span>
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
             </header>
           ) : (
@@ -138,7 +153,7 @@ export function MkHeader({ title, back, right, children, style, bodyClass = "" }
       {(back || children) && (
         <div className="bhm bhm-title" style={style}>
           <div className={`body ${bodyClass}`}>
-            {back && <h1 className="lt">{title}</h1>}
+            {back && <DishTitle name={title} />}
             {children}
           </div>
         </div>

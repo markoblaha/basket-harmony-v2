@@ -11,7 +11,8 @@ import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
 import { useSetting } from "@/lib/settings";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, IB, Back, useScrolled } from "@/mockup/ui";
+import { DishTitle, E, I, IB, Back, useScrolled } from "@/mockup/ui";
+import { shortDish } from "@/lib/dishName";
 import { HelpBtn } from "@/features/help/Help";
 import { Avatars, Btn, eur, eur0, relDay, storeName } from "@/mockup/kit";
 import { art as recipeArtOf } from "@/features/recipes/mk";
@@ -299,7 +300,7 @@ export function ListView({
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
             <Back label={t("nav.lists")} onClick={() => navigate("/lists")} />
-            <span className="nbt">{list.name}</span>
+            <span className="nbt">{shortDish(list.name)}</span>
             <div className="nbr">
               <Avatars people={avatars.slice(0, 3)} sm />
               <HelpBtn screen="list" />
@@ -312,7 +313,7 @@ export function ListView({
         <div className="body" style={{ paddingBottom: dockH + 24 }}>
           <div className="lhead">
             <div className="grow">
-              <h1 className="lt">{list.name}</h1>
+              <DishTitle name={list.name} />
               <div className="meta">{meta}</div>
             </div>
           </div>

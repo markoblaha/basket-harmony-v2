@@ -2474,6 +2474,10 @@
 .bhm .rc-askb { width: 100%; margin: 0 10px calc(var(--sab) + 10px); padding: 20px 16px 16px; border-radius: 24px; background: #1d1d20; display: flex; flex-direction: column; gap: 16px; text-align: center; }
 .bhm .rc-askb b { font-size: 17px; }
 .bhm .rc-askr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bhm .lt.lt-m { font-size: 28px; letter-spacing: -0.6px; line-height: 1.1; }
+.bhm .lt.lt-s { font-size: 24px; letter-spacing: -0.4px; line-height: 1.15; }
+.bhm .lt .lt-side { display: block; margin-top: 8px; font-family: var(--font, inherit); font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -0.15px; color: var(--sec); font-variation-settings: normal; text-wrap: pretty; }
+.bhm .hrow .grow > b, .bhm .lcard .ttl > span, .bhm .mtrip-t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .w { --f-ink: 84 62 30;
   --sh: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .06), 0 1px 2px rgb(var(--f-ink) / .05), 0 6px 14px -8px rgb(var(--f-ink) / .12), 0 22px 40px -24px rgb(var(--f-ink) / .34);
   --sh-hi: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .07), 0 2px 4px rgb(var(--f-ink) / .06), 0 10px 22px -10px rgb(var(--f-ink) / .18), 0 30px 54px -28px rgb(var(--f-ink) / .4);
