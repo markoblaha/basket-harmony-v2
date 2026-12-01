@@ -183,17 +183,28 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
   useEffect(() => {
     if (!auto || !has) return;
     // Po prechode z Domova (animácia stránky ~0,4 s) posunúť kartu tesne pod hornú lištu s tlačidlami (~76 px + výrez).
-    const id = window.setTimeout(() => {
+    // Grafy nad kartou sa ešte dočítavajú a posúvajú ju nižšie → zarovnať znova, kým sa používateľ sám nedotkne obrazovky.
+    let touched = false;
+    const stop = () => (touched = true);
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("wheel", stop, { passive: true });
+    const align = () => {
       const el = box.current;
-      if (!el) return;
+      if (!el || touched) return;
       const probe = document.createElement("div");
       probe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";
       document.body.appendChild(probe);
       const sat = parseFloat(getComputedStyle(probe).paddingTop) || 0;
       probe.remove();
-      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - sat - 76), behavior: "smooth" });
-    }, 450);
-    return () => window.clearTimeout(id);
+      const off = el.getBoundingClientRect().top - sat - 76;
+      if (Math.abs(off) > 8) window.scrollTo({ top: Math.max(0, window.scrollY + off), behavior: "smooth" });
+    };
+    const ids = [450, 1300, 2200].map((ms) => window.setTimeout(align, ms));
+    return () => {
+      ids.forEach((i) => window.clearTimeout(i));
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("wheel", stop);
+    };
   }, [auto, has]);
   if (!has) return null;
   const list = compact ? ms.slice(0, 1) : open ? ms : [];
