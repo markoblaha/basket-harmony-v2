@@ -12,7 +12,12 @@ trezor `vapid_public` + `vapid_private_jwk` (rovnaký pár ako v testovacej) →
 testovacej a overené: bloček 7/7, hlas `REAL=1` 13/13, priame volania AI 5/5; v ostrej rovnaký odtlačok balíka
 `ezbr_sha256` ako v testovacej) → kniha receptov (1 525 jedál, 1 417 zverejnených receptov, 1 417 zdrojov; obsah
 zhodný s testovacou, čísla v JSON len bez koncových núl `1.0` → `1`) cez dočasnú funkciu `book-import` (už vypnutá,
-vracia 410 – môže sa zmazať v Supabase → Edge Functions) → druhy produktov doplnené cez normalize-products.
+vracia 410 – môže sa zmazať v Supabase → Edge Functions) → druhy 585 výrobkov doplnené cez normalize-products
+(dočasná úloha plánovača `bh-doplnit-druhy`, sama sa zmaže; náklad ~15 c preúčtovaný ako systémový –
+`ai_usage.household_id = null`, aby neubral rozpočet rodiny). Ostrá appka overená: nový `index-*.js` len s ostrou DB,
+prihlasovacia obrazovka bez chýb JS; funkcie appky v mene člena Blahovcov (katalóg, Výdavky rok/mesiac, párovanie,
+kniha 1 417) fungujú. **Nález BACKEND-002:** ranný import ~30 bločkov (34 c) prekročil denný podiel rozpočtu AI
+1. dňa mesiaca (32 c) → hlas a recepty s AI majú do 2. 12. AI_MONTH_LIMIT; návrhy na úpravu pravidla čakajú na majiteľa.
 Stará funkcia `ai-eval` (410) v ostrej ostala – zmazať sa dá v Supabase (MCP to nevie). 5 receptov v karanténe a
 `book_runs` ostali len v testovacej DB (appka ich nepoužíva). Návrat späť: Cloudflare → Workers → basket-harmony-v2 →
 Deployments (predchádzajúca verzia) + dáta zo schémy `zaloha_20261201`.

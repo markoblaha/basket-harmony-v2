@@ -1143,6 +1143,21 @@
    "risk": "nízke",
    "complexity": "S",
    "source": "záznamy edge funkcií 30. 11. 2026"
+  },
+  {
+   "id": "BACKEND-002",
+   "category": "BACKEND",
+   "severity": "P2",
+   "status": "Open",
+   "confidence": "confirmed",
+   "title": "Celkový mesačný rozpočet AI domácnosti (aj bločky a zjednotenie produktov) blokuje hlas a recepty – deň s veľa bločkami na začiatku mesiaca vypne hlas na 1–2 dni",
+   "area": "ai_allow, _ai_month_share, _ai_month_cap (migrácie 043–045)",
+   "actual": "1. 12. 2026 (ostrá DB, hneď po nasadení): domácnosť Blahovci ráno nahrala ~30 bločkov – čítanie 12 c + zjednotenie produktov 22 c = 34 c. Povolený podiel 1. dňa je 2 $ × 5/31 = 32 c, takže ai_allow vracia AI_MONTH_LIMIT aj pre hlas a recepty (hlas sám minul 0 c). Odblokuje sa 2. 12. (podiel 38,7 c), ak nepribudne ďalšia veľká dávka bločkov. Bločky samé blokované nie sú (register_receipt kontroluje celý mesačný strop). Jednorazové doplnenie druhov pri nasadení (~15 c) je preúčtované ako systémový náklad (ai_usage.household_id = null), aby rodine neubralo.",
+   "fix": "Rozhodnutie majiteľa. Návrhy: (a) celkový strop v ai_allow porovnávať s celým mesačným stropom, nie s denným podielom (denný podiel nechať len pre hlas); alebo (b) zjednotenie produktov (normalize-products, beží na pozadí bez zásahu človeka) do rozpočtu domácnosti nepočítať; alebo (c) väčšia rezerva na začiatku mesiaca.",
+   "impact": "Hlas a recepty s AI nedostupné 1–2 dni po veľkom importe bločkov; písanie funguje.",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "kontrola ostrej DB po nasadení 1. 12. 2026 (ai_usage, _ai_month_cost)"
   }
  ]
 }

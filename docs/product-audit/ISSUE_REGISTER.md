@@ -4,10 +4,10 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 7 | 28 | 33 | 7 | 75 |
+| Počet | 0 | 7 | 29 | 33 | 7 | 76 |
 
-Stavy: Open 15, Confirmed 3, In Progress 2, Fixed 31, Verified 14, Requires Approval 9, Not Applicable 1.  
-Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 1, DATABASE 3, SECURITY 11, PERFORMANCE 8, FUNCTIONAL 2, PRIVACY 3, CONTENT 6, DEVOPS 11.
+Stavy: Open 16, Confirmed 3, In Progress 2, Fixed 31, Verified 14, Requires Approval 9, Not Applicable 1.  
+Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 8, FUNCTIONAL 2, PRIVACY 3, CONTENT 6, DEVOPS 11.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 1, DATABASE 3, SECURITY 11,
 | [SECURITY-001](#security-001) | P1 | Requires Approval | OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti) | confirmed |
 | [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
 | [A11Y-001](#a11y-001) | P2 | Verified | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
+| [BACKEND-002](#backend-002) | P2 | Open | Celkový mesačný rozpočet AI domácnosti (aj bločky a zjednotenie produktov) blokuje hlas a recepty – deň s veľa bločkami na začiatku mesiaca vypne hlas na 1–2 dni | confirmed |
 | [CONTENT-005](#content-005) | P2 | Fixed | Texty: dátum „19. 9.“ rozdelený na dva riadky, „každých 2.4 dní“ s bodkou, „Sviečka zdražel“ (zlý rod), „1150 %“ bez medzery | confirmed |
 | [CONTENT-006](#content-006) | P2 | Fixed | Recept → nákup: „4 strúčiky cesnaku“ kúpi 4 hlavičky; pri presnom množstve (4 cibule, 750 g mäsa) chýba „potrebné“ | confirmed |
 | [DEVOPS-001](#devops-001) | P2 | Fixed | Chýba automatická kontrola pred nasadením (CI) a lint | confirmed |
@@ -187,6 +188,18 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 1, DATABASE 3, SECURITY 11,
 - **Náročnosť:** M
 - **Zdroj:** WCAG 2.2 SC 4.1.2 Name, Role, Value; ARIA APG – no interactive content inside role=button; https://dequeuniversity.com/rules/axe/4.10/nested-interactive
 - **Poznámky:** Karta má tlačidlo `.hit` cez celú plochu pod obsahom (HomePage HRow, ShoppingHub). Overené (náhľadová adresa vetvy 28. 11.): ťuk otvorí zoznam raz (+1 v histórii), Enter otvorí, rámček fokusu, dlhé podržanie otvorí ponuku, axe na Domove/Nákupoch/Uvítaní 0 nálezov.
+
+## BACKEND-002
+
+**Celkový mesačný rozpočet AI domácnosti (aj bločky a zjednotenie produktov) blokuje hlas a recepty – deň s veľa bločkami na začiatku mesiaca vypne hlas na 1–2 dni** · BACKEND · P2 · Open · istota: confirmed
+
+- **Oblasť / komponent:** ai_allow, _ai_month_share, _ai_month_cap (migrácie 043–045)
+- **Aktuálne:** 1. 12. 2026 (ostrá DB, hneď po nasadení): domácnosť Blahovci ráno nahrala ~30 bločkov – čítanie 12 c + zjednotenie produktov 22 c = 34 c. Povolený podiel 1. dňa je 2 $ × 5/31 = 32 c, takže ai_allow vracia AI_MONTH_LIMIT aj pre hlas a recepty (hlas sám minul 0 c). Odblokuje sa 2. 12. (podiel 38,7 c), ak nepribudne ďalšia veľká dávka bločkov. Bločky samé blokované nie sú (register_receipt kontroluje celý mesačný strop). Jednorazové doplnenie druhov pri nasadení (~15 c) je preúčtované ako systémový náklad (ai_usage.household_id = null), aby rodine neubralo.
+- **Dopad:** Hlas a recepty s AI nedostupné 1–2 dni po veľkom importe bločkov; písanie funguje.
+- **Oprava:** Rozhodnutie majiteľa. Návrhy: (a) celkový strop v ai_allow porovnávať s celým mesačným stropom, nie s denným podielom (denný podiel nechať len pre hlas); alebo (b) zjednotenie produktov (normalize-products, beží na pozadí bez zásahu človeka) do rozpočtu domácnosti nepočítať; alebo (c) väčšia rezerva na začiatku mesiaca.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** kontrola ostrej DB po nasadení 1. 12. 2026 (ai_usage, _ai_month_cost)
 
 ## CONTENT-005
 
