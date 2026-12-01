@@ -42,7 +42,7 @@ const MODES = {
         #splash .sp-logo::before, #splash .sp-logo::after, #splash .base, #splash .trace { display: none; }
         #splash b, #splash .sp-bar { visibility: hidden; }
       </style></head><body>${splash}</body></html>`);
-      const name = `${w}x${h}@${dpr}-${mode}.png`;
+      const name = `${w}x${h}-${dpr}x-${mode}.png`; // bez „@“ – Cloudflare ho presmeruje na %40
       await page.screenshot({ path: path.join(OUT, name) });
       await page.close();
       links.push(`    <link rel="apple-touch-startup-image" href="/splash/${name}" media="(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${dpr}) and (orientation: portrait) and (prefers-color-scheme: ${mode})" />`);
