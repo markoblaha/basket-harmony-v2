@@ -61,34 +61,43 @@ function networkFirst(req, key) {
 }
 
 /**
+ * Stiahne aktuálny obal stránky zo siete a uloží ho. Keď je iný ako uložený (nová verzia appky), pošle otvoreným oknám
+ * správu „bh-new-version“ – index.html sa podľa toho obnoví (hneď pri úvode, inak keď appku odložíš na pozadie).
+ */
+async function checkShell(cached) {
+  const res = await fetch(SHELL, { cache: "no-store" });
+  if (!res.ok || !res.headers.get("content-type")?.includes("text/html")) return res;
+  const text = await res.clone().text();
+  const old = cached ? await cached.clone().text() : null;
+  await (await caches.open(VERSION)).put(SHELL, new Response(text, { headers: { "content-type": "text/html; charset=utf-8" } }));
+  if (old !== null && old !== text) {
+    // okno chvíľu po otvorení (jeho poslucháč správ už beží)
+    setTimeout(async () => {
+      for (const w of await self.clients.matchAll({ type: "window" })) w.postMessage("bh-new-version");
+    }, 50);
+  }
+  return res;
+}
+
+/**
  * Obal stránky okamžite z pamäte telefónu (úvodná animácia je hneď po ťuknutí na ikonu, aj bez signálu) a zo siete
- * sa na pozadí stiahne aktuálny. Keď je iný (nová verzia appky), uloží sa a otvorené okno dostane správu – kým ešte
- * ukazuje úvod, obnoví sa hneď (index.html), inak sa nová verzia ukáže pri ďalšom otvorení.
+ * sa na pozadí stiahne aktuálny (checkShell).
  */
 async function shellFast(e) {
   const cached = await caches.match(SHELL);
   // vždy obal z koreňa („/“) – hlbšie adresy server neposiela (appka si cestu vybaví sama)
-  const update = fetch(SHELL, { cache: "no-store" })
-    .then(async (res) => {
-      if (!res.ok || !res.headers.get("content-type")?.includes("text/html")) return res;
-      const text = await res.clone().text();
-      const old = cached ? await cached.clone().text() : null;
-      await (await caches.open(VERSION)).put(SHELL, new Response(text, { headers: { "content-type": "text/html; charset=utf-8" } }));
-      if (old !== null && old !== text) {
-        // okno chvíľu po otvorení (jeho poslucháč správ už beží)
-        setTimeout(async () => {
-          for (const w of await self.clients.matchAll({ type: "window" })) w.postMessage("bh-new-version");
-        }, 50);
-      }
-      return res;
-    })
-    .catch(() => null);
+  const update = checkShell(cached).catch(() => null);
   if (cached) {
     e.waitUntil(update);
     return cached;
   }
   return (await update)?.ok ? update : networkFirst(e.request, SHELL);
 }
+
+/* Appka sa po návrate z pozadia (iPhone ju často len uspí, nespustí znova) pýta, či nevyšla nová verzia. */
+self.addEventListener("message", (e) => {
+  if (e.data === "bh-check") e.waitUntil(caches.match(SHELL).then((c) => checkShell(c)).catch(() => null));
+});
 
 function cacheFirst(req) {
   return caches.match(req).then(

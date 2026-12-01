@@ -111,11 +111,32 @@
         var sp = document.getElementById("splash");
         var t0 = Date.now();
         var done = false;
-        // Nová verzia appky (sw.js ju stiahol na pozadí): kým je úvod na obrazovke, appka sa obnoví hneď – inak pri ďalšom otvorení.
-        if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", function (e) {
-          // (poistka proti slučke: najviac raz za minútu)
+        // Nová verzia appky (sw.js ju stiahol na pozadí): hneď po otvorení (úvod alebo prvé 4 s bez dotyku) sa appka obnoví
+        // ihneď, inak potichu vo chvíli, keď ju odložíš na pozadie (nie pri rozpísanom texte alebo otvorenom okne).
+        var touched = false, pending = false, lastCheck = 0;
+        addEventListener("pointerdown", function () { touched = true; }, { once: true, capture: true });
+        function reload() {
+          // poistka proti slučke: najviac raz za minútu
           try { if (Date.now() - Number(sessionStorage.getItem("bh.verReload") || 0) < 60000) return; sessionStorage.setItem("bh.verReload", String(Date.now())); } catch (x) {}
-          if (e.data === "bh-new-version" && !done) location.reload();
+          location.reload();
+        }
+        function busy() {
+          var a = document.activeElement;
+          return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || !!document.querySelector("dialog[open], [role=dialog], [aria-modal=true]");
+        }
+        function check() {
+          var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+          if (sw && Date.now() - lastCheck > 30000) { lastCheck = Date.now(); sw.postMessage("bh-check"); }
+        }
+        if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", function (e) {
+          if (e.data !== "bh-new-version") return;
+          if (!done || (Date.now() - t0 < 4000 && !touched)) reload();
+          else if (document.hidden && !busy()) reload();
+          else pending = true;
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden && pending && !busy()) reload();
+          else check();
         });
         function hide() {
           if (done) return;
