@@ -2,6 +2,8 @@
  * Bloček z nákupu – prenesené z mockupu 1:1 (prototyp/src/receipt.jsx Scan): odfotiť / z galérie →
  * „Čítam bloček“ (číta server na pozadí) → výsledok: zaplatené vs. odhad, skutočné ceny pri položkách,
  * navyše v bločku, čo na bločku chýba. Doklad sa hneď priradí k nákupu (?nakup=<id>).
+ * Dlhý alebo zle čitateľný bloček sa dá odfotiť po častiach (viac fotiek = jeden doklad). Po nahratí fotiek sa obrazovka
+ * hneď zavrie – AI číta na pozadí a výsledok sa objaví sám (pokyn majiteľa 1. 12. 2026: nečakať na AI).
  */
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router";
@@ -10,7 +12,7 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { MAX_PAGES, useReceipt, type ReceiptItem } from "@/features/receipts/api";
 import { failureText, readErrorMessage } from "@/features/receipts/format";
 import { normalizeName } from "@/lib/categories";
-import { formatDateTime, formatNumber, t } from "@/i18n";
+import { formatDateTime, formatNumber, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useStatusBarPhoto } from "@/theme/statusBar";
 import { E, I, IB } from "@/mockup/ui";
@@ -93,45 +95,52 @@ export function ScanScreen() {
   const [receiptId, setReceiptId] = useState<string | null>(null);
   const rec = useReceipt(receiptId ?? undefined);
   const [img, setImg] = useState<string | null>(null);
-  const [step, setStep] = useState(0);
+  // Fotky dlhého bločku po častiach (zhora nadol) – prečítajú sa spolu ako jeden doklad.
+  const [shots, setShots] = useState<{ file: File; url: string }[]>([]);
+  const urls = useRef<string[]>([]);
   const [err, setErr] = useState("");
   const cam = useRef<HTMLInputElement>(null);
   const gal = useRef<HTMLInputElement>(null);
-  useEffect(() => () => void (img && URL.revokeObjectURL(img)), [img]);
+  const preview = (f: File) => {
+    const u = URL.createObjectURL(f);
+    urls.current.push(u);
+    return u;
+  };
+  useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
   const bought = (trip.data ?? []).filter((i) => i.status === "PURCHASED");
   const storeKey = storeKeyOf(list?.name);
   const status = rec.data?.receipt.status;
   const phase: "capture" | "reading" | "result" = !receiptId && !upload.isPending ? "capture" : status && status !== "PROCESSING" && status !== "FAILED" ? "result" : status === "FAILED" ? "capture" : "reading";
 
-  // Kroky čítania: nahrávanie → čítanie na serveri → (po chvíli) výpočet cien.
-  useEffect(() => {
-    if (phase !== "reading") return;
-    if (upload.isPending) return setStep(0);
-    setStep(1);
-    const tm = setTimeout(() => setStep(2), 5000);
-    return () => clearTimeout(tm);
-  }, [phase, upload.isPending]);
   useEffect(() => {
     if (status === "FAILED") setErr(failureText(rec.data?.receipt.error_text ?? null));
   }, [status, rec.data?.receipt.error_text]);
 
-  const close = () => {
-    if (phase === "reading") toast.show(t("sc.background"));
+  const leave = () => {
     if (listId) navigate(`/history/${listId}`, { replace: true });
     else navigate(-1);
   };
-  const onPick = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []).slice(0, MAX_PAGES);
-    e.target.value = "";
+  const close = () => {
+    if (phase === "reading") toast.show(t("sc.background"));
+    leave();
+  };
+  /** Nahrá fotky ako jeden doklad. Po nahratí (pár sekúnd) obrazovka zavrie – AI číta na serveri na pozadí. */
+  const start = (files: File[]) => {
     if (!files.length) return;
     setErr("");
     setReceiptId(null);
-    setImg(URL.createObjectURL(files[0]!));
+    setImg(preview(files[0]!));
     upload.mutate(
-      { listId, files, onRegistered: setReceiptId },
+      { listId, files: files.slice(0, MAX_PAGES), onRegistered: setReceiptId },
       {
-        onSuccess: (o) => o === "DUPLICATE" && toast.show(t("sc.duplicate")),
+        onSuccess: (o) => {
+          // Duplicitný bloček je už prečítaný – ukáže sa hneď jeho výsledok.
+          if (o === "DUPLICATE") return toast.show(t("sc.duplicate"));
+          setShots([]);
+          toast.show(t("sc.background"));
+          leave();
+        },
         onError: (er) => {
           setReceiptId(null);
           setErr(readErrorMessage(er));
@@ -139,9 +148,23 @@ export function ScanScreen() {
       },
     );
   };
+  // Fotoaparát: každá fotka je jedna časť bločku; čítať sa začne až po „Prečítať bloček“.
+  const onShot = (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f) return;
+    setErr("");
+    setShots((s) => (s.length >= MAX_PAGES ? s : [...s, { file: f, url: preview(f) }]));
+  };
+  // Galéria: vybrané fotky (aj viac naraz) sa nahrajú hneď ako jeden doklad.
+  const onPick = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    start(files);
+  };
   const inputs = (
     <>
-      <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={onPick} />
+      <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={onShot} />
       <input ref={gal} type="file" accept="image/*,application/pdf" multiple hidden onChange={onPick} />
     </>
   );
@@ -167,7 +190,22 @@ export function ScanScreen() {
             )}
           </header>
           <div className="capbody">
-            {g ? (
+            {shots.length > 0 ? (
+              <div className="shots-w">
+                <div className="shots">
+                  {shots.map((s, i) => (
+                    <div className="shot-t" key={s.url}>
+                      <img src={s.url} alt={`${t("sc.shot")} ${i + 1}`} />
+                      <span className="n">{i + 1}</span>
+                      <button type="button" className="rm" aria-label={t("sc.removeShot")} onClick={() => setShots((all) => all.filter((x) => x !== s))}>
+                        <I n="x" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <p className="meta">{t("sc.pagesHint")}</p>
+              </div>
+            ) : g ? (
               <div className="frame">
                 <span className="cor tl" />
                 <span className="cor tr" />
@@ -192,15 +230,32 @@ export function ScanScreen() {
                 {err}
               </p>
             )}
-            {g && <div className="t1 c">{t("sc.frameHint")}</div>}
-            <Btn cls={`pri full big${g ? " a" : ""}`} onClick={() => cam.current?.click()}>
-              <I n="camera" />
-              {err ? t("sc.retry") : t("sp.photo")}
-            </Btn>
-            <Btn cls={`soft full${g ? " gl" : ""}`} onClick={() => gal.current?.click()}>
-              <I n="image" />
-              {t("sc.gallery")}
-            </Btn>
+            {shots.length > 0 ? (
+              <>
+                <Btn cls={`pri full big${g ? " a" : ""}`} onClick={() => start(shots.map((s) => s.file))}>
+                  <I n="check-circle" />
+                  {err ? t("sc.retry") : tn("sc.readPages", shots.length)}
+                </Btn>
+                {shots.length < MAX_PAGES && (
+                  <Btn cls={`soft full${g ? " gl" : ""}`} onClick={() => cam.current?.click()}>
+                    <I n="camera" />
+                    {t("sc.more")}
+                  </Btn>
+                )}
+              </>
+            ) : (
+              <>
+                {g && <div className="t1 c">{t("sc.frameHint")}</div>}
+                <Btn cls={`pri full big${g ? " a" : ""}`} onClick={() => cam.current?.click()}>
+                  <I n="camera" />
+                  {err ? t("sc.retry") : t("sp.photo")}
+                </Btn>
+                <Btn cls={`soft full${g ? " gl" : ""}`} onClick={() => gal.current?.click()}>
+                  <I n="image" />
+                  {t("sc.gallery")}
+                </Btn>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -222,12 +277,10 @@ export function ScanScreen() {
               <span className="scanl" />
             </div>
             <div className={`rsteps${g ? " glass2" : ""}`}>
-              {[t("sc.step1"), t("sc.step2"), t("sc.step3")].map((s, i) => (
-                <div key={s} className={i < step ? "dn" : i === step ? "now" : ""}>
-                  {i < step ? <I n="check-circle" /> : <span className="sp" />}
-                  {s}
-                </div>
-              ))}
+              <div className="now">
+                <span className="sp" />
+                {upload.isPending ? t("sc.uploading") : t("sc.step1")}
+              </div>
             </div>
           </div>
         </div>

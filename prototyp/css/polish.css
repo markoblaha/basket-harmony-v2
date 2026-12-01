@@ -1020,3 +1020,13 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .tgl.on, .g .tgl.on { background: var(--acc); }
 /* Svetlé Sklo: cena receptu pri nadpise skupiny – nadpis je stlmený (opacity), tmavší odtieň drží kontrast 4,5:1. */
 .g.t-l .group .tag { color: #5e3205; }
+/* Bloček po častiach (1. 12. 2026): náhľady odfotených častí, číslo poradia a odstránenie. */
+.scan .shots-w { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px 18px 12px; min-height: 0; }
+.scan .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; overflow-y: auto; }
+.scan .shot-t { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: var(--solid); box-shadow: 0 6px 18px -10px rgb(0 0 0 / .45); }
+.scan .shot-t img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan .shot-t .n { position: absolute; left: 6px; bottom: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: rgb(0 0 0 / .6); }
+.scan .shot-t .rm { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: rgb(0 0 0 / .55); border: 0; }
+.scan .shot-t .rm svg { width: 16px; height: 16px; }
+.scan .shots-w .meta { margin: 0; }
+.g .scan .shots-w .meta { color: rgb(255 255 255 / .8); }

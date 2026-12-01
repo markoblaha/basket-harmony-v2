@@ -51,6 +51,13 @@ const STRONG: ReadConfig[] = [
   { model: "gemini-3.6-flash", thinking: "medium", mediaResolution: "MEDIA_RESOLUTION_HIGH" },
 ];
 
+/**
+ * Poistka proti pomalému modelu (1. 12. 2026, medián čítania 10 s, ale každé desiate ~1 min): keď hlavný model neodpovie
+ * do HEDGE_MS, súbežne sa spustí rýchlejší záložný a platí výsledok, ktorý príde skôr. Doplatí sa len pri pomalých bločkoch.
+ */
+const HEDGE_MS = 15_000;
+const HEDGE: ReadConfig = { model: "gemini-3.6-flash", thinking: "low" };
+
 /** Všetko musí skončiť skôr, než Supabase ukončí funkciu (bezplatný plán: 150 s). */
 const TOTAL_BUDGET_MS = 130_000;
 /** Gemini prijme v jednej požiadavke najviac ~20 MB (base64 je o tretinu väčšie). */
@@ -87,6 +94,34 @@ async function read(ctx: Ctx, pages: Page[], configs: ReadConfig[], hint?: strin
     }
   }
   throw last;
+}
+
+/** Prvé čítanie: hlavný model, a ak je pomalý, po HEDGE_MS súbežne aj záložný – vyhrá prvý úspešný výsledok. */
+function readFast(ctx: Ctx, pages: Page[]): Promise<Extraction> {
+  return new Promise<Extraction>((resolve, reject) => {
+    let done = false;
+    let live = 1;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const ok = (x: Extraction) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      resolve(x);
+    };
+    const fail = (e: unknown) => {
+      if (--live > 0 || done) return;
+      done = true;
+      clearTimeout(timer);
+      reject(e);
+    };
+    read(ctx, pages, FIRST).then(ok, fail);
+    timer = setTimeout(() => {
+      if (done || ctx.deadline - Date.now() < 20_000) return;
+      live++;
+      console.log("extract-receipt hedge", ctx.receiptId, HEDGE.model);
+      read(ctx, pages, [HEDGE]).then(ok, fail);
+    }, HEDGE_MS);
+  });
 }
 
 /** Čím menší rozdiel medzi súčtom položiek a celkovou sumou, tým lepšie čítanie. */
@@ -133,7 +168,7 @@ async function process(admin: SupabaseClient, receiptId: string, started: number
   try {
     const pages = await loadPages(admin, receiptId, receipt.image_path);
 
-    let first = await read(ctx, pages, FIRST);
+    let first = await readFast(ctx, pages);
     // „Nie je to doklad“ overí silnejší model, aby sa nezahodil skutočný doklad.
     if (first.is_receipt === false && timeLeft() > SECOND_PASS_MIN_MS) {
       try {

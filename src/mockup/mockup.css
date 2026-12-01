@@ -2352,6 +2352,15 @@
 .bhm .paper .o { opacity: .72; }
 .bhm .tgl.on, .g .bhm .tgl.on { background: var(--acc); }
 .g.t-l .bhm .group .tag { color: #5e3205; }
+.bhm .scan .shots-w { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px 18px 12px; min-height: 0; }
+.bhm .scan .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; overflow-y: auto; }
+.bhm .scan .shot-t { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: var(--solid); box-shadow: 0 6px 18px -10px rgb(0 0 0 / .45); }
+.bhm .scan .shot-t img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bhm .scan .shot-t .n { position: absolute; left: 6px; bottom: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: rgb(0 0 0 / .6); }
+.bhm .scan .shot-t .rm { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: rgb(0 0 0 / .55); border: 0; }
+.bhm .scan .shot-t .rm svg { width: 16px; height: 16px; }
+.bhm .scan .shots-w .meta { margin: 0; }
+.g .bhm .scan .shots-w .meta { color: rgb(255 255 255 / .8); }
 .w { --f-ink: 84 62 30;
   --sh: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .06), 0 1px 2px rgb(var(--f-ink) / .05), 0 6px 14px -8px rgb(var(--f-ink) / .12), 0 22px 40px -24px rgb(var(--f-ink) / .34);
   --sh-hi: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .07), 0 2px 4px rgb(var(--f-ink) / .06), 0 10px 22px -10px rgb(var(--f-ink) / .18), 0 30px 54px -28px rgb(var(--f-ink) / .4);
