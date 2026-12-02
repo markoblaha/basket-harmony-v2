@@ -29,6 +29,16 @@ a riadky (Domov, Nákupy, História, chýbajúce bločky) len jedlo, najviac 2 r
 V knihe má 807 z 1 422 receptov viac ako 28 znakov; test `dishName.test.ts` na skutočných názvoch. **Doplniť
 veľkosť:** voľba „Na kusy“ (1 ks) a v „Iná…“ prepínač g/ml ↔ ks (set_product_size s jednotkou ks).
 
+**Koniec nákupu – jedna obrazovka „Taška“ (2. 12. 2026, testovacia; majiteľ vybral návrh D z `prototyp/koniec-nakupu-navrh.html`):**
+namiesto oslavy v pozadí + panelu navrchu je jedna obrazovka `features/lists/FinishScreen.tsx` (štýly `styles/shopdone.css`).
+Zoznam za ňou sa rozostrie, pozadie témy ostáva. Po poslednej fajke (o 0,3 s): ikony kúpených položiek (najviac 6 + „+N“)
+padnú do tašky, tá sa plní farbou témy, odznak s fajkou → „Všetko je v taške“, obchod · deň · čas, súhrn (kúpené, minúty
+v obchode, odhad €), recepty (máš všetko / chýba), čakajúce žiadosti, prepínač „Nechať v zozname na budúce“ pri nekúpených
+či „nemali“, dole Odfotiť bloček / Bloček neskôr / Späť k nákupu. Ťuk kamkoľvek animáciu preskočí; „Obmedziť pohyb“ = hneď
+konečný stav. „Dokončiť nákup · ešte N“ ukáže pokojnú verziu s krúžkom postupu („Ukončiť nákup?“). Volania DB sa nezmenili
+(finish_shopping MOVE/KEEP, bloček neskôr). Overené: `testy/nakup.cjs` 10/10 proti testovacej DB, vizuálne Jantár svetlá,
+Smaragd tmavá, Indigo svetlá na malom displeji 375×667 (bez pretečenia). **Neoverené na skutočnom iPhone.**
+
 **Rýchly štart a bloček po častiach (1. 12. 2026 večer, ostrá aj testovacia):** (1) štýly appky (430 kB) už neblokujú
 prvé vykreslenie (`vite.config.ts` asyncCss → preload; úvod v index.html zmizne až po udalosti `bh-css`) – úvod sa pri
 mobilnom pripojení ukáže za ~0,25 s namiesto ~2,2 s; (2) úvodné obrázky iPhonu `public/splash/*.png` (12 veľkostí × svetlý/
