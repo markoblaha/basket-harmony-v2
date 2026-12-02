@@ -3,7 +3,7 @@
 Stav k 2. 12. 2026 (testovacia appka, commit `71b5cea`). Zadanie majiteľa: skontrolovať dizajn všetkých kariet,
 notifikácie, animácie a celkový vzhľad – či je to spravené ako profesionálna appka veľkej firmy – a spísať, čo vylepšiť.
 Zistenia sú aj v registri (`issues.json` → `ISSUE_REGISTER.md`) pod číslami UI-018 až UI-028, UX-006 až UX-013,
-A11Y-007 až A11Y-009 a FRONTEND-003. Nič z toho zatiaľ nie je opravené – dokument je návrh na schválenie.
+A11Y-007 až A11Y-009 a FRONTEND-003. Čo je už hotové a čo čaká na schválenie v náhľade: kap. 4, „Stav realizácie“.
 
 ---
 
@@ -241,12 +241,47 @@ spred mockupu (z nej je aj hláška z UI-018). To je hlavná príčina nejednotn
 Každá etapa: `npm run check`, preklikanie 10 vzhľadov, panely, tok nákupu a pridávania, nasadenie do testovacej appky
 a vyskúšanie majiteľom na iPhone. Väčšie zmeny vzhľadu najprv ako náhľad v `prototyp/`.
 
+### Stav realizácie (2. 12. 2026)
+
+**Etapa 1 – hotová, v testovacej appke** (commit `97833af`, vetva `design/v2-mobile-redesign`), vzhľad sa nemenil:
+
+| Bod | Čo sa zmenilo |
+|---|---|
+| UX-010 | Namiesto „–“ veta alebo odhad: v detaile nákupu „Odhad ~6 €“, „Suma príde z bločku“ či „Suma nie je známa“; na karte odhadu „Všetko je v košíku“ alebo „Cena zatiaľ neznáma“ |
+| UX-011 | Chybová obrazovka v dizajne appky (ikona, text, Skúsiť znova / Prihlásiť sa); „Recept sa nenašiel“ s cestou späť aj na detaile; súhrny so zmyslom („December: 0 bločkov · spolu 0,00 €“, „viac ako vlani k 2. 12.“) |
+| UX-013 | Zlúčenie výrobkov sa pýta dialógom appky, nie oknom prehliadača |
+| A11Y-008 | Obľúbený obchod: plná hviezda vo farbe témy, ostatné len obrys |
+| A11Y-009 | Hlasové názvy sa zhodujú s viditeľným textom – axe 37× → 0 |
+| UX-009 | **Inak, než navrhoval audit:** prepínače sa nestlmia, lebo ovládajú aj oznámenia vnútri appky, nielen v telefóne – stlmenie by klamalo. Text pod nimi povie, že kým upozornenia do telefónu nie sú zapnuté, voľby platia pre upozornenia v otvorenej appke. |
+| UI-021 (časť) | Lišta a prepínače sa zmestia aj na 320 px; tlačidlo „Späť“ z Nastavení vedie na záložku, z ktorej človek prišiel |
+
+Vedome nespravené: hlavičky Párovania a Hľadania (patria do etapy 3, UI-021) a stránka 404 (appka je z plochy
+telefónu, adresu nikto nepíše – neznáma adresa ostáva presmerovaná na Domov).
+
+Pri kontrole náhľadu sa našla aj stará chyba varenia (commit `c7f1d80`, tiež v testovacej appke): čip suroviny bez
+množstva ukazoval „0 undefined“ a čipy pri kroku brali množstvo z inej časti receptu (krok plnky ukazoval soľ do cesta) –
+FUNCTIONAL-003.
+
+**Náhľad na schválenie** – vetva `claude/quirky-ride-fzrike`, adresa
+https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (tá istá testovacia DB, prihlásenie zvlášť).
+Porovnanie Pred/Po so snímkami: https://claude.ai/artifact/Fe6xP4xwwH7cY4rtW8khky. Každý návrh je samostatný commit,
+takže sa dá prevziať alebo zahodiť jednotlivo:
+
+| Návrh | Commit | Čo uvidíš |
+|---|---|---|
+| UI-018, UX-007, UX-006 | `f0c9a5c` | Hláška v sklenenom štýle s ikonou (úspech/info/chyba); hlášky sa radia, chyba predbehne; po vytvorení zoznamu žiadna hláška |
+| UI-021 | `12cdc1e` | Veľký nadpis na Domove, v Nákupoch, Receptoch a Výdavkoch, pri posúvaní malý v strede – **proti pokynu z 30. 11.** |
+| UX-008 | `0958f51` | Odznak len za nové chýbajúce bločky (7 dní); v Histórii sivý text namiesto červených štítkov; všade rovnaké číslo |
+| UX-012 | `d63a4f5` | Koniec nákupu ~1,5 s namiesto ~3,5 s |
+| UI-028 | `3d953a2` | Varenie: väčšie písmo, nie tučné, voľnejšie riadky; suroviny ostávajú len farebné (pokyn 29. 11.) |
+| UI-026 | `37998a5` | Pri pomalom načítaní kostra obrazovky namiesto troch bodiek |
+
 ### Rozhodnutia pre majiteľa
-1. Majú mať hlavné záložky (Nákupy, Recepty, Výdavky, prípadne Domov) veľký nadpis? (odporúčam áno)
-2. Nová podoba hlášky – pripravím náhľad v 2 variantoch (tmavé sklo / svetlé sklo s farebnou ikonou).
-3. Chýbajúce bločky: odznak len za nové / za 7 dní? Červené štítky v Histórii nahradiť sivým textom?
-4. Koniec nákupu skrátiť na ~1,5 s?
-5. Čas receptu zobrazovať slovami („do 20 min“)?
+1. Veľký nadpis na hlavných záložkách (UI-021) – je v náhľade; 30. 11. si chcel názov len v spodnej lište. Odporúčam áno.
+2. Nová hláška (UI-018) – v náhľade je jeden variant (tmavé sklo ako ostatné plávajúce prvky appky), nie dva.
+3. Chýbajúce bločky (UX-008) – v náhľade odznak za 7 dní a sivý text v Histórii.
+4. Koniec nákupu ~1,5 s (UX-012) a písmo varenia (UI-028) – v náhľade.
+5. Čas receptu zobrazovať slovami („do 20 min“)? – zatiaľ nespravené.
 
 ---
 
@@ -261,6 +296,12 @@ Testovacia appka, testovací účet (len testovacia DB), Chromium s veľkosťou 
   chybové obrazovky, tablet 768 a počítač 1440 px; 0 chýb JS.
 - Ďalšie témy: Smaragd tmavá, Grafit svetlá, Indigo tmavá × 6 obrazoviek: 0 nálezov.
 - Rozbor kódu: 22 súborov štýlov (počty veľkostí, farieb, animácií), zdieľané súčiastky a ich použitie.
+
+Etapa 1 na nasadenej testovacej appke (2. 12.): vlastná kontrola 24/24, `preklikanie.cjs` 10 vzhľadov × 36 obrazoviek
+0 nálezov, `audit-ui.cjs` 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé aj tmavé 0, nákup 10/10,
+pridávanie 13/13. Náhľad lokálne (build staging): `nahlad.cjs` – hláška, rad hlášok, chyba, nadpisy, História,
+časová os konca nákupu (otvorí sa ~0,5 s, tlačidlá ~1,5 s po poslednej položke), písmo varenia, kostry pri
+oneskorených dátach; `npm run check` 510 testov.
 
 **Neoverené:** Safari na skutočnom iPhone (iné písmo – SF Pro namiesto Inter, iný rozmazaný podklad), plynulosť
 60 snímok/s na telefóne (posudzované zo sekvencií snímok), VoiceOver naživo, Android. Testy pridali do testovacej
