@@ -15,6 +15,15 @@ import { Sheet } from "@/mockup/Sheet";
 import { useListStats, useLists, useSetReceiptLater, type ShoppingList } from "./api";
 
 export const MISSING_MS = 30 * 86_400_000;
+/** Odznak na lište počíta len nové chýbajúce bločky (nákupy za posledných 7 dní) – starší dlh nesvieti stále (UX-008). */
+export const MISSING_NEW_MS = 7 * 86_400_000;
+
+/**
+ * Jedna definícia „chýba bloček“ pre Domov, Výdavky, Históriu aj odznak: ukončený nákup, pri ktorom sa čaká na bloček,
+ * nie starší ako `within` (predvolene 30 dní). Starší nákup bez bločku sa už nepripomína (v Histórii „bez bločku“).
+ */
+export const isMissing = (l: Pick<ShoppingList, "completed_at" | "receipt_state">, now: number, within = MISSING_MS) =>
+  !!l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= within;
 
 /** Ukončené nákupy za posledných 30 dní, pri ktorých sa čaká na bloček (najnovší prvý). */
 export function useMissingTrips(householdId: string) {
@@ -22,7 +31,7 @@ export function useMissingTrips(householdId: string) {
   return useMemo(() => {
     const now = Date.now();
     return (lists ?? [])
-      .filter((l) => l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= MISSING_MS)
+      .filter((l) => isMissing(l, now))
       .sort((a, b) => (b.completed_at ?? "").localeCompare(a.completed_at ?? ""));
   }, [lists]);
 }
