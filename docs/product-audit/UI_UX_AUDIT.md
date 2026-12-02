@@ -262,26 +262,28 @@ Pri kontrole náhľadu sa našla aj stará chyba varenia (commit `c7f1d80`, tie�
 množstva ukazoval „0 undefined“ a čipy pri kroku brali množstvo z inej časti receptu (krok plnky ukazoval soľ do cesta) –
 FUNCTIONAL-003.
 
-**Náhľad na schválenie** – vetva `claude/quirky-ride-fzrike`, adresa
-https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (tá istá testovacia DB, prihlásenie zvlášť).
-Porovnanie Pred/Po so snímkami: https://claude.ai/artifact/Fe6xP4xwwH7cY4rtW8khky. Každý návrh je samostatný commit,
-takže sa dá prevziať alebo zahodiť jednotlivo:
+**Schválené návrhy – v testovacej appke** (rozhodnutie majiteľa 2. 12.: „všetky okrem čísla 3“). Porovnanie Pred/Po
+so snímkami: https://claude.ai/artifact/Fe6xP4xwwH7cY4rtW8khky. Každý návrh je samostatný commit vo vetve
+`design/v2-mobile-redesign` (v náhľadovej vetve pôvodne `f0c9a5c`–`37998a5`):
 
-| Návrh | Commit | Čo uvidíš |
+| Návrh | Commit | Čo sa zmenilo |
 |---|---|---|
-| UI-018, UX-007, UX-006 | `f0c9a5c` | Hláška v sklenenom štýle s ikonou (úspech/info/chyba); hlášky sa radia, chyba predbehne; po vytvorení zoznamu žiadna hláška |
-| UI-021 | `12cdc1e` | Veľký nadpis na Domove, v Nákupoch, Receptoch a Výdavkoch, pri posúvaní malý v strede – **proti pokynu z 30. 11.** |
-| UX-008 | `0958f51` | Odznak len za nové chýbajúce bločky (7 dní); v Histórii sivý text namiesto červených štítkov; všade rovnaké číslo |
-| UX-012 | `d63a4f5` | Koniec nákupu ~1,5 s namiesto ~3,5 s |
-| UI-028 | `3d953a2` | Varenie: väčšie písmo, nie tučné, voľnejšie riadky; suroviny ostávajú len farebné (pokyn 29. 11.) |
-| UI-026 | `37998a5` | Pri pomalom načítaní kostra obrazovky namiesto troch bodiek |
+| UI-018, UX-007, UX-006 | `d3b42e9` | Hláška v sklenenom štýle s ikonou (úspech/info/chyba); hlášky sa radia, chyba predbehne; po vytvorení zoznamu žiadna hláška |
+| UX-008 | `762840f` | Odznak len za nové chýbajúce bločky (7 dní); v Histórii sivý text namiesto červených štítkov; všade rovnaké číslo |
+| UX-012 | `568138c` | Koniec nákupu ~1,5 s namiesto ~3,3 s |
+| UI-028 | `5957945` | Varenie: väčšie písmo, nie tučné, voľnejšie riadky; suroviny ostávajú len farebné (pokyn 29. 11.) |
+| UI-026 | `3ba09ea` | Pri pomalom načítaní kostra obrazovky namiesto troch bodiek |
+
+**Zamietnuté:** veľký nadpis na hlavných záložkách (UI-021, náhľad `12cdc1e`) – platí pokyn z 30. 11., názov je len
+v spodnej lište. V náhľadovej vetve vrátené (`3b682cc`); tá má teraz rovnaký kód ako testovacia.
 
 ### Rozhodnutia pre majiteľa
-1. Veľký nadpis na hlavných záložkách (UI-021) – je v náhľade; 30. 11. si chcel názov len v spodnej lište. Odporúčam áno.
-2. Nová hláška (UI-018) – v náhľade je jeden variant (tmavé sklo ako ostatné plávajúce prvky appky), nie dva.
-3. Chýbajúce bločky (UX-008) – v náhľade odznak za 7 dní a sivý text v Histórii.
-4. Koniec nákupu ~1,5 s (UX-012) a písmo varenia (UI-028) – v náhľade.
-5. Čas receptu zobrazovať slovami („do 20 min“)? – zatiaľ nespravené.
+1. ~~Veľký nadpis na hlavných záložkách~~ – 2. 12. zamietnuté.
+2. ~~Nová hláška~~ – 2. 12. schválený variant tmavé sklo s ikonou.
+3. ~~Chýbajúce bločky~~ – 2. 12. schválené: odznak za 7 dní, sivý text v Histórii.
+4. ~~Koniec nákupu ~1,5 s a písmo varenia~~ – 2. 12. schválené.
+5. Čas receptu zobrazovať slovami („do 20 min“)? – otvorené.
+6. Čipy surovín pri varení podľa množstiev v texte (FUNCTIONAL-004)? – otvorené.
 
 ---
 
