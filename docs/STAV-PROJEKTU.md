@@ -7,7 +7,8 @@ Aktualizované 2. 12. 2026 (audit dizajnu – etapa 1 a náhľad; nasadenie do o
 namiesto ceny „pridané“ (pri cudzom nákupe „poprosené“), pásik 1,5 s beží vnútri bubliny, potom ✓ a na jej miesto príde ďalšia
 najčastejšie kupovaná vec (susedné bubliny sa nepohnú). **Mínus v bubline je preč** – on ju rozširoval a pri druhom ťuknutí na
 ikonu ju pod prstom nahradil (ťuk = −1); uberá sa v zozname (ťuk na množstvo, potiahnutie doľava). Keď sa častá vec zo zoznamu zmaže (omylom ťuknutá bublina), vráti sa do
-radu „Často kupuješ“ (efekt nad `open` v Composer; počas ťukania až po dobehnutí pásika); test krok 13. Okraj ťuknutej bubliny
+radu „Často kupuješ“ **na koniec** (pokyn majiteľa: nezavadzia novým veciam) – platí pre ten zoznam, kým je appka spustená
+(`demotedByList` v pamäti), nový zoznam začína pôvodným poradím; počas ťukania sa doplní až po dobehnutí pásika; test krok 13. Okraj ťuknutej bubliny
 v 5 témach znovu viditeľný (palettes.css ho prepisovalo). Rovnako upravený prototyp (`prototyp/src/lists.jsx`, `public/prototyp`
 pregenerovaný – nesie aj staršie zmeny CSS z polish.css). Overené: `testy/pridavanie.cjs` 13/13 (šírka 116 → 116 px, sused
 o 0 px), snímky Oceán tmavá a Jantár svetlá, preklikanie zoznamu 10 vzhľadov 0 nálezov. **Neoverené na skutočnom iPhone.**

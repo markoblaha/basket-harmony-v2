@@ -4,7 +4,7 @@
  * (počet je odznak na ikone, pásik beží vnútri) → po dokončení ťukania sa návrhy vymenia za časté veci (v databáze 3 ks)
  * → ťuk na častú vec: ostane rovnako veľká, susedné sa nepohnú, potom odíde a nahradí ju ďalšia →
  * „rozky 2“ + Enter → posúvanie zoznamu nechá klávesnicu (pole ostane aktívne) → ťuk do zoznamu okno zavrie →
- * ťuk na častú vec (odíde) a jej zmazanie v zozname = bublina sa vráti.
+ * ťuk na častú vec (odíde) a jej zmazanie v zozname = bublina sa vráti na koniec radu (v tomto zozname).
  * Zapisuje do testovacej databázy (zoznam „Pridávanie …“ v testovacej domácnosti, na konci sa archivuje).
  *
  * Spustenie: E2E_EMAIL=… E2E_PASSWORD=… node testy/pridavanie.cjs [adresa] [priečinok na fotky]
@@ -240,7 +240,7 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     expect(!(await page.locator(".dock.addwin").count()), "okno ostalo otvorené");
     expect(!(await page.locator(".sheet .sh-head").count()), "otvoril sa detail");
   });
-  await step("omylom ťuknutá častá vec: po zmazaní zo zoznamu sa bublina vráti", async () => {
+  await step("omylom ťuknutá častá vec: po zmazaní zo zoznamu sa bublina vráti na koniec radu", async () => {
     await page.waitForTimeout(600);
     const f = page.locator(".bb-row .bb .bb-m").first();
     const nm = (await f.locator(".bb-t b").innerText()).trim();
@@ -256,7 +256,13 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     expect(!rows.some((r) => r.name === nm), `${nm} je stále v databáze`);
     const back = await names();
     expect(back.includes(nm), `${nm} sa do bublín nevrátil: ${back.join(", ")}`);
-    return `${nm} → zmazané → späť v bublinách`;
+    expect(back[back.length - 1] === nm, `${nm} nie je na konci radu: ${back.join(", ")}`);
+    // ďalší ťuk na prvú bublinu: odchádzajúcu nahradí iná vec, vrátená ostane na konci
+    await page.locator(".bb-row .bb .bb-m").first().tap();
+    await page.waitForTimeout(2500);
+    const after = await names();
+    expect(after[0] !== nm && after[after.length - 1] === nm, `po ďalšom ťuku: ${after.join(", ")}`);
+    return `${nm} → zmazané → späť na konci: ${back.join(", ")} → ${after.join(", ")}`;
   });
   await step("bez chýb servera a JS", async () => {
     expect(!errs.length, errs.join(" | "));

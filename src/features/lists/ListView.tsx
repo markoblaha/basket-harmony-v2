@@ -427,6 +427,7 @@ export function ListView({
       <div className="bhm bhm-dock" ref={dockRef}>
         <Composer
           key={list.id}
+          listId={list.id}
           householdId={householdId}
           items={items}
           estimator={estimator}

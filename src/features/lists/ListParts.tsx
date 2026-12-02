@@ -229,7 +229,16 @@ const prefersCalm = () => typeof window !== "undefined" && window.matchMedia?.("
  * Po ťuknutí sa pole vyprázdni, ale bubliny ostanú na mieste, kým sa nezačne písať ďalšia vec.
  * Klávesnicu zavrie Hotovo, šípka, ťuk do zoznamu, potiahnutie doku nadol alebo jej skrytie telefónom.
  */
+/** Časté veci zmazané zo zoznamu (id zoznamu → kľúče vecí); len v pamäti, do reštartu appky. */
+const demotedByList = new Map<string, Set<string>>();
+const demotedFor = (listId: string) => {
+  let set = demotedByList.get(listId);
+  if (!set) demotedByList.set(listId, (set = new Set()));
+  return set;
+};
+
 export function Composer({
+  listId,
   householdId,
   items,
   estimator,
@@ -244,6 +253,7 @@ export function Composer({
   summary,
   list,
 }: {
+  listId: string;
   householdId: string;
   items: Item[];
   estimator: Estimator;
@@ -303,6 +313,8 @@ export function Composer({
   }, [staplesQ.data, frequentQ.data]);
   const poolRef = useRef(pool);
   poolRef.current = pool;
+  // Časté veci zmazané z tohto zoznamu – v rade bublín sú na konci, kým je appka spustená (nový zoznam = pôvodné poradie).
+  const demoted = useRef(demotedFor(listId));
 
   const label = (name: string) => {
     const fixed = spellFix(cat, name).text;
@@ -313,9 +325,20 @@ export function Composer({
   // Bubliny: prázdne pole = časté veci (čo ešte nie je v zozname), pri písaní návrhy k textu.
   const inList = (n: string) => openRef.current.some((i) => sameProduct(i.name, n));
   const freqChip = (p: { name: string; cat: string }): Chip => ({ k: `s:${itemKey(p.name)}`, kind: "prod", name: p.name, cat: p.cat, q0: null, u: null, rec: true });
+  /** Pridá na koniec radu vrátené veci, ktoré v ňom nie sú a nie sú v zozname. */
+  const withBack = (cs: Chip[]): Chip[] => {
+    const shown = new Set(cs.map((x) => itemKey(x.name)));
+    const add = poolRef.current.filter((p) => demoted.current.has(itemKey(p.name)) && !shown.has(itemKey(p.name)) && !inList(p.name));
+    return add.length ? [...cs, ...add.map(freqChip)] : cs;
+  };
   const computeChips = (text: string): Chip[] => {
     const t0 = text.trim();
-    if (t0.length < 2) return poolRef.current.filter((p) => !inList(p.name)).slice(0, 8).map(freqChip);
+    if (t0.length < 2) {
+      // vrátené (zmazané) veci sú v tomto zozname až na konci radu, ostatné podľa toho, ako často sa kupujú
+      const free = poolRef.current.filter((p) => !inList(p.name));
+      const late = (p: { name: string }) => demoted.current.has(itemKey(p.name));
+      return [...free.filter((p) => !late(p)).slice(0, 8), ...free.filter(late)].map(freqChip);
+    }
     const parts = chunks(t0);
     if (parts.length > 1) {
       return [{ k: "multi", kind: "multi", name: parts.map((x) => spellFix(cat, x.name).text).join(", "), cat: null, q0: parts.length, u: null, rec: true }];
@@ -376,10 +399,7 @@ export function Composer({
   const [mode, setMode] = useState<"freq" | "type">("freq");
   const modeRef = useRef(mode);
   modeRef.current = mode;
-  // Vec, ktorá zo zoznamu zmizla (zmazaná omylom ťuknutá bublina), sa vráti medzi časté veci – počas ťukania až potom.
-  const freqStale = useRef(false);
   const refill = (text: string) => {
-    freqStale.current = false;
     const m = text.trim().length >= 2 ? "type" : "freq";
     setMode(m);
     modeRef.current = m;
@@ -429,14 +449,12 @@ export function Composer({
       putBurst(k, { ...b, st: "out" });
       bTm.current[k] = setTimeout(() => {
         putBurst(k, null);
-        if (freqStale.current && !Object.keys(bRef.current).length && !txtRef.current.trim()) {
-          refill("");
-          return;
-        }
         setChips((cs) => {
           const shown = new Set(cs.map((x) => itemKey(x.name)));
-          const next = poolRef.current.find((p) => !shown.has(itemKey(p.name)) && !inList(p.name));
-          return next ? cs.map((x) => (x.k === k ? freqChip(next) : x)) : cs.filter((x) => x.k !== k);
+          // vrátené veci nenahrádzajú odchádzajúcu bublinu – patria na koniec radu
+          const next = poolRef.current.find((p) => !shown.has(itemKey(p.name)) && !inList(p.name) && !demoted.current.has(itemKey(p.name)));
+          const out = next ? cs.map((x) => (x.k === k ? freqChip(next) : x)) : cs.filter((x) => x.k !== k);
+          return withBack(out);
         });
       }, OUT_MS);
       return;
@@ -527,7 +545,8 @@ export function Composer({
     refill(typing ? txtRef.current : "");
   }, [typing]); // eslint-disable-line react-hooks/exhaustive-deps
   // Položka zo zoznamu zmizla (zmazaná, napr. omylom ťuknutá bublina): ak patrí medzi časté veci a v rade nie je,
-  // rad sa prepočíta a vec sa doň vráti. Počas ťukania sa nič nehýbe – prepočíta sa po dobehnutí pásika.
+  // vráti sa doň – na koniec radu, aby nezavadzala ďalším veciam (v tomto zozname, kým je appka spustená; nový zoznam
+  // začína s pôvodným poradím). Počas ťukania sa rad nehýbe – doplní sa po dobehnutí pásika.
   const prevOpen = useRef<string[]>([]);
   useEffect(() => {
     const now = open.map((i) => i.name);
@@ -535,10 +554,12 @@ export function Composer({
     prevOpen.current = now;
     const gone = prev.filter((n) => !now.some((x) => sameProduct(x, n)));
     if (!gone.length) return;
-    const back = poolRef.current.some((p) => gone.some((g) => sameProduct(g, p.name)) && !chipsRef.current.some((c) => sameProduct(c.name, p.name)));
-    if (!back || modeRef.current !== "freq" || txtRef.current.trim()) return;
-    if (Object.keys(bRef.current).length) freqStale.current = true;
-    else refill("");
+    // aj bublina, na ktorej ešte beží pásik (po dobehnutí odíde, vec sa potom vráti na koniec)
+    const back = poolRef.current.filter((p) => gone.some((g) => sameProduct(g, p.name)) && !chipsRef.current.some((c) => sameProduct(c.name, p.name) && !bRef.current[c.k]));
+    if (!back.length) return;
+    back.forEach((p) => demoted.current.add(itemKey(p.name)));
+    if (modeRef.current !== "freq" || txtRef.current.trim() || Object.keys(bRef.current).length) return;
+    setChips(withBack);
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   // časté veci a katalóg sa načítajú neskôr; zoznam tiež – kým sa neťuká, bubliny sa doplnia
   useEffect(() => {
