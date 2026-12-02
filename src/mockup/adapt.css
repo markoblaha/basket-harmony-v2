@@ -555,3 +555,30 @@ body.kb-typing .bhm-tabs {
 
 /* Celé názvy receptov aj na kartách a v pláne (pokyn majiteľa 29. 11.: „…“ pôsobí neprofesionálne). */
 .bhm .rtxt b { display: block; -webkit-line-clamp: unset; overflow: visible; }
+
+/* Kostra obrazovky (Skeleton v components/ui.tsx, UI-026): tvar budúcich kariet, jemný lesk zľava doprava. */
+.bh-skel { display: flex; flex-direction: column; gap: 16px; padding: 8px 18px 40px; animation: bh-load-in 320ms ease-out 250ms backwards; }
+.bh-skel .sk { display: block; border-radius: 10px; background: color-mix(in srgb, var(--fg, #111) 8%, transparent); position: relative; overflow: hidden; }
+.bh-skel .sk::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111) 7%, transparent), transparent); animation: bh-shine 1.4s ease-in-out infinite; }
+.bh-skel .sk-card { display: flex; flex-direction: column; border-radius: var(--rl, 24px); background: var(--card, rgb(255 255 255 / .7)); box-shadow: var(--sh); padding: 6px 0; }
+.bh-skel .sk-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; }
+.bh-skel .sk-row + .sk-row { box-shadow: inset 0 1px 0 var(--line, rgb(0 0 0 / .06)); }
+.bh-skel .sk-tile { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+.bh-skel .sk-tx { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bh-skel .sk-l { height: 14px; } .bh-skel .sk-s { height: 11px; }
+.bh-skel .sk-amt { width: 52px; height: 14px; flex: none; }
+.bh-skel .sk-head { display: flex; justify-content: space-between; padding: 2px 0 4px; }
+.bh-skel .sk-circ { width: 46px; height: 46px; border-radius: 99px; }
+.bh-skel .sk-title { width: 58%; height: 34px; border-radius: 12px; }
+.bh-skel .sk-photo { height: 260px; border-radius: 28px; margin: 0 -2px; }
+.bh-skel .sk-big { width: 46%; height: 64px; border-radius: 16px; align-self: center; margin-top: 18px; }
+.bh-skel .sk-c { width: 38%; align-self: center; }
+.bh-skel .sk-chart { flex-direction: row; align-items: flex-end; justify-content: space-around; height: 150px; padding: 18px 14px 14px; }
+.bh-skel .sk-bar { width: 28px; border-radius: 9px; }
+@keyframes bh-shine { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .bh-skel { animation: none; } .bh-skel .sk::after { animation: none; display: none; } }
+.bhm .body > .bh-skel, .px > .bh-skel { padding: 0 0 24px; }
+.bh-skel .sk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bh-skel .sk-rc { display: flex; flex-direction: column; gap: 8px; }
+.bh-skel .sk-rph { aspect-ratio: 1 / 1.05; border-radius: 22px; margin-bottom: 2px; }

@@ -9,7 +9,7 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { t, tn, type Key } from "@/i18n";
 import { E, Back, MkHeader, Seg } from "@/mockup/ui";
 import { eur } from "@/mockup/kit";
-import { Spinner } from "@/components/ui";
+import { Skeleton } from "@/components/ui";
 import { useFavorites, useRecipes } from "./api";
 import { CHEAP, RCATS, RCOLS, RCard, SUBCATS, isCheap, knownCost, useRecipeFacts } from "./mk";
 import type { Recipe } from "./types";
@@ -106,7 +106,7 @@ export function CollectionPage() {
       <div className="bhm bhm-list">
         <div className="body">
           {!ready ? (
-            <Spinner />
+            <Skeleton kind="cards" />
           ) : sorted.length ? (
             <div className="rgrid2">
               {shown.map((r) => (

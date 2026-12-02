@@ -4,7 +4,7 @@ import { Search, X } from "lucide-react";
 import { BottomSheet, CatIcon, ConfirmDialog, SheetHeader } from "@/components/kit";
 import { useAddItem, useLists } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton, Spinner } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { CATEGORIES, normalizeName } from "@/lib/categories";
@@ -51,7 +51,7 @@ export function ProductPage() {
             <Back label={t("mn.title")} onClick={() => navigate(-1)} />
           </header>
         </div>
-        <div className="body">{query.isPending ? <Spinner /> : <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />}</div>
+        <div className="body">{query.isPending ? <Skeleton kind="detail" rows={3} /> : <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />}</div>
       </div>
     );
   const d = query.data;

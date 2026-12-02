@@ -6,7 +6,7 @@
  */
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { errorMessage } from "@/lib/errors";
@@ -50,7 +50,7 @@ export function SizesPage() {
             </div>
           </div>
           {q.isPending ? (
-            <Spinner />
+            <Skeleton rows={6} />
           ) : q.isError ? (
             <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} />
           ) : items.length === 0 ? (

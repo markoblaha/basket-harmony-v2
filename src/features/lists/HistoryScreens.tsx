@@ -4,7 +4,7 @@
  */
 import { useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useReceipts, type Receipt } from "@/features/receipts/api";
@@ -40,7 +40,7 @@ export function HistoryPage() {
   const missing = trips.filter((l) => isMissing(l, now));
   const shown = filter === "missing" ? missing : trips;
 
-  if (lists.isPending) return <Spinner />;
+  if (lists.isPending) return <Skeleton kind="page" />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
 
   return (
@@ -139,7 +139,7 @@ export function HistoryDetailPage() {
     <Back label={t("ls.history")} onClick={() => navigate("/history")} />
   );
 
-  if (lists.isPending || items.isPending) return <Spinner />;
+  if (lists.isPending || items.isPending) return <Skeleton kind="page" rows={4} />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
   if (items.isError) return <ErrorState error={errorMessage(items.error)} onRetry={() => items.refetch()} />;
   if (!list)

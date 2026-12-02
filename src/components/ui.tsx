@@ -183,6 +183,62 @@ export function Spinner({ label }: { label?: string }) {
   );
 }
 
+/**
+ * Kostra obrazovky pri prvom načítaní (UI-026): sivé obrysy budúcich kariet s jemným leskom namiesto bodiek na prázdnej
+ * ploche – obsah potom „dosadne“ na svoje miesto. Objaví sa až po 250 ms (rýchle načítanie nič nepreblikne);
+ * pri „Obmedziť pohyb“ bez lesku. Tvar: page = hlavná obrazovka, detail = veľké číslo + graf + riadky (Výdavky),
+ * recipe = fotka + nadpis + suroviny, cards = mriežka kariet receptov, list = len riadky (vnútri hotovej obrazovky).
+ */
+export function Skeleton({ kind = "list", rows = 5 }: { kind?: "page" | "detail" | "recipe" | "list" | "cards"; rows?: number }) {
+  const lines = (n: number) =>
+    Array.from({ length: n }, (_, i) => (
+      <div className="sk-row" key={i}>
+        <i className="sk sk-tile" />
+        <div className="sk-tx">
+          <i className="sk sk-l" style={{ width: `${62 - ((i * 13) % 28)}%` }} />
+          <i className="sk sk-s" style={{ width: `${38 - ((i * 7) % 16)}%` }} />
+        </div>
+        <i className="sk sk-amt" />
+      </div>
+    ));
+  return (
+    <div className={`bh-skel sk-${kind}`} role="status" aria-busy="true" aria-label={t("common.loading")}>
+      {kind === "page" && (
+        <div className="sk-head">
+          <i className="sk sk-circ" />
+          <i className="sk sk-circ" />
+        </div>
+      )}
+      {kind === "recipe" && <i className="sk sk-photo" />}
+      {(kind === "page" || kind === "recipe") && <i className="sk sk-title" />}
+      {kind === "detail" && (
+        <>
+          <i className="sk sk-big" />
+          <i className="sk sk-s sk-c" />
+          <div className="sk-card sk-chart">
+            {[46, 70, 38, 88, 60, 74].map((h, i) => (
+              <i className="sk sk-bar" key={i} style={{ height: `${h}%` }} />
+            ))}
+          </div>
+        </>
+      )}
+      {kind === "cards" ? (
+        <div className="sk-grid">
+          {Array.from({ length: 4 }, (_, i) => (
+            <div className="sk-rc" key={i}>
+              <i className="sk sk-rph" />
+              <i className="sk sk-l" style={{ width: `${80 - i * 9}%` }} />
+              <i className="sk sk-s" style={{ width: "46%" }} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="sk-card">{lines(rows)}</div>
+      )}
+    </div>
+  );
+}
+
 /** Prázdny stav: tichá ikona v zapustenom štvorci, nadpis a jedna veta. */
 export function EmptyState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
-import { Spinner } from "@/components/ui";
+import { Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useEstimator } from "@/features/lists/estimate";
@@ -147,7 +147,7 @@ export function CookPage() {
   useStatusBarPhoto(g && !!r && !!art(r).pic);
 
   if (!r) {
-    if (recipes.isPending) return <Spinner />;
+    if (recipes.isPending) return <Skeleton kind="recipe" />;
     // Neznámy recept (starý odkaz, zmazaný recept): rovnaká obrazovka ako na detaile receptu, nie prázdna stránka bez cesty späť.
     return <RecipeNotFound />;
   }
