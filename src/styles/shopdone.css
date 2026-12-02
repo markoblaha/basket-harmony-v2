@@ -1,0 +1,111 @@
+/* Koniec nákupu (src/features/lists/FinishScreen.tsx) – návrh D „Taška“ (prototyp/koniec-nakupu-navrh.html).
+ * Jedna obrazovka nad nákupom: zoznam a dolné tlačidlo sa rozostria (.scr.shop.sd-on), obsah koncovej obrazovky
+ * sa môže posúvať a tlačidlá stoja vždy dole. Farby len z tokenov témy (palettes.css). Pohyb len posun/priehľadnosť
+ * (okrem výšky výplne tašky); pri „Obmedziť pohyb“ sa ukáže hneď konečný stav. */
+.bhm .scr.shop, .bhm .sd { --sd-e: cubic-bezier(.2, 0, 0, 1); --sd-x: cubic-bezier(.4, 0, 1, 1); --sd-s: cubic-bezier(.22, 1.2, .36, 1); }
+.bhm .scr.shop > .sc, .bhm .scr.shop > .dock { transition: opacity .36s var(--sd-x), transform .46s var(--sd-e), filter .36s; }
+.bhm .scr.shop.sd-on > .sc, .bhm .scr.shop.sd-on > .dock { opacity: 0; transform: scale(.97); filter: blur(8px); pointer-events: none; }
+
+.bhm .sd { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; padding-top: calc(var(--sat) + 8px); transition: opacity .2s var(--sd-x); }
+.bhm .sd.out { opacity: 0; }
+.bhm .sd-sc { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; padding: 8px 16px 18px; display: flex; flex-direction: column;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+.bhm .sd-sc::-webkit-scrollbar { display: none; }
+/* obsah zvisle v strede, keď je miesto; keď nie je, posúva sa od vrchu */
+.bhm .sd-sc > :first-child { margin-top: auto; }
+.bhm .sd-sc > :last-child { margin-bottom: auto; }
+.bhm .sd-acts { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 4px 16px calc(var(--sab) + 10px); }
+.bhm .sd-acts .btn { width: 100%; }
+.bhm .sd-acts .btn:active:not(:disabled) { transform: scale(.975); filter: brightness(.94); }
+.bhm .sd.act .sd-acts .btn:disabled { opacity: 1; }
+.bhm .sd-back { align-self: center; min-height: 44px; padding: 0 14px; gap: 7px; font-size: 15px; border-radius: 12px; }
+.bhm .sd-back .ico { width: 16px; height: 16px; }
+.bhm .sd-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 2px; font-size: 13px; color: var(--sec); text-align: center; }
+.bhm .sd-hint .ico { width: 14px; height: 14px; color: var(--acc); }
+
+/* postupné zobrazenie textov a tlačidiel */
+.bhm .sd .rv-t, .bhm .sd .sd-acts .rv-a { opacity: 0; transform: translateY(10px); transition: opacity .42s var(--sd-e), transform .62s var(--sd-e); transition-delay: calc(var(--d, 0) * 60ms); }
+.bhm .sd .sd-acts > :nth-child(2) { --d: 1; } .bhm .sd .sd-acts > :nth-child(3) { --d: 2; } .bhm .sd .sd-acts > :nth-child(4) { --d: 3; }
+.bhm .sd.txt .rv-t, .bhm .sd.act .sd-acts .rv-a { opacity: 1; transform: none; }
+.bhm .sd.fast, .bhm .sd.fast *, .bhm .sd.fast *::before, .bhm .sd.fast *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+
+.bhm .sd-ttl { margin: 0; text-align: center; font-size: 27px; line-height: 1.15; font-weight: 750; letter-spacing: -.028em; text-wrap: balance; }
+.bhm .sd-meta { margin: 6px 0 0; text-align: center; font-size: 14px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .sd-meta::first-letter { text-transform: uppercase; }
+
+/* ---- taška ---- */
+.bhm .sd-hero { position: relative; flex: none; height: 200px; margin-bottom: 8px; }
+.bhm .sd-toks { position: absolute; left: 0; right: 0; top: 2px; display: flex; justify-content: center; gap: 5px; }
+.bhm .sd-tok { width: 38px; height: 38px; border-radius: 99px; display: grid; place-items: center; flex: none; background: var(--card); box-shadow: var(--sh), inset 0 0 0 1px var(--line);
+  opacity: 0; transform: translateY(10px) scale(.9); transition: opacity .3s var(--sd-e), transform .46s var(--sd-e); will-change: transform; }
+.bhm .sd-tok .em { width: 22px; height: 22px; }
+.bhm .sd-tok.more { font-size: 12.5px; font-weight: 700; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .sd.s-toks .sd-tok { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 40ms); }
+.bhm .sd.s-inst .sd-tok { visibility: hidden; }
+.bhm .sd-bag { position: absolute; left: 50%; top: 54px; width: 112px; height: 120px; margin-left: -56px; }
+.bhm .sd-bag svg { width: 100%; height: 100%; overflow: visible; }
+.bhm .sd-bag .s1 { stop-color: var(--pal-a1, var(--acc)); }
+.bhm .sd-bag .s2 { stop-color: var(--pal-a2, var(--acc)); }
+.bhm .sd-bag .ol { fill: none; stroke: var(--fg); stroke-opacity: .86; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .7s cubic-bezier(.65, 0, .35, 1); }
+.bhm .sd.s-bag .sd-bag .ol { stroke-dashoffset: 0; }
+.bhm .sd-bag .base { fill: var(--card2); opacity: 0; transition: opacity .4s; }
+.bhm .sd.s-bag .sd-bag .base { opacity: 1; }
+.bhm .sd-bag .lvl { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .42s var(--sd-e); }
+.bhm .sd-bag .shn { transform: translateX(-150px); }
+.bhm .sd.s-done .sd-bag .shn { transform: translateX(150px); transition: transform .9s cubic-bezier(.45, 0, .2, 1) .12s; }
+.bhm .sd-bag.settle { animation: sd-settle .26s var(--sd-e); }
+@keyframes sd-settle { 40% { transform: translateY(2px); } }
+.bhm .sd-badge { position: absolute; right: -8px; bottom: 0; width: 36px; height: 36px; border-radius: 99px; display: grid; place-items: center; background: var(--pri); color: var(--onpri);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--onpri) 90%, transparent), 0 8px 18px -8px rgb(var(--pal-g, 0 0 0) / .9); transform: scale(0); transition: transform .52s var(--sd-s); }
+.bhm .sd-badge svg { width: 22px; height: 22px; }
+.bhm .sd-badge path { fill: none; stroke: currentColor; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .42s cubic-bezier(.65, 0, .35, 1) .2s; }
+.bhm .sd.s-done .sd-badge { transform: none; }
+.bhm .sd.s-done .sd-badge path { stroke-dashoffset: 0; }
+.bhm .sd-cnt { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 13px; color: var(--sec); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s; }
+.bhm .sd-cnt b { color: var(--fg); font-weight: 700; }
+.bhm .sd.s-bag .sd-cnt { opacity: 1; }
+
+/* ---- ručné ukončenie: krúžok s postupom ---- */
+.bhm .sd-ringw { position: relative; flex: none; width: 104px; height: 104px; margin: 0 auto 18px; }
+.bhm .sd-ringw svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.bhm .sd-ringw circle { fill: none; stroke-width: 7; }
+.bhm .sd-ringw .rt { stroke: color-mix(in srgb, var(--fg) 9%, transparent); }
+.bhm .sd-ringw .rf { stroke: var(--pal-a1, var(--acc)); stroke-linecap: round; stroke-dasharray: 314.16; transition: stroke-dashoffset .7s var(--sd-e) .15s; }
+.bhm .sd-ringw .in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.bhm .sd-ringw .in small { font-size: 15px; font-weight: 650; color: var(--sec); }
+/* rovnaké sklenené pozadie ako pri taške – vynorí sa len krúžok, texty a tlačidlá idú za ním (rv-t/rv-a) */
+.bhm .sd-man .sd-ringw { animation: sd-up .5s var(--sd-e) both; }
+@keyframes sd-up { from { opacity: 0; transform: translateY(14px) scale(.94); } }
+
+/* ---- súhrnná karta: tri čísla + recepty ---- */
+.bhm .sd-sum { flex: none; margin-top: 20px; background: var(--card); box-shadow: var(--sh); border-radius: 22px; overflow: hidden; }
+.bhm .sd-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bhm .sd-kpi { min-width: 0; padding: 14px 6px 12px; text-align: center; }
+.bhm .sd-kpi + .sd-kpi { box-shadow: inset 1px 0 0 var(--line); }
+.bhm .sd-kpi b { display: block; font-size: 21px; line-height: 1.15; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bhm .sd-kpi b .u { font-size: 14px; font-weight: 650; letter-spacing: -.01em; color: var(--sec); }
+.bhm .sd-kpi b .tl { font-size: 15px; font-weight: 650; color: var(--sec); margin-right: 1px; }
+.bhm .sd-kpi b.na { font-size: 15px; font-weight: 650; color: var(--sec); padding-block: 3px 2px; }
+.bhm .sd-kpi small { display: block; margin-top: 4px; font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--sec); }
+.bhm .sd-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 22px; gap: 12px; align-items: center; padding: 12px 14px; box-shadow: inset 0 1px 0 var(--line); }
+.bhm .sd-rm { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--card2); }
+.bhm .sd-rm .rmk { min-width: 24px; height: 24px; font-size: 12px; }
+.bhm .sd-rm.wn { color: var(--honey); } .bhm .sd-rm.wn .ico { width: 20px; height: 20px; }
+.bhm .sd-rt { min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.bhm .sd-rt b { font-size: 15px; font-weight: 650; letter-spacing: -.012em; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bhm .sd-rt small { font-size: 13px; color: var(--sec); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bhm .sd-st { width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; }
+.bhm .sd-st .ico { width: 12px; height: 12px; }
+.bhm .sd-st.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, transparent); }
+.bhm .sd-st.wn { color: var(--honey); background: color-mix(in srgb, var(--honey) 20%, transparent); }
+.bhm .sd-opt { flex: none; margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 12px 11px 14px; background: var(--card); box-shadow: var(--sh); border-radius: 18px; }
+.bhm .sd-opt .sd-rt b { -webkit-line-clamp: 1; font-size: 14.5px; }
+.bhm .sd-opt .sd-rt small { white-space: normal; font-size: 12.5px; }
+
+/* karta „Všetko v košíku“ v zozname (po „Späť k nákupu“) – pokojná fajka namiesto konfiet */
+.bhm .card.alldone .sd-ok { width: 40px; height: 40px; flex: none; border-radius: 99px; display: grid; place-items: center; background: var(--pri); color: var(--onpri); box-shadow: var(--prish); }
+.bhm .card.alldone .sd-ok .ico { width: 20px; height: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bhm .scr.shop > .sc, .bhm .scr.shop > .dock, .bhm .sd, .bhm .sd *, .bhm .sd *::before, .bhm .sd *::after { transition-duration: 0s !important; animation-duration: 0s !important; transition-delay: 0s !important; animation-delay: 0s !important; }
+}
