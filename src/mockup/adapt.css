@@ -588,13 +588,19 @@ body.kb-typing .bhm-tabs {
    aj tmavom režime je iné; krivka s viacerými bodmi = bez viditeľného pásu. Nadpis sa prisunie do konca prechodu. */
 .bhm.bhm-recipe .rhero2 {
   --fade: 96px;
+  --rmask: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / .92) calc(100% - var(--fade) * .8), rgb(0 0 0 / .74) calc(100% - var(--fade) * .6),
+    rgb(0 0 0 / .5) calc(100% - var(--fade) * .4), rgb(0 0 0 / .24) calc(100% - var(--fade) * .2), rgb(0 0 0 / .07) calc(100% - var(--fade) * .07), transparent);
   border-radius: 0;
-  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / .92) calc(100% - var(--fade) * .8), rgb(0 0 0 / .74) calc(100% - var(--fade) * .6),
-    rgb(0 0 0 / .5) calc(100% - var(--fade) * .4), rgb(0 0 0 / .24) calc(100% - var(--fade) * .2), rgb(0 0 0 / .07) calc(100% - var(--fade) * .07), transparent);
-  mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / .92) calc(100% - var(--fade) * .8), rgb(0 0 0 / .74) calc(100% - var(--fade) * .6),
-    rgb(0 0 0 / .5) calc(100% - var(--fade) * .4), rgb(0 0 0 / .24) calc(100% - var(--fade) * .2), rgb(0 0 0 / .07) calc(100% - var(--fade) * .07), transparent);
+  -webkit-mask-image: var(--rmask);
+  mask-image: var(--rmask);
 }
+/* Recept z knihy: tá istá maska len na pás fotiek, nie na celú hlavičku – štítok so zdrojom a počítadlo sa nerozplynú,
+   môžu byť nízko pri nadpise (pokyn majiteľa 2. 12.). Prechod vyzerá rovnako (overené porovnaním snímok). */
+.bhm.bhm-recipe .rhero2.rbook, .bhm.bhm-recipe .rhero2.rbook .gal { -webkit-mask-image: none; mask-image: none; background: transparent; }
+.bhm.bhm-recipe .rhero2.rbook .phs-s { -webkit-mask-image: var(--rmask); mask-image: var(--rmask); }
 .bhm.bhm-recipe .body.rbody { position: relative; margin-top: -30px; }
-/* bodky, počítadlo a zdroj fotky nad prechod – ostanú ostré a čitateľné */
+/* bodky, počítadlo a zdroj fotky nad prechod – ostanú ostré a čitateľné; pri recepte z knihy štítky nízko */
 .bhm.bhm-recipe .rhero2 :is(.gal-l, .phs-cnt, .rpos) { bottom: calc(var(--fade) - 8px); }
 .bhm.bhm-recipe .rhero2 .gal-d { bottom: calc(var(--fade) + 26px); }
+.bhm.bhm-recipe .rhero2.rbook :is(.gal-l, .phs-cnt) { bottom: 44px; }
+.bhm.bhm-recipe .rhero2.rbook .gal-d { bottom: 80px; }

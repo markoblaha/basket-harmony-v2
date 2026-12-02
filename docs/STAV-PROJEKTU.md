@@ -29,7 +29,9 @@ a zelenina) a ikona jahody. Overené: unit testy (jahody, mlieko, smotana), v ap
 **Detail receptu – fotka prechádza do nadpisu (2. 12. 2026, testovacia):** spodných 96 px fotky sa rozplynie do pozadia
 témy (maska s krivkou, `src/mockup/adapt.css` `.bhm-recipe .rhero2`), nadpis je o 30 px vyššie; zdroj fotky, počítadlo
 a bodky sú nad prechodom. Majiteľ si vybral túto prvú verziu: dlhší prechod s rozmazaním (150 px, backdrop-filter) a nižší
-štítok (maska len na `.phs-s`) označil za horšie a dal ich vrátiť – neskúšať znova bez jeho pokynu.
+štítok (maska len na `.phs-s`) označil za horšie a dal ich vrátiť – neskúšať znova bez jeho pokynu. Potom chcel len
+štítok nižšie: pri recepte z knihy je tá istá maska na pási fotiek (`.phs-s`) namiesto celej hlavičky, štítok a počítadlo
+44 px od spodku, bodky 80 px; porovnanie snímok pred/po mimo štítku = 0 rozdielnych pixelov (3 vzhľady).
 
 **Audit dizajnu frontendu (2. 12. 2026):** `docs/product-audit/UI_UX_AUDIT.md` – appka je pekná, rozloženie bez chýb,
 ale na „veľké štúdio“ chýba jeden dizajnový systém (hlášky v starom štýle, 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon,
