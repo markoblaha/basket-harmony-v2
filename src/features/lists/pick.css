@@ -67,6 +67,11 @@
 /* bubliny (.bb-*) sú vo vzorovom prototype (prototyp/css/base.css, g.css) → src/mockup/mockup.css; tu len okno appky */
 .bhm .addwin .bb-row { margin: 0; padding: 2px 14px 4px; }
 
+/* časté veci: odídenú bublinu nahradí ďalšia na tom istom mieste a s tou istou šírkou (rad sa neposúva) –
+   najmenšia šírka, aby sa do miesta po krátkej veci („Soľ“) zmestil aj bežný názov ďalšej */
+.bhm .bb-row .bb.fq { min-width: 120px; }
+.bhm .bb-row .bb-gap { flex: none; height: 48px; visibility: hidden; pointer-events: none; animation: none; }
+
 /* ikona letí z bubliny do riadku v zozname */
 .bhm .bb-fly { position: fixed; z-index: 140; width: 30px; height: 30px; pointer-events: none; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .3)); }
 .bhm .bb-fly .em { display: block; width: 30px; height: 30px; }

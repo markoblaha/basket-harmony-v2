@@ -8,7 +8,10 @@ namiesto ceny „pridané“ (pri cudzom nákupe „poprosené“), pásik 1,5 s
 najčastejšie kupovaná vec (susedné bubliny sa nepohnú). **Mínus v bubline je preč** – on ju rozširoval a pri druhom ťuknutí na
 ikonu ju pod prstom nahradil (ťuk = −1); uberá sa v zozname (ťuk na množstvo, potiahnutie doľava). Keď sa častá vec zo zoznamu zmaže (omylom ťuknutá bublina), vráti sa do
 radu „Často kupuješ“ **na koniec** (pokyn majiteľa: nezavadzia novým veciam) – platí pre ten zoznam, kým je appka spustená
-(`demotedByList` v pamäti), nový zoznam začína pôvodným poradím; počas ťukania sa doplní až po dobehnutí pásika; test krok 13. Okraj ťuknutej bubliny
+(`demotedByList` v pamäti), nový zoznam začína pôvodným poradím; počas ťukania sa doplní až po dobehnutí pásika; test krok 14.
+**Rad sa pri výmene nehýbe:** náhrada odídenej bubliny preberá jej miesto aj šírku (`Chip.w`), dlhší názov sa skráti
+(„Úden…“); keď nie je čím nahradiť, ostane neviditeľné miesto (`kind: "gap"`, vrátená vec ho zaplní). Časté veci majú
+najmenšiu šírku 120 px (`.bb.fq` v pick.css), aby sa do miesta po krátkej veci zmestil bežný názov; test kroky 6 a 13. Okraj ťuknutej bubliny
 v 5 témach znovu viditeľný (palettes.css ho prepisovalo). Rovnako upravený prototyp (`prototyp/src/lists.jsx`, `public/prototyp`
 pregenerovaný – nesie aj staršie zmeny CSS z polish.css). Overené: `testy/pridavanie.cjs` 13/13 (šírka 116 → 116 px, sused
 o 0 px), snímky Oceán tmavá a Jantár svetlá, preklikanie zoznamu 10 vzhľadov 0 nálezov. **Neoverené na skutočnom iPhone.**

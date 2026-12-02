@@ -200,7 +200,8 @@ function chunks(text: string) {
 /** Bublina nad klávesnicou: známa vec, napísaný text alebo viac vecí naraz. */
 type Chip = {
   k: string;
-  kind: "prod" | "typed" | "multi";
+  /** gap = prázdne miesto po odídenej bublinke, keď už nie je čím ju nahradiť (rad sa nesmie posunúť). */
+  kind: "prod" | "typed" | "multi" | "gap";
   name: string;
   cat: string | null;
   /** Počet z textu („banány 3“) – pridá sa prvým ťuknutím. */
@@ -209,6 +210,8 @@ type Chip = {
   /** Napísaný text, ktorý poznáme (má cenu a ikonu). */
   rec: boolean;
   tag?: string;
+  /** Pevná šírka miesta v rade – náhrada odídenej bubliny preberá jej šírku, aby sa nič neposunulo. */
+  w?: number;
 };
 
 /** Ako dlho po poslednom ťuknutí sa bublina ešte dá ťukať (potom ✓ a odíde). */
@@ -325,11 +328,13 @@ export function Composer({
   // Bubliny: prázdne pole = časté veci (čo ešte nie je v zozname), pri písaní návrhy k textu.
   const inList = (n: string) => openRef.current.some((i) => sameProduct(i.name, n));
   const freqChip = (p: { name: string; cat: string }): Chip => ({ k: `s:${itemKey(p.name)}`, kind: "prod", name: p.name, cat: p.cat, q0: null, u: null, rec: true });
-  /** Pridá na koniec radu vrátené veci, ktoré v ňom nie sú a nie sú v zozname. */
+  /** Vrátené veci, ktoré v rade nie sú a nie sú v zozname: najprv do prázdneho miesta, inak na koniec radu. */
   const withBack = (cs: Chip[]): Chip[] => {
-    const shown = new Set(cs.map((x) => itemKey(x.name)));
+    const shown = new Set(cs.filter((x) => x.kind !== "gap").map((x) => itemKey(x.name)));
     const add = poolRef.current.filter((p) => demoted.current.has(itemKey(p.name)) && !shown.has(itemKey(p.name)) && !inList(p.name));
-    return add.length ? [...cs, ...add.map(freqChip)] : cs;
+    if (!add.length) return cs;
+    const out = cs.map((x) => (x.kind === "gap" && add.length ? { ...freqChip(add.shift()!), w: x.w } : x));
+    return [...out, ...add.map(freqChip)];
   };
   const computeChips = (text: string): Chip[] => {
     const t0 = text.trim();
@@ -453,7 +458,10 @@ export function Composer({
           const shown = new Set(cs.map((x) => itemKey(x.name)));
           // vrátené veci nenahrádzajú odchádzajúcu bublinu – patria na koniec radu
           const next = poolRef.current.find((p) => !shown.has(itemKey(p.name)) && !inList(p.name) && !demoted.current.has(itemKey(p.name)));
-          const out = next ? cs.map((x) => (x.k === k ? freqChip(next) : x)) : cs.filter((x) => x.k !== k);
+          // náhrada preberá šírku miesta; keď nie je čím nahradiť, ostane prázdne miesto – bubliny vedľa sa nepohnú
+          const w = b.w ?? undefined;
+          const gap: Chip = { k: `gap:${k}`, kind: "gap", name: "", cat: null, q0: null, u: null, rec: false, w };
+          const out = cs.map((x) => (x.k === k ? (next ? { ...freqChip(next), w } : gap) : x));
           return withBack(out);
         });
       }, OUT_MS);
@@ -525,7 +533,7 @@ export function Composer({
     const q = preset ? c.q0! : 1;
     const u = preset ? c.u : null;
     // presná šírka (aj zlomok px) bez zmenšenia pri stlačení (:active scale) – getComputedStyle, nie getBoundingClientRect
-    const w = b?.w ?? (el.parentElement ? parseFloat(getComputedStyle(el.parentElement).width) || null : null);
+    const w = b?.w ?? c.w ?? (el.parentElement ? parseFloat(getComputedStyle(el.parentElement).width) || null : null);
     putBurst(c.k, { n: (b?.n ?? 0) + q, u: b?.u ?? u, t: Date.now(), st: "on", w });
     arm(c.k);
     // pole sa vyprázdni hneď – dá sa písať ďalší produkt; bubliny ostávajú, kým sa ťuká
@@ -754,6 +762,7 @@ export function Composer({
   const keep = (e: React.SyntheticEvent) => e.preventDefault();
 
   const chipEl = (c: Chip) => {
+    if (c.kind === "gap") return <span className="bb bb-gap" key={c.k} style={{ width: c.w }} aria-hidden="true" />;
     if (c.kind === "multi") {
       return (
         <span className="bb rec" key={c.k}>
@@ -786,8 +795,8 @@ export function Composer({
     const bu = b?.u ? unitOf(b.u) : "ks";
     return (
       <span
-        className={`bb${on ? " act" : ""}${b && !on ? ` ok ${b.st}` : ""}${c.kind === "typed" && !c.rec ? " typed" : ""}`}
-        style={b?.w ? { width: b.w } : undefined}
+        className={`bb${on ? " act" : ""}${b && !on ? ` ok ${b.st}` : ""}${c.kind === "typed" && !c.rec ? " typed" : ""}${c.k.startsWith("s:") ? " fq" : ""}`}
+        style={b?.w || c.w ? { width: b?.w ?? c.w } : undefined}
         key={c.k}
       >
         <button

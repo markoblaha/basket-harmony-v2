@@ -123,7 +123,7 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     const rows = (await dbItems(listId)).filter((r) => r.status === "OPEN");
     expect(rows.length === 1 && Number(rows[0].quantity) === 3, `v databáze: ${JSON.stringify(rows)}`);
   });
-  await step("ťuk na častú vec: rovnako veľká, susedné sa nepohnú, potom odíde a nahradí ju ďalšia", async () => {
+  await step("ťuk na častú vec: rovnako veľká, potom ju na tom istom mieste nahradí ďalšia, rad sa nepohne", async () => {
     const f = page.locator(".bb-row .bb .bb-m").first();
     const before = (await f.locator(".bb-t b").innerText()).trim();
     const chip = () => page.locator(".bb-row .bb").nth(0).boundingBox();
@@ -134,9 +134,13 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     const [c1, n1] = [await chip(), await next()];
     expect(Math.abs(c1.width - c0.width) < 1.5, `bublina sa zväčšila: ${Math.round(c0.width)} → ${Math.round(c1.width)} px`);
     expect(!n0 || Math.abs(n1.x - n0.x) < 1.5, `susedná bublina sa posunula o ${Math.round(n1.x - n0.x)} px`);
-    await page.waitForTimeout(1900);
+    await page.waitForTimeout(2300);
     const after = (await page.locator(".bb-row .bb .bb-m").first().locator(".bb-t b").innerText()).trim();
     expect(after !== before, `bublina ${before} neodišla`);
+    // náhrada je na tom istom mieste s tou istou šírkou, rad sa neposunul
+    const [c2, n2] = [await chip(), await next()];
+    expect(Math.abs(c2.x - c0.x) < 1.5 && Math.abs(c2.width - c0.width) < 1.5, `náhrada má iné miesto: ${Math.round(c0.x)}+${Math.round(c0.width)} → ${Math.round(c2.x)}+${Math.round(c2.width)}`);
+    expect(!n0 || Math.abs(n2.x - n0.x) < 1.5, `po výmene sa susedná posunula o ${Math.round(n2.x - n0.x)} px`);
     const rows = (await dbItems(listId)).filter((r) => r.status === "OPEN");
     expect(rows.length === 2, `v databáze: ${JSON.stringify(rows)}`);
     return `${before} → ${after}`;
@@ -239,6 +243,26 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     await page.waitForTimeout(600);
     expect(!(await page.locator(".dock.addwin").count()), "okno ostalo otvorené");
     expect(!(await page.locator(".sheet .sh-head").count()), "otvoril sa detail");
+  });
+  await step("ťuk na dve bubliny za sebou: obe sa nahradia na mieste, rad sa vôbec nepohne", async () => {
+    await page.waitForTimeout(600);
+    const boxes = () => page.locator(".bb-row .bb").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.x * 10) / 10, Math.round(r.width * 10) / 10, e.querySelector(".bb-t b")?.textContent || "·"]; }));
+    const b0 = await boxes();
+    await page.locator(".bb-row .bb .bb-m").nth(0).tap();
+    await page.waitForTimeout(250);
+    await page.locator(".bb-row .bb .bb-m").nth(1).tap();
+    await page.waitForTimeout(400);
+    const mid = await boxes();
+    await page.waitForTimeout(2600);
+    const b1 = await boxes();
+    for (const [i, x] of b0.entries()) {
+      for (const [when, arr] of [["počas", mid], ["po", b1]]) {
+        const y = arr[i];
+        expect(y && Math.abs(y[0] - x[0]) < 1.5 && Math.abs(y[1] - x[1]) < 1.5, `${when} výmeny sa bublina ${i + 1} pohla: ${x} → ${y}`);
+      }
+    }
+    expect(b1[0][2] !== b0[0][2] && b1[1][2] !== b0[1][2], `bubliny sa nenahradili: ${b1.map((x) => x[2]).join(", ")}`);
+    return `${b0.slice(0, 3).map((x) => x[2]).join(", ")} → ${b1.slice(0, 3).map((x) => x[2]).join(", ")}`;
   });
   await step("omylom ťuknutá častá vec: po zmazaní zo zoznamu sa bublina vráti na koniec radu", async () => {
     await page.waitForTimeout(600);
