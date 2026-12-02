@@ -4,7 +4,7 @@
  * a konkrétny výrobok), koľko ušetríš, vývoj ceny po obchodoch, obchody a ceny, značky a balenia, nákupy.
  */
 import { useNavigate, useParams } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { readErrorMessage } from "@/features/receipts/format";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
@@ -78,7 +78,7 @@ export function KindPage() {
               </div>
             </div>
           </div>
-          {q.isPending ? <Spinner /> : q.isError || !d ? <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} /> : <Body d={d} gl={gl} />}
+          {q.isPending ? <Skeleton kind="detail" rows={4} /> : q.isError || !d ? <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} /> : <Body d={d} gl={gl} />}
         </div>
       </div>
     </>

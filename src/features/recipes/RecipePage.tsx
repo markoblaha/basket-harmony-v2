@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { setNextTransition } from "@/components/navMotion";
 import { ChevronDown } from "lucide-react";
 import { BottomSheet, ProgressBar, Seg as KitSeg, SheetHeader } from "@/components/kit";
-import { Spinner, cx } from "@/components/ui";
+import { Skeleton, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useEstimator } from "@/features/lists/estimate";
@@ -76,7 +76,7 @@ export function RecipePage() {
     if (r) setPor(r.portions);
   }, [id, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!r && recipes.isPending) return <Spinner />;
+  if (!r && recipes.isPending) return <Skeleton kind="recipe" />;
   if (!r) {
     return <RecipeNotFound />;
   }

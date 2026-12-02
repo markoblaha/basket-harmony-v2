@@ -3,7 +3,7 @@
  * (Pivo, Kuracie prsia…), ktoré spájajú značky a balenia. Ťuk na druh → detail druhu.
  */
 import { useNavigate, useParams } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { readErrorMessage } from "@/features/receipts/format";
 import { t, tn } from "@/i18n";
@@ -61,7 +61,7 @@ export function CategoryPage() {
             </div>
           </div>
           {q.isPending ? (
-            <Spinner />
+            <Skeleton kind="detail" rows={4} />
           ) : q.isError || !d ? (
             <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} />
           ) : (

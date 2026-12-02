@@ -2,7 +2,7 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router";
 import { FileText, Landmark, PenLine, Trash2 } from "lucide-react";
 import { CatIcon, ConfirmDialog, Empty, ScreenHeader } from "@/components/kit";
-import { Button, ErrorState, Sheet, Spinner, TextField, cx } from "@/components/ui";
+import { Button, ErrorState, Sheet, Skeleton, TextField, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useLists } from "@/features/lists/api";
@@ -63,7 +63,7 @@ export function ReceiptDetailPage() {
 
 
   const goBack = () => navigate(-1);
-  if (query.isPending) return <Spinner />;
+  if (query.isPending) return <Skeleton kind="page" />;
   if (query.isError) return <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />;
   if (!query.data)
     return (

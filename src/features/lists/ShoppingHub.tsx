@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useLongPress, type Person } from "@/components/kit";
 import { E, I, IB, MkHeader } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
@@ -118,7 +118,7 @@ export function ShoppingHub() {
     />
   );
 
-  if (lists.isPending) return <Spinner />;
+  if (lists.isPending) return <Skeleton kind="page" />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
 
   return (

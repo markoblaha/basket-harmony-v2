@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { Check, ChevronDown, ChevronRight, Link2 } from "lucide-react";
 import { Empty, ScreenHeader, StoreBadge } from "@/components/kit";
-import { ErrorState, Spinner, cx } from "@/components/ui";
+import { ErrorState, Skeleton, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { dayLabel } from "@/features/lists/dates";
 import { formatEuro, t, tn } from "@/i18n";
@@ -26,7 +26,7 @@ export function MatchPage() {
   const [other, setOther] = useState(false);
   const [showHit, setShowHit] = useState(false);
 
-  if (receipt.isPending || candidates.isPending) return <Spinner />;
+  if (receipt.isPending || candidates.isPending) return <Skeleton kind="page" rows={3} />;
   if (receipt.isError) return <ErrorState error={readErrorMessage(receipt.error)} onRetry={() => receipt.refetch()} />;
   if (candidates.isError) return <ErrorState error={readErrorMessage(candidates.error)} onRetry={() => candidates.refetch()} />;
   const found = receipt.data?.receipt;
