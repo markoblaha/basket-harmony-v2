@@ -41,7 +41,6 @@ export const skLs = {
   "ls.notePlaceholder": "Poznámka (napr. po práci)",
   "ls.createNamed": "Vytvoriť zoznam · {name}",
   "ls.pickStore": "Vyber obchod alebo napíš názov",
-  "ls.created": "Zoznam {name} · {day}",
   "ls.edited": "Zoznam upravený",
   "ls.filterAll": "Všetky",
   "ls.filterMissing": "Bez bločku",

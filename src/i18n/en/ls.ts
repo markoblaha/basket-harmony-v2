@@ -43,7 +43,6 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "ls.notePlaceholder": "Note (e.g. after work)",
   "ls.createNamed": "Create list · {name}",
   "ls.pickStore": "Pick a store or type a name",
-  "ls.created": "List {name} · {day}",
   "ls.edited": "List updated",
   "ls.filterAll": "All",
   "ls.filterMissing": "No receipt",
