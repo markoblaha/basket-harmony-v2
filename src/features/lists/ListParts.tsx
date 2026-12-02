@@ -224,7 +224,8 @@ const prefersCalm = () => typeof window !== "undefined" && window.matchMedia?.("
  * Dole je rad bublín a pole – rovnaký prvok aj bez klávesnice. Ťuk do poľa zmení dok na okno cez viditeľnú
  * plochu nad klávesnicou (výška z visualViewport, to isté pole = klávesnica sa nezavrie): hlavička (názov,
  * počet a suma, Hotovo), v strede samotný zoznam (posúva sa, klávesnica ostáva), dole bubliny a pole.
- * Ťuk na bublinu pridá hneď (bez odpočítavania); číslo v bubline = počet v zozname, mínus uberie.
+ * Ťuk na bublinu pridá hneď (bez odpočítavania); číslo na ikone = počet pridaných kusov. Bublina sa pri tom
+ * nezväčší (šírka sa zamkne pri prvom ťuknutí); uberá sa v zozname (ťuk na množstvo, potiahnutie doľava).
  * Po ťuknutí sa pole vyprázdni, ale bubliny ostanú na mieste, kým sa nezačne písať ďalšia vec.
  * Klávesnicu zavrie Hotovo, šípka, ťuk do zoznamu, potiahnutie doku nadol alebo jej skrytie telefónom.
  */
@@ -238,8 +239,6 @@ export function Composer({
   typing,
   onTyping,
   onAdd,
-  onQty,
-  onRemove,
   onVoice,
   title,
   summary,
@@ -254,9 +253,6 @@ export function Composer({
   typing: boolean;
   onTyping: (on: boolean) => void;
   onAdd: ComposerAdd;
-  /** Mínus v bubline: nové množstvo / odobratie položky zo zoznamu. */
-  onQty: (it: Item, quantity: number) => void;
-  onRemove: (it: Item) => void;
   onVoice: () => void;
   /** Názov zoznamu v hlavičke okna pridávania. */
   title: string;
@@ -390,10 +386,11 @@ export function Composer({
     });
   };
 
-  // Ťukanie na bublinu: každý ťuk pridá kus hneď (počet v bubline). Keď sa chvíľu neťuká (pásik v bubline), bublina
+  // Ťukanie na bublinu: každý ťuk pridá kus hneď (počet na ikone). Keď sa chvíľu neťuká (pásik v bubline), bublina
   // sa označí ✓ a zmizne – časté veci nahradí ďalšia najčastejšie kupovaná vec, návrhy pri písaní sa vymenia za časté
   // veci (text je už preč, dá sa písať ďalší produkt). Počas cudzieho nákupu sa ťuky spoja do jednej žiadosti.
-  type Burst = { n: number; u: string | null; t: number; st: "on" | "done" | "out" };
+  // Bublina ostáva rovnako veľká ako pred ťuknutím (w = jej šírka pri prvom ťuknutí) – nič vedľa nej neposkočí.
+  type Burst = { n: number; u: string | null; t: number; st: "on" | "done" | "out"; w: number | null };
   const [bursts, setBursts] = useState<Record<string, Burst>>({});
   const bRef = useRef<Record<string, Burst>>({});
   const bTm = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
@@ -502,7 +499,9 @@ export function Composer({
     const preset = !!c.q0 && (!b || !isCountable(c.u));
     const q = preset ? c.q0! : 1;
     const u = preset ? c.u : null;
-    putBurst(c.k, { n: (b?.n ?? 0) + q, u: b?.u ?? u, t: Date.now(), st: "on" });
+    // presná šírka (aj zlomok px) bez zmenšenia pri stlačení (:active scale) – getComputedStyle, nie getBoundingClientRect
+    const w = b?.w ?? (el.parentElement ? parseFloat(getComputedStyle(el.parentElement).width) || null : null);
+    putBurst(c.k, { n: (b?.n ?? 0) + q, u: b?.u ?? u, t: Date.now(), st: "on", w });
     arm(c.k);
     // pole sa vyprázdni hneď – dá sa písať ďalší produkt; bubliny ostávajú, kým sa ťuká
     if (txtRef.current) setTxt("");
@@ -510,36 +509,6 @@ export function Composer({
     void onAdd({ name: c.name, quantity: q, unit: u, categoryId: c.cat, quiet: true, instant: true });
     fly(el, c);
   };
-  // Mínus počas ťukania: o kus menej (v zozname aj v počte bubliny).
-  const less = (c: Chip) => {
-    const b = bRef.current[c.k];
-    if (!b || b.st !== "on") return;
-    if (!requestMode) {
-      // kým server nepotvrdí nový riadok, nemá ešte ID – úprava počká (najviac 3 s), počet v bubline sa zmení hneď
-      const apply = (tries: number) => {
-        const it = openRef.current.find((i) => sameProduct(i.name, c.name));
-        if (!it) return;
-        if (it.id.startsWith("tmp-")) {
-          if (tries < 30) setTimeout(() => apply(tries + 1), 100);
-          return;
-        }
-        const u = unitOf(it.unit);
-        const q = qtyOf(it);
-        if (q <= minQty(u)) onRemove(it);
-        else onQty(it, bump(q, u, -1));
-      };
-      apply(0);
-    }
-    haptic(6);
-    if (b.n <= 1) {
-      clearTimeout(bTm.current[c.k]);
-      putBurst(c.k, null);
-      return;
-    }
-    putBurst(c.k, { ...b, n: b.n - 1, t: Date.now() });
-    arm(c.k);
-  };
-
   const closeWin = () => {
     inp.current?.blur();
     onTyping(false);
@@ -764,8 +733,7 @@ export function Composer({
     const q0 = c.q0 && !b ? c.q0 : null;
     const e = c.rec ? estimator.est({ name: c.name, quantity: q0, unit: q0 ? c.u : null }, listStore) : null;
     const sub: string[] = [];
-    if (b) sub.push(t(requestMode ? "li.asked" : "li.addedQty", { q: fmtQty(b.n, b.u) }));
-    else if (c.kind === "typed" && !c.rec) sub.push(q0 ? fmtQty(q0, c.u) : "", t("li.asTyped"));
+    if (c.kind === "typed" && !c.rec) sub.push(q0 ? fmtQty(q0, c.u) : "", t("li.asTyped"));
     else {
       if (it) sub.push(t("li.inList"));
       if (q0) sub.push(`${it ? "+" : ""}${fmtQty(q0, c.u)}`);
@@ -775,12 +743,11 @@ export function Composer({
     const showIcon = c.kind !== "typed" || c.rec;
     const bu = b?.u ? unitOf(b.u) : "ks";
     return (
-      <span className={`bb${on ? " act" : ""}${b && !on ? ` ok ${b.st}` : ""}${c.kind === "typed" && !c.rec ? " typed" : ""}`} key={c.k}>
-        {on && (
-          <button type="button" className="bb-min" onPointerDown={keep} onMouseDown={keep} onClick={() => less(c)} aria-label={t("li.lessAria", { name: c.name })}>
-            <I n="minus" w="bold" />
-          </button>
-        )}
+      <span
+        className={`bb${on ? " act" : ""}${b && !on ? ` ok ${b.st}` : ""}${c.kind === "typed" && !c.rec ? " typed" : ""}`}
+        style={b?.w ? { width: b.w } : undefined}
+        key={c.k}
+      >
         <button
           type="button"
           className="bb-m"
@@ -789,22 +756,26 @@ export function Composer({
           onClick={(ev) => tap(c, ev.currentTarget)}
           aria-describedby={pickHint}
         >
-          {showIcon ? (
-            <E k={estimator.emoji(c.name, c.cat)} s={30} key={b ? `e${b.t}` : "e"} />
-          ) : (
-            <span className="bb-pl">
-              <I n="plus" w="bold" />
-            </span>
-          )}
+          {/* ikona s počtom v rohu – počet nezaberá miesto, bublina sa nezväčší */}
+          <span className="bb-ic">
+            {showIcon ? (
+              <E k={estimator.emoji(c.name, c.cat)} s={30} key={b ? `e${b.t}` : "e"} />
+            ) : (
+              <span className="bb-pl">
+                <I n="plus" w="bold" />
+              </span>
+            )}
+            {b && (
+              <span className="bb-n" key={on ? `n${b.n}` : "ok"} aria-live="polite">
+                <span aria-hidden="true">{on ? (bu === "ks" ? formatNumber(b.n) : fmtQty(b.n, bu)) : <I n="check" w="bold" />}</span>
+                <span className="sr-only">{t(requestMode ? "li.asked" : "li.addedQty", { q: fmtQty(b.n, b.u) })}</span>
+              </span>
+            )}
+          </span>
           <span className="bb-t">
             <b>{c.kind === "typed" && !c.rec ? `„${c.name}“` : c.name}</b>
-            <small>{sub.filter(Boolean).join(" · ")}</small>
+            {b ? <small aria-hidden="true">{t(requestMode ? "li.askedShort" : "li.added")}</small> : <small>{sub.filter(Boolean).join(" · ")}</small>}
           </span>
-          {b && (
-            <span className="bb-n" key={on ? `n${b.n}` : "ok"} aria-live="polite">
-              {on ? (bu === "ks" ? formatNumber(b.n) : fmtQty(b.n, bu)) : <I n="check" w="bold" />}
-            </span>
-          )}
         </button>
         {/* pásik: o chvíľu sa ťukanie skončí a bublina odíde */}
         {on && <i className="bb-bar" key={`b${b.t}`} aria-hidden="true" />}

@@ -919,38 +919,33 @@
   background: var(--card); box-shadow: var(--sh); transition: transform 300ms var(--ease-spring), box-shadow var(--dur-2), background-color var(--dur-2);
   user-select: none; -webkit-user-select: none; }
 .bhm .bb:active { transform: scale(.94); transition-duration: 80ms; }
-.bhm .bb-m { height: 100%; min-width: 0; display: inline-flex; align-items: center; gap: 9px; padding: 0 14px 0 9px; border-radius: inherit; text-align: left; color: inherit;
+.bhm .bb-m { flex: 1 1 auto; height: 100%; min-width: 0; display: inline-flex; align-items: center; gap: 9px; padding: 0 14px 0 9px; border-radius: inherit; text-align: left; color: inherit;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .bhm .bb .em { width: 30px; height: 30px; }
+.bhm .bb-ic { position: relative; flex: none; display: grid; }
 .bhm .bb-t { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .bhm .bb-t b { font-size: 15px; font-weight: 650; letter-spacing: -.2px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bhm .bb-t small { font-size: 12px; color: var(--sec); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .bhm .bb-pl { width: 30px; height: 30px; border-radius: 99px; display: grid; place-items: center; background: var(--accs); color: var(--acc); flex: none; }
 .bhm .bb-pl .ico { width: 15px; height: 15px; }
-.bhm .bb-n { min-width: 26px; height: 26px; padding: 0 7px; margin-left: 2px; border-radius: 99px; display: grid; place-items: center; flex: none;
-  background: var(--card2); color: var(--sec); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; animation: mk-bb-pop 420ms var(--ease-spring); }
+.bhm .bb-n { position: absolute; top: -7px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; display: grid; place-items: center;
+  background: var(--f-pri, var(--pri)); color: var(--onpri); font-size: 12px; font-weight: 800; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 4px rgb(0 0 0 / .28); animation: mk-bb-pop 420ms var(--ease-spring); }
 .bhm .bb.act { background: color-mix(in srgb, var(--acc) 15%, var(--card)); box-shadow: inset 0 0 0 2px var(--acc), var(--sh); }
-.bhm .bb.act .bb-m { padding-left: 2px; }
-.bhm .bb.act .bb-n { background: var(--f-pri, var(--pri)); color: var(--onpri); }
-.bhm .bb-min { flex: none; width: 38px; height: 42px; margin-left: 3px; border-radius: 14px; display: grid; place-items: center; color: var(--acc);
-  animation: mk-bb-min 300ms var(--ease-spring); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.bhm .bb-min:active { background: color-mix(in srgb, var(--acc) 18%, transparent); }
-.bhm .bb-min .ico { width: 16px; height: 16px; }
 .bhm .bb.typed { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line2, var(--line)); }
 @keyframes mk-bb-pop { 0% { transform: scale(.5); opacity: 0; } 60% { transform: scale(1.22); opacity: 1; } 100% { transform: none; } }
-@keyframes mk-bb-min { from { opacity: 0; transform: scale(.4); } }
 .bhm .bb { animation: mk-bb-in 320ms var(--ease-spring) backwards; }
 .bhm .bb.act .em { animation: mk-bb-jump 420ms var(--ease-spring); }
 .bhm .bb-bar { position: absolute; left: 16px; right: 16px; bottom: 4px; height: 3px; border-radius: 99px; background: var(--acc); opacity: .8; transform-origin: left; pointer-events: none; animation: mk-bb-bar 1500ms linear forwards; }
 .bhm .bb.ok { background: color-mix(in srgb, var(--ok) 16%, var(--card)); box-shadow: inset 0 0 0 2px var(--ok), var(--sh); }
 .bhm .bb.ok .bb-n { background: var(--ok); color: var(--card); }
 .bhm .bb.ok .bb-t small { color: var(--ok); font-weight: 650; }
-.bhm .bb-n .ico { width: 14px; height: 14px; }
+.bhm .bb-n .ico { width: 12px; height: 12px; }
 .bhm .bb.out { animation: mk-bb-out 420ms ease-in forwards; pointer-events: none; }
 @keyframes mk-bb-in { from { opacity: 0; transform: translateY(10px) scale(.9); } }
 @keyframes mk-bb-jump { 0% { transform: none; } 35% { transform: scale(1.25) rotate(-8deg); } 70% { transform: scale(.95) rotate(3deg); } 100% { transform: none; } }
 @keyframes mk-bb-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-@keyframes mk-bb-out { 0% { transform: none; } 30% { transform: scale(1.06); } 100% { opacity: 0; transform: translateY(8px) scale(.6); } }
+@keyframes mk-bb-out { to { opacity: 0; transform: translateY(8px) scale(.6); } }
 .w { --font: "DM Sans Variable", "DM Sans", -apple-system, system-ui, sans-serif; --serif: "Fraunces Variable", "Fraunces", Georgia, serif; --rc: 26px; --rl: 24px;
   --bg: #f7f3ec; --card: #fffdf9; --card2: #f0ebe2; --fg: #22261f; --sec: #6b6f65; --ter: #a3a59c; --line: #ece6db; --line2: #ddd6c9;
   --forest: #26392d; --onf: #f7f3ec; --acc: #3d7a59; --accs: #e2eee5; --onacc: #fff; --ok: #3d8a5f; --honey: #a86a1f; --honeys: #f6ebd5; --danger: #c4483d; --dangers: #f8e3df;

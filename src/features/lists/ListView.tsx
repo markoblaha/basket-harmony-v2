@@ -436,8 +436,6 @@ export function ListView({
           typing={typing}
           onTyping={setTyping}
           onAdd={(x) => smartAdd(x)}
-          onQty={setQty}
-          onRemove={del}
           onVoice={() => openVoice(list.id)}
           title={list.name}
           summary={summary}

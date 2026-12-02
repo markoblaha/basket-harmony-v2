@@ -71,6 +71,9 @@ html.g[data-pal] .bhm :is(.card, .lst, .glass, .glass2, .chip, .search, .field, 
 html.g[data-pal] .bhm :is(.tabs, .dock .field, .dock .bb) { -webkit-backdrop-filter: blur(28px) saturate(1.4); backdrop-filter: blur(28px) saturate(1.4); }
 html.g[data-pal] .bhm .card, html.g[data-pal] .bhm .lst, html.g[data-pal] .bhm .tabs, html.g[data-pal] .bhm .ib,
 html.g[data-pal] .bhm .bb, html.g[data-pal] .bhm .dock .field { box-shadow: var(--sh); }
+/* ťuknutá bublina „Často kupuješ“ si nechá okraj (vnútorný tieň – bublina sa nezväčší); pravidlo vyššie by ho zmazalo */
+html.g[data-pal] .bhm .bb.act { box-shadow: inset 0 0 0 2px var(--acc), var(--sh); }
+html.g[data-pal] .bhm .bb.ok { box-shadow: inset 0 0 0 2px var(--ok), var(--sh); }
 html.g[data-pal] .bhm .btn.pri, html.g[data-pal] .bhm .pb.pri { background: var(--pri); color: var(--onpri); text-shadow: none; box-shadow: var(--prish); }
 html.g[data-pal] .bhm .tmb, html.g[data-pal] .bhm .tmic.on .tmb { background: var(--pri); color: var(--onpri);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 -2px 4px rgb(0 0 0 / .14), 0 0 0 5px rgb(var(--pal-t) / .16), 0 12px 26px -8px rgb(var(--pal-g) / .8); }
