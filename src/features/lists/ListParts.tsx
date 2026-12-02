@@ -376,7 +376,10 @@ export function Composer({
   const [mode, setMode] = useState<"freq" | "type">("freq");
   const modeRef = useRef(mode);
   modeRef.current = mode;
+  // Vec, ktorá zo zoznamu zmizla (zmazaná omylom ťuknutá bublina), sa vráti medzi časté veci – počas ťukania až potom.
+  const freqStale = useRef(false);
   const refill = (text: string) => {
+    freqStale.current = false;
     const m = text.trim().length >= 2 ? "type" : "freq";
     setMode(m);
     modeRef.current = m;
@@ -426,6 +429,10 @@ export function Composer({
       putBurst(k, { ...b, st: "out" });
       bTm.current[k] = setTimeout(() => {
         putBurst(k, null);
+        if (freqStale.current && !Object.keys(bRef.current).length && !txtRef.current.trim()) {
+          refill("");
+          return;
+        }
         setChips((cs) => {
           const shown = new Set(cs.map((x) => itemKey(x.name)));
           const next = poolRef.current.find((p) => !shown.has(itemKey(p.name)) && !inList(p.name));
@@ -519,6 +526,20 @@ export function Composer({
     if (!typing) setTxt("");
     refill(typing ? txtRef.current : "");
   }, [typing]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Položka zo zoznamu zmizla (zmazaná, napr. omylom ťuknutá bublina): ak patrí medzi časté veci a v rade nie je,
+  // rad sa prepočíta a vec sa doň vráti. Počas ťukania sa nič nehýbe – prepočíta sa po dobehnutí pásika.
+  const prevOpen = useRef<string[]>([]);
+  useEffect(() => {
+    const now = open.map((i) => i.name);
+    const prev = prevOpen.current;
+    prevOpen.current = now;
+    const gone = prev.filter((n) => !now.some((x) => sameProduct(x, n)));
+    if (!gone.length) return;
+    const back = poolRef.current.some((p) => gone.some((g) => sameProduct(g, p.name)) && !chipsRef.current.some((c) => sameProduct(c.name, p.name)));
+    if (!back || modeRef.current !== "freq" || txtRef.current.trim()) return;
+    if (Object.keys(bRef.current).length) freqStale.current = true;
+    else refill("");
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   // časté veci a katalóg sa načítajú neskôr; zoznam tiež – kým sa neťuká, bubliny sa doplnia
   useEffect(() => {
     if (!Object.keys(bRef.current).length) refill(txtRef.current);

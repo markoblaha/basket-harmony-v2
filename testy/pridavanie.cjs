@@ -3,7 +3,8 @@
  * „ban“ → 3 rýchle ťuky na prvú známu bublinu = jeden riadok s 3 ks, pole sa vyprázdni, bublina sa nezväčší
  * (počet je odznak na ikone, pásik beží vnútri) → po dokončení ťukania sa návrhy vymenia za časté veci (v databáze 3 ks)
  * → ťuk na častú vec: ostane rovnako veľká, susedné sa nepohnú, potom odíde a nahradí ju ďalšia →
- * „rozky 2“ + Enter → posúvanie zoznamu nechá klávesnicu (pole ostane aktívne) → ťuk do zoznamu okno zavrie.
+ * „rozky 2“ + Enter → posúvanie zoznamu nechá klávesnicu (pole ostane aktívne) → ťuk do zoznamu okno zavrie →
+ * ťuk na častú vec (odíde) a jej zmazanie v zozname = bublina sa vráti.
  * Zapisuje do testovacej databázy (zoznam „Pridávanie …“ v testovacej domácnosti, na konci sa archivuje).
  *
  * Spustenie: E2E_EMAIL=… E2E_PASSWORD=… node testy/pridavanie.cjs [adresa] [priečinok na fotky]
@@ -238,6 +239,24 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     await page.waitForTimeout(600);
     expect(!(await page.locator(".dock.addwin").count()), "okno ostalo otvorené");
     expect(!(await page.locator(".sheet .sh-head").count()), "otvoril sa detail");
+  });
+  await step("omylom ťuknutá častá vec: po zmazaní zo zoznamu sa bublina vráti", async () => {
+    await page.waitForTimeout(600);
+    const f = page.locator(".bb-row .bb .bb-m").first();
+    const nm = (await f.locator(".bb-t b").innerText()).trim();
+    await f.tap();
+    await page.waitForTimeout(2500);
+    const names = () => page.locator(".bb-row .bb .bb-t b").allInnerTexts().then((a) => a.map((x) => x.trim()));
+    expect(!(await names()).includes(nm), `bublina ${nm} neodišla`);
+    // zmazať v zozname: ťuk na riadok → detail → Zmazať
+    await page.locator(".bhm-list .row", { hasText: nm }).first().locator(".tx").click();
+    await page.getByRole("button", { name: "Zmazať" }).last().click();
+    await page.waitForTimeout(1500);
+    const rows = (await dbItems(listId)).filter((r) => r.status === "OPEN");
+    expect(!rows.some((r) => r.name === nm), `${nm} je stále v databáze`);
+    const back = await names();
+    expect(back.includes(nm), `${nm} sa do bublín nevrátil: ${back.join(", ")}`);
+    return `${nm} → zmazané → späť v bublinách`;
   });
   await step("bez chýb servera a JS", async () => {
     expect(!errs.length, errs.join(" | "));
