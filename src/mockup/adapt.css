@@ -585,41 +585,16 @@ body.kb-typing .bhm-tabs {
 
 /* Detail receptu: spodok fotky sa plynulo rozplynie do pozadia témy (pokyn majiteľa 2. 12. 2026) – žiadna hrana ani
    skok farby medzi fotkou a nadpisom. Maska (nie farebný prechod), lebo pozadie témy je obrázok s prechodom a v svetlom
-   aj tmavom režime je iné. Krivka priehľadnosti je plynulá (smoothstep v 11 bodoch), aby nebolo vidno začiatok ani koniec
-   prechodu; a fotka sa v ňom zároveň postupne rozmaže (ako v iOS), aby v polopriehľadnom páse nepresvitali detaily
-   (doska stola, príbor) ako špinavá šmuha. Nadpis začína tam, kde je z fotky už len ~10 %. */
+   aj tmavom režime je iné; krivka s viacerými bodmi = bez viditeľného pásu. Nadpis sa prisunie do konca prechodu. */
 .bhm.bhm-recipe .rhero2 {
-  --fade: 150px;
-  --rmask: linear-gradient(180deg, #000 calc(100% - var(--fade)),
-    rgb(0 0 0 / .972) calc(100% - var(--fade) * .9), rgb(0 0 0 / .896) calc(100% - var(--fade) * .8),
-    rgb(0 0 0 / .784) calc(100% - var(--fade) * .7), rgb(0 0 0 / .648) calc(100% - var(--fade) * .6),
-    rgb(0 0 0 / .5) calc(100% - var(--fade) * .5), rgb(0 0 0 / .352) calc(100% - var(--fade) * .4),
-    rgb(0 0 0 / .216) calc(100% - var(--fade) * .3), rgb(0 0 0 / .104) calc(100% - var(--fade) * .2),
-    rgb(0 0 0 / .028) calc(100% - var(--fade) * .1), transparent);
+  --fade: 96px;
   border-radius: 0;
-  -webkit-mask-image: var(--rmask);
-  mask-image: var(--rmask);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / .92) calc(100% - var(--fade) * .8), rgb(0 0 0 / .74) calc(100% - var(--fade) * .6),
+    rgb(0 0 0 / .5) calc(100% - var(--fade) * .4), rgb(0 0 0 / .24) calc(100% - var(--fade) * .2), rgb(0 0 0 / .07) calc(100% - var(--fade) * .07), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / .92) calc(100% - var(--fade) * .8), rgb(0 0 0 / .74) calc(100% - var(--fade) * .6),
+    rgb(0 0 0 / .5) calc(100% - var(--fade) * .4), rgb(0 0 0 / .24) calc(100% - var(--fade) * .2), rgb(0 0 0 / .07) calc(100% - var(--fade) * .07), transparent);
 }
-/* postupné rozmazanie: vrstva nad fotkou (pod štítkami); najsilnejšie tam, kde fotka mizne, a na samom spodku
-   znova slabne, aby rozmazané pozadie témy nevytvorilo hranu pod hlavičkou */
-.bhm.bhm-recipe .rhero2::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  z-index: 1;
-  height: calc(var(--fade) * 1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  backdrop-filter: blur(14px) saturate(1.1);
-  -webkit-mask-image: linear-gradient(180deg, transparent, rgb(0 0 0 / .4) 25%, rgb(0 0 0 / .85) 45%, #000 62%, rgb(0 0 0 / .6) 80%, transparent);
-  mask-image: linear-gradient(180deg, transparent, rgb(0 0 0 / .4) 25%, rgb(0 0 0 / .85) 45%, #000 62%, rgb(0 0 0 / .6) 80%, transparent);
-  pointer-events: none;
-}
-/* Recept z knihy: rozplynie sa len samotná fotka, štítky ostanú plne viditeľné aj nízko pri spodku */
-.bhm.bhm-recipe .rhero2.rbook, .bhm.bhm-recipe .rhero2.rbook .gal { -webkit-mask-image: none; mask-image: none; background: transparent; }
-.bhm.bhm-recipe .rhero2.rbook .phs-s { -webkit-mask-image: var(--rmask); mask-image: var(--rmask); }
-.bhm.bhm-recipe .body.rbody { position: relative; z-index: 3; margin-top: -30px; }
-/* zdroj fotky a počítadlo nízko pri spodku (nad nadpisom), bodky nad nimi; pri vlastnom recepte (celá fotka sa
-   rozplynie) počítadlo receptov nad prechodom */
-.bhm.bhm-recipe .rhero2 :is(.gal-l, .phs-cnt) { bottom: 44px; }
-.bhm.bhm-recipe .rhero2 .gal-d { bottom: 80px; }
-.bhm.bhm-recipe .rhero2 > .rpos { bottom: calc(var(--fade) * .6); }
+.bhm.bhm-recipe .body.rbody { position: relative; margin-top: -30px; }
+/* bodky, počítadlo a zdroj fotky nad prechod – ostanú ostré a čitateľné */
+.bhm.bhm-recipe .rhero2 :is(.gal-l, .phs-cnt, .rpos) { bottom: calc(var(--fade) - 8px); }
+.bhm.bhm-recipe .rhero2 .gal-d { bottom: calc(var(--fade) + 26px); }

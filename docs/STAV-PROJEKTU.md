@@ -26,11 +26,10 @@ so smotanou na šľahanie (bez ceny, obe na výber). Bez druhu sa v detaile uká
 a zelenina) a ikona jahody. Overené: unit testy (jahody, mlieko, smotana), v appke jahody/mlieko/smotana, pridávanie
 15/15, hlas 13/13. Ceny sa naďalej berú z najčastejšie kupovaného výrobku daného druhu (nie priemer).
 
-**Detail receptu – fotka prechádza do nadpisu (2. 12. 2026, testovacia):** spodných 150 px fotky sa rozplynie do pozadia
-témy (maska s plynulou krivkou smoothstep + postupné rozmazanie `::before` s backdrop-filter, aby v polopriehľadnom páse
-nepresvitali detaily ako šmuha; rozmazanie na spodku znova slabne, inak vzniká hrana; obsah pod fotkou má z-index 3, `src/mockup/adapt.css` `.bhm-recipe .rhero2`), nadpis je o 30 px vyššie. Pri recepte z knihy sa maskuje len pás fotiek (`.phs-s`), takže zdroj fotky
-a počítadlo sú nízko (44 px od spodku, tesne nad nadpisom) a plne čitateľné, bodky nad nimi; pri vlastnom recepte
-ostáva maska na celej hlavičke a počítadlo nad prechodom. Overené: snímky Oceán tmavá, Jantár svetlá, Smaragd tmavá; preklikanie receptu 10 vzhľadov 0 nálezov.
+**Detail receptu – fotka prechádza do nadpisu (2. 12. 2026, testovacia):** spodných 96 px fotky sa rozplynie do pozadia
+témy (maska s krivkou, `src/mockup/adapt.css` `.bhm-recipe .rhero2`), nadpis je o 30 px vyššie; zdroj fotky, počítadlo
+a bodky sú nad prechodom. Majiteľ si vybral túto prvú verziu: dlhší prechod s rozmazaním (150 px, backdrop-filter) a nižší
+štítok (maska len na `.phs-s`) označil za horšie a dal ich vrátiť – neskúšať znova bez jeho pokynu.
 
 **Audit dizajnu frontendu (2. 12. 2026):** `docs/product-audit/UI_UX_AUDIT.md` – appka je pekná, rozloženie bez chýb,
 ale na „veľké štúdio“ chýba jeden dizajnový systém (hlášky v starom štýle, 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon,
