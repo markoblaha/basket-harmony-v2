@@ -582,3 +582,19 @@ body.kb-typing .bhm-tabs {
 .bh-skel .sk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .bh-skel .sk-rc { display: flex; flex-direction: column; gap: 8px; }
 .bh-skel .sk-rph { aspect-ratio: 1 / 1.05; border-radius: 22px; margin-bottom: 2px; }
+
+/* Detail receptu: spodok fotky sa plynulo rozplynie do pozadia témy (pokyn majiteľa 2. 12. 2026) – žiadna hrana ani
+   skok farby medzi fotkou a nadpisom. Maska (nie farebný prechod), lebo pozadie témy je obrázok s prechodom a v svetlom
+   aj tmavom režime je iné; krivka s viacerými bodmi = bez viditeľného pásu. Nadpis sa prisunie do konca prechodu. */
+.bhm.bhm-recipe .rhero2 {
+  --fade: 96px;
+  border-radius: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / .92) calc(100% - var(--fade) * .8), rgb(0 0 0 / .74) calc(100% - var(--fade) * .6),
+    rgb(0 0 0 / .5) calc(100% - var(--fade) * .4), rgb(0 0 0 / .24) calc(100% - var(--fade) * .2), rgb(0 0 0 / .07) calc(100% - var(--fade) * .07), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / .92) calc(100% - var(--fade) * .8), rgb(0 0 0 / .74) calc(100% - var(--fade) * .6),
+    rgb(0 0 0 / .5) calc(100% - var(--fade) * .4), rgb(0 0 0 / .24) calc(100% - var(--fade) * .2), rgb(0 0 0 / .07) calc(100% - var(--fade) * .07), transparent);
+}
+.bhm.bhm-recipe .body.rbody { position: relative; margin-top: -30px; }
+/* bodky, počítadlo a zdroj fotky nad prechod – ostanú ostré a čitateľné */
+.bhm.bhm-recipe .rhero2 :is(.gal-l, .phs-cnt, .rpos) { bottom: calc(var(--fade) - 8px); }
+.bhm.bhm-recipe .rhero2 .gal-d { bottom: calc(var(--fade) + 26px); }

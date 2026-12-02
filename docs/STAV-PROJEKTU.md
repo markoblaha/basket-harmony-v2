@@ -18,6 +18,10 @@ v 5 témach znovu viditeľný (palettes.css ho prepisovalo). Rovnako upravený p
 pregenerovaný – nesie aj staršie zmeny CSS z polish.css). Overené: `testy/pridavanie.cjs` 13/13 (šírka 116 → 116 px, sused
 o 0 px), snímky Oceán tmavá a Jantár svetlá, preklikanie zoznamu 10 vzhľadov 0 nálezov. **Neoverené na skutočnom iPhone.**
 
+**Detail receptu – fotka prechádza do nadpisu (2. 12. 2026, testovacia):** spodných 96 px fotky sa rozplynie do pozadia
+témy (maska s krivkou, `src/mockup/adapt.css` `.bhm-recipe .rhero2`), nadpis je o 30 px vyššie; zdroj fotky, počítadlo
+a bodky sú nad prechodom. Overené: snímky Oceán tmavá, Jantár svetlá, Smaragd tmavá; preklikanie receptu 10 vzhľadov 0 nálezov.
+
 **Audit dizajnu frontendu (2. 12. 2026):** `docs/product-audit/UI_UX_AUDIT.md` – appka je pekná, rozloženie bez chýb,
 ale na „veľké štúdio“ chýba jeden dizajnový systém (hlášky v starom štýle, 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon,
 žiadne kostry pri načítaní, panely bez presunu zamerania pre VoiceOver). Postup v 5 etapách, stav v kap. 4 „Stav realizácie“.
