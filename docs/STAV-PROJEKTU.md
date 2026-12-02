@@ -29,7 +29,8 @@ Porovnanie Pred/Po so snímkami: https://claude.ai/artifact/Fe6xP4xwwH7cY4rtW8kh
   `isMissing()` (30 dní), odznak len 7 dní, sivý text v Histórii (`762840f`), koniec nákupu ~1,5 s (`568138c`), písmo
   varenia 26/500/1,32 (`5957945`), kostry pri načítaní – komponent `Skeleton` v `components/ui.tsx`, štýly `.bh-skel`
   v `mockup/adapt.css` (`3ba09ea`). **Veľké nadpisy hlavných záložiek (UI-021) majiteľ zamietol** – v náhľadovej vetve
-  vrátené (`3b682cc`). Vetva `claude/quirky-ride-fzrike` má teraz rovnaký kód ako testovacia.
+  vrátené (`3b682cc`). Vetva `claude/quirky-ride-fzrike` je zlúčená s testovacou. Overené na testovacej adrese:
+  všetky kontroly návrhov, preklikanie 10 vzhľadov, audit 11 veľkostí aj axe, panely, nákup, pridávanie – 0 nálezov.
 
 **Treba vybaviť a fotenie bločku nanovo (1. 12. 2026 večer, zatiaľ len testovacia – do `main` čaká na pokyn majiteľa):**
 (1) Domov: karta „Treba vybaviť“ je jedno tlačidlo (žiadne vnorené) → panel `MissingSheet` (`features/lists/missing.tsx`)

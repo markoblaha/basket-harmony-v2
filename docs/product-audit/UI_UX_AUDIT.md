@@ -275,7 +275,7 @@ so snímkami: https://claude.ai/artifact/Fe6xP4xwwH7cY4rtW8khky. Každý návrh 
 | UI-026 | `3ba09ea` | Pri pomalom načítaní kostra obrazovky namiesto troch bodiek |
 
 **Zamietnuté:** veľký nadpis na hlavných záložkách (UI-021, náhľad `12cdc1e`) – platí pokyn z 30. 11., názov je len
-v spodnej lište. V náhľadovej vetve vrátené (`3b682cc`); tá má teraz rovnaký kód ako testovacia.
+v spodnej lište. V náhľadovej vetve vrátené (`3b682cc`) a tá je zlúčená s testovacou (má celý jej kód).
 
 ### Rozhodnutia pre majiteľa
 1. ~~Veľký nadpis na hlavných záložkách~~ – 2. 12. zamietnuté.
@@ -305,6 +305,14 @@ pridávanie 13/13. Náhľad lokálne (build staging): `nahlad.cjs` – hláška,
 časová os konca nákupu (otvorí sa ~0,5 s, tlačidlá ~1,5 s po poslednej položke), písmo varenia, kostry pri
 oneskorených dátach; `npm run check` 510 testov.
 
+Schválené návrhy na nasadenej testovacej appke (2. 12. popoludní): `nahlad.cjs` – všetkých 14 kontrol schválených
+návrhov OK (hláška info aj chyba, rad hlášok, Domov = História 63 = 63, bez hlášky po vytvorení zoznamu, koniec nákupu
+1,5 s, písmo varenia 500/1,40, čipy bez „undefined“, kostry, 0 chýb JS; kontroly veľkých nadpisov vynechané – zamietnuté);
+hláška a kostra v témach Jantár, Smaragd a Indigo tmavá a Grafit svetlá; `preklikanie.cjs` 10 vzhľadov × 36 obrazoviek
+0 nálezov; `audit-ui.cjs` 11 veľkostí × 36 obrazoviek, axe 0 (jeden nález „obchody“ pri 360 px bola jednorazová chyba
+siete 404, 3 opakovania bez chyby); panely svetlé aj tmavé 0; nákup 10/10; pridávanie 14/14 (verzia testu z `39da19f` –
+paralelná úprava bublín „Často kupuješ“; starý test hlásil chybu len preto, že čítal číslo bubliny po starom).
+
 **Neoverené:** Safari na skutočnom iPhone (iné písmo – SF Pro namiesto Inter, iný rozmazaný podklad), plynulosť
 60 snímok/s na telefóne (posudzované zo sekvencií snímok), VoiceOver naživo, Android. Testy pridali do testovacej
-domácnosti 2 ukončené nákupy („Tok nákupu 12-02 07:56“, „Audit dizajnu 08:00“) – preto tam teraz „Chýba 61 bločkov“.
+domácnosti ukončené nákupy („Tok nákupu 12-02 …“, „Audit dizajnu 08:00“) – preto tam teraz „Chýba 63 bločkov“.
