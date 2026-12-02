@@ -158,6 +158,11 @@
 .bhm .cook .stx.xl { font-size: 21px; line-height: 1.3; }
 .w .bhm .cook .stx.lg { font-size: 28px; }
 .w .bhm .cook .stx.xl { font-size: 24px; line-height: 1.28; }
+/* Náhľad UI-028: krok varenia stredne hrubým písmom (500 namiesto 750) s väčším riadkovaním – dlhý krok nie je „stena“
+   tučného textu. Suroviny ostávajú rovnako hrubé ako text a líšia sa farbou (pokyn majiteľa 29. 11.). */
+.g .bhm .cook p.stx { font-size: 26px; font-weight: 500; line-height: 1.32; letter-spacing: -0.35px; }
+.g .bhm .cook p.stx.lg { font-size: 23px; line-height: 1.4; }
+.g .bhm .cook p.stx.xl { font-size: 21px; line-height: 1.45; letter-spacing: -0.2px; }
 .bhm .bscale { margin: -2px 4px 12px; }
 
 /* Postup prípravy suroviny (podrecept, napr. tekvicové pyré): rozbaľovací blok pri surovine a „Vopred priprav“ v postupe. */
