@@ -224,11 +224,21 @@ const prefersCalm = () => typeof window !== "undefined" && window.matchMedia?.("
  * Dole je rad bublín a pole – rovnaký prvok aj bez klávesnice. Ťuk do poľa zmení dok na okno cez viditeľnú
  * plochu nad klávesnicou (výška z visualViewport, to isté pole = klávesnica sa nezavrie): hlavička (názov,
  * počet a suma, Hotovo), v strede samotný zoznam (posúva sa, klávesnica ostáva), dole bubliny a pole.
- * Ťuk na bublinu pridá hneď (bez odpočítavania); číslo v bubline = počet v zozname, mínus uberie.
+ * Ťuk na bublinu pridá hneď (bez odpočítavania); číslo na ikone = počet pridaných kusov. Bublina sa pri tom
+ * nezväčší (šírka sa zamkne pri prvom ťuknutí); uberá sa v zozname (ťuk na množstvo, potiahnutie doľava).
  * Po ťuknutí sa pole vyprázdni, ale bubliny ostanú na mieste, kým sa nezačne písať ďalšia vec.
  * Klávesnicu zavrie Hotovo, šípka, ťuk do zoznamu, potiahnutie doku nadol alebo jej skrytie telefónom.
  */
+/** Časté veci zmazané zo zoznamu (id zoznamu → kľúče vecí); len v pamäti, do reštartu appky. */
+const demotedByList = new Map<string, Set<string>>();
+const demotedFor = (listId: string) => {
+  let set = demotedByList.get(listId);
+  if (!set) demotedByList.set(listId, (set = new Set()));
+  return set;
+};
+
 export function Composer({
+  listId,
   householdId,
   items,
   estimator,
@@ -238,13 +248,12 @@ export function Composer({
   typing,
   onTyping,
   onAdd,
-  onQty,
-  onRemove,
   onVoice,
   title,
   summary,
   list,
 }: {
+  listId: string;
   householdId: string;
   items: Item[];
   estimator: Estimator;
@@ -254,9 +263,6 @@ export function Composer({
   typing: boolean;
   onTyping: (on: boolean) => void;
   onAdd: ComposerAdd;
-  /** Mínus v bubline: nové množstvo / odobratie položky zo zoznamu. */
-  onQty: (it: Item, quantity: number) => void;
-  onRemove: (it: Item) => void;
   onVoice: () => void;
   /** Názov zoznamu v hlavičke okna pridávania. */
   title: string;
@@ -307,6 +313,8 @@ export function Composer({
   }, [staplesQ.data, frequentQ.data]);
   const poolRef = useRef(pool);
   poolRef.current = pool;
+  // Časté veci zmazané z tohto zoznamu – v rade bublín sú na konci, kým je appka spustená (nový zoznam = pôvodné poradie).
+  const demoted = useRef(demotedFor(listId));
 
   const label = (name: string) => {
     const fixed = spellFix(cat, name).text;
@@ -317,9 +325,20 @@ export function Composer({
   // Bubliny: prázdne pole = časté veci (čo ešte nie je v zozname), pri písaní návrhy k textu.
   const inList = (n: string) => openRef.current.some((i) => sameProduct(i.name, n));
   const freqChip = (p: { name: string; cat: string }): Chip => ({ k: `s:${itemKey(p.name)}`, kind: "prod", name: p.name, cat: p.cat, q0: null, u: null, rec: true });
+  /** Pridá na koniec radu vrátené veci, ktoré v ňom nie sú a nie sú v zozname. */
+  const withBack = (cs: Chip[]): Chip[] => {
+    const shown = new Set(cs.map((x) => itemKey(x.name)));
+    const add = poolRef.current.filter((p) => demoted.current.has(itemKey(p.name)) && !shown.has(itemKey(p.name)) && !inList(p.name));
+    return add.length ? [...cs, ...add.map(freqChip)] : cs;
+  };
   const computeChips = (text: string): Chip[] => {
     const t0 = text.trim();
-    if (t0.length < 2) return poolRef.current.filter((p) => !inList(p.name)).slice(0, 8).map(freqChip);
+    if (t0.length < 2) {
+      // vrátené (zmazané) veci sú v tomto zozname až na konci radu, ostatné podľa toho, ako často sa kupujú
+      const free = poolRef.current.filter((p) => !inList(p.name));
+      const late = (p: { name: string }) => demoted.current.has(itemKey(p.name));
+      return [...free.filter((p) => !late(p)).slice(0, 8), ...free.filter(late)].map(freqChip);
+    }
     const parts = chunks(t0);
     if (parts.length > 1) {
       return [{ k: "multi", kind: "multi", name: parts.map((x) => spellFix(cat, x.name).text).join(", "), cat: null, q0: parts.length, u: null, rec: true }];
@@ -390,10 +409,11 @@ export function Composer({
     });
   };
 
-  // Ťukanie na bublinu: každý ťuk pridá kus hneď (počet v bubline). Keď sa chvíľu neťuká (pásik v bubline), bublina
+  // Ťukanie na bublinu: každý ťuk pridá kus hneď (počet na ikone). Keď sa chvíľu neťuká (pásik v bubline), bublina
   // sa označí ✓ a zmizne – časté veci nahradí ďalšia najčastejšie kupovaná vec, návrhy pri písaní sa vymenia za časté
   // veci (text je už preč, dá sa písať ďalší produkt). Počas cudzieho nákupu sa ťuky spoja do jednej žiadosti.
-  type Burst = { n: number; u: string | null; t: number; st: "on" | "done" | "out" };
+  // Bublina ostáva rovnako veľká ako pred ťuknutím (w = jej šírka pri prvom ťuknutí) – nič vedľa nej neposkočí.
+  type Burst = { n: number; u: string | null; t: number; st: "on" | "done" | "out"; w: number | null };
   const [bursts, setBursts] = useState<Record<string, Burst>>({});
   const bRef = useRef<Record<string, Burst>>({});
   const bTm = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
@@ -431,8 +451,10 @@ export function Composer({
         putBurst(k, null);
         setChips((cs) => {
           const shown = new Set(cs.map((x) => itemKey(x.name)));
-          const next = poolRef.current.find((p) => !shown.has(itemKey(p.name)) && !inList(p.name));
-          return next ? cs.map((x) => (x.k === k ? freqChip(next) : x)) : cs.filter((x) => x.k !== k);
+          // vrátené veci nenahrádzajú odchádzajúcu bublinu – patria na koniec radu
+          const next = poolRef.current.find((p) => !shown.has(itemKey(p.name)) && !inList(p.name) && !demoted.current.has(itemKey(p.name)));
+          const out = next ? cs.map((x) => (x.k === k ? freqChip(next) : x)) : cs.filter((x) => x.k !== k);
+          return withBack(out);
         });
       }, OUT_MS);
       return;
@@ -502,7 +524,9 @@ export function Composer({
     const preset = !!c.q0 && (!b || !isCountable(c.u));
     const q = preset ? c.q0! : 1;
     const u = preset ? c.u : null;
-    putBurst(c.k, { n: (b?.n ?? 0) + q, u: b?.u ?? u, t: Date.now(), st: "on" });
+    // presná šírka (aj zlomok px) bez zmenšenia pri stlačení (:active scale) – getComputedStyle, nie getBoundingClientRect
+    const w = b?.w ?? (el.parentElement ? parseFloat(getComputedStyle(el.parentElement).width) || null : null);
+    putBurst(c.k, { n: (b?.n ?? 0) + q, u: b?.u ?? u, t: Date.now(), st: "on", w });
     arm(c.k);
     // pole sa vyprázdni hneď – dá sa písať ďalší produkt; bubliny ostávajú, kým sa ťuká
     if (txtRef.current) setTxt("");
@@ -510,36 +534,6 @@ export function Composer({
     void onAdd({ name: c.name, quantity: q, unit: u, categoryId: c.cat, quiet: true, instant: true });
     fly(el, c);
   };
-  // Mínus počas ťukania: o kus menej (v zozname aj v počte bubliny).
-  const less = (c: Chip) => {
-    const b = bRef.current[c.k];
-    if (!b || b.st !== "on") return;
-    if (!requestMode) {
-      // kým server nepotvrdí nový riadok, nemá ešte ID – úprava počká (najviac 3 s), počet v bubline sa zmení hneď
-      const apply = (tries: number) => {
-        const it = openRef.current.find((i) => sameProduct(i.name, c.name));
-        if (!it) return;
-        if (it.id.startsWith("tmp-")) {
-          if (tries < 30) setTimeout(() => apply(tries + 1), 100);
-          return;
-        }
-        const u = unitOf(it.unit);
-        const q = qtyOf(it);
-        if (q <= minQty(u)) onRemove(it);
-        else onQty(it, bump(q, u, -1));
-      };
-      apply(0);
-    }
-    haptic(6);
-    if (b.n <= 1) {
-      clearTimeout(bTm.current[c.k]);
-      putBurst(c.k, null);
-      return;
-    }
-    putBurst(c.k, { ...b, n: b.n - 1, t: Date.now() });
-    arm(c.k);
-  };
-
   const closeWin = () => {
     inp.current?.blur();
     onTyping(false);
@@ -550,6 +544,23 @@ export function Composer({
     if (!typing) setTxt("");
     refill(typing ? txtRef.current : "");
   }, [typing]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Položka zo zoznamu zmizla (zmazaná, napr. omylom ťuknutá bublina): ak patrí medzi časté veci a v rade nie je,
+  // vráti sa doň – na koniec radu, aby nezavadzala ďalším veciam (v tomto zozname, kým je appka spustená; nový zoznam
+  // začína s pôvodným poradím). Počas ťukania sa rad nehýbe – doplní sa po dobehnutí pásika.
+  const prevOpen = useRef<string[]>([]);
+  useEffect(() => {
+    const now = open.map((i) => i.name);
+    const prev = prevOpen.current;
+    prevOpen.current = now;
+    const gone = prev.filter((n) => !now.some((x) => sameProduct(x, n)));
+    if (!gone.length) return;
+    // aj bublina, na ktorej ešte beží pásik (po dobehnutí odíde, vec sa potom vráti na koniec)
+    const back = poolRef.current.filter((p) => gone.some((g) => sameProduct(g, p.name)) && !chipsRef.current.some((c) => sameProduct(c.name, p.name) && !bRef.current[c.k]));
+    if (!back.length) return;
+    back.forEach((p) => demoted.current.add(itemKey(p.name)));
+    if (modeRef.current !== "freq" || txtRef.current.trim() || Object.keys(bRef.current).length) return;
+    setChips(withBack);
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   // časté veci a katalóg sa načítajú neskôr; zoznam tiež – kým sa neťuká, bubliny sa doplnia
   useEffect(() => {
     if (!Object.keys(bRef.current).length) refill(txtRef.current);
@@ -764,8 +775,7 @@ export function Composer({
     const q0 = c.q0 && !b ? c.q0 : null;
     const e = c.rec ? estimator.est({ name: c.name, quantity: q0, unit: q0 ? c.u : null }, listStore) : null;
     const sub: string[] = [];
-    if (b) sub.push(t(requestMode ? "li.asked" : "li.addedQty", { q: fmtQty(b.n, b.u) }));
-    else if (c.kind === "typed" && !c.rec) sub.push(q0 ? fmtQty(q0, c.u) : "", t("li.asTyped"));
+    if (c.kind === "typed" && !c.rec) sub.push(q0 ? fmtQty(q0, c.u) : "", t("li.asTyped"));
     else {
       if (it) sub.push(t("li.inList"));
       if (q0) sub.push(`${it ? "+" : ""}${fmtQty(q0, c.u)}`);
@@ -775,12 +785,11 @@ export function Composer({
     const showIcon = c.kind !== "typed" || c.rec;
     const bu = b?.u ? unitOf(b.u) : "ks";
     return (
-      <span className={`bb${on ? " act" : ""}${b && !on ? ` ok ${b.st}` : ""}${c.kind === "typed" && !c.rec ? " typed" : ""}`} key={c.k}>
-        {on && (
-          <button type="button" className="bb-min" onPointerDown={keep} onMouseDown={keep} onClick={() => less(c)} aria-label={t("li.lessAria", { name: c.name })}>
-            <I n="minus" w="bold" />
-          </button>
-        )}
+      <span
+        className={`bb${on ? " act" : ""}${b && !on ? ` ok ${b.st}` : ""}${c.kind === "typed" && !c.rec ? " typed" : ""}`}
+        style={b?.w ? { width: b.w } : undefined}
+        key={c.k}
+      >
         <button
           type="button"
           className="bb-m"
@@ -789,22 +798,26 @@ export function Composer({
           onClick={(ev) => tap(c, ev.currentTarget)}
           aria-describedby={pickHint}
         >
-          {showIcon ? (
-            <E k={estimator.emoji(c.name, c.cat)} s={30} key={b ? `e${b.t}` : "e"} />
-          ) : (
-            <span className="bb-pl">
-              <I n="plus" w="bold" />
-            </span>
-          )}
+          {/* ikona s počtom v rohu – počet nezaberá miesto, bublina sa nezväčší */}
+          <span className="bb-ic">
+            {showIcon ? (
+              <E k={estimator.emoji(c.name, c.cat)} s={30} key={b ? `e${b.t}` : "e"} />
+            ) : (
+              <span className="bb-pl">
+                <I n="plus" w="bold" />
+              </span>
+            )}
+            {b && (
+              <span className="bb-n" key={on ? `n${b.n}` : "ok"} aria-live="polite">
+                <span aria-hidden="true">{on ? (bu === "ks" ? formatNumber(b.n) : fmtQty(b.n, bu)) : <I n="check" w="bold" />}</span>
+                <span className="sr-only">{t(requestMode ? "li.asked" : "li.addedQty", { q: fmtQty(b.n, b.u) })}</span>
+              </span>
+            )}
+          </span>
           <span className="bb-t">
             <b>{c.kind === "typed" && !c.rec ? `„${c.name}“` : c.name}</b>
-            <small>{sub.filter(Boolean).join(" · ")}</small>
+            {b ? <small aria-hidden="true">{t(requestMode ? "li.askedShort" : "li.added")}</small> : <small>{sub.filter(Boolean).join(" · ")}</small>}
           </span>
-          {b && (
-            <span className="bb-n" key={on ? `n${b.n}` : "ok"} aria-live="polite">
-              {on ? (bu === "ks" ? formatNumber(b.n) : fmtQty(b.n, bu)) : <I n="check" w="bold" />}
-            </span>
-          )}
         </button>
         {/* pásik: o chvíľu sa ťukanie skončí a bublina odíde */}
         {on && <i className="bb-bar" key={`b${b.t}`} aria-hidden="true" />}

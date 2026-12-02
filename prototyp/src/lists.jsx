@@ -153,23 +153,18 @@ function Composer({ list, onAdded, focus0 }) {
     bTm.current[k] = setTimeout(() => { bRef.current = {}; setBursts({}); if (!(inp.current && inp.current.value.trim())) refill(''); }, OUT_MS);
   };
   const arm = (k) => { clearTimeout(bTm.current[k]); bTm.current[k] = setTimeout(() => finish(k), BURST_MS); };
-  const tap = (c) => {
+  const tap = (c, el) => {
     if (c.multi) { submit(); return; }
     const b = bRef.current[c.k]; if (b && b.st !== 'on') return;
     const pre = !b && c.q0;
     const q = pre ? c.q0.q : 1; const u = pre ? c.q0.u : 'ks';
     act('addItems', list.id, [c.pid ? { pid: c.pid, q, u } : { n: c.n, q, u }]);
-    put(c.k, { n: (b ? b.n : 0) + q, u: b ? b.u : u, t: Date.now(), st: 'on' });
+    // bublina ostane rovnako veľká ako pred ťuknutím (šírka sa zamkne, počet je odznak na ikone)
+    const w = b ? b.w : el && el.parentElement ? parseFloat(getComputedStyle(el.parentElement).width) || null : null;
+    put(c.k, { n: (b ? b.n : 0) + q, u: b ? b.u : u, t: Date.now(), st: 'on', w });
     arm(c.k);
     if (txt) setTxt('');
     onAdded && onAdded();
-  };
-  const less = (c) => {
-    const b = bRef.current[c.k]; if (!b || b.st !== 'on') return;
-    const it = itemOf(c);
-    if (it) { const u = unitOf(it); if (it.q <= minQty(u)) act('removeItem', list.id, it.id); else act('setQty', list.id, it.id, bump(it.q, u, -1)); }
-    if (b.n <= 1) { clearTimeout(bTm.current[c.k]); put(c.k, null); return; }
-    put(c.k, { ...b, n: b.n - 1, t: Date.now() }); arm(c.k);
   };
   const submit = (e) => {
     e && e.preventDefault();
@@ -192,14 +187,15 @@ function Composer({ list, onAdded, focus0 }) {
           const b = bursts[c.k]; const on = b && b.st === 'on'; const it = itemOf(c);
           const q0 = c.q0 && !b ? c.q0 : null;
           const e = c.pid && estimate({ pid: c.pid, q: q0 ? q0.q : 1, u: q0 ? q0.u : 'ks' }, S, list.store);
-          const sub = b ? ['pridané · ' + fmtQty(b.n, b.u)] : c.typed ? [q0 && fmtQty(q0.q, q0.u), 'pridať ako píšeš'] : [c.typo && 'preklep?', it && 'v zozname', q0 && (it ? '+' : '') + fmtQty(q0.q, q0.u), e ? '~' + eur(e.v) : 'bez ceny'];
+          const sub = b ? ['pridané'] : c.typed ? [q0 && fmtQty(q0.q, q0.u), 'pridať ako píšeš'] : [c.typo && 'preklep?', it && 'v zozname', q0 && (it ? '+' : '') + fmtQty(q0.q, q0.u), e ? '~' + eur(e.v) : 'bez ceny'];
           return (
-            <span key={c.k} className={'bb' + (on ? ' act' : '') + (b && !on ? ' ok ' + b.st : '') + (c.typed ? ' typed' : '') + (c.typo ? ' typo' : '')}>
-              {on && <button type="button" className="bb-min" onPointerDown={keep} onMouseDown={keep} onClick={() => less(c)} aria-label={'Uber: ' + (c.pid ? pname(c.pid) : c.n)}><I n="minus" w="bold" /></button>}
-              <button type="button" className="bb-m" onPointerDown={keep} onMouseDown={keep} onClick={() => tap(c)} aria-label={(c.pid ? pname(c.pid) : c.n) + ' – ťukaním pridáš kusy'}>
-                {c.pid ? <E k={PRODUCTS[c.pid].e} s={30} key={b ? 'e' + b.t : 'e'} /> : <span className="bb-pl"><I n="plus" w="bold" /></span>}
+            <span key={c.k} className={'bb' + (on ? ' act' : '') + (b && !on ? ' ok ' + b.st : '') + (c.typed ? ' typed' : '') + (c.typo ? ' typo' : '')} style={b && b.w ? { width: b.w } : null}>
+              <button type="button" className="bb-m" onPointerDown={keep} onMouseDown={keep} onClick={(ev) => tap(c, ev.currentTarget)} aria-label={(c.pid ? pname(c.pid) : c.n) + ' – ťukaním pridáš kusy'}>
+                <span className="bb-ic">
+                  {c.pid ? <E k={PRODUCTS[c.pid].e} s={30} key={b ? 'e' + b.t : 'e'} /> : <span className="bb-pl"><I n="plus" w="bold" /></span>}
+                  {b && <span className="bb-n" key={on ? 'n' + b.n : 'ok'}>{on ? (b.u === 'ks' ? b.n : fmtQty(b.n, b.u)) : <I n="check" w="bold" />}</span>}
+                </span>
                 <span className="bb-t"><b>{c.pid ? pname(c.pid) + (c.typo ? '?' : '') : '„' + c.n + '“'}</b><small>{sub.filter(Boolean).join(' · ')}</small></span>
-                {b && <span className="bb-n" key={on ? 'n' + b.n : 'ok'}>{on ? (b.u === 'ks' ? b.n : fmtQty(b.n, b.u)) : <I n="check" w="bold" />}</span>}
               </button>
               {on && <i className="bb-bar" key={'b' + b.t} aria-hidden="true" />}
             </span>

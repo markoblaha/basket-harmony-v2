@@ -1,5 +1,23 @@
 # Priebeh auditu a checkpoint
 
+## Checkpoint – 2. 12. 2026, neskoré popoludnie (schválené návrhy v testovacej appke)
+
+Rozhodnutie majiteľa: „Vykonaj všetky opravy okrem čísla 3 – nadpisy nebudeme riešiť.“
+- **V testovacej appke** (`design/v2-mobile-redesign`): `d3b42e9` UI-018/UX-007/UX-006, `762840f` UX-008, `568138c` UX-012,
+  `5957945` UI-028, `3ba09ea` UI-026 → Verified. **UI-021** späť na Confirmed – veľké nadpisy zamietnuté (náhľad vrátený
+  `3b682cc`), zostáva etapa 3 (hlavičky Párovania a Hľadania, jednotné „Späť“).
+- Overené na nasadenej adrese: nahlad.cjs 14/14 kontrol schválených návrhov, témy (Jantár/Smaragd/Indigo tmavá, Grafit svetlá),
+  preklikanie 10 × 36 obrazoviek 0, audit-ui 11 × 36 obrazoviek 0 (aj axe; jednorazová 404 pri 360 px sa nezopakovala),
+  panely svetlé/tmavé 0, nákup 10/10, pridávanie 14/14.
+- Pozor: paralelná relácia v ten istý deň upravila bubliny „Často kupuješ“ (`0f54b1d`, `5d58b75`, `39da19f`) aj test
+  `testy/pridavanie.cjs` – starý test proti novej appke hlási „bublina neukazuje 3“, nová verzia prejde. Náhľadová vetva
+  je s testovacou zlúčená.
+
+### Ďalší konkrétny krok
+1. Rozhodnutie k FUNCTIONAL-004 a k času receptu slovami.
+2. Etapa 3: jeden panel + zameranie VoiceOver (A11Y-007), jednotné hlavičky detailov (UI-021).
+3. Overiť na skutočnom iPhone (Safari: písmo, sklo hlášky, plynulosť konca nákupu).
+
 ## Checkpoint – 2. 12. 2026, popoludní (etapa 1 a náhľad návrhov)
 
 Pokyn majiteľa: „sprav to profesionálne a všetko skontroluj“ – zvolený postup: neviditeľné opravy rovno do testovacej appky,

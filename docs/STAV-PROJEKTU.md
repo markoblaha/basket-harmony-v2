@@ -2,6 +2,17 @@
 
 Aktualizované 2. 12. 2026 (audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Bubliny „Často kupuješ“ sa po ťuknutí nezväčšia (2. 12. 2026, pokyn majiteľa, testovacia):** bublina si pri prvom
+ťuknutí zamkne šírku (`Composer` v `features/lists/ListParts.tsx`, `Burst.w`), počet kusov je odznak v rohu ikony (`.bb-ic .bb-n`),
+namiesto ceny „pridané“ (pri cudzom nákupe „poprosené“), pásik 1,5 s beží vnútri bubliny, potom ✓ a na jej miesto príde ďalšia
+najčastejšie kupovaná vec (susedné bubliny sa nepohnú). **Mínus v bubline je preč** – on ju rozširoval a pri druhom ťuknutí na
+ikonu ju pod prstom nahradil (ťuk = −1); uberá sa v zozname (ťuk na množstvo, potiahnutie doľava). Keď sa častá vec zo zoznamu zmaže (omylom ťuknutá bublina), vráti sa do
+radu „Často kupuješ“ **na koniec** (pokyn majiteľa: nezavadzia novým veciam) – platí pre ten zoznam, kým je appka spustená
+(`demotedByList` v pamäti), nový zoznam začína pôvodným poradím; počas ťukania sa doplní až po dobehnutí pásika; test krok 13. Okraj ťuknutej bubliny
+v 5 témach znovu viditeľný (palettes.css ho prepisovalo). Rovnako upravený prototyp (`prototyp/src/lists.jsx`, `public/prototyp`
+pregenerovaný – nesie aj staršie zmeny CSS z polish.css). Overené: `testy/pridavanie.cjs` 13/13 (šírka 116 → 116 px, sused
+o 0 px), snímky Oceán tmavá a Jantár svetlá, preklikanie zoznamu 10 vzhľadov 0 nálezov. **Neoverené na skutočnom iPhone.**
+
 **Audit dizajnu frontendu (2. 12. 2026):** `docs/product-audit/UI_UX_AUDIT.md` – appka je pekná, rozloženie bez chýb,
 ale na „veľké štúdio“ chýba jeden dizajnový systém (hlášky v starom štýle, 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon,
 žiadne kostry pri načítaní, panely bez presunu zamerania pre VoiceOver). Postup v 5 etapách, stav v kap. 4 „Stav realizácie“.
@@ -18,7 +29,8 @@ Porovnanie Pred/Po so snímkami: https://claude.ai/artifact/Fe6xP4xwwH7cY4rtW8kh
   `isMissing()` (30 dní), odznak len 7 dní, sivý text v Histórii (`762840f`), koniec nákupu ~1,5 s (`568138c`), písmo
   varenia 26/500/1,32 (`5957945`), kostry pri načítaní – komponent `Skeleton` v `components/ui.tsx`, štýly `.bh-skel`
   v `mockup/adapt.css` (`3ba09ea`). **Veľké nadpisy hlavných záložiek (UI-021) majiteľ zamietol** – v náhľadovej vetve
-  vrátené (`3b682cc`). Vetva `claude/quirky-ride-fzrike` má teraz rovnaký kód ako testovacia.
+  vrátené (`3b682cc`). Vetva `claude/quirky-ride-fzrike` je zlúčená s testovacou. Overené na testovacej adrese:
+  všetky kontroly návrhov, preklikanie 10 vzhľadov, audit 11 veľkostí aj axe, panely, nákup, pridávanie – 0 nálezov.
 
 **Treba vybaviť a fotenie bločku nanovo (1. 12. 2026 večer, zatiaľ len testovacia – do `main` čaká na pokyn majiteľa):**
 (1) Domov: karta „Treba vybaviť“ je jedno tlačidlo (žiadne vnorené) → panel `MissingSheet` (`features/lists/missing.tsx`)
@@ -149,7 +161,8 @@ v telefónovej veľkosti v 10 vzhľadoch (5 tém, svetlý aj tmavý) a hľadá c
 servera, chybové hlásenia, pretekanie, text mimo obrazovky a prekrytia. Fotky + `report.json` do `testy/vysledky/` (mimo gitu).
 `E2E_EMAIL=… E2E_PASSWORD=… node testy/preklikanie.cjs [adresa]` – bez adresy ide na nasadenú testovaciu appku; `ONLY=nakupy,parovanie` preklikne len vybrané obrazovky.
 **Test pridávania:** `testy/pridavanie.cjs` (rovnaké premenné) – nový zoznam → okno pridávania → 3 rýchle ťuky na bublinu
-= 1 riadok s 3 ks (kontrola aj v DB), pole prázdne → mínus → po dokončení časté veci → ťuk na častú vec ju nahradí ďalšou →
+= 1 riadok s 3 ks (kontrola aj v DB), pole prázdne, bublina rovnako široká → po dokončení časté veci → ťuk na častú vec
+(rovnako veľká, sused sa nepohne) ju nahradí ďalšou → (koniec) zmazanie ťuknutej častej veci ju vráti do bublín →
 „rozky 2“ + Enter → posúvanie nechá klávesnicu → ťuk do zoznamu okno zavrie; testovací zoznam na konci archivuje.
 **Test toku nákupu:** `testy/nakup.cjs` (rovnaké premenné) – nový zoznam → 3 položky písaním → Nakupovať → všetko do košíka →
 Dokončiť nákup → Teraz nie → zoznam je v Histórii. Zapisuje do testovacej DB (zoznam „Tok nákupu …“); rozbehnutý nákup
