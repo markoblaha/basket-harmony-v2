@@ -1,6 +1,11 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 1. 12. 2026 (nasadenie do ostrej verzie). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 2. 12. 2026 (audit dizajnu; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Audit dizajnu frontendu (2. 12. 2026, len dokument – v appke sa nič nemenilo):** `docs/product-audit/UI_UX_AUDIT.md` –
+appka je pekná, rozloženie bez chýb, ale na „veľké štúdio“ chýba jeden dizajnový systém: hlášky v starom štýle (vyzerajú ako
+tlačidlo), 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon, žiadne kostry pri načítaní, panely bez presunu zamerania pre
+VoiceOver, 3 rôzne počty chýbajúcich bločkov. Postup v 5 etapách a 5 otázok pre majiteľa (kap. 4); čaká na jeho odpoveď.
 
 **Treba vybaviť a fotenie bločku nanovo (1. 12. 2026 večer, zatiaľ len testovacia – do `main` čaká na pokyn majiteľa):**
 (1) Domov: karta „Treba vybaviť“ je jedno tlačidlo (žiadne vnorené) → panel `MissingSheet` (`features/lists/missing.tsx`)

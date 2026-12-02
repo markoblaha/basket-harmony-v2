@@ -1,5 +1,19 @@
 # Priebeh auditu a checkpoint
 
+## Checkpoint – 2. 12. 2026 (audit dizajnu celého frontendu)
+
+Podnet majiteľa: skontrolovať dizajn všetkých kariet, notifikácie, animácie a celkový vzhľad – či je na úrovni veľkého štúdia
+– a spísať, čo vylepšiť. Výsledok: **`UI_UX_AUDIT.md`** (verdikt, silné stránky, 23 zistení v 8 oblastiach, postup v 5 etapách,
+5 rozhodnutí pre majiteľa). V registri UI-018–UI-028, UX-006–UX-013, A11Y-007–A11Y-009, FRONTEND-003 – nič zatiaľ neopravené.
+- Overené na testovacej appke: `audit-ui.cjs` 36 obrazoviek × 320/390/1440 px (0 nálezov rozloženia, axe len
+  label-content-name-mismatch 37×), `panely.cjs` svetlé aj tmavé 0 nálezov, `nakup.cjs` 10/10, `pridavanie.cjs` 13/13,
+  vlastný skript stavov a prechodov (snímky po 60–150 ms), Smaragd tmavá / Grafit svetlá / Indigo tmavá bez nálezov.
+- Neoverené: Safari na iPhone, VoiceOver naživo, plynulosť na telefóne.
+
+### Ďalší konkrétny krok
+1. Odpovede majiteľa na 5 rozhodnutí v `UI_UX_AUDIT.md` (kap. 4).
+2. Etapa 1 (rýchle opravy bez zmeny vzhľadu) – dá sa začať hneď po súhlase.
+
 ## Checkpoint – 1. 12. 2026 (kontrola backendu pred zlúčením do `main`)
 
 Podnet majiteľa: skontrolovať celý backend testovacej appky, napojenie na frontend, AI, nahrávanie bločkov – podklad
