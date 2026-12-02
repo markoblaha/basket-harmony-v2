@@ -17,6 +17,7 @@ import { primeAudio } from "@/features/voice/useRecorder";
 import { VOICE_EVENT } from "@/features/voice/open";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Coach } from "@/features/help/Coach";
+import { MISSING_NEW_MS, isMissing } from "@/features/lists/missing";
 import { Demo, HelpMenu, Welcome } from "@/features/help/Help";
 import { useHelp, useHelpUi } from "@/features/help/state";
 
@@ -41,11 +42,9 @@ const ROOTS = ["/", "/lists", "/recipes", "/analytics", "/analytics/categories",
  */
 const NO_TABBAR = [/^\/recipes\/check\/?$/, /^\/recipes\/cart\/?$/, /^\/recipes\/r\/[^/]+\/cook\/?$/, /^\/lists\/[^/]+\/?$/, /^\/scan\/?$/, /^\/recipes\/r\/[^/]+\/?$/, /^\/recipes\/taste\/?$/];
 
-const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
-
 /**
  * Počet vecí, ktoré čakajú na používateľa – číslo na ikone lišty.
- * Analytika: nákupy bez dokladu za posledných 30 dní + bločky na kontrolu.
+ * Analytika: nové nákupy bez dokladu (7 dní, UX-008) + bločky na kontrolu.
  * Recepty číslo nemajú (ako v mockupe) – naplánované recepty sú v Pláne týždňa a na Domove.
  */
 function useBadges(householdId: string): Record<Badge, number> {
@@ -57,9 +56,8 @@ function useBadges(householdId: string): Record<Badge, number> {
   const lists = useLists(householdId);
   const receipts = useReceipts(householdId);
   const now = Date.now();
-  const missing = (lists.data ?? []).filter(
-    (l) => l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= MONTH_MS,
-  ).length;
+  // Len nové chýbajúce bločky (7 dní); celý zoznam za 30 dní je na Domove a vo Výdavkoch.
+  const missing = (lists.data ?? []).filter((l) => isMissing(l, now, MISSING_NEW_MS)).length;
   const review = (receipts.data ?? []).filter(needsAttention).length;
   return { analytics: missing + review, lists: pendingReq };
 }

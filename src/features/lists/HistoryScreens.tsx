@@ -17,7 +17,7 @@ import { Btn, StoreTile, emojiFor, eur, relDay, storeKeyOf } from "@/mockup/kit"
 import { useAddItem, useCreateList, useListStats, useLists, useTripItems, type ShoppingList } from "./api";
 import { isoDay } from "./dates";
 import { qtyLabel } from "./qty";
-import { useDropReceipts } from "./missing";
+import { isMissing, useDropReceipts } from "./missing";
 import { listTotals, useEstimator } from "./estimate";
 import { shortDish } from "@/lib/dishName";
 
@@ -35,7 +35,9 @@ export function HistoryPage() {
     () => (lists.data ?? []).filter((l) => l.completed_at).sort((a, b) => (b.completed_at ?? "").localeCompare(a.completed_at ?? "")),
     [lists.data],
   );
-  const missing = trips.filter((l) => l.receipt_state === "LATER");
+  // Rovnaké číslo ako na Domove a vo Výdavkoch (nákupy za 30 dní, pri ktorých sa čaká na bloček).
+  const now = Date.now();
+  const missing = trips.filter((l) => isMissing(l, now));
   const shown = filter === "missing" ? missing : trips;
 
   if (lists.isPending) return <Spinner />;
@@ -109,7 +111,8 @@ function RcptPill({ list, receipt }: { list: ShoppingList; receipt?: Receipt }) 
         {t("hist.receipt")}
       </span>
     );
-  if (list.receipt_state === "LATER") return <span className="stat warnp">{t("hist.missing")}</span>;
+  // Tichý sivý text, nie červený štítok pri každom riadku – filter „Bez bločku“ ich aj tak zoskupí (UX-008).
+  if (isMissing(list, Date.now())) return <span className="stat">{t("hist.missing")}</span>;
   return <span className="stat">{t("hist.noReceipt")}</span>;
 }
 
