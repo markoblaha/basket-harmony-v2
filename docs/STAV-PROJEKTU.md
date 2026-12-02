@@ -27,8 +27,9 @@ a zelenina) a ikona jahody. Overené: unit testy (jahody, mlieko, smotana), v ap
 15/15, hlas 13/13. Ceny sa naďalej berú z najčastejšie kupovaného výrobku daného druhu (nie priemer).
 
 **Detail receptu – fotka prechádza do nadpisu (2. 12. 2026, testovacia):** spodných 96 px fotky sa rozplynie do pozadia
-témy (maska s krivkou, `src/mockup/adapt.css` `.bhm-recipe .rhero2`), nadpis je o 30 px vyššie; zdroj fotky, počítadlo
-a bodky sú nad prechodom. Overené: snímky Oceán tmavá, Jantár svetlá, Smaragd tmavá; preklikanie receptu 10 vzhľadov 0 nálezov.
+témy (maska s krivkou, `src/mockup/adapt.css` `.bhm-recipe .rhero2`), nadpis je o 30 px vyššie. Pri recepte z knihy sa maskuje len pás fotiek (`.phs-s`), takže zdroj fotky
+a počítadlo sú nízko (44 px od spodku, tesne nad nadpisom) a plne čitateľné, bodky nad nimi; pri vlastnom recepte
+ostáva maska na celej hlavičke a počítadlo nad prechodom. Overené: snímky Oceán tmavá, Jantár svetlá, Smaragd tmavá; preklikanie receptu 10 vzhľadov 0 nálezov.
 
 **Audit dizajnu frontendu (2. 12. 2026):** `docs/product-audit/UI_UX_AUDIT.md` – appka je pekná, rozloženie bez chýb,
 ale na „veľké štúdio“ chýba jeden dizajnový systém (hlášky v starom štýle, 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon,
