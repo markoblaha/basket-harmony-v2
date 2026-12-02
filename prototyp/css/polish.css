@@ -1186,3 +1186,6 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
   /* Prepínač s tromi časťami („Kniha receptov · Moje · Plán týždňa“): o 6 px užší text, aby sa nezrezal. */
   .seg > button { padding-left: 2px; padding-right: 2px; font-size: 12.5px; letter-spacing: -.3px; }
 }
+
+/* Náhľad UI-021: veľký nadpis hlavnej záložky (Domov, Nákupy, Recepty, Výdavky) – o niečo bližšie k hlavičke ako na detaile. */
+.lt.lt-tab { margin: -4px 0 -2px; }

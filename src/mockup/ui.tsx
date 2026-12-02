@@ -141,21 +141,23 @@ export function MkHeader({ title, back, right, children, style, bodyClass = "" }
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
             </header>
           ) : (
-            // Hlavná záložka: vľavo nastavenia, vpravo akcie. Názov obrazovky je v spodnej lište – navrchu len pre čítačku.
+            // Hlavná záložka (Apple HIG): vľavo nastavenia, vpravo akcie, pod tým veľký nadpis; pri posúvaní malý nadpis v strede.
             <header className="nb nb-main">
               <div className="nbm">
                 <MeBtn from={title} />
-                <h1 className="sr-only">{title}</h1>
               </div>
+              <span className="nbt" aria-hidden="true">
+                {title}
+              </span>
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
             </header>
           )}
         </div>
       </div>
-      {(back || children) && (
+      {(back || children || title) && (
         <div className="bhm bhm-title" style={style}>
           <div className={`body ${bodyClass}`}>
-            {back && <DishTitle name={title} />}
+            {back ? <DishTitle name={title} /> : <h1 className="lt lt-tab">{title}</h1>}
             {children}
           </div>
         </div>

@@ -173,8 +173,9 @@ html.g[data-pal="grafit"] .bhm .sub .note { background: color-mix(in srgb, var(-
 
 /* ---------------------------------------------------------------- hlavička hlavných záložiek (30. 11.)
  * Vľavo nastavenia (ozubené koliesko, šikmo hore malý kruh s písmenom prihláseného), vpravo akcie (pomoc, fotoaparát…).
- * Názov obrazovky navrchu nie je – je v spodnej lište (pokyn majiteľa). */
-.bhm .nb.nb-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: calc(var(--sat) + 8px); padding-bottom: 10px; }
+ * Pokyn majiteľa 30. 11.: názov navrchu nie je (je v spodnej lište). NÁHĽAD UI-021 (vetva claude/quirky-ride-fzrike):
+ * veľký nadpis pod hlavičkou a malý v strede pri posúvaní – len na porovnanie, do testovacej appky až po schválení. */
+.bhm .nb.nb-main { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding-top: calc(var(--sat) + 8px); padding-bottom: 10px; }
 .bhm .nbm { display: flex; align-items: center; min-width: 0; }
 .bhm .nb.nb-main .nbr { flex: none; }
 html.g .bhm .mebtn { position: relative; flex: none; width: 46px; height: 46px; border-radius: 99px; display: grid; place-items: center; padding: 0;
