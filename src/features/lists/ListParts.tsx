@@ -402,6 +402,9 @@ export function Composer({
       push(typed);
       push(prod(head));
     }
+    // celé slovo, ktoré je len časťou dlhších názvov („jahody“ → Jahody sušené mrazom): najprv tak, ako je napísané –
+    // dlhší názov je iný výrobok a ponúkne sa až za ním
+    if (!head && cat && normalizeName(fix).length >= 3 && searchNames(cat, one.name, 6).some((f) => normalizeName(f.label).split(" ").includes(normalizeName(fix)))) push(typed);
     if (cat) {
       refinements(cat, head, 6).forEach((r) => push(prod(r)));
       const found = searchNames(cat, one.name, 6).sort((a, b) => Number(inList(a.label)) - Number(inList(b.label)));
@@ -1040,7 +1043,7 @@ export function ItemSheet({
         <div className="grow">
           <h2>{label}</h2>
           <div className="meta">
-            {r ? category(r.category).name : t("li.custom")}
+            {r ? category(r.category).name : it.category_id && it.category_id !== "other" ? category(it.category_id).name : t("li.custom")}
             {addedBy ? ` · ${t("li.addedBy", { name: addedBy })}` : ""}
           </div>
         </div>

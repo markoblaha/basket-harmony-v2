@@ -18,6 +18,14 @@ v 5 témach znovu viditeľný (palettes.css ho prepisovalo). Rovnako upravený p
 pregenerovaný – nesie aj staršie zmeny CSS z polish.css). Overené: `testy/pridavanie.cjs` 13/13 (šírka 116 → 116 px, sused
 o 0 px), snímky Oceán tmavá a Jantár svetlá, preklikanie zoznamu 10 vzhľadov 0 nálezov. **Neoverené na skutočnom iPhone.**
 
+**Zámeny pri písaní položky – jahody ≠ jahody sušené mrazom (2. 12. 2026, testovacia):** všeobecné slovo sa spojí len
+s druhom (`products.kind`), ktorý sa presne tak volá („mlieko“ = druh Mlieko, nie Kokosové/Sójové/Dojčenské mlieko).
+Druh s ďalšími slovami je iný výrobok – appka ho sama nepriradí ani nepoužije jeho cenu, len ho ponúkne ako bublinu
+za napísaným slovom (`resolveName` v `itemCatalog.ts`, `computeChips`). Dôsledok: „smotana“ už nespája kyslú smotanu
+so smotanou na šľahanie (bez ceny, obe na výber). Bez druhu sa v detaile ukáže kategória zo slovníka (Jahody → Ovocie
+a zelenina) a ikona jahody. Overené: unit testy (jahody, mlieko, smotana), v appke jahody/mlieko/smotana, pridávanie
+15/15, hlas 13/13. Ceny sa naďalej berú z najčastejšie kupovaného výrobku daného druhu (nie priemer).
+
 **Detail receptu – fotka prechádza do nadpisu (2. 12. 2026, testovacia):** spodných 96 px fotky sa rozplynie do pozadia
 témy (maska s krivkou, `src/mockup/adapt.css` `.bhm-recipe .rhero2`), nadpis je o 30 px vyššie; zdroj fotky, počítadlo
 a bodky sú nad prechodom. Overené: snímky Oceán tmavá, Jantár svetlá, Smaragd tmavá; preklikanie receptu 10 vzhľadov 0 nálezov.

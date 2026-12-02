@@ -36,6 +36,7 @@ const EXTRA: Entry[] = [
   { words: ["ceresne", "ceresna", "visne", "visna"], e: "cherries" },
   { words: ["mandarinky", "mandarinka", "pomarance", "pomaranc", "klementinky"], e: "tangerine" },
   { words: ["cucoriedky", "cucoriedka", "brusnice"], e: "blueberries" },
+  { words: ["jahody", "jahoda", "jahod", "jahodove"], e: "strawberry" },
 ];
 const INDEX: Entry[] = [
   ...PRODUCTS.map((p) => ({ words: [...new Set(norm(`${p.n} ${p.syn}`).split(" ").filter((w) => w.length >= 3))], e: p.e })),
