@@ -178,6 +178,16 @@ export function ListView({
   }
 
   const tot = listTotals(open, estimator.est, storeKey);
+  const cartTot = showEstimate && !open.length && done.length ? listTotals(done, estimator.est, storeKey) : null;
+  const estMain: { text: string; zero?: boolean } | null =
+    showEstimate && tot.priced
+      ? { text: `~${eur0(tot.v)}` }
+      : cartTot?.priced
+        ? { text: `~${eur0(cartTot.v)}` }
+        : !open.length && !done.length
+          ? { text: eur0(0), zero: true }
+          : null;
+  const estWord = !open.length ? t("li.allInCartT") : showEstimate ? t("li.noPriceYet") : tn("li.items", open.length);
   const labelOf = (it: Item) => it.name;
   const byOf = (it: Item) => (it.added_by && it.added_by !== me ? { id: it.added_by, name: names?.get(it.added_by) ?? "?" } : undefined);
   const kindsOf = (it: Item) => estimator.resolve(it.name)?.kinds ?? 1;
@@ -327,12 +337,13 @@ export function ListView({
           <div className={`card est${gl}`}>
             <div className="grow estc">
               <div className="k">{t("li.estimate")}</div>
-              <div className="price nw">{showEstimate && tot.priced ? `~${eur0(tot.v)}` : "–"}</div>
+              {/* Nikdy samotná pomlčka (pôsobí ako chyba): odhad, pri všetkom v košíku odhad celého nákupu, pri
+                  prázdnom zozname 0 €, inak slovami, prečo číslo chýba. */}
+              {estMain ? <div className={`price nw${estMain.zero ? " zero" : ""}`}>{estMain.text}</div> : <div className="estnone">{estWord}</div>}
               <div className="estm">
-                {/* Nič na nákup: namiesto samotnej pomlčky povedať prečo (všetko v košíku / prázdny zoznam). */}
-                {!open.length && <span className="nw sm">{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
+                {!open.length && estMain && <span className="nw sm">{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
                 {showEstimate && tot.priced ? <span className="nw">{t("li.range", { range: Math.floor(tot.lo) === Math.ceil(tot.hi) ? eur0(tot.v) : `${Math.floor(tot.lo)} – ${Math.ceil(tot.hi)} €` })}</span> : null}
-                {showEstimate && tot.n > 0 && <span className="nw sm">{tot.priced === tot.n ? t("li.allPriced") : t("li.priced", { priced: tot.priced, n: tot.n })}</span>}
+                {showEstimate && tot.priced > 0 && <span className="nw sm">{tot.priced === tot.n ? t("li.allPriced") : t("li.priced", { priced: tot.priced, n: tot.n })}</span>}
               </div>
             </div>
             {shopBtn}

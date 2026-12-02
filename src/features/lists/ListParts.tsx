@@ -3,7 +3,7 @@
  * s potiahnutím, pridávanie (rad bublín a pole, pri písaní okno so zoznamom nad klávesnicou), detail položky.
  * Rozpoznanie položky a ceny sú v itemCatalog.ts (pravidlo: appka nič nedomýšľa).
  */
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useToast } from "@/components/toast";
 import { category, normalizeName } from "@/lib/categories";
 import { errorMessage } from "@/lib/errors";
@@ -266,6 +266,8 @@ export function Composer({
   list: ReactNode;
 }) {
   const [txt, setTxt] = useState("");
+  // Nápoveda k bublinám pre VoiceOver: názov bubliny = viditeľný text („Chlieb ~1,09 €“), nápoveda zvlášť (WCAG 2.5.3).
+  const pickHint = useId();
   const txtRef = useRef(txt);
   txtRef.current = txt;
   const inp = useRef<HTMLInputElement>(null);
@@ -785,7 +787,7 @@ export function Composer({
           onPointerDown={keep}
           onMouseDown={keep}
           onClick={(ev) => tap(c, ev.currentTarget)}
-          aria-label={t("li.pickAria", { name: c.name })}
+          aria-describedby={pickHint}
         >
           {showIcon ? (
             <E k={estimator.emoji(c.name, c.cat)} s={30} key={b ? `e${b.t}` : "e"} />
@@ -814,6 +816,9 @@ export function Composer({
     chips.length > 0 ? (
       <div className="bb-row" ref={stripRef} aria-label={mode === "type" ? t("li.suggestions") : t("li.staples")}>
         {mode === "freq" && <span className="bb-lab">{t("li.staples")}</span>}
+        <span id={pickHint} className="sr-only">
+          {t("li.pickHint")}
+        </span>
         {chips.map(chipEl)}
       </div>
     ) : typing ? (

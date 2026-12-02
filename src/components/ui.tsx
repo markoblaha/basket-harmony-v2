@@ -198,25 +198,21 @@ export function EmptyState({ icon, title, children }: { icon: ReactNode; title: 
 
 /** Chyba načítania. Pri chybe prihlásenia (onSignIn) je hlavná akcia „Prihlásiť sa“ – opakovanie by nepomohlo. */
 export function ErrorState({ error, onRetry, onSignIn }: { error: string; onRetry?: () => void; onSignIn?: () => void }) {
+  // Vzhľad prázdnych a „nenájdených“ obrazoviek mockupu (ikona, nadpis, veta, jedna akcia) – nie červený banner.
+  // Obal .bhm-state platí aj mimo obrazoviek mockupu (prihlásenie domácnosti); triedy em/btn sú z mockup.css.
+  const action = onSignIn ? { label: t("auth.signIn"), cls: "pri", run: onSignIn } : onRetry ? { label: t("common.retry"), cls: "soft", run: onRetry } : null;
   return (
-    <div className="p-4">
-      <Banner
-        tone="danger"
-        title={t("common.loadFailed")}
-        action={
-          onSignIn ? (
-            <Button onClick={onSignIn}>{t("auth.signIn")}</Button>
-          ) : (
-            onRetry && (
-              <Button variant="secondary" onClick={onRetry}>
-                {t("common.retry")}
-              </Button>
-            )
-          )
-        }
-      >
-        {error}
-      </Banner>
+    <div className="bhm bhm-state" role="alert">
+      <div className="empty">
+        <span className="em em-plug" style={{ width: 56, height: 56 }} aria-hidden="true" />
+        <b>{t("common.loadFailed")}</b>
+        <p>{error}</p>
+        {action && (
+          <button type="button" className={`btn ${action.cls}`} onClick={action.run}>
+            {action.label}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

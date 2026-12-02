@@ -8,7 +8,7 @@ import { errorMessage } from "@/lib/errors";
 import { t } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useStatusBarPhoto } from "@/theme/statusBar";
-import { Back, E, I, IB } from "@/mockup/ui";
+import { E, I, IB } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
@@ -19,7 +19,7 @@ import { formatAmount, ingName, metric, renderStep, scaleIngredients, stepIngred
 import { bookAmount, duration } from "./book";
 import { stepFoods } from "./kniha";
 import { FOODS } from "./foods";
-import { art } from "./mk";
+import { RecipeNotFound, art } from "./mk";
 
 const COOK_HINT = "bh.cookHint";
 const reduced = () => {
@@ -149,19 +149,7 @@ export function CookPage() {
   if (!r) {
     if (recipes.isPending) return <Spinner />;
     // Neznámy recept (starý odkaz, zmazaný recept): rovnaká obrazovka ako na detaile receptu, nie prázdna stránka bez cesty späť.
-    return (
-      <div className="bhm bhm-list">
-        <div className="sc">
-          <header className="nb">
-            <Back label={t("recipes.title")} onClick={() => navigate("/recipes")} />
-          </header>
-        </div>
-        <div className="empty">
-          <E k="cooking" s={64} />
-          <b>{t("rc.notFoundOne")}</b>
-        </div>
-      </div>
-    );
+    return <RecipeNotFound />;
   }
   const a = art(r);
   const steps = r.steps.length ? r.steps : [{ text: t("ck.noSteps") }];

@@ -18,6 +18,7 @@ import { useAddItem, useCreateList, useListStats, useLists, useTripItems, type S
 import { isoDay } from "./dates";
 import { qtyLabel } from "./qty";
 import { useDropReceipts } from "./missing";
+import { listTotals, useEstimator } from "./estimate";
 import { shortDish } from "@/lib/dishName";
 
 export function HistoryPage() {
@@ -125,6 +126,7 @@ export function HistoryDetailPage() {
   const g = useTheme().style === "glass";
   const [busy, setBusy] = useState(false);
   const { drop, busy: busyDrop } = useDropReceipts(household.id);
+  const estimator = useEstimator(household.id);
   const list = (lists.data ?? []).find((l) => l.id === id);
   // Otvorené zo zoznamu chýbajúcich bločkov (Domov / Výdavky) → späť o krok, tam kde zoznam bol.
   const fromMissing = (useLocation().state as { back?: string } | null)?.back === "missing";
@@ -150,6 +152,9 @@ export function HistoryDetailPage() {
   const bought = (items.data ?? []).filter((i) => i.status === "PURCHASED");
   const receipt = list.receipt_id ? receipts.data?.find((r) => r.id === list.receipt_id) : undefined;
   const k = storeKeyOf(list.name);
+  // Bez sumy z bločku: odhad z cien kúpených položiek (ako na konci nákupu), inak veta – nikdy samotná pomlčka.
+  const total = receipt?.total != null ? Number(receipt.total) : null;
+  const est = total == null && estimator.catalog ? listTotals(bought, estimator.est, k) : null;
 
   async function again() {
     if (busy || !list) return;
@@ -176,8 +181,14 @@ export function HistoryDetailPage() {
           <div className="rowc">
             {k && <StoreTile k={k} s={44} />}
             <div className="grow">
-              <div className="k">{t("hist.total")}</div>
-              <div className="price nw">{receipt?.total != null ? eur(Number(receipt.total)) : "–"}</div>
+              <div className="k">{total == null && est?.priced ? t("hist.estimate") : t("hist.total")}</div>
+              {total != null ? (
+                <div className="price nw">{eur(total)}</div>
+              ) : est?.priced ? (
+                <div className="price nw">~{eur(est.v)}</div>
+              ) : (
+                <div className="hnone">{list.receipt_state === "NONE" ? t("hist.noTotal") : t("hist.totalLater")}</div>
+              )}
               <div className="meta sm">{tn("shop.itemCount", bought.length)}</div>
             </div>
             <RcptPill list={list} receipt={receipt} />

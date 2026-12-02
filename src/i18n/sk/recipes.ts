@@ -155,6 +155,8 @@ export const skRecipes = {
   // ---------------------------------------------------------------- detail (R4)
   "rc.recipe": "Recept",
   "rc.notFoundOne": "Recept sa nenašiel",
+  "rc.notFoundOneText": "Odkaz je zrejme starý alebo recept niekto z domácnosti zmazal.",
+  "rc.toRecipes": "Na recepty",
   "rc.source": "Zdroj: {source}",
   "rc.catalogSource": "katalóg Basket Harmony",
   "rc.mineSource": "vlastný recept",
@@ -512,7 +514,7 @@ export const skRecipes = {
   "rk.addIngAria": "Pridať suroviny",
   "rk.plannedNow": "Naplánované:",
   "rk.remove": "Odstrániť",
-  "rk.paAria": "Naplánovaný recept {name} – možnosti",
+  "rk.paAria": "{name} – naplánovaný recept, možnosti",
   "rk.paCook": "Variť",
   "rk.paOpen": "Otvoriť recept",
   "rk.paList": "Otvoriť nákup",

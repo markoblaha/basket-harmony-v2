@@ -158,6 +158,7 @@ export const enMore: Record<keyof typeof skMore, string> = {
   "push.off": "Turn off",
   "push.enabled": "Notifications are on.",
   "push.footer": "These choices apply to notifications in the app and on your phone. At night (22:00 – 7:00) only requests and replies during shopping arrive. The app never notifies you about your own actions.",
+  "push.footerAppOnly": "Until phone notifications are on, these choices apply to notifications in the open app. At night (22:00 – 7:00) only requests and replies during shopping arrive. The app never notifies you about your own actions.",
   "more.notif.inApp": "Notifications show while the app is open",
   "more.notif.inAppBody": "When something happens (someone starts shopping, sends a request…), a banner appears at the top. The app doesn't send lock-screen notifications yet.",
   "more.notif.start": "Shopping started",

@@ -324,6 +324,7 @@ export const enReceipts: Record<keyof typeof skReceipts, string> = {
   "rl.receipts.few": "{n} receipts",
   "rl.receipts.other": "{n} receipts",
   "rl.total": "total {sum}",
+  "rl.monthOf": "{month}:",
   "rl.attention": "To check",
   "rl.empty": "No receipts this month yet",
   "rl.manual2": "Expense without a receipt",

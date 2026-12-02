@@ -16,7 +16,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur } from "@/mockup/kit";
 import { useDeleteRecipe, useFavorites, useRecipes, useToggleFavorite } from "./api";
 import { NUTRIENTS, fmtNutrient, formatAmount, recipeNutrition, renderStep, riPct, scaleIngredients, stepTimers, type NutrientId } from "./logic";
-import { RCATS, art, fullCost, recipeRows, useHave } from "./mk";
+import { RCATS, RecipeNotFound, art, fullCost, recipeRows, useHave } from "./mk";
 import { recipeAllergens } from "./kniha";
 import { AddRecipeSheet, PlanSheet } from "./sheets";
 import { BookIngredients, BookInfo, BookSteps, bookStepSegs, duration, stepPlain } from "./book";
@@ -78,19 +78,7 @@ export function RecipePage() {
 
   if (!r && recipes.isPending) return <Spinner />;
   if (!r) {
-    return (
-      <div className="bhm bhm-list">
-        <div className="sc">
-          <header className="nb">
-            <Back label={t("recipes.title")} onClick={() => navigate("/recipes")} />
-          </header>
-        </div>
-        <div className="empty">
-          <E k="cooking" s={64} />
-          <b>{t("rc.notFoundOne")}</b>
-        </div>
-      </div>
-    );
+    return <RecipeNotFound />;
   }
   const go = (d: number) => {
     const n = ids[idx + d];

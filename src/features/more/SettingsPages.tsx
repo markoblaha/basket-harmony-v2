@@ -91,7 +91,8 @@ export function NotificationsPage() {
             </div>
           ))}
         </div>
-        <p className="hint">{t("push.footer")}</p>
+        {/* Voľby riadia aj banery v otvorenej appke – preto prepínače nestlmujeme, keď telefón upozornenia nepovolil; len povieme, na čo platia. */}
+        <p className="hint">{t(push === "on" ? "push.footer" : "push.footerAppOnly")}</p>
       </MkHeader>
       <div className="tab-space" />
     </div>
@@ -203,8 +204,9 @@ export function StoresPage() {
                   <b>{n}</b>
                   <span className="sub">{tn("more.stores.count", counts.get(normalizeName(n)) ?? 0)}</span>
                 </div>
-                <button type="button" className={`ib flat sm${on ? " faved" : ""}`} onClick={() => toggleFav(n)} aria-label={on ? t("more.stores.unfav") : t("more.stores.fav")} aria-pressed={on}>
-                  <I n="star" />
+                <button type="button" className={`ib flat sm stfav${on ? " on" : ""}`} onClick={() => toggleFav(n)} aria-label={on ? t("more.stores.unfav") : t("more.stores.fav")} aria-pressed={on}>
+                  {/* Obľúbený sa líši tvarom (plná hviezda vs. obrys), nie len farbou – WCAG 1.4.1. */}
+                  <I n="star" w={on ? "fill" : "bold"} />
                 </button>
                 <button
                   type="button"

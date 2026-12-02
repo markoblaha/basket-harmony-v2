@@ -1572,6 +1572,8 @@
 @media (max-width: 350px) {
 .bhm .estm .nw { white-space: normal; }
 }
+.bhm .est .estnone { font-size: 21px; font-weight: 750; line-height: 1.15; letter-spacing: -.3px; margin-top: 2px; text-wrap: balance; }
+.bhm .est .price.zero { color: var(--ter); }
 .bhm .lcard { cursor: pointer; }
 .bhm .lcard .rowc { align-items: center; }
 .bhm .lgo { width: 46px; height: 46px; border-radius: 99px; flex: none; display: grid; place-items: center; margin-left: 4px; color: var(--onpri, #fff); background: var(--pri); box-shadow: var(--prish); position: relative; transition: transform var(--dur-1); }
@@ -1792,6 +1794,7 @@
 .bhm .stat .ico { width: 12px; height: 12px; margin-right: 3px; vertical-align: -1px; }
 .bhm .stat.warnp { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
 .bhm .hsum .price { font-size: 28px; }
+.bhm .hsum .hnone { font-size: 19px; font-weight: 750; line-height: 1.2; letter-spacing: -.2px; margin: 2px 0 1px; }
 .bhm .chips.wrap.pantry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 2px 14px 16px; margin: 0; }
 .bhm .pantry .chip { width: 100%; min-width: 0; height: auto; min-height: 44px; padding: 6px 12px 6px 8px; justify-content: flex-start; font-size: 15px; white-space: normal; text-align: left; line-height: 1.2; }
 .bhm .pantry .chip .em { width: 26px; height: 26px; flex: none; }
@@ -2478,6 +2481,16 @@
 .bhm .lt.lt-s { font-size: 24px; letter-spacing: -0.4px; line-height: 1.15; }
 .bhm .lt .lt-side { display: block; margin-top: 8px; font-family: var(--font, inherit); font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -0.15px; color: var(--sec); font-variation-settings: normal; text-wrap: pretty; }
 .bhm .hrow .grow > b, .bhm .lcard .ttl > span, .bhm .mtrip-t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bhm.bhm-state { height: auto; overflow: visible; background: none; }
+.bhm .ib.stfav { color: var(--sec); }
+.bhm .ib.stfav.on { color: var(--acc); }
+@media (max-width: 340px) {
+.g .bhm .tabbar > button, .w .bhm .tabbar > button { font-size: 11.5px; letter-spacing: -.25px; }
+.bhm .tabbar > .tmic { width: 54px; }
+.bhm .dock .field input, .bhm .search input { text-overflow: ellipsis; }
+.bhm .dock .field input::placeholder, .bhm .search input::placeholder { font-size: 15px; letter-spacing: -.2px; }
+.bhm .seg > button { padding-left: 2px; padding-right: 2px; font-size: 12.5px; letter-spacing: -.3px; }
+}
 .w { --f-ink: 84 62 30;
   --sh: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .06), 0 1px 2px rgb(var(--f-ink) / .05), 0 6px 14px -8px rgb(var(--f-ink) / .12), 0 22px 40px -24px rgb(var(--f-ink) / .34);
   --sh-hi: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(var(--f-ink) / .07), 0 2px 4px rgb(var(--f-ink) / .06), 0 10px 22px -10px rgb(var(--f-ink) / .18), 0 30px 54px -28px rgb(var(--f-ink) / .4);

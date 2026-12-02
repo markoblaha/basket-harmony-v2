@@ -150,6 +150,8 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
 
   "rc.recipe": "Recipe",
   "rc.notFoundOne": "Recipe not found",
+  "rc.notFoundOneText": "The link is probably old, or someone in your household deleted the recipe.",
+  "rc.toRecipes": "Go to recipes",
   "rc.source": "Source: {source}",
   "rc.catalogSource": "Basket Harmony catalogue",
   "rc.mineSource": "own recipe",
@@ -502,7 +504,7 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "rk.addIngAria": "Add ingredients",
   "rk.plannedNow": "Planned:",
   "rk.remove": "Remove",
-  "rk.paAria": "Planned recipe {name} – options",
+  "rk.paAria": "{name} – planned recipe, options",
   "rk.paCook": "Cook",
   "rk.paOpen": "Open recipe",
   "rk.paList": "Open shopping list",

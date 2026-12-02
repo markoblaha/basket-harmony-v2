@@ -16,7 +16,8 @@ import { useUnread } from "@/features/more/notif";
 
 /** Ikona Phosphor. w = fill | bold | regular (ako v mockupe). */
 export function I({ n, w = "fill", s, cls = "" }: { n: string; w?: "fill" | "bold" | "regular"; s?: number; cls?: string }) {
-  const svg = ICONS[w === "fill" ? n : `${n}:${w}`] ?? ICONS[n] ?? EXTRA_ICONS[n] ?? "";
+  const key = w === "fill" ? n : `${n}:${w}`;
+  const svg = ICONS[key] ?? EXTRA_ICONS[key] ?? ICONS[n] ?? EXTRA_ICONS[n] ?? "";
   return (
     <span className={`ico ${cls}`} style={s ? { width: s, height: s } : undefined} aria-hidden="true">
       <svg viewBox="0 0 256 256" dangerouslySetInnerHTML={{ __html: svg }} />
@@ -56,7 +57,8 @@ export function Seg<V extends string>({ items, value, onChange }: { items: [V, s
  * že tu sú nastavenia) a šikmo hore malý kruh so začiatočným písmenom (vidno, kto je prihlásený). Nové upozornenia
  * = červená bodka na písmene.
  */
-export function MeBtn() {
+/** Vstup do Viac z hlavnej záložky; meno záložky ide ďalej, aby Späť vo Viac ukázalo, kam vedie („‹ Nákupy“). */
+export function MeBtn({ from }: { from?: string }) {
   const navigate = useNavigate();
   const me = useUserId();
   const { user } = useAuth();
@@ -64,7 +66,7 @@ export function MeBtn() {
   const name = profiles.data?.get(me) || user?.email?.split("@")[0] || "?";
   const unread = useUnread();
   return (
-    <button type="button" className="mebtn" onClick={() => navigate("/more")} aria-label={unread ? t("nt.meUnread") : t("nav.me")}>
+    <button type="button" className="mebtn" onClick={() => navigate("/more", { state: from ? { backLabel: from } : undefined })} aria-label={unread ? t("nt.meUnread") : t("nav.me")}>
       <I n="gear-six" />
       <span className="me-av" style={me ? { background: memberColor(me) } : undefined} aria-hidden="true">
         {name.trim().charAt(0).toUpperCase()}
@@ -142,7 +144,7 @@ export function MkHeader({ title, back, right, children, style, bodyClass = "" }
             // Hlavná záložka: vľavo nastavenia, vpravo akcie. Názov obrazovky je v spodnej lište – navrchu len pre čítačku.
             <header className="nb nb-main">
               <div className="nbm">
-                <MeBtn />
+                <MeBtn from={title} />
                 <h1 className="sr-only">{title}</h1>
               </div>
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}

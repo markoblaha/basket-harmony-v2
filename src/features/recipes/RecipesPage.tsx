@@ -541,7 +541,7 @@ export function RecipesPage() {
                           .join(" · ");
                         return (
                           <div key={p.id} className="row">
-                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-label={t("rk.paAria", { name: p.recipe_name })}>
+                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-haspopup="dialog">
                               <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
                               <div className="tx">
                                 <b>{p.recipe_name}</b>
