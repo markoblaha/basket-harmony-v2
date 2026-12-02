@@ -20,12 +20,13 @@ import { RecipeMark, recipesOfNote, type TripRecipe } from "./recipeMarks";
 
 /** Najviac toľko položiek padne do tašky; zvyšok ukáže krúžok „+N“. */
 const MAX_TOKENS = 7;
-/** Časová os oslavy (ms) – pozri „Ako to prebieha“ v návrhu. */
-const T_TOKENS = 120;
-const T_BAG = 300;
-const T_DROP = 650;
-const STAGGER = 90;
-const DROP = 540;
+/** Časová os oslavy (ms) – pozri „Ako to prebieha“ v návrhu. Skrátená (UX-012): položky padnú do tašky takmer naraz,
+ *  konečný stav s tlačidlami ~1,1 s po otvorení (predtým ~2,2 s + dofarbenie tlačidiel). */
+const T_TOKENS = 40;
+const T_BAG = 120;
+const T_DROP = 300;
+const STAGGER = 35;
+const DROP = 420;
 
 const vibrate = (p: number | number[]) => {
   try {
@@ -176,8 +177,8 @@ export function FinishScreen({
       setSt(4);
       vibrate([8, 50, 16]);
     });
-    at(tEnd + 200, () => setSt(5));
-    at(tEnd + 460, () => setSt(6));
+    at(tEnd + 100, () => setSt(5));
+    at(tEnd + 220, () => setSt(6));
     return () => {
       timers.current.forEach(clearTimeout);
       anims.current.forEach((a) => a.cancel());

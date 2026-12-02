@@ -208,10 +208,13 @@ export function ShopScreen({
       /* bez vibrácie */
     }
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // Posledná položka: kratšie čakanie – hneď príde koniec nákupu (UX-012, celý koniec ~1,5 s namiesto ~3,5 s).
+    // Omyl sa dá vrátiť cez „Späť k nákupu“ a odškrtnutie položky v zozname.
+    const last = !open.some((x) => x.id !== it.id && !pend[x.id]);
     setPend((x) => ({ ...x, [it.id]: "on" }));
     timers.current[it.id] = [
-      setTimeout(() => setPend((x) => (x[it.id] ? { ...x, [it.id]: "out" } : x)), reduce ? 250 : 750),
-      setTimeout(() => commit(it.id), reduce ? 300 : 1120),
+      setTimeout(() => setPend((x) => (x[it.id] ? { ...x, [it.id]: "out" } : x)), reduce ? 250 : last ? 300 : 750),
+      setTimeout(() => commit(it.id), reduce ? 300 : last ? 420 : 1120),
     ];
   };
 
@@ -221,7 +224,7 @@ export function ShopScreen({
     const was = prevOpen.current;
     prevOpen.current = open.length;
     if (was > 0 && open.length === 0 && done.length) {
-      const id = setTimeout(() => setFinishing({ celebrate: true }), 320);
+      const id = setTimeout(() => setFinishing({ celebrate: true }), 80);
       return () => clearTimeout(id);
     }
   }, [open.length, done.length]);
