@@ -1,0 +1,780 @@
+<title>Koniec nákupu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400..750&family=Inter:wght@400..750&display=swap">
+<style>
+/* Rozloženie: textový stĺpec + mriežka 4 klikateľných telefónov (2 × 2, na mobile pod sebou), lepiaci ovládací pás. */
+:root {
+  --bg: #f5f4f1; --surface: #ffffff; --sunk: #ebe9e5; --fg: #18171a; --mut: #5d5a56; --line: #dedad4;
+  --acc: #b54a19; --acc-soft: #f8e3d7; --ok: #1d7f4e; --bad: #a3242a;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --app: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121113; --surface: #1b1a1d; --sunk: #252327; --fg: #eeedf0; --mut: #a7a3a9; --line: #333036;
+  --acc: #ff9e6a; --acc-soft: #3a2418; --ok: #55d394; --bad: #ff8a8a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121113; --surface: #1b1a1d; --sunk: #252327; --fg: #eeedf0; --mut: #a7a3a9; --line: #333036;
+  --acc: #ff9e6a; --acc-soft: #3a2418; --ok: #55d394; --bad: #ff8a8a; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 16.5px/1.55 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 22px; }
+.col { max-width: 700px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+h1 { font: 800 clamp(34px, 6vw, 54px)/1.02 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font: 750 clamp(24px, 3.6vw, 31px)/1.12 var(--display); letter-spacing: -.01em; margin: 26px 0 0; text-wrap: balance; }
+h3 { font: 700 19px/1.25 var(--display); margin: 0; }
+p, ul, ol { margin: 0; } ul, ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+.eyebrow { font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.lede { font-size: 18.5px; color: var(--mut); }
+.mut { color: var(--mut); }
+b, strong { font-weight: 650; }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rule b { font: 700 16px/1.3 var(--display); }
+.rule span { color: var(--mut); font-size: 15px; }
+
+/* Ovládací pás */
+.ctl { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-block: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.cg { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cg > .lb { font: 700 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
+.seg { display: inline-flex; background: var(--sunk); border-radius: 11px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; color: var(--fg); font: 600 13.5px/1 var(--body); padding: 8px 11px; border-radius: 8px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+.sw { width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); position: relative; }
+.sw[aria-pressed="true"]::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--fg); }
+button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* Karty prototypov */
+.grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+@media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+.proto { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ptop { display: flex; gap: 12px; align-items: baseline; }
+.ltr { font: 800 30px/1 var(--display); color: var(--acc); }
+.ptop h3 { font-size: 22px; }
+.idea { color: var(--mut); font-size: 15.5px; }
+.stage { display: flex; justify-content: center; padding: 6px 0; }
+.pbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.pbtn { border: 1px solid var(--line); background: var(--sunk); color: var(--fg); font: 650 14px/1 var(--body); padding: 11px 15px; border-radius: 12px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+.pbtn.main { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pbtn svg { width: 16px; height: 16px; }
+.hint { text-align: center; font-size: 13.5px; color: var(--mut); }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font: 650 15px/1.4 var(--body); }
+.tl { list-style: none; padding: 0; margin-top: 8px; gap: 4px; font-size: 14.5px; }
+.tl li { display: grid; grid-template-columns: 54px 1fr; gap: 8px; }
+.tl time { font-variant-numeric: tabular-nums; color: var(--acc); font-weight: 650; }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14.5px; }
+@media (max-width: 520px) { .pc { grid-template-columns: 1fr; } }
+.pc > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.pc h4 { margin: 0; font: 700 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.pc .plus h4 { color: var(--ok); } .pc .minus h4 { color: var(--bad); }
+.pc ul { gap: 4px; }
+.verdict { background: var(--acc-soft); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.verdict h3 { font-size: 22px; }
+
+/* ===================== Telefón (appka) ===================== */
+.ph { --k: 1; width: min(340px, 100%); height: 720px; border-radius: 50px; padding: 10px; background: #111113; box-shadow: 0 0 0 1px #2a2a2e, 0 30px 60px -30px rgb(0 0 0 / .55); position: relative; flex: none; }
+.scr { position: absolute; inset: 10px; border-radius: 40px; overflow: hidden; background: var(--pbg); color: var(--pfg); font: 400 15px/1.3 var(--app); letter-spacing: -.01em; isolation: isolate; -webkit-tap-highlight-color: transparent; user-select: none; }
+.scr button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.sbar { position: absolute; top: 0; left: 0; right: 0; height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 4px 26px 0 30px; font-weight: 650; font-size: 14px; z-index: 30; pointer-events: none; transition: color .3s; }
+.sbar svg { height: 12px; }
+.island { position: absolute; top: 10px; left: 50%; width: 92px; height: 27px; border-radius: 20px; background: #000; transform: translateX(-50%); z-index: 31; }
+.homebar { position: absolute; bottom: 7px; left: 50%; width: 118px; height: 5px; border-radius: 3px; background: currentColor; opacity: .35; transform: translateX(-50%); z-index: 40; pointer-events: none; }
+.ph.sb-on .sbar, .ph.sb-on .homebar { color: var(--on); }
+
+.hdr { position: absolute; top: 48px; left: 10px; right: 10px; padding: 12px 12px 12px 12px; border-radius: 26px; background: var(--pcard); box-shadow: var(--psh); display: flex; gap: 12px; align-items: center; z-index: 3;
+  transition: opacity calc(300ms * var(--k)) ease, transform calc(400ms * var(--k)) cubic-bezier(.2,.9,.25,1), filter calc(300ms * var(--k)); }
+.ring { width: 54px; height: 54px; position: relative; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .trk, .bigring .trk { fill: none; stroke: var(--pline2); }
+.ring .prg { fill: none; stroke: var(--a1); stroke-linecap: round; stroke-dasharray: 125.66; transition: stroke-dashoffset calc(420ms * var(--k)) cubic-bezier(.3,.8,.3,1); }
+.rn { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 750; font-size: 17px; font-variant-numeric: tabular-nums; }
+.hinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.hl1 { font-size: 12.5px; color: var(--pmut); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.hl1 i { width: 7px; height: 7px; border-radius: 50%; background: var(--pok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pok) 25%, transparent); }
+.hl2 { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.hl2 b { font-weight: 700; font-size: 16.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.hl2 span { font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hx { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--psoft); display: grid; place-items: center; flex: none; cursor: pointer; }
+.hx svg { width: 14px; height: 14px; }
+
+.body { position: absolute; top: 136px; left: 0; right: 0; bottom: 0; padding: 4px 12px 120px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; scrollbar-width: none;
+  transition: opacity calc(380ms * var(--k)) ease, transform calc(480ms * var(--k)) cubic-bezier(.4,0,.2,1), filter calc(380ms * var(--k)); }
+.body::-webkit-scrollbar { display: none; }
+.lst { background: var(--pcard); border-radius: 24px; box-shadow: var(--psh); overflow: hidden; flex: none; }
+.row { display: flex; gap: 12px; align-items: center; width: 100%; padding: 11px 14px; border: 0; background: none; text-align: left; cursor: pointer; max-height: 74px; overflow: hidden;
+  transition: max-height calc(320ms * var(--k)) cubic-bezier(.4,0,.2,1), padding calc(320ms * var(--k)) cubic-bezier(.4,0,.2,1), opacity calc(260ms * var(--k)); }
+.row + .row { border-top: 1px solid var(--pline); }
+.ck { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--pline3); flex: none; display: grid; place-items: center; transition: background .2s, box-shadow .2s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+.ck svg { width: 14px; height: 14px; opacity: 0; transform: scale(.4); transition: opacity .15s, transform .25s cubic-bezier(.3,1.6,.5,1); color: var(--on); }
+.row.on .ck { background: linear-gradient(180deg, var(--a1), var(--a2)); box-shadow: 0 4px 10px -4px rgb(var(--t) / .9); transform: scale(1.12); }
+.row.on .ck svg { opacity: 1; transform: none; }
+.em { width: 38px; height: 38px; border-radius: 12px; background: var(--pqty); display: grid; place-items: center; font-size: 23px; flex: none; }
+.tx { min-width: 0; flex: 1; transition: opacity .25s; }
+.tx b { display: inline-block; position: relative; font-weight: 600; font-size: 15.5px; }
+.tx b::after { content: ""; position: absolute; left: -1px; right: -1px; top: 52%; height: 1.6px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform calc(260ms * var(--k)) ease calc(120ms * var(--k)); }
+.tx small { display: block; font-size: 13px; color: var(--pmut); margin-top: 2px; }
+.row.on .tx { opacity: .55; } .row.on .tx b::after, .row.bt .tx b::after { transform: scaleX(1); }
+.row.bt .tx { opacity: .55; }
+.row.out { max-height: 0; padding-block: 0; opacity: 0; }
+.grp { display: flex; align-items: center; gap: 8px; padding: 8px 6px 2px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--pmut); background: none; border: 0; font-weight: 650; cursor: pointer; width: 100%; }
+.grp svg { width: 14px; height: 14px; } .grp .sp { flex: 1; }
+.alld { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--pcard); border-radius: 24px; box-shadow: var(--psh); }
+.alld .e { font-size: 34px; } .alld b { display: block; font-size: 17px; } .alld small { color: var(--pmut); font-size: 13.5px; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 24px; background: linear-gradient(to bottom, transparent, var(--pbgs) 38%); z-index: 4;
+  transition: opacity calc(380ms * var(--k)) ease, transform calc(480ms * var(--k)) cubic-bezier(.4,0,.2,1), filter calc(380ms * var(--k)); }
+
+.btn { height: 52px; border-radius: 18px; width: 100%; border: 0; font-weight: 650 !important; font-size: 16px !important; display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; transition: transform .12s, background .3s, box-shadow .3s; }
+.btn:active { transform: scale(.98); }
+.btn svg { width: 20px; height: 20px; }
+.btn.pri { background: linear-gradient(180deg, var(--a1), var(--a2)); color: var(--on); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 10px 22px -10px rgb(var(--g) / .9); }
+.btn.soft { background: var(--psoft); }
+.btn.ready { animation: ready calc(900ms * var(--k)) ease-out; }
+@keyframes ready { 0% { box-shadow: 0 0 0 0 rgb(var(--t) / .55); } 100% { box-shadow: 0 0 0 16px rgb(var(--t) / 0); } }
+.lnk { border: 0; background: none; color: var(--acc); font-weight: 650 !important; font-size: 15px !important; display: flex; gap: 7px; align-items: center; justify-content: center; padding: 8px; cursor: pointer; }
+.lnk svg { width: 17px; height: 17px; }
+
+.ptoast { position: absolute; left: 14px; right: 14px; bottom: 30px; z-index: 35; background: var(--ptoast); color: var(--ptoastfg); border-radius: 16px; padding: 13px 15px; font-size: 14px; font-weight: 550; box-shadow: 0 14px 30px -12px rgb(0 0 0 / .5); transform: translateY(24px); opacity: 0; transition: opacity .25s, transform .35s cubic-bezier(.2,.9,.25,1); pointer-events: none; }
+.ptoast.show { opacity: 1; transform: none; }
+
+/* Spoločné prvky koncovej obrazovky */
+.fin { position: absolute; inset: 0; z-index: 20; padding: 52px 18px 26px; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.fin::-webkit-scrollbar { display: none; }
+.rv { opacity: 0; transform: translateY(14px); transition: opacity calc(380ms * var(--k)) ease, transform calc(560ms * var(--k)) cubic-bezier(.2,.9,.25,1); transition-delay: calc(var(--d, 0) * 70ms * var(--k)); }
+.fin.txt .rv.t, .fin.act .rv.a { opacity: 1; transform: none; }
+.ttl { font-size: 28px; font-weight: 750; letter-spacing: -.025em; text-align: center; margin: 0; }
+.meta { color: var(--pmut); font-size: 14.5px; text-align: center; margin: 4px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.stat { background: var(--pcard); box-shadow: var(--psh); border-radius: 18px; padding: 11px 6px 10px; text-align: center; min-width: 0; }
+.stat b { display: block; font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.stat b.sm { font-size: 14px; padding-block: 4px 3px; }
+.stat small { display: block; font-size: 11.5px; color: var(--pmut); margin-top: 2px; }
+.chip { display: flex; gap: 10px; align-items: center; background: var(--pcard); box-shadow: var(--psh); border-radius: 16px; padding: 10px 12px; font-size: 14px; margin-top: 8px; }
+.chip span { min-width: 0; flex: 1; } .chip > .e { font-size: 20px; flex: none; } .chip small { color: var(--pmut); }
+.tg { width: 46px; height: 28px; border-radius: 14px; background: var(--pline3); border: 0; position: relative; flex: none; cursor: pointer; transition: background .2s; }
+.tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.tg[aria-checked="true"] { background: var(--pok); } .tg[aria-checked="true"]::after { transform: translateX(18px); }
+.acts { margin-top: auto; display: flex; flex-direction: column; gap: 9px; padding-top: 14px; }
+.tip { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--pmut); padding: 0 4px 2px; }
+.tip svg { width: 18px; height: 18px; flex: none; color: var(--acc); margin-top: 1px; }
+
+/* Preskočenie / obmedzený pohyb: všetko hneď na konci */
+.ph.fast .scr *, .ph.fast .scr *::before, .ph.fast .scr *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+
+/* ---- A: Prstenec ---- */
+.scr.a-out .body, .scr.a-out .dock { opacity: 0; transform: translateY(34px) scale(.97); filter: blur(6px); }
+.scr.a-out .hdr { opacity: 0; transform: scale(.94); filter: blur(4px); transition-delay: calc(80ms * var(--k)); }
+.scr.a-out .hdr .ring { visibility: hidden; }
+.fin-a .hero { display: flex; flex-direction: column; align-items: center; padding-top: 12px; }
+.bigring { width: 126px; height: 126px; position: relative; margin-bottom: 14px; transform-origin: center; }
+.bigring > svg:first-child { width: 100%; height: 100%; transform: rotate(-90deg); }
+.bigring .prg { fill: none; stroke: url(#gA); stroke-linecap: round; stroke-dasharray: 339.3; stroke-dashoffset: 0; }
+.bigring .disc { position: absolute; inset: 24px; border-radius: 50%; background: linear-gradient(180deg, var(--a1), var(--a2)); box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), 0 14px 30px -12px rgb(var(--g) / .9); transform: scale(0); transition: transform calc(560ms * var(--k)) cubic-bezier(.3,1.55,.5,1); }
+.bigring .chk { position: absolute; inset: 24px; width: calc(100% - 48px); height: calc(100% - 48px); }
+.bigring .chk path, .cchk .cp { fill: none; stroke: var(--on); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 42; stroke-dashoffset: 42; transition: stroke-dashoffset calc(360ms * var(--k)) cubic-bezier(.6,0,.3,1) calc(180ms * var(--k)); }
+.fin.s-chk .bigring .disc { transform: scale(1); }
+.fin.s-chk .bigring .chk path { stroke-dashoffset: 0; }
+.rip { position: absolute; inset: 4px; border-radius: 50%; border: 2px solid rgb(var(--t) / .7); opacity: 0; pointer-events: none; }
+.fin.s-chk .rip { animation: rip calc(1200ms * var(--k)) cubic-bezier(.15,.7,.3,1) forwards; }
+.fin.s-chk .rip.r2 { animation-delay: calc(200ms * var(--k)); }
+@keyframes rip { 0% { opacity: .85; transform: scale(.95); } 100% { opacity: 0; transform: scale(1.85); } }
+
+/* ---- B: Bloček ---- */
+.scr.b-out .body, .scr.b-out .dock { opacity: 0; transform: translateY(-60px) scaleY(.85); filter: blur(5px); transform-origin: top; }
+.scr.b-out .hdr { opacity: 0; transform: translateY(-20px) scale(.9); }
+.slot { height: 12px; margin: 8px 18px 0; border-radius: 7px; background: var(--slot); box-shadow: inset 0 3px 4px rgb(0 0 0 / .55), 0 1px 0 rgb(255 255 255 / .1); transform: scaleX(0); transition: transform calc(380ms * var(--k)) cubic-bezier(.2,.9,.25,1); flex: none; position: relative; z-index: 2; }
+.fin.s-slot .slot { transform: none; }
+.pwrap { margin: -6px 22px 0; padding: 0 6px 18px; filter: drop-shadow(0 16px 16px rgb(0 0 0 / .28)); flex: none; position: relative; }
+.paper { background: #fffdf8; color: #2a2a2c; font: 500 12px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0; padding: 18px 14px 58px; position: relative;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 7px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 7px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat;
+  clip-path: inset(0 0 100% 0); transform: translateY(-14px); transition: clip-path calc(1000ms * var(--k)) cubic-bezier(.45,.05,.35,1), transform calc(1000ms * var(--k)) cubic-bezier(.45,.05,.35,1); }
+.fin.s-print .paper { clip-path: inset(0 0 -20px 0); transform: none; }
+.paper .phd { text-align: center; font-weight: 700; letter-spacing: .14em; font-size: 13px; }
+.paper .phd small { display: block; font-weight: 500; letter-spacing: 0; font-size: 11px; color: #77736b; }
+.paper .pl { margin-top: 10px; }
+.paper .ln { display: flex; gap: 6px; align-items: baseline; opacity: 0; transition: opacity calc(160ms * var(--k)); transition-delay: calc((220ms + var(--i) * 85ms) * var(--k)); }
+.fin.s-print .paper .ln { opacity: 1; }
+.paper .ln span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.paper .ln span:last-child:not(:first-child) { white-space: nowrap; flex: none; }
+.paper .ln i { flex: 1; border-bottom: 1.5px dotted #bdb8ae; transform: translateY(-3px); min-width: 10px; }
+.paper .ln.na { color: #9a958c; } .paper .ln.na span:first-child { text-decoration: line-through; }
+.paper .pd { border-top: 1.5px dashed #bdb8ae; margin: 8px 0 6px; }
+.paper .pt { font-weight: 800; font-size: 13.5px; }
+.paper .pt.unk { font-weight: 600; font-size: 12px; }
+.paper .pf { text-align: center; color: #77736b; font-size: 11px; margin-top: 6px; }
+.stamp { position: absolute; left: calc(50% - 66px); bottom: 18px; border: 3px solid var(--ink); color: var(--ink); border-radius: 8px; padding: 4px 10px 3px; font: 800 19px/1 var(--app); letter-spacing: .1em; text-align: center; opacity: 0; mix-blend-mode: multiply; pointer-events: none; }
+.stamp small { display: block; font: 700 9.5px/1.3 var(--app); letter-spacing: .08em; }
+.fin.s-stamp .stamp { animation: stampIn calc(420ms * var(--k)) cubic-bezier(.5,0,.4,1) forwards; }
+.fin.s-stamp .pwrap { animation: thud calc(300ms * var(--k)) ease-out calc(260ms * var(--k)); }
+@keyframes stampIn { 0% { opacity: 0; transform: rotate(-16deg) scale(2.3); } 62% { opacity: 1; transform: rotate(-9deg) scale(.93); } 100% { opacity: .92; transform: rotate(-10deg) scale(1); } }
+@keyframes thud { 0%, 100% { transform: none; } 35% { transform: translateY(3px) scale(.995); } }
+.fin-b .acts { padding-top: 10px; }
+
+/* ---- C: Tlačidlo sa rozvinie ---- */
+.scr.c-out .body { opacity: .0; filter: blur(4px); transition-delay: calc(500ms * var(--k)); }
+.fin-c { background: radial-gradient(120% 55% at 50% 0%, rgb(255 255 255 / .18), transparent 60%), linear-gradient(165deg, var(--a1), var(--a2)); color: var(--on); clip-path: var(--from); transition: clip-path calc(700ms * var(--k)) cubic-bezier(.75,0,.18,1); padding-top: 70px; }
+.fin-c.open { clip-path: inset(0 round 40px); }
+.fin-c .cin { display: flex; flex-direction: column; align-items: center; }
+.cchk { width: 104px; height: 104px; position: relative; margin-bottom: 16px; }
+.cchk svg { width: 100%; height: 100%; }
+.cchk .cc { fill: none; stroke: var(--on); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 214; stroke-dashoffset: 214; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset calc(520ms * var(--k)) cubic-bezier(.6,0,.3,1); }
+.cchk .cp { stroke-width: 5; stroke-dasharray: 50; stroke-dashoffset: 50; transition-delay: calc(380ms * var(--k)); }
+.fin.s-chk .cchk .cc, .fin.s-chk .cchk .cp { stroke-dashoffset: 0; }
+.fin.s-chk .cchk { animation: popc calc(500ms * var(--k)) cubic-bezier(.3,1.6,.5,1) calc(700ms * var(--k)) both; }
+@keyframes popc { 0% { transform: scale(1); } 45% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.spk { position: absolute; left: 50%; top: 50%; width: 3.5px; height: 13px; margin: -6.5px 0 0 -1.75px; border-radius: 2px; background: var(--on); opacity: 0; }
+.fin.s-chk .spk { animation: spk calc(620ms * var(--k)) cubic-bezier(.2,.8,.3,1) calc(720ms * var(--k)) forwards; }
+@keyframes spk { 0% { opacity: 0; transform: rotate(var(--a)) translateY(-50px) scaleY(.3); } 30% { opacity: 1; transform: rotate(var(--a)) translateY(-62px) scaleY(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-80px) scaleY(.2); } }
+.fin-c .meta, .fin-c .tip, .fin-c .stat small, .fin-c .chip small { color: color-mix(in srgb, var(--on) 78%, transparent); }
+.fin-c .stat, .fin-c .chip { background: color-mix(in srgb, var(--on) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on) 12%, transparent); }
+.fin-c .tip svg { color: var(--on); }
+.fin-c .btn.pri { background: var(--on); color: var(--a2c); box-shadow: 0 12px 26px -12px rgb(0 0 0 / .45); }
+.fin-c .btn.soft { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on) 45%, transparent); color: var(--on); }
+.fin-c .lnk { color: var(--on); }
+.fin-c .tg[aria-checked="true"] { background: color-mix(in srgb, var(--on) 40%, transparent); }
+
+/* ---- D: Taška ---- */
+.scr.d-out .body, .scr.d-out .dock { opacity: 0; transform: scale(.94); filter: blur(5px); }
+.scr.d-out .hdr { opacity: 0; transform: translateY(-14px); }
+.fin-d .hero { height: 222px; position: relative; display: grid; place-items: center; flex: none; margin: -10px -18px 0; }
+.fin-d canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+.glow { position: absolute; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgb(var(--t) / .42), transparent 65%); opacity: 0; transform: scale(.6); transition: opacity calc(500ms * var(--k)), transform calc(700ms * var(--k)) cubic-bezier(.2,.9,.25,1); }
+.fin.show .glow { opacity: 1; transform: none; }
+.bag { font-size: 96px; line-height: 1; position: relative; z-index: 2; opacity: 0; transform: scale(.4) translateY(20px); transition: transform calc(560ms * var(--k)) cubic-bezier(.3,1.6,.5,1), opacity calc(200ms * var(--k)); transform-origin: 50% 90%; }
+.fin.show .bag { opacity: 1; transform: none; }
+.bag.sq { animation: sq calc(240ms * var(--k)) ease-out; }
+.bag.pop { animation: popb calc(520ms * var(--k)) cubic-bezier(.3,1.6,.5,1); }
+@keyframes sq { 40% { transform: scale(1.07, .9); } }
+@keyframes popb { 40% { transform: scale(1.16); } }
+.cnt { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--pmut); opacity: 0; transition: opacity calc(300ms * var(--k)); z-index: 2; }
+.cnt b { color: var(--pfg); font-size: 18px; font-variant-numeric: tabular-nums; }
+.fin.show .cnt { opacity: 1; }
+.fly { position: absolute; left: 0; top: 0; font-size: 28px; line-height: 1; z-index: 5; pointer-events: none; will-change: transform; }
+
+/* ---- Ručné ukončenie s nekúpenými (všetky varianty rovnako, bez oslavy) ---- */
+.fin-g { background: var(--pbgs); transform: translateY(100%); transition: transform calc(420ms * var(--k)) cubic-bezier(.2,.9,.25,1); padding-top: 70px; }
+.fin-g.show { transform: none; }
+.fin-g .gic { width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 50%; background: var(--psoft); display: grid; place-items: center; font-size: 38px; }
+
+@media (prefers-reduced-motion: reduce) { .ph .scr *, .ph .scr *::before, .ph .scr *::after { transition-duration: 0s !important; animation-duration: 0s !important; transition-delay: 0s !important; animation-delay: 0s !important; } }
+</style>
+
+<div class="wrap">
+  <header class="col">
+    <span class="eyebrow">Návrh · nákup v obchode</span>
+    <h1>Koniec nákupu</h1>
+    <p class="lede">Štyri spôsoby, ako sa nákup zavrie po odškrtnutí poslednej položky. Každý telefón je klikateľný: odškrtnite tri zvyšné položky (alebo ťuknite Prehrať) a pozrite si celý prechod. Vyberte jeden a prenesiem ho do testovacej appky.</p>
+  </header>
+
+  <section class="col">
+    <h2>Čo dnes nefunguje</h2>
+    <ul>
+      <li><b>Dve vrstvy naraz.</b> V zozname sa objaví karta „Všetko v košíku“ s konfetami a hneď cez ňu vyjde panel „Nákup dokončený?“. Oslava ostane zakrytá v pozadí a oči nevedia, kam sa pozrieť.</li>
+      <li><b>Otázka, keď netreba.</b> Všetko je odškrtnuté, a appka sa aj tak pýta „Nákup dokončený?“.</li>
+      <li><b>„~0,00 €“ vyzerá ako chyba.</b> Keď appka cenu položiek nepozná, ukáže nulu. Má radšej povedať, že ceny zapíše bloček.</li>
+      <li><b>Žiadna nadväznosť.</b> Panel vyjde zdola bez súvislosti s tým, čo ste práve urobili (posledné ťuknutie v zozname).</li>
+    </ul>
+  </section>
+
+  <section class="col" style="max-width:none">
+    <h2>Spoločné pre všetky štyri</h2>
+    <div class="rules">
+      <div class="rule"><b>Jedna obrazovka, nič navrch</b><span>Zoznam sa sám premení na zhrnutie. Karta „Všetko v košíku“ aj panel zmiznú.</span></div>
+      <div class="rule"><b>Nadviaže na posledné ťuknutie</b><span>Prechod začne fajkou poslednej položky, nie odinakiaľ.</span></div>
+      <div class="rule"><b>Do 2 sekúnd, dá sa preskočiť</b><span>Ťuk kamkoľvek dokončí animáciu hneď. Pri „Obmedziť pohyb“ v iPhone sa zhrnutie ukáže bez pohybu.</span></div>
+      <div class="rule"><b>Nič sa neuloží, kým nevyberiete</b><span>„Späť k nákupu“ vráti zoznam bez zmeny. Omylom odškrtnutú položku vrátite ťukom vo „V košíku“.</span></div>
+      <div class="rule"><b>Pravdivé čísla</b><span>Bez známych cien žiadne „~0,00 €“, ale „ceny zapíše bloček“. Pri recepte povie, či máte všetky suroviny.</span></div>
+      <div class="rule"><b>Jedno hlavné tlačidlo</b><span>Odfotiť bloček. „Teraz nie“ sa mení na jasnejšie „Bloček neskôr“.</span></div>
+      <div class="rule"><b>Ukončenie s nekúpenými bez oslavy</b><span>Keď ťuknete Dokončiť skôr, príde tá istá obrazovka, len pokojne a s voľbou „nechať na budúce“.</span></div>
+    </div>
+  </section>
+
+  <div class="ctl" role="toolbar" aria-label="Nastavenie ukážky">
+    <div class="cg"><span class="lb">Téma</span><span id="pals" class="cg"></span></div>
+    <div class="cg"><span class="lb">Appka</span><span class="seg" id="mode"><button type="button" data-v="dark" aria-pressed="true">Tmavá</button><button type="button" data-v="light" aria-pressed="false">Svetlá</button></span></div>
+    <div class="cg"><span class="lb">Situácia</span><span class="seg" id="sit"><button type="button" data-v="prices" aria-pressed="true">S cenami</button><button type="button" data-v="noprice" aria-pressed="false">Bez cien</button><button type="button" data-v="na" aria-pressed="false">Niečo nemali</button></span></div>
+    <div class="cg"><span class="lb">Tempo</span><span class="seg" id="speed"><button type="button" data-v="1" aria-pressed="true">Normálne</button><button type="button" data-v="3" aria-pressed="false">Spomalené ×3</button></span></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="col">
+    <h2>Odporúčanie</h2>
+    <div class="verdict">
+      <h3>A – Prstenec, ako základ</h3>
+      <p>Krúžok postupu vidíte počas celého nákupu, takže jeho uzavretie je najprirodzenejší koniec: nič nové, len dokončenie toho, čo už poznáte. Je pokojný a vyzerá rovnako dobre s cenami aj bez nich, vo všetkých 5 témach aj v noci. Telefón pritom hýbe len polohou a priehľadnosťou, takže pôjde plynulo aj na staršom iPhone.</p>
+      <p><b>B – Bloček</b> má najlepší príbeh (vedie rovno k odfoteniu bločku), ale dnes appka často ceny nepozná a bloček by bol plný pomlčiek. <b>C</b> je výrazné, no celá obrazovka v jednej farbe je v noci ostrá a tlačidlá na farbe sa horšie čítajú. <b>D</b> je najzábavnejšie, ale najdlhšie a pri 30 položkách by sa muselo krátiť.</p>
+      <p class="mut">Slabina môjho odporúčania: A je najmenej „oslavné“. Ak chcete viac radosti, dá sa k nemu pridať krátka vlna konfiet z D (len okolo krúžku, 0,8 s). Rozhodnite po vyskúšaní v telefóne.</p>
+    </div>
+    <h2>Po výbere</h2>
+    <ul>
+      <li>Panel „Nákup dokončený?“ a kartu „Všetko v košíku“ nahradí jedna koncová obrazovka priamo v nákupe. Databáza sa nemení, ukončenie nákupu a „bloček neskôr“ volajú tie isté funkcie ako dnes.</li>
+      <li>Texty pôjdu cez slovník (slovenčina aj angličtina), farby cez témy, s obmedzeným pohybom bez animácie.</li>
+      <li>Jemné zavibrovanie pri dokončení funguje len v Androide. iPhone webovým appkám vibráciu nedovolí.</li>
+      <li>Overím na testovacej appke v telefónovej veľkosti vo všetkých témach a pošlem ju na vyskúšanie.</li>
+    </ul>
+  </section>
+</div>
+
+<template id="tpl-card">
+  <article class="proto">
+    <div class="ptop"><span class="ltr"></span><h3></h3></div>
+    <p class="idea"></p>
+    <div class="stage"><div class="ph"><div class="scr"></div></div></div>
+    <div class="pbtns">
+      <button type="button" class="pbtn main" data-c="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.86l12-7.5a1 1 0 000-1.72l-12-7.5A1 1 0 007 4.5z"/></svg>Prehrať</button>
+      <button type="button" class="pbtn" data-c="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.8L3 8"/><path d="M3 3v5h5"/></svg>Od začiatku</button>
+    </div>
+    <p class="hint">Ťuknite na položky v telefóne. Počas animácie ťuk preskočí na koniec.</p>
+    <details><summary>Ako to prebieha</summary><ol class="tl"></ol></details>
+    <div class="pc"><div class="plus"><h4>Plusy</h4><ul></ul></div><div class="minus"><h4>Mínusy</h4><ul></ul></div></div>
+  </article>
+</template>
+
+<script>
+(() => {
+const IC = {
+  chk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 8.5A1.5 1.5 0 015 7h2.6l1.6-2.2h5.6L16.4 7H19a1.5 1.5 0 011.5 1.5v9A1.5 1.5 0 0119 19H5a1.5 1.5 0 01-1.5-1.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 00-4.2 11.5c.8.7 1.2 1.6 1.2 2.6V17h6v-.4c0-1 .4-1.9 1.2-2.6A6.5 6.5 0 0012 2.5z"/></svg>',
+  dn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  sig: '<svg viewBox="0 0 64 12" fill="currentColor"><rect x="0" y="8" width="3.5" height="4" rx="1"/><rect x="5.5" y="5.5" width="3.5" height="6.5" rx="1"/><rect x="11" y="3" width="3.5" height="9" rx="1"/><rect x="16.5" y="0" width="3.5" height="12" rx="1"/><path d="M33 3.2a9 9 0 0111.8 0l-1.3 1.4a7 7 0 00-9.2 0zM35.6 6a5.3 5.3 0 016.6 0L38.9 9.6z"/><rect x="48" y="1" width="13" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="49.8" y="2.8" width="9.4" height="6.4" rx="1.6"/><rect x="62" y="4" width="1.6" height="4" rx=".8"/></svg>',
+};
+
+// Farby tém – skopírované zo src/styles/palettes.css (a1, a2, text na tlačidle, odkazy, odtieň, žiara)
+const PAL = {
+  jantar:  { n: "Jantár",  dark: ["#e8763d","#c2501c","#fff","#ff9e6a","232 118 61","194 80 28"], light: ["#dd6b33","#b54a19","#fff","#923a12","200 90 40","181 74 25"] },
+  ocean:   { n: "Oceán",   dark: ["#5b8cf0","#3463d2","#fff","#8fb4ff","91 140 240","52 99 210"], light: ["#4c80e6","#2c59c4","#fff","#244db0","60 110 220","44 89 196"] },
+  smaragd: { n: "Smaragd", dark: ["#26a877","#147f59","#fff","#6eddb2","38 168 119","20 127 89"], light: ["#219e70","#127a55","#fff","#0c5f41","30 150 105","18 122 85"] },
+  indigo:  { n: "Indigo",  dark: ["#8676ef","#5e4ad6","#fff","#b3a7ff","134 118 239","94 74 214"], light: ["#7464e6","#5241c8","#fff","#5040c6","110 95 225","82 65 200"] },
+  grafit:  { n: "Grafit",  dark: ["#ffffff","#d9dae0","#131316","#f4f4f6","255 255 255","0 0 0"], light: ["#3b3b41","#17171a","#fff","#17171a","20 20 24","20 20 24"] },
+};
+const S = { pal: "jantar", mode: "dark", sit: "prices", k: 1 };
+try { const s = JSON.parse(localStorage.getItem("bh-koniec") || "{}"); Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem("bh-koniec", JSON.stringify(S)); } catch (e) {} };
+
+function applyTheme(ph) {
+  const p = PAL[S.pal], c = p[S.mode], d = S.mode === "dark";
+  const glowA = S.pal === "grafit" ? (d ? .07 : .12) : (d ? .26 : .2);
+  const v = {
+    "--a1": c[0], "--a2": c[1], "--on": c[2], "--acc": c[3], "--t": c[4], "--g": c[5],
+    "--a2c": S.pal === "grafit" && d ? "#131316" : c[1],
+    "--ink": p.light[1],
+    "--pbgs": d ? "#111216" : "#f2f0ec",
+    "--pbg": `radial-gradient(120% 55% at 15% 0%, rgb(${c[4]} / ${glowA}), transparent 62%), radial-gradient(90% 45% at 100% 100%, rgb(${c[4]} / ${glowA * .6}), transparent 60%), ${d ? "#111216" : "#f2f0ec"}`,
+    "--pfg": d ? "#f4f4f6" : "#141416",
+    "--pmut": d ? "rgb(255 255 255 / .6)" : "rgb(17 17 19 / .62)",
+    "--pcard": d ? "rgb(30 32 38 / .82)" : "rgb(255 255 255 / .86)",
+    "--psh": d ? "inset 0 1px 0 rgb(255 255 255 / .07), inset 0 0 0 1px rgb(255 255 255 / .05), 0 18px 36px -22px rgb(0 0 0 / .8)" : "inset 0 0 0 1px rgb(255 255 255 / .6), 0 1px 2px rgb(16 24 40 / .06), 0 16px 32px -20px rgb(" + c[5] + " / .3)",
+    "--pline": d ? "rgb(255 255 255 / .07)" : "rgb(17 17 19 / .07)",
+    "--pline2": d ? "rgb(255 255 255 / .1)" : "rgb(17 17 19 / .08)",
+    "--pline3": d ? "rgb(255 255 255 / .28)" : "rgb(17 17 19 / .22)",
+    "--psoft": d ? "rgb(255 255 255 / .09)" : "rgb(17 17 19 / .06)",
+    "--pqty": d ? "rgb(255 255 255 / .07)" : "rgb(17 17 19 / .05)",
+    "--pok": d ? "#3cc985" : "#0b8a4d",
+    "--ptoast": d ? "#f4f4f6" : "#1c1c1f", "--ptoastfg": d ? "#141416" : "#f4f4f6",
+    "--slot": d ? "#050506" : "#2a2a2e",
+  };
+  for (const k in v) ph.style.setProperty(k, v[k]);
+  ph.style.setProperty("--k", S.k);
+}
+
+// Nákup na kapustnicu v Lidli – vymyslené ukážkové dáta
+const BASE = [
+  { id: 5, n: "Smotana na varenie", q: "200 ml", p: 1.15, e: "🥛", st: "open" },
+  { id: 6, n: "Cibuľa", q: "1 ks", p: 0.19, e: "🧅", st: "open" },
+  { id: 7, n: "Majorán sušený", q: "1 bal.", p: 0.69, e: "🌿", st: "open" },
+  { id: 1, n: "Kyslá kapusta", q: "500 g", p: 1.29, e: "🥬", st: "bought" },
+  { id: 2, n: "Údená klobása", q: "250 g", p: 2.49, e: "🌭", st: "bought" },
+  { id: 3, n: "Údené bravčové pliecko", q: "300 g", p: 3.59, e: "🥓", st: "bought" },
+  { id: 4, n: "Sušené hríby", q: "20 g", p: 1.99, e: "🍄", st: "bought" },
+];
+const eur = (v) => v.toFixed(2).replace(".", ",") + " €";
+const ks = (n) => n === 1 ? "1 položka" : n >= 2 && n <= 4 ? n + " položky" : n + " položiek";
+const RC = 125.66;
+
+const VARS = {
+  a: { name: "Prstenec sa uzavrie", idea: "Krúžok postupu z hornej lišty sa po poslednej položke dotiahne do 100 %, presunie sa do stredu a zmení sa na fajku. Zoznam sa rozplynie a z toho istého miesta vyrastie zhrnutie.",
+    tl: [["0,0 s", "fajka a prečiarknutie poslednej položky"], ["0,4 s", "krúžok v lište sa dotiahne do 100 %"], ["0,6 s", "zoznam sa rozplynie, krúžok letí do stredu a zväčší sa"], ["1,1 s", "vyplní sa farbou, nakreslí sa fajka, dve vlny"], ["1,3 s", "nadpis, čísla dobehnú od nuly"], ["1,7 s", "tlačidlá"]],
+    plus: ["nadväzuje na krúžok, ktorý vidíte celý nákup", "pokojné, prémiové, nič nenavyše", "rovnako dobré s cenami aj bez nich", "najľahšie pre telefón"],
+    minus: ["najmenej „oslavy“", "bez cien je stredná dlaždica len text"] },
+  b: { name: "Bloček sa vytlačí", idea: "Zoznam zmizne do štrbiny a appka vytlačí odhadovaný bloček: položky s cenami, súčet a na záver pečiatka NAKÚPENÉ. Hneď pod ním výzva odfotiť skutočný bloček, ktorý odhad nahradí.",
+    tl: [["0,0 s", "zoznam sa zbalí nahor"], ["0,25 s", "objaví sa štrbina tlačiarne"], ["0,45 s", "bloček sa tlačí riadok po riadku"], ["1,4 s", "pečiatka NAKÚPENÉ s jemným otrasom papiera"], ["1,75 s", "tlačidlá"]],
+    plus: ["najsilnejší príbeh: vedie rovno k odfoteniu bločku", "ukáže, čo ste kúpili a za koľko", "jedinečné pre túto appku"],
+    minus: ["bez známych cien je bloček plný pomlčiek (dnes časté)", "najviac textu na obrazovke", "dlhý nákup treba skrátiť („+ 22 ďalších“)"] },
+  c: { name: "Tlačidlo sa rozvinie", idea: "Po poslednej položke tlačidlo Dokončiť nákup zažiari a samo sa rozvinie cez celú obrazovku vo farbe témy, podobne ako potvrdenie platby. Nakreslí sa fajka s iskrami.",
+    tl: [["0,0 s", "tlačidlo Dokončiť nákup zažiari"], ["0,5 s", "rozvinie sa cez celú obrazovku"], ["1,05 s", "kruh a fajka, iskry"], ["1,35 s", "nadpis a čísla"], ["1,7 s", "tlačidlá"]],
+    plus: ["najvýraznejší, jasný koniec", "jednoduchá myšlienka", "naplno ukáže farbu témy"],
+    minus: ["celá obrazovka v jednej farbe je v noci ostrá", "tlačidlá na farbe sa čítajú horšie", "najmenej nadväzuje na zoznam"] },
+  d: { name: "Všetko do tašky", idea: "Kúpené položky odletia po oblúkoch do tašky, taška sa pri každej trochu pohne a počítadlo rastie. Na konci krátky výbuch konfiet vo farbách témy, len okolo tašky.",
+    tl: [["0,0 s", "zoznam sa rozplynie"], ["0,25 s", "taška vyskočí"], ["0,45 s", "položky letia do tašky (po 80 ms)"], ["1,45 s", "taška poskočí, konfety"], ["1,6 s", "nadpis a čísla"], ["1,9 s", "tlačidlá"]],
+    plus: ["najhravejšie, rodina to ocení", "konfety sú súčasťou obrazovky, nie vrstva navyše"],
+    minus: ["najdlhšie (~2 s)", "pri 30 položkách letí len prvých 12", "plátno s konfetami je náročnejšie pre starší telefón"] },
+};
+
+class Proto {
+  constructor(card, v) {
+    this.v = v; this.card = card; this.ph = card.querySelector(".ph"); this.scr = card.querySelector(".scr");
+    this.timers = []; this.steps = []; this.anims = []; this.raf = 0;
+    this.scr.addEventListener("click", (e) => this.onClick(e));
+    card.querySelector('[data-c="play"]').onclick = () => this.play();
+    card.querySelector('[data-c="reset"]').onclick = () => this.reset();
+    this.reset();
+  }
+  clear() { this.timers.forEach(clearTimeout); this.timers = []; this.steps = []; this.anims.forEach((a) => a.cancel()); this.anims = []; cancelAnimationFrame(this.raf); }
+  reset() {
+    this.clear();
+    this.items = BASE.map((i) => ({ ...i }));
+    if (S.sit === "na") this.items.find((i) => i.id === 4).st = "na";
+    this.phase = "list"; this.cartOpen = false;
+    applyTheme(this.ph); this.ph.classList.remove("fast", "sb-on");
+    this.render();
+  }
+  get prices() { return S.sit !== "noprice"; }
+  get open() { return this.items.filter((i) => i.st === "open"); }
+  get bought() { return this.items.filter((i) => i.st === "bought"); }
+  get na() { return this.items.filter((i) => i.st === "na"); }
+  get total() { return this.items.filter((i) => i.st !== "na").length; }
+  sum(list) { return list.reduce((a, i) => a + i.p, 0); }
+
+  render() {
+    const o = this.open, b = this.bought, na = this.na, n = this.total;
+    const rows = o.map((i) => this.rowHTML(i)).join("");
+    const cart = b.map((i) => `<button type="button" class="row bt" data-id="${i.id}" aria-label="Vrátiť ${i.n} z košíka"><span class="ck" style="background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:none">${IC.chk.replace("<svg", '<svg style="opacity:1;transform:none"')}</span><span class="em">${i.e}</span><span class="tx"><b>${i.n}</b><small>${i.q}</small></span></button>`).join("");
+    this.scr.className = "scr";
+    this.scr.innerHTML = `
+      <div class="island"></div>
+      <div class="sbar"><span>17:43</span>${IC.sig}</div>
+      <div class="hdr">
+        <div class="ring"><svg viewBox="0 0 48 48"><circle class="trk" cx="24" cy="24" r="20" stroke-width="5"/><circle class="prg" cx="24" cy="24" r="20" stroke-width="5" style="stroke-dashoffset:${RC * (1 - b.length / n)}"/></svg><span class="rn">${b.length}</span></div>
+        <div class="hinfo"><div class="hl1"><i></i>Nákup · Lidl · 14 min</div><div class="hl2"><b class="hrem">${this.remText()}</b><span class="hsum">${this.prices ? "~" + eur(this.sum(b)) : ""}</span></div></div>
+        <button type="button" class="hx" aria-label="Zavrieť nákup">${IC.x}</button>
+      </div>
+      <div class="body">
+        ${o.length ? `<div class="lst">${rows}</div>` : `<div class="alld"><span class="e">🎉</span><div><b>Všetko v košíku</b><small>${ks(b.length)}${this.prices ? " · ~" + eur(this.sum(b)) : ""}</small></div></div>`}
+        ${na.length ? `<div class="grp"><span class="sp">Nemali (${na.length})</span></div><div class="lst">${na.map((i) => `<div class="row bt"><span class="em">${i.e}</span><span class="tx"><b>${i.n}</b><small>ostane v zozname</small></span></div>`).join("")}</div>` : ""}
+        <button type="button" class="grp cartg" aria-expanded="${this.cartOpen}"><span class="sp">V košíku (${b.length})</span>${this.cartOpen ? IC.up : IC.dn}</button>
+        ${this.cartOpen ? `<div class="lst">${cart}</div>` : ""}
+      </div>
+      <div class="dock"><button type="button" class="btn ${o.length ? "soft" : "pri"} dockbtn">${this.dockText()}</button></div>
+      <div class="homebar"></div>
+      <div class="ptoast" role="status"></div>`;
+  }
+  rowHTML(i) { return `<button type="button" class="row" data-id="${i.id}"><span class="ck">${IC.chk}</span><span class="em">${i.e}</span><span class="tx"><b>${i.n}</b><small>${i.q}${this.prices ? " · ~" + eur(i.p) : ""}</small></span></button>`; }
+  remText() { const l = this.open.length; return l ? `Ostávajú ${l}` : "Všetko v košíku"; }
+  dockText() { const l = this.open.length; return l ? `Dokončiť nákup · ostávajú ${l}` : "Dokončiť nákup"; }
+  refresh() {
+    const b = this.bought, n = this.total, q = (s) => this.scr.querySelector(s);
+    q(".ring .prg").style.strokeDashoffset = RC * (1 - b.length / n);
+    q(".rn").textContent = b.length; q(".hrem").textContent = this.remText();
+    if (this.prices) q(".hsum").textContent = "~" + eur(this.sum(b));
+    const cg = q(".cartg .sp"); if (cg) cg.textContent = `V košíku (${b.length})`;
+    const db = q(".dockbtn"); db.textContent = this.dockText();
+    if (!this.open.length) { db.classList.replace("soft", "pri"); }
+  }
+
+  onClick(e) {
+    const t = e.target;
+    if (this.phase === "anim") { if (t.closest(".fin") || t.closest(".body") || t.closest(".hdr")) this.skip(); return; }
+    const act = t.closest("[data-act]");
+    if (act) return this.act(act.dataset.act, act);
+    if (this.phase !== "list") return;
+    const row = t.closest(".row[data-id]");
+    if (row) return this.tick(+row.dataset.id, row);
+    if (t.closest(".cartg")) { this.cartOpen = !this.cartOpen; return this.render(); }
+    if (t.closest(".dockbtn")) return this.finish(true);
+    if (t.closest(".hx")) return this.finish(true);
+  }
+  tick(id, row) {
+    const it = this.items.find((i) => i.id === id);
+    if (it.st === "bought") { it.st = "open"; return this.render(); }
+    if (row.classList.contains("on")) return;
+    try { navigator.vibrate?.(12); } catch (e) {}
+    row.classList.add("on");
+    const k = S.k;
+    this.timers.push(setTimeout(() => row.classList.add("out"), 560 * k));
+    this.timers.push(setTimeout(() => {
+      it.st = "bought"; row.remove(); this.refresh();
+      if (!this.open.length && this.phase === "list") this.finish(false);
+    }, 900 * k));
+  }
+  play() {
+    if (this.phase !== "list" || !this.open.length) this.reset();
+    const rows = [...this.scr.querySelectorAll(".body .lst .row[data-id]")].filter((r) => this.items.find((i) => i.id === +r.dataset.id).st === "open");
+    rows.forEach((r, i) => this.timers.push(setTimeout(() => this.tick(+r.dataset.id, r), (250 + i * 700) * S.k)));
+  }
+  seq(list) {
+    this.phase = "anim";
+    this.steps = list.map(([t, fn]) => ({ fn, done: false }));
+    list.forEach(([t], i) => this.timers.push(setTimeout(() => this.runStep(i), t * S.k)));
+    this.timers.push(setTimeout(() => (this.phase = "done"), (list[list.length - 1][0] + 50) * S.k));
+  }
+  runStep(i) { const s = this.steps[i]; if (s && !s.done) { s.done = true; s.fn(); } }
+  skip() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.ph.classList.add("fast");
+    this.steps.forEach((s, i) => this.runStep(i));
+    this.anims.forEach((a) => { try { a.finish(); } catch (e) {} }); this.anims = [];
+    this.scr.querySelectorAll(".fly").forEach((f) => f.remove());
+    if (this.stopConfetti) this.stopConfetti();
+    this.fin?.querySelectorAll("[data-count]").forEach((el) => (el.textContent = this.fmtCount(el, 1)));
+    this.phase = "done";
+    requestAnimationFrame(() => requestAnimationFrame(() => this.ph.classList.remove("fast")));
+  }
+  finish(manual) {
+    if (this.phase !== "list") return;
+    if (this.open.length) return this.finLeft();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this["fin_" + this.v]();
+    if (reduce) this.skip();
+  }
+
+  // ---- obsah zhrnutia (rovnaký pre všetky varianty) ----
+  summary(o = {}) {
+    const b = this.bought, na = this.na, left = this.open, n = this.total, pr = this.prices;
+    const missing = [...na, ...left];
+    const st = `<div class="stats rv t" style="--d:${o.d ?? 2}">
+      <div class="stat"><b data-count="${b.length}" data-f="int" data-suf=" / ${n}">0 / ${n}</b><small>položiek</small></div>
+      <div class="stat"><b data-count="14" data-f="int" data-suf=" min">0 min</b><small>v obchode</small></div>
+      <div class="stat">${pr ? `<b data-count="${this.sum(b)}" data-f="eur">~0,00 €</b><small>odhad</small>` : `<b class="sm">zo bločku</b><small>ceny</small>`}</div></div>`;
+    const rec = missing.length
+      ? `<div class="chip rv t" style="--d:${(o.d ?? 2) + 1}"><span class="e">🍲</span><span><b>Kapustnica</b><br><small>chýba: ${missing.map((i) => i.n.toLowerCase()).join(", ")}</small></span></div>`
+      : `<div class="chip rv t" style="--d:${(o.d ?? 2) + 1}"><span class="e">🍲</span><span><b>Kapustnica</b><br><small>máte všetky suroviny</small></span></div>`;
+    const keep = missing.length ? `<div class="chip rv a" style="--d:0"><span>${na.length && !left.length ? `Nemali: <b>${na.map((i) => i.n.toLowerCase()).join(", ")}</b><br><small>nechať v zozname na budúce</small>` : `Nekúpené (${missing.length}) nechať v zozname na budúce`}</span><button type="button" class="tg" role="switch" aria-checked="true" aria-label="Nechať nekúpené v zozname" data-act="tg"></button></div>` : "";
+    return { st, rec, keep };
+  }
+  acts(extra = "", tip = "Ceny z bločku spresnia odhad nabudúce.") {
+    return `<div class="acts">${extra}
+      <p class="tip rv a" style="--d:1">${IC.bulb}<span>${tip}</span></p>
+      <button type="button" class="btn pri rv a" style="--d:2" data-act="photo">${IC.cam}Odfotiť bloček</button>
+      <button type="button" class="btn soft rv a" style="--d:3" data-act="later">Bloček neskôr</button>
+      <button type="button" class="lnk rv a" style="--d:4" data-act="back">${IC.undo}Späť k nákupu</button></div>`;
+  }
+  mkFin(cls, html) {
+    const f = document.createElement("div");
+    f.className = "fin " + cls; f.setAttribute("role", "region"); f.setAttribute("aria-label", "Koniec nákupu");
+    f.innerHTML = html; this.scr.insertBefore(f, this.scr.querySelector(".homebar"));
+    this.fin = f; return f;
+  }
+  fmtCount(el, p) {
+    const v = +el.dataset.count * p, s = el.dataset.suf || "";
+    return el.dataset.f === "eur" ? "~" + eur(v) : Math.round(v) + s;
+  }
+  countUp() {
+    const els = [...this.fin.querySelectorAll("[data-count]")], dur = 650 * S.k, t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      els.forEach((el) => (el.textContent = this.fmtCount(el, e)));
+      if (p < 1) this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  toast(msg) {
+    const t = this.scr.querySelector(".ptoast"); t.textContent = msg;
+    this.scr.appendChild(t); requestAnimationFrame(() => t.classList.add("show"));
+  }
+  act(a, el) {
+    if (a === "tg") { el.setAttribute("aria-checked", el.getAttribute("aria-checked") === "true" ? "false" : "true"); return; }
+    if (this.phase === "out") return;
+    if (a === "back") {
+      this.clear(); if (this.stopConfetti) this.stopConfetti();
+      this.phase = "list"; this.cartOpen = true; this.ph.classList.remove("sb-on");
+      return this.render();
+    }
+    this.phase = "out";
+    this.toast(a === "photo" ? "Otvára sa fotoaparát na bloček…" : "Nákup je v histórii · bloček pridáš neskôr");
+    this.timers.push(setTimeout(() => this.reset(), 2200));
+  }
+
+  // ---- A: prstenec ----
+  fin_a() {
+    const s = this.summary();
+    const ring = this.scr.querySelector(".hdr .ring");
+    const f = this.mkFin("fin-a", `
+      <div class="hero">
+        <div class="bigring">
+          <svg viewBox="0 0 120 120"><defs><linearGradient id="gA-${this.v}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs>
+            <circle class="trk" cx="60" cy="60" r="54" stroke-width="8"/><circle class="prg" cx="60" cy="60" r="54" stroke-width="8" style="stroke:url(#gA-${this.v})"/></svg>
+          <span class="disc"></span>
+          <svg class="chk" viewBox="0 0 52 52"><path d="M15 27l7.5 7.5L38 19"/></svg>
+          <i class="rip"></i><i class="rip r2"></i>
+        </div>
+        <h3 class="ttl rv t" style="--d:0">Nákup je hotový</h3>
+        <p class="meta rv t" style="--d:1">Lidl · streda 2. 12.</p>
+      </div>
+      ${s.st}${s.rec}${this.acts(s.keep)}`);
+    const big = f.querySelector(".bigring");
+    big.style.opacity = "0";
+    this.seq([
+      [0, () => {}],
+      [440, () => this.scr.classList.add("a-out")],
+      [560, () => {
+        const sr = this.scr.getBoundingClientRect(), a = ring.getBoundingClientRect(), z = big.getBoundingClientRect();
+        const dx = a.left + a.width / 2 - (z.left + z.width / 2), dy = a.top + a.height / 2 - (z.top + z.height / 2), sc = a.width / z.width;
+        big.style.transition = "none"; big.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`; big.style.opacity = "1";
+        big.getBoundingClientRect();
+        big.style.transition = `transform ${620 * S.k}ms cubic-bezier(.2,.9,.22,1)`; big.style.transform = "none";
+        void sr;
+      }],
+      [1080, () => { f.classList.add("s-chk"); try { navigator.vibrate?.([10, 40, 18]); } catch (e) {} }],
+      [1300, () => { f.classList.add("txt"); this.countUp(); }],
+      [1700, () => f.classList.add("act")],
+    ]);
+  }
+
+  // ---- B: bloček ----
+  fin_b() {
+    const s = this.summary(), pr = this.prices, b = this.bought, na = this.na;
+    const lines = [...b.slice().reverse(), ...na].map((i, x) => `<div class="ln${i.st === "na" ? " na" : ""}" style="--i:${x}"><span>${i.n}</span><i></i><span>${i.st === "na" ? "nemali" : pr ? eur(i.p) : "—"}</span></div>`).join("");
+    const f = this.mkFin("fin-b", `
+      <div class="slot"></div>
+      <div class="pwrap"><div class="paper" aria-label="Odhadovaný bloček">
+        <div class="phd">LIDL<small>2. 12. 2026 · 17:43</small></div>
+        <div class="pl">${lines}
+          <div class="pd ln" style="--i:${b.length + na.length}"></div>
+          ${pr ? `<div class="pt ln" style="--i:${b.length + na.length + 1}"><span>SPOLU (odhad)</span><i></i><span>~${eur(this.sum(b))}</span></div>` : `<div class="pt unk ln" style="--i:${b.length + na.length + 1}"><span>Ceny zapíše bloček</span></div>`}
+          <div class="pf ln" style="--i:${b.length + na.length + 2}">${ks(b.length)} · 14 min v obchode</div>
+        </div>
+        <div class="stamp">NAKÚPENÉ<small>KAPUSTNICA</small></div>
+      </div></div>
+      ${this.acts(s.keep, pr ? "Odfoťte skutočný bloček – odhad sa nahradí presnými cenami." : "Odfoťte bloček – appka si zapamätá ceny a nabudúce ich odhadne.")}`);
+    this.seq([
+      [0, () => this.scr.classList.add("b-out")],
+      [260, () => f.classList.add("s-slot")],
+      [460, () => f.classList.add("s-print")],
+      [460 + 260 + (b.length + na.length + 3) * 85, () => { f.classList.add("s-stamp"); try { navigator.vibrate?.(20); } catch (e) {} }],
+      [460 + 260 + (b.length + na.length + 3) * 85 + 380, () => f.classList.add("txt", "act")],
+    ]);
+  }
+
+  // ---- C: tlačidlo sa rozvinie ----
+  fin_c() {
+    const s = this.summary({ d: 2 });
+    const btn = this.scr.querySelector(".dockbtn");
+    const sr = this.scr.getBoundingClientRect(), r = btn.getBoundingClientRect();
+    const sp = Array.from({ length: 10 }, (_, i) => `<i class="spk" style="--a:${i * 36}deg"></i>`).join("");
+    const f = this.mkFin("fin-c", `
+      <div class="cin">
+        <div class="cchk"><svg viewBox="0 0 80 80"><circle class="cc" cx="40" cy="40" r="34"/><path class="cp" d="M25 41l10 10 20-22"/></svg>${sp}</div>
+        <h3 class="ttl rv t" style="--d:0">Nakúpené</h3>
+        <p class="meta rv t" style="--d:1">Lidl · streda 2. 12.</p>
+      </div>
+      ${s.st}${s.rec}${this.acts(s.keep)}`);
+    const ins = `inset(${r.top - sr.top}px ${sr.right - r.right}px ${sr.bottom - r.bottom}px ${r.left - sr.left}px round 18px)`;
+    f.style.setProperty("--from", ins);
+    this.seq([
+      [0, () => { btn.classList.add("ready"); }],
+      [520, () => { f.classList.add("open"); this.scr.classList.add("c-out"); this.timers.push(setTimeout(() => this.ph.classList.add("sb-on"), 300 * S.k)); }],
+      [1060, () => { f.classList.add("s-chk"); try { navigator.vibrate?.([10, 40, 18]); } catch (e) {} }],
+      [1380, () => { f.classList.add("txt"); this.countUp(); this.ph.classList.add("sb-on"); }],
+      [1720, () => f.classList.add("act")],
+    ]);
+  }
+
+  // ---- D: taška ----
+  fin_d() {
+    const s = this.summary(), b = this.bought;
+    const f = this.mkFin("fin-d", `
+      <div class="hero"><canvas></canvas><span class="glow"></span><span class="bag">🛍️</span><div class="cnt"><b>0</b> / ${b.length} v taške</div></div>
+      <h3 class="ttl rv t" style="--d:0">Všetko je v taške</h3>
+      <p class="meta rv t" style="--d:1">Lidl · streda 2. 12.</p>
+      ${s.st}${s.rec}${this.acts(s.keep)}`);
+    const bag = f.querySelector(".bag"), cnt = f.querySelector(".cnt b");
+    const fly = () => {
+      const fr = f.getBoundingClientRect(), br = bag.getBoundingClientRect();
+      const bx = br.left - fr.left + br.width / 2 - 14, by = br.top - fr.top + br.height * .3 - 14;
+      const list = b.slice(0, 12); let got = 0;
+      list.forEach((it, i) => {
+        const el = document.createElement("span"); el.className = "fly"; el.textContent = it.e; f.appendChild(el);
+        const sx = 30 + Math.random() * (fr.width - 90), sy = 300 + Math.random() * 260;
+        const mx = (sx + bx) / 2 + (Math.random() - .5) * 60, my = Math.min(sy, by) - 70 - Math.random() * 40;
+        const an = el.animate([
+          { transform: `translate(${sx}px,${sy}px) scale(.6)`, opacity: 0 },
+          { transform: `translate(${sx}px,${sy - 10}px) scale(1.1)`, opacity: 1, offset: .12 },
+          { transform: `translate(${mx}px,${my}px) scale(1.15) rotate(${(Math.random() - .5) * 60}deg)`, opacity: 1, offset: .55 },
+          { transform: `translate(${bx}px,${by}px) scale(.45)`, opacity: 1, offset: .92 },
+          { transform: `translate(${bx}px,${by + 8}px) scale(.3)`, opacity: 0 },
+        ], { duration: 560 * S.k, delay: i * 80 * S.k, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "both" });
+        this.anims.push(an);
+        an.onfinish = () => { el.remove(); got++; cnt.textContent = got; bag.classList.remove("sq"); void bag.offsetWidth; bag.classList.add("sq"); };
+      });
+    };
+    this.seq([
+      [0, () => this.scr.classList.add("d-out")],
+      [250, () => f.classList.add("show")],
+      [450, fly],
+      [450 + Math.min(b.length, 12) * 80 + 560, () => { cnt.textContent = b.length; bag.classList.remove("sq"); void bag.offsetWidth; bag.classList.add("pop"); this.confetti(f.querySelector("canvas"), bag); try { navigator.vibrate?.([10, 40, 18]); } catch (e) {} }],
+      [450 + Math.min(b.length, 12) * 80 + 700, () => { f.classList.add("txt"); this.countUp(); }],
+      [450 + Math.min(b.length, 12) * 80 + 1000, () => f.classList.add("act")],
+    ]);
+  }
+  confetti(cv, bag) {
+    const cs = getComputedStyle(this.ph), col = ["--a1", "--a2", "--acc", "--pok"].map((v) => cs.getPropertyValue(v).trim()).concat(["#ffd166"]);
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const c = cv.getContext("2d"); c.scale(dpr, dpr);
+    const br = bag.getBoundingClientRect(), ox = br.left - r.left + br.width / 2, oy = br.top - r.top + br.height * .35;
+    const P = Array.from({ length: 64 }, () => {
+      const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.25, v = 3.2 + Math.random() * 4.2;
+      return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - .5) * .35, w: 4 + Math.random() * 4, h: 7 + Math.random() * 5, c: col[(Math.random() * col.length) | 0] };
+    });
+    const dur = 1500 * S.k, t0 = performance.now(); let alive = true;
+    this.stopConfetti = () => { alive = false; c.clearRect(0, 0, r.width, r.height); };
+    const step = (t) => {
+      if (!alive) return;
+      const p = (t - t0) / dur; c.clearRect(0, 0, r.width, r.height);
+      if (p >= 1) return;
+      const sp = 1 / S.k;
+      P.forEach((q) => {
+        q.vy += .16 * sp; q.vx *= .99; q.x += q.vx * sp; q.y += q.vy * sp; q.r += q.vr * sp;
+        c.save(); c.globalAlpha = 1 - Math.max(0, (p - .55) / .45); c.translate(q.x, q.y); c.rotate(q.r); c.scale(1, Math.cos(q.r * 2)); c.fillStyle = q.c; c.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); c.restore();
+      });
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // ---- ručné ukončenie s nekúpenými: rovnaká obrazovka, bez oslavy ----
+  finLeft() {
+    const s = this.summary({ d: 2 }), b = this.bought;
+    const f = this.mkFin("fin-g", `
+      <div class="gic">🧾</div>
+      <h3 class="ttl rv t" style="--d:0">Ukončiť nákup?</h3>
+      <p class="meta rv t" style="--d:1">${b.length} z ${this.total} kúpených · Lidl</p>
+      ${s.st}${this.acts(s.keep)}`);
+    this.seq([[0, () => f.getBoundingClientRect()], [20, () => f.classList.add("show", "txt")], [200, () => { f.classList.add("act"); this.countUp(); }]]);
+  }
+}
+
+// ---- stránka ----
+const grid = document.getElementById("grid"), tpl = document.getElementById("tpl-card");
+const protos = Object.keys(VARS).map((v) => {
+  const d = VARS[v], card = tpl.content.firstElementChild.cloneNode(true);
+  card.querySelector(".ltr").textContent = v.toUpperCase();
+  card.querySelector("h3").textContent = d.name;
+  card.querySelector(".idea").textContent = d.idea;
+  card.querySelector(".tl").innerHTML = d.tl.map(([t, x]) => `<li><time>${t}</time><span>${x}</span></li>`).join("");
+  card.querySelector(".plus ul").innerHTML = d.plus.map((x) => `<li>${x}</li>`).join("");
+  card.querySelector(".minus ul").innerHTML = d.minus.map((x) => `<li>${x}</li>`).join("");
+  grid.appendChild(card);
+  return new Proto(card, v);
+});
+
+const pals = document.getElementById("pals");
+pals.innerHTML = Object.entries(PAL).map(([k, p]) => `<button type="button" class="sw" data-v="${k}" title="${p.n}" aria-label="${p.n}" style="background:linear-gradient(135deg,${p.dark[0]},${p.light[1]})"></button>`).join("");
+function seg(el, key, cast = (x) => x) {
+  const sync = () => el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[key]) === b.dataset.v)));
+  el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S[key] = cast(b.dataset.v); save(); sync(); protos.forEach((p) => p.reset()); });
+  sync();
+}
+seg(pals, "pal"); seg(document.getElementById("mode"), "mode"); seg(document.getElementById("sit"), "sit"); seg(document.getElementById("speed"), "k", Number);
+})();
+</script>
