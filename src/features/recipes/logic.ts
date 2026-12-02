@@ -46,6 +46,9 @@ export function formatAmount(qty: number, rawUnit: string): string {
   const unit = rawUnit === "pack" ? "bal" : rawUnit;
   if (unit === "podla_chuti") return t("rc.unit.toTaste");
   if (unit === "podla_potreby") return t("rc.unit.asNeeded");
+  // Riadok bez množstva („čerstvo mleté korenie“) nemá čo ukázať – nie „0 undefined“.
+  if (!qty || qty <= 0) return "";
+  if (!unit) return formatNumber(qty, { maximumFractionDigits: 1 });
   if (unit === "g" || unit === "ml" || unit === "kg" || unit === "l") return formatQuantity(qty, unit) ?? "";
   if (unit === "ks") return t("rc.unit.ks", { n: formatNumber(qty, { maximumFractionDigits: 1 }) });
   // Pol a štvrť lyžičky sa píše ako „½ lyžičky“ a „¼ lyžičky“, nie „0,5“ či „0,3 lyžičky“.

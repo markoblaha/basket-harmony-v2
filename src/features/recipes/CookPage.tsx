@@ -161,7 +161,7 @@ export function CookPage() {
   const det: Pick<Step, "done" | "tip" | "more" | "warn"> = st;
   const times = stepTimers(st.text, st.timerMin);
   // Suroviny tohto kroku s množstvom (kniha: podľa slov v texte, inak podľa {odkazov}).
-  const stepIngs = r.book ? stepFoods(st, scaled) : stepIngredients(st.text, scaled);
+  const stepIngs = r.book ? stepFoods(st, scaled, r.steps, i) : stepIngredients(st.text, scaled);
   // Koľko času ešte zostáva: bežiace časovače podľa skutočnosti, ostatné kroky podľa receptu.
   const remain = steps.slice(i).reduce(
     (sum, s2, k) =>
@@ -324,11 +324,12 @@ export function CookPage() {
                 <div className="ck-ing" aria-label={t("ck.forStep")}>
                   {stepIngs.map((x, k) => {
                     const name = metric(x.label || ingName(x));
+                    const amount = r.book ? bookAmount(x) : formatAmount(x.qty, x.unit);
                     return (
                       <span key={`${x.ref ?? x.food}${k}`}>
                         <E k={FOODS[x.food]?.free ? "water" : est.emoji(FOODS[x.food]?.name ?? name, FOODS[x.food]?.cat)} />
                         <b>{name}</b>
-                        <small>{r.book ? bookAmount(x) : formatAmount(x.qty, x.unit)}</small>
+                        {amount && <small>{amount}</small>}
                       </span>
                     );
                   })}
