@@ -6,7 +6,7 @@ Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **n
 |---|---|---|---|---|---|---|
 | Počet | 0 | 7 | 39 | 48 | 7 | 101 |
 
-Stavy: Open 15, Confirmed 10, In Progress 2, Fixed 32, Verified 21, Requires Approval 20, Not Applicable 1.  
+Stavy: Open 15, Confirmed 11, In Progress 2, Fixed 32, Verified 28, Requires Approval 12, Not Applicable 1.  
 Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 8, FUNCTIONAL 4, PRIVACY 3, CONTENT 6, DEVOPS 11.
 
 | ID | Záv. | Stav | Názov | Istota |
@@ -48,14 +48,14 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 | [UI-015](#ui-015) | P2 | Fixed | Nová skupina tém Bistro (Ľan / Noc) – dospelý editoriálny vzhľad | confirmed |
 | [UI-016](#ui-016) | P2 | Fixed | 5 farebných tém (Jantár, Oceán, Smaragd, Indigo, Grafit) namiesto Teplej kuchyne, Skla a Bistra | confirmed |
 | [UI-017](#ui-017) | P2 | Fixed | Jednotné nadpisy a zvýraznenie potreby do receptu vo farbe témy | confirmed |
-| [UI-018](#ui-018) | P2 | Requires Approval | Hláška (toast) je v starom dizajne a má farbu hlavného tlačidla – vyzerá ako tlačidlo, bez ikony | confirmed |
+| [UI-018](#ui-018) | P2 | Verified | Hláška (toast) je v starom dizajne a má farbu hlavného tlačidla – vyzerá ako tlačidlo, bez ikony | confirmed |
 | [UI-020](#ui-020) | P2 | Confirmed | Tri rôzne spodné panely a zdvojené súčiastky (Seg, Stepper, Toggle, 5 avatarov, Button/Btn) – viditeľné rozdiely | confirmed |
-| [UI-021](#ui-021) | P2 | Requires Approval | Päť druhov hlavičiek, nejednotné „Späť“ a hlavné záložky bez nadpisu | confirmed |
-| [UI-026](#ui-026) | P2 | Requires Approval | Žiadne kostry obrazoviek (skeleton) – pri prvom načítaní tri bodky na prázdnej ploche | confirmed |
-| [UI-028](#ui-028) | P2 | Requires Approval | Varenie: krok je stena tučného písma s hustým riadkovaním | confirmed |
+| [UI-021](#ui-021) | P2 | Confirmed | Päť druhov hlavičiek, nejednotné „Späť“ a hlavné záložky bez nadpisu | confirmed |
+| [UI-026](#ui-026) | P2 | Verified | Žiadne kostry obrazoviek (skeleton) – pri prvom načítaní tri bodky na prázdnej ploche | confirmed |
+| [UI-028](#ui-028) | P2 | Verified | Varenie: krok je stena tučného písma s hustým riadkovaním | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
-| [UX-006](#ux-006) | P2 | Requires Approval | Hláška po vytvorení zoznamu je zbytočná (bez slovesa) a ~4 s zakrýva bubliny Často kupuješ | confirmed |
-| [UX-008](#ux-008) | P2 | Requires Approval | Chýbajúce bločky: tri rôzne čísla (59 / 60 / 9+) a červené upozornenia na 4 miestach | confirmed |
+| [UX-006](#ux-006) | P2 | Verified | Hláška po vytvorení zoznamu je zbytočná (bez slovesa) a ~4 s zakrýva bubliny Často kupuješ | confirmed |
+| [UX-008](#ux-008) | P2 | Verified | Chýbajúce bločky: tri rôzne čísla (59 / 60 / 9+) a červené upozornenia na 4 miestach | confirmed |
 | [UX-010](#ux-010) | P2 | Verified | Pomlčka „–“ namiesto sumy pôsobí ako chyba | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
@@ -100,10 +100,10 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
 | [UX-004](#ux-004) | P3 | Fixed | Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup | confirmed |
 | [UX-005](#ux-005) | P3 | Fixed | Domov ukazoval len jeden zoznam – majiteľ musel prechádzať do Nákupov | confirmed |
-| [UX-007](#ux-007) | P3 | Requires Approval | Naraz len jedna hláška – nová prepíše starú (aj chybu) | confirmed |
+| [UX-007](#ux-007) | P3 | Verified | Naraz len jedna hláška – nová prepíše starú (aj chybu) | confirmed |
 | [UX-009](#ux-009) | P3 | Verified | Upozornenia: prepínače svietia naplno, hoci telefón upozornenia zakázal | confirmed |
 | [UX-011](#ux-011) | P3 | Verified | Chybové a prázdne obrazovky každá iná; súhrny pôsobia rozporne | confirmed |
-| [UX-012](#ux-012) | P3 | Requires Approval | Koniec nákupu trvá ~3,5 s do použiteľných tlačidiel | confirmed |
+| [UX-012](#ux-012) | P3 | Verified | Koniec nákupu trvá ~3,5 s do použiteľných tlačidiel | confirmed |
 | [UX-013](#ux-013) | P3 | Verified | Zlúčenie výrobkov sa pýta systémovým oknom prehliadača (window.confirm) | confirmed |
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
 | [CONTENT-003](#content-003) | P4 | Requires Approval | Suroviny z receptu sa v nákupe spájajú a zaokrúhľujú (2 mrkvy + 75 g → 0,25 kg) | confirmed |
@@ -565,7 +565,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 
 ## UI-018
 
-**Hláška (toast) je v starom dizajne a má farbu hlavného tlačidla – vyzerá ako tlačidlo, bez ikony** · UI · P2 · Requires Approval · istota: confirmed
+**Hláška (toast) je v starom dizajne a má farbu hlavného tlačidla – vyzerá ako tlačidlo, bez ikony** · UI · P2 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `components/toast.tsx`, `design.css` (.toast, --ink = --primary)
 - **Aktuálne:** Appka nepoužíva hlášku z mockupu (.bhm .toast – tmavé sklo, ikona), ale starú z design.css: plná pilulka vo farbe --primary (v Jantári oranžovo-hnedá ako Nakupovať); úspech/info/chyba sa líšia len farbou, chyba je celá červená.
@@ -573,7 +573,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 - **Oprava:** Jedna hláška v štýle mockupu (neutrálny podklad, ikona podľa tónu, akcia Vrátiť vpravo); najprv náhľad na schválenie.
 - **Riziko opravy:** nízke
 - **Náročnosť:** M
-- **Poznámky:** Sklenená hláška s ikonou podľa tónu (check-circle / info / warning-circle), chyba s jemným červeným okrajom. Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit f0c9a5c. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení.
+- **Poznámky:** Sklenená hláška s ikonou podľa tónu (check-circle / info / warning-circle), chyba s jemným červeným okrajom. Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit d3b42e9. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
 
 ## UI-020
 
@@ -588,19 +588,19 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 
 ## UI-021
 
-**Päť druhov hlavičiek, nejednotné „Späť“ a hlavné záložky bez nadpisu** · UI · P2 · Requires Approval · istota: confirmed
+**Päť druhov hlavičiek, nejednotné „Späť“ a hlavné záložky bez nadpisu** · UI · P2 · Confirmed · istota: confirmed
 
 - **Oblasť / komponent:** `mockup/ui.tsx` (MkHeader, Back), `components/kit.tsx` (ScreenHeader), MatchPage, recepty/hľadanie, MorePage
 - **Aktuálne:** Veľký nadpis s „‹ Nákupy“; Párovanie s okrúhlou šípkou a malým nadpisom; Hľadanie v jednom riadku; Viac „‹ Späť“ s malým nadpisom v strede; Domov/Nákupy/Recepty/Výdavky bez nadpisu.
 - **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
-- **Oprava:** Dve varianty (záložka / detail), Späť vždy s menom rodiča; nadpisy hlavných záložiek – rozhodnutie majiteľa.
+- **Oprava:** Jednotné hlavičky detailov (Párovanie, Hľadanie) a jednotné „Späť“; hlavné záložky ostávajú bez veľkého nadpisu (rozhodnutie majiteľa 2. 12.).
 - **Riziko opravy:** nízke
 - **Náročnosť:** M
-- **Poznámky:** Časť z etapy 1 (97833af, overené): lišta a prepínače na 320 px, „Späť“ z Nastavení vedie na záložku, odkiaľ človek prišiel. Veľké nadpisy hlavných záložiek: náhľad na vetve claude/quirky-ride-fzrike (commit 12cdc1e) – v rozpore s pokynom majiteľa z 30. 11., čaká na jeho rozhodnutie. Hlavičky Párovania a Hľadania: etapa 3.
+- **Poznámky:** Časť z etapy 1 (97833af, overené): lišta a prepínače na 320 px, „Späť“ z Nastavení vedie na záložku, odkiaľ človek prišiel. Veľké nadpisy hlavných záložiek (náhľad 12cdc1e) majiteľ 2. 12. 2026 zamietol – platí pokyn z 30. 11. (názov len v spodnej lište), v náhľadovej vetve vrátené (3b682cc). Zostáva etapa 3: jednotné hlavičky Párovania a Hľadania a jednotné „Späť“.
 
 ## UI-026
 
-**Žiadne kostry obrazoviek (skeleton) – pri prvom načítaní tri bodky na prázdnej ploche** · UI · P2 · Requires Approval · istota: confirmed
+**Žiadne kostry obrazoviek (skeleton) – pri prvom načítaní tri bodky na prázdnej ploche** · UI · P2 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `components/ui.tsx` Spinner (29 použití: analytika, recept, varenie, párovanie…)
 - **Aktuálne:** Prvé načítanie detailov Výdavkov, receptu a pod. ukáže „Načítavam…“; obsah potom naskočí naraz.
@@ -608,11 +608,11 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 - **Oprava:** Súčiastka Skeleton (riadok, veľké číslo, graf, karta receptu) s leskom, ktorý sa pri Obmedziť pohyb zastaví.
 - **Riziko opravy:** nízke
 - **Náročnosť:** M
-- **Poznámky:** Komponent Skeleton (list, page, detail, recipe, cards) so shimmerom po 250 ms, pri obmedzení pohybu bez pohybu; nasadený na 17 obrazovkách a v HouseholdProvider. Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit 37998a5. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení.
+- **Poznámky:** Komponent Skeleton (list, page, detail, recipe, cards) so shimmerom po 250 ms, pri obmedzení pohybu bez pohybu; nasadený na 17 obrazovkách a v HouseholdProvider. Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit 3ba09ea. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
 
 ## UI-028
 
-**Varenie: krok je stena tučného písma s hustým riadkovaním** · UI · P2 · Requires Approval · istota: confirmed
+**Varenie: krok je stena tučného písma s hustým riadkovaním** · UI · P2 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `features/recipes/CookPage.tsx`, štýly varenia
 - **Aktuálne:** ~22 px tučne, riadkovanie ~1,25, dlhý krok zaberie obrazovku a končí pod tlačidlami; zvýraznené suroviny nevyniknú, lebo tučné je všetko.
@@ -620,7 +620,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 - **Oprava:** Hrúbka 500, riadkovanie 1,45, suroviny tučné vo farbe; súvisí s A11Y-004.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
-- **Poznámky:** Text kroku 26 px / 500 / 1,32 (dlhšie kroky 23 a 21 px); suroviny rovnako hrubé, líšia sa farbou (pokyn 29. 11.). Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit 3d953a2. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení.
+- **Poznámky:** Text kroku 26 px / 500 / 1,32 (dlhšie kroky 23 a 21 px); suroviny rovnako hrubé, líšia sa farbou (pokyn 29. 11.). Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit 5957945. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
 
 ## UX-002
 
@@ -641,7 +641,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 
 ## UX-006
 
-**Hláška po vytvorení zoznamu je zbytočná (bez slovesa) a ~4 s zakrýva bubliny Často kupuješ** · UX · P2 · Requires Approval · istota: confirmed
+**Hláška po vytvorení zoznamu je zbytočná (bez slovesa) a ~4 s zakrýva bubliny Často kupuješ** · UX · P2 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `features/lists/NewListSheet.tsx` / ShoppingHub (toast po vytvorení)
 - **Aktuálne:** Po Vytvoriť: „Zoznam Audit dizajnu 08:00 · zajtra“ nad bublinami častých vecí, ktoré človek práve chce ťukať; zoznam už vidí na obrazovke.
@@ -649,11 +649,11 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 - **Oprava:** Pri vytvorení z Nákupov hlášku vynechať; pri vytvorení inde (hlas, recept) „Zoznam vytvorený · Otvoriť“.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
-- **Poznámky:** Hláška po vytvorení zoznamu odstránená (zoznam sa hneď otvorí). Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit f0c9a5c. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení.
+- **Poznámky:** Hláška po vytvorení zoznamu odstránená (zoznam sa hneď otvorí). Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit d3b42e9. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
 
 ## UX-008
 
-**Chýbajúce bločky: tri rôzne čísla (59 / 60 / 9+) a červené upozornenia na 4 miestach** · UX · P2 · Requires Approval · istota: confirmed
+**Chýbajúce bločky: tri rôzne čísla (59 / 60 / 9+) a červené upozornenia na 4 miestach** · UX · P2 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `features/lists/missing.tsx` (MISSING_MS 30 dní), `HistoryScreens.tsx` (všetky LATER), lišta, avatar
 - **Aktuálne:** Domov a Výdavky „59“ (30 dní), História „Bez bločku · 60“ (bez limitu), lišta „9+“ natrvalo, červená bodka na avatare, červený štítok „chýba bloček“ na každom riadku Histórie – únava z upozornení.
@@ -661,7 +661,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 - **Oprava:** Jedna definícia čísla; odznak len za nové od poslednej návštevy (alebo 7 dní); v Histórii sivý text namiesto červeného štítku. Rozhodnutie majiteľa.
 - **Riziko opravy:** nízke
 - **Náročnosť:** M
-- **Poznámky:** isMissing() – jedno pravidlo (30 dní) pre Domov, Výdavky a Históriu; odznak len za 7 dní (+ bločky na kontrolu); v Histórii sivý text namiesto červeného štítku. Pozn.: odznak v testovacej DB ukazuje 9+ aj tak – 12 bločkov čaká na kontrolu. Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit 0958f51. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení.
+- **Poznámky:** isMissing() – jedno pravidlo (30 dní) pre Domov, Výdavky a Históriu; odznak len za 7 dní (+ bločky na kontrolu); v Histórii sivý text namiesto červeného štítku. Pozn.: odznak v testovacej DB ukazuje 9+ aj tak – 12 bločkov čaká na kontrolu. Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit 762840f. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
 
 ## UX-010
 
@@ -1173,7 +1173,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 
 ## UX-007
 
-**Naraz len jedna hláška – nová prepíše starú (aj chybu)** · UX · P3 · Requires Approval · istota: confirmed
+**Naraz len jedna hláška – nová prepíše starú (aj chybu)** · UX · P3 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `components/toast.tsx` (jeden stav toast)
 - **Aktuálne:** Chyba a hneď po nej informácia: chyba zmizne skôr, než sa dá prečítať.
@@ -1181,7 +1181,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 - **Oprava:** Rad hlášok (vidno jednu, ďalšia po nej), chyba má prednosť.
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
-- **Poznámky:** Rad hlášok: duplicita sa ignoruje, chyba predbehne bežnú (hláška s Vrátiť sa vráti do radu), najviac 3 čakajúce, bežná sa pri čakajúcej skráti na 1,5 s; 7 testov enqueue. Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit f0c9a5c. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení.
+- **Poznámky:** Rad hlášok: duplicita sa ignoruje, chyba predbehne bežnú (hláška s Vrátiť sa vráti do radu), najviac 3 čakajúce, bežná sa pri čakajúcej skráti na 1,5 s; 7 testov enqueue. Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit d3b42e9. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
 
 ## UX-009
 
@@ -1209,7 +1209,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 
 ## UX-012
 
-**Koniec nákupu trvá ~3,5 s do použiteľných tlačidiel** · UX · P3 · Requires Approval · istota: confirmed
+**Koniec nákupu trvá ~3,5 s do použiteľných tlačidiel** · UX · P3 · Verified · istota: confirmed
 
 - **Oblasť / komponent:** `features/lists/FinishScreen.tsx`, `styles/shopdone.css`
 - **Aktuálne:** Snímky: fajka 0 s → rozostrenie ~1,1 s → taška ~2,0 s → konečný stav ~3,4 s; ťuk preskočí, ale nie je to zjavné.
@@ -1217,7 +1217,7 @@ Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11
 - **Oprava:** Celé do ~1,5 s, dlhšia verzia len pri prvom nákupe. Rozhodnutie majiteľa (návrh D).
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
-- **Poznámky:** Posledná položka 300/420 ms, koniec sa otvorí po 80 ms, skrátené animácie tašky; namerané lokálne: otvorenie ~0,5 s, tlačidlá ~1,5 s po poslednom ťuku (predtým ~3,5 s). Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit d63a4f5. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení.
+- **Poznámky:** Posledná položka 300/420 ms, koniec sa otvorí po 80 ms, skrátené animácie tašky; namerané lokálne: otvorenie ~0,5 s, tlačidlá ~1,5 s po poslednom ťuku (predtým ~3,5 s). Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit 568138c. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
 
 ## UX-013
 
