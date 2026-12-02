@@ -151,11 +151,12 @@ export function HomePage() {
   // Práve pridaný nákup a naplánovaný recept (z Receptov): na Domove sa rozsvietia. Stav z navigácie sa hneď zmaže,
   // aby sa pri návrate späť nerozsvietili znova.
   const location = useLocation();
-  const [fresh, setFresh] = useState<{ list: string | null; recipe: string | null; at: number } | null>(null);
+  // missing = nákup práve ukončený bez bločku (Bloček neskôr) → rozsvieti sa karta Treba vybaviť.
+  const [fresh, setFresh] = useState<{ list: string | null; recipe: string | null; missing: string | null; at: number } | null>(null);
   useEffect(() => {
-    const f = (location.state as { fresh?: { list?: string | null; recipe?: string | null } } | null)?.fresh;
+    const f = (location.state as { fresh?: { list?: string | null; recipe?: string | null; missing?: string | null } } | null)?.fresh;
     if (!f) return;
-    setFresh({ list: f.list ?? null, recipe: f.recipe ?? null, at: Date.now() });
+    setFresh({ list: f.list ?? null, recipe: f.recipe ?? null, missing: f.missing ?? null, at: Date.now() });
     navigate(location.pathname, { replace: true, state: null });
   }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -198,6 +199,8 @@ export function HomePage() {
   const freshPlan = fresh?.recipe ? pendingPlans.find((p) => p.recipe_key === fresh.recipe) : undefined;
   const planned = (freshPlan ? [freshPlan, ...pendingPlans.filter((p) => p !== freshPlan)] : pendingPlans).slice(0, 2);
   const today = isoDay(new Date());
+  // karta Treba vybaviť sa rozsvieti, až keď v nej práve ukončený nákup naozaj je (zoznamy sa po ukončení načítajú znova)
+  const freshMissing = !!fresh?.missing && missing.some((l) => l.id === fresh.missing);
 
   const quick: [string, string, () => void][] = [
     ["plus", t("home.qaAdd"), () => (nextLists[0] ? navigate(`/lists/${nextLists[0].id}`) : navigate("/lists?novy=1"))],
@@ -220,6 +223,8 @@ export function HomePage() {
             <HSec title={t("home.todo")}>
               {/* Celá karta je jedno tlačidlo (žiadne vnorené) → panel so všetkými nákupmi bez bločku a akciami pri každom. */}
               <HRow
+                key={freshMissing ? `miss-${fresh!.at}` : "miss"}
+                fresh={freshMissing ? 1 : undefined}
                 g={g}
                 warn
                 lead={

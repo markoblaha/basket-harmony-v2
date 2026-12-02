@@ -394,7 +394,6 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "sp.keepAria": "Keep unbought",
   "sp.photo": "Photograph the receipt",
   "sp.backToShop": "Back to shopping",
-  "sp.savedLater": "The trip is in history · add the receipt later",
   "sp.doneTitle": "Everything's in the bag",
   "sp.endTitle": "Finish shopping?",
   "sp.bagOf": "of {n} in the bag",
@@ -519,5 +518,4 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "sc.discard": "Discard",
   "sc.keep": "Keep",
   "sc.pdf": "PDF document",
-  "sc.laterSaved": "You can photograph the receipt later – it waits on Home under To do.",
 };

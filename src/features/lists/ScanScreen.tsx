@@ -115,8 +115,12 @@ export function ScanScreen() {
     else navigate("/receipts", { replace: true });
   };
   const close = () => {
-    if (afterShop && listId && list?.receipt_state === "NONE")
-      later.mutate({ listId, later: true }, { onSuccess: () => toast.show(t("sc.laterSaved")), onError: (e) => toast.show(errorMessage(e), "error") });
+    // Hneď po nákupe bez fotky: bloček neskôr a Domov s rozsvietenou kartou „Treba vybaviť – Chýba bloček“ (ako „Bloček neskôr“).
+    if (afterShop && listId && list?.receipt_state === "NONE") {
+      later.mutate({ listId, later: true }, { onError: (e) => toast.show(errorMessage(e), "error") });
+      navigate("/", { replace: true, state: { fresh: { missing: listId } } });
+      return;
+    }
     leave();
   };
   /** Nahrá fotky ako jeden doklad. Po nahratí (pár sekúnd) obrazovka zavrie – AI číta na serveri na pozadí. */

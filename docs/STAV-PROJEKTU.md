@@ -38,6 +38,9 @@ v obchode, odhad €), recepty (máš všetko / chýba), čakajúce žiadosti, p
 konečný stav. „Dokončiť nákup · ešte N“ ukáže pokojnú verziu s krúžkom postupu („Ukončiť nákup?“). Volania DB sa nezmenili
 (finish_shopping MOVE/KEEP, bloček neskôr). Overené: `testy/nakup.cjs` 10/10 proti testovacej DB, vizuálne Jantár svetlá,
 Smaragd tmavá, Indigo svetlá na malom displeji 375×667 (bez pretečenia). **Neoverené na skutočnom iPhone.**
+„Bloček neskôr“ (aj Odfotiť bloček → zavrieť bez fotky) vedie na Domov so stavom `fresh.missing` – karta Treba vybaviť
+sa rozsvieti medovým prstencom (::after, lebo rámček karty má !important) so štítkom „Nové“; hlášky sp.savedLater
+a sc.laterSaved sú preč (karta povie to isté).
 
 **Rýchly štart a bloček po častiach (1. 12. 2026 večer, ostrá aj testovacia):** (1) štýly appky (430 kB) už neblokujú
 prvé vykreslenie (`vite.config.ts` asyncCss → preload; úvod v index.html zmizne až po udalosti `bh-css`) – úvod sa pri

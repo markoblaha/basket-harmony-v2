@@ -392,7 +392,6 @@ export const skLs = {
   "sp.keepAria": "Nechať nekúpené",
   "sp.photo": "Odfotiť bloček",
   "sp.backToShop": "Späť k nákupu",
-  "sp.savedLater": "Nákup je v histórii · bloček pridáš neskôr",
   "sp.doneTitle": "Všetko je v taške",
   "sp.endTitle": "Ukončiť nákup?",
   "sp.bagOf": "z {n} v taške",
@@ -517,5 +516,4 @@ export const skLs = {
   "sc.discard": "Zahodiť",
   "sc.keep": "Pokračovať",
   "sc.pdf": "Dokument PDF",
-  "sc.laterSaved": "Bloček môžeš odfotiť neskôr – nájdeš ho na Domove v Treba vybaviť.",
 } as const;

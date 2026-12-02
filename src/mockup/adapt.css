@@ -527,6 +527,22 @@ body.kb-typing .bhm-tabs {
   .bhm .hrow.hhl { animation: none; box-shadow: 0 0 0 3px var(--acc), var(--sh, none); }
   .bhm .hrow .hnew { animation: none; }
 }
+/* Treba vybaviť po „Bloček neskôr“: karta upozornenia má rámček s !important (ten prebije animáciu box-shadow),
+   preto medový prstenec svieti na vlastnej vrstve ::after; štítok „Nové“ v medovej farbe karty. */
+.bhm .hrow.warn.hhl::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  animation: mk-mhlin var(--dur-5) var(--ease-out) .45s both, mk-mhlpulse 1.4s ease-in-out 1.15s 2; }
+.bhm .hrow.warn .hnew { background: var(--honeys); color: var(--honey); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--honey) 45%, transparent); }
+@keyframes mk-mhlin {
+  0% { box-shadow: 0 0 0 0 transparent; }
+  100% { box-shadow: 0 0 0 3px var(--honey), 0 12px 34px -10px color-mix(in srgb, var(--honey) 55%, transparent); }
+}
+@keyframes mk-mhlpulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--honey), 0 12px 34px -10px color-mix(in srgb, var(--honey) 55%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--honey) 35%, transparent), 0 18px 48px -8px color-mix(in srgb, var(--honey) 75%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhm .hrow.warn.hhl::after { animation: none; box-shadow: 0 0 0 3px var(--honey); }
+}
 
 /* Karta s akciou (Domov, Nákupy): plocha karty je skutočné tlačidlo .hit pod obsahom, vnorené tlačidlá sú nad ním
    (prístupnosť: žiadne „tlačidlo v tlačidle“, audit A11Y-001). Vzhľad sa nemení. */

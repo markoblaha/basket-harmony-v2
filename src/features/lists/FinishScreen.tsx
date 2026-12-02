@@ -235,8 +235,8 @@ export function FinishScreen({
       await finish.mutateAsync({ sessionId: session.id, unbought: keep ? "MOVE" : "KEEP" });
       if (receipt === "later") {
         await later.mutateAsync({ listId: list.id, later: true });
-        navigate("/");
-        toast.show(t("sp.savedLater"), "success");
+        // Domov rozsvieti kartu „Treba vybaviť – Chýba bloček“ (stav fresh.missing, HomePage) – tá to povie sama, bez hlášky.
+        navigate("/", { state: { fresh: { missing: list.id } } });
       } else navigate(`/scan?nakup=${list.id}&po=1`);
     } catch (err) {
       toast.show(errorMessage(err), "error");
