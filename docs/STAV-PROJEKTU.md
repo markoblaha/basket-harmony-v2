@@ -1,11 +1,22 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 2. 12. 2026 (audit dizajnu; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 2. 12. 2026 (audit dizajnu – etapa 1 a náhľad; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
-**Audit dizajnu frontendu (2. 12. 2026, len dokument – v appke sa nič nemenilo):** `docs/product-audit/UI_UX_AUDIT.md` –
-appka je pekná, rozloženie bez chýb, ale na „veľké štúdio“ chýba jeden dizajnový systém: hlášky v starom štýle (vyzerajú ako
-tlačidlo), 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon, žiadne kostry pri načítaní, panely bez presunu zamerania pre
-VoiceOver, 3 rôzne počty chýbajúcich bločkov. Postup v 5 etapách a 5 otázok pre majiteľa (kap. 4); čaká na jeho odpoveď.
+**Audit dizajnu frontendu (2. 12. 2026):** `docs/product-audit/UI_UX_AUDIT.md` – appka je pekná, rozloženie bez chýb,
+ale na „veľké štúdio“ chýba jeden dizajnový systém (hlášky v starom štýle, 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon,
+žiadne kostry pri načítaní, panely bez presunu zamerania pre VoiceOver). Postup v 5 etapách, stav v kap. 4 „Stav realizácie“.
+- **Etapa 1 hotová v testovacej appke** (commit `97833af`): UX-010 bez pomlčiek „–“, UX-011 chybová obrazovka a „Recept sa
+  nenašiel“, UX-013 dialóg namiesto `window.confirm`, A11Y-008 hviezdy obchodov, A11Y-009 axe 37× → 0, 320 px lišta,
+  „Späť“ z Nastavení. UX-009 **inak** než v audite: prepínače upozornení sa nestlmia (ovládajú aj oznámenia v appke),
+  vysvetľuje to text pod nimi. Overené na nasadenej testovacej: 24/24, preklikanie a audit-ui 0 nálezov, panely, nákup, pridávanie.
+- **Oprava varenia** (commit `c7f1d80`, testovacia, FUNCTIONAL-003): čip „0 undefined“ a čipy pri kroku z inej časti receptu
+  (stepFoods teraz rešpektuje `ingGroup` ako množstvá v texte; 476 krokov v 282 receptoch). Zvyšok – krok bez skupiny ukazuje
+  celé množstvo pri ďalšej zmienke (voda na varenie = voda do cesta) – je FUNCTIONAL-004, čaká na rozhodnutie.
+- **Náhľad 6 viditeľných návrhov len na vetve `claude/quirky-ride-fzrike`** (https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev,
+  testovacia DB, prihlásenie zvlášť), každý samostatný commit: hláška so sklom a ikonou + rad hlášok + bez hlášky po vytvorení
+  zoznamu (`f0c9a5c`), veľké nadpisy hlavných záložiek (`12cdc1e`, **proti pokynu z 30. 11.**), chýbajúce bločky – odznak
+  7 dní a sivý text v Histórii (`0958f51`), koniec nákupu ~1,5 s (`d63a4f5`), písmo varenia (`3d953a2`), kostry pri
+  načítaní (`37998a5`). Do testovacej appky ich prenesie `git cherry-pick` až po schválení majiteľom (porovnanie Pred/Po so snímkami: https://claude.ai/artifact/Fe6xP4xwwH7cY4rtW8khky). Rozhodnutia pre majiteľa: kap. 4 auditu.
 
 **Treba vybaviť a fotenie bločku nanovo (1. 12. 2026 večer, zatiaľ len testovacia – do `main` čaká na pokyn majiteľa):**
 (1) Domov: karta „Treba vybaviť“ je jedno tlačidlo (žiadne vnorené) → panel `MissingSheet` (`features/lists/missing.tsx`)

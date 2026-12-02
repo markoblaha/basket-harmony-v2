@@ -1171,13 +1171,14 @@
    "fix": "Jedna hláška v štýle mockupu (neutrálny podklad, ikona podľa tónu, akcia Vrátiť vpravo); najprv náhľad na schválenie.",
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "nízke",
-   "complexity": "M"
+   "complexity": "M",
+   "notes": "Sklenená hláška s ikonou podľa tónu (check-circle / info / warning-circle), chyba s jemným červeným okrajom. Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit f0c9a5c. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení."
   },
   {
    "id": "UX-006",
    "category": "UX",
    "severity": "P2",
-   "status": "Confirmed",
+   "status": "Requires Approval",
    "confidence": "confirmed",
    "title": "Hláška po vytvorení zoznamu je zbytočná (bez slovesa) a ~4 s zakrýva bubliny Často kupuješ",
    "area": "`features/lists/NewListSheet.tsx` / ShoppingHub (toast po vytvorení)",
@@ -1185,13 +1186,14 @@
    "fix": "Pri vytvorení z Nákupov hlášku vynechať; pri vytvorení inde (hlas, recept) „Zoznam vytvorený · Otvoriť“.",
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Hláška po vytvorení zoznamu odstránená (zoznam sa hneď otvorí). Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit f0c9a5c. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení."
   },
   {
    "id": "UX-007",
    "category": "UX",
    "severity": "P3",
-   "status": "Confirmed",
+   "status": "Requires Approval",
    "confidence": "confirmed",
    "title": "Naraz len jedna hláška – nová prepíše starú (aj chybu)",
    "area": "`components/toast.tsx` (jeden stav toast)",
@@ -1199,7 +1201,8 @@
    "fix": "Rad hlášok (vidno jednu, ďalšia po nej), chyba má prednosť.",
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Rad hlášok: duplicita sa ignoruje, chyba predbehne bežnú (hláška s Vrátiť sa vráti do radu), najviac 3 čakajúce, bežná sa pri čakajúcej skráti na 1,5 s; 7 testov enqueue. Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit f0c9a5c. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení."
   },
   {
    "id": "UI-019",
@@ -1227,21 +1230,23 @@
    "fix": "Jedna definícia čísla; odznak len za nové od poslednej návštevy (alebo 7 dní); v Histórii sivý text namiesto červeného štítku. Rozhodnutie majiteľa.",
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "nízke",
-   "complexity": "M"
+   "complexity": "M",
+   "notes": "isMissing() – jedno pravidlo (30 dní) pre Domov, Výdavky a Históriu; odznak len za 7 dní (+ bločky na kontrolu); v Histórii sivý text namiesto červeného štítku. Pozn.: odznak v testovacej DB ukazuje 9+ aj tak – 12 bločkov čaká na kontrolu. Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit 0958f51. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení."
   },
   {
    "id": "UX-009",
    "category": "UX",
    "severity": "P3",
-   "status": "Confirmed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Upozornenia: prepínače svietia naplno, hoci telefón upozornenia zakázal",
    "area": "`features/more/` – obrazovka Upozornenia",
    "actual": "Oznam „Upozornenia sú v telefóne zakázané“ a pod ním 6 zapnutých prepínačov vo farbe témy.",
    "fix": "Kým telefón nepovolí, prepínače stlmiť (voľby ostanú uložené), ťuk ukáže, kde povoliť.",
-   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
+   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Vyriešené inak, než navrhoval audit: prepínače sa NEstlmia, lebo ovládajú aj oznámenia v otvorenej appke (stlmenie by klamalo). Kým upozornenia do telefónu nie sú zapnuté, text pod prepínačmi (push.footerAppOnly) vysvetlí, že voľby platia pre upozornenia v appke."
   },
   {
    "id": "UI-020",
@@ -1269,7 +1274,8 @@
    "fix": "Dve varianty (záložka / detail), Späť vždy s menom rodiča; nadpisy hlavných záložiek – rozhodnutie majiteľa.",
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "nízke",
-   "complexity": "M"
+   "complexity": "M",
+   "notes": "Časť z etapy 1 (97833af, overené): lišta a prepínače na 320 px, „Späť“ z Nastavení vedie na záložku, odkiaľ človek prišiel. Veľké nadpisy hlavných záložiek: náhľad na vetve claude/quirky-ride-fzrike (commit 12cdc1e) – v rozpore s pokynom majiteľa z 30. 11., čaká na jeho rozhodnutie. Hlavičky Párovania a Hľadania: etapa 3."
   },
   {
    "id": "UI-022",
@@ -1317,15 +1323,16 @@
    "id": "A11Y-008",
    "category": "A11Y",
    "severity": "P3",
-   "status": "Confirmed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Obľúbený obchod sa líši len farbou hviezdy (ružová vs. čierna, obe plné)",
    "area": "Viac → Moje obchody",
    "actual": "Obľúbený = ružová plná hviezda (mimo palety témy), ostatné = čierna plná; WCAG 1.4.1.",
    "fix": "Obľúbený = plná hviezda vo farbe témy, ostatné = obrys.",
-   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
+   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Obľúbený obchod: plná hviezda vo farbe témy (--acc), ostatné obrys (Phosphor bold)."
   },
   {
    "id": "UI-025",
@@ -1345,7 +1352,7 @@
    "id": "UI-026",
    "category": "UI",
    "severity": "P2",
-   "status": "Confirmed",
+   "status": "Requires Approval",
    "confidence": "confirmed",
    "title": "Žiadne kostry obrazoviek (skeleton) – pri prvom načítaní tri bodky na prázdnej ploche",
    "area": "`components/ui.tsx` Spinner (29 použití: analytika, recept, varenie, párovanie…)",
@@ -1353,35 +1360,38 @@
    "fix": "Súčiastka Skeleton (riadok, veľké číslo, graf, karta receptu) s leskom, ktorý sa pri Obmedziť pohyb zastaví.",
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "nízke",
-   "complexity": "M"
+   "complexity": "M",
+   "notes": "Komponent Skeleton (list, page, detail, recipe, cards) so shimmerom po 250 ms, pri obmedzení pohybu bez pohybu; nasadený na 17 obrazovkách a v HouseholdProvider. Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit 37998a5. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení."
   },
   {
    "id": "UX-010",
    "category": "UX",
    "severity": "P2",
-   "status": "Confirmed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Pomlčka „–“ namiesto sumy pôsobí ako chyba",
    "area": "Detail nákupu (HistoryScreens), karta Odhad nákupu (ListView)",
    "actual": "„SPOLU –“ pri nákupe bez bločku; „Odhad nákupu –“ pri prázdnom zozname alebo všetkom v košíku.",
    "fix": "„Suma príde z bločku · odhad ~X €“; pri prázdnom zozname číslo skryť.",
-   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
+   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Detail nákupu: „Odhad ~X €“, inak „Suma príde z bločku“ / „Suma nie je známa“; karta odhadu: „Všetko je v košíku“ / „Cena zatiaľ neznáma“, nikdy samotná pomlčka."
   },
   {
    "id": "UX-011",
    "category": "UX",
    "severity": "P3",
-   "status": "Confirmed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Chybové a prázdne obrazovky každá iná; súhrny pôsobia rozporne",
    "area": "RecipePage (nenájdený), ListView (neexistuje), App (neznáma adresa), `components/ui.tsx` ErrorState, Bločky, Výdavky Rok",
    "actual": "„Recept sa nenašiel“ len ikona a nadpis bez vysvetlenia a tlačidla; neznáma adresa potichu na Domov; ErrorState v starom banneri; Bločky „0 bločkov · spolu 0,00 €“ nad „Na kontrolu 12“; „▲ 1 617 € viac ako k 2. 12.“ bez „vlani“.",
    "fix": "Jedna súčiastka stavu v štýle mockupu (ikona, nadpis, veta, akcia) podľa vzoru „Zoznam už neexistuje“; doplniť texty súhrnov.",
-   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
+   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Chybová obrazovka v štýle appky (ErrorState), „Recept sa nenašiel“ s cestou späť na detaile aj vo varení, súhrny „December: 0 bločkov · spolu 0,00 €“ a „viac ako vlani k 2. 12.“."
   },
   {
    "id": "UI-027",
@@ -1409,7 +1419,8 @@
    "fix": "Celé do ~1,5 s, dlhšia verzia len pri prvom nákupe. Rozhodnutie majiteľa (návrh D).",
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Posledná položka 300/420 ms, koniec sa otvorí po 80 ms, skrátené animácie tašky; namerané lokálne: otvorenie ~0,5 s, tlačidlá ~1,5 s po poslednom ťuku (predtým ~3,5 s). Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit d63a4f5. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení."
   },
   {
    "id": "A11Y-007",
@@ -1429,29 +1440,31 @@
    "id": "A11Y-009",
    "category": "A11Y",
    "severity": "P3",
-   "status": "Confirmed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Hlasový názov sa nezhoduje s viditeľným textom (axe label-content-name-mismatch, 37×)",
    "area": "grafy Výdavkov (stĺpce), bubliny Často kupuješ, Plán týždňa (.rmain)",
    "actual": "Stĺpec „sep: 681 €“ pri viditeľnom „681“; bublina „Chlieb – ťukaním pridáš kusy“ pri viditeľnom „Chlieb ~1,09 €“ (WCAG 2.5.3).",
    "fix": "Názov začať viditeľným textom, nápovedu do aria-describedby.",
-   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
+   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "axe label-content-name-mismatch 37× → 0: stĺpce grafov (aria-label začína viditeľným mesiacom, medzera medzi textami), čipy výberu (aria-describedby namiesto aria-label), naplánovaný recept (aria-haspopup)."
   },
   {
    "id": "UX-013",
    "category": "UX",
    "severity": "P3",
-   "status": "Confirmed",
+   "status": "Verified",
    "confidence": "confirmed",
    "title": "Zlúčenie výrobkov sa pýta systémovým oknom prehliadača (window.confirm)",
    "area": "`features/analytics/ProductPage.tsx:408`",
    "actual": "Sivé okno prehliadača s adresou stránky mimo vzhľadu appky.",
    "fix": "ConfirmDialog ako pri mazaní zoznamu.",
-   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
+   "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Zlúčenie výrobkov potvrdzuje ConfirmDialog appky namiesto window.confirm."
   },
   {
    "id": "UI-028",
@@ -1465,7 +1478,8 @@
    "fix": "Hrúbka 500, riadkovanie 1,45, suroviny tučné vo farbe; súvisí s A11Y-004.",
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "nízke",
-   "complexity": "S"
+   "complexity": "S",
+   "notes": "Text kroku 26 px / 500 / 1,32 (dlhšie kroky 23 a 21 px); suroviny rovnako hrubé, líšia sa farbou (pokyn 29. 11.). Náhľad na schválenie: vetva claude/quirky-ride-fzrike, https://claude-quirky-ride-fzrike-basket-harmony-v2.markoblaha.workers.dev (testovacia DB), commit 3d953a2. Overené lokálne (build staging, nahlad.cjs) a na adrese náhľadu; do testovacej appky až po schválení."
   },
   {
    "id": "FRONTEND-003",
@@ -1480,6 +1494,52 @@
    "evidence": "Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)",
    "risk": "stredné",
    "complexity": "L"
+  },
+  {
+   "id": "FUNCTIONAL-003",
+   "category": "FUNCTIONAL",
+   "severity": "P2",
+   "status": "Verified",
+   "confidence": "confirmed",
+   "title": "Varenie: čip suroviny „0 undefined“ a množstvá pri kroku z inej časti receptu",
+   "area": "Recepty → Varenie (`/recipes/r/:id/cook`), čipy surovín pod textom kroku",
+   "expected": "Pri kroku len suroviny tej časti receptu, ku ktorej krok patrí, s ich množstvom; riadok bez množstva bez čísla.",
+   "actual": "Pirohy so zemiakovo-tvarohovou plnkou, krok 1 (plnka): „čierne korenie 0 undefined“ a „soľ 1 lyžička (6 g)“ – to je soľ do cesta. Rovnako krok „Krém“ v Alpskej kysnutej knedli ukazoval mlieko 250 ml z cesta namiesto 600 ml z krému.",
+   "repro": "Otvoriť varenie receptu s viacerými skupinami surovín (napr. pirohy_s_bramborovo_tvarohovou_naplni), krok 1.",
+   "files": [
+    "src/features/recipes/logic.ts",
+    "src/features/recipes/kniha.ts",
+    "src/features/recipes/CookPage.tsx"
+   ],
+   "evidence": "Snímka náhľadu 2. 12. (varenie.png); porovnanie starých a nových čipov na všetkých 1417 receptoch testovacej DB: 476 krokov v 282 receptoch správne množstvo alebo odobratý čip z neskoršej časti, žiadna surovina nepribudla; nahlad.cjs „suroviny bez undefined“ OK.",
+   "root_cause": "formatAmount(0, undefined) skladal „0 undefined“; stepFoods nepoznal skupinu kroku (ingGroup), ktorú už rešpektovalo zvýraznenie množstiev v texte (stepAmounts).",
+   "fix": "formatAmount pri nulovom množstve vráti prázdny text (čip ho vynechá); stepFoods berie skupinu kroku ako kontext a vynechá suroviny skupín, ktoré prídu až neskôr – rovnaké pravidlá ako stepAmounts. Testy v logic.test.ts a kniha.test.ts.",
+   "risk": "nízke",
+   "complexity": "S",
+   "source": "Kontrola náhľadu UI-028 (2. 12.)",
+   "notes": "Commit c7f1d80 v testovacej appke (design/v2-mobile-redesign); overené na nasadenej adrese 2. 12.: krok 1 pirohov „zemiaky 250 g | soľ | čierne korenie | cibuľa 2 ks | maslo | tvaroh“ (predtým „soľ 1 lyžička (6 g) | voda 140 ml | … | čierne korenie 0 undefined“)."
+  },
+  {
+   "id": "FUNCTIONAL-004",
+   "category": "FUNCTIONAL",
+   "severity": "P3",
+   "status": "Requires Approval",
+   "confidence": "confirmed",
+   "title": "Varenie: krok bez skupiny ukazuje pri čipe množstvo z niektorej skupiny (voda na varenie = voda do cesta)",
+   "area": "Recepty → Varenie, čipy surovín pri kroku bez skupiny (ingGroup) alebo pri ďalšej zmienke suroviny",
+   "expected": "Čip s množstvom len tam, kde je množstvo jasné – rovnako ako množstvá v texte kroku (prvá zmienka, „druhú cibuľu“ = časť).",
+   "actual": "Pirohy, krok 3 „Vo veľkom hrnci priveďte do varu vodu, osoľte…“: čipy „soľ 1 lyžička | voda 140 ml“ (soľ a voda do cesta); krok 4 „druhú cibuľu“: čip „cibuľa 2 ks“. Krokov bez skupiny s čipom zo skupiny je v testovacej DB 284 v 198 receptoch (nie všetky chybné).",
+   "repro": "Varenie receptu pirohy_s_bramborovo_tvarohovou_naplni, kroky 3 a 4.",
+   "files": [
+    "src/features/recipes/kniha.ts (stepFoods)",
+    "src/features/recipes/CookPage.tsx"
+   ],
+   "evidence": "Výpočet stepFoods nad 1417 receptami testovacej DB (2. 12.).",
+   "root_cause": "Čipy (stepFoods) ukazujú každú spomenutú surovinu s celým množstvom, kým text kroku (stepAmounts) dopĺňa množstvo len pri prvej zmienke a pri časti píše „z 2 ks“.",
+   "fix": "Odporúčanie: čipy odvodiť z toho istého výpočtu ako množstvá v texte (pri ďalšej zmienke čip bez čísla alebo „z …“). Mení to, čo varenie ukazuje, preto najprv rozhodnutie majiteľa.",
+   "risk": "stredné",
+   "complexity": "M",
+   "source": "Kontrola opravy FUNCTIONAL-003 (2. 12.)"
   }
  ]
 }
