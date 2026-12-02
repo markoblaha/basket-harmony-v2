@@ -328,12 +328,37 @@ export function Composer({
   // Bubliny: prázdne pole = časté veci (čo ešte nie je v zozname), pri písaní návrhy k textu.
   const inList = (n: string) => openRef.current.some((i) => sameProduct(i.name, n));
   const freqChip = (p: { name: string; cat: string }): Chip => ({ k: `s:${itemKey(p.name)}`, kind: "prod", name: p.name, cat: p.cat, q0: null, u: null, rec: true });
+  /** Šírka, ktorú by bublina častej veci potrebovala na celý názov a cenu (písmo z radu, meranie cez canvas). */
+  const measure = useRef<CanvasRenderingContext2D | null>(null);
+  const chipWidth = (p: { name: string; cat: string }): number => {
+    const row = stripRef.current;
+    const nameEl = row?.querySelector<HTMLElement>(".bb .bb-t b");
+    const subEl = row?.querySelector<HTMLElement>(".bb .bb-t small");
+    if (!nameEl || !subEl) return 0;
+    measure.current ??= document.createElement("canvas").getContext("2d");
+    const ctx = measure.current;
+    if (!ctx) return 0;
+    const textW = (el: HTMLElement, text: string) => {
+      const cs = getComputedStyle(el);
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      return ctx.measureText(text).width + (parseFloat(cs.letterSpacing) || 0) * text.length;
+    };
+    const e = estimator.est({ name: p.name, quantity: null, unit: null }, listStore);
+    const sub = e ? `~${eur(e.v)}` : t("li.noPrice");
+    // ikona 30 + medzera 9 + okraje 9 a 14 (.bb-m) + 2 px rezerva na zaokrúhlenie
+    return 64 + Math.max(textW(nameEl, p.name), textW(subEl, sub));
+  };
   /** Vrátené veci, ktoré v rade nie sú a nie sú v zozname: najprv do prázdneho miesta, inak na koniec radu. */
   const withBack = (cs: Chip[]): Chip[] => {
     const shown = new Set(cs.filter((x) => x.kind !== "gap").map((x) => itemKey(x.name)));
     const add = poolRef.current.filter((p) => demoted.current.has(itemKey(p.name)) && !shown.has(itemKey(p.name)) && !inList(p.name));
     if (!add.length) return cs;
-    const out = cs.map((x) => (x.kind === "gap" && add.length ? { ...freqChip(add.shift()!), w: x.w } : x));
+    // do prázdneho miesta len vec, ktorej celý názov sa doň zmestí; ostatné na koniec radu
+    const out = cs.map((x) => {
+      if (x.kind !== "gap") return x;
+      const i = add.findIndex((p) => !x.w || chipWidth(p) <= x.w);
+      return i < 0 ? x : { ...freqChip(add.splice(i, 1)[0]!), w: x.w };
+    });
     return [...out, ...add.map(freqChip)];
   };
   const computeChips = (text: string): Chip[] => {
@@ -457,11 +482,19 @@ export function Composer({
         setChips((cs) => {
           const shown = new Set(cs.map((x) => itemKey(x.name)));
           // vrátené veci nenahrádzajú odchádzajúcu bublinu – patria na koniec radu
-          const next = poolRef.current.find((p) => !shown.has(itemKey(p.name)) && !inList(p.name) && !demoted.current.has(itemKey(p.name)));
-          // náhrada preberá šírku miesta; keď nie je čím nahradiť, ostane prázdne miesto – bubliny vedľa sa nepohnú
+          const free = poolRef.current.filter((p) => !shown.has(itemKey(p.name)) && !inList(p.name) && !demoted.current.has(itemKey(p.name)));
+          // Náhrada preberá miesto aj šírku (bubliny vedľa sa nepohnú) a názov musí byť celý: na miesto ide
+          // najčastejšia vec, ktorá sa doň zmestí (keď sa nezmestí žiadna, ostane prázdne miesto). Najčastejšia vec,
+          // ktorá sa nezmestila, sa nestratí – príde na koniec radu (tam nič neposúva).
           const w = b.w ?? undefined;
+          const next = w ? free.find((p) => chipWidth(p) <= w) : free[0];
           const gap: Chip = { k: `gap:${k}`, kind: "gap", name: "", cat: null, q0: null, u: null, rec: false, w };
           const out = cs.map((x) => (x.k === k ? (next ? { ...freqChip(next), w } : gap) : x));
+          if (free[0] && free[0] !== next) {
+            // pred vrátené (zmazané) veci – tie ostávajú úplne na konci
+            const at = out.findIndex((x) => demoted.current.has(itemKey(x.name)));
+            out.splice(at < 0 ? out.length : at, 0, freqChip(free[0]));
+          }
           return withBack(out);
         });
       }, OUT_MS);

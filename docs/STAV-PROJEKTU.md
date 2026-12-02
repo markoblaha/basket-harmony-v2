@@ -9,8 +9,10 @@ najčastejšie kupovaná vec (susedné bubliny sa nepohnú). **Mínus v bubline 
 ikonu ju pod prstom nahradil (ťuk = −1); uberá sa v zozname (ťuk na množstvo, potiahnutie doľava). Keď sa častá vec zo zoznamu zmaže (omylom ťuknutá bublina), vráti sa do
 radu „Často kupuješ“ **na koniec** (pokyn majiteľa: nezavadzia novým veciam) – platí pre ten zoznam, kým je appka spustená
 (`demotedByList` v pamäti), nový zoznam začína pôvodným poradím; počas ťukania sa doplní až po dobehnutí pásika; test krok 14.
-**Rad sa pri výmene nehýbe:** náhrada odídenej bubliny preberá jej miesto aj šírku (`Chip.w`), dlhší názov sa skráti
-(„Úden…“); keď nie je čím nahradiť, ostane neviditeľné miesto (`kind: "gap"`, vrátená vec ho zaplní). Časté veci majú
+**Rad sa pri výmene nehýbe a názvy sú vždy celé (pokyn majiteľa):** náhrada odídenej bubliny preberá jej miesto aj šírku
+(`Chip.w`); na miesto ide najčastejšia vec, ktorej celý názov a cena sa doň zmestia (`chipWidth` – meranie cez canvas
+písmom z radu). Najčastejšia vec, ktorá sa nezmestila, príde na koniec radu (pred vrátené zmazané veci); keď sa nezmestí
+nič, ostane neviditeľné miesto (`kind: "gap"`, vrátená vec ho zaplní, ak sa zmestí). Časté veci majú
 najmenšiu šírku 120 px (`.bb.fq` v pick.css), aby sa do miesta po krátkej veci zmestil bežný názov; test kroky 6 a 13. Okraj ťuknutej bubliny
 v 5 témach znovu viditeľný (palettes.css ho prepisovalo). Rovnako upravený prototyp (`prototyp/src/lists.jsx`, `public/prototyp`
 pregenerovaný – nesie aj staršie zmeny CSS z polish.css). Overené: `testy/pridavanie.cjs` 13/13 (šírka 116 → 116 px, sused

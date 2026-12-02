@@ -66,6 +66,8 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     if (!ok) throw new Error(msg);
   };
   const box = () => page.locator(".dock .field input");
+  /** Názvy v bublinách, ktoré sa nezmestili celé (skrátené „…“). */
+  const cut = () => page.locator(".bb-row .bb .bb-t b").evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 0.5).map((e) => e.textContent));
   const focused = () => page.evaluate(() => document.activeElement?.tagName === "INPUT");
 
   await step("prihlásenie", async () => {
@@ -141,6 +143,8 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     const [c2, n2] = [await chip(), await next()];
     expect(Math.abs(c2.x - c0.x) < 1.5 && Math.abs(c2.width - c0.width) < 1.5, `náhrada má iné miesto: ${Math.round(c0.x)}+${Math.round(c0.width)} → ${Math.round(c2.x)}+${Math.round(c2.width)}`);
     expect(!n0 || Math.abs(n2.x - n0.x) < 1.5, `po výmene sa susedná posunula o ${Math.round(n2.x - n0.x)} px`);
+    const c = await cut();
+    expect(!c.length, `skrátené názvy: ${c.join(", ")}`);
     const rows = (await dbItems(listId)).filter((r) => r.status === "OPEN");
     expect(rows.length === 2, `v databáze: ${JSON.stringify(rows)}`);
     return `${before} → ${after}`;
@@ -244,7 +248,7 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     expect(!(await page.locator(".dock.addwin").count()), "okno ostalo otvorené");
     expect(!(await page.locator(".sheet .sh-head").count()), "otvoril sa detail");
   });
-  await step("ťuk na dve bubliny za sebou: obe sa nahradia na mieste, rad sa vôbec nepohne", async () => {
+  await step("ťuk na dve bubliny za sebou: obe sa nahradia na mieste celými názvami, rad sa vôbec nepohne", async () => {
     await page.waitForTimeout(600);
     const boxes = () => page.locator(".bb-row .bb").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.x * 10) / 10, Math.round(r.width * 10) / 10, e.querySelector(".bb-t b")?.textContent || "·"]; }));
     const b0 = await boxes();
@@ -262,6 +266,8 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
       }
     }
     expect(b1[0][2] !== b0[0][2] && b1[1][2] !== b0[1][2], `bubliny sa nenahradili: ${b1.map((x) => x[2]).join(", ")}`);
+    const c = await cut();
+    expect(!c.length, `skrátené názvy: ${c.join(", ")}`);
     return `${b0.slice(0, 3).map((x) => x[2]).join(", ")} → ${b1.slice(0, 3).map((x) => x[2]).join(", ")}`;
   });
   await step("omylom ťuknutá častá vec: po zmazaní zo zoznamu sa bublina vráti na koniec radu", async () => {
