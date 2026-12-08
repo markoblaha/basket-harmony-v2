@@ -121,6 +121,8 @@ export function ItemRow({
   onQty,
   onDelete,
   onOpen,
+  enter,
+  leaving,
 }: {
   it: Item;
   label: string;
@@ -137,6 +139,10 @@ export function ItemRow({
   onQty: (q: number) => void;
   onDelete: () => void;
   onOpen: () => void;
+  /** Nová položka (pridaná teraz, aj niekým iným) – riadok sa rozbalí. */
+  enter?: boolean;
+  /** Položka zmizla (zmazaná inde) – riadok sa zbalí a potom ho zoznam odstráni. */
+  leaving?: boolean;
 }) {
   const u = unitOf(it.unit);
   const q = qtyOf(it);
@@ -145,8 +151,30 @@ export function ItemRow({
   useEffect(() => {
     if (flash) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [flash]);
+  // Zmena množstva: číslo sa prevalí (nahor pri pridaní, nadol pri ubratí) a štítok jemne pulzne.
+  const prevQ = useRef(q);
+  useEffect(() => {
+    const was = prevQ.current;
+    prevQ.current = q;
+    if (was === q || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const up = q > was;
+    const box = ref.current?.querySelector<HTMLElement>(".qty, .step b");
+    const txt = box?.matches(".qty") ? box.querySelector<HTMLElement>(".qv") : box;
+    const ease = "cubic-bezier(.25,1,.5,1)";
+    txt?.animate([{ transform: `translateY(${up ? 70 : -70}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, easing: ease });
+    if (box?.matches(".qty")) box.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 420, easing: ease });
+  }, [q]);
   return (
-    <SwipeRow atMin={atMin} onPlus={() => onQty(bump(q, u, 1))} onMinus={() => onQty(bump(q, u, -1))} onDelete={onDelete} cls={`${sel ? "sel " : ""}${flash ? "flash" : ""}`} onTap={onOpen}>
+    <SwipeRow
+      atMin={atMin}
+      onPlus={() => onQty(bump(q, u, 1))}
+      onMinus={() => onQty(bump(q, u, -1))}
+      onDelete={onDelete}
+      cls={`${sel ? "sel " : ""}${flash ? "flash" : ""}`}
+      onTap={onOpen}
+      enter={enter}
+      leaving={leaving}
+    >
       <div className="row" ref={ref}>
         <span className="th">
           <E k={em} />
@@ -167,7 +195,7 @@ export function ItemRow({
             }}
             aria-label={t("li.qtyAria", { qty: fmtQty(q, u) })}
           >
-            {fmtQty(q, u)}
+            <span className="qv">{fmtQty(q, u)}</span>
           </button>
         )}
       </div>

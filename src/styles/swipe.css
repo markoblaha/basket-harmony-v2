@@ -1,0 +1,55 @@
+/*
+ * Riadok položky v nákupnom zozname – potiahnutie, pridanie a zmiznutie (SwipeRow v mockup/ui.tsx, pokyn majiteľa 8. 12.).
+ * Jedna premenná --dx (posun) riadi naraz riadok aj farebnú plochu pod ním, --p (0–1) je postup k hranici akcie.
+ * Obe sú registrované, takže návrat sa animuje v CSS jednou krivkou a riadok s plochou sa nikdy nerozídu.
+ */
+@property --dx { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.bhm .swr {
+  transition: --dx 400ms cubic-bezier(.25, 1, .5, 1), --p 400ms cubic-bezier(.25, 1, .5, 1);
+}
+.bhm .swr.drag { transition: none; }
+.bhm .swr.out { transition: --dx 210ms cubic-bezier(.55, 0, .8, .25), --p 210ms linear; }
+.bhm .swr .swfg { transform: translateX(var(--dx)); transition: none; }
+.bhm .swr.drag .swfg, .bhm .swr.out .swfg { will-change: transform; }
+.bhm .swr.leaving { pointer-events: none; }
+
+/* farebná plocha presne na šírku potiahnutia – bez vnútorného odsadenia (to robilo pásiky na okrajoch) */
+.bhm .swr .swbg { display: block; }
+.bhm .swr .swbg > span { padding: 0; gap: 0; transition: background-color 180ms ease, color 180ms ease; }
+/* pred hranicou neutrálna sivá (ešte sa nič nestane), po prekročení plná farba akcie – jasný signál „teraz“ */
+.bhm .swr .swbg .l { width: max(0px, var(--dx)); justify-content: flex-end; }
+.bhm .swr .swbg .r { width: max(0px, calc(-1 * var(--dx))); justify-content: flex-start; }
+.bhm .swr .swbg .l, .bhm .swr .swbg .r { background: color-mix(in srgb, var(--fg) 13%, var(--card)); color: color-mix(in srgb, var(--fg) 78%, transparent); }
+.bhm .swr .swbg.plus.armed .l { background: var(--ok); color: #fff; }
+.bhm .swr .swbg.minus.armed .r { background: var(--honey); color: #fff; }
+.bhm .swr .swbg.del.armed .r { background: var(--danger); color: #fff; }
+
+/* ikona ide s okrajom riadku: postupne sa objaví a narastie, po prekročení hranice poskočí */
+.bhm .swbg .swa {
+  display: flex; align-items: center; gap: 4px; flex: none; padding: 0 22px;
+  font-size: 16px; font-weight: 800; color: inherit; font-variant-numeric: tabular-nums;
+  opacity: clamp(0, calc(var(--p) * 1.7 - .35), 1);
+  transform: scale(calc(.6 + .4 * var(--p)));
+}
+.bhm .swbg .l .swa { transform-origin: right center; }
+.bhm .swbg .r .swa { transform-origin: left center; }
+.bhm .swbg .swa .ico { width: 20px; height: 20px; }
+.bhm .swbg.armed .swa .ico { animation: sw-pop 340ms cubic-bezier(.3, 1.7, .5, 1); }
+.bhm .swbg .swl { max-width: 0; opacity: 0; overflow: hidden; margin-left: 0; transition: max-width 260ms cubic-bezier(.25, 1, .5, 1), opacity 200ms ease, margin 260ms ease; }
+.bhm .swbg.armed .swl { max-width: 120px; opacity: 1; margin-left: 4px; }
+@keyframes sw-pop { 40% { transform: scale(1.32); } }
+
+/* množstvo po +1 / −1: číslo sa prevalí (nahor pri pridaní, nadol pri ubratí) a štítok jemne pulzne */
+.bhm .qty { overflow: hidden; }
+.bhm .qty .qv { display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bhm .swr { transition-duration: 1ms; }
+  .bhm .swbg.armed .swa .ico { animation: none; }
+}
+
+/* farebná plocha v prvom a poslednom riadku kopíruje zaoblenie karty zoznamu */
+.bhm .lst > .swr:first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+.bhm .lst > .swr:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }

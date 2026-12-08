@@ -151,12 +151,19 @@ export function ListView({
   useEffect(() => () => flushDel(), [flushDel]);
 
   const open = items.filter((i) => i.status === "OPEN");
+  // Na vykreslenie: aj práve zmiznuté položky (riadok sa ešte plynulo zbalí), nové položky sa rozbalia.
+  const { rows: shownOpen, leaving } = useWithLeaving(open);
+  const seen = useRef<Set<string> | null>(null);
+  if (seen.current === null && itemsState === "ok") seen.current = new Set(items.map(rowKey));
+  useEffect(() => {
+    if (seen.current) for (const i of items) seen.current.add(rowKey(i));
+  });
   const done = items.filter((i) => i.status !== "OPEN" && !hidden.has(i.id)).sort((a, b) => (b.purchased_at ?? "").localeCompare(a.purchased_at ?? ""));
 
   // Suroviny receptov: poznámka „na Guláš“ (rc.forRecipe) → skupina s receptom.
   const groupOf = useMemo(() => {
     const m = new Map<string, { label: string; plan: RecipePlan; note: string | null }>();
-    for (const it of open) {
+    for (const it of shownOpen) {
       if (!it.note) continue;
       const hit = recipePlans.filter((p) => it.note!.includes(p.recipe_name));
       if (!hit.length) continue;
@@ -166,10 +173,10 @@ export function ListView({
       m.set(it.id, { label, plan: hit[0]!, note: recipeNeed(rest) || null });
     }
     return m;
-  }, [open, recipePlans]);
-  const loose = open.filter((i) => !groupOf.has(i.id)).sort((a, b) => b.created_at.localeCompare(a.created_at));
+  }, [shownOpen, recipePlans]);
+  const loose = shownOpen.filter((i) => !groupOf.has(i.id)).sort((a, b) => b.created_at.localeCompare(a.created_at));
   const groups = new Map<string, { plan: RecipePlan; items: Item[] }>();
-  for (const it of open) {
+  for (const it of shownOpen) {
     const g = groupOf.get(it.id);
     if (!g) continue;
     const x = groups.get(g.label) ?? { plan: g.plan, items: [] };
@@ -214,7 +221,7 @@ export function ListView({
   // win = kópia riadku v okne pridávania (pri písaní); zasvieti a dôjde sa k nej len tam, kde ju práve vidno
   const row = (it: Item, note: string | null, win = false) => (
     <ItemRow
-      key={it.id}
+      key={rowKey(it)}
       it={it}
       label={labelOf(it)}
       em={estimator.emoji(it.name, it.category_id)}
@@ -229,6 +236,8 @@ export function ListView({
       onQty={(q) => setQty(it, q)}
       onDelete={() => del(it)}
       onOpen={() => setSheet({ id: it.id, open: true })}
+      enter={!!seen.current && !seen.current.has(rowKey(it))}
+      leaving={leaving.has(rowKey(it))}
     />
   );
 
@@ -462,4 +471,48 @@ export function ListView({
       <ListMenuSheet list={menuOpen ? list : null} onClose={() => setMenuOpen(false)} onDeleted={() => navigate("/lists")} onClearDone={clearDone} />
     </>
   );
+}
+
+/** Stály kľúč riadku: dočasná položka (bez signálu) a tá istá zo servera majú rovnaké ID požiadavky – riadok sa neprekreslí. */
+const rowKey = (it: Item) => it.client_op_id ?? it.id;
+
+/**
+ * Položky, ktoré zo zoznamu práve zmizli (zmazané tu aj inde), ostanú ešte chvíľu na svojom mieste, aby sa riadok
+ * mohol plynulo zbaliť (SwipeRow leaving) – inak by zmizol naraz a ostatné by poskočili. Rozdiel sa počíta už pri
+ * vykresľovaní, takže riadok nezanikne ani na jeden snímok (zmazanie potiahnutím pokračuje v tom istom riadku).
+ */
+function useWithLeaving(list: Item[], ms = 360): { rows: Item[]; leaving: Set<string> } {
+  type Ghost = { it: Item; idx: number; at: number };
+  const sig = list.map(rowKey).join("|");
+  const last = useRef(list);
+  const [st, setSt] = useState<{ sig: string; ghosts: Map<string, Ghost> }>({ sig, ghosts: new Map() });
+  let ghosts = st.ghosts;
+  if (st.sig !== sig) {
+    const now = new Set(list.map(rowKey));
+    ghosts = new Map(ghosts);
+    for (const k of now) ghosts.delete(k);
+    last.current.forEach((it, idx) => {
+      const k = rowKey(it);
+      if (!now.has(k) && !ghosts.has(k)) ghosts.set(k, { it, idx, at: Date.now() });
+    });
+    setSt({ sig, ghosts });
+  }
+  useEffect(() => {
+    last.current = list;
+  });
+  useEffect(() => {
+    if (!st.ghosts.size) return;
+    const tm = setTimeout(
+      () =>
+        setSt((s) => {
+          const g = new Map([...s.ghosts].filter(([, v]) => Date.now() - v.at < ms - 20));
+          return { ...s, ghosts: g };
+        }),
+      ms,
+    );
+    return () => clearTimeout(tm);
+  }, [st.ghosts, ms]);
+  const rows = [...list];
+  for (const g of [...ghosts.values()].sort((a, b) => a.idx - b.idx)) rows.splice(Math.min(g.idx, rows.length), 0, g.it);
+  return { rows, leaving: new Set(ghosts.keys()) };
 }

@@ -3,7 +3,7 @@
  * (vygenerované z prototyp/css) a platia len vo vnútri obalu <div className="bhm">.
  * Texty idú cez t(), dáta z features/*\/api.ts.
  */
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { shortDish, splitDish, titleSize } from "@/lib/dishName";
 import { useNavigate } from "react-router";
 import { useAuth, useUserId } from "@/features/auth/AuthProvider";
@@ -12,6 +12,7 @@ import { t } from "@/i18n";
 import { ICONS } from "./icons";
 import { EXTRA_ICONS } from "./icons-extra";
 import { memberColor } from "./kit";
+import { haptic } from "@/components/kit";
 import { useUnread } from "@/features/more/notif";
 
 /** Ikona Phosphor. w = fill | bold | regular (ako v mockupe). */
@@ -179,7 +180,29 @@ export function Stepper({ label, onMinus, onPlus, minDisabled }: { label: string
   );
 }
 
-/** Riadok s potiahnutím (mockup SwipeRow): doprava +1, doľava −1, pri minime dlhý ťah = zmazať. */
+/** Za hranicou sa riadok ťahá s odporom (ako guma), nie natvrdo zastaví. */
+const rubber = (v: number, lim: number) => (Math.abs(v) <= lim ? v : Math.sign(v) * (lim + (Math.abs(v) - lim) * 0.35));
+const SW_TH = 64; // +1 / −1
+const SW_DEL = 132; // zmazanie
+const EASE_OUT = "cubic-bezier(.25,1,.5,1)";
+const reducedMotion = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Plynulé zbalenie riadku na nulovú výšku – riadky pod ním sa prirodzene posunú hore a karta zoznamu sa zmenší. */
+function collapseRow(el: HTMLElement) {
+  const h = el.offsetHeight;
+  if (!h) return;
+  el.style.pointerEvents = "none";
+  el.animate([{ height: `${h}px`, opacity: 1 }, { height: "0px", opacity: 0 }], { duration: reducedMotion() ? 120 : 300, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+}
+
+/**
+ * Riadok s potiahnutím (mockup SwipeRow): doprava +1, doľava −1, pri minime dlhší ťah = zmazať.
+ * Pohyb (pokyn majiteľa 8. 12. – „čo najkvalitnejšie“): akcia je pod riadkom presne na šírku potiahnutia (žiadne pásiky
+ * na okrajoch), ikona ide s okrajom riadku a rastie; po prekročení hranice farba zosýtnie, ikona poskočí a telefón ťukne.
+ * Riadok sa vracia jednou plynulou krivkou (--dx sa animuje v CSS, riadok aj farebná plocha sú stále zarovnané).
+ * Zmazanie: riadok odíde doľava, farebná plocha zaplní šírku a riadok sa zbalí – ostatné sa plynulo posunú.
+ * enter = nová položka sa rozbalí z nulovej výšky, leaving = položka zmizla (zmazaná inde) a riadok sa zbalí.
+ */
 export function SwipeRow({
   children,
   onPlus,
@@ -189,6 +212,8 @@ export function SwipeRow({
   cls = "",
   onTap,
   disabled,
+  enter,
+  leaving,
 }: {
   children: ReactNode;
   onPlus?: () => void;
@@ -198,20 +223,53 @@ export function SwipeRow({
   cls?: string;
   onTap?: () => void;
   disabled?: boolean;
+  enter?: boolean;
+  leaving?: boolean;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
   const [dx, setDx] = useState(0);
-  const [gone, setGone] = useState(false);
+  const [drag, setDrag] = useState(false);
+  const [out, setOut] = useState(false);
+  // vzhľad akcie zamrznutý pri pustení prsta, kým sa riadok nevráti (po −1 na minimum sa nesmie prepnúť na kôš)
+  const [held, setHeld] = useState<string | null>(null);
   const st = useRef<{ x: number; y: number; lock: "x" | "y" | null } | null>(null);
   const dxRef = useRef(0);
+  const armedRef = useRef(false);
+  const heldTm = useRef<ReturnType<typeof setTimeout>>(undefined);
   // po potiahnutí prehliadač pošle aj „click“ – ten nesmie otvoriť detail
   const swiped = useRef(false);
+  const delMode = !!atMin && !!onDelete;
+  const thOf = (v: number) => (v > 0 ? SW_TH : delMode ? SW_DEL : SW_TH);
+  const canGo = (v: number) => (v > 0 ? !!onPlus : delMode || (!atMin && !!onMinus));
+  const isArmed = (v: number) => v !== 0 && Math.abs(v) >= thOf(v) && canGo(v);
+  useEffect(() => () => clearTimeout(heldTm.current), []);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!enter || !el || reducedMotion()) return;
+    for (const a of el.getAnimations({ subtree: true })) a.cancel(); // vývojový režim spúšťa efekt dvakrát – meria sa skutočná výška
+    const h = el.offsetHeight;
+    el.animate([{ height: "0px" }, { height: `${h}px` }], { duration: 360, easing: EASE_OUT });
+    const fg = el.querySelector<HTMLElement>(".swfg");
+    if (!fg) return;
+    fg.animate([{ opacity: 0, transform: "translateY(-10px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 60, easing: EASE_OUT, fill: "backwards" });
+    // potom jemné podsvietenie vo farbe témy, aby bolo vidieť, čo pribudlo (aj keď to pridal niekto iný)
+    const tint = getComputedStyle(el).getPropertyValue("--accs").trim();
+    const base = getComputedStyle(fg).backgroundColor;
+    if (tint) fg.animate([{ backgroundColor: tint }, { backgroundColor: tint, offset: 0.35 }, { backgroundColor: base }], { duration: 1500, delay: 200, easing: "ease-out", fill: "backwards" });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (leaving && !out && ref.current) collapseRow(ref.current);
+  }, [leaving]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const set = (v: number) => {
     dxRef.current = v;
     setDx(v);
   };
   const down = (e: React.PointerEvent) => {
-    if (disabled) return;
+    if (disabled || out || leaving) return;
     swiped.current = false;
+    armedRef.current = false;
     st.current = { x: e.clientX, y: e.clientY, lock: null };
   };
   const move = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -221,48 +279,95 @@ export function SwipeRow({
     const ddy = e.clientY - s.y;
     if (s.lock == null && (Math.abs(ddx) > 8 || Math.abs(ddy) > 8)) {
       s.lock = Math.abs(ddx) > Math.abs(ddy) ? "x" : "y";
-      if (s.lock === "x") e.currentTarget.setPointerCapture(e.pointerId);
+      if (s.lock === "x") {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        clearTimeout(heldTm.current);
+        setHeld(null);
+        setDrag(true);
+      }
     }
-    if (s.lock === "x") set(Math.max(-170, Math.min(110, ddx)));
+    if (s.lock !== "x") return;
+    // smer bez akcie sa len jemne pohne (guma), aby bolo cítiť, že tam nič nie je
+    const v = canGo(ddx) ? rubber(ddx, thOf(ddx) + 20) : rubber(ddx, 0) * 0.4;
+    const a = isArmed(v);
+    if (a !== armedRef.current) {
+      armedRef.current = a;
+      if (a) haptic(10);
+    }
+    set(v);
+  };
+  const settle = (look: string) => {
+    setHeld(look);
+    clearTimeout(heldTm.current);
+    heldTm.current = setTimeout(() => setHeld(null), 420);
+    set(0);
   };
   const up = () => {
     const s = st.current;
     st.current = null;
     if (!s) return;
+    setDrag(false);
     if (s.lock !== "x") return set(0);
     swiped.current = true;
     const d = dxRef.current;
-    if (d > 60) onPlus?.();
-    else if (d < -130 && atMin && onDelete) {
-      setGone(true);
-      setTimeout(() => onDelete(), 220);
-      return;
-    } else if (d < -60 && !atMin) onMinus?.();
-    set(0);
+    const look = hintOf(d);
+    if (!isArmed(d)) return settle(look);
+    if (d > 0) {
+      onPlus?.();
+      return settle(look);
+    }
+    if (!delMode) {
+      onMinus?.();
+      return settle(look);
+    }
+    // zmazanie: riadok dôjde doľava, potom sa zbalí; položka sa zmaže hneď na začiatku zbaľovania (hláška Vrátiť príde včas)
+    const el = ref.current;
+    setHeld(look);
+    setOut(true);
+    set(-(el?.offsetWidth ?? 420) - 24);
+    setTimeout(() => {
+      if (el) collapseRow(el);
+      onDelete?.();
+    }, reducedMotion() ? 60 : 210);
   };
-  const hint = dx > 30 ? "plus" : dx < -30 ? (atMin ? (dx < -130 ? "del go" : "del") : "minus") : "";
+  function hintOf(v: number) {
+    if (v > 0) return `plus${isArmed(v) ? " armed" : ""}`;
+    if (v < 0) return `${delMode ? "del" : "minus"}${isArmed(v) ? " armed" : ""}`;
+    return "";
+  }
+  const look = drag ? hintOf(dx) : (held ?? hintOf(dx));
+  const th = thOf(dx);
+  const p = out ? 1 : Math.min(1, Math.abs(dx) / th);
+  const del = look.startsWith("del");
   return (
-    <div className={`swr ${cls}${gone ? " gone" : ""}${dx ? " mv" : ""}`} style={{ "--dx": `${dx}px` } as CSSProperties}>
-      <div className={`swbg ${hint}`} aria-hidden="true">
+    <div
+      ref={ref}
+      className={`swr ${cls}${drag ? " drag" : ""}${out ? " out" : ""}${leaving ? " leaving" : ""}`}
+      style={{ "--dx": `${dx}px`, "--p": p } as CSSProperties}
+    >
+      <div className={`swbg ${look}`} aria-hidden="true">
         <span className="l">
-          <I n="plus" w="bold" />1
+          <span className="swa">
+            <I n="plus" w="bold" />1
+          </span>
         </span>
         <span className="r">
-          {atMin ? (
-            <>
-              <I n="trash" />
-              {dx < -130 ? t("li.swDelete") : t("li.swFurther")}
-            </>
-          ) : (
-            <>
-              <I n="minus" w="bold" />1
-            </>
-          )}
+          <span className="swa">
+            {del ? (
+              <>
+                <I n="trash" w="bold" />
+                <span className="swl">{t("li.swDelete")}</span>
+              </>
+            ) : (
+              <>
+                <I n="minus" w="bold" />1
+              </>
+            )}
+          </span>
         </span>
       </div>
       <div
         className="swfg"
-        style={{ transform: dx ? `translateX(${dx}px)` : undefined, transition: dx && st.current ? "none" : undefined }}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}

@@ -2,6 +2,20 @@
 
 Aktualizované 8. 12. 2026 (nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Riadok položky v zozname – potiahnutie, pridanie, zmiznutie (8. 12. 2026, pokyn majiteľa, testovacia):** majiteľ poslal
+snímky: pri potiahnutí ostávali na okrajoch zelené/oranžové pásiky (vnútorné odsadenie farebných plôch malo prednosť,
+plocha nemala nikdy nulovú šírku), text „Ťahať ďalej“ bol odrezaný a farby skákali. Teraz (`SwipeRow` v `mockup/ui.tsx`,
+štýly `src/styles/swipe.css`): jedna registrovaná premenná `--dx` posúva riadok aj farebnú plochu naraz (návrat jednou
+krivkou bez prekmitu), `--p` je postup k hranici; pred hranicou je plocha neutrálne sivá, po prekročení plná farba akcie
+(+1 zelená, −1 medová, zmazanie červená), ikona poskočí a telefón ťukne; za hranicou sa ťahá s odporom. Ikona ide s okrajom
+riadku. Zmazanie: riadok odíde doľava, červená zaplní šírku s „Zmazať“, riadok sa zbalí na nulovú výšku a ostatné sa
+plynulo posunú (hláška Vrátiť príde hneď). Nová položka (aj od iného člena) sa rozbalí z nulovej výšky a krátko podsvieti;
+položka zmazaná inde sa zbalí (`useWithLeaving` v `ListView.tsx` drží zmiznutý riadok 360 ms, kľúč riadku
+`client_op_id ?? id`). Množstvo po +1/−1 sa prevalí a štítok pulzne. Text „Ťahať ďalej“ (`li.swFurther`) zrušený,
+`li.swDelete` = „Zmazať“. Overené: video snímky (posun, návrat, zmazanie, pridanie) Oceán tmavá a Jantár svetlá,
+`testy/pridavanie.cjs` 15/15, preklikanie zoznam+nákupy 10 vzhľadov 0 nálezov, `npm run check`. Testovacie položky
+z overovania zmazané. **Neoverené na skutočnom iPhone.**
+
 **Domov – podržanie prsta na nákupe (8. 12. 2026, pokyn majiteľa, testovacia):** podržanie (500 ms) veľkej karty
 najbližšieho nákupu aj riadku ďalšieho nákupu otvorí rovnaké možnosti zoznamu ako na karte Nákupy (`ListMenuSheet`:
 premenovať, obchod, kopírovať, zmazať); `useHold` v `components/kit.tsx` pohltí klik po pustení prsta a na vnorenom
