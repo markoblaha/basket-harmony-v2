@@ -22,9 +22,13 @@ Variť pri recepte na dnes, na konci karta „Naplánovať jedlo“, najviac 10 
 sa jemne objaví), (e) **bez preblikávania**: Domov čaká na zoznamy, počty položiek aj plán receptov (`recipe-plans` je nový
 kľúč v `lib/offlineCache.ts` KEEP, takže pri bežnom otvorení je všetko hneď z pamäte telefónu) – predtým na chvíľu ukázal
 „0 položiek“, nákupy sa preusporiadali a názov nákupu z receptov sa po sekunde prepísal; (f) riadok v zoskupenej karte sa pri
-ťuknutí len podsvieti (štandard iOS), nezmenší sa. **Majiteľ odmietol** (8. 12., „to je otrasné“) novú kostru načítania
-v tvare Domova a postupné objavovanie skupín – ostáva pôvodná kostra `Skeleton kind="page"` (schválená 2. 12.); odložené
-v `git stash` „Domov – načítanie“. Neskúšať znova bez jeho pokynu.
+ťuknutí len podsvieti (štandard iOS), nezmenší sa; (g) pri prvom otvorení bez údajov v telefóne kostra v tvare Domova
+(`Skeleton kind="home"`, štýly `.sk-home` v home.css) a skupiny sa potom objavia postupne zhora (`.home-a.hin`, 380 ms,
+odstup 50 ms; pri návrate na Domov z inej záložky nie), karta receptu počas načítania knihy jemne lesklá (`.hrc-wait`).
+Majiteľ (g) najprv odmietol („to je otrasné“ – reagoval na snímky kostry pri umelo spomalenom internete), potom názor zmenil
+a chcel celé profesionálne doladenie vrátane animácií. Hlášky na Domove (chyba pri Nakupovať, Nemám s Vrátiť) prezreté
+v 2 vzhľadoch bez zápisu do DB (`page.route`) – bez zmeny. Overené: preklikanie domov 10 vzhľadov, audit 390/320 + axe,
+`testy/nakup.cjs` 10/10, `npm run check`.
 
 **Bubliny „Často kupuješ“ sa po ťuknutí nezväčšia (2. 12. 2026, pokyn majiteľa, testovacia):** bublina si pri prvom
 ťuknutí zamkne šírku (`Composer` v `features/lists/ListParts.tsx`, `Burst.w`), počet kusov je odznak v rohu ikony (`.bb-ic .bb-n`),

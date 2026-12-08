@@ -185,6 +185,10 @@ export function HomePage() {
     return () => clearTimeout(tm);
   }, [fresh]);
 
+  // Domov sa práve načítal (bola kostra) → skupiny sa jemne objavia postupne zhora; pri návrate na Domov (údaje
+  // sú v pamäti) nie – opakovaná animácia by appku spomaľovala.
+  const [fromSkel] = useState(() => lists.isPending || stats.isPending || plans.isPending);
+
   const { open, missing } = useMemo(() => {
     const all = lists.data ?? [];
     const now = Date.now();
@@ -199,7 +203,7 @@ export function HomePage() {
   // Domov sa ukáže až s hotovými údajmi (zoznamy, počty položiek, plán receptov – všetko je aj v pamäti telefónu, takže
   // pri bežnom otvorení hneď): inak by na chvíľu ukázal „0 položiek“, nákupy by sa preusporiadali a názov nákupu
   // z receptov („Vyprážaný rezeň…“) by sa po sekunde prepísal. Obsah sa nesmie meniť pod rukami.
-  if (lists.isPending || stats.isPending || plans.isPending) return <Skeleton kind="page" />;
+  if (lists.isPending || stats.isPending || plans.isPending) return <Skeleton kind="home" />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
 
   // Všetky prebiehajúce nákupy domácnosti – vlastná sekcia „Aktívne nákupy“ navrchu.
@@ -238,7 +242,7 @@ export function HomePage() {
 
   return (
     <div className="stack">
-      <MkHeader title={t("nav.home")} bodyClass="home-a" right={<HelpBtn screen="home" />}>
+      <MkHeader title={t("nav.home")} bodyClass={`home-a${fromSkel ? " hin" : ""}`} right={<HelpBtn screen="home" />}>
           <FirstSteps g={g} />
           {/* Chýbajúce bločky: pásik s upozornením bez nadpisu – podrobnosti a akcie sú v paneli po ťuknutí
               (pokyn majiteľa 8. 12.). Celý pásik je jedno tlačidlo (žiadne vnorené). */}
@@ -339,7 +343,7 @@ export function HomePage() {
                     <div
                       key={fr ? `${p.id}-${fresh!.at}` : p.id}
                       role="listitem"
-                      className={`hrc-card has-hit${wait || pic ? "" : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
+                      className={`hrc-card has-hit${wait ? " hrc-wait" : pic ? "" : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
                       style={fr ? ({ "--hd": `${(fr - 1) * 420}ms` } as React.CSSProperties) : undefined}
                       ref={freshRef(fr)}
                     >

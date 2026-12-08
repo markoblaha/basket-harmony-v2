@@ -187,9 +187,38 @@
 .bhm .hgrp .hqa { gap: 8px; }
 .bhm .hgrp .hqab { border-radius: 22px; }
 
+/* ---------------------------------------------------------------- načítanie */
+/* Kostra Domova (Skeleton kind="home", len pri prvom otvorení bez údajov v telefóne) – rovnaké rozmery ako hotové
+ * panely, takže obsah „dosadne“ na svoje miesto. */
+.bh-skel.sk-home { gap: 14px; padding: 8px 16px 40px; }
+.bh-skel .sk-pan { display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 30px; box-shadow: inset 0 0 0 1px rgb(var(--pal-t, 128 128 128) / .2); background: rgb(var(--pal-t, 128 128 128) / .05); }
+.bh-skel .sk-ph { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 6px 2px; }
+.bh-skel .sk-pi { width: 34px; height: 34px; border-radius: 11px; flex: none; }
+.bh-skel .sk-hero { height: 206px; border-radius: 22px; }
+.bh-skel .sk-pan .sk-card { border-radius: 22px; padding: 0; }
+.bh-skel .sk-pan .sk-row { min-height: 70px; padding: 0 14px; }
+.bh-skel .sk-strip { display: flex; gap: 10px; overflow: hidden; margin-right: -8px; }
+.bh-skel .sk-rc2 { flex: none; width: 150px; height: 204px; border-radius: 22px; }
+
+/* Karta receptu, kým sa načíta kniha: ten istý jemný lesk ako kostra (nie náhradná ikona, ktorú by vymenila fotka). */
+.bhm .hrc-card.hrc-wait { overflow: hidden; background-color: color-mix(in srgb, var(--fg) 9%, transparent); }
+.bhm .hrc-card.hrc-wait::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; transform: translateX(-100%); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .14), transparent); animation: bh-shine 1.4s ease-in-out infinite;
+}
+
+/* Prvé zobrazenie po kostre: skupiny sa objavia postupne zhora (krátko – appka nesmie pôsobiť pomaly). */
+.bhm .home-a.hin > :not(.hhl) { animation: home-in 380ms var(--ease-out) both; }
+.bhm .home-a.hin > :nth-child(2) { animation-delay: 50ms; }
+.bhm .home-a.hin > :nth-child(3) { animation-delay: 100ms; }
+.bhm .home-a.hin > :nth-child(4) { animation-delay: 150ms; }
+.bhm .home-a.hin > :nth-child(n + 5) { animation-delay: 200ms; }
+@keyframes home-in { from { opacity: 0; transform: translateY(10px); } }
+
 @media (prefers-reduced-motion: reduce) {
   .bhm .hlist > .hrow.hhl { animation: none; background-color: color-mix(in srgb, var(--acc) 14%, transparent); box-shadow: inset 0 0 0 2px var(--acc); }
   .bhm .hhero.hhl { animation: none; box-shadow: 0 0 0 3px var(--acc), var(--prish); }
   .bhm .hhero, .bhm .hgrp-h > button, .bhm .hrc-card { transition: none; }
-  .bhm .hrc-card.hhl, .bhm .hrc-ph { animation: none; }
+  .bhm .hrc-card.hhl, .bhm .hrc-ph, .bhm .home-a.hin > * { animation: none; }
+  .bhm .hrc-card.hrc-wait::after { animation: none; display: none; }
 }

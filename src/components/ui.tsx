@@ -187,9 +187,10 @@ export function Spinner({ label }: { label?: string }) {
  * Kostra obrazovky pri prvom načítaní (UI-026): sivé obrysy budúcich kariet s jemným leskom namiesto bodiek na prázdnej
  * ploche – obsah potom „dosadne“ na svoje miesto. Objaví sa až po 250 ms (rýchle načítanie nič nepreblikne);
  * pri „Obmedziť pohyb“ bez lesku. Tvar: page = hlavná obrazovka, detail = veľké číslo + graf + riadky (Výdavky),
- * recipe = fotka + nadpis + suroviny, cards = mriežka kariet receptov, list = len riadky (vnútri hotovej obrazovky).
+ * recipe = fotka + nadpis + suroviny, cards = mriežka kariet receptov, list = len riadky (vnútri hotovej obrazovky),
+ * home = Domov (panel nákupov s veľkou kartou a panel receptov s fotkami).
  */
-export function Skeleton({ kind = "list", rows = 5 }: { kind?: "page" | "detail" | "recipe" | "list" | "cards"; rows?: number }) {
+export function Skeleton({ kind = "list", rows = 5 }: { kind?: "page" | "home" | "detail" | "recipe" | "list" | "cards"; rows?: number }) {
   const lines = (n: number) =>
     Array.from({ length: n }, (_, i) => (
       <div className="sk-row" key={i}>
@@ -203,7 +204,7 @@ export function Skeleton({ kind = "list", rows = 5 }: { kind?: "page" | "detail"
     ));
   return (
     <div className={`bh-skel sk-${kind}`} role="status" aria-busy="true" aria-label={t("common.loading")}>
-      {kind === "page" && (
+      {(kind === "page" || kind === "home") && (
         <div className="sk-head">
           <i className="sk sk-circ" />
           <i className="sk sk-circ" />
@@ -222,7 +223,31 @@ export function Skeleton({ kind = "list", rows = 5 }: { kind?: "page" | "detail"
           </div>
         </>
       )}
-      {kind === "cards" ? (
+      {kind === "home" ? (
+        // Domov: rovnaký tvar ako hotová obrazovka (pásik bločkov, panel nákupov s veľkou kartou, panel receptov s fotkami),
+        // aby po načítaní nič neposkočilo.
+        <>
+          <div className="sk-pan">
+            <div className="sk-ph">
+              <i className="sk sk-pi" />
+              <i className="sk sk-l" style={{ width: "34%" }} />
+            </div>
+            <i className="sk sk-hero" />
+            <div className="sk-card">{lines(2)}</div>
+          </div>
+          <div className="sk-pan">
+            <div className="sk-ph">
+              <i className="sk sk-pi" />
+              <i className="sk sk-l" style={{ width: "28%" }} />
+            </div>
+            <div className="sk-strip">
+              <i className="sk sk-rc2" />
+              <i className="sk sk-rc2" />
+              <i className="sk sk-rc2" />
+            </div>
+          </div>
+        </>
+      ) : kind === "cards" ? (
         <div className="sk-grid">
           {Array.from({ length: 4 }, (_, i) => (
             <div className="sk-rc" key={i}>
