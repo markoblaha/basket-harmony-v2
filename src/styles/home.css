@@ -52,7 +52,11 @@
   background-repeat: no-repeat; background-size: calc(100% - 72px) 1px; background-position: 72px 0;
 }
 .g .bhm .hlist > .hrow.card:first-child { background-image: none; }
-.bhm .hlist > .hrow.tapc:active { background-color: var(--card2); }
+/* Ťuk na riadok v zoskupenej karte: len podsvietenie riadku (štandard iOS), nie zmenšenie či nadvihnutie celej karty. */
+.bhm .hlist > .hrow.tapc { transition: background-color 160ms var(--ease-out); }
+.bhm .hlist > .hrow.tapc:is(:active, :hover) { transform: none; box-shadow: none; }
+@media (hover: hover) { .bhm .hlist > .hrow.tapc:hover { background-color: color-mix(in srgb, var(--fg) 4%, transparent); } }
+.bhm .hlist > .hrow.tapc:active { background-color: var(--card2); transition-duration: 60ms; }
 .bhm .hlist > .has-hit > .hit:focus-visible { box-shadow: inset 0 0 0 2px var(--acc); }
 /* Práve pridaný riadok v zoskupenej karte: rozsvieti sa vnútri (krúžok okolo by karta orezala). */
 .bhm .hlist > .hrow.hhl { animation: home-rowhl 2.6s var(--ease-out) calc(.45s + var(--hd, 0ms)) both; }
@@ -128,6 +132,9 @@
 .bhm .hrc-card > .hit:focus-visible { box-shadow: inset 0 0 0 3px var(--acc); }
 .bhm .hrc-card:has(> .hit:active) { transform: scale(.97); }
 .bhm .hrc-card { transition: transform var(--dur-2) var(--ease-out); }
+/* Fotka receptu je vlastná vrstva pod prechodom – po načítaní sa jemne objaví (nevyskočí). */
+.bhm .hrc-ph { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center; background-repeat: no-repeat; animation: home-fade 420ms var(--ease-out) both; }
+@keyframes home-fade { from { opacity: 0; } }
 .bhm .hrc-em { position: absolute; left: 50%; top: 34%; width: 76px; height: 76px; transform: translate(-50%, -50%); pointer-events: none; }
 .bhm .hrc-day {
   position: absolute; top: 10px; left: 10px; z-index: 1; max-width: calc(100% - 20px); pointer-events: none;
@@ -184,5 +191,5 @@
   .bhm .hlist > .hrow.hhl { animation: none; background-color: color-mix(in srgb, var(--acc) 14%, transparent); box-shadow: inset 0 0 0 2px var(--acc); }
   .bhm .hhero.hhl { animation: none; box-shadow: 0 0 0 3px var(--acc), var(--prish); }
   .bhm .hhero, .bhm .hgrp-h > button, .bhm .hrc-card { transition: none; }
-  .bhm .hrc-card.hhl { animation: none; }
+  .bhm .hrc-card.hhl, .bhm .hrc-ph { animation: none; }
 }

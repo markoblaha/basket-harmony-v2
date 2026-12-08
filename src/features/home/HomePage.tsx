@@ -196,7 +196,10 @@ export function HomePage() {
     };
   }, [lists.data]);
 
-  if (lists.isPending) return <Skeleton kind="page" />;
+  // Domov sa ukáže až s hotovými údajmi (zoznamy, počty položiek, plán receptov – všetko je aj v pamäti telefónu, takže
+  // pri bežnom otvorení hneď): inak by na chvíľu ukázal „0 položiek“, nákupy by sa preusporiadali a názov nákupu
+  // z receptov („Vyprážaný rezeň…“) by sa po sekunde prepísal. Obsah sa nesmie meniť pod rukami.
+  if (lists.isPending || stats.isPending || plans.isPending) return <Skeleton kind="page" />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
 
   // Všetky prebiehajúce nákupy domácnosti – vlastná sekcia „Aktívne nákupy“ navrchu.
@@ -330,16 +333,18 @@ export function HomePage() {
                   const sub = list ? t("rk.ingInSame") : r ? recipeTime(r) : "";
                   const fr = p === freshPlan ? (freshList ? 2 : 1) : undefined;
                   const pic = a.big ?? a.pic;
+                  // kniha receptov sa načítava neskôr – dovtedy pokojné pozadie, nie náhradná ikona, ktorú by hneď vymenila fotka
+                  const wait = !r && recipes.isPending;
                   return (
                     <div
                       key={fr ? `${p.id}-${fresh!.at}` : p.id}
                       role="listitem"
-                      className={`hrc-card has-hit${pic ? ` pic-${pic}` : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
+                      className={`hrc-card has-hit${wait || pic ? "" : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
                       style={fr ? ({ "--hd": `${(fr - 1) * 420}ms` } as React.CSSProperties) : undefined}
                       ref={freshRef(fr)}
                     >
                       <button type="button" className="hit" aria-label={t("rk.paAria", { name: p.recipe_name })} onClick={() => setPlanOpen(p.id)} />
-                      {!pic && <E k={a.e} cls="hrc-em" />}
+                      {!wait && (pic ? <i key={pic} className={`hrc-ph pic-${pic}`} aria-hidden="true" /> : <E k={a.e} cls="hrc-em" />)}
                       <span className={`hrc-day${due ? " due" : ""}`}>{cap(planDayText(p, list?.planned_for))}</span>
                       <div className="hrc-tx">
                         <b>

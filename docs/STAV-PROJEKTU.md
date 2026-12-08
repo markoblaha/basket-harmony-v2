@@ -17,6 +17,14 @@ zmršťoval na výšku panela – riadky sa prekrývali a za ~8. nákupom sa ned
 platí pre všetky panely so zoznamom). Overené lokálne proti testovacej DB: snímky 10 vzhľadov, preklikanie domov+uvítanie
 10 vzhľadov aj 360 px 0 nálezov, audit 390/320 px + axe 0, panely 8/8, `testy/nakup.cjs` 10/10, `npm run check`.
 **Neoverené na skutočnom iPhone.**
+Doplnené v ten istý deň: (d) naplánované recepty ako **fotky vedľa seba** (`.hrc-strip`, posúvanie do strany, štítok dňa,
+Variť pri recepte na dnes, na konci karta „Naplánovať jedlo“, najviac 10 receptov; fotka = veľká `a.big`, vrstva `.hrc-ph`
+sa jemne objaví), (e) **bez preblikávania**: Domov čaká na zoznamy, počty položiek aj plán receptov (`recipe-plans` je nový
+kľúč v `lib/offlineCache.ts` KEEP, takže pri bežnom otvorení je všetko hneď z pamäte telefónu) – predtým na chvíľu ukázal
+„0 položiek“, nákupy sa preusporiadali a názov nákupu z receptov sa po sekunde prepísal; (f) riadok v zoskupenej karte sa pri
+ťuknutí len podsvieti (štandard iOS), nezmenší sa. **Majiteľ odmietol** (8. 12., „to je otrasné“) novú kostru načítania
+v tvare Domova a postupné objavovanie skupín – ostáva pôvodná kostra `Skeleton kind="page"` (schválená 2. 12.); odložené
+v `git stash` „Domov – načítanie“. Neskúšať znova bez jeho pokynu.
 
 **Bubliny „Často kupuješ“ sa po ťuknutí nezväčšia (2. 12. 2026, pokyn majiteľa, testovacia):** bublina si pri prvom
 ťuknutí zamkne šírku (`Composer` v `features/lists/ListParts.tsx`, `Burst.w`), počet kusov je odznak v rohu ikony (`.bb-ic .bb-n`),
