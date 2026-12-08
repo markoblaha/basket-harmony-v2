@@ -2,6 +2,13 @@
 
 Aktualizované 8. 12. 2026 (nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Domov – podržanie prsta na nákupe (8. 12. 2026, pokyn majiteľa, testovacia):** podržanie (500 ms) veľkej karty
+najbližšieho nákupu aj riadku ďalšieho nákupu otvorí rovnaké možnosti zoznamu ako na karte Nákupy (`ListMenuSheet`:
+premenovať, obchod, kopírovať, zmazať); `useHold` v `components/kit.tsx` pohltí klik po pustení prsta a na vnorenom
+tlačidle (Nakupovať) menu neotvára. **Zmazanie zoznamu je hneď, bez potvrdzovacieho kroku** (všade, aj v detaile zoznamu):
+zoznam sa len archivuje a hláška má Vrátiť. Overené v prehliadači proti testovacej DB (podržanie riadku aj karty, zmazanie,
+Vrátiť, krátky ťuk otvorí zoznam), `npm run check`. **Neoverené na skutočnom iPhone.**
+
 **Domov – skupiny v paneloch (8. 12. 2026, pokyn majiteľa, testovacia):** majiteľovi Domov pôsobil ako „jeden veľký mix
 bublín“ (medzera medzi skupinami ≈ medzera medzi kartami, nadpis zapadol). Zo 4 obrázkových návrhov si vybral fúziu 1 + 2 + 3:
 (a) chýbajúce bločky = pásik s upozornením **bez nadpisu „Treba vybaviť“** (`HRow cls="hmiss"`, ťuk = `MissingSheet`),

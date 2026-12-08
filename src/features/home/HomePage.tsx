@@ -8,6 +8,7 @@ import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { ErrorState, Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
+import { useHold } from "@/components/kit";
 import { useUserId } from "@/features/auth/AuthProvider";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useProfiles } from "@/features/household/api";
@@ -28,6 +29,7 @@ import { FirstSteps, HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur0, relDay, storeKeyOf } from "@/mockup/kit";
 import { LiveShopCard } from "@/features/lists/LiveShopCard";
 import { MissingSheet } from "@/features/lists/missing";
+import { ListMenuSheet } from "@/features/lists/ListMenuSheet";
 import { shortDish } from "@/lib/dishName";
 
 const MONTH_MS = 30 * 86_400_000;
@@ -79,6 +81,7 @@ function HRow({
   foot,
   live,
   cls,
+  hold,
 }: {
   lead: ReactNode;
   title: string;
@@ -98,12 +101,15 @@ function HRow({
   fresh?: number;
   /** Ďalšia trieda (napr. hmiss = pásik chýbajúcich bločkov). */
   cls?: string;
+  /** Podržanie prstom (useHold) – napr. možnosti zoznamu. */
+  hold?: ReturnType<typeof useHold>;
 }) {
   return (
     <div
       className={`card hrow${cls ? ` ${cls}` : ""}${g ? " glass2" : ""}${warn ? " warn" : ""}${onClick ? " tapc has-hit" : ""}${fresh ? " hhl" : ""}${foot ? " hfeat" : ""}${live ? " hlive" : ""}`}
       style={fresh ? ({ "--hd": `${(fresh - 1) * 420}ms` } as React.CSSProperties) : undefined}
       ref={freshRef(fresh)}
+      {...hold}
     >
       {/* Klikateľná plocha celej karty ako skutočné tlačidlo pod obsahom – akcia (napr. Nakupovať) je nad ním,
           takže nie je „tlačidlo v tlačidle“ (audit A11Y-001). Klávesnica aj čítačka ho nájdu, ťuk funguje všade. */}
@@ -163,6 +169,7 @@ export function HomePage() {
   const names = useProfiles().data;
   // panel akcií naplánovaného receptu (ťuk na riadok)
   const [planOpen, setPlanOpen] = useState<string | null>(null);
+  const [menuFor, setMenuFor] = useState<ShoppingList | null>(null);
   // panel „Chýbajúce bločky“ (ťuk na kartu Treba vybaviť)
   // Je v adrese (/?bloky=1), aby sa po kroku späť z nákupu alebo fotenia panel otvoril znova (nie holý Domov).
   const [params, setParams] = useSearchParams();
@@ -284,6 +291,7 @@ export function HomePage() {
                 going={myListSession(heroList.id)}
                 recipes={pendingPlans.filter((p) => p.list_id === heroList.id).map((p) => p.recipe_name)}
                 fresh={freshList === heroList ? 1 : undefined}
+                onMenu={setMenuFor}
                 key={freshList === heroList && fresh ? `${heroList.id}-${fresh.at}` : heroList.id}
               />
             )}
@@ -296,6 +304,7 @@ export function HomePage() {
                     open={stats.data?.get(l.id)?.open ?? 0}
                     recipes={pendingPlans.filter((p) => p.list_id === l.id).map((p) => p.recipe_name)}
                     fresh={freshList === l ? 1 : undefined}
+                    onMenu={setMenuFor}
                     key={freshList === l && fresh ? `${l.id}-${fresh.at}` : l.id}
                   />
                 ))}
@@ -402,6 +411,8 @@ export function HomePage() {
       </MkHeader>
       <div className="tab-space" />
       <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
+      {/* Podržanie prsta na nákupe = rovnaké možnosti ako na karte Nákupy (premenovať, obchod, zmazať s Vrátiť). */}
+      <ListMenuSheet list={menuFor} onClose={() => setMenuFor(null)} />
     </div>
   );
 }
@@ -434,8 +445,9 @@ function useListMeta(list: ShoppingList, open: number) {
  * Najbližší nákup – veľká hlavná karta vo farbe témy (pokyn majiteľa 8. 12., návrh 3): štítok „Najbližší nákup · deň“,
  * veľký názov, údaje ako štítky a jediná hlavná akcia obrazovky Nakupovať. Ťuk na kartu otvorí zoznam.
  */
-function NextHero({ list, open, going, recipes, fresh }: { list: ShoppingList; open: number; going: boolean; recipes: string[]; fresh?: number }) {
+function NextHero({ list, open, going, recipes, fresh, onMenu }: { list: ShoppingList; open: number; going: boolean; recipes: string[]; fresh?: number; onMenu: (l: ShoppingList) => void }) {
   const navigate = useNavigate();
+  const hold = useHold(() => onMenu(list));
   const { go, pending } = useGoShop(list, going);
   const meta = useListMeta(list, open);
   const k = storeKeyOf(list.name);
@@ -445,6 +457,7 @@ function NextHero({ list, open, going, recipes, fresh }: { list: ShoppingList; o
       className={`hhero has-hit${fresh ? " hhl" : ""}`}
       style={fresh ? ({ "--hd": `${(fresh - 1) * 420}ms` } as React.CSSProperties) : undefined}
       ref={freshRef(fresh)}
+      {...hold}
     >
       <button type="button" className="hit" aria-label={t("home.listAria", { name: list.name })} onClick={() => navigate(`/lists/${list.id}`)} />
       <div className="hhero-top">
@@ -484,8 +497,9 @@ function NextHero({ list, open, going, recipes, fresh }: { list: ShoppingList; o
  * Ikona: logo obchodu, inak košík (nie písmeno – vyzeralo ako avatar človeka).
  * Názov a recepty pod ním: recipeTrip (2+ recepty v zozname z receptu = „Nákup na recepty“, recepty pod sebou).
  */
-function NextRow({ list, g, open, recipes, fresh }: { list: ShoppingList; g: boolean; open: number; recipes: string[]; fresh?: number }) {
+function NextRow({ list, g, open, recipes, fresh, onMenu }: { list: ShoppingList; g: boolean; open: number; recipes: string[]; fresh?: number; onMenu: (l: ShoppingList) => void }) {
   const navigate = useNavigate();
+  const hold = useHold(() => onMenu(list));
   const meta = useListMeta(list, open);
   const k = storeKeyOf(list.name);
   const day = list.planned_for ? relDay(list.planned_for) : t("trip.noDay");
@@ -496,6 +510,7 @@ function NextRow({ list, g, open, recipes, fresh }: { list: ShoppingList; g: boo
       g={g}
       lead={k ? <StoreTile k={k} n={list.name} s={44} /> : <span className="th ic"><I n="basket" /></span>}
       onClick={() => navigate(`/lists/${list.id}`)}
+      hold={hold}
       fresh={fresh}
       label={t("home.listAria", { name: list.name })}
       title={trip.title}

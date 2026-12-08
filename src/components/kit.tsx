@@ -507,6 +507,52 @@ export function useLongPress({ onLong, onTap, ms = 500 }: { onLong?: () => void;
   };
 }
 
+/**
+ * Podržanie prstom na karte, ktorá má ťuk vyriešený vlastným tlačidlom (.hit): po 500 ms zavolá onLong
+ * a pohltí klik, ktorý po pustení prsta nasleduje (inak by sa po menu otvoril aj zoznam). Podržanie
+ * na vnorenom tlačidle (napr. Nakupovať) menu neotvára.
+ */
+export function useHold(onLong: () => void, ms = 500) {
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const fired = useRef(false);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const stop = () => {
+    clearTimeout(timer.current);
+    start.current = null;
+  };
+  return {
+    onPointerDown(e: React.PointerEvent) {
+      fired.current = false;
+      stop();
+      const b = (e.target as HTMLElement).closest("button, a");
+      if (b && !b.classList.contains("hit")) return;
+      start.current = { x: e.clientX, y: e.clientY };
+      timer.current = setTimeout(() => {
+        fired.current = true;
+        haptic(20);
+        onLong();
+      }, ms);
+    },
+    onPointerMove(e: React.PointerEvent) {
+      if (start.current && (Math.abs(e.clientX - start.current.x) > 10 || Math.abs(e.clientY - start.current.y) > 10)) stop();
+    },
+    onPointerUp: stop,
+    onPointerLeave: stop,
+    onPointerCancel: stop,
+    onClickCapture(e: React.MouseEvent) {
+      if (fired.current) {
+        fired.current = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    onContextMenu(e: React.MouseEvent) {
+      e.preventDefault();
+    },
+  };
+}
+
 /* ------------------------------------------------------------------ potvrdenie (dialóg v strede)
  * Ako v prototype: nadpis, vysvetlenie, Zrušiť + potvrdzujúce tlačidlo (pri nevratnej akcii červené).
  * Zatvorí sa ťuknutím mimo, klávesou Escape alebo Zrušiť.
