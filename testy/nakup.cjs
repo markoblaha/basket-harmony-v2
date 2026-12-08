@@ -1,7 +1,7 @@
 /**
  * Tok nákupu cez obrazovky, ako ho robí človek: nový zoznam → 3 položky (písaním) → Nakupovať →
  * Dokončiť skôr („Ukončiť nákup?“, Späť) → zvyšok do košíka → koncová obrazovka s taškou sama → Späť k nákupu →
- * Dokončiť nákup → Bloček neskôr (Domov rozsvieti kartu Treba vybaviť) → zoznam je v Histórii nákupov.
+ * Dokončiť nákup → Bloček neskôr (Domov rozsvieti pásik chýbajúcich bločkov) → zoznam je v Histórii nákupov.
  * Zapisuje do testovacej databázy (vznikne zoznam „Tok nákupu …“ v testovacej domácnosti).
  *
  * Spustenie: E2E_EMAIL=… E2E_PASSWORD=… node testy/nakup.cjs [adresa] [priečinok na fotky]
@@ -122,7 +122,7 @@ if (!EMAIL || !PASSWORD) {
     await page.mouse.click(196, 300);
     await page.getByRole("button", { name: "Bloček neskôr" }).waitFor({ timeout: 1500 });
   });
-  await step("Bloček neskôr → Domov, rozsvieti sa karta Treba vybaviť s týmto nákupom", async () => {
+  await step("Bloček neskôr → Domov, rozsvieti sa pásik chýbajúcich bločkov s týmto nákupom", async () => {
     await page.getByRole("button", { name: "Bloček neskôr" }).click();
     await page.waitForURL((u) => u.pathname === "/", { timeout: 10000 });
     const card = page.locator(".hrow.warn.hhl");
