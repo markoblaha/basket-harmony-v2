@@ -1,6 +1,22 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 2. 12. 2026 (audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 8. 12. 2026 (nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Domov – skupiny v paneloch (8. 12. 2026, pokyn majiteľa, testovacia):** majiteľovi Domov pôsobil ako „jeden veľký mix
+bublín“ (medzera medzi skupinami ≈ medzera medzi kartami, nadpis zapadol). Zo 4 obrázkových návrhov si vybral fúziu 1 + 2 + 3:
+(a) chýbajúce bločky = pásik s upozornením **bez nadpisu „Treba vybaviť“** (`HRow cls="hmiss"`, ťuk = `MissingSheet`),
+(b) každá skupina je jemne orámovaný panel vo farbe témy (`HGroup`, `.hgrp` – podfarbenie a okraj z `--pal-t`, hlavička
+vnútri: ikona v prechode `--pri`, názov, počet „29 otvorených“ / „1 naplánovaný“, odkaz ako kapsula), (c) najbližší nákup
+s položkami = veľká karta `NextHero` (`.hhero`, prechod hlavných tlačidiel témy, štítok „Najbližší nákup · deň“, údaje ako
+štítky, biele tlačidlo Nakupovať), ďalšie nákupy a recepty sú riadky v jednej karte s tenkými čiarami (`HList`, `.hlist`).
+Skupina receptov sa volá „Recepty“ (nadpis „Naplánované recepty“ sa vedľa „Plán týždňa“ zalamoval). Keď niekto nakupuje,
+hlavná je karta aktívneho nákupu a nákupy sú len riadky. Štýly `src/styles/home.css`, len premenné tém. **Farby skupín
+zámerne nie sú rôzne** (návrh 2 mal oranžovú/modrú/zelenú) – v 5 témach by vznikla dúha a oranžová by splývala s Jantárom;
+skupiny rozlišuje panel, ikona a tvar obsahu. Popri tom oprava staršej chyby: v paneli Chýbajúce bločky sa zoznam
+zmršťoval na výšku panela – riadky sa prekrývali a za ~8. nákupom sa nedalo posunúť (`.sh-body > .lst` v `mockup/adapt.css`,
+platí pre všetky panely so zoznamom). Overené lokálne proti testovacej DB: snímky 10 vzhľadov, preklikanie domov+uvítanie
+10 vzhľadov aj 360 px 0 nálezov, audit 390/320 px + axe 0, panely 8/8, `testy/nakup.cjs` 10/10, `npm run check`.
+**Neoverené na skutočnom iPhone.**
 
 **Bubliny „Často kupuješ“ sa po ťuknutí nezväčšia (2. 12. 2026, pokyn majiteľa, testovacia):** bublina si pri prvom
 ťuknutí zamkne šírku (`Composer` v `features/lists/ListParts.tsx`, `Burst.w`), počet kusov je odznak v rohu ikony (`.bb-ic .bb-n`),

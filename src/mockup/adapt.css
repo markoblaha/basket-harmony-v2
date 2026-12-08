@@ -604,3 +604,8 @@ body.kb-typing .bhm-tabs {
 .bhm.bhm-recipe .rhero2 .gal-d { bottom: calc(var(--fade) + 26px); }
 .bhm.bhm-recipe .rhero2.rbook :is(.gal-l, .phs-cnt) { bottom: 44px; }
 .bhm.bhm-recipe .rhero2.rbook .gal-d { bottom: 80px; }
+
+/* Panel s posúvaním (.sh-body je flex stĺpec): zoznam v ňom sa nesmie zmršťovať na výšku panela – inak sa riadky
+ * stlačili (dlhý názov prekryl dátum) a zoznam s overflow: hidden orezal všetko za ~8. riadkom (Chýbajúce bločky
+ * s 59 nákupmi ukázali len 8 a ďalej sa nedalo posunúť). Opravené 8. 12. 2026. */
+.bhm .sh-body > .lst, .bhm .mlst > .mtrip { flex-shrink: 0; }
