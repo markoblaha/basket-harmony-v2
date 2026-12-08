@@ -216,13 +216,13 @@ export function HomePage() {
   const restLists = heroList ? nextLists.slice(1) : nextLists;
   const myListSession = (id: string) => (sessions.data ?? []).some((s) => s.shopper_id === me && s.list_id === id);
   const listById = new Map((lists.data ?? []).map((l) => [l.id, l]));
-  // dva najbližšie neuvarené (podľa dňa v pláne alebo dňa nákupu, bez dňa na konci)
+  // neuvarené recepty (podľa dňa v pláne alebo dňa nákupu, bez dňa na konci) – v páse fotiek najviac 10
   const pendingPlans = (plans.data ?? [])
     .filter((p) => p.status === "PENDING")
     .sort((a, b) => planSortKey(a, a.list_id ? listById.get(a.list_id)?.planned_for : null).localeCompare(planSortKey(b, b.list_id ? listById.get(b.list_id)?.planned_for : null)));
-  // práve naplánovaný recept je vždy medzi dvoma ukázanými (prvý)
+  // práve naplánovaný recept je v páse fotiek prvý
   const freshPlan = fresh?.recipe ? pendingPlans.find((p) => p.recipe_key === fresh.recipe) : undefined;
-  const planned = (freshPlan ? [freshPlan, ...pendingPlans.filter((p) => p !== freshPlan)] : pendingPlans).slice(0, 2);
+  const planned = (freshPlan ? [freshPlan, ...pendingPlans.filter((p) => p !== freshPlan)] : pendingPlans).slice(0, 10);
   const today = isoDay(new Date());
   // karta Treba vybaviť sa rozsvieti, až keď v nej práve ukončený nákup naozaj je (zoznamy sa po ukončení načítajú znova)
   const freshMissing = !!fresh?.missing && missing.some((l) => l.id === fresh.missing);
@@ -316,41 +316,56 @@ export function HomePage() {
           </HGroup>
 
           <HGroup icon="cooking-pot" title={t("nav.recipes")} sub={pendingPlans.length ? tn("home.plannedCount", pendingPlans.length) : undefined} link={t("home.weekPlan")} onLink={() => navigate("/recipes")}>
-            <HList>
-              {planned.length ? (
-                planned.map((p) => {
+            {planned.length ? (
+              // Fotky receptov vedľa seba, posúvanie do strany (návrh 3, pokyn majiteľa 8. 12.); na konci karta „Naplánovať jedlo“.
+              <div className="hrc-strip" role="list" aria-label={t("home.plannedAria")}>
+                {planned.map((p) => {
                   const r = recipes.find(p.recipe_key);
                   const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
                   const list = p.list_id ? listById.get(p.list_id) : undefined;
                   const day = p.planned_on || list?.planned_for || null;
-                  // Variť sa ponúka, až keď je deň variť (dnes alebo už bol); recept na neskôr má len šípku – ťuk otvorí možnosti.
+                  // Variť sa ponúka, až keď je deň variť (dnes alebo už bol); recept na neskôr – ťuk otvorí možnosti.
                   const due = !!day && day <= today;
-                  // Názov nákupu sa neopakuje (je v sekcii Nákupy) – stačí, či sú suroviny kúpené / v nákupe.
-                  const sub = cap([planDayText(p, list?.planned_for), list ? t("rk.ingInSame") : r ? recipeTime(r) : ""].filter(Boolean).join(" · "));
+                  // Názov nákupu sa neopakuje (je v skupine Nákupy) – stačí, či sú suroviny v nákupe.
+                  const sub = list ? t("rk.ingInSame") : r ? recipeTime(r) : "";
+                  const fr = p === freshPlan ? (freshList ? 2 : 1) : undefined;
+                  const pic = a.big ?? a.pic;
                   return (
-                    <HRow
-                      key={p.id}
-                      g={g}
-                      lead={a.pic ? <span className={`th tph pic-${a.pic}`} /> : <span className={`th bg-${a.bg}`}><E k={a.e} /></span>}
-                      onClick={() => setPlanOpen(p.id)}
-                      fresh={p === freshPlan ? (freshList ? 2 : 1) : undefined}
-                      label={t("rk.paAria", { name: p.recipe_name })}
-                      title={shortDish(p.recipe_name)}
-                      sub={sub}
-                      action={
-                        due ? (
-                          <Btn cls="soft sm" onClick={stopThen(() => navigate(`/recipes/r/${encodeURIComponent(p.recipe_key)}/cook`))} label={t("home.cook", { name: p.recipe_name })}>
+                    <div
+                      key={fr ? `${p.id}-${fresh!.at}` : p.id}
+                      role="listitem"
+                      className={`hrc-card has-hit${pic ? ` pic-${pic}` : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
+                      style={fr ? ({ "--hd": `${(fr - 1) * 420}ms` } as React.CSSProperties) : undefined}
+                      ref={freshRef(fr)}
+                    >
+                      <button type="button" className="hit" aria-label={t("rk.paAria", { name: p.recipe_name })} onClick={() => setPlanOpen(p.id)} />
+                      {!pic && <E k={a.e} cls="hrc-em" />}
+                      <span className={`hrc-day${due ? " due" : ""}`}>{cap(planDayText(p, list?.planned_for))}</span>
+                      <div className="hrc-tx">
+                        <b>
+                          {fr ? <span className="hnew">{t("home.freshTag")}</span> : null}
+                          {shortDish(p.recipe_name)}
+                        </b>
+                        {sub && <small>{sub}</small>}
+                        {due && (
+                          <Btn cls="hrc-cook" onClick={stopThen(() => navigate(`/recipes/r/${encodeURIComponent(p.recipe_key)}/cook`))} label={t("home.cook", { name: p.recipe_name })}>
                             <I n="cooking-pot" />
                             {t("rk.paCook")}
                           </Btn>
-                        ) : (
-                          <Chev />
-                        )
-                      }
-                    />
+                        )}
+                      </div>
+                    </div>
                   );
-                })
-              ) : (
+                })}
+                <button type="button" role="listitem" className="hrc-card hrc-add" onClick={() => navigate("/recipes")}>
+                  <span className="hrc-plus">
+                    <I n="plus" w="bold" />
+                  </span>
+                  {t("home.planMeal")}
+                </button>
+              </div>
+            ) : (
+              <HList>
                 <HRow
                   g={g}
                   lead={<span className="th ic"><I n="cooking-pot" /></span>}
@@ -359,8 +374,8 @@ export function HomePage() {
                   onClick={() => navigate("/recipes")}
                   action={<Chev />}
                 />
-              )}
-            </HList>
+              </HList>
+            )}
           </HGroup>
 
           <HGroup icon="lightning" title={t("home.quick")}>

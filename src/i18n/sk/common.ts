@@ -41,6 +41,8 @@ export const skCommon = {
   "home.plannedCount.one": "{n} naplánovaný",
   "home.plannedCount.few": "{n} naplánované",
   "home.plannedCount.other": "{n} naplánovaných",
+  "home.planMeal": "Naplánovať jedlo",
+  "home.plannedAria": "Naplánované recepty",
   "home.all": "Všetky",
   "home.youShop": "Nakupuješ ty",
   "home.shopperLive": "Nakupuje: {name}",

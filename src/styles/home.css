@@ -4,6 +4,7 @@
  *  - .hgrp   skupina: jemne orámovaný panel vo farbe témy (--pal-t), hlavička vnútri (ikona, názov, počet, odkaz)
  *  - .hhero  najbližší nákup – veľká karta v prechode hlavných tlačidiel témy (--pri), biele tlačidlo Nakupovať
  *  - .hlist  riadky skupiny v jednej karte, oddelené tenkou čiarou od textu doprava
+ *  - .hrc-strip  naplánované recepty ako fotky vedľa seba (posúvanie do strany), na konci karta Naplánovať jedlo
  * Polomery sú sústredné: panel 30 px = karta vnútri 22 px + okraj 8 px.
  * Farby len z premenných témy, takže sedí v 5 témach × svetlý / tmavý režim.
  */
@@ -106,6 +107,64 @@
 }
 .bhm .hhero.hhl { animation: mk-lhlin var(--dur-5) var(--ease-out) calc(.45s + var(--hd, 0ms)) both, mk-lhlpulse 1.4s ease-in-out calc(1.15s + var(--hd, 0ms)) 2; }
 
+/* ---------------------------------------------------------------- recepty: fotky vedľa seba (návrh 3) */
+/* Pás sa posúva do strany a siaha k okraju panela; ďalšia karta vykukne, aby bolo jasné, že sa dá posúvať. */
+.bhm .hrc-strip {
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  margin: 0 -8px; padding: 0 8px; scroll-padding-inline: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.bhm .hrc-strip::-webkit-scrollbar { display: none; }
+.bhm .hrc-card {
+  position: relative; isolation: isolate; overflow: hidden; flex: none; width: 150px; height: 204px; border-radius: 22px;
+  display: flex; flex-direction: column; justify-content: flex-end; scroll-snap-align: start;
+  background-color: var(--card2); background-size: cover; background-position: center; background-repeat: no-repeat;
+  box-shadow: var(--sh); color: #fff; text-align: left;
+}
+/* tmavý prechod hore (štítok dňa) a dole (názov) – biely text je čitateľný na každej fotke */
+.bhm .hrc-card:not(.hrc-add)::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgb(0 0 0 / .28) 0%, transparent 26%, transparent 38%, rgb(0 0 0 / .5) 62%, rgb(0 0 0 / .82) 100%);
+}
+.bhm .hrc-card > .hit:focus-visible { box-shadow: inset 0 0 0 3px var(--acc); }
+.bhm .hrc-card:has(> .hit:active) { transform: scale(.97); }
+.bhm .hrc-card { transition: transform var(--dur-2) var(--ease-out); }
+.bhm .hrc-em { position: absolute; left: 50%; top: 34%; width: 76px; height: 76px; transform: translate(-50%, -50%); pointer-events: none; }
+.bhm .hrc-day {
+  position: absolute; top: 10px; left: 10px; z-index: 1; max-width: calc(100% - 20px); pointer-events: none;
+  padding: 4px 9px; border-radius: 10px; font-size: 12px; font-weight: 800; line-height: 1.25;
+  background: rgb(12 14 22 / .6); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14);
+}
+.bhm .hrc-day.due { background: var(--pri); color: var(--onpri); box-shadow: var(--prish); }
+.bhm .hrc-tx { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; pointer-events: none; }
+.bhm .hrc-tx b {
+  font-size: 16px; font-weight: 750; letter-spacing: -.25px; line-height: 1.2; text-shadow: 0 1px 8px rgb(0 0 0 / .35);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.bhm .hrc-tx small { font-size: 12.5px; font-weight: 600; line-height: 1.25; color: rgb(255 255 255 / .84); }
+.bhm .hrc-tx .btn.hrc-cook {
+  pointer-events: auto; align-self: flex-start; height: 34px; margin-top: 8px; padding: 0 13px; font-size: 14px; font-weight: 700; gap: 6px;
+  color: #fff; background: rgb(255 255 255 / .2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .32);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.bhm .hrc-tx .btn.hrc-cook .ico { width: 17px; height: 17px; }
+.bhm .hrc-card .hnew {
+  display: inline-block; vertical-align: 2px; margin-right: 6px; padding: 2px 7px; border-radius: 99px;
+  font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: var(--acc); color: var(--onacc, #fff); text-shadow: none;
+}
+/* Práve naplánovaný recept: krúžok vnútri karty (pás by krúžok okolo orezal). */
+.bhm .hrc-card.hhl { animation: home-cardhl 1.4s ease-in-out calc(.6s + var(--hd, 0ms)) 3; box-shadow: inset 0 0 0 3px var(--acc), var(--sh); }
+@keyframes home-cardhl { 50% { box-shadow: inset 0 0 0 5px var(--acc), var(--sh); } }
+/* Posledná karta: naplánovať ďalšie jedlo. */
+.bhm .hrc-card.hrc-add {
+  width: 118px; justify-content: center; align-items: center; gap: 10px; padding: 12px; text-align: center;
+  background: rgb(var(--hg-t, 128 128 128) / .06); box-shadow: inset 0 0 0 1.5px rgb(var(--hg-t, 128 128 128) / .32);
+  color: var(--acc); font-size: 14.5px; font-weight: 700; line-height: 1.25;
+}
+.bhm .hrc-plus { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accs); }
+.bhm .hrc-plus .ico { width: 22px; height: 22px; }
+.bhm .hrc-add:active { transform: scale(.96); }
+.bhm .hrc-add:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+
 /* ---------------------------------------------------------------- chýbajúce bločky */
 .g .bhm .hrow.hmiss.card {
   min-height: 0; padding: 11px 14px; gap: 12px; border-radius: 22px;
@@ -124,5 +183,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bhm .hlist > .hrow.hhl { animation: none; background-color: color-mix(in srgb, var(--acc) 14%, transparent); box-shadow: inset 0 0 0 2px var(--acc); }
   .bhm .hhero.hhl { animation: none; box-shadow: 0 0 0 3px var(--acc), var(--prish); }
-  .bhm .hhero, .bhm .hgrp-h > button { transition: none; }
+  .bhm .hhero, .bhm .hgrp-h > button, .bhm .hrc-card { transition: none; }
+  .bhm .hrc-card.hhl { animation: none; }
 }
