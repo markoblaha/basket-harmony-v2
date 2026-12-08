@@ -53,3 +53,35 @@
 /* farebná plocha v prvom a poslednom riadku kopíruje zaoblenie karty zoznamu */
 .bhm .lst > .swr:first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
 .bhm .lst > .swr:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+
+/*
+ * Kompaktné − počet + v riadku zoznamu (pokyn majiteľa 8. 12.): predtým 2 tlačidlá 44 × 44 px s čiernym pozadím
+ * (≈ 160 px), stláčali názov a cenu. Teraz kapsula vo výške a farbe štítku množstva, ktorá sa z neho „roztiahne“
+ * doľava; tlačidlá 30 px bez pozadia, dotyková plocha ostáva ≥ 44 px (::after). Pri minime je namiesto mínusu kôš.
+ */
+.bhm .step.qs {
+  height: 44px; padding: 0 3px; gap: 0; border-radius: 14px;
+  background: var(--card2); box-shadow: none;
+  animation: qs-open 280ms cubic-bezier(.25, 1, .5, 1);
+}
+.g .bhm .step.qs { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+html.g[data-pal] .bhm .step.qs { background: var(--pal-qty); box-shadow: inset 0 0 0 1px var(--pal-qty-b); }
+.bhm .step.qs > button {
+  width: 32px; height: 32px; border-radius: 10px; background: transparent; box-shadow: none; color: var(--fg);
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+.bhm .step.qs > button::after { inset: -6px -4px; }
+.bhm .step.qs > button:first-child::after { left: -8px; }
+.bhm .step.qs > button:last-child::after { right: -8px; }
+.bhm .step.qs > button:active { background: color-mix(in srgb, var(--fg) 12%, transparent); transform: scale(.9); }
+.bhm .step.qs > button .ico { width: 16px; height: 16px; }
+.bhm .step.qs > button.sdel { color: var(--danger); }
+.bhm .step.qs > b { min-width: 42px; padding: 0 2px; font-size: 15px; font-weight: 700; }
+.bhm .step.qs > button { animation: qs-btn 260ms 60ms cubic-bezier(.25, 1, .5, 1) backwards; }
+@keyframes qs-open { from { clip-path: inset(0 0 0 calc(100% - 64px) round 14px); } to { clip-path: inset(0 round 14px); } }
+@keyframes qs-btn { from { opacity: 0; transform: scale(.6); } }
+.bhm .qty.qback { animation: qs-back 240ms cubic-bezier(.25, 1, .5, 1); }
+@keyframes qs-back { from { opacity: .4; transform: scale(.92); } }
+@media (prefers-reduced-motion: reduce) {
+  .bhm .step.qs, .bhm .step.qs > button, .bhm .qty.qback { animation: none; }
+}

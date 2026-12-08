@@ -2,6 +2,13 @@
 
 Aktualizované 8. 12. 2026 (nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Kompaktné − počet + v riadku zoznamu (8. 12. 2026, pokyn majiteľa, testovacia):** po ťuknutí na množstvo sa ukazovali
+dve tlačidlá 44 × 44 px s čiernym pozadím (pravidlo `.step button` 44 px pre dotyk platilo všade), spolu ≈ 160 px – stláčali
+názov a cenu. Teraz `Stepper cls="qs"` (`mockup/ui.tsx`, štýly na konci `src/styles/swipe.css`): kapsula 112 × 44 px vo farbe
+štítku množstva, z ktorého sa roztiahne doľava (clip-path), tlačidlá 32 px bez pozadia, dotyková plocha cez `::after` ≥ 44 px;
+pri minime je namiesto nefunkčného mínusu červený kôš (zmaže položku, hláška Vrátiť). Iné miesta so Stepperom (recept) bez zmeny.
+Overené snímkami Oceán tmavá a Jantár svetlá, preklikanie zoznamu 10 vzhľadov 0 nálezov, `npm run check`.
+
 **Riadok položky v zozname – potiahnutie, pridanie, zmiznutie (8. 12. 2026, pokyn majiteľa, testovacia):** majiteľ poslal
 snímky: pri potiahnutí ostávali na okrajoch zelené/oranžové pásiky (vnútorné odsadenie farebných plôch malo prednosť,
 plocha nemala nikdy nulovú šírku), text „Ťahať ďalej“ bol odrezaný a farby skákali. Teraz (`SwipeRow` v `mockup/ui.tsx`,

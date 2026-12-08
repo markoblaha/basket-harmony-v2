@@ -151,6 +151,13 @@ export function ItemRow({
   useEffect(() => {
     if (flash) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [flash]);
+  // Po zavretí − / + sa štítok množstva jemne vráti na miesto (len vtedy, nie pri každom vykreslení zoznamu).
+  const [wasSel, setWasSel] = useState(false);
+  const [lastSel, setLastSel] = useState(sel);
+  if (sel !== lastSel) {
+    setLastSel(sel);
+    setWasSel(!sel);
+  }
   // Zmena množstva: číslo sa prevalí (nahor pri pridaní, nadol pri ubratí) a štítok jemne pulzne.
   const prevQ = useRef(q);
   useEffect(() => {
@@ -184,11 +191,11 @@ export function ItemRow({
           <PriceLine e={e} kinds={kinds} listStore={listStore} note={note} by={by} qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1} />
         </div>
         {sel ? (
-          <Stepper label={fmtQty(q, u)} minDisabled={atMin} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />
+          <Stepper cls="qs" label={fmtQty(q, u)} minDisabled={atMin} onDelete={onDelete} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />
         ) : (
           <button
             type="button"
-            className="qty"
+            className={`qty${wasSel ? " qback" : ""}`}
             onClick={(ev) => {
               ev.stopPropagation();
               setSel(it.id);

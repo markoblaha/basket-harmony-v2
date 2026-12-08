@@ -166,12 +166,35 @@ export function MkHeader({ title, back, right, children, style, bodyClass = "" }
 }
 
 /** − množstvo + (mockup Stepper). Hodnotu a krok počíta volajúci. */
-export function Stepper({ label, onMinus, onPlus, minDisabled }: { label: string; onMinus: () => void; onPlus: () => void; minDisabled?: boolean }) {
+export function Stepper({
+  label,
+  onMinus,
+  onPlus,
+  minDisabled,
+  onDelete,
+  cls,
+}: {
+  label: string;
+  onMinus: () => void;
+  onPlus: () => void;
+  minDisabled?: boolean;
+  /** Pri minime je namiesto nefunkčného mínusu kôš (napr. položka v zozname). */
+  onDelete?: () => void;
+  /** qs = kompaktný v riadku zoznamu. */
+  cls?: string;
+}) {
+  const del = minDisabled && !!onDelete;
   return (
-    <span className="step" onClick={(e) => e.stopPropagation()}>
-      <button type="button" aria-label={t("li.less")} onClick={onMinus} disabled={minDisabled}>
-        <I n="minus" w="bold" />
-      </button>
+    <span className={`step${cls ? ` ${cls}` : ""}`} onClick={(e) => e.stopPropagation()}>
+      {del ? (
+        <button type="button" className="sdel" aria-label={t("li.delete")} onClick={onDelete}>
+          <I n="trash" />
+        </button>
+      ) : (
+        <button type="button" aria-label={t("li.less")} onClick={onMinus} disabled={minDisabled}>
+          <I n="minus" w="bold" />
+        </button>
+      )}
       <b>{label}</b>
       <button type="button" aria-label={t("li.more")} onClick={onPlus}>
         <I n="plus" w="bold" />
