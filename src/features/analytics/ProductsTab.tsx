@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { ChevronRight, Search, X } from "lucide-react";
 import { CatIcon, Empty, ScreenHeader } from "@/components/kit";
-import { ErrorState, Spinner, cx } from "@/components/ui";
+import { ErrorState, Skeleton, cx } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { normalizeName } from "@/lib/categories";
 import { formatShortDate, readErrorMessage } from "@/features/receipts/format";
@@ -76,7 +76,7 @@ export function ProductsTab() {
       </div>
       <div className="px">
         {products.isPending ? (
-          <Spinner />
+          <Skeleton rows={8} />
         ) : products.isError ? (
           <ErrorState error={readErrorMessage(products.error)} onRetry={() => products.refetch()} />
         ) : list.length ? (

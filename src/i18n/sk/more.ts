@@ -157,6 +157,7 @@ export const skMore = {
   "push.off": "Vypnúť",
   "push.enabled": "Upozornenia sú zapnuté.",
   "push.footer": "Voľby platia pre upozornenia v appke aj do telefónu. V noci (22:00 – 7:00) prídu len žiadosti a odpovede počas nákupu. O tom, čo urobíš sám, ti appka nepíše.",
+  "push.footerAppOnly": "Kým upozornenia do telefónu nie sú zapnuté, voľby platia pre upozornenia v otvorenej appke. V noci (22:00 – 7:00) prídu len žiadosti a odpovede počas nákupu. O tom, čo urobíš sám, ti appka nepíše.",
   "more.notif.inApp": "Upozornenia sa ukazujú v otvorenej appke",
   "more.notif.inAppBody": "Keď sa niečo stane (niekto začne nákup, pošle žiadosť…), ukáže sa hore banner. Upozornenia na zamknutý telefón appka zatiaľ neposiela.",
   "more.notif.start": "Začiatok nákupu",

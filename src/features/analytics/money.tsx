@@ -3,14 +3,15 @@
  * prstenec kategórií, riadky kategórií, chýbajúce bločky, graf ceny v čase a mesačný rozpočet.
  * Všetky čísla počíta databáza (analytics_*), tu sa len zobrazia.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
-import { useListStats, useLists, useSetReceiptLater } from "@/features/lists/api";
+import { useListStats, useLists } from "@/features/lists/api";
+import { MissingRow, useDropReceipts } from "@/features/lists/missing";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
-import { E, I, IB } from "@/mockup/ui";
+import { E, I } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { CATS } from "@/mockup/catalog";
 import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
@@ -165,28 +166,50 @@ const MONTH_MS = 30 * 86_400_000;
 export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean }) {
   const { household } = useHousehold();
   const navigate = useNavigate();
-  const toast = useToast();
   const lists = useLists(household.id).data ?? [];
   const stats = useListStats(household.id).data;
-  const later = useSetReceiptLater(household.id);
   // Vo Výdavkoch je pásik zbalený do jedného riadku, aby neodtlačil prehľad; nákupy sa ukážu po ťuknutí.
-  const [open, setOpen] = useState(false);
+  // Z Domova („Treba vybaviť“, ?chyba=1) sa rozbalí sám a posunie na obrazovku.
+  const [params] = useSearchParams();
+  const auto = !compact && params.get("chyba") === "1";
+  const [open, setOpen] = useState(auto);
+  const box = useRef<HTMLDivElement>(null);
   const now = Date.now();
   const ms = lists
     .filter((l) => l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= MONTH_MS)
     .sort((a, b) => b.completed_at!.localeCompare(a.completed_at!));
-  if (!ms.length) return null;
+  const has = ms.length > 0;
+  useEffect(() => {
+    if (!auto || !has) return;
+    // Po prechode z Domova (animácia stránky ~0,4 s) posunúť kartu tesne pod hornú lištu s tlačidlami (~76 px + výrez).
+    // Grafy nad kartou sa ešte dočítavajú a posúvajú ju nižšie → zarovnať znova, kým sa používateľ sám nedotkne obrazovky.
+    let touched = false;
+    const stop = () => (touched = true);
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("wheel", stop, { passive: true });
+    const align = () => {
+      const el = box.current;
+      if (!el || touched) return;
+      const probe = document.createElement("div");
+      probe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";
+      document.body.appendChild(probe);
+      const sat = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+      probe.remove();
+      const off = el.getBoundingClientRect().top - sat - 76;
+      if (Math.abs(off) > 8) window.scrollTo({ top: Math.max(0, window.scrollY + off), behavior: "smooth" });
+    };
+    const ids = [450, 1300, 2200].map((ms) => window.setTimeout(align, ms));
+    return () => {
+      ids.forEach((i) => window.clearTimeout(i));
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("wheel", stop);
+    };
+  }, [auto, has]);
+  if (!has) return null;
   const list = compact ? ms.slice(0, 1) : open ? ms : [];
-  const drop = (id: string) =>
-    later.mutate(
-      { listId: id, later: false },
-      {
-        onSuccess: () => toast.show(t("mn.noReceipt"), "info", { undo: () => later.mutate({ listId: id, later: true }, { onError: (e) => toast.show(errorMessage(e), "error") }) }),
-        onError: (e) => toast.show(errorMessage(e), "error"),
-      },
-    );
+  const { drop: dropMany } = useDropReceipts(household.id);
   return (
-    <div className={`card mrc${g ? " glass2" : ""}`} role="region" aria-label={t("mn.missingAria")}>
+    <div ref={box} className={`card mrc${g ? " glass2" : ""}`} role="region" aria-label={t("mn.missingAria")}>
       {(() => {
         const head = (
           <>
@@ -209,39 +232,40 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
           </button>
         );
       })()}
-      {list.map((l) => {
-        const k = storeKeyOf(l.name);
-        const n = stats?.get(l.id)?.bought ?? 0;
-        return (
-          <div key={l.id} className="mrc-r">
-            {k ? (
-              <StoreTile k={k} s={36} />
-            ) : (
-              <span className="th ic">
-                <I n="basket" />
-              </span>
-            )}
-            <div className="grow">
-              <b>{l.name}</b>
-              <span className="sub">
-                {/* nezalomiteľné medzery: „7 položiek“ ani dátum sa nerozdelia na dva riadky */}
-                {formatDateTime(l.completed_at!, { weekday: "short", day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0")}
-                {n ? ` · ${tn("li.items", n).replace(/ /g, "\u00a0")}` : ""}
-              </span>
-            </div>
-            {/* Vo Výdavkoch sú pri každom nákupe dve akcie – ako ikony, aby mal názov nákupu miesto (nepretečie). */}
-            {!compact && <IB n="x" cls="flat sm" label={t("mn.noReceiptAria", { name: l.name })} onClick={() => drop(l.id)} />}
-            {compact ? (
+      {!compact && list.length > 0 && (
+        <div className="lst mlst">
+          {list.map((l) => (
+            <MissingRow key={l.id} list={l} bought={stats?.get(l.id)?.bought ?? 0} onDrop={() => void dropMany([l.id])} />
+          ))}
+        </div>
+      )}
+      {compact &&
+        list.map((l) => {
+          const k = storeKeyOf(l.name);
+          const n = stats?.get(l.id)?.bought ?? 0;
+          return (
+            <div key={l.id} className="mrc-r">
+              {k ? (
+                <StoreTile k={k} s={36} />
+              ) : (
+                <span className="th ic">
+                  <I n="basket" />
+                </span>
+              )}
+              <button type="button" className="grow mrc-open" aria-label={t("mn.openTrip", { name: l.name })} onClick={() => navigate(`/history/${l.id}`)}>
+                <b>{l.name}</b>
+                <span className="sub">
+                  {formatDateTime(l.completed_at!, { weekday: "short", day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0")}
+                  {n ? ` · ${tn("li.items", n).replace(/ /g, "\u00a0")}` : ""}
+                </span>
+              </button>
               <Btn cls="soft sm" onClick={() => navigate(`/scan?nakup=${l.id}`)}>
                 <I n="camera" />
                 {t("mn.photo")}
               </Btn>
-            ) : (
-              <IB n="camera" w="fill" cls="flat mrc-cam" label={t("mn.photoAria", { name: l.name })} onClick={() => navigate(`/scan?nakup=${l.id}`)} />
-            )}
-          </div>
-        );
-      })}
+            </div>
+          );
+        })}
       {compact && ms.length > 1 && <div className="meta sm">{t("mn.moreInMoney")}</div>}
     </div>
   );

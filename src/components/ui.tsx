@@ -183,6 +183,87 @@ export function Spinner({ label }: { label?: string }) {
   );
 }
 
+/**
+ * Kostra obrazovky pri prvom načítaní (UI-026): sivé obrysy budúcich kariet s jemným leskom namiesto bodiek na prázdnej
+ * ploche – obsah potom „dosadne“ na svoje miesto. Objaví sa až po 250 ms (rýchle načítanie nič nepreblikne);
+ * pri „Obmedziť pohyb“ bez lesku. Tvar: page = hlavná obrazovka, detail = veľké číslo + graf + riadky (Výdavky),
+ * recipe = fotka + nadpis + suroviny, cards = mriežka kariet receptov, list = len riadky (vnútri hotovej obrazovky),
+ * home = Domov (panel nákupov s veľkou kartou a panel receptov s fotkami).
+ */
+export function Skeleton({ kind = "list", rows = 5 }: { kind?: "page" | "home" | "detail" | "recipe" | "list" | "cards"; rows?: number }) {
+  const lines = (n: number) =>
+    Array.from({ length: n }, (_, i) => (
+      <div className="sk-row" key={i}>
+        <i className="sk sk-tile" />
+        <div className="sk-tx">
+          <i className="sk sk-l" style={{ width: `${62 - ((i * 13) % 28)}%` }} />
+          <i className="sk sk-s" style={{ width: `${38 - ((i * 7) % 16)}%` }} />
+        </div>
+        <i className="sk sk-amt" />
+      </div>
+    ));
+  return (
+    <div className={`bh-skel sk-${kind}`} role="status" aria-busy="true" aria-label={t("common.loading")}>
+      {(kind === "page" || kind === "home") && (
+        <div className="sk-head">
+          <i className="sk sk-circ" />
+          <i className="sk sk-circ" />
+        </div>
+      )}
+      {kind === "recipe" && <i className="sk sk-photo" />}
+      {(kind === "page" || kind === "recipe") && <i className="sk sk-title" />}
+      {kind === "detail" && (
+        <>
+          <i className="sk sk-big" />
+          <i className="sk sk-s sk-c" />
+          <div className="sk-card sk-chart">
+            {[46, 70, 38, 88, 60, 74].map((h, i) => (
+              <i className="sk sk-bar" key={i} style={{ height: `${h}%` }} />
+            ))}
+          </div>
+        </>
+      )}
+      {kind === "home" ? (
+        // Domov: rovnaký tvar ako hotová obrazovka (pásik bločkov, panel nákupov s veľkou kartou, panel receptov s fotkami),
+        // aby po načítaní nič neposkočilo.
+        <>
+          <div className="sk-pan">
+            <div className="sk-ph">
+              <i className="sk sk-pi" />
+              <i className="sk sk-l" style={{ width: "34%" }} />
+            </div>
+            <i className="sk sk-hero" />
+            <div className="sk-card">{lines(2)}</div>
+          </div>
+          <div className="sk-pan">
+            <div className="sk-ph">
+              <i className="sk sk-pi" />
+              <i className="sk sk-l" style={{ width: "28%" }} />
+            </div>
+            <div className="sk-strip">
+              <i className="sk sk-rc2" />
+              <i className="sk sk-rc2" />
+              <i className="sk sk-rc2" />
+            </div>
+          </div>
+        </>
+      ) : kind === "cards" ? (
+        <div className="sk-grid">
+          {Array.from({ length: 4 }, (_, i) => (
+            <div className="sk-rc" key={i}>
+              <i className="sk sk-rph" />
+              <i className="sk sk-l" style={{ width: `${80 - i * 9}%` }} />
+              <i className="sk sk-s" style={{ width: "46%" }} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="sk-card">{lines(rows)}</div>
+      )}
+    </div>
+  );
+}
+
 /** Prázdny stav: tichá ikona v zapustenom štvorci, nadpis a jedna veta. */
 export function EmptyState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
   return (
@@ -198,25 +279,21 @@ export function EmptyState({ icon, title, children }: { icon: ReactNode; title: 
 
 /** Chyba načítania. Pri chybe prihlásenia (onSignIn) je hlavná akcia „Prihlásiť sa“ – opakovanie by nepomohlo. */
 export function ErrorState({ error, onRetry, onSignIn }: { error: string; onRetry?: () => void; onSignIn?: () => void }) {
+  // Vzhľad prázdnych a „nenájdených“ obrazoviek mockupu (ikona, nadpis, veta, jedna akcia) – nie červený banner.
+  // Obal .bhm-state platí aj mimo obrazoviek mockupu (prihlásenie domácnosti); triedy em/btn sú z mockup.css.
+  const action = onSignIn ? { label: t("auth.signIn"), cls: "pri", run: onSignIn } : onRetry ? { label: t("common.retry"), cls: "soft", run: onRetry } : null;
   return (
-    <div className="p-4">
-      <Banner
-        tone="danger"
-        title={t("common.loadFailed")}
-        action={
-          onSignIn ? (
-            <Button onClick={onSignIn}>{t("auth.signIn")}</Button>
-          ) : (
-            onRetry && (
-              <Button variant="secondary" onClick={onRetry}>
-                {t("common.retry")}
-              </Button>
-            )
-          )
-        }
-      >
-        {error}
-      </Banner>
+    <div className="bhm bhm-state" role="alert">
+      <div className="empty">
+        <span className="em em-plug" style={{ width: 56, height: 56 }} aria-hidden="true" />
+        <b>{t("common.loadFailed")}</b>
+        <p>{error}</p>
+        {action && (
+          <button type="button" className={`btn ${action.cls}`} onClick={action.run}>
+            {action.label}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

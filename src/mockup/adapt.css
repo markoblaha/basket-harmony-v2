@@ -527,6 +527,22 @@ body.kb-typing .bhm-tabs {
   .bhm .hrow.hhl { animation: none; box-shadow: 0 0 0 3px var(--acc), var(--sh, none); }
   .bhm .hrow .hnew { animation: none; }
 }
+/* Treba vybaviť po „Bloček neskôr“: karta upozornenia má rámček s !important (ten prebije animáciu box-shadow),
+   preto medový prstenec svieti na vlastnej vrstve ::after; štítok „Nové“ v medovej farbe karty. */
+.bhm .hrow.warn.hhl::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  animation: mk-mhlin var(--dur-5) var(--ease-out) .45s both, mk-mhlpulse 1.4s ease-in-out 1.15s 2; }
+.bhm .hrow.warn .hnew { background: var(--honeys); color: var(--honey); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--honey) 45%, transparent); }
+@keyframes mk-mhlin {
+  0% { box-shadow: 0 0 0 0 transparent; }
+  100% { box-shadow: 0 0 0 3px var(--honey), 0 12px 34px -10px color-mix(in srgb, var(--honey) 55%, transparent); }
+}
+@keyframes mk-mhlpulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--honey), 0 12px 34px -10px color-mix(in srgb, var(--honey) 55%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--honey) 35%, transparent), 0 18px 48px -8px color-mix(in srgb, var(--honey) 75%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhm .hrow.warn.hhl::after { animation: none; box-shadow: 0 0 0 3px var(--honey); }
+}
 
 /* Karta s akciou (Domov, Nákupy): plocha karty je skutočné tlačidlo .hit pod obsahom, vnorené tlačidlá sú nad ním
    (prístupnosť: žiadne „tlačidlo v tlačidle“, audit A11Y-001). Vzhľad sa nemení. */
@@ -539,3 +555,61 @@ body.kb-typing .bhm-tabs {
 
 /* Celé názvy receptov aj na kartách a v pláne (pokyn majiteľa 29. 11.: „…“ pôsobí neprofesionálne). */
 .bhm .rtxt b { display: block; -webkit-line-clamp: unset; overflow: visible; }
+
+/* Kostra obrazovky (Skeleton v components/ui.tsx, UI-026): tvar budúcich kariet, jemný lesk zľava doprava. */
+.bh-skel { display: flex; flex-direction: column; gap: 16px; padding: 8px 18px 40px; animation: bh-load-in 320ms ease-out 250ms backwards; }
+.bh-skel .sk { display: block; border-radius: 10px; background: color-mix(in srgb, var(--fg, #111) 8%, transparent); position: relative; overflow: hidden; }
+.bh-skel .sk::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111) 7%, transparent), transparent); animation: bh-shine 1.4s ease-in-out infinite; }
+.bh-skel .sk-card { display: flex; flex-direction: column; border-radius: var(--rl, 24px); background: var(--card, rgb(255 255 255 / .7)); box-shadow: var(--sh); padding: 6px 0; }
+.bh-skel .sk-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; }
+.bh-skel .sk-row + .sk-row { box-shadow: inset 0 1px 0 var(--line, rgb(0 0 0 / .06)); }
+.bh-skel .sk-tile { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+.bh-skel .sk-tx { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.bh-skel .sk-l { height: 14px; } .bh-skel .sk-s { height: 11px; }
+.bh-skel .sk-amt { width: 52px; height: 14px; flex: none; }
+.bh-skel .sk-head { display: flex; justify-content: space-between; padding: 2px 0 4px; }
+.bh-skel .sk-circ { width: 46px; height: 46px; border-radius: 99px; }
+.bh-skel .sk-title { width: 58%; height: 34px; border-radius: 12px; }
+.bh-skel .sk-photo { height: 260px; border-radius: 28px; margin: 0 -2px; }
+.bh-skel .sk-big { width: 46%; height: 64px; border-radius: 16px; align-self: center; margin-top: 18px; }
+.bh-skel .sk-c { width: 38%; align-self: center; }
+.bh-skel .sk-chart { flex-direction: row; align-items: flex-end; justify-content: space-around; height: 150px; padding: 18px 14px 14px; }
+.bh-skel .sk-bar { width: 28px; border-radius: 9px; }
+@keyframes bh-shine { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .bh-skel { animation: none; } .bh-skel .sk::after { animation: none; display: none; } }
+.bhm .body > .bh-skel, .px > .bh-skel { padding: 0 0 24px; }
+.bh-skel .sk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bh-skel .sk-rc { display: flex; flex-direction: column; gap: 8px; }
+.bh-skel .sk-rph { aspect-ratio: 1 / 1.05; border-radius: 22px; margin-bottom: 2px; }
+
+/* Detail receptu: spodok fotky sa plynulo rozplynie do pozadia témy (pokyn majiteľa 2. 12. 2026) – žiadna hrana ani
+   skok farby medzi fotkou a nadpisom. Maska (nie farebný prechod), lebo pozadie témy je obrázok s prechodom a v svetlom
+   aj tmavom režime je iné; krivka s viacerými bodmi = bez viditeľného pásu. Nadpis sa prisunie do konca prechodu. */
+.bhm.bhm-recipe .rhero2 {
+  --fade: 96px;
+  --rmask: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgb(0 0 0 / .92) calc(100% - var(--fade) * .8), rgb(0 0 0 / .74) calc(100% - var(--fade) * .6),
+    rgb(0 0 0 / .5) calc(100% - var(--fade) * .4), rgb(0 0 0 / .24) calc(100% - var(--fade) * .2), rgb(0 0 0 / .07) calc(100% - var(--fade) * .07), transparent);
+  border-radius: 0;
+  -webkit-mask-image: var(--rmask);
+  mask-image: var(--rmask);
+}
+/* Recept z knihy: tá istá maska len na pás fotiek, nie na celú hlavičku – štítok so zdrojom a počítadlo sa nerozplynú,
+   môžu byť nízko pri nadpise (pokyn majiteľa 2. 12.). Prechod vyzerá rovnako (overené porovnaním snímok). */
+.bhm.bhm-recipe .rhero2.rbook, .bhm.bhm-recipe .rhero2.rbook .gal { -webkit-mask-image: none; mask-image: none; background: transparent; }
+.bhm.bhm-recipe .rhero2.rbook .phs-s { -webkit-mask-image: var(--rmask); mask-image: var(--rmask); }
+.bhm.bhm-recipe .body.rbody { position: relative; margin-top: -30px; }
+/* bodky, počítadlo a zdroj fotky nad prechod – ostanú ostré a čitateľné; pri recepte z knihy štítky nízko */
+.bhm.bhm-recipe .rhero2 :is(.gal-l, .phs-cnt, .rpos) { bottom: calc(var(--fade) - 8px); }
+.bhm.bhm-recipe .rhero2 .gal-d { bottom: calc(var(--fade) + 26px); }
+.bhm.bhm-recipe .rhero2.rbook :is(.gal-l, .phs-cnt) { bottom: 44px; }
+.bhm.bhm-recipe .rhero2.rbook .gal-d { bottom: 80px; }
+
+/* Panel s posúvaním (.sh-body je flex stĺpec): zoznam v ňom sa nesmie zmršťovať na výšku panela – inak sa riadky
+ * stlačili (dlhý názov prekryl dátum) a zoznam s overflow: hidden orezal všetko za ~8. riadkom (Chýbajúce bločky
+ * s 59 nákupmi ukázali len 8 a ďalej sa nedalo posunúť). Opravené 8. 12. 2026. */
+.bhm .sh-body > .lst, .bhm .mlst > .mtrip { flex-shrink: 0; }
+
+/* Počítadlo pri chýbajúcich bločkoch: v tmavých témach je --danger svetlá červená a biely text na nej mal kontrast 2,8
+   (axe, 9. 12.) – tmavší odtieň tej istej farby (≥ 4,5 vo všetkých témach). */
+.bhm .mtodo-i b { background: color-mix(in srgb, var(--danger) 72%, #000); }

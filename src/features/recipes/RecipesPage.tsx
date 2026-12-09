@@ -16,7 +16,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
-import { Spinner } from "@/components/ui";
+import { Skeleton } from "@/components/ui";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
 import { ImportSheet } from "./ImportSheet";
@@ -358,7 +358,7 @@ export function RecipesPage() {
                   {/* Kým sa kniha načítava (prvé spustenie ~3 s), len „Načítavam…“ – inak prázdne nadpisy a „0 receptov“,
                       potom by sa nad ne vložil Ochutnávač a kategórie a všetko by skočilo (CLS 0,29, audit PERFORMANCE-007). */}
                   {recipes.isPending ? (
-                    <Spinner />
+                    <Skeleton kind="cards" />
                   ) : (
                   <>
                   <div className="h2">{t("rk.cats")}</div>
@@ -541,7 +541,7 @@ export function RecipesPage() {
                           .join(" · ");
                         return (
                           <div key={p.id} className="row">
-                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-label={t("rk.paAria", { name: p.recipe_name })}>
+                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-haspopup="dialog">
                               <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
                               <div className="tx">
                                 <b>{p.recipe_name}</b>

@@ -145,19 +145,24 @@ export function Timeline({ title, items, budget, legendTap }: { title: string; i
           {budget ? <div className="an-bud" style={{ ["--y" as string]: ((budget / max) * 100).toFixed(1) }} /> : null}
           {items.map((x, i) => {
             const style = { ["--h" as string]: `${((x.v / max) * 100).toFixed(1)}%`, ["--g" as string]: `${(((x.ghost ?? 0) / max) * 100).toFixed(1)}%`, ["--i" as string]: i };
+            // Popis stĺpca je v kóde prvý (hlasový názov „sep 681 €“ začína tým, čo vidno – WCAG 2.5.3), na obrazovke je pod stĺpcom (order v CSS).
             const body = (
               <>
+                <span className="an-bl">{x.label}</span>{" "}
                 <span className="an-bw">
                   {x.ghost ? (
                     <>
                       <u />
-                      {((x.ghost - x.v) / max) * 93 > 24 ? <b className="an-gl">~{n0(x.ghost)}</b> : null}
+                      {((x.ghost - x.v) / max) * 93 > 24 ? (
+                        <b className="an-gl" aria-hidden="true">
+                          ~{n0(x.ghost)}
+                        </b>
+                      ) : null}
                     </>
                   ) : null}
                   <em>{x.v ? n0(x.v) : ""}</em>
                   <i />
                 </span>
-                <span className="an-bl">{x.label}</span>
               </>
             );
             return x.onTap ? (

@@ -41,6 +41,13 @@ describe("recepty", () => {
     expect(formatAmount(2, "strucik")).toBe("2 strúčiky");
   });
 
+  it("riadok bez množstva nechá prázdny (nie „0 undefined“)", () => {
+    expect(formatAmount(0, undefined as unknown as string)).toBe("");
+    expect(formatAmount(0, "g")).toBe("");
+    expect(formatAmount(0, "podla_chuti")).toBe("podľa chuti");
+    expect(formatAmount(2, undefined as unknown as string)).toBe("2");
+  });
+
   it("spojí rovnaké suroviny z viacerých receptov", () => {
     const rows = mergeIngredients(
       [

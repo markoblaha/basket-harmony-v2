@@ -1,10 +1,10 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router";
 import { Search, X } from "lucide-react";
-import { BottomSheet, CatIcon, SheetHeader } from "@/components/kit";
+import { BottomSheet, CatIcon, ConfirmDialog, SheetHeader } from "@/components/kit";
 import { useAddItem, useLists } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton, Spinner } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { CATEGORIES, normalizeName } from "@/lib/categories";
@@ -51,7 +51,7 @@ export function ProductPage() {
             <Back label={t("mn.title")} onClick={() => navigate(-1)} />
           </header>
         </div>
-        <div className="body">{query.isPending ? <Spinner /> : <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />}</div>
+        <div className="body">{query.isPending ? <Skeleton kind="detail" rows={3} /> : <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />}</div>
       </div>
     );
   const d = query.data;
@@ -404,10 +404,13 @@ function MergeProductSheet({ d, onClose }: { d: ProductDetail; onClose: () => vo
       .map((r) => r.x);
   }, [products.data, query, d.product.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  async function pick(id: string, name: string) {
-    if (!window.confirm(t("pp.mergeConfirm", { other: name, name: d.product.name }))) return;
+  // Potvrdenie v dialógu appky (nie systémové okno prehliadača s adresou stránky).
+  const [ask, setAsk] = useState<{ id: string; name: string } | null>(null);
+  async function confirmMerge() {
+    if (!ask) return;
     try {
-      await merge.mutateAsync({ target: d.product.id, sources: [id] });
+      await merge.mutateAsync({ target: d.product.id, sources: [ask.id] });
+      setAsk(null);
       toast.show(t("pt.merged"), "success");
       onClose();
       navigate(`/analytics/product/${d.product.id}`, { replace: true });
@@ -417,49 +420,60 @@ function MergeProductSheet({ d, onClose }: { d: ProductDetail; onClose: () => vo
   }
 
   return (
-    <BottomSheet open onClose={onClose} label={t("pp.mergeTitle")}>
-      <SheetHeader title={t("pp.mergeTitle")} sub={t("pp.mergeText", { name: d.product.name })} onClose={onClose} />
-      <div className="sheet-body stack g-12">
-        <div className="row g-8 input" style={{ paddingRight: 6 }}>
-          <Search size={18} color="var(--text-3)" />
-          <input
-            autoFocus
-            className="grow"
-            style={{ minHeight: 46, fontSize: 16 }}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("pt.searchAria")}
-            aria-label={t("pt.searchAria")}
-          />
-          {query && (
-            <button type="button" className="ibtn sm" onClick={() => setQuery("")} aria-label={t("an.clear")}>
-              <X size={16} />
-            </button>
+    <>
+      <BottomSheet open onClose={onClose} label={t("pp.mergeTitle")}>
+        <SheetHeader title={t("pp.mergeTitle")} sub={t("pp.mergeText", { name: d.product.name })} onClose={onClose} />
+        <div className="sheet-body stack g-12">
+          <div className="row g-8 input" style={{ paddingRight: 6 }}>
+            <Search size={18} color="var(--text-3)" />
+            <input
+              autoFocus
+              className="grow"
+              style={{ minHeight: 46, fontSize: 16 }}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("pt.searchAria")}
+              aria-label={t("pt.searchAria")}
+            />
+            {query && (
+              <button type="button" className="ibtn sm" onClick={() => setQuery("")} aria-label={t("an.clear")}>
+                <X size={16} />
+              </button>
+            )}
+          </div>
+          {products.isPending ? (
+            <Spinner />
+          ) : candidates.length === 0 ? (
+            <p className="t-sm t-2" style={{ textAlign: "center", padding: "24px 0", margin: 0 }}>
+              {query ? t("pt.nothingFound") : t("pp.typePart")}
+            </p>
+          ) : (
+            <div className="cells">
+              {candidates.map((x) => (
+                <button key={x.id} type="button" className="cell" disabled={merge.isPending} onClick={() => setAsk({ id: x.id, name: x.name })}>
+                  <CatIcon id={x.category_id} size="sm" />
+                  <span className="grow stack" style={{ minWidth: 0 }}>
+                    <span className="t-body fw-5 wrap-text">{x.name}</span>
+                    <span className="t-xs t-2 num wrap-text">
+                      {[x.brand, sizeLabel(x.size_value, x.size_unit), `${x.purchases}×`, storeLabel(x.last_store)].filter(Boolean).join(" · ")}
+                    </span>
+                  </span>
+                  <span className="t-body fw-6 num">{formatEuro(x.last_price)}</span>
+                </button>
+              ))}
+            </div>
           )}
         </div>
-        {products.isPending ? (
-          <Spinner />
-        ) : candidates.length === 0 ? (
-          <p className="t-sm t-2" style={{ textAlign: "center", padding: "24px 0", margin: 0 }}>
-            {query ? t("pt.nothingFound") : t("pp.typePart")}
-          </p>
-        ) : (
-          <div className="cells">
-            {candidates.map((x) => (
-              <button key={x.id} type="button" className="cell" disabled={merge.isPending} onClick={() => void pick(x.id, x.name)}>
-                <CatIcon id={x.category_id} size="sm" />
-                <span className="grow stack" style={{ minWidth: 0 }}>
-                  <span className="t-body fw-5 wrap-text">{x.name}</span>
-                  <span className="t-xs t-2 num wrap-text">
-                    {[x.brand, sizeLabel(x.size_value, x.size_unit), `${x.purchases}×`, storeLabel(x.last_store)].filter(Boolean).join(" · ")}
-                  </span>
-                </span>
-                <span className="t-body fw-6 num">{formatEuro(x.last_price)}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    </BottomSheet>
+      </BottomSheet>
+      <ConfirmDialog
+        open={!!ask}
+        title={t("pp.mergeAsk")}
+        body={ask ? t("pp.mergeConfirm", { other: ask.name, name: d.product.name }) : undefined}
+        confirmLabel={t("pp.merge")}
+        busy={merge.isPending}
+        onConfirm={() => void confirmMerge()}
+        onCancel={() => setAsk(null)}
+      />
+    </>
   );
 }

@@ -12,7 +12,7 @@ import { I } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, STORES, storeKeyOf } from "@/mockup/kit";
 import { useCreateList, type ShoppingList } from "./api";
-import { addDays, dayLabel, isoDay } from "./dates";
+import { addDays, isoDay } from "./dates";
 
 /** Obchody na výber, keď domácnosť ešte nemá históriu. */
 const DEFAULT = ["lidl", "kaufland", "tesco", "billa", "dm", "drmax"];
@@ -88,8 +88,8 @@ export function NewListSheet({
     try {
       const id = await create.mutateAsync({ name: title, isPrivate: mine, plannedFor: planned, note: null });
       onClose();
+      // Bez hlášky: nový zoznam sa hneď otvorí, človek ho vidí – hláška by len 4 s zakrývala „Často kupuješ“ (UX-006).
       onCreated(id);
-      toast.show(t("ls.created", { name: title, day: dayLabel(planned) }));
     } catch (err) {
       toast.show(errorMessage(err), "error");
     }

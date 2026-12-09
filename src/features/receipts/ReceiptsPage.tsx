@@ -73,7 +73,7 @@ export function ReceiptsPage() {
       >
         <Seg<string> items={months.map((m) => [m, cap(monthName(Number(m.slice(5))))])} value={mo} onChange={setMo} />
         <p className="meta">
-          {tn("rl.receipts", rs.length)} · {t("rl.total", { sum: eur(total) })}
+          {t("rl.monthOf", { month: cap(monthName(Number(mo.slice(5)))) })} {tn("rl.receipts", rs.length)} · {t("rl.total", { sum: eur(total) })}
         </p>
       </MkHeader>
       <div className="bhm bhm-list">

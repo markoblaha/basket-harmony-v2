@@ -75,7 +75,7 @@ export function MoneyPage() {
   // Porovnanie: rovnaké dni minulého obdobia; bez neho, kým v minulom období ešte neboli bločky.
   const noCompare = !!tl.first && tl.first > period.prevFrom;
   const prev = o?.prev_to_date ?? o?.prev_total ?? 0;
-  const prevLabel = o?.prev_to_date != null && o.prev_cut ? t("mn.toDay", { date: formatCalendarDate(o.prev_cut, { day: "numeric", month: "numeric" }) }) : per === "month" ? monthName(Number(period.prevFrom.slice(5, 7))) : per === "year" ? period.prevFrom.slice(0, 4) : t("mn.weekBefore");
+  const prevLabel = o?.prev_to_date != null && o.prev_cut ? t(per === "year" ? "mn.toDayLastYear" : "mn.toDay", { date: formatCalendarDate(o.prev_cut, { day: "numeric", month: "numeric" }) }) : per === "month" ? monthName(Number(period.prevFrom.slice(5, 7))) : per === "year" ? period.prevFrom.slice(0, 4) : t("mn.weekBefore");
   const d = total - prev;
   const cmp = !o ? null : noCompare ? { dir: 0, txt: t("mn.cmpNone", { date: formatCalendarDate(tl.first!, { day: "numeric", month: "numeric", year: "numeric" }) }) } : Math.abs(d) < 1 ? { dir: 0, txt: t("mn.cmpSame", { prev: prevLabel }) } : { dir: d > 0 ? 1 : -1, amt: eur0(Math.abs(d)), txt: t(d > 0 ? "mn.cmpUp" : "mn.cmpDown", { prev: prevLabel }) };
 

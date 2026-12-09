@@ -245,9 +245,22 @@ button.cell:active, .cell.tap:active { background: var(--pressed); }
 .dialog-wrap { position: absolute; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: var(--scrim); animation: fadeIn 150ms; }
 .dialog { width: 100%; max-width: 320px; background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: var(--sh-3); animation: pop 200ms cubic-bezier(.2,.8,.2,1); }
 .toast { position: absolute; left: 12px; right: 12px; bottom: 120px; z-index: 90; display: flex; justify-content: center; pointer-events: none; }
-.toast > div { pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: 100%; min-height: 48px; padding: 6px 6px 6px 16px; border-radius: 16px;
-  background: var(--ink); color: var(--on-ink); box-shadow: var(--sh-3); font-size: 14px; font-weight: 500; animation: toastIn 240ms cubic-bezier(.2,.8,.2,1); }
-.toast button { height: 36px; padding: 0 12px; border-radius: 11px; font-weight: 650; color: var(--on-ink); background: color-mix(in srgb, var(--on-ink) 16%, transparent); }
+/* Hláška v štýle mockupu (UI-018): tmavé sklo témy (--toastbg), ikona podľa druhu, jedna akcia vpravo.
+   Neutrálna – nevyzerá ako tlačidlo; chyba má červenú ikonu a tenký červený okraj, nie celú červenú plochu. */
+.toast > div { pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: 100%; min-height: 54px; padding: 9px 9px 9px 14px; border-radius: 22px;
+  background: var(--mat-spec, none), var(--toastbg, rgb(24 24 27 / .86)); color: var(--toastfg, #fff);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .14), inset 0 1px 0 rgb(255 255 255 / .16), 0 20px 44px -16px rgb(0 0 0 / .6);
+  font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -.1px; animation: toastIn 280ms cubic-bezier(.2,.8,.2,1); }
+.toast .tst-ic { width: 22px; height: 22px; flex: none; display: grid; place-items: center; }
+.toast .tst-ic svg { width: 22px; height: 22px; fill: currentColor; }
+.toast .tst-success .tst-ic { color: #6ad49a; }
+.toast .tst-info .tst-ic { color: color-mix(in srgb, var(--toastfg, #fff) 78%, transparent); }
+.toast .tst-error .tst-ic { color: #ff7a70; }
+.toast .tst-error { box-shadow: inset 0 0 0 1px rgb(255 122 112 / .45), inset 0 1px 0 rgb(255 255 255 / .12), 0 20px 44px -16px rgb(0 0 0 / .6); }
+.toast .tst-t { flex: 1; min-width: 0; padding: 4px 0; }
+.toast button { position: relative; height: 36px; padding: 0 14px; border-radius: 99px; flex: none; font-weight: 750; font-size: 15px; color: #fff; background: rgb(255 255 255 / .16); }
+.toast button::after { content: ""; position: absolute; inset: -4px; }
 .toast.high { bottom: auto; top: 64px; }
 /* Bublina „pridané“ – hore pod hlavičkou, nič neprekrýva dole, sama sa rozplynie */
 .addpill { position: absolute; left: 12px; right: 12px; top: 8px; z-index: 92; display: flex; justify-content: center; pointer-events: none; }

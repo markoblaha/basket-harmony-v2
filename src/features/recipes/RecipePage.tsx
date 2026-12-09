@@ -3,20 +3,20 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { setNextTransition } from "@/components/navMotion";
 import { ChevronDown } from "lucide-react";
 import { BottomSheet, ProgressBar, Seg as KitSeg, SheetHeader } from "@/components/kit";
-import { Spinner, cx } from "@/components/ui";
+import { Skeleton, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useEstimator } from "@/features/lists/estimate";
 import { errorMessage } from "@/lib/errors";
 import { formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, IB, Back, Seg, Stepper, useScrolled } from "@/mockup/ui";
+import { DishTitle, E, I, IB, Back, Seg, Stepper, useScrolled } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur } from "@/mockup/kit";
 import { useDeleteRecipe, useFavorites, useRecipes, useToggleFavorite } from "./api";
 import { NUTRIENTS, fmtNutrient, formatAmount, recipeNutrition, renderStep, riPct, scaleIngredients, stepTimers, type NutrientId } from "./logic";
-import { RCATS, art, fullCost, recipeRows, useHave } from "./mk";
+import { RCATS, RecipeNotFound, art, fullCost, recipeRows, useHave } from "./mk";
 import { recipeAllergens } from "./kniha";
 import { AddRecipeSheet, PlanSheet } from "./sheets";
 import { BookIngredients, BookInfo, BookSteps, bookStepSegs, duration, stepPlain } from "./book";
@@ -76,21 +76,9 @@ export function RecipePage() {
     if (r) setPor(r.portions);
   }, [id, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!r && recipes.isPending) return <Spinner />;
+  if (!r && recipes.isPending) return <Skeleton kind="recipe" />;
   if (!r) {
-    return (
-      <div className="bhm bhm-list">
-        <div className="sc">
-          <header className="nb">
-            <Back label={t("recipes.title")} onClick={() => navigate("/recipes")} />
-          </header>
-        </div>
-        <div className="empty">
-          <E k="cooking" s={64} />
-          <b>{t("rc.notFoundOne")}</b>
-        </div>
-      </div>
-    );
+    return <RecipeNotFound />;
   }
   const go = (d: number) => {
     const n = ids[idx + d];
@@ -190,7 +178,7 @@ export function RecipePage() {
         <div className="body rbody" key={`b${r.id}`}>
           <div>
             <div className="date">{[cat && t(`rk.cat.${cat.id}` as Key), r.book?.cuisine ?? (r.mine ? r.source || t("rk.srcMine") : t("rk.srcBook"))].filter(Boolean).join(" · ")}</div>
-            <h1 className="lt rt">{r.name}</h1>
+            <DishTitle name={r.name} cls="rt" />
           </div>
           <div className="facts">
             {/* Pri receptoch z knihy len to, čo ukazuje stránka zdroja – nič odhadnuté. */}

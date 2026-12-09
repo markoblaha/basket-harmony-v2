@@ -1,6 +1,8 @@
 /**
  * Možnosti zoznamu (⋯) – prenesené z mockupu 1:1 (prototyp/src/lists.jsx ListMenuSheet): premenovať,
- * zmeniť obchod, skopírovať ako text, odstrániť odškrtnuté, zmazať zoznam (s potvrdením a Vrátiť).
+ * zmeniť obchod, skopírovať ako text, odstrániť odškrtnuté, zmazať zoznam.
+ * Zmazanie je hneď, bez potvrdzovacieho kroku (pokyn majiteľa 8. 12.): zoznam sa len archivuje a hláška má Vrátiť,
+ * takže omyl sa dá jedným ťukom vrátiť – druhé potvrdenie by bolo zbytočné zdržanie (vzor „undo namiesto potvrdenia“).
  * Obchod je v appke súčasťou názvu zoznamu („Lidl“, „Lidl · sobota“), preto zmena obchodu mení názov.
  */
 import { useEffect, useState } from "react";
@@ -10,7 +12,7 @@ import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
-import { Btn, STORES, StoreTile, storeKeyOf } from "@/mockup/kit";
+import { STORES, StoreTile, storeKeyOf } from "@/mockup/kit";
 import { useItems, useUpdateList, type ShoppingList } from "./api";
 import { fmtQty } from "./ListParts";
 import { listDay } from "./dates";
@@ -28,7 +30,7 @@ export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list:
   const toast = useToast();
   const update = useUpdateList(household.id);
   const items = useItems(list?.id);
-  const [mode, setMode] = useState<null | "name" | "store" | "del">(null);
+  const [mode, setMode] = useState<null | "name" | "store">(null);
   const [name, setName] = useState("");
   useEffect(() => {
     if (list) {
@@ -116,21 +118,6 @@ export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list:
               </button>
             ))}
           </div>
-        ) : mode === "del" ? (
-          <div className="confirm">
-            <p>
-              {t("lm.delQ", { name: l.name, items: tn("li.items", all.length) })}
-              {l.is_private ? "" : ` ${t("lm.delOthers")}`}
-            </p>
-            <div className="sh-act">
-              <Btn cls="soft" onClick={() => setMode(null)}>
-                {t("lm.keep")}
-              </Btn>
-              <Btn cls="danger" onClick={del}>
-                {t("li.delete")}
-              </Btn>
-            </div>
-          </div>
         ) : (
           <div className="menu">
             <button type="button" onClick={() => setMode("name")}>
@@ -159,7 +146,7 @@ export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list:
                 {t("lm.clearDone")}
               </button>
             )}
-            <button type="button" className="dng" onClick={() => setMode("del")}>
+            <button type="button" className="dng" onClick={del}>
               <I n="trash" />
               {t("lm.delete")}
             </button>
