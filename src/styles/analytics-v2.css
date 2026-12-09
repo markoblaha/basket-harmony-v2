@@ -67,11 +67,11 @@
 @keyframes an-draw { to { stroke-dashoffset: 0; } }
 .bhm .an-end { animation: an-pulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes an-pulse { 50% { transform: scale(1.7); opacity: .15; } }
-.bhm .an-cur { pointer-events: none; opacity: 0; transition: opacity .15s; }
+.bhm .an-cur { pointer-events: none; opacity: 0; transition: opacity var(--dur-2); }
 .bhm .an-plot.act .an-cur { opacity: 1; }
 .bhm .an-cur line { stroke: color-mix(in srgb, var(--fg) 50%, transparent); stroke-width: 1; }
 .bhm .an-cur circle { fill: #fff; stroke: #ff7a3d; stroke-width: 3; }
-.bhm .an-tip { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: color-mix(in srgb, var(--fg) 92%, transparent); color: var(--bg); font-size: 12.5px; font-weight: 650; padding: 5px 10px; border-radius: 10px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 3; font-variant-numeric: tabular-nums; }
+.bhm .an-tip { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: color-mix(in srgb, var(--fg) 92%, transparent); color: var(--bg); font-size: 12.5px; font-weight: 650; padding: 5px 10px; border-radius: 10px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity var(--dur-2); z-index: 3; font-variant-numeric: tabular-nums; }
 .bhm .an-plot.act .an-tip { opacity: 1; }
 .bhm .an-hint { font-size: 12.5px; color: var(--ter); text-align: center; margin-top: -6px; }
 .bhm .an-st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); text-align: left; width: 100%; }

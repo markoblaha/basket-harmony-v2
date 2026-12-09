@@ -3,7 +3,7 @@
   /* Náhľad vzhľadu (V1): miniatúra obrazovky v pevnej téme; vybraný má tmavý rámik. */
   .mr-styles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .mr-theme { position: relative; width: 100%; height: 96px; border-radius: 18px; overflow: hidden; display: flex; }
-  .mr-theme::after { content: ""; position: absolute; inset: 0; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line-2); pointer-events: none; transition: box-shadow 150ms; }
+  .mr-theme::after { content: ""; position: absolute; inset: 0; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line-2); pointer-events: none; transition: box-shadow var(--dur-2); }
   .mr-theme.on::after { box-shadow: inset 0 0 0 3px var(--accent); }
   .mr-mini { flex: 1; min-width: 0; height: 100%; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: var(--bg-fill, var(--bg)); }
   .mr-mini + .mr-mini { padding-left: 6px; }

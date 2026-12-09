@@ -54,10 +54,10 @@
 }
 .g .bhm .hlist > .hrow.card:first-child { background-image: none; }
 /* Ťuk na riadok v zoskupenej karte: len podsvietenie riadku (štandard iOS), nie zmenšenie či nadvihnutie celej karty. */
-.bhm .hlist > .hrow.tapc { transition: background-color 160ms var(--ease-out); }
+.bhm .hlist > .hrow.tapc { transition: background-color var(--dur-2) var(--ease-out); }
 .bhm .hlist > .hrow.tapc:is(:active, :hover) { transform: none; box-shadow: none; }
 @media (hover: hover) { .bhm .hlist > .hrow.tapc:hover { background-color: color-mix(in srgb, var(--fg) 4%, transparent); } }
-.bhm .hlist > .hrow.tapc:active { background-color: var(--card2); transition-duration: 60ms; }
+.bhm .hlist > .hrow.tapc:active { background-color: var(--card2); transition-duration: var(--dur-1); }
 .bhm .hlist > .has-hit > .hit:focus-visible { box-shadow: inset 0 0 0 2px var(--acc); }
 /* Práve pridaný riadok v zoskupenej karte: rozsvieti sa vnútri (krúžok okolo by karta orezala). */
 .bhm .hlist > .hrow.hhl { animation: home-rowhl 2.6s var(--ease-out) calc(.45s + var(--hd, 0ms)) both; }

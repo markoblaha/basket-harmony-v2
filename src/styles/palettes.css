@@ -176,8 +176,8 @@ html.g[data-pal="grafit"] .bhm .sub .note { background: color-mix(in srgb, var(-
 .bhm .nbm { display: flex; align-items: center; min-width: 0; }
 .bhm .nb.nb-main .nbr { flex: none; }
 html.g .bhm .mebtn { position: relative; flex: none; width: 46px; height: 46px; border-radius: 99px; display: grid; place-items: center; padding: 0;
-  color: var(--fg); background: var(--card, var(--glass2)); box-shadow: var(--sh); font: inherit; transition: transform .45s cubic-bezier(.34, 1.4, .64, 1); }
-html.g .bhm .mebtn:active { transform: scale(.9); transition-duration: 90ms; }
+  color: var(--fg); background: var(--card, var(--glass2)); box-shadow: var(--sh); font: inherit; transition: transform var(--dur-4) cubic-bezier(.34, 1.4, .64, 1); }
+html.g .bhm .mebtn:active { transform: scale(.9); transition-duration: var(--dur-1); }
 html.g .bhm .mebtn > .ico { width: 23px; height: 23px; }
 .bhm .me-av { position: absolute; top: -5px; right: -7px; width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center;
   font-size: 11.5px; font-weight: 800; color: #fff; line-height: 1; box-shadow: 0 0 0 2.5px var(--sbar-t, var(--bg)), 0 2px 6px rgb(0 0 0 / .3); }

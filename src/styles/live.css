@@ -44,7 +44,7 @@
 .bhm .lv-bar { flex: 1; min-width: 40px; height: 6px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .bhm .lv-bar i {
   display: block; height: 100%; min-width: 10px; border-radius: 3px; position: relative; overflow: hidden;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 70%, #fff), var(--acc)); transition: width .8s cubic-bezier(.2, .8, .2, 1);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 70%, #fff), var(--acc)); transition: width .8s var(--ease-out);
 }
 .bhm .lv-bar i::after {
   content: ""; position: absolute; inset: 0; transform: translateX(-100%);
