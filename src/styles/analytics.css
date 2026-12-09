@@ -23,5 +23,4 @@
 @keyframes anDraw { to { stroke-dashoffset: 0; } }
 @keyframes anDotIn { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .an-chart rect, .an-chart text, .an-price path, .an-price circle, .an-stack > span { animation: none; transition: none; stroke-dashoffset: 0; }
 }

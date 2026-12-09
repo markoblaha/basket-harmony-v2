@@ -204,7 +204,6 @@ body.kb-typing .bhm-tabs {
   :root .bhm .vx-sheet.where .k { margin-top: 0; }
   :root .bhm .vx-sheet.where > .vx-lists { min-height: 104px; }
   :root .bhm .vx-sheet.where .vx-opt { min-height: 50px; padding: 7px 12px; }
-  :root .bhm .vx-sheet.where .vx-new { gap: 6px; padding: 8px; }
   :root .bhm .vx-sheet.where .vx-stores button { min-height: 38px; font-size: 14px; }
   :root .bhm .vx-sheet.where .vx-days button { min-height: 36px; padding: 0 11px; font-size: 14px; }
   :root .bhm .vx-sheet.where .btn.big { height: 50px; }
@@ -331,8 +330,7 @@ body.kb-typing .bhm-tabs {
 @keyframes bh-blink { 50% { opacity: 0.45; } }
 @keyframes bh-halo { 0% { opacity: 0; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.04); } }
 .bhm .dot,
-.bhm .reqnew i,
-.w .bhm .live .k::before { animation: bh-blink 1.8s ease-in-out infinite; }
+.bhm .reqnew i { animation: bh-blink 1.8s ease-in-out infinite; }
 .bhm .lgo.going { position: relative; animation: none; }
 .bhm .lgo.going::before {
   content: "";
@@ -344,7 +342,7 @@ body.kb-typing .bhm-tabs {
   animation: bh-halo 2s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .bhm .dot, .bhm .reqnew i, .w .bhm .live .k::before, .bhm .lgo.going::before { animation: none; }
+  .bhm .dot, .bhm .reqnew i, .bhm .lgo.going::before { animation: none; }
 }
 /* Nákup alebo sledovanie začaté na otvorenom zozname: okno vyjde zdola (ako v mockupe). */
 :root .bhm.bhm-full.bhm-enter { animation: mk-mdlin var(--dur-4) var(--vt-ease, var(--ease-out)) both; }
@@ -354,42 +352,18 @@ body.kb-typing .bhm-tabs {
 :root.has-vt .bhm .rbody { animation: none; }
 
 /* Výdavky: listovanie obdobím (‹ November 2026 ›) a mesiace roka ako ťukateľné riadky – v oboch témach. */
-.bhm .pernav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 2px; }
-.bhm .pernav b { font-size: 17px; font-weight: 750; text-align: center; flex: 1; font-variant-numeric: tabular-nums; }
-.bhm .pernav .ib:disabled { opacity: 0.3; cursor: default; }
 .bhm .wk { display: flex; flex-direction: column; }
 .bhm .wk > div,
 .bhm .wk > .wkrow { display: grid; grid-template-columns: 62px 1fr 64px; gap: 10px; align-items: center; padding: 9px 0; font-size: 15px; font-weight: 650; }
-.bhm .wk > .wkrow { width: 100%; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 650; text-align: left; cursor: pointer; }
 .bhm .wk > * + * { border-top: 1px solid var(--line); }
 .bhm .wk .tr { height: 5px; border-radius: 99px; background: var(--line); position: relative; display: block; }
 .bhm .wk .tr i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 99px; background: var(--acc); }
 .g .bhm .wk .tr i { background: linear-gradient(90deg, #ffcf5a, #ff7a3d); }
 .bhm .wk em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Teplá kuchyňa (revízia 3. 11.): šalviový nádych hore. V mockupe je na posúvanom .sc, v appke sa posúva
- * celé okno – nádych je preto na body (posúva sa s obsahom) a pás pod systémovou lištou má jeho farbu. */
-.w .bhm.bhm-top .sc {
-  background: none;
-}
-:root.w body {
-  /* Farba pod prechodom nie je vidieť (prechod pokrýva celé body) – iPhone z nej farbí lištu (--sbar = nádych).
-   * Finálny vzhľad (11. 11.): teplé svetlo v rohoch (marhuľa vpravo, šalvia vľavo, tokeny --f-glow-* z finish.css);
-   * pás pod lištou iPhonu ostáva čistý nádych, aby lišta plynulo nadväzovala. */
-  background:
-    linear-gradient(180deg, var(--tint) 0, var(--tint) env(safe-area-inset-top, 0px), transparent calc(env(safe-area-inset-top, 0px) + 90px)) no-repeat,
-    radial-gradient(130% 380px at 100% 40px, var(--f-glow-a, transparent), transparent 70%) no-repeat,
-    radial-gradient(110% 340px at 0 0, var(--f-glow-b, transparent), transparent 70%) no-repeat,
-    linear-gradient(180deg, var(--tint) 0, color-mix(in srgb, var(--tint) 40%, var(--bg)) 160px, var(--bg) 320px) no-repeat,
-    var(--sbar, var(--bg));
-}
 /* Hlavička po posunutí: sklo vo farbe lišty iPhonu nad ňou (Teplá: šalviový nádych, Sklo: pozadie). */
 :root .bhm .sc.scrolled > .nb {
   background: color-mix(in srgb, var(--sbar-t, var(--bg)) 84%, transparent);
-}
-/* Celoobrazovkové okná (varenie, bloček…): rovnaký nádych hore ako ostatné obrazovky, aby lišta iPhonu (--sbar) nadväzovala. */
-.w .bhm.bhm-full > .scr {
-  background: linear-gradient(180deg, var(--tint) 0, color-mix(in srgb, var(--tint) 40%, var(--bg)) 160px, var(--bg) 320px) no-repeat, var(--bg);
 }
 
 /* Obrazovky mimo appky vo vzhľade tém (etapa 3): prihlásenie, nové heslo, prvé spustenie, pozvánka,
@@ -412,7 +386,6 @@ body.kb-typing .bhm-tabs {
 .bhm .auth-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .bhm .auth-logo { display: flex; align-items: center; gap: 10px; }
 .bhm .auth-logo b { font-size: 17px; font-weight: 750; letter-spacing: -0.3px; }
-.w .bhm .auth-logo b { font-family: var(--serif); font-weight: 560; }
 .bhm .auth-mark { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: var(--pri); color: var(--onpri); box-shadow: var(--prish); }
 .bhm .auth-mark .ico { width: 21px; height: 21px; }
 .bhm .auth-lead { font-size: 17px; margin-top: -6px; }
@@ -460,7 +433,6 @@ body.kb-typing .bhm-tabs {
 .hdr.with-back { padding-left: 12px; }
 .hdr.with-back > .ibtn:first-child { width: 44px; height: 44px; border-radius: 99px; background: var(--ibg); box-shadow: var(--ish); color: var(--acc); }
 .hdr .ttl { font-size: 20px; line-height: 1.2; font-weight: 750; letter-spacing: -0.4px; color: var(--fg); }
-.w .hdr .ttl { font-family: var(--serif); font-weight: 560; letter-spacing: -0.3px; }
 .section-title { font-size: 12.5px; line-height: 16px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--sec); padding: 0 4px; }
 .card, .cells { background: var(--card); border-radius: var(--rl, 24px); box-shadow: var(--sh); color: var(--fg); }
 .g .card, .g .cells { background-image: var(--mat-spec); -webkit-backdrop-filter: blur(30px) saturate(1.9); backdrop-filter: blur(30px) saturate(1.9); }

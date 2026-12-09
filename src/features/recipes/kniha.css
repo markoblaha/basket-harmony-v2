@@ -156,8 +156,6 @@
 /* Varenie: dlhý krok (podrobný postup pre začiatočníka) menším písmom. */
 .bhm .cook .stx.lg { font-size: 24px; }
 .bhm .cook .stx.xl { font-size: 21px; line-height: 1.3; }
-.w .bhm .cook .stx.lg { font-size: 28px; }
-.w .bhm .cook .stx.xl { font-size: 24px; line-height: 1.28; }
 /* Náhľad UI-028: krok varenia stredne hrubým písmom (500 namiesto 750) s väčším riadkovaním – dlhý krok nie je „stena“
    tučného textu. Suroviny ostávajú rovnako hrubé ako text a líšia sa farbou (pokyn majiteľa 29. 11.). */
 .g .bhm .cook p.stx { font-size: 26px; font-weight: 500; line-height: 1.32; letter-spacing: -0.35px; }
@@ -186,7 +184,6 @@
 /* Doplnené množstvo („(z 100 g)“) rovnako veľké ako text kroku – globálna trieda .amt (ceny) má pevných 17 px. */
 .bhm :is(.bsteps, .cook) .amt { font-size: inherit; }
 .g .bhm .cook :is(.ingm, .amt, .q) { font-weight: inherit; }
-.w .bhm .cook :is(.ingm, .amt, .q) { font-weight: 560; }
 /* Svetlé Sklo: oranžová na bielom je pre bežný text slabá – tmavší odtieň (kontrast 4,5:1); na fotke vo varení svetlý. */
 .g:not(.t-d) .bhm :is(.bsteps, .cook) :is(.ingm, .amt, .q) { color: #b9450e; }
 .g .bhm .cook:has(.bgl) :is(.ingm, .amt, .q) { color: var(--acc2); }

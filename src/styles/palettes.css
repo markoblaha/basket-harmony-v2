@@ -82,13 +82,11 @@ html.g[data-pal] .bhm .tabs > button.on { color: var(--acc); background: rgb(var
 /* Text na farebnom podklade: pôvodne natvrdo biely – pri svetlých farbách (Grafit v tmavom režime) by zmizol.
  * Na prechode tlačidla (--pri) farba textu tlačidla, na farbe odkazov (--acc, v tmavom režime svetlá) tmavý text. */
 html.g[data-pal] .bhm :is(.tx-ok, .tx-wide.p, .tx-paused .go, .tx-fs .go) { background: var(--pri); }
-html.g[data-pal] .bhm .ph.noph { background: linear-gradient(160deg, var(--pal-a1), var(--pal-a2)); }
 html.g[data-pal] .bhm .tentry::before { background: radial-gradient(circle at 15% 50%, rgb(var(--pal-g) / .42), transparent 60%); }
 html.g[data-pal] .bhm :is(.pb.a, .btn.round.a, .qtyg > button.on, .tx-ok, .tx-paused .go, .tx-fs .go, .tx-wide.p, .an-miss .ib.an-cam) { color: var(--onpri); }
 html.g[data-pal] .bhm :is(.search .m, .timer.on .ico, .vx-qq button.on, .vx-kbd button, .tx-chap .n, .tx-opt.rec .oi, .tx-ghost.hot) { color: var(--onacc); }
 
 /* Slniečko (obrazovka nezhasne) v nákupe, grafy výdavkov a týždňový prehľad – farba témy namiesto oranžovej. */
-html.g[data-pal] .bhm .snb-wake { background: rgb(var(--pal-t) / var(--pal-tint)); color: var(--acc); }
 html.g[data-pal] .bhm .wk .tr i, html.g[data-pal] .bhm .an-lg i { background: linear-gradient(90deg, var(--pal-a1), var(--pal-a2)); }
 html.g[data-pal] .bhm .an-b.on .an-bw i { background: linear-gradient(180deg, var(--pal-a1), var(--pal-a2)); box-shadow: 0 8px 20px -8px rgb(var(--pal-g) / .8), inset 0 1px 0 rgb(255 255 255 / .35); }
 html.g[data-pal] .bhm .an-cur circle { stroke: var(--pal-a2); }
@@ -105,7 +103,6 @@ html.g[data-pal] .bhm .group { opacity: 1; color: color-mix(in srgb, var(--fg) 8
 
 /* Farba témy aj tam, kde bola natvrdo oranžová: cenovka receptu, tlačidlo fotoaparátu na Domove. */
 html.g[data-pal] .bhm .group .tag { color: var(--acc); background: rgb(var(--pal-t) / var(--pal-tint)); }
-html.g[data-pal] .bhm .hplay { background: rgb(var(--pal-t) / var(--pal-tint)); background-image: none; color: var(--acc); box-shadow: inset 0 0 0 1px rgb(var(--pal-t) / .18); }
 
 /* ---------------------------------------------------------------- výber témy (Nastavenia → Vzhľad) */
 .bhm .tpick.pal { grid-template-columns: 1fr; gap: 8px; }
@@ -156,8 +153,6 @@ html.g[data-pal] .bhm .dock.addwin::after { background: none; -webkit-backdrop-f
  * drobný popis (Odhad nákupu, Často kupuješ) = veta, tlmená farba. Odkaz vpravo vo farbe témy. */
 html.g[data-pal] .bhm :is(.h2, .hsec-h h2, .hub-g) { font-size: 20px; font-weight: 750; letter-spacing: -.4px; line-height: 1.2;
   text-transform: none; color: var(--fg); opacity: 1; }
-html.g[data-pal] .bhm .hsec-h h2::before { display: none; }
-html.g[data-pal] .bhm .hsec-h { align-items: center; padding: 0 4px; }
 html.g[data-pal] .bhm :is(.h2 .a, .hsec-h button) { font-size: 16px; font-weight: 650; letter-spacing: -.2px; color: var(--acc); }
 html.g[data-pal] .bhm .hub-g { margin-top: 8px; }
 html.g[data-pal] .bhm .group { text-transform: none; letter-spacing: -.1px; font-size: 15px; font-weight: 650; line-height: 1.3; color: var(--fg); opacity: 1; }

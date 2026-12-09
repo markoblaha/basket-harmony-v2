@@ -38,7 +38,6 @@
 .bhm .aw-back:active { transform: scale(.88); transition-duration: 90ms; }
 .bhm .aw-ti { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .bhm .aw-ti b { font-size: 19px; font-weight: 750; letter-spacing: -.3px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.w .bhm .aw-ti b { font-family: var(--serif); font-weight: 560; font-variation-settings: "opsz" 36; }
 .bhm .aw-ti small { font-size: 13px; font-weight: 600; color: var(--sec); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bhm .aw-done { flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 99px;
   background: var(--f-pri, var(--pri)); color: var(--onpri); font-size: 16px; font-weight: 750; box-shadow: var(--f-pri-sh, var(--prish));
