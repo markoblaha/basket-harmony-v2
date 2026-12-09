@@ -2,6 +2,24 @@
 
 Aktualizované 9. 12. 2026 (navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Profesionálne doladenie frontendu (9. 12. 2026, pokyn majiteľa „sprav všetko okrem bodu 3“, testovacia):**
+(1) **Jeden spodný panel** – `src/mockup/Sheet.tsx`; `BottomSheet` (kit) a `Sheet` (ui) sú len obaly. Staršie panely majú
+rovnaký rám, úchyt, veľký nadpis (`SheetHeader` = `.sh-head`, bez krížika) a pohyb; ich obsah je v režime `app` (obal
+`.app-ovl` bez `.bhm`), lebo staré triedy (btn, card, row, seg, stack…) sa volajú rovnako ako triedy mockupu a obsah by sa
+rozsypal. Prístupnosť: fokus do panela, `inert` na appke pod ním, skryté tlačidlo „Zavrieť“, Escape len pre vrchný panel,
+návrat fokusu. Hlášky (`toast.tsx`) sú preto vo vlastnej vrstve v `<body>` (portál). (2) **Jedna sada ikon** – lucide-react
+odstránená, `src/components/icons.tsx` = Phosphor bold s rovnakými menami a vlastnosťami (25 súborov zmenilo len import).
+(4) **Jeden rytmus pohybu** – prechody v ručných štýloch na `--dur-1..4` (100/180/280/420 ms) a `--ease-out/in/spring`;
+bez zmeny ostali choreografia dokončenia nákupu (`shopdone/shopbar.css`), sprievodca, gestá a animácie, na ktoré čaká kód.
+(5) **Upratanie štýlov** – zmazaná mŕtva téma `.w` (generátor `do-appky.py` ju preskakuje), nepoužité triedy a animácie
+(~400 riadkov), bez zmeny vzhľadu: `testy/snimky.cjs` + `testy/porovnaj.py` (72 snímok, 2 vzhľady, pixel po pixeli;
+recepty a ochutnávač sa líšia vždy – náhodný obsah). **Bod 3 (hlavičky) čaká na rozhodnutie** – vysvetlenie s náhľadmi
+variantov: https://claude.ai/artifact/NX4DDpiHLmdJJrxKVeq8Vk (6 obrazoviek so starou hlavičkou `ScreenHeader`: hľadanie
+receptov, hľadať produkt, párovanie, čo máš doma, košík receptov, detail bločku pri načítaní/výpise; návrh: hľadania
+kompaktne „C“, ostatné veľký nadpis „B“, na produkte vyhodiť z cesty slovo, ktoré opakuje Späť). Overené: `npm run check`,
+navigácia 10/10, nákup 10/10, panely 10/10 (pribudli úprava a menu bločku), pridávanie 15/15 (1. beh raz zlyhal na
+časovaní troch rýchlych ťukov, ďalšie dva behy celé), preklikanie 2 vzhľady 0 nálezov. **Neoverené na iPhone s VoiceOver.**
+
 **Navigácia medzi záložkami ako v appkách iPhonu (9. 12. 2026, pokyn majiteľa, testovacia):** každá záložka lišty má
 vlastný rad obrazoviek (`src/components/navStack.ts`, poloha v rade je v stave histórie `bh = {tab, depth, parent,
 parentTitle}`, zapisuje ju obal histórie v `navMotion.tsx`). Pravidlá: (1) obrazovka otvorená z inej patrí do záložky,
