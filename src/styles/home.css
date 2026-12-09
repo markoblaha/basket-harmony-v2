@@ -2,7 +2,8 @@
  * Domov – skupiny v paneloch (pokyn majiteľa 8. 12. 2026: fúzia návrhov 1 + 2 + 3, src/features/home/HomePage.tsx).
  *  - .hmiss  pásik chýbajúcich bločkov bez nadpisu (ťuk = panel s akciami)
  *  - .hgrp   skupina: jemne orámovaný panel vo farbe témy (--pal-t), hlavička vnútri (ikona, názov, počet, odkaz)
- *  - .hhero  najbližší nákup – veľká karta v prechode hlavných tlačidiel témy (--pri), biele tlačidlo Nakupovať
+ *  - .hhero  najbližší nákup – tónovaná karta (farba kariet + nádych témy), tlmené tlačidlo Nakupovať vo farbe témy
+ *  - .hday   deň nákupu ako malý kalendár (namiesto písmena obchodu)
  *  - .hlist  riadky skupiny v jednej karte, oddelené tenkou čiarou od textu doprava
  *  - .hrc-strip  naplánované recepty ako fotky vedľa seba (posúvanie do strany), na konci karta Naplánovať jedlo
  * Polomery sú sústredné: panel 30 px = karta vnútri 22 px + okraj 8 px.
@@ -66,48 +67,62 @@
   100% { background-color: color-mix(in srgb, var(--acc) 8%, transparent); box-shadow: inset 0 0 0 2px transparent; }
 }
 
+/* ---------------------------------------------------------------- deň nákupu (namiesto písmena obchodu) */
+.bhm .hday {
+  width: 44px; height: 44px; border-radius: 14px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  line-height: 1; background: var(--card2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 8%, transparent);
+}
+.bhm .hday small { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--acc); max-width: 42px; overflow: hidden; white-space: nowrap; }
+.bhm .hday b { margin-top: 3px; font-size: 18px; font-weight: 800; letter-spacing: -.3px; font-variant-numeric: tabular-nums; color: var(--fg); }
+.bhm .hday.now { background: color-mix(in srgb, var(--acc) 15%, var(--card2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 30%, transparent); }
+.bhm .hday.past small { color: var(--ter, var(--fg)); opacity: .8; }
+.bhm .hday.ic { color: var(--acc); }
+.bhm .hday.ic .ico { width: 22px; height: 22px; }
+.bhm .hhero .hday { width: 46px; height: 46px; border-radius: 15px; background: color-mix(in srgb, var(--fg) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 9%, transparent); }
+.bhm .hhero .hday.now { background: color-mix(in srgb, var(--acc) 16%, transparent); }
+
 /* ---------------------------------------------------------------- najbližší nákup */
 .bhm .hhero {
   position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
-  padding: 16px 16px 14px; border-radius: 22px; color: var(--onpri);
-  background: var(--pri); box-shadow: var(--prish);
+  padding: 16px 16px 14px; border-radius: 22px; color: var(--fg);
+  /* tónovaná karta (pokyn majiteľa 8. 12., návrh A): farba ostatných kariet jemne prefarbená témou + tenký farebný okraj;
+     silná farba je len na tlačidle Nakupovať */
+  background: linear-gradient(160deg, rgb(var(--pal-t, 120 120 130) / .28), rgb(var(--pal-t, 120 120 130) / .13)), var(--card);
+  box-shadow: inset 0 0 0 1px rgb(var(--pal-t, 120 120 130) / .34), var(--sh);
 }
-/* jemný odlesk v pravom hornom rohu – karta pôsobí ako sklo, nie plochá farba */
+/* jemná žiara farby témy v pravom hornom rohu */
 .bhm .hhero::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(120% 95% at 100% 0%, rgb(255 255 255 / .24), transparent 58%), linear-gradient(180deg, rgb(255 255 255 / .06), transparent 40%);
+  background: radial-gradient(110% 90% at 100% 0%, rgb(var(--pal-t, 120 120 130) / .24), transparent 60%);
 }
 .bhm .hhero > .hit { border-radius: inherit; }
-.bhm .hhero > .hit:focus-visible { box-shadow: inset 0 0 0 3px var(--onpri); }
+.bhm .hhero > .hit:focus-visible { box-shadow: inset 0 0 0 3px var(--acc); }
 .bhm .hhero:has(> .hit:active) { transform: scale(.985); }
 .bhm .hhero { transition: transform var(--dur-2) var(--ease-out); }
 .bhm .hhero-top { display: flex; align-items: flex-start; gap: 12px; pointer-events: none; }
 .bhm .hhero-top .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.bhm .hhero-k { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .82; }
+.bhm .hhero-k { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
 .bhm .hhero-t { font-size: 24px; font-weight: 800; letter-spacing: -.55px; line-height: 1.15; overflow-wrap: anywhere; }
-.bhm .hhero .stile { flex: none; box-shadow: 0 0 0 2px rgb(255 255 255 / .38), 0 6px 14px -6px rgb(0 0 0 / .4); }
-.bhm .hhero-ic {
-  width: 46px; height: 46px; border-radius: 15px; flex: none; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--onpri) 18%, transparent);
-}
-.bhm .hhero-ic .ico { width: 24px; height: 24px; }
 .bhm .hhero-m { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; pointer-events: none; }
 .bhm .hhero-m:empty { display: none; }
 .bhm .hhero-m > span {
   display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 5px 10px; border-radius: 12px;
   font-size: 13.5px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums;
-  background: color-mix(in srgb, var(--onpri) 17%, transparent);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
 }
 .bhm .hhero-m .ico { width: 15px; height: 15px; flex: none; }
 .bhm .hhero .btn.hcta {
+  /* tlmené hlavné tlačidlo: farba témy jemne stiahnutá do tmavšieho neutrálneho tónu, menší tieň (pokyn majiteľa 8. 12.) */
   position: relative; z-index: 1; width: 100%; margin-top: 14px; min-height: 50px; font-size: 16.5px; font-weight: 750;
-  background: var(--onpri); color: var(--pal-a2, var(--acc)); box-shadow: 0 1px 0 rgb(255 255 255 / .4) inset, 0 8px 18px -10px rgb(0 0 0 / .55);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pal-a1, var(--acc)) 84%, #1c1b24), color-mix(in srgb, var(--pal-a2, var(--acc)) 84%, #1c1b24));
+  color: var(--pal-on, var(--onpri));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 6px 14px -10px rgb(0 0 0 / .5);
 }
 .bhm .hhero .btn.hcta .ico { width: 20px; height: 20px; }
 .bhm .hhero .hnew {
   display: inline-block; vertical-align: 3px; margin-right: 8px; padding: 2px 8px; border-radius: 99px;
   font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-  background: var(--onpri); color: var(--pal-a2, var(--acc));
+  background: var(--acc); color: var(--bg);
 }
 .bhm .hhero.hhl { animation: mk-lhlin var(--dur-5) var(--ease-out) calc(.45s + var(--hd, 0ms)) both, mk-lhlpulse 1.4s ease-in-out calc(1.15s + var(--hd, 0ms)) 2; }
 

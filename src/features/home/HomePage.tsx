@@ -22,11 +22,11 @@ import { recipeTrip } from "@/features/lists/recipeTrip";
 import { useHubSessions, useListStats, useLists, useStartShopping, type ShoppingList } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
-import { t, tn } from "@/i18n";
+import { formatDateTime, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader } from "@/mockup/ui";
 import { FirstSteps, HelpBtn } from "@/features/help/Help";
-import { Btn, StoreTile, eur0, relDay, storeKeyOf } from "@/mockup/kit";
+import { Btn, eur0, relDay } from "@/mockup/kit";
 import { LiveShopCard } from "@/features/lists/LiveShopCard";
 import { MissingSheet } from "@/features/lists/missing";
 import { ListMenuSheet } from "@/features/lists/ListMenuSheet";
@@ -450,7 +450,6 @@ function NextHero({ list, open, going, recipes, fresh, onMenu }: { list: Shoppin
   const hold = useHold(() => onMenu(list));
   const { go, pending } = useGoShop(list, going);
   const meta = useListMeta(list, open);
-  const k = storeKeyOf(list.name);
   const trip = recipeTrip(list.name, recipes);
   return (
     <div
@@ -470,7 +469,7 @@ function NextHero({ list, open, going, recipes, fresh, onMenu }: { list: Shoppin
             {trip.title}
           </b>
         </div>
-        {k ? <StoreTile k={k} n={list.name} s={46} /> : <span className="hhero-ic"><I n="basket" /></span>}
+        <DayTile day={list.planned_for} />
       </div>
       <div className="hhero-m">
         {open > 0 && <span>{meta.items}</span>}
@@ -501,14 +500,13 @@ function NextRow({ list, g, open, recipes, fresh, onMenu }: { list: ShoppingList
   const navigate = useNavigate();
   const hold = useHold(() => onMenu(list));
   const meta = useListMeta(list, open);
-  const k = storeKeyOf(list.name);
   const day = list.planned_for ? relDay(list.planned_for) : t("trip.noDay");
   const sub = cap([day, meta.items, meta.price].filter(Boolean).join(" · "));
   const trip = recipeTrip(list.name, recipes);
   return (
     <HRow
       g={g}
-      lead={k ? <StoreTile k={k} n={list.name} s={44} /> : <span className="th ic"><I n="basket" /></span>}
+      lead={<DayTile day={list.planned_for} />}
       onClick={() => navigate(`/lists/${list.id}`)}
       hold={hold}
       fresh={fresh}
@@ -529,5 +527,26 @@ function NextRow({ list, g, open, recipes, fresh, onMenu }: { list: ShoppingList
       }
       action={<Chev />}
     />
+  );
+}
+
+/**
+ * Deň nákupu ako malý kalendár (pokyn majiteľa 8. 12.) namiesto písmena obchodu: hore „dnes“ alebo skratka dňa,
+ * dole číslo dňa. Pri viacerých nákupoch v tom istom obchode ich hneď rozlíšiš. Bez dňa košík.
+ * Dátum je aj v texte riadku, preto je dlaždica pre čítačku skrytá.
+ */
+function DayTile({ day }: { day: string | null }) {
+  if (!day) return <span className="hday ic" aria-hidden="true"><I n="basket" /></span>;
+  const d = new Date(`${day}T00:00:00`);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.round((d.getTime() - today.getTime()) / 86_400_000);
+  // „zajtra“ by sa do dlaždice nezmestilo – je v texte riadku, tu skratka dňa
+  const top = diff === 0 ? t("date.today") : formatDateTime(d, { weekday: "short" });
+  return (
+    <span className={`hday${diff === 0 ? " now" : diff < 0 ? " past" : ""}`} aria-hidden="true">
+      <small>{top}</small>
+      <b>{d.getDate()}</b>
+    </span>
   );
 }

@@ -2,6 +2,18 @@
 
 Aktualizované 8. 12. 2026 (nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Domov – tlmená karta najbližšieho nákupu a kalendár namiesto písmena obchodu (9. 12. 2026, pokyn majiteľa, testovacia):**
+z obrázkových návrhov (A tónovaná / B hlboký tón / C žiara) si majiteľ vybral A s „trochu silnejším“ podfarbením a jemnejším
+tlačidlom. `.hhero` (home.css) má farbu ostatných kariet + nádych témy `rgb(var(--pal-t) / .28 → .13)`, okraj `/.34` a žiaru
+v rohu; text vo farbe písma, štítok „Najbližší nákup“ vo farbe `--acc`. Tlačidlo Nakupovať už nie je biele: prechod `--pal-a1/a2`
+stiahnutý 16 % do tmavého neutrálneho tónu, menší tieň (v Grafite tmavom svetlosivé s tmavým textom). Písmeno obchodu
+(„L“) nahradila dlaždica dňa `DayTile` (HomePage.tsx, `.hday`): hore „dnes“ alebo skratka dňa („zajtra“ by sa nezmestilo,
+je v texte riadku), dole číslo dňa; „dnes“ podfarbené, minulé dni so sivým štítkom, bez dňa košík; pre čítačku skrytá.
+Popri tom oprava staršieho kontrastu: červené počítadlo chýbajúcich bločkov malo v tmavých témach biely text na svetlej
+červenej (2,8) – tmavší odtieň v `mockup/adapt.css`. Overené: snímky 10 vzhľadov, „dnes“ s podvrhnutými dátumami
+(page.route), preklikanie domov 10 vzhľadov 0, audit 11 šírok + axe (jantar svetlá, indigo/grafit/jantar tmavá,
+smaragd/ocean/grafit svetlá) 0, `npm run check`.
+
 **Kompaktné − počet + v riadku zoznamu (8. 12. 2026, pokyn majiteľa, testovacia):** po ťuknutí na množstvo sa ukazovali
 dve tlačidlá 44 × 44 px s čiernym pozadím (pravidlo `.step button` 44 px pre dotyk platilo všade), spolu ≈ 160 px – stláčali
 názov a cenu. Teraz `Stepper cls="qs"` (`mockup/ui.tsx`, štýly na konci `src/styles/swipe.css`): kapsula 112 × 44 px vo farbe
