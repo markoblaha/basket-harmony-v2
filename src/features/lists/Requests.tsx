@@ -107,7 +107,7 @@ function RequestBody({ group, listId, onClose }: { group: Group; listId: string;
 
   return (
     <>
-      <SheetHeader title={t("ls.wantsToAdd", { name: shortName(group.name) })} sub={`${t("ls.at", { time: at })} · ${tn("shop.itemCount", group.requests.length)}`} onClose={onClose} />
+      <SheetHeader title={t("ls.wantsToAdd", { name: shortName(group.name) })} sub={`${t("ls.at", { time: at })} · ${tn("shop.itemCount", group.requests.length)}`} />
       <div className="sheet-body stack g-16">
         <div className="cells">
           {group.requests.map((r) => (

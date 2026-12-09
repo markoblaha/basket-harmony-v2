@@ -217,7 +217,7 @@ export function HouseholdPage() {
       <div className="tab-space" />
 
       <BottomSheet open={!!invite} onClose={() => setInvite(null)} label={t("household.inviteReady")}>
-        {invite && <InviteSheet url={invite.url} expires={invite.expires} householdName={household.name} onClose={() => setInvite(null)} />}
+        {invite && <InviteSheet url={invite.url} expires={invite.expires} householdName={household.name} />}
       </BottomSheet>
 
       <ConfirmDialog
@@ -245,7 +245,7 @@ export function HouseholdPage() {
 }
 
 /** V2I – pozvánka člena: odkaz platný 7 dní, kopírovanie a zdieľanie (WhatsApp, Messenger, SMS…). */
-function InviteSheet({ url, expires, householdName, onClose }: { url: string; expires: string; householdName: string; onClose: () => void }) {
+function InviteSheet({ url, expires, householdName }: { url: string; expires: string; householdName: string }) {
   const toast = useToast();
   async function copy() {
     try {
@@ -265,7 +265,7 @@ function InviteSheet({ url, expires, householdName, onClose }: { url: string; ex
   }
   return (
     <>
-      <SheetHeader title={t("household.inviteReady")} sub={t("household.inviteTo", { name: householdName })} onClose={onClose} />
+      <SheetHeader title={t("household.inviteReady")} sub={t("household.inviteTo", { name: householdName })} />
       <div className="sheet-body stack" style={{ alignItems: "center", gap: 16 }}>
         <span className="mr-invite-ic" aria-hidden>
           <UserPlus size={30} strokeWidth={1.8} />

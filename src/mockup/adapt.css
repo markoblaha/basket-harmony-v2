@@ -111,6 +111,30 @@ body.kb-typing .bhm-tabs {
   max-width: 40rem;
   margin: 0 auto;
 }
+/* Fokus dostane panel len kvôli čítačke (VoiceOver) – rámik okolo celého panela netreba. */
+:root .bhm-ovl .sheet:focus { outline: none; }
+
+/* Panel s obsahom v staršom dizajne (Sheet app – BottomSheet a Sheet z components/): rovnaký rám, úchyt, hlavička
+ * a pohyb ako .bhm .sheet vyššie, len bez .bhm (obsah sa nebije s triedami mockupu). Farby sú premenné témy na <html>. */
+:root .app-ovl { position: fixed; inset: 0; z-index: 70; --sab: max(12px, calc(env(safe-area-inset-bottom, 0px) - 12px)); }
+:root .app-ovl .sheetw { position: absolute; inset: 0; }
+:root .app-ovl .sheetw > .scrim { position: absolute; inset: 0; background: rgb(18 14 8 / .42); animation: mk-fadein var(--dur-3); }
+:root .app-ovl .sheetw.out > .scrim { animation: mk-fadeout var(--dur-3) forwards; }
+:root .app-ovl .sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 40rem;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 12px - var(--kb, 0px));
+  display: flex; flex-direction: column; border-radius: 28px 28px 0 0; padding-bottom: calc(var(--sab) + var(--kb, 0px));
+  background: var(--mat-spec), var(--mat-thick); -webkit-backdrop-filter: blur(44px) saturate(1.8); backdrop-filter: blur(44px) saturate(1.8);
+  box-shadow: var(--mat-edge), 0 -10px 40px -10px rgb(0 0 0 / .35); color: var(--fg);
+  animation: mk-up var(--dur-3) var(--ease-out); transition: transform var(--dur-3) var(--ease-out);
+}
+:root .app-ovl .sheetw.out > .sheet { animation: mk-down var(--dur-3) var(--ease-in) forwards; }
+:root .app-ovl .grabz { padding: 9px 0 5px; cursor: grab; touch-action: none; flex: none; }
+:root .app-ovl .grab { width: 40px; height: 5px; border-radius: 99px; background: var(--line2); margin: 0 auto; }
+:root .app-ovl .sh-head { display: flex; gap: 12px; align-items: center; padding: 6px 20px 12px; flex: none; }
+:root .app-ovl .sh-head h2 { font-size: 22px; font-weight: 750; letter-spacing: -0.5px; line-height: 1.15; }
+:root .app-ovl .sh-head .meta { font-size: 15px; color: var(--sec); letter-spacing: -0.1px; line-height: 1.35; margin-top: 2px; }
+:root .app-ovl .sheet-body { overflow-y: auto; padding: 2px 20px 18px; scrollbar-width: none; }
 
 /* Nový zoznam na nízkom displeji (iPhone SE, Safari s lištami): rovnaký vzhľad, menšie medzery – zmestí sa bez rolovania. */
 @media (max-height: 640px) {

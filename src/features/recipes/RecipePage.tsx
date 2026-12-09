@@ -422,7 +422,7 @@ export function NutritionSheet({ open, onClose, recipeId, cartMode }: { open: bo
 
   return (
     <BottomSheet open={open} onClose={onClose} label={t("rc.n.title")}>
-      <SheetHeader title={t("rc.n.title")} sub={t("rc.n.sub")} onClose={onClose} />
+      <SheetHeader title={t("rc.n.title")} sub={t("rc.n.sub")} />
       <div className="sheet-body stack g-16">
         {showScope && (
           <KitSeg options={[{ value: "one", label: t("rc.n.thisRecipe") }, { value: "cart", label: t("rc.n.allInCart", { n: c.items.length }) }]} value={scope} onChange={setScope} />

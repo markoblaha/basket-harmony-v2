@@ -2,10 +2,11 @@
  * Základné stavebné prvky rozhrania. Všetky obrazovky skladajú tieto kúsky,
  * aby tlačidlá, polia a hlášky vyzerali a správali sa všade rovnako.
  */
-import { forwardRef, useEffect, useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { Link } from "react-router";
-import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Info, Loader2, WifiOff, X } from "./icons";
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Info, Loader2, WifiOff } from "./icons";
 import { t } from "@/i18n";
+import { Sheet as MkSheet } from "@/mockup/Sheet";
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 export { cx };
@@ -440,7 +441,7 @@ export function Row({
 // ------------------------------------------------------------------ Sheet (spodné okno)
 /**
  * Okno, ktoré vyjde zospodu obrazovky – na mobile sa ovláda palcom.
- * Zatvorí sa klepnutím mimo neho, tlačidlom X alebo klávesou Escape.
+ * Zatvorí sa ťahom nadol, klepnutím mimo neho alebo klávesou Escape (ak je dismissible).
  */
 export function Sheet({
   open,
@@ -455,43 +456,15 @@ export function Sheet({
   children: ReactNode;
   dismissible?: boolean;
 }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && dismissible) onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [open, onClose, dismissible]);
-
-  if (!open) return null;
+  // Obal okolo jediného panela appky (src/mockup/Sheet.tsx): rovnaký vzhľad, ťah aj prístupnosť.
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-      <div className="absolute inset-0 animate-fade bg-scrim" onClick={dismissible ? onClose : undefined} aria-hidden />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="relative max-h-[90dvh] w-full max-w-lg animate-sheet overflow-y-auto rounded-t-[var(--radius-modal)] bg-elevated pb-safe shadow-overlay sm:rounded-[var(--radius-modal)]"
-      >
-        <div className="sticky top-0 z-10 bg-elevated px-6 pb-2 pt-2">
-          <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-line-strong/50" aria-hidden />
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-semibold">{title}</h2>
-          {dismissible && (
-            <IconButton label={t("common.close")} onClick={onClose} className="-mr-2">
-              <X className="size-5" />
-            </IconButton>
-          )}
-          </div>
+    <MkSheet app open={open} onClose={onClose} label={title} dismissible={dismissible}>
+      <div className="sh-head">
+        <div className="grow">
+          <h2>{title}</h2>
         </div>
-        <div className="px-6 pb-6">{children}</div>
       </div>
-    </div>
+      <div className="sheet-body">{children}</div>
+    </MkSheet>
   );
 }

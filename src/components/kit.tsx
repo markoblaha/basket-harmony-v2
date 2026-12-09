@@ -4,10 +4,11 @@
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { getSetting } from "@/lib/settings";
-import { ChevronLeft, ChevronRight, Minus, Plus, Trash2, X, type IconType } from "./icons";
+import { ChevronLeft, ChevronRight, Minus, Plus, Trash2, type IconType } from "./icons";
 import { CategoryGlyph } from "./CategoryIcon";
 import { cx } from "./ui";
 import { memberColor } from "@/mockup/kit";
+import { Sheet } from "@/mockup/Sheet";
 import { formatNumber, t } from "@/i18n";
 
 type Hue = CSSProperties & { "--h": number };
@@ -71,120 +72,44 @@ export function ScreenHeader({
   );
 }
 
-/* ------------------------------------------------------------------ spodný panel
- * Vysunie sa zdola (sheetUp 300 ms), pod ním stmavené pozadie (scrim). Zatvorí sa ťuknutím
- * na pozadie, klávesou Escape alebo potiahnutím za úchyt/hlavičku smerom dole
- * (stačí ~1/4 výšky alebo rýchly švih) – panel pri tom ide za prstom a pozadie bledne.
+/* ------------------------------------------------------------------ spodný panel */
+/**
+ * Spodný panel = panel z mockupu (src/mockup/Sheet.tsx) – jeden vzhľad, ťah, zatváranie a prístupnosť v celej appke.
+ * Zatvorenie ťukom vedľa alebo ťahom najprv dohrá odchod panela a až potom zavolá onClose
+ * (volajúci panel často hneď odpojí – bez toho by zmizol bez animácie).
  */
-const DRAG_START = "button, a, input, textarea, select, [role=switch], [role=tab]";
-
 export function BottomSheet({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {
-  const sheet = useRef<HTMLDivElement>(null);
-  const scrim = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ y: number; t: number; dy: number } | null>(null);
-  const closing = useRef(false);
-  const [leaving, setLeaving] = useState(false);
-
+  const [shut, setShut] = useState(false);
+  const timer = useRef(0);
   useEffect(() => {
-    if (!open) return;
-    closing.current = false;
-    setLeaving(false);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [open, onClose]);
-
-  /** Zatvorenie s animáciou (panel zíde dole, pozadie zmizne), potom onClose. */
-  const dismiss = useCallback(() => {
-    if (closing.current) return;
-    closing.current = true;
-    setLeaving(true);
-    window.setTimeout(onClose, 200);
+    if (open) setShut(false);
+  }, [open]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const close = useCallback(() => {
+    if (timer.current) return;
+    setShut(true);
+    timer.current = window.setTimeout(() => {
+      timer.current = 0;
+      onClose();
+    }, 280);
   }, [onClose]);
-
-  const move = (dy: number) => {
-    const el = sheet.current;
-    if (!el) return;
-    el.style.transition = "none";
-    el.style.transform = dy > 0 ? `translateY(${dy}px)` : "";
-    if (scrim.current) scrim.current.style.opacity = String(Math.max(0.2, 1 - dy / (el.offsetHeight || 1)));
-  };
-
-  if (!open) return null;
   return (
-    <>
-      <div ref={scrim} className={cx("scrim fixed", leaving && "sheet-scrim-out")} onClick={dismiss} aria-hidden />
-      <div
-        ref={sheet}
-        className={cx("sheet fixed mx-auto max-w-2xl pb-safe", leaving && "sheet-out")}
-        role="dialog"
-        aria-modal="true"
-        aria-label={label}
-        onPointerDown={(e) => {
-          const target = e.target as HTMLElement;
-          // Ťahať sa dá za úchyt a hlavičku (nie za tlačidlá a polia), alebo kdekoľvek, keď je obsah navrchu.
-          if (target.closest(DRAG_START)) return;
-          const inHead = !!target.closest(".grab, .sheet-hdr");
-          const scroller = target.closest(".sheet-body, .scroll") as HTMLElement | null;
-          if (!inHead && scroller && scroller.scrollTop > 0) return;
-          drag.current = { y: e.clientY, t: Date.now(), dy: 0 };
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d) return;
-          d.dy = Math.max(0, e.clientY - d.y);
-          if (d.dy > 6) move(d.dy);
-        }}
-        onPointerUp={() => {
-          const d = drag.current;
-          drag.current = null;
-          const el = sheet.current;
-          if (!d || !el) return;
-          const fast = d.dy > 40 && d.dy / Math.max(1, Date.now() - d.t) > 0.6;
-          if (d.dy > el.offsetHeight / 4 || fast) {
-            haptic(10);
-            el.style.transition = "transform 200ms cubic-bezier(.4,0,1,1)";
-            el.style.transform = "translateY(100%)";
-            if (scrim.current) {
-              scrim.current.style.transition = "opacity 200ms";
-              scrim.current.style.opacity = "0";
-            }
-            closing.current = true;
-            window.setTimeout(onClose, 200);
-          } else if (d.dy > 0) {
-            el.style.transition = "transform 260ms cubic-bezier(.2,.8,.2,1)";
-            el.style.transform = "";
-            if (scrim.current) scrim.current.style.opacity = "";
-          }
-        }}
-        onPointerCancel={() => {
-          drag.current = null;
-          move(0);
-        }}
-      >
-        <div className="grab" />
-        {children}
-      </div>
-    </>
+    <Sheet app open={open && !shut} onClose={close} label={label}>
+      {children}
+    </Sheet>
   );
 }
 
-export function SheetHeader({ title, sub, right, onClose }: { title: ReactNode; sub?: ReactNode; right?: ReactNode; onClose: () => void }) {
+/** Hlavička panela ako v mockupe: veľký nadpis, pod ním popis; vpravo voliteľná akcia. Zatvára sa ťahom, ťukom vedľa
+ *  alebo skrytým tlačidlom „Zavrieť“ pre VoiceOver (v Sheet). */
+export function SheetHeader({ title, sub, right }: { title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
   return (
-    <div className="sheet-hdr">
-      <div className="grow stack">
-        <span className="t-title">{title}</span>
-        {sub && <span className="t-sm t-2">{sub}</span>}
+    <div className="sh-head">
+      <div className="grow">
+        <h2>{title}</h2>
+        {sub && <div className="meta">{sub}</div>}
       </div>
       {right}
-      <button type="button" className="ibtn soft sm" onClick={onClose} aria-label={t("common.close")}>
-        <X size={18} />
-      </button>
     </div>
   );
 }

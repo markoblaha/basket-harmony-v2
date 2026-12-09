@@ -358,7 +358,6 @@ export function MorePage() {
       </Sheet>
       <BottomSheet open={sheet === "new"} onClose={close} label={t("more.newHousehold")}>
         <NewHouseholdSheet
-          onClose={close}
           onCreated={(id, name) => {
             select(id);
             close();
@@ -451,7 +450,7 @@ function ProfileSheet({ current, email, hasPassword, onClose }: { current: strin
 
   return (
     <>
-      <SheetHeader title={t("more.profile.title")} onClose={onClose} />
+      <SheetHeader title={t("more.profile.title")} />
       <form
         className="sheet-body stack"
         style={{ gap: 14 }}
@@ -491,13 +490,13 @@ function ProfileSheet({ current, email, hasPassword, onClose }: { current: strin
   );
 }
 
-function NewHouseholdSheet({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string, name: string) => void }) {
+function NewHouseholdSheet({ onCreated }: { onCreated: (id: string, name: string) => void }) {
   const create = useCreateHousehold();
   const toast = useToast();
   const [name, setName] = useState("");
   return (
     <>
-      <SheetHeader title={t("more.newHousehold")} onClose={onClose} />
+      <SheetHeader title={t("more.newHousehold")} />
       <form
         className="sheet-body stack"
         style={{ gap: 14 }}
@@ -569,7 +568,7 @@ function ExportSheet({ householdId, householdName, onClose }: { householdId: str
 
   return (
     <>
-      <SheetHeader title={t("more.export")} sub={t("more.exportSub")} onClose={onClose} />
+      <SheetHeader title={t("more.export")} sub={t("more.exportSub")} />
       <div className="sheet-body stack g-16">
         <span className="t-sm t-2">{t("more.export.help")}</span>
         <Seg<Period>

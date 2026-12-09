@@ -8,6 +8,7 @@
  * Ako dlho hláška ostane, závisí od dĺžky textu (čas na prečítanie, nie pevné 3 s), a kým na nej
  * človek drží prst alebo myš, nezmizne – po pustení ešte chvíľu ostane, aby ju stihol dočítať.
  */
+import { createPortal } from "react-dom";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { Bell, Check } from "./icons";
 import { haptic } from "./kit";
@@ -139,89 +140,96 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      {pill && (
-        <div className="addpill fixed top-[calc(env(safe-area-inset-top)+0.5rem)]" role="status" aria-live="polite">
-          <div key={pill.id} {...holdable(() => clearTimeout(pillTimer.current), () => hidePill(pill.id, AFTER_HOLD))}>
-            <span className="ok">
-              <Check size={14} strokeWidth={3} />
-            </span>
-            <span className="tt">{pill.title}</span>
-            {pill.qty && <span className="qq num">{pill.qty}</span>}
-            {pill.note && <span className="nn">{pill.note}</span>}
-            {pill.undo && (
+      {/* Vlastná vrstva v <body>: keď je otvorený panel, appka pod ním je `inert` – hlášky musia ostať
+          ťukateľné (Vrátiť) a čítačka ich musí prečítať. */}
+      {createPortal(
+        <>
+          {pill && (
+            <div className="addpill fixed top-[calc(env(safe-area-inset-top)+0.5rem)]" role="status" aria-live="polite">
+              <div key={pill.id} {...holdable(() => clearTimeout(pillTimer.current), () => hidePill(pill.id, AFTER_HOLD))}>
+                <span className="ok">
+                  <Check size={14} strokeWidth={3} />
+                </span>
+                <span className="tt">{pill.title}</span>
+                {pill.qty && <span className="qq num">{pill.qty}</span>}
+                {pill.note && <span className="nn">{pill.note}</span>}
+                {pill.undo && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      pill.undo?.();
+                      setPill(null);
+                    }}
+                  >
+                    {t("common.undo")}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+          {toast && (
+            <div
+              className={toast.high ? "toast high fixed top-[calc(env(safe-area-inset-top)+4rem)]" : "toast fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))]"}
+              aria-live="polite"
+            >
+              <div
+                key={toast.id}
+                className={`tst-${toast.tone}${toast.out ? " out" : ""}`}
+                {...holdable(
+                  () => {
+                    clearTimeout(timer.current);
+                    setToast((x) => (x?.id === toast.id && x.out ? { ...x, out: false } : x));
+                  },
+                  () => hideToast(toast.id, AFTER_HOLD),
+                )}
+                role={toast.tone === "error" ? "alert" : "status"}
+              >
+                <span className="tst-ic" aria-hidden="true">
+                  <svg viewBox="0 0 256 256" dangerouslySetInnerHTML={{ __html: ICONS[TONE_ICON[toast.tone]] ?? "" }} />
+                </span>
+                <span className="tst-t">{toast.text}</span>
+                {toast.undo && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      toast.undo?.();
+                      dropToast();
+                    }}
+                  >
+                    {t("common.undo")}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+          {notice && (
+            <div
+              className={`banner fixed top-[calc(env(safe-area-inset-top)+0.5rem)]${notice.out ? " out" : ""}`}
+              key={notice.id}
+              role="status"
+              aria-live="polite"
+              {...holdable(() => clearTimeout(noticeTimer.current), () => hideNotice(notice.id, AFTER_HOLD))}
+            >
               <button
                 type="button"
                 onClick={() => {
-                  pill.undo?.();
-                  setPill(null);
+                  setNotice(null);
+                  notice.onOpen?.();
                 }}
               >
-                {t("common.undo")}
+                <span className="app-ic">
+                  <Bell size={18} />
+                </span>
+                <span className="grow stack g-2">
+                  <span className="t-xs t-2">{t("notice.from")}</span>
+                  <span className="t-h">{notice.title}</span>
+                  {notice.body && <span className="t-sm t-2">{notice.body}</span>}
+                </span>
               </button>
-            )}
-          </div>
-        </div>
-      )}
-      {toast && (
-        <div
-          className={toast.high ? "toast high fixed top-[calc(env(safe-area-inset-top)+4rem)]" : "toast fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))]"}
-          aria-live="polite"
-        >
-          <div
-            key={toast.id}
-            className={`tst-${toast.tone}${toast.out ? " out" : ""}`}
-            {...holdable(
-              () => {
-                clearTimeout(timer.current);
-                setToast((x) => (x?.id === toast.id && x.out ? { ...x, out: false } : x));
-              },
-              () => hideToast(toast.id, AFTER_HOLD),
-            )}
-            role={toast.tone === "error" ? "alert" : "status"}
-          >
-            <span className="tst-ic" aria-hidden="true">
-              <svg viewBox="0 0 256 256" dangerouslySetInnerHTML={{ __html: ICONS[TONE_ICON[toast.tone]] ?? "" }} />
-            </span>
-            <span className="tst-t">{toast.text}</span>
-            {toast.undo && (
-              <button
-                type="button"
-                onClick={() => {
-                  toast.undo?.();
-                  dropToast();
-                }}
-              >
-                {t("common.undo")}
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-      {notice && (
-        <div
-          className={`banner fixed top-[calc(env(safe-area-inset-top)+0.5rem)]${notice.out ? " out" : ""}`}
-          key={notice.id}
-          role="status"
-          aria-live="polite"
-          {...holdable(() => clearTimeout(noticeTimer.current), () => hideNotice(notice.id, AFTER_HOLD))}
-        >
-          <button
-            type="button"
-            onClick={() => {
-              setNotice(null);
-              notice.onOpen?.();
-            }}
-          >
-            <span className="app-ic">
-              <Bell size={18} />
-            </span>
-            <span className="grow stack g-2">
-              <span className="t-xs t-2">{t("notice.from")}</span>
-              <span className="t-h">{notice.title}</span>
-              {notice.body && <span className="t-sm t-2">{notice.body}</span>}
-            </span>
-          </button>
-        </div>
+            </div>
+          )}
+        </>,
+        document.body,
       )}
     </ToastContext.Provider>
   );

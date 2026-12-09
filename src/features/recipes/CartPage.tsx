@@ -261,7 +261,7 @@ function SourcesSheet({ rowKey, onClose }: { rowKey: string | null; onClose: () 
     <BottomSheet open={!!row} onClose={onClose} label={row?.name ?? ""}>
       {row && plan && (
         <>
-          <SheetHeader title={row.name} sub={t("rc.total", { qty: formatAmount(row.qty, row.unit) })} onClose={onClose} />
+          <SheetHeader title={row.name} sub={t("rc.total", { qty: formatAmount(row.qty, row.unit) })} />
           <div className="sheet-body stack g-12">
             <div className="cells">
               {row.sources.map((src, i) => {
@@ -367,7 +367,7 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
 
   return (
     <BottomSheet open={open} onClose={onClose} label={t("rc.whereTo")}>
-      <SheetHeader title={t("rc.whereTo")} sub={t("rc.step2", { buy: tn("shop.itemCount", entries.length), home: home.length })} onClose={onClose} />
+      <SheetHeader title={t("rc.whereTo")} sub={t("rc.step2", { buy: tn("shop.itemCount", entries.length), home: home.length })} />
       <div className="sheet-body stack g-16">
         <Seg options={[{ value: "new", label: t("rc.newList") }, { value: "existing", label: t("rc.existingList") }]} value={mode} onChange={setMode} />
         {mode === "new" ? (
@@ -451,7 +451,7 @@ function AddRecipeSheet({ open, onClose }: { open: boolean; onClose: () => void 
     <BottomSheet open={open} onClose={close} label={t("rc.addAnother")}>
       {pick ? (
         <>
-          <SheetHeader title={pick.name} sub={t("rc.howManyPortions")} onClose={close} />
+          <SheetHeader title={pick.name} sub={t("rc.howManyPortions")} />
           <div className="sheet-body stack g-16">
             <div className="row g-8">
               <div className="row g-6 grow">
@@ -471,7 +471,7 @@ function AddRecipeSheet({ open, onClose }: { open: boolean; onClose: () => void 
         </>
       ) : (
         <>
-          <SheetHeader title={t("rc.addAnother")} sub={t("rc.addAnotherSub")} onClose={close} />
+          <SheetHeader title={t("rc.addAnother")} sub={t("rc.addAnotherSub")} />
           <div className="sheet-body stack g-12">
             <input className="input" placeholder={t("rc.searchRecipe")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("rc.searchRecipe")} />
             <div className="cells">

@@ -479,7 +479,6 @@
 @keyframes bh-rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes bh-screen { from { opacity: 0; transform: translateY(8px); } }
 @keyframes bh-drop { from { opacity: 0; transform: translateY(-8px); } }
-@keyframes bh-sheet { from { transform: translateY(100%); } }
 @keyframes bh-fade { from { opacity: 0; } }
 @keyframes bh-check { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
 
@@ -488,7 +487,6 @@
 @utility animate-rise { animation: bh-rise 0.2s var(--ease-out) backwards; }
 @utility animate-screen { animation: bh-screen 0.2s var(--ease-out) backwards; }
 @utility animate-drop { animation: bh-drop 0.2s var(--ease-out) backwards; }
-@utility animate-sheet { animation: bh-sheet 0.28s var(--ease-out) backwards; }
 @utility animate-fade { animation: bh-fade 0.2s ease backwards; }
 @utility animate-check { animation: bh-check 0.12s var(--ease-out) backwards; }
 @utility no-scrollbar {

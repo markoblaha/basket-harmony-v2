@@ -107,7 +107,7 @@ export function ImportSheet({ open, source: initial, onClose }: { open: boolean;
   if (phase === "reading") {
     body = (
       <>
-        <SheetHeader title={t("rc.reading")} sub={t("rc.readingSub")} onClose={onClose} />
+        <SheetHeader title={t("rc.reading")} sub={t("rc.readingSub")} />
         <div className="sheet-body stack g-8">
           {parts.map((p, i) => (
             <div key={p} className={cx("rc-part", lit > i && "on")}>
@@ -122,7 +122,7 @@ export function ImportSheet({ open, source: initial, onClose }: { open: boolean;
     const n = uncertainCount(draft);
     body = (
       <>
-        <SheetHeader title={t("rc.readDone")} onClose={onClose} />
+        <SheetHeader title={t("rc.readDone")} />
         <div className="sheet-body stack g-16">
           <div className="card row g-12" style={{ padding: 10 }}>
             <Cover recipe={{ id: "draft", hue: 30, icon: draft.icon || "CookingPot", mine: true }} size="sm" />
@@ -158,7 +158,7 @@ export function ImportSheet({ open, source: initial, onClose }: { open: boolean;
   } else {
     body = (
       <>
-        <SheetHeader title={t("rc.addRecipe")} sub={t("rc.addRecipeSub")} onClose={onClose} />
+        <SheetHeader title={t("rc.addRecipe")} sub={t("rc.addRecipeSub")} />
         <div className="sheet-body stack g-12">
           {error && (
             <div className="card row g-8 pad" role="alert" style={{ color: "var(--red)" }}>

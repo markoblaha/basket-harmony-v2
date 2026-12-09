@@ -326,7 +326,7 @@ function EditProductSheet({ d, onClose }: { d: ProductDetail; onClose: () => voi
 
   return (
     <BottomSheet open onClose={onClose} label={t("pp.editTitle")}>
-      <SheetHeader title={t("pp.editTitle")} onClose={onClose} />
+      <SheetHeader title={t("pp.editTitle")} />
       <form onSubmit={submit} className="sheet-body stack g-12">
         <label className="stack g-4">
           <span className="field-label">{t("edit.name")}</span>
@@ -422,7 +422,7 @@ function MergeProductSheet({ d, onClose }: { d: ProductDetail; onClose: () => vo
   return (
     <>
       <BottomSheet open onClose={onClose} label={t("pp.mergeTitle")}>
-        <SheetHeader title={t("pp.mergeTitle")} sub={t("pp.mergeText", { name: d.product.name })} onClose={onClose} />
+        <SheetHeader title={t("pp.mergeTitle")} sub={t("pp.mergeText", { name: d.product.name })} />
         <div className="sheet-body stack g-12">
           <div className="row g-8 input" style={{ paddingRight: 6 }}>
             <Search size={18} color="var(--text-3)" />
