@@ -5,14 +5,13 @@
  * predávajú na kusy → „Na kusy“ uloží veľkosť 1 ks (alebo N ks pri balení po kusoch); výrobok sa potom sleduje za kus.
  */
 import { useState } from "react";
-import { useNavigate } from "react-router";
 import { ErrorState, Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { errorMessage } from "@/lib/errors";
 import { formatNumber, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, Back, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, useScrolled } from "@/mockup/ui";
 import { emojiFor, eur } from "@/mockup/kit";
 import { parseAmount, readErrorMessage } from "@/features/receipts/format";
 import { useMissingSizes, useSetProductSize, type MissingSize } from "./api";
@@ -22,7 +21,6 @@ const DEFAULTS = { kg: [100, 250, 500, 1000], l: [330, 500, 1000, 1500] } as con
 
 export function SizesPage() {
   const { household } = useHousehold();
-  const navigate = useNavigate();
   const g = useTheme().style === "glass";
   const scrolled = useScrolled();
   const q = useMissingSizes(household.id);
@@ -32,7 +30,7 @@ export function SizesPage() {
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
-            <Back label={t("mn.title")} onClick={() => navigate(-1)} />
+            <BackBtn fallback={t("mn.title")} />
             <span className={`nbt${scrolled ? " sh" : ""}`}>{t("mn.sizesTitle")}</span>
             <span className="ibs" />
           </header>

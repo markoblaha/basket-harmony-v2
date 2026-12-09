@@ -6,6 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { shortDish, splitDish, titleSize } from "@/lib/dishName";
 import { useNavigate } from "react-router";
+import { useBack } from "@/components/navStack";
 import { useAuth, useUserId } from "@/features/auth/AuthProvider";
 import { useProfiles } from "@/features/household/api";
 import { t } from "@/i18n";
@@ -58,8 +59,8 @@ export function Seg<V extends string>({ items, value, onChange }: { items: [V, s
  * že tu sú nastavenia) a šikmo hore malý kruh so začiatočným písmenom (vidno, kto je prihlásený). Nové upozornenia
  * = červená bodka na písmene.
  */
-/** Vstup do Viac z hlavnej záložky; meno záložky ide ďalej, aby Späť vo Viac ukázalo, kam vedie („‹ Nákupy“). */
-export function MeBtn({ from }: { from?: string }) {
+/** Vstup do Viac z hlavnej záložky; Späť vo Viac ukáže, kam vedie („‹ Nákupy“) – pozri navStack.ts. */
+export function MeBtn() {
   const navigate = useNavigate();
   const me = useUserId();
   const { user } = useAuth();
@@ -67,7 +68,7 @@ export function MeBtn({ from }: { from?: string }) {
   const name = profiles.data?.get(me) || user?.email?.split("@")[0] || "?";
   const unread = useUnread();
   return (
-    <button type="button" className="mebtn" onClick={() => navigate("/more", { state: from ? { backLabel: from } : undefined })} aria-label={unread ? t("nt.meUnread") : t("nav.me")}>
+    <button type="button" className="mebtn" onClick={() => navigate("/more")} aria-label={unread ? t("nt.meUnread") : t("nav.me")}>
       <I n="gear-six" />
       <span className="me-av" style={me ? { background: memberColor(me) } : undefined} aria-hidden="true">
         {name.trim().charAt(0).toUpperCase()}
@@ -85,6 +86,15 @@ export function Back({ label, onClick, cls = "" }: { label: string; onClick: () 
       <span>{label}</span>
     </button>
   );
+}
+
+/**
+ * Späť na predchádzajúcu obrazovku v rade záložky, s jej názvom (pozri navStack.ts). `fallback` = názov, ktorý sa ukáže,
+ * keď predchádzajúca obrazovka svoj názov neohlásila; `to` = kam viesť, keď appka bola otvorená priamo tu.
+ */
+export function BackBtn({ fallback, to, cls }: { fallback?: string; to?: string; cls?: string }) {
+  const b = useBack(fallback, to);
+  return <Back label={b.label} onClick={b.go} cls={cls} />;
 }
 
 /** Pri posúvaní stránky: hlavička dostane sklo a v strede sa ukáže malý nadpis (ako .sc.scrolled v mockupe). */
@@ -129,8 +139,11 @@ export function DishTitle({ name, cls = "" }: { name: string; cls?: string }) {
   );
 }
 
-export function MkHeader({ title, back, right, children, style, bodyClass = "" }: { title: string; back?: ReactNode; right?: ReactNode; children?: ReactNode; style?: CSSProperties; bodyClass?: string }) {
+export function MkHeader({ title, back: own, right, children, style, bodyClass = "" }: { title: string; back?: ReactNode; right?: ReactNode; children?: ReactNode; style?: CSSProperties; bodyClass?: string }) {
   const scrolled = useScrolled();
+  // Hlavná záložka otvorená z inej (Domov → „Všetky“ → Nákupy) je v rade Domova: dostane Späť „‹ Domov“.
+  const nav = useBack();
+  const back = own ?? (nav.depth > 0 ? <Back label={nav.label} onClick={nav.go} /> : undefined);
   return (
     <>
       <div className="bhm bhm-top">
@@ -145,7 +158,7 @@ export function MkHeader({ title, back, right, children, style, bodyClass = "" }
             // Hlavná záložka: vľavo nastavenia, vpravo akcie. Názov obrazovky je v spodnej lište – navrchu len pre čítačku.
             <header className="nb nb-main">
               <div className="nbm">
-                <MeBtn from={title} />
+                <MeBtn />
                 <h1 className="sr-only">{title}</h1>
               </div>
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}

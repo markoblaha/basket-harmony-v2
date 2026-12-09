@@ -6,6 +6,7 @@
  */
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router";
+import { useBack, useScreenTitle } from "@/components/navStack";
 import { useToast } from "@/components/toast";
 import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
@@ -91,6 +92,9 @@ export function ListView({
   onDiscard: (f: FailedAdd) => void;
 }) {
   const navigate = useNavigate();
+  // Späť tam, odkiaľ bol zoznam otvorený (Domov aj Nákupy); recept otvorený zo zoznamu ukáže „‹ názov zoznamu“.
+  const back = useBack(t("nav.lists"));
+  useScreenTitle(shortDish(list.name));
   const toast = useToast();
   const scrolled = useScrolled();
   const g = useTheme().style === "glass";
@@ -318,7 +322,7 @@ export function ListView({
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
-            <Back label={t("nav.lists")} onClick={() => navigate("/lists")} />
+            <Back label={back.label} onClick={back.go} />
             <span className="nbt">{shortDish(list.name)}</span>
             <div className="nbr">
               <Avatars people={avatars.slice(0, 3)} sm />
@@ -468,7 +472,7 @@ export function ListView({
           setTimeout(() => setSheet((s) => (s && !s.open ? null : s)), 300);
         }}
       />
-      <ListMenuSheet list={menuOpen ? list : null} onClose={() => setMenuOpen(false)} onDeleted={() => navigate("/lists")} onClearDone={clearDone} />
+      <ListMenuSheet list={menuOpen ? list : null} onClose={() => setMenuOpen(false)} onDeleted={back.go} onClearDone={clearDone} />
     </>
   );
 }

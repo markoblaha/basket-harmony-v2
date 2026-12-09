@@ -11,6 +11,7 @@
  */
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import { useBack } from "@/components/navStack";
 import { useToast } from "@/components/toast";
 import { haptic } from "@/components/kit";
 import { useUserId } from "@/features/auth/AuthProvider";
@@ -61,6 +62,7 @@ type Session = { ids: string[]; cur: number; at: number };
 const WINDOW = 3;
 
 export function TastePage() {
+  const back = useBack();
   const { household } = useHousehold();
   const me = useUserId();
   // Tmavé fotky cez celú plochu – lišta iPhonu (hodiny, batéria) je nad nimi čierna.
@@ -237,7 +239,7 @@ export function TastePage() {
       else if (e.key === "l" || e.key === "L") {
         const id = items[cur];
         if (id && !isBreak(id)) like(id, !likesRef.current.mine.has(id));
-      } else if (e.key === "Escape") navigate(-1);
+      } else if (e.key === "Escape") back.go();
       else return;
       e.preventDefault();
     };
@@ -255,7 +257,7 @@ export function TastePage() {
     <div className="bhm bhm-full">
       <div className="taste">
         <div className="tst-top">
-          <IB n="x" label={t("tst.close")} cls="glass2" onClick={() => navigate(-1)} />
+          <IB n="x" label={t("tst.close")} cls="glass2" onClick={back.go} />
           <span className="tst-ttl">{t("rk.tasteT")}</span>
           <span className="tst-cnt" aria-label={tn("tst.likedN", mine.size)}>
             <I n="heart" />
@@ -270,7 +272,7 @@ export function TastePage() {
               return (
                 <section key={`${id}-${k}`} className="tst-card tst-end" data-k={k} aria-label={t("tst.breakAria")}>
                   {near <= WINDOW && (
-                    <TasteBreak n={recipeCount(items.slice(0, k))} liked={sessionLiked} onOpen={open} onMore={() => go(1)} onDone={() => navigate(-1)} />
+                    <TasteBreak n={recipeCount(items.slice(0, k))} liked={sessionLiked} onOpen={open} onMore={() => go(1)} onDone={back.go} />
                   )}
                 </section>
               );

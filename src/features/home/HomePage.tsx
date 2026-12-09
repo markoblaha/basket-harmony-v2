@@ -30,6 +30,7 @@ import { Btn, eur0, relDay } from "@/mockup/kit";
 import { LiveShopCard } from "@/features/lists/LiveShopCard";
 import { MissingSheet } from "@/features/lists/missing";
 import { ListMenuSheet } from "@/features/lists/ListMenuSheet";
+import { NewListSheet } from "@/features/lists/NewListSheet";
 import { shortDish } from "@/lib/dishName";
 
 const MONTH_MS = 30 * 86_400_000;
@@ -170,6 +171,8 @@ export function HomePage() {
   // panel akcií naplánovaného receptu (ťuk na riadok)
   const [planOpen, setPlanOpen] = useState<string | null>(null);
   const [menuFor, setMenuFor] = useState<ShoppingList | null>(null);
+  // Nový zoznam priamo nad Domovom: po vytvorení sa otvorí a Späť vedie späť na Domov (nie cez Nákupy).
+  const [newOpen, setNewOpen] = useState(false);
   // panel „Chýbajúce bločky“ (ťuk na kartu Treba vybaviť)
   // Je v adrese (/?bloky=1), aby sa po kroku späť z nákupu alebo fotenia panel otvoril znova (nie holý Domov).
   const [params, setParams] = useSearchParams();
@@ -242,7 +245,7 @@ export function HomePage() {
   const freshMissing = !!fresh?.missing && missing.some((l) => l.id === fresh.missing);
 
   const quick: [string, string, () => void][] = [
-    ["plus", t("home.qaAdd"), () => (nextLists[0] ? navigate(`/lists/${nextLists[0].id}`) : navigate("/lists?novy=1"))],
+    ["plus", t("home.qaAdd"), () => (nextLists[0] ? navigate(`/lists/${nextLists[0].id}`) : setNewOpen(true))],
     ["camera", t("home.qaScan"), () => navigate("/scan")],
     ["cooking-pot", t("home.qaCook"), () => navigate("/recipes")],
   ];
@@ -318,7 +321,7 @@ export function HomePage() {
                     lead={<span className="th ic"><I n="basket" /></span>}
                     title={t("home.noList")}
                     sub={t("home.noListSub")}
-                    onClick={() => navigate("/lists?novy=1")}
+                    onClick={() => setNewOpen(true)}
                     action={
                       <Btn cls="soft sm">
                         <I n="plus" w="bold" />
@@ -331,7 +334,7 @@ export function HomePage() {
             )}
           </HGroup>
 
-          <HGroup icon="cooking-pot" title={t("nav.recipes")} sub={pendingPlans.length ? tn("home.plannedCount", pendingPlans.length) : undefined} link={t("home.weekPlan")} onLink={() => navigate("/recipes")}>
+          <HGroup icon="cooking-pot" title={t("nav.recipes")} sub={pendingPlans.length ? tn("home.plannedCount", pendingPlans.length) : undefined} link={t("home.weekPlan")} onLink={() => navigate("/recipes?t=plan")}>
             {planned.length ? (
               // Fotky receptov vedľa seba, posúvanie do strany (návrh 3, pokyn majiteľa 8. 12.); na konci karta „Naplánovať jedlo“.
               <div className="hrc-strip" role="list" aria-label={t("home.plannedAria")}>
@@ -413,6 +416,14 @@ export function HomePage() {
       <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
       {/* Podržanie prsta na nákupe = rovnaké možnosti ako na karte Nákupy (premenovať, obchod, zmazať s Vrátiť). */}
       <ListMenuSheet list={menuFor} onClose={() => setMenuFor(null)} />
+      <NewListSheet
+        open={newOpen}
+        onClose={() => setNewOpen(false)}
+        householdId={household.id}
+        householdName={household.name}
+        lists={lists.data ?? []}
+        onCreated={(id) => navigate(`/lists/${id}`)}
+      />
     </div>
   );
 }

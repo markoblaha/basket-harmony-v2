@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
 import { Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -57,10 +58,10 @@ function useWakeLock() {
  * Obrazovka počas varenia nezhasne. Hotovo zapíše uvarenie (cook_recipe).
  */
 export function CookPage() {
+  const back = useBack();
   const { id = "" } = useParams();
   const [params] = useSearchParams();
   const { household } = useHousehold();
-  const navigate = useNavigate();
   const toast = useToast();
   const g = useTheme().style === "glass";
   const recipes = useRecipes(household.id);
@@ -181,7 +182,7 @@ export function CookPage() {
       {
         onSuccess: () => {
           toast.show(t("ck.enjoy"), "success");
-          navigate(-1);
+          back.go();
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
       },
@@ -197,7 +198,7 @@ export function CookPage() {
           </div>
         )}
         <header className="nb">
-          <IB n="x" label={t("ck.close")} cls={g ? "glass2" : ""} onClick={() => navigate(-1)} />
+          <IB n="x" label={t("ck.close")} cls={g ? "glass2" : ""} onClick={back.go} />
           <span className="nbt sh">{t("rc.stepOf", { i: i + 1, n: steps.length })}</span>
           <div className="nbr">
             <HelpBtn screen="m-cook" cls={g ? "glass2" : ""} />

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
+import { useBack, useScreenTitle } from "@/components/navStack";
+import { shortDish } from "@/lib/dishName";
 import { setNextTransition } from "@/components/navMotion";
 import { ChevronDown } from "lucide-react";
 import { BottomSheet, ProgressBar, Seg as KitSeg, SheetHeader } from "@/components/kit";
@@ -51,6 +53,8 @@ export function RecipePage() {
   const ids = ((location.state as { ids?: string[] } | null)?.ids ?? [id]).filter(Boolean);
   const idx = Math.max(0, ids.indexOf(id));
   const r = recipes.find(id);
+  const back = useBack(t("recipes.title"));
+  useScreenTitle(r ? shortDish(r.name) : undefined);
   const [por, setPor] = useState(r?.portions ?? 4);
   // Prepočet porcií podľa receptu: pečenie len celé násobky (forma), varené jedlo ½–2× pôvodného receptu.
   const lim = !r?.book?.scale
@@ -125,7 +129,7 @@ export function RecipePage() {
       <div className="bhm bhm-top bhm-over">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb over">
-            <Back label={t("recipes.title")} onClick={() => navigate(-1)} cls={wg} />
+            <Back label={back.label} onClick={back.go} cls={wg} />
             <span className="nbt">{r.name}</span>
             <div className="nbr">
               <HelpBtn screen="recipe" cls={wg} />

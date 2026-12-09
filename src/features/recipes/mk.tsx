@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { t } from "@/i18n";
-import { useNavigate } from "react-router";
+import { useBack } from "@/components/navStack";
 import { Back, E, I } from "@/mockup/ui";
 import { Btn, eur, recipeArt } from "@/mockup/kit";
 import { useEstimator, type Estimator } from "@/features/lists/estimate";
@@ -249,13 +249,13 @@ export function RCard({ r, onOpen, wide, fav, fact }: { r: Recipe; onOpen: () =>
 
 /** Neznámy recept (starý odkaz, zmazaný recept) – detail aj varenie: vysvetlenie a cesta späť, nie prázdna stránka. */
 export function RecipeNotFound() {
-  const navigate = useNavigate();
-  const back = () => navigate("/recipes");
+  const nav = useBack(t("recipes.title"));
+  const back = nav.go;
   return (
     <div className="bhm bhm-list">
       <div className="sc">
         <header className="nb">
-          <Back label={t("recipes.title")} onClick={back} />
+          <Back label={nav.label} onClick={back} />
         </header>
       </div>
       <div className="empty">

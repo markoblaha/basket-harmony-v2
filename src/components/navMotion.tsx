@@ -14,18 +14,10 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { UNSAFE_createBrowserHistory, unstable_HistoryRouter as HistoryRouter, useLocation, useNavigationType } from "react-router";
+import { rememberScreen, stackOf, withStacks } from "./navStack";
 
 type Kind = "push" | "pop" | "tab" | "up" | "down" | "fade" | "none";
-type Update = { action: "POP" | "PUSH" | "REPLACE"; location: { pathname: string; key: string }; delta: number | null };
-
-/** Časť appky (záložka lišty) – prechod v rámci nej je „dopredu/späť“, medzi nimi prelínanie. */
-function section(p: string) {
-  if (p === "/" || p.startsWith("/more")) return "home";
-  if (p.startsWith("/lists") || p.startsWith("/history") || p === "/scan") return "lists";
-  if (p.startsWith("/recipes")) return "recipes";
-  if (p.startsWith("/analytics") || p.startsWith("/receipts")) return "money";
-  return p;
-}
+type Update = { action: "POP" | "PUSH" | "REPLACE"; location: { pathname: string; key: string; state: unknown }; delta: number | null };
 /** Obrazovky, ktoré v mockupe vychádzajú zdola ako okno na celú plochu. */
 const MODAL = [/^\/scan\/?$/, /^\/recipes\/r\/[^/]+\/cook\/?$/, /^\/recipes\/taste\/?$/];
 const isModal = (p: string) => MODAL.some((re) => re.test(p));
@@ -39,6 +31,8 @@ let nextKind: Kind | null = null;
 const afterCommit: (() => void)[] = [];
 let currentKey = "default";
 let lastPath = location.pathname;
+// záložka, v ktorej rade bola posledná obrazovka (prechod v rámci nej = dopredu/späť, inak prelínanie)
+let lastTab = stackOf(window.history.state?.usr, location.pathname).tab;
 const SCROLL_KEY = "bh.scroll";
 const scrolls: Record<string, number> = (() => {
   try {
@@ -52,6 +46,16 @@ const scrolls: Record<string, number> = (() => {
 export function setNextTransition(kind: Kind, then?: () => void) {
   nextKind = kind;
   if (then) afterCommit.push(then);
+}
+
+/** Po najbližšom prechode posunie obrazovku tam, kde bola pri poslednej návšteve (návrat na záložku). */
+export function restoreScroll(key: string) {
+  const y = scrolls[key];
+  if (!y) return;
+  afterCommit.push(() => {
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => window.scrollY !== y && window.scrollTo(0, y));
+  });
 }
 
 /** Zmena obrazovky mimo adresy (napr. zatvorenie hlasového režimu) s rovnakým plynulým prechodom. */
@@ -69,7 +73,7 @@ export function animateChange(kind: Exclude<Kind, "none">, change: () => void) {
   });
 }
 
-function kindOf(u: Update, from: string): Kind {
+function kindOf(u: Update, from: string, fromTab: string): Kind {
   const to = u.location.pathname;
   if (to === from) return "none"; // len parametre adresy (filtre, záložky na obrazovke)
   if (u.action === "REPLACE") return "fade";
@@ -78,12 +82,12 @@ function kindOf(u: Update, from: string): Kind {
   if (isModal(from) && back) return "down";
   // Medzi záložkami lišty okamžite, ako v appkách iPhonu: bez snímania obrazovky a čakania na novú (pôsobilo to
   // ako zásek po ťuknutí). Nová obrazovka sa len jemne vynorí (.screen-in).
-  if (section(to) !== section(from)) return "none";
+  if (stackOf(u.location.state, to).tab !== fromTab) return "none";
   return back ? "pop" : "push";
 }
 
 function createHistory() {
-  const base = UNSAFE_createBrowserHistory({ window, v5Compat: true });
+  const base = withStacks(UNSAFE_createBrowserHistory({ window, v5Compat: true }));
   return new Proxy(base, {
     get(target, prop, recv) {
       if (prop !== "listen") return Reflect.get(target, prop, recv);
@@ -96,9 +100,10 @@ function createHistory() {
           } catch {
             /* súkromné okno */
           }
-          const kind = nextKind ?? kindOf(u, lastPath);
+          const kind = nextKind ?? kindOf(u, lastPath, lastTab);
           nextKind = null;
           lastPath = u.location.pathname;
+          lastTab = stackOf(u.location.state, u.location.pathname).tab;
           if (kind === "none" || !hasViewTransitions() || document.hidden) {
             fn(u);
             return;
@@ -133,6 +138,7 @@ function CommitSignal() {
     const samePage = prevPath.current === loc.pathname;
     prevPath.current = loc.pathname;
     currentKey = loc.key;
+    rememberScreen(loc);
     if (type === "POP") {
       const y = scrolls[loc.key] ?? 0;
       window.scrollTo(0, y);

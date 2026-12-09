@@ -4,6 +4,7 @@
  */
 import { useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
 import { ErrorState, Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -40,12 +41,13 @@ export function HistoryPage() {
   const missing = trips.filter((l) => isMissing(l, now));
   const shown = filter === "missing" ? missing : trips;
 
+  const back = useBack(t("nav.shopping"));
   if (lists.isPending) return <Skeleton kind="page" />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
 
   return (
     <div className="stack">
-      <MkHeader title={t("ls.history")} back={<Back label={t("nav.shopping")} onClick={() => navigate("/lists")} />} right={<HelpBtn screen="history" />}>
+      <MkHeader title={t("ls.history")} back={<Back label={back.label} onClick={back.go} />} right={<HelpBtn screen="history" />}>
         <p className="meta">{t("hist.intro")}</p>
         {missing.length > 0 && (
           <Seg
@@ -133,11 +135,8 @@ export function HistoryDetailPage() {
   const list = (lists.data ?? []).find((l) => l.id === id);
   // Otvorené zo zoznamu chýbajúcich bločkov (Domov / Výdavky) → späť o krok, tam kde zoznam bol.
   const fromMissing = (useLocation().state as { back?: string } | null)?.back === "missing";
-  const back = fromMissing ? (
-    <Back label={t("home.missingSheet")} onClick={() => navigate(-1)} />
-  ) : (
-    <Back label={t("ls.history")} onClick={() => navigate("/history")} />
-  );
+  const nav = useBack(t("ls.history"), "/history");
+  const back = <Back label={fromMissing ? t("home.missingSheet") : nav.label} onClick={nav.go} />;
 
   if (lists.isPending || items.isPending) return <Skeleton kind="page" rows={4} />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;

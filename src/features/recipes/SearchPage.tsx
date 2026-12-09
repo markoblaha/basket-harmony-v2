@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useIncremental } from "@/components/useIncremental";
 import { useNavigate, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
 import { ChevronDown, Mic, Search, Sparkles, X } from "lucide-react";
 import { Empty, ScreenHeader } from "@/components/kit";
 import { cx } from "@/components/ui";
@@ -21,6 +22,7 @@ const PASTA_MEAT = ["bravcove", "hovadzie", "bez"] as const;
 export function SearchPage() {
   const { household } = useHousehold();
   const navigate = useNavigate();
+  const back = useBack();
   const [params] = useSearchParams();
   const recipes = useRecipes(household.id);
   const favs = useFavorites(household.id);
@@ -77,7 +79,7 @@ export function SearchPage() {
 
   return (
     <div className="stack">
-      <ScreenHeader onBack={() => navigate(-1)} title={title} sub={similarTo?.name} />
+      <ScreenHeader onBack={back.go} title={title} sub={similarTo?.name} />
       <div className="stack g-10" style={{ padding: "0 16px 8px" }}>
         {mode === "search" && (
           <form

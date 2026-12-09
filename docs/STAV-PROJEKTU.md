@@ -1,6 +1,22 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 8. 12. 2026 (nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 9. 12. 2026 (navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Navigácia medzi záložkami ako v appkách iPhonu (9. 12. 2026, pokyn majiteľa, testovacia):** každá záložka lišty má
+vlastný rad obrazoviek (`src/components/navStack.ts`, poloha v rade je v stave histórie `bh = {tab, depth, parent,
+parentTitle}`, zapisuje ju obal histórie v `navMotion.tsx`). Pravidlá: (1) obrazovka otvorená z inej patrí do záložky,
+v ktorej si bol – zoznam/recept otvorený z Domova je v Domove (svieti Domov, Späť „‹ Domov“ vedie na Domov), z Nákupov
+späť do Nákupov, z Receptov do Receptov; (2) Späť = vždy krok na predchádzajúcu obrazovku s jej názvom (zoznam a recept
+ohlasujú názov cez `useScreenTitle`, dlhý názov → „Späť“), bez predchádzajúcej (odkaz z upozornenia) na začiatok záložky;
+tlačidlá Späť cez `useBack()` / `<BackBtn>`; (3) „Všetky“ a „Plán týždňa“ na Domove otvoria Nákupy / Plán týždňa
+v rade Domova so Späť „‹ Domov“ (`MkHeader` pridá Späť sám, keď hlavná záložka nie je na začiatku radu); „Plán týždňa“
+predtým otváral Knihu receptov – teraz `/recipes?t=plan`; (4) ťuk na inú záložku ju otvorí tam, kde bola opustená
+(aj s polohou posúvania; obrazovky bez lišty – zoznam, recept, varenie – sa neobnovujú), ťuk na aktívnu záložku hlbšie
+v rade → jej začiatok, na začiatku → navrch; (5) Domov (/) vždy začína nový rad; hotový krok, ktorý vedie inam
+(uloženie hlasom, suroviny z košíka receptov → Nákupy), začína rad cieľovej záložky (`tabState()`); (6) Viac svieti
+v záložke, z ktorej bolo otvorené; potiahnutie z okraja len tam, kde je kam ísť späť; (7) Nový zoznam z Domova sa otvorí
+nad Domovom (`NewListSheet` v HomePage), nie cez Nákupy. Overené: `testy/navigacia.cjs` 10/10 (2×, nič nezapisuje),
+preklikanie, `testy/nakup.cjs`, `npm run check`. **Neoverené na skutočnom iPhone** (gesto z okraja, Safari).
 
 **Domov – tlmená karta najbližšieho nákupu a kalendár namiesto písmena obchodu (9. 12. 2026, pokyn majiteľa, testovacia):**
 z obrázkových návrhov (A tónovaná / B hlboký tón / C žiara) si majiteľ vybral A s „trochu silnejším“ podfarbením a jemnejším

@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router";
+import { tabState, useBack } from "@/components/navStack";
 import { ErrorState, Skeleton } from "@/components/ui";
 import type { Person } from "@/components/kit";
 import { useToast } from "@/components/toast";
@@ -29,6 +30,7 @@ import { useSmartAdd } from "./useSmartAdd";
  *     (?sledovat=1), vidí N4 bez ovládania.
  */
 export function ShoppingPage() {
+  const back = useBack();
   const { household } = useHousehold();
   const me = useUserId();
   const navigate = useNavigate();
@@ -93,7 +95,7 @@ export function ShoppingPage() {
   // Zoznam zmizol (dokončený alebo zmazaný niekým iným) – prototyp ukáže prázdny stav s cestou späť.
   if (!list || !listId) {
     if (!params.listId) return <Navigate to="/lists" replace />;
-    return <EmptyScreen title={t("ls.listGone")} text={t("ls.listGoneText")} action={t("ls.toLists")} onBack={() => navigate("/lists")} onAction={() => navigate("/lists")} />;
+    return <EmptyScreen title={t("ls.listGone")} text={t("ls.listGoneText")} action={t("ls.toLists")} onBack={back.go} onAction={() => navigate("/lists", { replace: true, state: tabState() })} />;
   }
 
   const people: Person[] = names ? [...names.entries()].map(([id, name]) => ({ id, name })) : [];

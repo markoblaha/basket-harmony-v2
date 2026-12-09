@@ -8,7 +8,7 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { readErrorMessage } from "@/features/receipts/format";
 import { t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, Back, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, useScrolled } from "@/mockup/ui";
 import { eur, emojiFor } from "@/mockup/kit";
 import { useCategoryDetail } from "./api";
 import { perUnit, qtyLabel } from "./bits";
@@ -35,7 +35,7 @@ export function CategoryPage() {
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
-            <Back label={t("mn.title")} onClick={() => navigate(-1)} />
+            <BackBtn fallback={t("mn.title")} />
             <span className="nbt">{c.name}</span>
             <span className="ibs" />
           </header>

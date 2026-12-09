@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
 import {
   Download, type LucideIcon,
 } from "lucide-react";
@@ -80,7 +81,7 @@ export function MorePage() {
   const { user } = useAuth();
   const me = useUserId();
   const navigate = useNavigate();
-  const location = useLocation();
+  const back = useBack(t("nav.home"));
   const { household, households, select } = useHousehold();
   const toast = useToast();
   const g = useTheme().style === "glass";
@@ -173,11 +174,9 @@ export function MorePage() {
       </div>
     );
 
-  // Späť s menom obrazovky, z ktorej prišiel (Domov, Nákupy…); bez histórie vedie na Domov.
-  const backLabel = (window.history.state?.idx > 0 && (location.state as { backLabel?: string } | null)?.backLabel) || t("nav.home");
   return (
     <div className="stack">
-      <MkHeader title={t("more.title")} back={<Back label={backLabel} onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate("/"))} />} right={<HelpBtn screen="more" />} style={{ display: "none" }} />
+      <MkHeader title={t("more.title")} back={<Back label={back.label} onClick={back.go} />} right={<HelpBtn screen="more" />} style={{ display: "none" }} />
       <div className="bhm bhm-list">
         <div className="body">
           <button type="button" className="lhead" onClick={() => setSheet("profile")} style={{ textAlign: "left" }}>

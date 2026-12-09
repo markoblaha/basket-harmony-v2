@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import { useBack } from "@/components/navStack";
 import { AlertTriangle, Check, Minus, Plus, Trash2 } from "lucide-react";
 import { Empty, ScreenHeader, Stepper } from "@/components/kit";
 import { cx } from "@/components/ui";
@@ -19,6 +20,7 @@ const hint = (u: string) => (u === "#qty" ? t("rc.check.qtyMissing") : u);
 
 /** R3B – kontrola prečítaného receptu (alebo návrhu AI) pred uložením. Neisté miesta sú žlté. */
 export function CheckPage() {
+  const back = useBack();
   const { household } = useHousehold();
   const navigate = useNavigate();
   const toast = useToast();
@@ -31,7 +33,7 @@ export function CheckPage() {
     return (
       <NoTabScreen>
         <div className="rc-full-scroll">
-          <ScreenHeader onBack={() => navigate("/recipes")} title={t("rc.checkTitle")} />
+          <ScreenHeader onBack={back.go} title={t("rc.checkTitle")} />
           <Empty title={t("rc.checkGone")} action={<button type="button" className="btn btn-soft" onClick={() => navigate("/recipes")}>{t("rc.backToRecipes")}</button>} />
         </div>
       </NoTabScreen>
@@ -70,7 +72,7 @@ export function CheckPage() {
   return (
     <NoTabScreen>
       <div className="rc-full-scroll">
-      <ScreenHeader onBack={() => navigate(-1)} title={t("rc.checkTitle")} sub={sub} right={draft.ai ? <AiBadge /> : undefined} />
+      <ScreenHeader onBack={back.go} title={t("rc.checkTitle")} sub={sub} right={draft.ai ? <AiBadge /> : undefined} />
       <div className="rc-check-wrap" style={{ top: "calc(env(safe-area-inset-top) + 56px)" }}>
         <div className={cx("rc-check", !pending.length && "done")}>
           {pending.length ? <AlertTriangle size={18} /> : <Check size={18} />}

@@ -7,6 +7,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { MAX_PAGES, useReceipt, type ReceiptItem } from "@/features/receipts/api";
@@ -90,6 +91,7 @@ export function ScanScreen() {
   const toast = useToast();
   const [params] = useSearchParams();
   const location = useLocation();
+  const back = useBack(t("mn.receipts"), "/receipts");
   const listId = params.get("nakup");
   // Otvorené hneď po ukončení nákupu (Odfotiť bloček): zavretie bez fotky = bloček príde neskôr (Treba vybaviť).
   const afterShop = params.get("po") === "1";
@@ -111,8 +113,7 @@ export function ScanScreen() {
     // zo zoznamu chýbajúcich bločkov: detail nákupu si pamätá, že späť vedie do zoznamu
     if (listId) navigate(`/history/${listId}`, { replace: true, state: location.state });
     // Späť len v rámci appky; otvorené priamo (upozornenie, odkaz) → Bločky, kde vidno, ako sa bloček číta.
-    else if (((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0) navigate(-1);
-    else navigate("/receipts", { replace: true });
+    else back.go();
   };
   const close = () => {
     // Hneď po nákupe bez fotky: bloček neskôr a Domov s rozsvietenou kartou „Treba vybaviť – Chýba bloček“ (ako „Bloček neskôr“).

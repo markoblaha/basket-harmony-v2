@@ -7,7 +7,7 @@ import { useNavigate } from "react-router";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { formatDateTime, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { I, IB, MkHeader, Seg, Back } from "@/mockup/ui";
+import { BackBtn, I, IB, MkHeader, Seg } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { StoreTile, eur, relDay, storeKeyOf, storeName } from "@/mockup/kit";
 import { monthName, shiftMonth, thisMonth } from "@/features/analytics/period";
@@ -62,7 +62,7 @@ export function ReceiptsPage() {
     <div className="stack">
       <MkHeader
         title={t("mn.receipts")}
-        back={<Back label={t("mn.title")} onClick={() => navigate(-1)} />}
+        back={<BackBtn fallback={t("mn.title")} />}
         right={
           <>
             <IB n="camera" label={t("sp.photo")} onClick={() => navigate("/scan")} cls="rcam" />

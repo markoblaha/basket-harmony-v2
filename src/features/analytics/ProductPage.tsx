@@ -13,7 +13,7 @@ import { formatDateTime, formatEuro, formatNumber, t, tn } from "@/i18n";
 import { unitLabel as pieceUnit } from "@/lib/parseItem";
 import { useMergeProducts, usePriceProduct, useProduct, useProducts, useSetProductKind, useUpdateProduct, type Basis, type ProductDetail } from "./api";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, IB, Back, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, IB, useScrolled } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, StoreTile, emojiFor, eur, storeKeyOf } from "@/mockup/kit";
 import { cat } from "./money";
@@ -48,7 +48,7 @@ export function ProductPage() {
       <div className="bhm bhm-list">
         <div className="sc">
           <header className="nb">
-            <Back label={t("mn.title")} onClick={() => navigate(-1)} />
+            <BackBtn fallback={t("mn.title")} />
           </header>
         </div>
         <div className="body">{query.isPending ? <Skeleton kind="detail" rows={3} /> : <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />}</div>
@@ -93,7 +93,7 @@ export function ProductPage() {
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
-            <Back label={p.kind || c.name} onClick={() => navigate(-1)} />
+            <BackBtn fallback={p.kind || c.name} />
             <span className={`nbt${scrolled ? " sh" : ""}`}>{p.brand || p.name}</span>
             <div className="nbr">
               <IB n="dots-three" label={t("pp.edit")} onClick={() => setMenu(true)} />

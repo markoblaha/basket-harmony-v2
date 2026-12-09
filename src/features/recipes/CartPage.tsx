@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
+import { tabState, useBack } from "@/components/navStack";
 import { Check, ChevronRight, House, Plus, ShoppingBasket, X } from "lucide-react";
 import { BottomSheet, CatIcon, Empty, ScreenHeader, Seg, SheetHeader, Stepper, StoreBadge, haptic } from "@/components/kit";
 import { cx } from "@/components/ui";
@@ -53,6 +54,7 @@ function Mark({ x }: { x: Marked }) {
 
 /** R5 – „Čo máš doma?“ Spojené suroviny všetkých receptov z košíka. */
 export function CartPage() {
+  const back = useBack();
   const { household } = useHousehold();
   const navigate = useNavigate();
   const toast = useToast();
@@ -97,7 +99,7 @@ export function CartPage() {
     return (
       <NoTabScreen>
         <div className="rc-full-scroll">
-        <ScreenHeader onBack={() => navigate(-1)} title={t("rc.cartEmptyTitle")} />
+        <ScreenHeader onBack={back.go} title={t("rc.cartEmptyTitle")} />
         <Empty
           icon={ShoppingBasket}
           title={t("rc.cartEmpty")}
@@ -116,7 +118,7 @@ export function CartPage() {
   return (
     <NoTabScreen>
       <div className="rc-full-scroll">
-      <ScreenHeader onBack={() => navigate(-1)} title={t("rc.whatAtHome")} sub={t("rc.step1", { what: `${tn("rc.ingFor", recipes.length)} · ${recipes.length}` })} />
+      <ScreenHeader onBack={back.go} title={t("rc.whatAtHome")} sub={t("rc.step1", { what: `${tn("rc.ingFor", recipes.length)} · ${recipes.length}` })} />
       <div className="stack g-16" style={{ padding: "0 16px" }}>
         <span className="field-label" style={{ marginBottom: -8 }}>{t("rc.recipesInShop")}</span>
         <div className="row wrap g-8">
@@ -347,7 +349,7 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
             "success",
           );
           // späť na prehľad zoznamov – nový (doplnený) zoznam sa krátko rozsvieti
-          navigate("/lists", { replace: true, state: { highlight: res.list_id } });
+          navigate("/lists", { replace: true, state: tabState({ highlight: res.list_id }) });
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
       },

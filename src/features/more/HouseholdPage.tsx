@@ -11,7 +11,7 @@ import {
   useCreateInvitation, useInvitations, useLeaveHousehold, useMembers, useRemoveMember, useRenameHousehold, useRevokeInvitation, type Member,
 } from "@/features/household/api";
 import { formatDateTime, t } from "@/i18n";
-import { Back, I, IB, MkHeader } from "@/mockup/ui";
+import { BackBtn, I, IB, MkHeader } from "@/mockup/ui";
 import { Av, Btn } from "@/mockup/kit";
 import { useTheme } from "@/theme/ThemeProvider";
 
@@ -92,7 +92,7 @@ export function HouseholdPage() {
   const gl = useTheme().style === "glass" ? " glass2" : "";
   return (
     <div className="stack">
-      <MkHeader title={t("household.title")} back={<Back label={t("more.title")} onClick={() => navigate("/more")} />}>
+      <MkHeader title={t("household.title")} back={<BackBtn fallback={t("more.title")} to="/more" />}>
         <div className="h2 sm">{t("household.nameSection")}</div>
         <div className={`lst${gl}`}>
           <div className="row">
