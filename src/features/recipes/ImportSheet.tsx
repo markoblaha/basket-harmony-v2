@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { AlertTriangle, BookOpen, Camera, Check, FileText, Files, Link2, PenLine, Smartphone } from "lucide-react";
+import { AlertTriangle, BookOpen, Camera, Check, FileText, Files, Link2, PenLine, Smartphone } from "../../components/icons";
 import { BottomSheet, SheetHeader } from "@/components/kit";
 import { cx } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";

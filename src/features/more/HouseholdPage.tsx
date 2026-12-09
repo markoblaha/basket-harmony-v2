@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Copy, Link2, Share2, UserPlus } from "lucide-react";
+import { Copy, Link2, Share2, UserPlus } from "../../components/icons";
 import { errorMessage } from "@/lib/errors";
 import { Spinner } from "@/components/ui";
 import { BottomSheet, ConfirmDialog, SheetHeader } from "@/components/kit";

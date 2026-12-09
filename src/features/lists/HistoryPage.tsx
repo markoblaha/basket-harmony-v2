@@ -1,5 +1,5 @@
 import { useRef, type ChangeEvent } from "react";
-import { Ban, Camera, FileText, Image } from "lucide-react";
+import { Ban, Camera, FileText, Image } from "../../components/icons";
 import { BottomSheet, SheetHeader } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useBack } from "@/components/navStack";
-import { Check, ChevronDown, ChevronRight, Link2 } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Link2 } from "../../components/icons";
 import { Empty, ScreenHeader, StoreBadge } from "@/components/kit";
 import { ErrorState, Skeleton, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";

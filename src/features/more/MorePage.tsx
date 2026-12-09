@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useBack } from "@/components/navStack";
 import {
-  Download, type LucideIcon,
-} from "lucide-react";
+  Download, type IconType,
+} from "../../components/icons";
 import { supabase } from "@/lib/supabase";
 import { errorMessage } from "@/lib/errors";
 import { useSettings, setSetting, type Settings } from "@/lib/settings";
@@ -58,7 +58,7 @@ export function Section({ title, children }: { title: string; children: ReactNod
 }
 
 /** Ikona riadku nastavení (sivý štvorček, pri nebezpečnej akcii červený). */
-export function Ic({ I, tone }: { I: LucideIcon; tone?: "red" }) {
+export function Ic({ I, tone }: { I: IconType; tone?: "red" }) {
   return (
     <span className="cat-ic" style={tone ? { background: `var(--${tone}-soft)`, color: `var(--${tone})` } : undefined}>
       <I size={18} strokeWidth={1.9} />

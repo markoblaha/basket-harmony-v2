@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useBack } from "@/components/navStack";
-import { AlertTriangle, Check, Minus, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, Check, Minus, Plus, Trash2 } from "../../components/icons";
 import { Empty, ScreenHeader, Stepper } from "@/components/kit";
 import { cx } from "@/components/ui";
 import { useToast } from "@/components/toast";

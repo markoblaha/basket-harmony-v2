@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import { useBack, useScreenTitle } from "@/components/navStack";
 import { shortDish } from "@/lib/dishName";
 import { setNextTransition } from "@/components/navMotion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "../../components/icons";
 import { BottomSheet, ProgressBar, Seg as KitSeg, SheetHeader } from "@/components/kit";
 import { Skeleton, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";

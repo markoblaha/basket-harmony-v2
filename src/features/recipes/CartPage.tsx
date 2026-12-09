@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { tabState, useBack } from "@/components/navStack";
-import { Check, ChevronRight, House, Plus, ShoppingBasket, X } from "lucide-react";
+import { Check, ChevronRight, House, Plus, ShoppingBasket, X } from "../../components/icons";
 import { BottomSheet, CatIcon, Empty, ScreenHeader, Seg, SheetHeader, Stepper, StoreBadge, haptic } from "@/components/kit";
 import { cx } from "@/components/ui";
 import { useToast } from "@/components/toast";

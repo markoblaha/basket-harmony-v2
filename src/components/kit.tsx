@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { getSetting } from "@/lib/settings";
-import { ChevronLeft, ChevronRight, Minus, Plus, Trash2, X, type LucideIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, Minus, Plus, Trash2, X, type IconType } from "./icons";
 import { CategoryGlyph } from "./CategoryIcon";
 import { cx } from "./ui";
 import { memberColor } from "@/mockup/kit";
@@ -323,7 +323,7 @@ export function Stepper({
   );
 }
 
-export function Empty({ icon: Icon, title, text, action }: { icon?: LucideIcon; title: string; text?: ReactNode; action?: ReactNode }) {
+export function Empty({ icon: Icon, title, text, action }: { icon?: IconType; title: string; text?: ReactNode; action?: ReactNode }) {
   return (
     <div className="stack center g-10" style={{ padding: "40px 24px", textAlign: "center" }}>
       {Icon && (

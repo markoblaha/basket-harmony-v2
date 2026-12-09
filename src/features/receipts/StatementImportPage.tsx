@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
-import { Check, ChevronDown, ChevronRight, FileUp, Loader2, ShieldCheck } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, FileUp, Loader2, ShieldCheck } from "../../components/icons";
 import { Banner, Button, Group, Section, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";

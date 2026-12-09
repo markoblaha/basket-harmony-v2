@@ -9,7 +9,7 @@
  * človek drží prst alebo myš, nezmizne – po pustení ešte chvíľu ostane, aby ju stihol dočítať.
  */
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
-import { Bell, Check } from "lucide-react";
+import { Bell, Check } from "./icons";
 import { haptic } from "./kit";
 import { t } from "@/i18n";
 import { ICONS } from "@/mockup/icons";

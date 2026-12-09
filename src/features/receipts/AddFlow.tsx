@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Camera, FileText, Image as ImageIcon, Landmark, PenLine, X } from "lucide-react";
+import { Camera, FileText, Image as ImageIcon, Landmark, PenLine, X } from "../../components/icons";
 import { Button, IconButton, Sheet, cx } from "@/components/ui";
 import { BottomSheet, Cell, SheetHeader } from "@/components/kit";
 import { useToast } from "@/components/toast";

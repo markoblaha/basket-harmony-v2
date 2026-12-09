@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Search, X } from "lucide-react";
+import { Search, X } from "../../components/icons";
 import { BottomSheet, CatIcon, ConfirmDialog, SheetHeader } from "@/components/kit";
 import { useAddItem, useLists } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";

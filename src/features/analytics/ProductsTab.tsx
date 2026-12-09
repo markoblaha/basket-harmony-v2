@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { useBack } from "@/components/navStack";
-import { ChevronRight, Search, X } from "lucide-react";
+import { ChevronRight, Search, X } from "../../components/icons";
 import { CatIcon, Empty, ScreenHeader } from "@/components/kit";
 import { ErrorState, Skeleton, cx } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";

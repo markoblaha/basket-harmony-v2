@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useIncremental } from "@/components/useIncremental";
 import { useNavigate, useSearchParams } from "react-router";
 import { useBack } from "@/components/navStack";
-import { ChevronDown, Mic, Search, Sparkles, X } from "lucide-react";
+import { ChevronDown, Mic, Search, Sparkles, X } from "../../components/icons";
 import { Empty, ScreenHeader } from "@/components/kit";
 import { cx } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";

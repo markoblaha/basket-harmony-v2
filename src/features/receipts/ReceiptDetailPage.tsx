@@ -1,7 +1,7 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useBack } from "@/components/navStack";
-import { FileText, Landmark, PenLine, Trash2 } from "lucide-react";
+import { FileText, Landmark, PenLine, Trash2 } from "../../components/icons";
 import { CatIcon, ConfirmDialog, Empty, ScreenHeader } from "@/components/kit";
 import { Button, ErrorState, Sheet, Skeleton, TextField, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, MessageSquare, X } from "lucide-react";
+import { Check, MessageSquare, X } from "../../components/icons";
 import { BottomSheet, CatIcon, PersonAvatar, SheetHeader } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { cx } from "@/components/ui";
