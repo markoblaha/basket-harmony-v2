@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import { ChevronRight, Search, X } from "lucide-react";
+import { useBack } from "@/components/navStack";
+import { ChevronRight, Search, X } from "../../components/icons";
 import { CatIcon, Empty, ScreenHeader } from "@/components/kit";
-import { ErrorState, Spinner, cx } from "@/components/ui";
+import { ErrorState, Skeleton, cx } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { normalizeName } from "@/lib/categories";
 import { formatShortDate, readErrorMessage } from "@/features/receipts/format";
@@ -24,6 +25,7 @@ const PAGE = 80;
 export function ProductsTab() {
   const { household } = useHousehold();
   const navigate = useNavigate();
+  const back = useBack();
   const { search } = usePeriod();
   const products = useProducts(household.id);
   const [query, setQuery] = useState("");
@@ -47,7 +49,7 @@ export function ProductsTab() {
 
   return (
     <div className="stack">
-      <ScreenHeader title={t("an.searchProduct")} onBack={() => navigate(-1)} />
+      <ScreenHeader title={t("an.searchProduct")} onBack={back.go} />
       <div className="px stack g-10" style={{ paddingBottom: 10 }}>
         <div className="row g-8 input" style={{ paddingRight: 6 }}>
           <Search size={18} color="var(--text-3)" />
@@ -76,7 +78,7 @@ export function ProductsTab() {
       </div>
       <div className="px">
         {products.isPending ? (
-          <Spinner />
+          <Skeleton rows={8} />
         ) : products.isError ? (
           <ErrorState error={readErrorMessage(products.error)} onRetry={() => products.refetch()} />
         ) : list.length ? (

@@ -1,17 +1,17 @@
 /**
  * Doplniť veľkosť balenia – výrobky z bločkov bez veľkosti, ktorých druh sa porovnáva za kg / l.
  * Bez veľkosti nie sú v cene za jednotku; jedno ťuknutie ju uloží pre všetky staré aj budúce nákupy (set_product_size).
- * Návrhy veľkostí sú z iných výrobkov toho istého druhu, inak bežné balenia.
+ * Návrhy veľkostí sú z iných výrobkov toho istého druhu, inak bežné balenia. Pečivo, praclíky či balená šunka sa často
+ * predávajú na kusy → „Na kusy“ uloží veľkosť 1 ks (alebo N ks pri balení po kusoch); výrobok sa potom sleduje za kus.
  */
 import { useState } from "react";
-import { useNavigate } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { errorMessage } from "@/lib/errors";
 import { formatNumber, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, Back, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, useScrolled } from "@/mockup/ui";
 import { emojiFor, eur } from "@/mockup/kit";
 import { parseAmount, readErrorMessage } from "@/features/receipts/format";
 import { useMissingSizes, useSetProductSize, type MissingSize } from "./api";
@@ -21,7 +21,6 @@ const DEFAULTS = { kg: [100, 250, 500, 1000], l: [330, 500, 1000, 1500] } as con
 
 export function SizesPage() {
   const { household } = useHousehold();
-  const navigate = useNavigate();
   const g = useTheme().style === "glass";
   const scrolled = useScrolled();
   const q = useMissingSizes(household.id);
@@ -31,7 +30,7 @@ export function SizesPage() {
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
-            <Back label={t("mn.title")} onClick={() => navigate(-1)} />
+            <BackBtn fallback={t("mn.title")} />
             <span className={`nbt${scrolled ? " sh" : ""}`}>{t("mn.sizesTitle")}</span>
             <span className="ibs" />
           </header>
@@ -49,7 +48,7 @@ export function SizesPage() {
             </div>
           </div>
           {q.isPending ? (
-            <Spinner />
+            <Skeleton rows={6} />
           ) : q.isError ? (
             <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} />
           ) : items.length === 0 ? (
@@ -76,13 +75,21 @@ function SizeCard({ x, g }: { x: MissingSize; g: boolean }) {
   const save = useSetProductSize();
   const [custom, setCustom] = useState(false);
   const [val, setVal] = useState("");
+  // jednotka vlastnej veľkosti: g / ml podľa druhu, alebo kusy (balenie po N kusoch)
+  const [customKs, setCustomKs] = useState(false);
   const opts = [...new Set([...(x.sizes ?? []).map(Number), ...DEFAULTS[x.basis]])].sort((a, b) => a - b).slice(0, 5);
   const unit = x.basis === "kg" ? "g" : "ml";
-  const store = (v: number) =>
+  const store = (v: number, u: "g" | "ml" | "ks" = unit) =>
     save.mutate(
-      { productId: x.product_id, value: v, unit },
+      { productId: x.product_id, value: v, unit: u },
       {
-        onSuccess: () => toast.show(t("mn.sizeSaved", { size: fmt(v, x.basis), n: tn("mn.trips", x.buys) }), "success"),
+        onSuccess: () =>
+          toast.show(
+            u === "ks"
+              ? t("mn.sizeSavedKs", { size: `${formatNumber(v, { maximumFractionDigits: 0 })} ks`, n: tn("mn.trips", x.buys) })
+              : t("mn.sizeSaved", { size: fmt(v, x.basis), n: tn("mn.trips", x.buys) }),
+            "success",
+          ),
         onError: (e) => toast.show(errorMessage(e), "error"),
       },
     );
@@ -106,21 +113,33 @@ function SizeCard({ x, g }: { x: MissingSize; g: boolean }) {
             {fmt(v, x.basis)}
           </button>
         ))}
+        <button type="button" className="chip plain" disabled={save.isPending} onClick={() => store(1, "ks")}>
+          {t("mn.sizePiece")}
+        </button>
         <button type="button" className="chip plain" onClick={() => setCustom(!custom)}>
           {t("mn.sizeOther")}
         </button>
       </div>
+      {custom && (
+        <div className="chips" role="radiogroup" aria-label={t("mn.sizeUnitAria")}>
+          {([false, true] as const).map((ks) => (
+            <button type="button" key={String(ks)} role="radio" aria-checked={customKs === ks} className={`chip plain${customKs === ks ? " on" : ""}`} onClick={() => setCustomKs(ks)}>
+              {ks ? "ks" : unit}
+            </button>
+          ))}
+        </div>
+      )}
       {custom && (
         <form
           className="search"
           onSubmit={(e) => {
             e.preventDefault();
             const n = parseAmount(val);
-            if (!n || n <= 0) return toast.show(t("pp.packInvalid"), "error");
-            store(n);
+            if (!n || n <= 0 || (customKs && !Number.isInteger(n))) return toast.show(t("pp.packInvalid"), "error");
+            store(n, customKs ? "ks" : unit);
           }}
         >
-          <input id={`size-${x.product_id}`} inputMode="decimal" value={val} onChange={(e) => setVal(e.target.value)} placeholder={t("mn.sizePh", { unit })} aria-label={t("mn.sizeAsk")} autoFocus />
+          <input id={`size-${x.product_id}`} inputMode="decimal" value={val} onChange={(e) => setVal(e.target.value)} placeholder={customKs ? t("mn.sizePhKs") : t("mn.sizePh", { unit })} aria-label={t("mn.sizeAsk")} autoFocus />
           <button type="submit" className="m" aria-label={t("lm.save")}>
             <I n="check" w="bold" />
           </button>

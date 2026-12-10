@@ -1,26 +1,22 @@
 /**
- * Nákup v obchode, „Nákup dokončený?“ a sledovanie nákupu iného člena – prenesené z mockupu 1:1
- * (prototyp/src/shop.jsx Shop, FinishSheet, Follow). Pravidlá (kto smie nakupovať, žiadosti, koniec
+ * Nákup v obchode a sledovanie nákupu iného člena – prenesené z mockupu 1:1 (prototyp/src/shop.jsx Shop, Follow).
+ * Koniec nákupu je samostatná obrazovka FinishScreen (návrh D „Taška“). Pravidlá (kto smie nakupovať, žiadosti, koniec
  * nákupu) sú v databáze; tu sa len volajú (features/lists/api.ts).
  */
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router";
 import { useToast } from "@/components/toast";
+import { useUserId } from "@/features/auth/AuthProvider";
 import { category, storeRouteOrder } from "@/lib/categories";
 import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, IB, Toggle } from "@/mockup/ui";
+import { E, I, IB } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
-import { Sheet } from "@/mockup/Sheet";
 import { CATS } from "@/mockup/catalog";
 import { Av, Btn, StoreTile, eur, storeName } from "@/mockup/kit";
 import {
   useDecideRequest,
-  useDeleteItem,
   useEndShopping,
-  useFinishShopping,
-  useSetReceiptLater,
   useUpdateItem,
   type AdditionRequest,
   type Item,
@@ -34,6 +30,7 @@ import { recipeNeed } from "./recipeNote";
 import { ShopBar, type JustAdded } from "./ShopBar";
 import { useRecipePlans } from "@/features/recipes/api";
 import { RecipeMark, recipesOfNote, tripRecipes } from "./recipeMarks";
+import { FinishScreen } from "./FinishScreen";
 
 export function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -110,6 +107,9 @@ export function ShopScreen({
   enter?: boolean;
 }) {
   const g = useTheme().style === "glass";
+  const me = useUserId();
+  // Kto položku pridal – značka len pri cudzej položke (ako v zozname).
+  const byOf = (it: Item) => (it.added_by && it.added_by !== me ? { id: it.added_by, name: names?.get(it.added_by) ?? "?" } : undefined);
   // Recepty nákupu so značkami: z poznámok surovín („na Guláš“) a z plánov receptov tohto zoznamu. V lište sa vysunú
   // ťuknutím; tá istá značka je pri potrebe suroviny. Hore je obchod; bez neho vlastný názov zoznamu, a keď sa zoznam
   // volá podľa receptu, len „Nákup“ (recept je v riadku receptov).
@@ -142,7 +142,9 @@ export function ShopScreen({
   }, []);
   const [menu, setMenu] = useState<string | null>(null);
   const [showDone, setShowDone] = useState(false);
-  const [finishOpen, setFinishOpen] = useState(false);
+  // Koncová obrazovka: celebrate = všetko kúpené (taška), inak ručné ukončenie s nekúpenými.
+  const [finishing, setFinishing] = useState<{ celebrate: boolean } | null>(null);
+  const openFinish = () => setFinishing({ celebrate: open.length === 0 });
 
   // Položky tohto nákupu: otvorené + kúpené / nemali od začiatku nákupu.
   const since = new Date(session.started_at).getTime();
@@ -210,10 +212,13 @@ export function ShopScreen({
       /* bez vibrácie */
     }
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // Posledná položka: kratšie čakanie – hneď príde koniec nákupu (UX-012, celý koniec ~1,5 s namiesto ~3,5 s).
+    // Omyl sa dá vrátiť cez „Späť k nákupu“ a odškrtnutie položky v zozname.
+    const last = !open.some((x) => x.id !== it.id && !pend[x.id]);
     setPend((x) => ({ ...x, [it.id]: "on" }));
     timers.current[it.id] = [
-      setTimeout(() => setPend((x) => (x[it.id] ? { ...x, [it.id]: "out" } : x)), reduce ? 250 : 750),
-      setTimeout(() => commit(it.id), reduce ? 300 : 1120),
+      setTimeout(() => setPend((x) => (x[it.id] ? { ...x, [it.id]: "out" } : x)), reduce ? 250 : last ? 300 : 750),
+      setTimeout(() => commit(it.id), reduce ? 300 : last ? 420 : 1120),
     ];
   };
 
@@ -223,13 +228,13 @@ export function ShopScreen({
     const was = prevOpen.current;
     prevOpen.current = open.length;
     if (was > 0 && open.length === 0 && done.length) {
-      const id = setTimeout(() => setFinishOpen(true), 650);
+      const id = setTimeout(() => setFinishing({ celebrate: true }), 80);
       return () => clearTimeout(id);
     }
   }, [open.length, done.length]);
 
   const close = () => {
-    if (done.length) return setFinishOpen(true);
+    if (done.length) return openFinish();
     end.mutate(session.id, { onSuccess: onClosed, onError: fail });
   };
 
@@ -247,7 +252,7 @@ export function ShopScreen({
   const n = all.length;
   return (
     <div className={`bhm bhm-full${enter ? " bhm-enter" : ""}`}>
-      <div className="scr shop">
+      <div className={`scr shop${finishing ? " sd-on" : ""}`}>
         {g && (
           <div className="bgl">
             <div className="bgb pic-trh_p" />
@@ -337,7 +342,7 @@ export function ShopScreen({
                             <span className="stk">{it.name}</span>
                           </b>
                           <span className="sub">
-                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={recipeNeed(it.note) || null} marks={marksOf(it.note)} bare />
+                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={recipeNeed(it.note) || null} marks={marksOf(it.note)} by={byOf(it)} bare />
                           </span>
                         </div>
                         <button
@@ -378,7 +383,9 @@ export function ShopScreen({
             })}
             {!open.length && (
               <div className={`card alldone${gl}`}>
-                <E k="party" s={56} />
+                <span className="sd-ok" aria-hidden="true">
+                  <I n="check" w="bold" />
+                </span>
                 <div>
                   <div className="ttl">{t("sp.allDone")}</div>
                   <div className="meta">
@@ -436,121 +443,31 @@ export function ShopScreen({
           </div>
         </div>
         <div className="dock solo">
-          <Btn cls={`${open.length ? "soft" : "pri"} full big${g ? (open.length ? " gl" : " a") : ""}`} onClick={() => setFinishOpen(true)} disabled={!done.length}>
+          <Btn cls={`${open.length ? "soft" : "pri"} full big${g ? (open.length ? " gl" : " a") : ""}`} onClick={openFinish} disabled={!done.length}>
             {open.length ? (done.length ? t("sp.finishLeft", { n: open.length }) : t("sp.tickFirst")) : t("sp.finish")}
           </Btn>
         </div>
       </div>
-      <FinishSheet
-        open={finishOpen}
-        onClose={() => setFinishOpen(false)}
-        list={list}
-        session={session}
-        householdId={householdId}
-        open_={open}
-        naCount={na.length}
-        done={done.length}
-        n={n}
-        doneV={doneV}
-        pending={pending}
-        who={who}
-      />
+      {finishing && (
+        <FinishScreen
+          celebrate={finishing.celebrate}
+          onBack={() => setFinishing(null)}
+          list={list}
+          session={session}
+          householdId={householdId}
+          storeLabel={tripLabel}
+          bought={done}
+          left={open}
+          na={na}
+          n={n}
+          doneV={doneV}
+          pending={pending}
+          who={who}
+          estimator={estimator}
+          trip={trip}
+        />
+      )}
     </div>
-  );
-}
-
-/** „Nákup dokončený?“ – nekúpené nechať / odstrániť, bloček hneď alebo neskôr. */
-function FinishSheet({
-  open,
-  onClose,
-  list,
-  session,
-  householdId,
-  open_: left,
-  naCount,
-  done,
-  n,
-  doneV,
-  pending,
-  who,
-}: {
-  open: boolean;
-  onClose: () => void;
-  list: ShoppingList;
-  session: Session;
-  householdId: string;
-  open_: Item[];
-  /** „Nemali“ – pri „nechať na budúce“ pokračujú v zozname spolu s nekúpenými. */
-  naCount: number;
-  done: number;
-  n: number;
-  doneV: number;
-  pending: AdditionRequest[];
-  who: (id: string | null) => string;
-}) {
-  const g = useTheme().style === "glass";
-  const navigate = useNavigate();
-  const toast = useToast();
-  const finish = useFinishShopping(householdId, list.id);
-  const later = useSetReceiptLater(householdId);
-  const remove = useDeleteItem(list.id);
-  const [keep, setKeep] = useState(true);
-  const [busy, setBusy] = useState(false);
-
-  async function end(receipt: "photo" | "later") {
-    if (busy) return;
-    setBusy(true);
-    try {
-      // Kúpené ide do histórie. Nekúpené (aj „nemali“) pokračujú v zozname s rovnakým názvom (MOVE),
-      // alebo – keď ich netreba – sa odstránia (ako ručné zmazanie položky).
-      if (!keep) for (const i of left) await remove.mutateAsync(i.id);
-      await finish.mutateAsync({ sessionId: session.id, unbought: keep ? "MOVE" : "KEEP" });
-      if (receipt === "later") {
-        await later.mutateAsync({ listId: list.id, later: true });
-        navigate("/");
-        toast.show(t("sp.savedLater"), "success");
-      } else navigate(`/scan?nakup=${list.id}`);
-    } catch (err) {
-      toast.show(errorMessage(err), "error");
-      setBusy(false);
-    }
-  }
-
-  return (
-    <Sheet open={open} onClose={onClose} label={t("sp.finishQ")}>
-      <div className="finish">
-        <E k="bags" s={72} />
-        <h2>{t("sp.finishQ")}</h2>
-        <p className="meta">{t("sp.finishMeta", { done, n, amount: eur(doneV) })}</p>
-        {pending.length > 0 && (
-          <div className="callout">
-            <I n="warning-circle" />
-            <span>{tn("ls.pendingWarn", pending.length, { name: who(pending[0]!.requested_by) })}</span>
-          </div>
-        )}
-        {left.length + naCount > 0 && (
-          <div className="tgrow">
-            <span>{t("sp.keepLeft", { n: left.length + naCount })}</span>
-            <Toggle on={keep} onChange={setKeep} label={t("sp.keepAria")} />
-          </div>
-        )}
-        <div className="callout">
-          <I n="lightbulb" />
-          <span>{t("sp.receiptTip")}</span>
-        </div>
-        <Btn cls={`pri full big${g ? " a" : ""}`} disabled={busy} onClick={() => void end("photo")}>
-          <I n="camera" />
-          {t("sp.photo")}
-        </Btn>
-        <Btn cls="soft full" disabled={busy} onClick={() => void end("later")}>
-          {t("sp.notNow")}
-        </Btn>
-        <button type="button" className="lnk c fin-back" onClick={onClose}>
-          <I n="arrow-counter-clockwise" w="bold" />
-          {t("sp.backToShop")}
-        </button>
-      </div>
-    </Sheet>
   );
 }
 

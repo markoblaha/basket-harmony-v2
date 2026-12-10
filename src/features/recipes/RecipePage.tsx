@@ -1,22 +1,24 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
+import { useBack, useScreenTitle } from "@/components/navStack";
+import { shortDish } from "@/lib/dishName";
 import { setNextTransition } from "@/components/navMotion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "../../components/icons";
 import { BottomSheet, ProgressBar, Seg as KitSeg, SheetHeader } from "@/components/kit";
-import { Spinner, cx } from "@/components/ui";
+import { Skeleton, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useEstimator } from "@/features/lists/estimate";
 import { errorMessage } from "@/lib/errors";
 import { formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, IB, Back, Seg, Stepper, useScrolled } from "@/mockup/ui";
+import { DishTitle, E, I, IB, Back, Seg, Stepper, useScrolled } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur } from "@/mockup/kit";
 import { useDeleteRecipe, useFavorites, useRecipes, useToggleFavorite } from "./api";
 import { NUTRIENTS, fmtNutrient, formatAmount, recipeNutrition, renderStep, riPct, scaleIngredients, stepTimers, type NutrientId } from "./logic";
-import { RCATS, art, fullCost, recipeRows, useHave } from "./mk";
+import { RCATS, RecipeNotFound, art, fullCost, recipeRows, useHave } from "./mk";
 import { recipeAllergens } from "./kniha";
 import { AddRecipeSheet, PlanSheet } from "./sheets";
 import { BookIngredients, BookInfo, BookSteps, bookStepSegs, duration, stepPlain } from "./book";
@@ -51,6 +53,8 @@ export function RecipePage() {
   const ids = ((location.state as { ids?: string[] } | null)?.ids ?? [id]).filter(Boolean);
   const idx = Math.max(0, ids.indexOf(id));
   const r = recipes.find(id);
+  const back = useBack(t("recipes.title"));
+  useScreenTitle(r ? shortDish(r.name) : undefined);
   const [por, setPor] = useState(r?.portions ?? 4);
   // Prepočet porcií podľa receptu: pečenie len celé násobky (forma), varené jedlo ½–2× pôvodného receptu.
   const lim = !r?.book?.scale
@@ -76,21 +80,9 @@ export function RecipePage() {
     if (r) setPor(r.portions);
   }, [id, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!r && recipes.isPending) return <Spinner />;
+  if (!r && recipes.isPending) return <Skeleton kind="recipe" />;
   if (!r) {
-    return (
-      <div className="bhm bhm-list">
-        <div className="sc">
-          <header className="nb">
-            <Back label={t("recipes.title")} onClick={() => navigate("/recipes")} />
-          </header>
-        </div>
-        <div className="empty">
-          <E k="cooking" s={64} />
-          <b>{t("rc.notFoundOne")}</b>
-        </div>
-      </div>
-    );
+    return <RecipeNotFound />;
   }
   const go = (d: number) => {
     const n = ids[idx + d];
@@ -137,7 +129,7 @@ export function RecipePage() {
       <div className="bhm bhm-top bhm-over">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb over">
-            <Back label={t("recipes.title")} onClick={() => navigate(-1)} cls={wg} />
+            <Back label={back.label} onClick={back.go} cls={wg} />
             <span className="nbt">{r.name}</span>
             <div className="nbr">
               <HelpBtn screen="recipe" cls={wg} />
@@ -190,7 +182,7 @@ export function RecipePage() {
         <div className="body rbody" key={`b${r.id}`}>
           <div>
             <div className="date">{[cat && t(`rk.cat.${cat.id}` as Key), r.book?.cuisine ?? (r.mine ? r.source || t("rk.srcMine") : t("rk.srcBook"))].filter(Boolean).join(" · ")}</div>
-            <h1 className="lt rt">{r.name}</h1>
+            <DishTitle name={r.name} cls="rt" />
           </div>
           <div className="facts">
             {/* Pri receptoch z knihy len to, čo ukazuje stránka zdroja – nič odhadnuté. */}
@@ -430,7 +422,7 @@ export function NutritionSheet({ open, onClose, recipeId, cartMode }: { open: bo
 
   return (
     <BottomSheet open={open} onClose={onClose} label={t("rc.n.title")}>
-      <SheetHeader title={t("rc.n.title")} sub={t("rc.n.sub")} onClose={onClose} />
+      <SheetHeader title={t("rc.n.title")} sub={t("rc.n.sub")} />
       <div className="sheet-body stack g-16">
         {showScope && (
           <KitSeg options={[{ value: "one", label: t("rc.n.thisRecipe") }, { value: "cart", label: t("rc.n.allInCart", { n: c.items.length }) }]} value={scope} onChange={setScope} />

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Loader2, X } from "lucide-react";
+import { Loader2, X } from "../../components/icons";
 import { IconButton } from "@/components/ui";
 import { t } from "@/i18n";
 import { useReceiptImage } from "./api";

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
-import { ChartLine, Trash2 } from "lucide-react";
+import { ChartLine, Trash2 } from "../../components/icons";
 import { Button, Sheet, TextField } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { CATEGORIES, guessCategory } from "@/lib/categories";

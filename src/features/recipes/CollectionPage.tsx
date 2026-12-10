@@ -5,11 +5,12 @@
 import { useMemo, useState } from "react";
 import { useIncremental } from "@/components/useIncremental";
 import { useNavigate, useParams, useSearchParams } from "react-router";
+import { useBack, useScreenTitle } from "@/components/navStack";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { t, tn, type Key } from "@/i18n";
 import { E, Back, MkHeader, Seg } from "@/mockup/ui";
 import { eur } from "@/mockup/kit";
-import { Spinner } from "@/components/ui";
+import { Skeleton } from "@/components/ui";
 import { useFavorites, useRecipes } from "./api";
 import { CHEAP, RCATS, RCOLS, RCard, SUBCATS, isCheap, knownCost, useRecipeFacts } from "./mk";
 import type { Recipe } from "./types";
@@ -71,11 +72,13 @@ export function CollectionPage() {
   // (CLS 0,71 na Polievkach, audit PERFORMANCE-006). Triedenie podľa času údaje nepotrebuje.
   const ready = !recipes.isPending && (sort === "fast" || facts.done);
   // Riadok podkategórií je tam od začiatku (pevný zoznam kategórie, bez počtov), aby obsah pod ním neskočil.
+  const back = useBack(t("recipes.title"));
+  useScreenTitle(title);
   const chips: { s: string; n?: number }[] = ready ? subs : kind === "cat" ? (SUBCATS[id] ?? []).map((s) => ({ s })) : [];
 
   return (
     <div className="stack">
-      <MkHeader title={title} back={<Back label={t("recipes.title")} onClick={() => navigate(-1)} />}>
+      <MkHeader title={title} back={<Back label={back.label} onClick={back.go} />}>
         <p className="meta">
           {recipes.isPending ? "\u00a0" : tn("rk.recipes", list.length)}
           {sub && !recipes.isPending ? ` · ${sub}` : ""}
@@ -106,7 +109,7 @@ export function CollectionPage() {
       <div className="bhm bhm-list">
         <div className="body">
           {!ready ? (
-            <Spinner />
+            <Skeleton kind="cards" />
           ) : sorted.length ? (
             <div className="rgrid2">
               {shown.map((r) => (

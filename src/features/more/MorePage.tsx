@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
 import {
-  Download, type LucideIcon,
-} from "lucide-react";
+  Download, type IconType,
+} from "../../components/icons";
 import { supabase } from "@/lib/supabase";
 import { errorMessage } from "@/lib/errors";
 import { useSettings, setSetting, type Settings } from "@/lib/settings";
@@ -57,7 +58,7 @@ export function Section({ title, children }: { title: string; children: ReactNod
 }
 
 /** Ikona riadku nastavení (sivý štvorček, pri nebezpečnej akcii červený). */
-export function Ic({ I, tone }: { I: LucideIcon; tone?: "red" }) {
+export function Ic({ I, tone }: { I: IconType; tone?: "red" }) {
   return (
     <span className="cat-ic" style={tone ? { background: `var(--${tone}-soft)`, color: `var(--${tone})` } : undefined}>
       <I size={18} strokeWidth={1.9} />
@@ -80,6 +81,7 @@ export function MorePage() {
   const { user } = useAuth();
   const me = useUserId();
   const navigate = useNavigate();
+  const back = useBack(t("nav.home"));
   const { household, households, select } = useHousehold();
   const toast = useToast();
   const g = useTheme().style === "glass";
@@ -174,7 +176,7 @@ export function MorePage() {
 
   return (
     <div className="stack">
-      <MkHeader title={t("more.title")} back={<Back label={t("common.back")} onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate("/"))} />} right={<HelpBtn screen="more" />} style={{ display: "none" }} />
+      <MkHeader title={t("more.title")} back={<Back label={back.label} onClick={back.go} />} right={<HelpBtn screen="more" />} style={{ display: "none" }} />
       <div className="bhm bhm-list">
         <div className="body">
           <button type="button" className="lhead" onClick={() => setSheet("profile")} style={{ textAlign: "left" }}>
@@ -356,7 +358,6 @@ export function MorePage() {
       </Sheet>
       <BottomSheet open={sheet === "new"} onClose={close} label={t("more.newHousehold")}>
         <NewHouseholdSheet
-          onClose={close}
           onCreated={(id, name) => {
             select(id);
             close();
@@ -449,7 +450,7 @@ function ProfileSheet({ current, email, hasPassword, onClose }: { current: strin
 
   return (
     <>
-      <SheetHeader title={t("more.profile.title")} onClose={onClose} />
+      <SheetHeader title={t("more.profile.title")} />
       <form
         className="sheet-body stack"
         style={{ gap: 14 }}
@@ -489,13 +490,13 @@ function ProfileSheet({ current, email, hasPassword, onClose }: { current: strin
   );
 }
 
-function NewHouseholdSheet({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string, name: string) => void }) {
+function NewHouseholdSheet({ onCreated }: { onCreated: (id: string, name: string) => void }) {
   const create = useCreateHousehold();
   const toast = useToast();
   const [name, setName] = useState("");
   return (
     <>
-      <SheetHeader title={t("more.newHousehold")} onClose={onClose} />
+      <SheetHeader title={t("more.newHousehold")} />
       <form
         className="sheet-body stack"
         style={{ gap: 14 }}
@@ -567,7 +568,7 @@ function ExportSheet({ householdId, householdName, onClose }: { householdId: str
 
   return (
     <>
-      <SheetHeader title={t("more.export")} sub={t("more.exportSub")} onClose={onClose} />
+      <SheetHeader title={t("more.export")} sub={t("more.exportSub")} />
       <div className="sheet-body stack g-16">
         <span className="t-sm t-2">{t("more.export.help")}</span>
         <Seg<Period>

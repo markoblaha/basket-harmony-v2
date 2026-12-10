@@ -2,9 +2,19 @@
  * Spodný panel z mockupu (prototyp/src/ui.jsx Sheet): stmavené pozadie, úchyt na potiahnutie nadol,
  * zatvorenie ťukom vedľa alebo klávesou Escape. Vykreslí sa nad celou appkou (portál do <body>).
  * --kb = výška klávesnice iPhonu, aby tlačidlo dole nezakryla.
+ * Jediný spodný panel appky (BottomSheet a Sheet v components/ sú len obaly okolo neho).
+ *
+ * Prístupnosť (VoiceOver): po otvorení prejde fokus do panela (ak si ho nevzalo pole s autoFocus),
+ * appka pod ním a nižšie panely dostanú `inert` (čítačka ani klávesnica sa k nim nedostanú),
+ * prvé tlačidlo je neviditeľné „Zavrieť“ a po zatvorení sa fokus vráti tam, odkiaľ sa panel otvoril.
+ * Escape zatvára len najvrchnejší panel.
+ *
+ * `app`: obsah v staršom dizajne appky (BottomSheet, Sheet v components/). Rám, ťah a hlavička sú rovnaké,
+ * len obal nemá triedu .bhm – inak by sa obsah bil s rovnako pomenovanými triedami mockupu (btn, card, row, seg…).
  */
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { t } from "@/i18n";
 
 export function useKeyboardHeight(active: boolean) {
   const [kb, setKb] = useState(0);
@@ -23,14 +33,30 @@ export function useKeyboardHeight(active: boolean) {
   return kb;
 }
 
-export function Sheet({ open, onClose, children, cls = "", label }: { open: boolean; onClose: () => void; children: ReactNode; cls?: string; label: string }) {
+/** Otvorené panely od spodného po vrchný – Escape a `inert` sa týkajú len vrchného. */
+const stack: HTMLElement[] = [];
+
+/** Neviditeľné pre oko, dostupné pre čítačku (inline, aby ho neprebili štýly tlačidiel). */
+const SR_ONLY: CSSProperties = {
+  position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden",
+  clip: "rect(0 0 0 0)", clipPath: "inset(50%)", whiteSpace: "nowrap", border: 0, minHeight: 0,
+};
+
+export function Sheet({
+  open, onClose, children, cls = "", label, dismissible = true, app = false,
+}: { open: boolean; onClose: () => void; children: ReactNode; cls?: string; label: string; dismissible?: boolean; app?: boolean }) {
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
   // Ťah úchytom: posúva sa priamo panel (bez prekreslenia obsahu Reactom pri každom pohybe prsta).
   const drag = useRef<{ y: number; dy: number; t: number; v: number } | null>(null);
+  const ovlEl = useRef<HTMLDivElement>(null);
   const sheetEl = useRef<HTMLDivElement>(null);
   const scrimEl = useRef<HTMLDivElement>(null);
+  // Počas odchodu ostane posledný obsah (rodič ho často pri zatvorení už zmaže).
+  const shown = useRef(children);
+  if (open) shown.current = children;
   const kb = useKeyboardHeight(mounted);
+  const close = useCallback(() => dismissible && onClose(), [dismissible, onClose]);
 
   useEffect(() => {
     if (open) {
@@ -51,7 +77,7 @@ export function Sheet({ open, onClose, children, cls = "", label }: { open: bool
 
   useEffect(() => {
     if (!open) return;
-    const f = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const f = (e: KeyboardEvent) => e.key === "Escape" && stack[stack.length - 1] === ovlEl.current && close();
     window.addEventListener("keydown", f);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -59,10 +85,33 @@ export function Sheet({ open, onClose, children, cls = "", label }: { open: bool
       window.removeEventListener("keydown", f);
       document.body.style.overflow = overflow;
     };
-  }, [open, onClose]);
+  }, [open, close]);
+
+  // Fokus a `inert`: od otvorenia až po koniec odchodovej animácie.
+  useEffect(() => {
+    const ovl = ovlEl.current;
+    if (!mounted || !ovl) return;
+    const back = document.activeElement as HTMLElement | null;
+    stack.push(ovl);
+    const below = [document.getElementById("root"), ...document.querySelectorAll<HTMLElement>("body > .bhm-ovl")].filter(
+      (el): el is HTMLElement => !!el && el !== ovl && !el.inert,
+    );
+    for (const el of below) el.inert = true;
+    const raf = requestAnimationFrame(() => {
+      const el = sheetEl.current;
+      if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      stack.splice(stack.indexOf(ovl), 1);
+      for (const el of below) el.inert = false;
+      if (back?.isConnected && !back.closest("[inert]")) back.focus({ preventScroll: true });
+    };
+  }, [mounted]);
 
   if (!mounted) return null;
   const down = (e: PointerEvent<HTMLDivElement>) => {
+    if (!dismissible) return;
     drag.current = { y: e.clientY, dy: 0, t: e.timeStamp, v: 0 };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -93,14 +142,19 @@ export function Sheet({ open, onClose, children, cls = "", label }: { open: bool
     }
   };
   return createPortal(
-    <div className="bhm bhm-ovl" style={{ "--kb": `${kb}px` } as CSSProperties}>
+    <div ref={ovlEl} className={app ? "bhm-ovl app-ovl" : "bhm bhm-ovl"} style={{ "--kb": `${kb}px` } as CSSProperties}>
       <div className={`sheetw${closing ? " out" : ""}`}>
-        <div ref={scrimEl} className="scrim" onClick={onClose} />
-        <div ref={sheetEl} className={`sheet ${cls}`} role="dialog" aria-modal="true" aria-label={label}>
-          <div className="grabz" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+        <div ref={scrimEl} className="scrim" onClick={close} aria-hidden="true" />
+        <div ref={sheetEl} className={`sheet ${cls}`} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>
+          <div className="grabz" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-hidden="true">
             <div className="grab" />
           </div>
-          {children}
+          {dismissible && (
+            <button type="button" style={SR_ONLY} onClick={onClose}>
+              {t("common.close")}
+            </button>
+          )}
+          {shown.current}
         </div>
       </div>
     </div>,

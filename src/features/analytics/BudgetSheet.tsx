@@ -57,7 +57,7 @@ function BudgetForm({ onClose, overview }: { onClose: () => void; overview: Over
 
   return (
     <BottomSheet open onClose={onClose} label={t("budget.title")}>
-      <SheetHeader title={t("budget.title")} sub={t("budget.hint")} onClose={onClose} />
+      <SheetHeader title={t("budget.title")} sub={t("budget.hint")} />
       <form onSubmit={submit} className="sheet-body stack g-12">
         {field("*", t("budget.total"), t("budget.sofar", { amount: formatMoney(overview.total) }))}
         {categories.length > 0 && <span className="section-title" style={{ padding: "6px 4px 0" }}>{t("budget.categories")}</span>}

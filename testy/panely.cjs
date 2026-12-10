@@ -18,9 +18,11 @@ const PANELS = (id) => [
   ["detail-polozky", `/lists/${id.list}`, (p) => p.locator(".bhm .lst .row, .bhm .item").first().click()],
   ["nova-domacnost", "/more", (p) => p.getByText("Nová domácnosť").first().click()],
   ["rozpocet", "/more", (p) => p.getByText("Mesačný rozpočet").first().click()],
-  ["export", "/more", (p) => p.getByText("Export údajov").first().click()],
   ["o-aplikacii", "/more", (p) => p.getByText("O aplikácii").first().click()],
-];
+  ["export", "/more", (p) => p.getByText("Export údajov").first().click()],
+  id.receipt && ["uprava-blocku", `/receipts/${id.receipt}`, async (p) => { await p.getByRole("button", { name: "Ďalšie akcie" }).first().click(); await p.waitForTimeout(500); await p.getByText("Upraviť bloček").click(); }],
+  id.receipt && ["menu-blocku", `/receipts/${id.receipt}`, (p) => p.getByRole("button", { name: "Ďalšie akcie" }).first().click()],
+].filter(Boolean);
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });

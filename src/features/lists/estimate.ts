@@ -3,8 +3,9 @@
  * v Nákupoch aj na Domove. Názov položky sa rozpozná raz (resolveName) a výsledok sa pamätá.
  */
 import { useMemo } from "react";
-import { emojiFor, storeKeyOf } from "@/mockup/kit";
-import { useItemCatalog, useItems, type Item } from "./api";
+import { useQueries } from "@tanstack/react-query";
+import { emojiFor, listStoreKey, storeKeyOf } from "@/mockup/kit";
+import { itemsQuery, useItemCatalog, useItems, type Item } from "./api";
 import { estimate, resolveName, type Estimate, type ItemCatalog, type Resolved } from "./itemCatalog";
 
 export type Estimator = {
@@ -63,15 +64,36 @@ export function listTotals(items: Item[], est: Estimator["est"], storeKey: strin
 }
 
 /** Odhad otvorených položiek zoznamu (karta v Nákupoch, na Domove). */
-export function useListEstimate(householdId: string, list: { id: string; name: string }, enabled = true): Totals | null {
+export function useListEstimate(householdId: string, list: { id: string; name: string; store_key?: string | null }, enabled = true): Totals | null {
   const items = useItems(enabled ? list.id : undefined);
   const e = useEstimator(householdId);
+  const sk = listStoreKey(list);
   return useMemo(() => {
     if (!items.data || !e.catalog) return null;
     return listTotals(
       items.data.filter((i) => i.status === "OPEN"),
       e.est,
-      storeKeyOf(list.name),
+      sk,
     );
-  }, [items.data, e, list.name]);
+  }, [items.data, e, sk]);
+}
+
+/**
+ * Odhady viacerých zoznamov naraz (karty v Nákupoch a súčet skupiny „DNES · 2 nákupy · ~11 €“).
+ * Položky sa berú z tej istej pamäte ako detail zoznamu (rovnaký kľúč dotazu), nič sa nesťahuje dvakrát.
+ */
+export function useListEstimates(householdId: string, lists: { id: string; name: string; store_key?: string | null }[], enabled = true): Map<string, Totals> {
+  const e = useEstimator(householdId);
+  const qs = useQueries({ queries: lists.map((l) => ({ ...itemsQuery(l.id), enabled })) });
+  const stamp = qs.map((q) => q.dataUpdatedAt).join(",");
+  const key = lists.map((l) => `${l.id}:${l.name}:${l.store_key ?? ""}`).join("|");
+  return useMemo(() => {
+    const out = new Map<string, Totals>();
+    if (!e.catalog) return out;
+    lists.forEach((l, i) => {
+      const data = qs[i]?.data;
+      if (data) out.set(l.id, listTotals(data.filter((it) => it.status === "OPEN"), e.est, listStoreKey(l)));
+    });
+    return out;
+  }, [stamp, key, e]); // eslint-disable-line react-hooks/exhaustive-deps
 }

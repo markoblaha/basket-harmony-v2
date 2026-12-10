@@ -9,7 +9,7 @@
  * Ovláda sa aj hlasom: „ten druhý“, „na šesť porcií“, „bez cibule“, „pridaj“.
  */
 import { useCallback, useMemo, useRef, useState } from "react";
-import { Check, ChefHat, Pencil, RotateCw, X } from "lucide-react";
+import { Check, ChefHat, Pencil, RotateCw, X } from "../../components/icons";
 import { Stepper, haptic } from "@/components/kit";
 import { cx } from "@/components/ui";
 import { t, tn, type Key } from "@/i18n";

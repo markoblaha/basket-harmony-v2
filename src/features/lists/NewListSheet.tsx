@@ -10,9 +10,9 @@ import { errorMessage } from "@/lib/errors";
 import { formatDateTime, t } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
-import { Btn, STORES, storeKeyOf } from "@/mockup/kit";
+import { Btn, STORES, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { useCreateList, type ShoppingList } from "./api";
-import { addDays, dayLabel, isoDay } from "./dates";
+import { addDays, isoDay } from "./dates";
 
 /** Obchody na výber, keď domácnosť ešte nemá históriu. */
 const DEFAULT = ["lidl", "kaufland", "tesco", "billa", "dm", "drmax"];
@@ -50,7 +50,7 @@ export function NewListSheet({
       if (k) cnt.set(k, (cnt.get(k) ?? 0) + 1);
     }
     for (const l of lists) {
-      const k = storeKeyOf(l.name);
+      const k = listStoreKey(l);
       if (k && !cnt.has(k)) cnt.set(k, 0);
     }
     const keys = [...cnt.keys()].sort((a, b) => cnt.get(b)! - cnt.get(a)!);
@@ -86,10 +86,10 @@ export function NewListSheet({
     }
     const planned = date || isoDay(addDays(new Date(), day));
     try {
-      const id = await create.mutateAsync({ name: title, isPrivate: mine, plannedFor: planned, note: null });
+      const id = await create.mutateAsync({ name: title, isPrivate: mine, plannedFor: planned, note: null, storeKey: store });
       onClose();
+      // Bez hlášky: nový zoznam sa hneď otvorí, človek ho vidí – hláška by len 4 s zakrývala „Často kupuješ“ (UX-006).
       onCreated(id);
-      toast.show(t("ls.created", { name: title, day: dayLabel(planned) }));
     } catch (err) {
       toast.show(errorMessage(err), "error");
     }

@@ -10,6 +10,7 @@ export const skErrors = {
   "error.INVALID_INPUT": "Správa je prázdna alebo príliš dlhá (najviac 300 znakov).",
   "error.LIST_ARCHIVED": "Zoznam je archivovaný.",
   "error.SESSION_ALREADY_ACTIVE": "Práve nakupuje niekto iný.",
+  "error.LIST_IN_SHOPPING": "V zozname sa práve nakupuje – spoj ho až po nákupe.",
   "error.INVITATION_INVALID": "Pozvánka je neplatná.",
   "error.INVITATION_USED": "Táto pozvánka už bola použitá.",
   "error.INVITATION_EXPIRED": "Platnosť pozvánky vypršala. Požiadaj o novú.",

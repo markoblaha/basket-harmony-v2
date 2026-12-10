@@ -3,6 +3,7 @@ import { haptic } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { useFlip } from "@/components/motion";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "@/features/lists/useListTitle";
 import { useFrequentItems, useLists, useListStats, type ShoppingList } from "@/features/lists/api";
 import { useEstimator } from "@/features/lists/estimate";
 import { fmtQty } from "@/features/lists/ListParts";
@@ -10,7 +11,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { useKeyboardHeight } from "@/mockup/Sheet";
-import { Btn, StoreTile, eur, storeKeyOf } from "@/mockup/kit";
+import { Btn, StoreTile, eur, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
 import { usePlanRecipes, useRecipePlans, useSaveRecipe } from "@/features/recipes/api";
 import { guessCategory, normalizeName } from "@/lib/categories";
@@ -79,6 +80,7 @@ const SKIP_LIMIT = 4;
 export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void; onSaved: (store: string, r: SaveResult) => void; /** Otvorené zo zoznamu – položky pôjdu doň. */ listId?: string }) {
   const { household } = useHousehold();
   const stores = useKnownStores(household.id).data ?? [];
+  const shownName = useListTitle(household.id);
   // Čo domácnosť často kupuje – AI podľa toho rozhodne nejasne vyslovené slovo.
   const frequent = useFrequentItems(household.id).data;
   const vocabRef = useRef<string[]>([]);
@@ -795,8 +797,8 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   const stalled = engine === "rec" && listening && rec.stalled;
   const kb = useKeyboardHeight(true);
   const shown = (c: DraftItem) => estimator.resolve(c.name)?.label ?? c.name;
-  const tStore = storeKeyOf(target ? target.name : store);
-  const tLabel = target ? target.name : decided || listName.trim() || store ? `${listTitle(choice())} · ${dayLabel(date)}` : null;
+  const tStore = target ? listStoreKey(target) : storeKeyOf(store);
+  const tLabel = target ? shownName(target) : decided || listName.trim() || store ? `${listTitle(choice())} · ${dayLabel(date)}` : null;
   const selItem = selected ? items.find((c) => c.id === selected) : undefined;
   const now = Date.now();
   const [txt, setTxt] = useState("");
@@ -1245,6 +1247,7 @@ function WherePanel({
   onCommit: (c: Choice) => void;
 }) {
   const stats = useListStats(lists[0]?.household_id ?? "").data;
+  const shownName = useListTitle(lists[0]?.household_id ?? "");
   const days = [0, 1, 2].map((d) => isoDay(addDays(new Date(), d)));
   const init = initial.listId === null ? initial : null;
   const [tab, setTab] = useState<"new" | "list">(initial.listId ? "list" : "new");
@@ -1262,7 +1265,7 @@ function WherePanel({
     : isNew
       ? t("vx.createAdd", { name: listTitle(c) })
       : L
-        ? t("vx.addTo", { name: L.name })
+        ? t("vx.addTo", { name: shownName(L) })
         : t("vx.pickList");
   const dayNames = [t("date.today"), t("date.tomorrow"), t("nl.dayAfter")].map((x) => x.charAt(0).toUpperCase() + x.slice(1));
   return (
@@ -1349,7 +1352,7 @@ function WherePanel({
                     </span>
                   )}
                   <span className="grow">
-                    <b>{l.name}</b>
+                    <b>{shownName(l)}</b>
                     <small>
                       {l.planned_for ? dayLabel(l.planned_for) : t("trip.noDay")} · {tn("li.items", stats?.get(l.id)?.open ?? 0)}
                     </small>

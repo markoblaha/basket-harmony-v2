@@ -1,6 +1,264 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 1. 12. 2026 (nasadenie do ostrej verzie). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Zoznam z receptov: jeden názov všade, zlúčenie rovnakej suroviny (10. 12. 2026, pokyn majiteľa, testovacia):**
+- *Názov:* zoznam založený z receptu sa v DB volá podľa prvého receptu (AddRecipeSheet ho tak pomenuje a názov sa potom
+  nemení). Pri 2+ čakajúcich receptoch ho appka teraz všade ukáže ako „Nákup na recepty“ – nielen Domov a Nákupy, ale aj
+  detail, výber zoznamu pri pridávaní receptu (s dňom, napr. „Nákup na recepty · Dnes“), košík, presun položky, menu,
+  hlasové zadávanie (`lists/useListTitle.ts`). Uložený názov sa nemení; keď ostane jeden recept, ukáže sa opäť jeho meno.
+- *Zlúčenie:* recept pridaný do zoznamu, kde už je rovnaká surovina z iného receptu (nekúpená, s poznámkou „na <recept>“),
+  už nepridá druhý riadok. Appka prepočíta spolu všetky recepty zoznamu (`listEntries`/`mergedEntry` v logic.ts,
+  `useListEntries.ts`) a existujúci riadok prepíše na súčet („Mlieko 1 ks · potrebné 300 ml · na Palacinky, Smash
+  burger“). Odstránenie receptu (PlanActions) spoločné riadky prepočíta späť pre zvyšné recepty, Vrátiť obnoví.
+  Migrácia `20261210170000_plan_recipes_merge.sql` (testovacia nasadená, **ostrá pri zlúčení**): `plan_recipes` prijme
+  `merge_id` + nové množstvo, prepíše len nekúpený riadok toho istého zoznamu; počas nákupu iného člena pošle žiadosť
+  a riadok nemení; nič nemaže. Hranice: staré zdvojené riadky v existujúcich zoznamoch sa samé nezlúčia; ručne pridaná
+  položka bez poznámky receptu sa nezlučuje; ručne zmenené množstvo spoločného riadku sa pri ďalšom recepte prepočíta.
+Overené: `core_test.sql` (časti bez `delete`, 103 kontrol, fails=0, nové: zlúčenie, cudzí riadok), `npm run check`,
+e2e `testy/recepty.cjs` (Palacinky + Smash burger: mlieko a vajcia jeden riadok; odstránenie vráti zoznam do pôvodného stavu).
+
+**Zoznam z receptov: zlé množstvá, zdvojené suroviny, iný názov (10. 12. 2026, screenshoty majiteľa, testovacia):**
+Zoznam „Nákup na recepty“ (3 recepty) ukazoval 35 položiek za ~45 €. Príčiny a opravy:
+- *Množstvá na nákup:* kniha ukladá „4 vetvičky tymianu“, „20 lístkov bazalky“, „8 – 10 guľôčok zmrzliny“, „5 cm zázvoru“,
+  „16 cherry paradajok“ ako kusy → nákup z toho robil 4 balenia tymianu, 8 zmrzlín, 16 paradajok (cenník ich ocenil ako
+  16 vaničiek cherry ≈ 38 € – hlavná časť tých ~45 €). `shopUnit` (logic.ts) podľa slova za číslom zvolí jednotku
+  vetvička/stonka/list/guľôčka/cm/cherry: kúpi sa 1 zväzok/balenie/hlávka, cherry na váhu (~15 g/ks → 0,25 kg);
+  v poznámke ostane, koľko chce recept („potrebné 8 guľôčok“). Text receptov sa nemenil. Dotknutých 303 riadkov knihy,
+  všetky prezreté (porovnanie starého a nového nákupu). Údajová chyba v knihe: tom kha kai má „3 cm galangalu“ s qty 1.
+- *Zdvojené suroviny:* `plan_recipes` pri opakovanom pridaní receptu (Orechové slimáky 2× za 15 s) pridal všetko znova.
+  Migrácia `20261210150000_plan_recipes_no_duplicates.sql` (testovacia DB nasadená, **ostrá pri zlúčení**): rovnakú
+  nekúpenú položku (názov, množstvo, jednotka, poznámka) alebo čakajúcu žiadosť preskočí, vráti `skipped`; nič nemaže.
+  Hlásenie v appke: „… ostatné už v ňom boli“ / „Všetky suroviny už v zozname … sú“. Zdvojené riadky v zozname majiteľa
+  v testovacej DB ostali (mazanie len so súhlasom).
+- *Názov:* detail zoznamu sa volá rovnako ako karta na Domove a v Nákupoch („Nákup na recepty“ pri 2+ receptoch).
+Overené: DB test plan_recipes (6 prípadov, fails=0, blok v `core_test.sql`), `npm run check`, e2e `testy/recepty.cjs`
+12/12 (nový krok: recept znova do toho istého zoznamu nezdvojí suroviny, nadpis zoznamu).
+
+**Test backendu s frontendom – Domov, Recepty, Nákupy (10. 12. 2026, pokyn majiteľa, testovacia):**
+DB: časti `core_test.sql` pre domácnosť, zoznamy, nákup, žiadosti, súkromné zoznamy, spájanie, recepty a plán týždňa
++ neprihlásený – 99 kontrol, 0 chýb (bez časti bločkov, ktorá ako jediná obsahuje `delete`). API cez účet e2e (ako appka):
+11/11 – cudzí zoznam, položky, plány nevidno, cudzie add_item/merge_lists/plan_recipes → NOT_FOUND, neplatný obchod
+a prepis autora odmietnuté, bez prihlásenia nič. Prehliadač na testovacej adrese: navigácia 10/10, nákup 10/10, panely 0,
+preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov. **Nový test `testy/recepty.cjs`** (11/11): recept → nový zoznam na
+dnes → Domov (hlavná karta, recept „Dnes“) a Nákupy s počtom ako v DB → druhý recept do toho istého zoznamu („Nákup na
+recepty“ s oboma) → odstránenie receptu aj so surovinami → uvarené → plán na zajtra bez surovín → odstránenie.
+**Nájdená a opravená chyba:** 3 rýchle ťuky na bublinu – appka ukázala 3 ks, v DB ostali 2 (úpravy množstva išli na
+server súbežne a „2“ mohla doraziť po „3“). Úpravy a mazanie položiek jedného zoznamu teraz idú na server po jednej
+v poradí (`scope` v `useUpdateItem`/`useDeleteItem`, `lists/api.ts`); pridávanie 7/7 behov. Raz (stará verzia) zmazaná
+položka nebola v DB ani po 1,5 s – príčina nepotvrdená, ďalej sa neopakovala; test teraz čaká na server až 10 s a meria čas
+(bežne ~0,5 s).
+
+**Nákupy – karty „variant A“, obchod ako údaj zoznamu, spájanie zoznamov (10. 12. 2026, pokyn majiteľa, testovacia):**
+z obrázkových variantov (https://claude.ai/artifact/PiiEaH3u8JSM2J64drs8cK) si majiteľ vybral A. Karta (`ShoppingHub.tsx`,
+štýly `src/styles/hub.css`): kalendárik dňa (`DayTile.tsx`, zdieľaný s Domovom), názov (recept alebo zoznam bez obchodu),
+riadok s prvými 3 položkami „+N“, riadok obchod (logo + názov) · avatary ľudí (kto zoznam založil + kto doň pridal; súkromný
+= zámok) · čas · počet · odhad €; všetky recepty zoznamu ako čipy (2, 3 aj viac). Skupiny majú hlavičku „N nákupov · ~€“.
+Zmeškané zoznamy: „Mešká N dní“ v riadku položiek a tlačidlo „Na dnes“ (s Vrátiť). Zoznamy s rovnakým obchodom, dňom
+a súkromím → pruh „Spojiť ich do jedného?“ (Spojiť / Nespájať; nespájanie sa pamätá v zariadení `bh.mergeSkip`),
+po spojení hláška s Vrátiť. **Databáza:** migrácia `20261210120000_list_store_merge.sql` – stĺpec `shopping_lists.store_key`
+(obchod už nie je len v názve; staré zoznamy ho zisťujú z názvu cez `listStoreKey()`), `finish_shopping` ho prenáša
+do zoznamu so zvyškom, funkcie `merge_lists` (presunie nenakúpené položky a čakajúce recepty, zdroj archivuje, nie počas
+nákupu → `LIST_IN_SHOPPING`) a `unmerge_lists` (Vrátiť). Položky sa pri spájaní nezlučujú do jednej – ostáva, kto ich pridal.
+Pri položke od iného člena je jeho avatar aj v režime nakupovania (`ShopScreen`). Zmena obchodu v menu zoznamu (dlhé
+podržanie) mení `store_key`, názov len ak obchodom začínal. Oprava: hlavička po návrate na záložku s posunutým obsahom
+nemala pozadie (`useScrolled` v `ui.tsx` sa vyhodnotí hneď). Overené: `npm run check` (522 testov), testy v `core_test.sql`
+(nový blok 11 testov, fails=0 – spustený blok s prípravou, nie celý súbor), prehliadač proti testovacej DB (spojenie, Vrátiť,
+Nespájať po obnovení, Na dnes, nový zoznam s obchodom, zmena obchodu v menu), navigácia 10/10, nákup 10/10, panely 0 nálezov,
+preklikanie 10 vzhľadov × 3 obrazovky 0 nálezov. Doplnené po snímkach majiteľa: Domov radí zoznamy ako Nákupy (dnes · týždeň · zmeškané · neskôr), takže „Najbližší nákup“ už nie je 5 dní starý zoznam a dnešné nevypadnú; keď je hlavná karta zmeškaná, volá sa „Zmeškaný nákup“. Poradie aj skupiny podľa dňa sú jedna funkcia pre Domov aj Nákupy (`lists/tripOrder.ts`) – predtým mali obrazovky každá vlastné radenie a dva zoznamy „Lidl“ na ten istý deň boli prehodené (ceny ~4 € a ~7 € na Domove opačne ako v Nákupoch). Na zmeškaných kartách vypadlo „Mešká N dní“ (hovorí to hlavička skupiny a dlaždica dňa; ostalo pre čítačku) – na iPhone sa vedľa „Na dnes“ zmestila len jedna položka. **Neoverené:** avatary pri dvoch členoch domácnosti (obe domácnosti majú
+1 člena), iPhone s VoiceOver. **Pri zlúčení do `main` nasadiť migráciu do ostrej DB.**
+
+**Profesionálne doladenie frontendu (9. 12. 2026, pokyn majiteľa „sprav všetko okrem bodu 3“, testovacia):**
+(1) **Jeden spodný panel** – `src/mockup/Sheet.tsx`; `BottomSheet` (kit) a `Sheet` (ui) sú len obaly. Staršie panely majú
+rovnaký rám, úchyt, veľký nadpis (`SheetHeader` = `.sh-head`, bez krížika) a pohyb; ich obsah je v režime `app` (obal
+`.app-ovl` bez `.bhm`), lebo staré triedy (btn, card, row, seg, stack…) sa volajú rovnako ako triedy mockupu a obsah by sa
+rozsypal. Prístupnosť: fokus do panela, `inert` na appke pod ním, skryté tlačidlo „Zavrieť“, Escape len pre vrchný panel,
+návrat fokusu. Hlášky (`toast.tsx`) sú preto vo vlastnej vrstve v `<body>` (portál). (2) **Jedna sada ikon** – lucide-react
+odstránená, `src/components/icons.tsx` = Phosphor bold s rovnakými menami a vlastnosťami (25 súborov zmenilo len import).
+(4) **Jeden rytmus pohybu** – prechody v ručných štýloch na `--dur-1..4` (100/180/280/420 ms) a `--ease-out/in/spring`;
+bez zmeny ostali choreografia dokončenia nákupu (`shopdone/shopbar.css`), sprievodca, gestá a animácie, na ktoré čaká kód.
+(5) **Upratanie štýlov** – zmazaná mŕtva téma `.w` (generátor `do-appky.py` ju preskakuje), nepoužité triedy a animácie
+(~400 riadkov), bez zmeny vzhľadu: `testy/snimky.cjs` + `testy/porovnaj.py` (72 snímok, 2 vzhľady, pixel po pixeli;
+recepty a ochutnávač sa líšia vždy – náhodný obsah). **Bod 3 (hlavičky) čaká na rozhodnutie** – vysvetlenie s náhľadmi
+variantov: https://claude.ai/artifact/NX4DDpiHLmdJJrxKVeq8Vk (6 obrazoviek so starou hlavičkou `ScreenHeader`: hľadanie
+receptov, hľadať produkt, párovanie, čo máš doma, košík receptov, detail bločku pri načítaní/výpise; návrh: hľadania
+kompaktne „C“, ostatné veľký nadpis „B“, na produkte vyhodiť z cesty slovo, ktoré opakuje Späť). Overené: `npm run check`,
+navigácia 10/10, nákup 10/10, panely 10/10 (pribudli úprava a menu bločku), pridávanie 15/15 (1. beh raz zlyhal na
+časovaní troch rýchlych ťukov, ďalšie dva behy celé), preklikanie 2 vzhľady 0 nálezov. **Neoverené na iPhone s VoiceOver.**
+
+**Navigácia medzi záložkami ako v appkách iPhonu (9. 12. 2026, pokyn majiteľa, testovacia):** každá záložka lišty má
+vlastný rad obrazoviek (`src/components/navStack.ts`, poloha v rade je v stave histórie `bh = {tab, depth, parent,
+parentTitle}`, zapisuje ju obal histórie v `navMotion.tsx`). Pravidlá: (1) obrazovka otvorená z inej patrí do záložky,
+v ktorej si bol – zoznam/recept otvorený z Domova je v Domove (svieti Domov, Späť „‹ Domov“ vedie na Domov), z Nákupov
+späť do Nákupov, z Receptov do Receptov; (2) Späť = vždy krok na predchádzajúcu obrazovku s jej názvom (zoznam a recept
+ohlasujú názov cez `useScreenTitle`, dlhý názov → „Späť“), bez predchádzajúcej (odkaz z upozornenia) na začiatok záložky;
+tlačidlá Späť cez `useBack()` / `<BackBtn>`; (3) „Všetky“ a „Plán týždňa“ na Domove otvoria Nákupy / Plán týždňa
+v rade Domova so Späť „‹ Domov“ (`MkHeader` pridá Späť sám, keď hlavná záložka nie je na začiatku radu); „Plán týždňa“
+predtým otváral Knihu receptov – teraz `/recipes?t=plan`; (4) ťuk na inú záložku ju otvorí tam, kde bola opustená
+(aj s polohou posúvania; obrazovky bez lišty – zoznam, recept, varenie – sa neobnovujú), ťuk na aktívnu záložku hlbšie
+v rade → jej začiatok, na začiatku → navrch; (5) Domov (/) vždy začína nový rad; hotový krok, ktorý vedie inam
+(uloženie hlasom, suroviny z košíka receptov → Nákupy), začína rad cieľovej záložky (`tabState()`); (6) Viac svieti
+v záložke, z ktorej bolo otvorené; potiahnutie z okraja len tam, kde je kam ísť späť; (7) Nový zoznam z Domova sa otvorí
+nad Domovom (`NewListSheet` v HomePage), nie cez Nákupy. Overené: `testy/navigacia.cjs` 10/10 (2×, nič nezapisuje),
+preklikanie, `testy/nakup.cjs`, `npm run check`. **Neoverené na skutočnom iPhone** (gesto z okraja, Safari).
+
+**Domov – tlmená karta najbližšieho nákupu a kalendár namiesto písmena obchodu (9. 12. 2026, pokyn majiteľa, testovacia):**
+z obrázkových návrhov (A tónovaná / B hlboký tón / C žiara) si majiteľ vybral A s „trochu silnejším“ podfarbením a jemnejším
+tlačidlom. `.hhero` (home.css) má farbu ostatných kariet + nádych témy `rgb(var(--pal-t) / .28 → .13)`, okraj `/.34` a žiaru
+v rohu; text vo farbe písma, štítok „Najbližší nákup“ vo farbe `--acc`. Tlačidlo Nakupovať už nie je biele: prechod `--pal-a1/a2`
+stiahnutý 16 % do tmavého neutrálneho tónu, menší tieň (v Grafite tmavom svetlosivé s tmavým textom). Písmeno obchodu
+(„L“) nahradila dlaždica dňa `DayTile` (HomePage.tsx, `.hday`): hore „dnes“ alebo skratka dňa („zajtra“ by sa nezmestilo,
+je v texte riadku), dole číslo dňa; „dnes“ podfarbené, minulé dni so sivým štítkom, bez dňa košík; pre čítačku skrytá.
+Popri tom oprava staršieho kontrastu: červené počítadlo chýbajúcich bločkov malo v tmavých témach biely text na svetlej
+červenej (2,8) – tmavší odtieň v `mockup/adapt.css`. Overené: snímky 10 vzhľadov, „dnes“ s podvrhnutými dátumami
+(page.route), preklikanie domov 10 vzhľadov 0, audit 11 šírok + axe (jantar svetlá, indigo/grafit/jantar tmavá,
+smaragd/ocean/grafit svetlá) 0, `npm run check`.
+
+**Kompaktné − počet + v riadku zoznamu (8. 12. 2026, pokyn majiteľa, testovacia):** po ťuknutí na množstvo sa ukazovali
+dve tlačidlá 44 × 44 px s čiernym pozadím (pravidlo `.step button` 44 px pre dotyk platilo všade), spolu ≈ 160 px – stláčali
+názov a cenu. Teraz `Stepper cls="qs"` (`mockup/ui.tsx`, štýly na konci `src/styles/swipe.css`): kapsula 112 × 44 px vo farbe
+štítku množstva, z ktorého sa roztiahne doľava (clip-path), tlačidlá 32 px bez pozadia, dotyková plocha cez `::after` ≥ 44 px;
+pri minime je namiesto nefunkčného mínusu červený kôš (zmaže položku, hláška Vrátiť). Iné miesta so Stepperom (recept) bez zmeny.
+Overené snímkami Oceán tmavá a Jantár svetlá, preklikanie zoznamu 10 vzhľadov 0 nálezov, `npm run check`.
+
+**Riadok položky v zozname – potiahnutie, pridanie, zmiznutie (8. 12. 2026, pokyn majiteľa, testovacia):** majiteľ poslal
+snímky: pri potiahnutí ostávali na okrajoch zelené/oranžové pásiky (vnútorné odsadenie farebných plôch malo prednosť,
+plocha nemala nikdy nulovú šírku), text „Ťahať ďalej“ bol odrezaný a farby skákali. Teraz (`SwipeRow` v `mockup/ui.tsx`,
+štýly `src/styles/swipe.css`): jedna registrovaná premenná `--dx` posúva riadok aj farebnú plochu naraz (návrat jednou
+krivkou bez prekmitu), `--p` je postup k hranici; pred hranicou je plocha neutrálne sivá, po prekročení plná farba akcie
+(+1 zelená, −1 medová, zmazanie červená), ikona poskočí a telefón ťukne; za hranicou sa ťahá s odporom. Ikona ide s okrajom
+riadku. Zmazanie: riadok odíde doľava, červená zaplní šírku s „Zmazať“, riadok sa zbalí na nulovú výšku a ostatné sa
+plynulo posunú (hláška Vrátiť príde hneď). Nová položka (aj od iného člena) sa rozbalí z nulovej výšky a krátko podsvieti;
+položka zmazaná inde sa zbalí (`useWithLeaving` v `ListView.tsx` drží zmiznutý riadok 360 ms, kľúč riadku
+`client_op_id ?? id`). Množstvo po +1/−1 sa prevalí a štítok pulzne. Text „Ťahať ďalej“ (`li.swFurther`) zrušený,
+`li.swDelete` = „Zmazať“. Overené: video snímky (posun, návrat, zmazanie, pridanie) Oceán tmavá a Jantár svetlá,
+`testy/pridavanie.cjs` 15/15, preklikanie zoznam+nákupy 10 vzhľadov 0 nálezov, `npm run check`. Testovacie položky
+z overovania zmazané. **Neoverené na skutočnom iPhone.**
+
+**Domov – podržanie prsta na nákupe (8. 12. 2026, pokyn majiteľa, testovacia):** podržanie (500 ms) veľkej karty
+najbližšieho nákupu aj riadku ďalšieho nákupu otvorí rovnaké možnosti zoznamu ako na karte Nákupy (`ListMenuSheet`:
+premenovať, obchod, kopírovať, zmazať); `useHold` v `components/kit.tsx` pohltí klik po pustení prsta a na vnorenom
+tlačidle (Nakupovať) menu neotvára. **Zmazanie zoznamu je hneď, bez potvrdzovacieho kroku** (všade, aj v detaile zoznamu):
+zoznam sa len archivuje a hláška má Vrátiť. Overené v prehliadači proti testovacej DB (podržanie riadku aj karty, zmazanie,
+Vrátiť, krátky ťuk otvorí zoznam), `npm run check`. **Neoverené na skutočnom iPhone.**
+
+**Domov – skupiny v paneloch (8. 12. 2026, pokyn majiteľa, testovacia):** majiteľovi Domov pôsobil ako „jeden veľký mix
+bublín“ (medzera medzi skupinami ≈ medzera medzi kartami, nadpis zapadol). Zo 4 obrázkových návrhov si vybral fúziu 1 + 2 + 3:
+(a) chýbajúce bločky = pásik s upozornením **bez nadpisu „Treba vybaviť“** (`HRow cls="hmiss"`, ťuk = `MissingSheet`),
+(b) každá skupina je jemne orámovaný panel vo farbe témy (`HGroup`, `.hgrp` – podfarbenie a okraj z `--pal-t`, hlavička
+vnútri: ikona v prechode `--pri`, názov, počet „29 otvorených“ / „1 naplánovaný“, odkaz ako kapsula), (c) najbližší nákup
+s položkami = veľká karta `NextHero` (`.hhero`, prechod hlavných tlačidiel témy, štítok „Najbližší nákup · deň“, údaje ako
+štítky, biele tlačidlo Nakupovať), ďalšie nákupy a recepty sú riadky v jednej karte s tenkými čiarami (`HList`, `.hlist`).
+Skupina receptov sa volá „Recepty“ (nadpis „Naplánované recepty“ sa vedľa „Plán týždňa“ zalamoval). Keď niekto nakupuje,
+hlavná je karta aktívneho nákupu a nákupy sú len riadky. Štýly `src/styles/home.css`, len premenné tém. **Farby skupín
+zámerne nie sú rôzne** (návrh 2 mal oranžovú/modrú/zelenú) – v 5 témach by vznikla dúha a oranžová by splývala s Jantárom;
+skupiny rozlišuje panel, ikona a tvar obsahu. Popri tom oprava staršej chyby: v paneli Chýbajúce bločky sa zoznam
+zmršťoval na výšku panela – riadky sa prekrývali a za ~8. nákupom sa nedalo posunúť (`.sh-body > .lst` v `mockup/adapt.css`,
+platí pre všetky panely so zoznamom). Overené lokálne proti testovacej DB: snímky 10 vzhľadov, preklikanie domov+uvítanie
+10 vzhľadov aj 360 px 0 nálezov, audit 390/320 px + axe 0, panely 8/8, `testy/nakup.cjs` 10/10, `npm run check`.
+**Neoverené na skutočnom iPhone.**
+Doplnené v ten istý deň: (d) naplánované recepty ako **fotky vedľa seba** (`.hrc-strip`, posúvanie do strany, štítok dňa,
+Variť pri recepte na dnes, na konci karta „Naplánovať jedlo“, najviac 10 receptov; fotka = veľká `a.big`, vrstva `.hrc-ph`
+sa jemne objaví), (e) **bez preblikávania**: Domov čaká na zoznamy, počty položiek aj plán receptov (`recipe-plans` je nový
+kľúč v `lib/offlineCache.ts` KEEP, takže pri bežnom otvorení je všetko hneď z pamäte telefónu) – predtým na chvíľu ukázal
+„0 položiek“, nákupy sa preusporiadali a názov nákupu z receptov sa po sekunde prepísal; (f) riadok v zoskupenej karte sa pri
+ťuknutí len podsvieti (štandard iOS), nezmenší sa; (g) pri prvom otvorení bez údajov v telefóne kostra v tvare Domova
+(`Skeleton kind="home"`, štýly `.sk-home` v home.css) a skupiny sa potom objavia postupne zhora (`.home-a.hin`, 380 ms,
+odstup 50 ms; pri návrate na Domov z inej záložky nie), karta receptu počas načítania knihy jemne lesklá (`.hrc-wait`).
+Majiteľ (g) najprv odmietol („to je otrasné“ – reagoval na snímky kostry pri umelo spomalenom internete), potom názor zmenil
+a chcel celé profesionálne doladenie vrátane animácií. Hlášky na Domove (chyba pri Nakupovať, Nemám s Vrátiť) prezreté
+v 2 vzhľadoch bez zápisu do DB (`page.route`) – bez zmeny. Overené: preklikanie domov 10 vzhľadov, audit 390/320 + axe,
+`testy/nakup.cjs` 10/10, `npm run check`.
+
+**Bubliny „Často kupuješ“ sa po ťuknutí nezväčšia (2. 12. 2026, pokyn majiteľa, testovacia):** bublina si pri prvom
+ťuknutí zamkne šírku (`Composer` v `features/lists/ListParts.tsx`, `Burst.w`), počet kusov je odznak v rohu ikony (`.bb-ic .bb-n`),
+namiesto ceny „pridané“ (pri cudzom nákupe „poprosené“), pásik 1,5 s beží vnútri bubliny, potom ✓ a na jej miesto príde ďalšia
+najčastejšie kupovaná vec (susedné bubliny sa nepohnú). **Mínus v bubline je preč** – on ju rozširoval a pri druhom ťuknutí na
+ikonu ju pod prstom nahradil (ťuk = −1); uberá sa v zozname (ťuk na množstvo, potiahnutie doľava). Keď sa častá vec zo zoznamu zmaže (omylom ťuknutá bublina), vráti sa do
+radu „Často kupuješ“ **na koniec** (pokyn majiteľa: nezavadzia novým veciam) – platí pre ten zoznam, kým je appka spustená
+(`demotedByList` v pamäti), nový zoznam začína pôvodným poradím; počas ťukania sa doplní až po dobehnutí pásika; test krok 14.
+**Rad sa pri výmene nehýbe a názvy sú vždy celé (pokyn majiteľa):** náhrada odídenej bubliny preberá jej miesto aj šírku
+(`Chip.w`); na miesto ide najčastejšia vec, ktorej celý názov a cena sa doň zmestia (`chipWidth` – meranie cez canvas
+písmom z radu). Najčastejšia vec, ktorá sa nezmestila, príde na koniec radu (pred vrátené zmazané veci); keď sa nezmestí
+nič, ostane neviditeľné miesto (`kind: "gap"`, vrátená vec ho zaplní, ak sa zmestí). Časté veci majú
+najmenšiu šírku 120 px (`.bb.fq` v pick.css), aby sa do miesta po krátkej veci zmestil bežný názov; test kroky 6 a 13. Okraj ťuknutej bubliny
+v 5 témach znovu viditeľný (palettes.css ho prepisovalo). Rovnako upravený prototyp (`prototyp/src/lists.jsx`, `public/prototyp`
+pregenerovaný – nesie aj staršie zmeny CSS z polish.css). Overené: `testy/pridavanie.cjs` 13/13 (šírka 116 → 116 px, sused
+o 0 px), snímky Oceán tmavá a Jantár svetlá, preklikanie zoznamu 10 vzhľadov 0 nálezov. **Neoverené na skutočnom iPhone.**
+
+**Zámeny pri písaní položky – jahody ≠ jahody sušené mrazom (2. 12. 2026, testovacia):** všeobecné slovo sa spojí len
+s druhom (`products.kind`), ktorý sa presne tak volá („mlieko“ = druh Mlieko, nie Kokosové/Sójové/Dojčenské mlieko).
+Druh s ďalšími slovami je iný výrobok – appka ho sama nepriradí ani nepoužije jeho cenu, len ho ponúkne ako bublinu
+za napísaným slovom (`resolveName` v `itemCatalog.ts`, `computeChips`). Dôsledok: „smotana“ už nespája kyslú smotanu
+so smotanou na šľahanie (bez ceny, obe na výber). Bez druhu sa v detaile ukáže kategória zo slovníka (Jahody → Ovocie
+a zelenina) a ikona jahody. Overené: unit testy (jahody, mlieko, smotana), v appke jahody/mlieko/smotana, pridávanie
+15/15, hlas 13/13. Ceny sa naďalej berú z najčastejšie kupovaného výrobku daného druhu (nie priemer).
+
+**Detail receptu – fotka prechádza do nadpisu (2. 12. 2026, testovacia):** spodných 96 px fotky sa rozplynie do pozadia
+témy (maska s krivkou, `src/mockup/adapt.css` `.bhm-recipe .rhero2`), nadpis je o 30 px vyššie; zdroj fotky, počítadlo
+a bodky sú nad prechodom. Majiteľ si vybral túto prvú verziu: dlhší prechod s rozmazaním (150 px, backdrop-filter) a nižší
+štítok (maska len na `.phs-s`) označil za horšie a dal ich vrátiť – neskúšať znova bez jeho pokynu. Potom chcel len
+štítok nižšie: pri recepte z knihy je tá istá maska na pási fotiek (`.phs-s`) namiesto celej hlavičky, štítok a počítadlo
+44 px od spodku, bodky 80 px; porovnanie snímok pred/po mimo štítku = 0 rozdielnych pixelov (3 vzhľady).
+
+**Audit dizajnu frontendu (2. 12. 2026):** `docs/product-audit/UI_UX_AUDIT.md` – appka je pekná, rozloženie bez chýb,
+ale na „veľké štúdio“ chýba jeden dizajnový systém (hlášky v starom štýle, 3 druhy panelov, 5 druhov hlavičiek, 2 sady ikon,
+žiadne kostry pri načítaní, panely bez presunu zamerania pre VoiceOver). Postup v 5 etapách, stav v kap. 4 „Stav realizácie“.
+Porovnanie Pred/Po so snímkami: https://claude.ai/artifact/Fe6xP4xwwH7cY4rtW8khky. Všetko nižšie je v testovacej appke
+(`design/v2-mobile-redesign`), do `main` čaká na pokyn majiteľa.
+- **Etapa 1** (`97833af`): UX-010 bez pomlčiek „–“, UX-011 chybová obrazovka a „Recept sa nenašiel“, UX-013 dialóg
+  namiesto `window.confirm`, A11Y-008 hviezdy obchodov, A11Y-009 axe 37× → 0, 320 px lišta, „Späť“ z Nastavení.
+  UX-009 **inak** než v audite: prepínače upozornení sa nestlmia (ovládajú aj oznámenia v appke), vysvetľuje to text pod nimi.
+- **Oprava varenia** (`c7f1d80`, FUNCTIONAL-003): čip „0 undefined“ a čipy pri kroku z inej časti receptu (stepFoods
+  rešpektuje `ingGroup` ako množstvá v texte; 476 krokov v 282 receptoch). Zvyšok – krok bez skupiny ukazuje celé množstvo
+  pri ďalšej zmienke (voda na varenie = voda do cesta) – je FUNCTIONAL-004, čaká na rozhodnutie.
+- **Schválené návrhy (majiteľ 2. 12.: „všetky okrem čísla 3“):** hláška so sklom a ikonou + rad hlášok + bez hlášky po
+  vytvorení zoznamu (`d3b42e9`, `components/toast.tsx`, štýl `.toast` v `design.css`), chýbajúce bločky – jedno pravidlo
+  `isMissing()` (30 dní), odznak len 7 dní, sivý text v Histórii (`762840f`), koniec nákupu ~1,5 s (`568138c`), písmo
+  varenia 26/500/1,32 (`5957945`), kostry pri načítaní – komponent `Skeleton` v `components/ui.tsx`, štýly `.bh-skel`
+  v `mockup/adapt.css` (`3ba09ea`). **Veľké nadpisy hlavných záložiek (UI-021) majiteľ zamietol** – v náhľadovej vetve
+  vrátené (`3b682cc`). Vetva `claude/quirky-ride-fzrike` je zlúčená s testovacou. Overené na testovacej adrese:
+  všetky kontroly návrhov, preklikanie 10 vzhľadov, audit 11 veľkostí aj axe, panely, nákup, pridávanie – 0 nálezov.
+
+**Treba vybaviť a fotenie bločku nanovo (1. 12. 2026 večer, zatiaľ len testovacia – do `main` čaká na pokyn majiteľa):**
+(1) Domov: karta „Treba vybaviť“ je jedno tlačidlo (žiadne vnorené) → panel `MissingSheet` (`features/lists/missing.tsx`)
+so všetkými nákupmi bez bločku za 30 dní; riadok = ťuk na detail nákupu, vpravo „Nemám“ (set_receipt_later false,
+hláška Vrátiť) a fotoaparát; dole „Nemám žiadny z týchto bločkov“ s potvrdením (hromadne, tiež s Vrátiť). Výdavky
+používajú rovnaký riadok (`MissingRow`). Detail nákupu: „Odfotiť bloček“ + „Nemám bloček“; pri stave NONE „Pridať bloček“.
+(2) Fotenie (`features/lists/ReceiptCapture.tsx`, ScanScreen len nahráva): živý obraz zadného fotoaparátu v appke
+(getUserMedia, až 4K, snímka v plnom rozlíšení kamery), spúšť, svetlo len ak ho telefón cez web dovolí (iPhone zatiaľ nie –
+tlačidlo sa neukáže), viac častí so záchytným pásikom z konca predchádzajúcej fotky, pravý dolný roh = náhľad + počet +
+Hotovo → kontrola fotiek (listovanie, Prefotiť, Odstrániť, Ďalšia časť, „Prečítať bloček (N fotky)“); galéria ide tiež
+cez kontrolu; zatvorenie s fotkami sa pýta „Zahodiť?“. Bez povolenej kamery (alebo počítač bez kamery) obrazovka
+ponúkne fotoaparát telefónu – spúšť ho otvorí tiež. Po ukončení nákupu (`/scan?nakup=…&po=1`) zatvorenie bez fotky
+nastaví „bloček neskôr“ (LATER), aby nákup nezmizol z Treba vybaviť. Overené na testovacej: `testy/blocek.cjs`
+7/7 v troch režimoch – `LIVE=1` (živá falošná kamera v Chromiu, AI prečítala snímku z videa), `MULTI=1` (fotoaparát
+telefónu, 2 časti) aj galéria; panel: Nemám 49→48 a Vrátiť →49; 0 chýb JS. **Neoverené na skutočnom iPhone** –
+iOS sa môže na povolenie kamery v appke z plochy pýtať pri každom spustení; keď ho majiteľ zamietne, funguje záložný
+fotoaparát telefónu. **Krok späť (pokyn majiteľa):** panel je v adrese `/?bloky=1`; nákup a fotenie otvorené zo
+zoznamu dostanú `state.back = "missing"` → detail nákupu má späť „‹ Chýbajúce bločky“ (`navigate(-1)`), gesto späť
+tiež vráti do otvoreného panelu (overené na testovacej 7/7).
+
+**Dlhé názvy receptov (1. 12. 2026, testovacia):** `src/lib/dishName.ts` rozdelí názov pri zobrazení na jedlo
+a prílohu (prvé „s/so“, zátvorka, pomlčka; jedno slovo pred „s“ sa nedelí – „Rizoto so špargľou“ ostane celé;
+nákup z viacerých receptov = len jedlá „Vyprážaný rezeň, Segedínsky guláš“). Hlavička (`DishTitle` v MkHeader,
+zoznam, recept): jedlo veľkým písmom (dlhé sa zmenší na 28/24 px), príloha pod ním menším tenším písmom; karty
+a riadky (Domov, Nákupy, História, chýbajúce bločky) len jedlo, najviac 2 riadky. Dáta ani názvy v DB sa nemenia.
+V knihe má 807 z 1 422 receptov viac ako 28 znakov; test `dishName.test.ts` na skutočných názvoch. **Doplniť
+veľkosť:** voľba „Na kusy“ (1 ks) a v „Iná…“ prepínač g/ml ↔ ks (set_product_size s jednotkou ks).
+
+**Koniec nákupu – jedna obrazovka „Taška“ (2. 12. 2026, testovacia; majiteľ vybral návrh D z `prototyp/koniec-nakupu-navrh.html`):**
+namiesto oslavy v pozadí + panelu navrchu je jedna obrazovka `features/lists/FinishScreen.tsx` (štýly `styles/shopdone.css`).
+Zoznam za ňou sa rozostrie, pozadie témy ostáva. Po poslednej fajke (o 0,3 s): ikony kúpených položiek (najviac 6 + „+N“)
+padnú do tašky, tá sa plní farbou témy, odznak s fajkou → „Všetko je v taške“, obchod · deň · čas, súhrn (kúpené, minúty
+v obchode, odhad €), recepty (máš všetko / chýba), čakajúce žiadosti, prepínač „Nechať v zozname na budúce“ pri nekúpených
+či „nemali“, dole Odfotiť bloček / Bloček neskôr / Späť k nákupu. Ťuk kamkoľvek animáciu preskočí; „Obmedziť pohyb“ = hneď
+konečný stav. „Dokončiť nákup · ešte N“ ukáže pokojnú verziu s krúžkom postupu („Ukončiť nákup?“). Volania DB sa nezmenili
+(finish_shopping MOVE/KEEP, bloček neskôr). Overené: `testy/nakup.cjs` 10/10 proti testovacej DB, vizuálne Jantár svetlá,
+Smaragd tmavá, Indigo svetlá na malom displeji 375×667 (bez pretečenia). **Neoverené na skutočnom iPhone.**
+„Bloček neskôr“ (aj Odfotiť bloček → zavrieť bez fotky) vedie na Domov so stavom `fresh.missing` – karta Treba vybaviť
+sa rozsvieti medovým prstencom (::after, lebo rámček karty má !important) so štítkom „Nové“; hlášky sp.savedLater
+a sc.laterSaved sú preč (karta povie to isté).
 
 **Rýchly štart a bloček po častiach (1. 12. 2026 večer, ostrá aj testovacia):** (1) štýly appky (430 kB) už neblokujú
 prvé vykreslenie (`vite.config.ts` asyncCss → preload; úvod v index.html zmizne až po udalosti `bh-css`) – úvod sa pri
@@ -91,7 +349,8 @@ v telefónovej veľkosti v 10 vzhľadoch (5 tém, svetlý aj tmavý) a hľadá c
 servera, chybové hlásenia, pretekanie, text mimo obrazovky a prekrytia. Fotky + `report.json` do `testy/vysledky/` (mimo gitu).
 `E2E_EMAIL=… E2E_PASSWORD=… node testy/preklikanie.cjs [adresa]` – bez adresy ide na nasadenú testovaciu appku; `ONLY=nakupy,parovanie` preklikne len vybrané obrazovky.
 **Test pridávania:** `testy/pridavanie.cjs` (rovnaké premenné) – nový zoznam → okno pridávania → 3 rýchle ťuky na bublinu
-= 1 riadok s 3 ks (kontrola aj v DB), pole prázdne → mínus → po dokončení časté veci → ťuk na častú vec ju nahradí ďalšou →
+= 1 riadok s 3 ks (kontrola aj v DB), pole prázdne, bublina rovnako široká → po dokončení časté veci → ťuk na častú vec
+(rovnako veľká, sused sa nepohne) ju nahradí ďalšou → (koniec) zmazanie ťuknutej častej veci ju vráti do bublín →
 „rozky 2“ + Enter → posúvanie nechá klávesnicu → ťuk do zoznamu okno zavrie; testovací zoznam na konci archivuje.
 **Test toku nákupu:** `testy/nakup.cjs` (rovnaké premenné) – nový zoznam → 3 položky písaním → Nakupovať → všetko do košíka →
 Dokončiť nákup → Teraz nie → zoznam je v Histórii. Zapisuje do testovacej DB (zoznam „Tok nákupu …“); rozbehnutý nákup
@@ -448,6 +707,9 @@ nepreskočí; `napovedy.cjs` a celá ukážka `sprievodca.cjs FLOW=all` (37 krok
 - Nápovedy a ukážka sa samy ukážu len pri prvom spustení, potom len cez „?“. Ukážka nesmie zapisovať do DB.
 - Hlas nesmie vydávať žiadne zvuky. Pásik ˄ ˅ ✓ nad klávesnicou iPhonu z webu skryť nejde (len natívna appka).
 - Texty po slovensky, jednoduché, bez skloňovania mien („Nakupuje: Lucia“).
+- **Hlavné záložky bez veľkého nadpisu (30. 11., potvrdené 2. 12. 2026):** názov obrazovky je len v spodnej lište; návrh
+  veľkého nadpisu (UI-021, štýl Apple) majiteľ zamietol – neponúkať znova. Schválené 2. 12.: sklenená hláška s ikonou,
+  odznak chýbajúcich bločkov len za 7 dní, kratší koniec nákupu, tenšie písmo pri varení, kostry pri načítaní.
 - Appka tyká (3. 11. 2026). Dokument = „bloček“.
 - Položka pridaná počas cudzieho nákupu ide cez schválenie nakupujúcim (3. 11. 2026).
 - **Recepty – poradie (16. 11. 2026): najprv slovenské a české, potom zahraničné, nakoniec exotické.** Recepty musia byť

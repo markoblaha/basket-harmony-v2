@@ -1,7 +1,7 @@
 /* Doplnky z prototypu – voice (hlasový nákup H1/H2). Farby len cez premenné tém. */
 @layer components {
-  .v-root { display: flex; flex-direction: column; animation: rise 240ms cubic-bezier(.2,.8,.2,1); }
-  .v-screen { animation: rise 240ms cubic-bezier(.2,.8,.2,1); }
+  .v-root { display: flex; flex-direction: column; animation: rise 240ms var(--ease-out); }
+  .v-screen { animation: rise 240ms var(--ease-out); }
   .v-top { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 12px; flex: none; }
   .v-panel {
     flex: none; display: flex; flex-direction: column; gap: 10px; padding: 14px 14px calc(22px + env(safe-area-inset-bottom));
@@ -11,7 +11,7 @@
   .v-controls { display: flex; align-items: center; gap: 12px; }
   .v-mic {
     position: relative; width: 72px; height: 72px; border-radius: 999px; display: grid; place-items: center;
-    background: var(--sunken); color: var(--text); transition: background-color 200ms, color 200ms, transform 140ms;
+    background: var(--sunken); color: var(--text); transition: background-color var(--dur-2), color var(--dur-2), transform var(--dur-2);
   }
   .v-mic.on { background: var(--ink); color: var(--on-ink); }
   .v-mic:active { transform: scale(0.95); }
@@ -26,7 +26,7 @@
   .v-store-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .v-store-tile {
     min-height: 104px; border-radius: 18px; background: var(--surface); box-shadow: var(--sh-1); display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 8px; font-weight: 600; transition: transform 120ms; padding: 8px 6px; text-align: center; overflow-wrap: anywhere;
+    align-items: center; justify-content: center; gap: 8px; font-weight: 600; transition: transform var(--dur-1); padding: 8px 6px; text-align: center; overflow-wrap: anywhere;
   }
   .v-store-tile:active { transform: scale(0.96); }
   .v-store-tile.sm { min-height: 84px; }
@@ -51,7 +51,7 @@
   .v-modal-wrap { position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; justify-content: flex-end; background: var(--scrim); animation: fadeIn 160ms; }
   .v-modal {
     background: var(--surface); border-radius: 24px 24px 0 0; padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); box-shadow: var(--sh-3);
-    animation: sheetUp 260ms cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; gap: 14px; max-height: 85%; overflow-y: auto;
+    animation: sheetUp 260ms var(--ease-out); display: flex; flex-direction: column; gap: 14px; max-height: 85%; overflow-y: auto;
   }
   .v-create { min-height: 52px; border-radius: 16px; padding: 0 18px; white-space: nowrap; }
   .v-create.pulse-strong { box-shadow: 0 0 0 4px var(--accent-soft); }
@@ -73,7 +73,7 @@
   .v-rc-opts::-webkit-scrollbar { display: none; }
   .v-rc-opt {
     flex: none; width: 148px; min-height: 132px; scroll-snap-align: start; text-align: left; display: flex; flex-direction: column; gap: 4px;
-    padding: 10px; border-radius: 14px; background: var(--sunken); transition: transform 120ms, box-shadow 160ms;
+    padding: 10px; border-radius: 14px; background: var(--sunken); transition: transform var(--dur-1), box-shadow var(--dur-2);
   }
   .v-rc-opt:active { transform: scale(0.97); }
   .v-rc-opt.on { background: var(--surface); box-shadow: inset 0 0 0 2px var(--ink); }
@@ -83,7 +83,7 @@
   .v-rc-name { display: block; overflow-wrap: break-word; line-height: 18px; }
   .v-rc-var { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .v-rc-ings { display: flex; flex-direction: column; border-radius: 14px; background: var(--sunken); padding: 4px; }
-  .v-rc-ing { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border-radius: 10px; text-align: left; transition: opacity 160ms; }
+  .v-rc-ing { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border-radius: 10px; text-align: left; transition: opacity var(--dur-2); }
   .v-rc-ing.off { opacity: 0.55; }
   .v-rc-ing.off .t-body { text-decoration: line-through; }
   .v-check { flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--line-strong, var(--text-3)); color: var(--on-ink); }

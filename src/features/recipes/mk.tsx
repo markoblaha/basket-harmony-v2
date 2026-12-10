@@ -4,8 +4,9 @@
  */
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { t } from "@/i18n";
-import { E, I } from "@/mockup/ui";
-import { eur, recipeArt } from "@/mockup/kit";
+import { useBack } from "@/components/navStack";
+import { Back, E, I } from "@/mockup/ui";
+import { Btn, eur, recipeArt } from "@/mockup/kit";
 import { useEstimator, type Estimator } from "@/features/lists/estimate";
 import { buyPlan, fullCost, mergeIngredients, recipeTime, type Row } from "./logic";
 import { STAPLE_KEYS } from "./foods";
@@ -243,5 +244,28 @@ export function RCard({ r, onOpen, wide, fav, fact }: { r: Recipe; onOpen: () =>
         <small>{meta}</small>
       </span>
     </button>
+  );
+}
+
+/** Neznámy recept (starý odkaz, zmazaný recept) – detail aj varenie: vysvetlenie a cesta späť, nie prázdna stránka. */
+export function RecipeNotFound() {
+  const nav = useBack(t("recipes.title"));
+  const back = nav.go;
+  return (
+    <div className="bhm bhm-list">
+      <div className="sc">
+        <header className="nb">
+          <Back label={nav.label} onClick={back} />
+        </header>
+      </div>
+      <div className="empty">
+        <E k="cooking" s={64} />
+        <b>{t("rc.notFoundOne")}</b>
+        <p>{t("rc.notFoundOneText")}</p>
+        <Btn cls="soft" onClick={back}>
+          {t("rc.toRecipes")}
+        </Btn>
+      </div>
+    </div>
   );
 }

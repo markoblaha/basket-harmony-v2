@@ -201,8 +201,12 @@ export function resolveName(c: ItemCatalog, text: string): Resolved | null {
       return { level: "kind", label: n.label, category: n.category, members: n.members, kinds: 1 };
     }
   }
-  if (!g) return null;
-  const members = g.members.flatMap((k) => k.members);
+  // Všeobecná položka len pri druhu, ktorý sa presne tak volá („mlieko“ = druh Mlieko). Druh s ďalšími slovami
+  // („Jahody sušené mrazom“, „Kokosové mlieko“, „Kyslá smotana“) je iný výrobok – appka ho sama nepriradí (ani cenu),
+  // ponúkne ho len ako návrh na výber (pokyn majiteľa 2. 12. 2026: jahody ≠ jahody sušené mrazom).
+  if (!g || !exactKind) return null;
+  const same = (k: Group) => qual(k.toks).length === ws.length && ws.every((w) => k.toks.some((t) => wordScore(w, t) > 0));
+  const members = g.members.filter(same).flatMap((k) => k.members);
   if (exactKind && new Set(members.map((p) => norm(p.name))).size === 1) {
     // jediný druh (napr. „kyslá smotana“ = Kyslá smotana 16 %) – cena ako pri druhu
     return { level: "kind", label: g.prim.label, category: g.prim.category, members, kinds: 1 };

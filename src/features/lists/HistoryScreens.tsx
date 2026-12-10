@@ -3,8 +3,9 @@
  * Zoznam ukončených nákupov so stavom bločku; detail: spolu, Odfotiť bloček, kúpené položky, Nakúpiť znova.
  */
 import { useMemo, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useReceipts, type Receipt } from "@/features/receipts/api";
@@ -13,10 +14,13 @@ import { t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Back, E, I, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
-import { Btn, StoreTile, emojiFor, eur, relDay, storeKeyOf } from "@/mockup/kit";
+import { Btn, StoreTile, emojiFor, eur, relDay, listStoreKey } from "@/mockup/kit";
 import { useAddItem, useCreateList, useListStats, useLists, useTripItems, type ShoppingList } from "./api";
 import { isoDay } from "./dates";
 import { qtyLabel } from "./qty";
+import { isMissing, useDropReceipts } from "./missing";
+import { listTotals, useEstimator } from "./estimate";
+import { shortDish } from "@/lib/dishName";
 
 export function HistoryPage() {
   const { household } = useHousehold();
@@ -32,15 +36,18 @@ export function HistoryPage() {
     () => (lists.data ?? []).filter((l) => l.completed_at).sort((a, b) => (b.completed_at ?? "").localeCompare(a.completed_at ?? "")),
     [lists.data],
   );
-  const missing = trips.filter((l) => l.receipt_state === "LATER");
+  // Rovnaké číslo ako na Domove a vo Výdavkoch (nákupy za 30 dní, pri ktorých sa čaká na bloček).
+  const now = Date.now();
+  const missing = trips.filter((l) => isMissing(l, now));
   const shown = filter === "missing" ? missing : trips;
 
-  if (lists.isPending) return <Spinner />;
+  const back = useBack(t("nav.shopping"));
+  if (lists.isPending) return <Skeleton kind="page" />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
 
   return (
     <div className="stack">
-      <MkHeader title={t("ls.history")} back={<Back label={t("nav.shopping")} onClick={() => navigate("/lists")} />} right={<HelpBtn screen="history" />}>
+      <MkHeader title={t("ls.history")} back={<Back label={back.label} onClick={back.go} />} right={<HelpBtn screen="history" />}>
         <p className="meta">{t("hist.intro")}</p>
         {missing.length > 0 && (
           <Seg
@@ -63,7 +70,7 @@ export function HistoryPage() {
             {shown.map((l) => {
               const st = stats.data?.get(l.id);
               const receipt = l.receipt_id ? receipts.data?.find((r) => r.id === l.receipt_id) : undefined;
-              const k = storeKeyOf(l.name);
+              const k = listStoreKey(l);
               // Úseky sa nezalomia v strede („3 / položky“), zalomiť sa dá len medzi nimi.
               const sub = [relDay(l.completed_at!), tn("shop.itemCount", st?.bought ?? 0), receipt?.total != null ? eur(Number(receipt.total)) : ""]
                 .filter(Boolean)
@@ -80,7 +87,7 @@ export function HistoryPage() {
                   )}
                   {/* Stav bločku pod názvom, nie vedľa neho – dlhý názov nákupu tak nie je odrezaný. */}
                   <div className="tx">
-                    <b>{l.name}</b>
+                    <b>{shortDish(l.name)}</b>
                     <span className="sub">{sub}</span>
                     <RcptPill list={l} receipt={receipt} />
                   </div>
@@ -106,7 +113,8 @@ function RcptPill({ list, receipt }: { list: ShoppingList; receipt?: Receipt }) 
         {t("hist.receipt")}
       </span>
     );
-  if (list.receipt_state === "LATER") return <span className="stat warnp">{t("hist.missing")}</span>;
+  // Tichý sivý text, nie červený štítok pri každom riadku – filter „Bez bločku“ ich aj tak zoskupí (UX-008).
+  if (isMissing(list, Date.now())) return <span className="stat">{t("hist.missing")}</span>;
   return <span className="stat">{t("hist.noReceipt")}</span>;
 }
 
@@ -122,10 +130,15 @@ export function HistoryDetailPage() {
   const add = useAddItem();
   const g = useTheme().style === "glass";
   const [busy, setBusy] = useState(false);
+  const { drop, busy: busyDrop } = useDropReceipts(household.id);
+  const estimator = useEstimator(household.id);
   const list = (lists.data ?? []).find((l) => l.id === id);
-  const back = <Back label={t("ls.history")} onClick={() => navigate("/history")} />;
+  // Otvorené zo zoznamu chýbajúcich bločkov (Domov / Výdavky) → späť o krok, tam kde zoznam bol.
+  const fromMissing = (useLocation().state as { back?: string } | null)?.back === "missing";
+  const nav = useBack(t("ls.history"), "/history");
+  const back = <Back label={fromMissing ? t("home.missingSheet") : nav.label} onClick={nav.go} />;
 
-  if (lists.isPending || items.isPending) return <Spinner />;
+  if (lists.isPending || items.isPending) return <Skeleton kind="page" rows={4} />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
   if (items.isError) return <ErrorState error={errorMessage(items.error)} onRetry={() => items.refetch()} />;
   if (!list)
@@ -140,7 +153,10 @@ export function HistoryDetailPage() {
 
   const bought = (items.data ?? []).filter((i) => i.status === "PURCHASED");
   const receipt = list.receipt_id ? receipts.data?.find((r) => r.id === list.receipt_id) : undefined;
-  const k = storeKeyOf(list.name);
+  const k = listStoreKey(list);
+  // Bez sumy z bločku: odhad z cien kúpených položiek (ako na konci nákupu), inak veta – nikdy samotná pomlčka.
+  const total = receipt?.total != null ? Number(receipt.total) : null;
+  const est = total == null && estimator.catalog ? listTotals(bought, estimator.est, k) : null;
 
   async function again() {
     if (busy || !list) return;
@@ -167,16 +183,34 @@ export function HistoryDetailPage() {
           <div className="rowc">
             {k && <StoreTile k={k} s={44} />}
             <div className="grow">
-              <div className="k">{t("hist.total")}</div>
-              <div className="price nw">{receipt?.total != null ? eur(Number(receipt.total)) : "–"}</div>
+              <div className="k">{total == null && est?.priced ? t("hist.estimate") : t("hist.total")}</div>
+              {total != null ? (
+                <div className="price nw">{eur(total)}</div>
+              ) : est?.priced ? (
+                <div className="price nw">~{eur(est.v)}</div>
+              ) : (
+                <div className="hnone">{list.receipt_state === "NONE" ? t("hist.noTotal") : t("hist.totalLater")}</div>
+              )}
               <div className="meta sm">{tn("shop.itemCount", bought.length)}</div>
             </div>
             <RcptPill list={list} receipt={receipt} />
           </div>
           {list.receipt_state === "LATER" && (
-            <Btn cls={`pri full${g ? " a" : ""}`} onClick={() => navigate(`/scan?nakup=${list.id}`)}>
+            <>
+              <p className="meta sm">{t("hist.missingHint")}</p>
+              <Btn cls={`pri full${g ? " a" : ""}`} onClick={() => navigate(`/scan?nakup=${list.id}`)}>
+                <I n="camera" />
+                {t("hist.photo")}
+              </Btn>
+              <button type="button" className="lnk hno" onClick={() => void drop([list.id])} disabled={busyDrop}>
+                {t("hist.noReceiptBtn")}
+              </button>
+            </>
+          )}
+          {list.receipt_state === "NONE" && (
+            <Btn cls="soft full" onClick={() => navigate(`/scan?nakup=${list.id}`)}>
               <I n="camera" />
-              {t("hist.photo")}
+              {t("hist.addReceipt")}
             </Btn>
           )}
           {list.receipt_state === "ATTACHED" && list.receipt_id && (
