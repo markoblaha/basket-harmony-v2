@@ -3,7 +3,8 @@
  * zmeniť obchod, skopírovať ako text, odstrániť odškrtnuté, zmazať zoznam.
  * Zmazanie je hneď, bez potvrdzovacieho kroku (pokyn majiteľa 8. 12.): zoznam sa len archivuje a hláška má Vrátiť,
  * takže omyl sa dá jedným ťukom vrátiť – druhé potvrdenie by bolo zbytočné zdržanie (vzor „undo namiesto potvrdenia“).
- * Obchod je v appke súčasťou názvu zoznamu („Lidl“, „Lidl · sobota“), preto zmena obchodu mení názov.
+ * Obchod je samostatný údaj zoznamu (store_key, 10. 12. 2026). Keď názov obchod obsahuje („Lidl“, „Lidl · sobota“),
+ * zmení sa s ním aj názov; vlastný názov („Víkend“, „Domáca pizza“) ostane.
  */
 import { useEffect, useState } from "react";
 import { useToast } from "@/components/toast";
@@ -12,17 +13,17 @@ import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
-import { STORES, StoreTile, storeKeyOf } from "@/mockup/kit";
+import { STORES, StoreTile, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { useItems, useUpdateList, type ShoppingList } from "./api";
 import { fmtQty } from "./ListParts";
 import { listDay } from "./dates";
 
-/** Názov zoznamu s iným obchodom: „Lidl · sobota“ → „Billa · sobota“, „Na víkend“ → „Billa · Na víkend“. */
+/** Názov zoznamu s iným obchodom: „Lidl · sobota“ → „Billa · sobota“; názov bez obchodu („Na víkend“) ostane. */
 export function withStoreName(name: string, store: string): string {
   const k = storeKeyOf(name);
   const old = k ? STORES[k]!.n : null;
   if (old && name.toLowerCase().startsWith(old.toLowerCase())) return `${store}${name.slice(old.length)}`.trim();
-  return `${store} · ${name}`;
+  return name;
 }
 
 export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list: ShoppingList | null; onClose: () => void; onDeleted?: () => void; onClearDone?: () => void }) {
@@ -47,10 +48,17 @@ export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list:
   const all = items.data ?? [];
   const open = all.filter((i) => i.status === "OPEN");
   const hasDone = all.some((i) => i.status !== "OPEN");
-  const sk = storeKeyOf(l.name);
+  const sk = listStoreKey(l);
   const rename = (n: string, msg?: string) =>
     update.mutate({ id: l.id, patch: { name: n } }, { onSuccess: () => msg && toast.show(msg, "success"), onError: fail });
 
+  const setStore = (k: string) => {
+    const n = withStoreName(l.name, STORES[k]!.n);
+    update.mutate(
+      { id: l.id, patch: n !== l.name ? { store_key: k, name: n } : { store_key: k } },
+      { onSuccess: () => toast.show(t("lm.storeSet", { store: STORES[k]!.n }), "success"), onError: fail },
+    );
+  };
   const share = () => {
     const txt = `${l.name}\n${open.map((i) => `• ${i.name} – ${fmtQty(i.quantity, i.unit)}`).join("\n")}`;
     const ok = () => toast.show(t("lm.copied"), "success");
@@ -109,7 +117,7 @@ export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list:
                 key={k}
                 className={`stb${sk === k ? " on" : ""}`}
                 onClick={() => {
-                  if (sk !== k) rename(withStoreName(l.name, STORES[k]!.n), t("lm.storeSet", { store: STORES[k]!.n }));
+                  if (sk !== k) setStore(k);
                   setMode(null);
                 }}
               >

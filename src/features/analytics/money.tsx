@@ -14,7 +14,7 @@ import { formatDateTime, formatNumber, t, tn } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { CATS } from "@/mockup/catalog";
-import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
+import { Btn, StoreTile, eur, eur0, listStoreKey } from "@/mockup/kit";
 import { useSetBudget } from "./api";
 import { categoryInfo } from "./bits";
 import { computePeriod, customPeriod, monthName, shiftMonth, thisMonth, todayIso, type Period } from "./period";
@@ -241,7 +241,7 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
       )}
       {compact &&
         list.map((l) => {
-          const k = storeKeyOf(l.name);
+          const k = listStoreKey(l);
           const n = stats?.get(l.id)?.bought ?? 0;
           return (
             <div key={l.id} className="mrc-r">

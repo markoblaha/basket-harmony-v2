@@ -18,7 +18,7 @@ import { formatDateTime, formatNumber, t } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useStatusBarPhoto } from "@/theme/statusBar";
 import { E, I, IB } from "@/mockup/ui";
-import { Btn, eur, eur0, storeKeyOf, storeName } from "@/mockup/kit";
+import { Btn, eur, eur0, listStoreKey, storeKeyOf, storeName } from "@/mockup/kit";
 import { useLists, useSetReceiptLater, useTripItems, useUploadTripReceipt, type Item } from "./api";
 import { ReceiptCapture } from "./ReceiptCapture";
 import { useEstimator, type Estimator } from "./estimate";
@@ -107,7 +107,7 @@ export function ScanScreen() {
   const [err, setErr] = useState("");
 
   const bought = (trip.data ?? []).filter((i) => i.status === "PURCHASED");
-  const storeKey = storeKeyOf(list?.name);
+  const storeKey = listStoreKey(list);
 
   const leave = () => {
     // zo zoznamu chýbajúcich bločkov: detail nákupu si pamätá, že späť vedie do zoznamu

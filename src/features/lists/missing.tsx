@@ -10,7 +10,7 @@ import { errorMessage } from "@/lib/errors";
 import { formatDateTime, t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { shortDish } from "@/lib/dishName";
-import { Btn, StoreTile, storeKeyOf } from "@/mockup/kit";
+import { Btn, StoreTile, listStoreKey } from "@/mockup/kit";
 import { Sheet } from "@/mockup/Sheet";
 import { useListStats, useLists, useSetReceiptLater, type ShoppingList } from "./api";
 
@@ -65,7 +65,7 @@ const tripSub = (l: ShoppingList, n: number) =>
 /** Riadok nákupu bez bločku: ťuk = detail nákupu, vpravo Nemám a Odfotiť. */
 export function MissingRow({ list, bought, onNav, onDrop }: { list: ShoppingList; bought: number; onNav?: () => void; onDrop: () => void }) {
   const navigate = useNavigate();
-  const k = storeKeyOf(list.name);
+  const k = listStoreKey(list);
   // Detail nákupu aj fotenie vedia, že sa vracia sem (krok späť, nie História nákupov).
   const go = (to: string) => {
     onNav?.();

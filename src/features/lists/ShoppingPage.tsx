@@ -10,7 +10,7 @@ import { useProfiles } from "@/features/household/api";
 import { errorMessage } from "@/lib/errors";
 import { t } from "@/i18n";
 import { useRecipePlans } from "@/features/recipes/api";
-import { storeKeyOf } from "@/mockup/kit";
+import { listStoreKey } from "@/mockup/kit";
 import { useActiveSession, useHubSessions, useItems, useLists, useRequests, useStartShopping, type ShoppingList } from "./api";
 import type { FailedAdd, FeedEntry } from "./useSmartAdd";
 import { ListView } from "./ListView";
@@ -106,7 +106,7 @@ export function ShoppingPage() {
   const mySessionElsewhere = (hubSessions.data ?? []).find((s) => s.shopper_id === me && s.list_id !== list.id);
   const elsewhereList = mySessionElsewhere ? lists.data?.find((l) => l.id === mySessionElsewhere.list_id) : undefined;
 
-  const storeKey = storeKeyOf(list.name);
+  const storeKey = listStoreKey(list);
   // Nákup / sledovanie začaté priamo na zozname vyjde zdola; pri príchode rovno do nákupu ho už posunie prechod obrazovky.
   const enter = listShown.current;
   if (active && iAmShopping) {

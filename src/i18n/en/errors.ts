@@ -8,6 +8,7 @@ export const enErrors: Record<keyof typeof skErrors, string> = {
   "error.INVALID_INPUT": "The message is empty or too long (300 characters at most).",
   "error.LIST_ARCHIVED": "This list is archived.",
   "error.SESSION_ALREADY_ACTIVE": "Someone else is shopping right now.",
+  "error.LIST_IN_SHOPPING": "This list is being shopped right now – merge it after the trip.",
   "error.INVITATION_INVALID": "This invitation isn't valid.",
   "error.INVITATION_USED": "This invitation has already been used.",
   "error.INVITATION_EXPIRED": "This invitation has expired. Ask for a new one.",

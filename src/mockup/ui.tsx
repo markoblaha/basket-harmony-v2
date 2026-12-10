@@ -102,7 +102,10 @@ export function useScrolled(at = 8) {
   const [on, setOn] = useState(() => window.scrollY > at);
   useEffect(() => {
     // Len pri zmene stavu (nie pri každom pohybe posúvania – to by zbytočne budilo React).
-    let last = window.scrollY > at;
+    // Prvá kontrola vždy zapíše stav: pri návrate na záložku appka obnoví polohu posúvania skôr, než sa sem
+    // dostane (stav z vykreslenia hovorí „hore“, okno je dole) – hlavička potom ostala bez pozadia a obsah
+    // prechádzal pod tlačidlami (snímka majiteľa 10. 12.).
+    let last: boolean | null = null;
     let raf = 0;
     const f = () => {
       if (raf) return; // najviac raz za snímok
@@ -112,6 +115,7 @@ export function useScrolled(at = 8) {
         if (v !== last) setOn((last = v));
       });
     };
+    f();
     window.addEventListener("scroll", f, { passive: true });
     return () => {
       window.removeEventListener("scroll", f);

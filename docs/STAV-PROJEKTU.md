@@ -1,6 +1,25 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 9. 12. 2026 (navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 10. 12. 2026 (Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Nákupy – karty „variant A“, obchod ako údaj zoznamu, spájanie zoznamov (10. 12. 2026, pokyn majiteľa, testovacia):**
+z obrázkových variantov (https://claude.ai/artifact/PiiEaH3u8JSM2J64drs8cK) si majiteľ vybral A. Karta (`ShoppingHub.tsx`,
+štýly `src/styles/hub.css`): kalendárik dňa (`DayTile.tsx`, zdieľaný s Domovom), názov (recept alebo zoznam bez obchodu),
+riadok s prvými 3 položkami „+N“, riadok obchod (logo + názov) · avatary ľudí (kto zoznam založil + kto doň pridal; súkromný
+= zámok) · čas · počet · odhad €; všetky recepty zoznamu ako čipy (2, 3 aj viac). Skupiny majú hlavičku „N nákupov · ~€“.
+Zmeškané zoznamy: „Mešká N dní“ v riadku položiek a tlačidlo „Na dnes“ (s Vrátiť). Zoznamy s rovnakým obchodom, dňom
+a súkromím → pruh „Spojiť ich do jedného?“ (Spojiť / Nespájať; nespájanie sa pamätá v zariadení `bh.mergeSkip`),
+po spojení hláška s Vrátiť. **Databáza:** migrácia `20261210120000_list_store_merge.sql` – stĺpec `shopping_lists.store_key`
+(obchod už nie je len v názve; staré zoznamy ho zisťujú z názvu cez `listStoreKey()`), `finish_shopping` ho prenáša
+do zoznamu so zvyškom, funkcie `merge_lists` (presunie nenakúpené položky a čakajúce recepty, zdroj archivuje, nie počas
+nákupu → `LIST_IN_SHOPPING`) a `unmerge_lists` (Vrátiť). Položky sa pri spájaní nezlučujú do jednej – ostáva, kto ich pridal.
+Pri položke od iného člena je jeho avatar aj v režime nakupovania (`ShopScreen`). Zmena obchodu v menu zoznamu (dlhé
+podržanie) mení `store_key`, názov len ak obchodom začínal. Oprava: hlavička po návrate na záložku s posunutým obsahom
+nemala pozadie (`useScrolled` v `ui.tsx` sa vyhodnotí hneď). Overené: `npm run check` (522 testov), testy v `core_test.sql`
+(nový blok 11 testov, fails=0 – spustený blok s prípravou, nie celý súbor), prehliadač proti testovacej DB (spojenie, Vrátiť,
+Nespájať po obnovení, Na dnes, nový zoznam s obchodom, zmena obchodu v menu), navigácia 10/10, nákup 10/10, panely 0 nálezov,
+preklikanie 10 vzhľadov × 3 obrazovky 0 nálezov. **Neoverené:** avatary pri dvoch členoch domácnosti (obe domácnosti majú
+1 člena), iPhone s VoiceOver. **Pri zlúčení do `main` nasadiť migráciu do ostrej DB.**
 
 **Profesionálne doladenie frontendu (9. 12. 2026, pokyn majiteľa „sprav všetko okrem bodu 3“, testovacia):**
 (1) **Jeden spodný panel** – `src/mockup/Sheet.tsx`; `BottomSheet` (kit) a `Sheet` (ui) sú len obaly. Staršie panely majú

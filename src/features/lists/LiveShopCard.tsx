@@ -4,7 +4,7 @@
  * Animácie (obiehajúci okraj, na Domove pulzovanie) sú v src/styles/live.css.
  */
 import { useNavigate } from "react-router";
-import { Btn, storeKeyOf, StoreTile } from "@/mockup/kit";
+import { Btn, listStoreKey, StoreTile } from "@/mockup/kit";
 import { t } from "@/i18n";
 import { shortDish } from "@/lib/dishName";
 import { useItems, type Session, type ShoppingList } from "./api";
@@ -21,7 +21,7 @@ export function LiveShopCard({ session, list, mine, shopper, pulse, g }: { sessi
     <div className={`card hrow tapc has-hit ${pulse ? "hlive" : "lv-card"}${g ? " glass2" : ""}`}>
       <button type="button" className="hit" onClick={go} aria-label={t("live.aria", { name: list.name })} />
       <span className="lv-lead">
-        <StoreTile k={storeKeyOf(list.name)} n={list.name} s={40} />
+        <StoreTile k={listStoreKey(list)} n={list.name} s={40} />
       </span>
       <div className="grow">
         <b>{mine ? t("home.youShop") : t("home.shopperLive", { name: shopper })}</b>

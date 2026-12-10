@@ -14,7 +14,7 @@ import { t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Back, E, I, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
-import { Btn, StoreTile, emojiFor, eur, relDay, storeKeyOf } from "@/mockup/kit";
+import { Btn, StoreTile, emojiFor, eur, relDay, listStoreKey } from "@/mockup/kit";
 import { useAddItem, useCreateList, useListStats, useLists, useTripItems, type ShoppingList } from "./api";
 import { isoDay } from "./dates";
 import { qtyLabel } from "./qty";
@@ -70,7 +70,7 @@ export function HistoryPage() {
             {shown.map((l) => {
               const st = stats.data?.get(l.id);
               const receipt = l.receipt_id ? receipts.data?.find((r) => r.id === l.receipt_id) : undefined;
-              const k = storeKeyOf(l.name);
+              const k = listStoreKey(l);
               // Úseky sa nezalomia v strede („3 / položky“), zalomiť sa dá len medzi nimi.
               const sub = [relDay(l.completed_at!), tn("shop.itemCount", st?.bought ?? 0), receipt?.total != null ? eur(Number(receipt.total)) : ""]
                 .filter(Boolean)
@@ -153,7 +153,7 @@ export function HistoryDetailPage() {
 
   const bought = (items.data ?? []).filter((i) => i.status === "PURCHASED");
   const receipt = list.receipt_id ? receipts.data?.find((r) => r.id === list.receipt_id) : undefined;
-  const k = storeKeyOf(list.name);
+  const k = listStoreKey(list);
   // Bez sumy z bločku: odhad z cien kúpených položiek (ako na konci nákupu), inak veta – nikdy samotná pomlčka.
   const total = receipt?.total != null ? Number(receipt.total) : null;
   const est = total == null && estimator.catalog ? listTotals(bought, estimator.est, k) : null;

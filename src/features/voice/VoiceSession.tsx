@@ -10,7 +10,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { useKeyboardHeight } from "@/mockup/Sheet";
-import { Btn, StoreTile, eur, storeKeyOf } from "@/mockup/kit";
+import { Btn, StoreTile, eur, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
 import { usePlanRecipes, useRecipePlans, useSaveRecipe } from "@/features/recipes/api";
 import { guessCategory, normalizeName } from "@/lib/categories";
@@ -795,7 +795,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   const stalled = engine === "rec" && listening && rec.stalled;
   const kb = useKeyboardHeight(true);
   const shown = (c: DraftItem) => estimator.resolve(c.name)?.label ?? c.name;
-  const tStore = storeKeyOf(target ? target.name : store);
+  const tStore = target ? listStoreKey(target) : storeKeyOf(store);
   const tLabel = target ? target.name : decided || listName.trim() || store ? `${listTitle(choice())} · ${dayLabel(date)}` : null;
   const selItem = selected ? items.find((c) => c.id === selected) : undefined;
   const now = Date.now();

@@ -18,6 +18,7 @@ declare
   item_id uuid; req_id uuid; n int; n2 int; txt text; err text;
   rc1 uuid; rc2 uuid; rg record; rrec public.receipts; lp uuid; ls uuid; t timestamptz;
   nl uuid; nl2 uuid; it2 uuid; pid uuid; rid uuid;
+  m1 uuid; m2 uuid; m3 uuid; mres jsonb;
   report text := '';
   fails int := 0;
 begin
@@ -715,6 +716,69 @@ begin
   err := null; begin perform public.move_item(it2, lb); exception when others then err := sqlerrm; end;
   if err = 'NOT_FOUND' then report := report || E'ok: položku nejde presunúť do cudzej domácnosti\n';
   else report := report || 'FAIL: move_item do cudzej -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+
+  -- ---------------------------------------------------------------- obchod zoznamu, spojenie zoznamov (migrácia 20261210120000)
+  insert into public.shopping_lists (household_id, name, store_key, planned_for) values (h, 'Lidl', 'lidl', current_date) returning id into m1;
+  insert into public.shopping_lists (household_id, name, planned_for) values (h, 'Víkend', current_date) returning id into m2;
+  update public.shopping_lists set store_key = 'lidl' where id = m2;
+  select store_key into txt from public.shopping_lists where id = m2;
+  if txt = 'lidl' then report := report || E'ok: obchod zoznamu sa dá uložiť aj zmeniť\n';
+  else report := report || 'FAIL: store_key -> ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  err := null; begin update public.shopping_lists set store_key = 'Lidl Bratislava' where id = m2; exception when others then err := sqlerrm; end;
+  if err like '%check%' then report := report || E'ok: neplatný kľúč obchodu sa odmietne\n';
+  else report := report || 'FAIL: neplatný store_key -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  perform public.add_item(m1, 'Cibuľa');
+  perform public.add_item(m2, 'Hrozno');
+  perform public.add_item(m2, 'Cesnak');
+  update public.shopping_list_items set status = 'PURCHASED' where list_id = m2 and name = 'Cesnak';
+  execute 'reset role';
+  insert into public.recipe_plans (household_id, recipe_key, recipe_name, portions, list_id, created_by) values (h, 'pizza', 'Domáca pizza', 2, m2, a) returning id into pid;
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  mres := public.merge_lists(m1, array[m2]);
+  select count(*) into n from public.shopping_list_items where list_id = m1 and status = 'OPEN';
+  select count(*) into n2 from public.shopping_list_items where list_id = m2 and name = 'Cesnak' and status = 'PURCHASED';
+  if n = 2 and n2 = 1 and (select is_archived from public.shopping_lists where id = m2)
+     and (select list_id from public.recipe_plans where id = pid) = m1 then
+    report := report || E'ok: spojenie presunie otvorené položky a recepty, kúpené ostanú, zdroj sa archivuje\n';
+  else report := report || 'FAIL: merge_lists -> ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
+  perform public.unmerge_lists(m1, mres);
+  select count(*) into n from public.shopping_list_items where list_id = m2 and status = 'OPEN' and name = 'Hrozno';
+  if n = 1 and not (select is_archived from public.shopping_lists where id = m2)
+     and (select list_id from public.recipe_plans where id = pid) = m2
+     and (select count(*) from public.shopping_list_items where list_id = m1) = 1 then
+    report := report || E'ok: Vrátiť spojenie obnoví zoznam, položky aj recept\n';
+  else report := report || E'FAIL: unmerge_lists\n'; fails := fails + 1; end if;
+  err := null; begin perform public.merge_lists(m1, array[m1]); exception when others then err := sqlerrm; end;
+  if err = 'INVALID_INPUT' then report := report || E'ok: zoznam nejde spojiť sám so sebou\n';
+  else report := report || 'FAIL: merge sám so sebou -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  insert into public.shopping_lists (household_id, name, is_private) values (h, 'Moje', true) returning id into m3;
+  err := null; begin perform public.merge_lists(m1, array[m3]); exception when others then err := sqlerrm; end;
+  if err = 'INVALID_INPUT' then report := report || E'ok: súkromný zoznam sa nespojí so spoločným\n';
+  else report := report || 'FAIL: merge súkromný -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  s2 := public.start_shopping(m2);
+  err := null; begin perform public.merge_lists(m1, array[m2]); exception when others then err := sqlerrm; end;
+  if err = 'LIST_IN_SHOPPING' then report := report || E'ok: zoznam, v ktorom sa práve nakupuje, sa nespojí\n';
+  else report := report || 'FAIL: merge počas nákupu -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  nl := public.finish_shopping(s2.id, 'MOVE');
+  select store_key into txt from public.shopping_lists where id = nl;
+  if txt = 'lidl' then report := report || E'ok: zoznam na budúce si po nákupe nechá obchod\n';
+  else report := report || 'FAIL: finish_shopping store_key -> ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  err := null; begin perform public.merge_lists(m1, array[nl]); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí nespojí zoznamy cudzej domácnosti\n';
+  else report := report || 'FAIL: cudzí merge_lists -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.merge_lists(lb, array[nl]); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí si nepripojí cudzí zoznam do svojho\n';
+  else report := report || 'FAIL: cudzí merge do svojho -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.unmerge_lists(lb, jsonb_build_object('sources', jsonb_build_array(m2))); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí nevráti spojenie cudzích zoznamov\n';
+  else report := report || 'FAIL: cudzí unmerge -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
   execute 'reset role';
   perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';

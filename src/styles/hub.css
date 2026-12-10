@@ -1,0 +1,78 @@
+/*
+ * Nákupy – karty zoznamov podľa variantu A (pokyn majiteľa 10. 12. 2026, src/features/lists/ShoppingHub.tsx).
+ *  - .hub-h   hlavička skupiny malými písmenami so súhrnom („DNES · 2 nákupy · ~11 €“)
+ *  - .lca     karta: dlaždica dňa (.hday z home.css), názov, náhľad položiek, obchod + ľudia + počet a odhad
+ *  - .lca-rec recepty, na ktoré sa nakupuje (všetky, zalamujú sa)
+ *  - .lca-today zmeškaný nákup: „Mešká 2 dni“ v riadku a tlačidlo Na dnes
+ *  - .lmerge  ponuka spojiť zoznamy do toho istého obchodu na ten istý deň
+ * Farby len z premenných témy (5 tém × svetlý / tmavý režim).
+ */
+
+/* ---------------------------------------------------------------- hlavička skupiny */
+.bhm .hub-h,
+html.g[data-pal] .bhm .hub-h {
+  display: flex; align-items: baseline; gap: 8px; width: calc(100% - 8px); margin: 10px 4px -2px; padding: 0;
+  font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; text-align: left; color: var(--sec);
+}
+.bhm .hub-h b { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
+.bhm .hub-h span { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bhm button.hub-h { align-items: center; min-height: 44px; margin-top: 4px; }
+.bhm button.hub-h b { color: var(--sec); }
+.bhm button.hub-h .chev { width: 14px; height: 14px; color: var(--sec); }
+.bhm .hub-h:first-child { margin-top: 2px; }
+
+/* ---------------------------------------------------------------- karta */
+.bhm .card.lcard.lca { padding: 13px 14px 13px 12px; }
+.bhm .lca-r { display: flex; align-items: center; gap: 12px; }
+.bhm .lca .hday { width: 44px; height: 48px; }
+.bhm .lca-t {
+  font-size: 17px; font-weight: 750; letter-spacing: -.3px; line-height: 1.22; color: var(--fg);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.bhm .lca-p { margin-top: 2px; font-size: 14px; line-height: 1.3; color: var(--sec); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bhm .lca-p em { font-style: normal; font-weight: 750; color: var(--fg); opacity: .8; }
+.bhm .lca-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; min-height: 22px; }
+.bhm .lca-st { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--fg); white-space: nowrap; }
+.bhm .lca-st .stile { box-shadow: none; }
+.bhm .lca-m .avs.sm > i { width: 22px; height: 22px; font-size: 11.5px; margin-left: -6px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg) 12%, transparent); }
+.bhm .lca-m .avs.sm > i:first-child { margin-left: 0; }
+.bhm .lca-m .prv { width: 22px; height: 22px; }
+.bhm .lca-c { font-size: 13px; font-weight: 600; color: var(--sec); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bhm .lca .lgo { width: 44px; height: 44px; }
+.bhm .lca-r > .chev { width: 16px; height: 16px; flex: none; color: var(--sec); opacity: .65; }
+
+/* recepty v nákupe: všetky, zalamujú sa (2, 3 a viac) */
+.bhm .lcard .lca-rec { margin-top: 10px; padding-left: 56px; gap: 6px; }
+
+/* zmeškaný nákup: medový rámik dňa, „Mešká 2 dni“ v riadku s počtom a malé tlačidlo Na dnes namiesto šípky */
+.bhm .lca.late .hday { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--honey) 60%, transparent); }
+.bhm .lca.late .hday small { color: var(--honey); opacity: 1; }
+.bhm .lca-lt { font-weight: 750; color: var(--honey); }
+.bhm .lca-today {
+  position: relative; z-index: 2; flex: none; min-height: 34px; padding: 0 12px; border-radius: 99px;
+  font-size: 13.5px; font-weight: 750; color: var(--acc); background: var(--accs); white-space: nowrap;
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.bhm .lca-today::after { content: ""; position: absolute; inset: -5px -2px; }
+.bhm .lca-today:active { transform: scale(.95); }
+.bhm .lca-today:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- spojiť zoznamy */
+.bhm .lmerge {
+  display: flex; align-items: center; gap: 10px; padding: 10px 6px 10px 14px; border-radius: 20px;
+  border: 1.5px dashed color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 7%, transparent);
+}
+.bhm .lmerge.glass2 { background: color-mix(in srgb, var(--acc) 8%, transparent); }
+.bhm .lmerge-i { width: 20px; height: 20px; flex: none; color: var(--acc); }
+.bhm .lmerge .grow { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.bhm .lmerge b { font-size: 14px; font-weight: 750; color: var(--fg); }
+.bhm .lmerge small { font-size: 12.5px; color: var(--sec); }
+.bhm .lmerge-go {
+  flex: none; min-height: 36px; padding: 0 15px; border-radius: 99px; font-size: 14px; font-weight: 750;
+  color: var(--onpri, #fff); background: var(--pri); box-shadow: var(--prish); transition: transform var(--dur-1) var(--ease-out);
+}
+.bhm .lmerge-go:active { transform: scale(.95); }
+.bhm .lmerge-go:disabled { opacity: .6; }
+.bhm .lmerge-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 99px; color: var(--sec); }
+.bhm .lmerge-x .ico { width: 16px; height: 16px; }
+.bhm .lmerge :is(.lmerge-go, .lmerge-x):focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }

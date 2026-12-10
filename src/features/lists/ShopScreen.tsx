@@ -5,6 +5,7 @@
  */
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@/components/toast";
+import { useUserId } from "@/features/auth/AuthProvider";
 import { category, storeRouteOrder } from "@/lib/categories";
 import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
@@ -106,6 +107,9 @@ export function ShopScreen({
   enter?: boolean;
 }) {
   const g = useTheme().style === "glass";
+  const me = useUserId();
+  // Kto položku pridal – značka len pri cudzej položke (ako v zozname).
+  const byOf = (it: Item) => (it.added_by && it.added_by !== me ? { id: it.added_by, name: names?.get(it.added_by) ?? "?" } : undefined);
   // Recepty nákupu so značkami: z poznámok surovín („na Guláš“) a z plánov receptov tohto zoznamu. V lište sa vysunú
   // ťuknutím; tá istá značka je pri potrebe suroviny. Hore je obchod; bez neho vlastný názov zoznamu, a keď sa zoznam
   // volá podľa receptu, len „Nákup“ (recept je v riadku receptov).
@@ -338,7 +342,7 @@ export function ShopScreen({
                             <span className="stk">{it.name}</span>
                           </b>
                           <span className="sub">
-                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={recipeNeed(it.note) || null} marks={marksOf(it.note)} bare />
+                            {fmtQty(qtyOf(it), it.unit)} · <PriceLine e={estimator.est(it, storeKey)} kinds={estimator.resolve(it.name)?.kinds ?? 1} listStore={storeKey} note={recipeNeed(it.note) || null} marks={marksOf(it.note)} by={byOf(it)} bare />
                           </span>
                         </div>
                         <button

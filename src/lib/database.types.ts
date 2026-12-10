@@ -389,10 +389,12 @@ export type Database = {
           planned_time: string | null;
           receipt_id: string | null;
           receipt_state: "NONE" | "LATER" | "ATTACHED";
+          /** Obchod zoznamu (kľúč appky: lidl, billa…); null = neuvedený, appka ho skúsi rozpoznať z názvu. */
+          store_key: string | null;
           updated_at: string;
         };
-        Insert: { household_id: string; name: string; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null };
-        Update: { is_archived?: boolean; name?: string; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null };
+        Insert: { household_id: string; name: string; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null; store_key?: string | null };
+        Update: { is_archived?: boolean; name?: string; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null; store_key?: string | null };
         Relationships: [];
       };
       shopping_sessions: {
@@ -443,6 +445,8 @@ export type Database = {
       end_shopping: { Args: { p_session_id: string }; Returns: SessionRow };
       finish_shopping: { Args: { p_session_id: string; p_unbought?: "MOVE" | "KEEP" }; Returns: string | null };
       move_item: { Args: { p_item_id: string; p_target_list?: string; p_new_name?: string }; Returns: string };
+      merge_lists: { Args: { p_target: string; p_sources: string[] }; Returns: Json };
+      unmerge_lists: { Args: { p_target: string; p_undo: Json }; Returns: undefined };
       invitation_preview: { Args: { p_token: string }; Returns: Json };
       leave_household: { Args: { p_household_id: string }; Returns: undefined };
       analytics_overview: {

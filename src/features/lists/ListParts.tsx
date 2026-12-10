@@ -11,7 +11,7 @@ import { parseItemInput, unitLabel } from "@/lib/parseItem";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
 import { E, I, Seg, Stepper, SwipeRow } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
-import { Btn, STORES, StoreTile, eur, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
+import { Btn, STORES, StoreTile, eur, listStoreKey, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
 import { useAddItem, useDeleteItem, useFrequentItems, useMoveItem, useStapleItems, useUpdateItem, type Item, type ShoppingList } from "./api";
 import type { Estimator } from "./estimate";
@@ -97,7 +97,7 @@ export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty }: {
         </span>
       ) : null}
       {by ? (
-        <span className="avs sm">
+        <span className="avs sm" role="img" aria-label={t("li.addedBy", { name: by.name })}>
           <i style={{ background: memberColor(by.id) }}>{by.name.trim().charAt(0).toUpperCase() || "?"}</i>
         </span>
       ) : null}
@@ -1188,7 +1188,7 @@ export function ItemSheet({
                     onClose();
                   }}
                 >
-                  <StoreTile k={storeKeyOf(l.name)} n={l.name} s={22} />
+                  <StoreTile k={listStoreKey(l)} n={l.name} s={22} />
                   <span className="ell">{l.name}</span>
                 </button>
               ))}

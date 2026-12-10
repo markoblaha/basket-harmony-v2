@@ -36,6 +36,7 @@ import "./styles/shopdone.css";
 import "./styles/live.css";
 import "./styles/home.css";
 import "./styles/swipe.css";
+import "./styles/hub.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {
