@@ -8,15 +8,17 @@ import { useIncremental } from "@/components/useIncremental";
 import { useNavigate } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "@/features/lists/useListTitle";
+import { useListEntries } from "./useListEntries";
 import { useLists } from "@/features/lists/api";
 import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, t, tn } from "@/i18n";
 import { E, I, Toggle } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
-import { Btn, eur } from "@/mockup/kit";
+import { Btn, eur, relDay } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes, useSetPlanStatus } from "./api";
-import { recipeTime, toListEntry } from "./logic";
+import { recipeTime } from "./logic";
 import { art, fullCost, recipeRows, useHave } from "./mk";
 import { useEstimator } from "@/features/lists/estimate";
 import type { Recipe } from "./types";
@@ -45,6 +47,8 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
   const est = useEstimator(household.id);
   const { isHome } = useHave();
   const target = useTarget(household.id);
+  const planEntries = useListEntries(household.id, target?.id);
+  const listName = useListTitle(household.id);
   const allLists = useLists(household.id).data ?? [];
   const existing = planId ? plans.find((p) => p.id === planId) : undefined;
   const [d, setD] = useState<string | null>(day ?? null);
@@ -88,14 +92,20 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
     );
   };
 
-  const go = (r: Recipe) => {
+  const go = async (r: Recipe) => {
     if (!d) return;
-    const items = addIng && target ? recipeRows(r, r.portions, recipes.find, est, isHome).filter((x) => !x.home).map(toListEntry) : [];
+    const rows = addIng && target ? recipeRows(r, r.portions, recipes.find, est, isHome).filter((x) => !x.home) : [];
+    let items: Awaited<ReturnType<typeof planEntries>> = [];
+    try {
+      items = rows.length ? await planEntries(rows, [{ recipeId: r.id, portions: r.portions }]) : [];
+    } catch (e) {
+      return fail(e);
+    }
     plan.mutate(
-      { listId: items.length && target ? target.id : null, newList: null, items, recipes: [{ key: r.id, name: r.name, portions: r.portions, day: d }] },
+      { listId: rows.length && target ? target.id : null, newList: null, items, recipes: [{ key: r.id, name: r.name, portions: r.portions, day: d }] },
       {
         onSuccess: () => {
-          toast.show(t("rk.planned", { name: r.name, day: dayLabel(d) }) + (items.length ? ` · ${t("rk.plannedIng")}` : ""), "success");
+          toast.show(t("rk.planned", { name: r.name, day: dayLabel(d) }) + (rows.length ? ` · ${t("rk.plannedIng")}` : ""), "success");
           onClose();
         },
         onError: fail,
@@ -129,7 +139,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
         )}
         {target && !existing && (
           <div className="tgrow">
-            <span>{t("rk.addIngTo", { name: target.name })}</span>
+            <span>{t("rk.addIngTo", { name: listName(target) })}</span>
             <Toggle on={addIng} onChange={setAddIng} label={t("rk.addIngAria")} />
           </div>
         )}
@@ -204,10 +214,12 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const navigate = useNavigate();
   const recipes = useRecipes(household.id);
   const lists = (useLists(household.id).data ?? []).filter((l) => !l.completed_at);
+  const listName = useListTitle(household.id);
   const plan = usePlanRecipes(household.id);
   const est = useEstimator(household.id);
   const { isHome } = useHave();
   const [lid, setLid] = useState<string | null>(null);
+  const entriesFor = useListEntries(household.id, lid);
   // nový zoznam sa predvolene volá ako recept (dá sa prepísať)
   const [name, setName] = useState(r.name || t("rk.recipeList"));
   useEffect(() => {
@@ -221,12 +233,18 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const a = art(r);
   const today = new Date();
 
-  const add = () => {
+  const add = async () => {
+    let items: Awaited<ReturnType<typeof entriesFor>>;
+    try {
+      items = await entriesFor(cand, [{ recipeId: r.id, portions }]);
+    } catch (e) {
+      return toast.show(errorMessage(e), "error");
+    }
     plan.mutate(
       {
         listId: L?.id ?? null,
         newList: L ? null : { name: title, planned_for: day ?? isoDay(addDays(today, 1)), note: r.name },
-        items: cand.map(toListEntry),
+        items,
         recipes: [{ key: r.id, name: r.name, portions, day }],
       },
       {
@@ -235,13 +253,13 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
           // späť na Domov: nákup aj naplánovaný recept sa tam rozsvietia
           navigate("/", { state: { fresh: { list: res.list_id, recipe: r.id } } });
           // Čo už v zozname bolo (recept pridaný znova), databáza druhýkrát nepridá.
-          const added = res.items + res.requests;
+          const added = res.items + res.requests + (res.merged ?? 0);
           toast.show(
             !L
               ? t("rk.newListMade", { name: title, items: tn("rk.ingredients", added) })
               : !added
-                ? t("rk.allInList", { name: L.name })
-                : t(res.skipped ? "rk.addedToSome" : "rk.addedTo", { items: tn("rk.ingredients", added), name: L.name }),
+                ? t("rk.allInList", { name: listName(L) })
+                : t(res.skipped || items.length < cand.length ? "rk.addedToSome" : "rk.addedTo", { items: tn("rk.ingredients", added), name: listName(L) }),
             "success",
           );
         },
@@ -271,7 +289,8 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
             </button>
             {lists.map((l) => (
               <button type="button" key={l.id} className={`chip plain${lid === l.id ? " on" : ""}`} onClick={() => setLid(l.id)}>
-                <span className="ell">{l.name}</span>
+                {/* „Nákup na recepty“ môže byť viac – rozlíši ich deň nákupu */}
+                <span className="ell">{listName(l) !== l.name && l.planned_for ? `${listName(l)} · ${relDay(l.planned_for)}` : listName(l)}</span>
               </button>
             ))}
           </div>
@@ -307,7 +326,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
       <div className="sh-foot">
         {cand.length ? (
           <Btn cls="pri full" onClick={add} disabled={plan.isPending}>
-            {L ? t("rk.addToBtn", { name: L.name }) : t("rk.createBtn", { name: title })}
+            {L ? t("rk.addToBtn", { name: listName(L) }) : t("rk.createBtn", { name: title })}
           </Btn>
         ) : (
           <Btn cls="soft full" onClick={onClose}>

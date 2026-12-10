@@ -839,6 +839,17 @@ begin
   select count(*) into n from public.shopping_list_items where list_id = (res->>'list_id')::uuid;
   if (res->>'skipped')::int = 2 and (res->>'items')::int = 1 and n = 3 then report := report || E'ok: recept pridaný znova nezdvojí suroviny v zozname\n';
   else report := report || 'FAIL: plan_recipes znova ' || res::text || ' ' || n || E'\n'; fails := fails + 1; end if;
+  -- iný recept s rovnakou surovinou: appka pošle merge_* → riadok sa prepíše na súčet, nový nevznikne
+  select id into pid from public.shopping_list_items where list_id = (res->>'list_id')::uuid and name = 'Kyslá kapusta';
+  res := public.plan_recipes(h, (res->>'list_id')::uuid, null, jsonb_build_array(jsonb_build_object('name', 'Kyslá kapusta', 'quantity', 1, 'unit', 'ks',
+    'note', 'potrebné 300 g · na Bigos', 'merge_id', pid, 'merge_quantity', 2, 'merge_unit', 'ks', 'merge_note', 'potrebné 800 g · na Segedínsky guláš, Bigos')), '[]');
+  select count(*) into n from public.shopping_list_items where list_id = (res->>'list_id')::uuid;
+  select quantity into n2 from public.shopping_list_items where id = pid;
+  if (res->>'merged')::int = 1 and n = 3 and n2 = 2 then report := report || E'ok: rovnaká surovina iného receptu sa zlúči do jedného riadku\n';
+  else report := report || 'FAIL: plan_recipes zlúčenie ' || res::text || ' ' || n || E'\n'; fails := fails + 1; end if;
+  res := public.plan_recipes(h, (res->>'list_id')::uuid, null, jsonb_build_array(jsonb_build_object('name', '', 'merge_id', gen_random_uuid(), 'merge_quantity', 9)), '[]');
+  if (res->>'merged')::int = 0 and (res->>'skipped')::int = 1 then report := report || E'ok: zlúčenie do riadku mimo zoznamu sa nevykoná\n';
+  else report := report || 'FAIL: plan_recipes cudzí merge ' || res::text || E'\n'; fails := fails + 1; end if;
   s1 := public.start_shopping(l);
 
   execute 'reset role';

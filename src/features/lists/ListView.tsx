@@ -13,7 +13,7 @@ import { t, tn } from "@/i18n";
 import { useSetting } from "@/lib/settings";
 import { useTheme } from "@/theme/ThemeProvider";
 import { DishTitle, E, I, IB, Back, useScrolled } from "@/mockup/ui";
-import { recipeTrip } from "./recipeTrip";
+import { useListTitle } from "./useListTitle";
 import { shortDish } from "@/lib/dishName";
 import { HelpBtn } from "@/features/help/Help";
 import { Avatars, Btn, eur, eur0, relDay, storeName } from "@/mockup/kit";
@@ -95,10 +95,9 @@ export function ListView({
   const navigate = useNavigate();
   // Späť tam, odkiaľ bol zoznam otvorený (Domov aj Nákupy); recept otvorený zo zoznamu ukáže „‹ názov zoznamu“.
   const back = useBack(t("nav.lists"));
-  // Rovnaký názov ako karta na Domove a v Nákupoch: zoznam z receptu s 2+ receptami = „Nákup na recepty“
-  // (inak by sa volal len podľa prvého receptu, hoci obsahuje aj ďalšie).
-  const trip = recipeTrip(list.name, recipePlans.map((p) => p.recipe_name));
-  const title = trip.generic ? trip.title : list.name;
+  // Rovnaký názov ako karta na Domove a v Nákupoch (zoznam z receptu s 2+ receptami = „Nákup na recepty“).
+  const listName = useListTitle(householdId);
+  const title = listName(list);
   useScreenTitle(shortDish(title));
   const toast = useToast();
   const scrolled = useScrolled();
@@ -310,7 +309,7 @@ export function ListView({
                 {t("ls.watchShort")}
               </Btn>
             ) : elsewhere ? (
-              <Btn cls="soft sm" onClick={() => navigate(`/lists/${elsewhere.id}`)} label={t("ls.finishFirst", { name: elsewhere.name })}>
+              <Btn cls="soft sm" onClick={() => navigate(`/lists/${elsewhere.id}`)} label={t("ls.finishFirst", { name: listName(elsewhere) })}>
                 <I n="basket" />
                 {t("ls.otherTrip")}
               </Btn>
@@ -456,7 +455,7 @@ export function ListView({
           onTyping={setTyping}
           onAdd={(x) => smartAdd(x)}
           onVoice={() => openVoice(list.id)}
-          title={list.name}
+          title={title}
           summary={summary}
           list={winList}
         />

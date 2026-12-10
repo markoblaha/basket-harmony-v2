@@ -36,6 +36,8 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
   const get = (q) => fetch(`${API}/rest/v1/${q}`, { headers: H }).then((r) => r.json());
   const patch = (q, body) => fetch(`${API}/rest/v1/${q}`, { method: "PATCH", headers: H, body: JSON.stringify(body) });
   const openItems = async (listId) => (await get(`shopping_list_items?select=id,name&status=eq.OPEN&list_id=eq.${listId}`)).length;
+  const rowsOf = (listId) => get(`shopping_list_items?select=name,quantity,unit,note&status=eq.OPEN&list_id=eq.${listId}&order=name`);
+  const sig = (rows) => rows.map((r) => `${r.name}|${Number(r.quantity)}|${r.unit}|${r.note}`).join("\n");
   const plansOf = (key) => get(`recipe_plans?select=id,status,list_id,planned_on,created_at&recipe_key=eq.${key}&order=created_at.desc&limit=1`).then((r) => r[0]);
   const since = new Date().toISOString();
 
@@ -94,6 +96,7 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
   const planCard = (name) => page.locator(".hrc-card", { hasText: name }).first();
 
   let n1 = 0;
+  let before = [];
   let n2 = 0;
 
   await step("prihlásenie", async () => {
@@ -116,6 +119,7 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
     expect(l && l.planned_for === TODAY, `zoznam nemá dnešný deň: ${JSON.stringify(l)}`);
     n1 = await openItems(listId);
     expect(n1 > 0, "v zozname nie sú suroviny");
+    before = await rowsOf(listId);
     const p = await plansOf("palacinky");
     expect(p && p.status === "PENDING" && p.list_id === listId, `plán receptu: ${JSON.stringify(p)}`);
     return `„${l.name}“, ${n1} surovín`;
@@ -149,7 +153,13 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
     await page.getByRole("button", { name: /^Pridať do „/ }).last().click();
     await until(async () => (await plansOf("smash_burger"))?.list_id === listId, "Smash burger sa nepridal do zoznamu", 15000);
     n2 = await until(async () => { const c = await openItems(listId); return c > n1 ? c : 0; }, "počet položiek sa nezvýšil");
-    return `${n1} → ${n2} položiek`;
+    // spoločné suroviny (mlieko, vajcia) sú jeden riadok pre oba recepty, nie dva
+    const rows = await rowsOf(listId);
+    const dup = rows.map((r) => r.name).filter((x, i, a) => a.indexOf(x) !== i);
+    expect(!dup.length, `v zozname je dvakrát: ${dup.join(", ")}`);
+    const shared = rows.filter((r) => /Palacinky/.test(r.note ?? "") && /Smash burger/.test(r.note ?? ""));
+    expect(shared.length > 0, "žiadna surovina nie je zlúčená pre oba recepty");
+    return `${n1} → ${n2} položiek, zlúčené: ${shared.map((r) => `${r.name} ${Number(r.quantity)} ${r.unit} (${r.note.split(" · ")[0]})`).join(", ")}`;
   });
 
   await step("Nákupy a Domov: „Nákup na recepty“ s oboma receptami a rovnakým počtom", async () => {
@@ -167,8 +177,9 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
   await step("Smash burger znova do toho istého zoznamu: suroviny sa nezdvoja; detail zoznamu „Nákup na recepty“", async () => {
     await page.goto(`${BASE}/recipes/r/smash_burger`, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Pridať", exact: true }).click();
-    await page.locator(".app-ovl button, [role=dialog] button", { hasText: "Palacinky (základný recept)" }).first().click();
-    await page.getByRole("button", { name: /^Pridať do „/ }).last().click();
+    // zoznam s dvoma receptami sa aj pri výbere volá „Nákup na recepty“ (s dňom)
+    await page.locator(".app-ovl button, [role=dialog] button", { hasText: "Nákup na recepty" }).first().click();
+    await page.getByRole("button", { name: /^Pridať do „Nákup na recepty/ }).last().click();
     await page.getByText(/Všetky suroviny už v zozname/).first().waitFor({ timeout: 10000 });
     await page.waitForTimeout(1500);
     const c = await openItems(listId);
@@ -186,13 +197,14 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
     // suroviny receptu sa načítajú a predvolene označia; ak nie sú označené všetky, označiť
     await page.getByText(/^Vybrané \d+ z \d+/).waitFor({ timeout: 8000 });
     await page.waitForTimeout(500);
-    const all = page.getByRole("button", { name: "Označiť všetko" });
-    if (await all.isVisible().catch(() => false)) await all.click();
+    // predvolene označené len suroviny Smash burgra; spoločné (mlieko, vajcia) ostanú a prepočítajú sa
     await page.getByRole("button", { name: /^Odstrániť recept a/ }).click();
     await until(async () => (await plansOf("smash_burger"))?.status !== "PENDING", "plán Smash burgra ostal čakať");
     const c = await until(async () => { const x = await openItems(listId); return x < n2 ? x : 0; }, "suroviny Smash burgra ostali v zozname");
     await until(async () => (await planCard("Smash burger").count()) === 0, "Smash burger ostal na Domove");
-    return `${n2} → ${c} položiek`;
+    // zostane presne to, čo bolo pred Smash burgrom (spoločné riadky prepočítané späť len na Palacinky)
+    await until(async () => sig(await rowsOf(listId)) === sig(before), `zoznam nie je ako pred Smash burgrom:\n${sig(await rowsOf(listId))}\n≠\n${sig(before)}`);
+    return `${n2} → ${c} položiek, spoločné prepočítané späť`;
   });
 
   await step("Nákupy: karta je znova len Palacinky", async () => {

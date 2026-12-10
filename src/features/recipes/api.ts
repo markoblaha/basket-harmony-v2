@@ -370,7 +370,8 @@ export function useRecipePlans(householdId: string) {
   });
 }
 
-export type PlanItem = { name: string; quantity: number; unit: string; category_id: string; note: string };
+/** Položka do zoznamu; s merge_* prepíše riadok, ktorý už v zozname je (zlúčenie surovín viacerých receptov). */
+export type PlanItem = { name: string; quantity: number; unit: string; category_id: string; note: string; merge_id?: string; merge_quantity?: number; merge_unit?: string; merge_note?: string };
 export type PlanInput = {
   listId: string | null;
   newList: { name: string; planned_for: string | null; note: string } | null;
@@ -391,7 +392,7 @@ export function usePlanRecipes(householdId: string) {
         p_recipes: input.recipes as unknown as Json,
       });
       if (error) throw error;
-      return data as { list_id: string; items: number; requests: number; skipped: number };
+      return data as { list_id: string; items: number; requests: number; skipped: number; merged: number };
     },
     // Počká na nové zoznamy – aplikácia hneď otvorí (aj novo vytvorený) zoznam.
     onSuccess: () =>

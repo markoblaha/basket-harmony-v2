@@ -14,6 +14,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { Btn, STORES, StoreTile, eur, listStoreKey, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
 import { useAddItem, useDeleteItem, useFrequentItems, useMoveItem, useStapleItems, useUpdateItem, type Item, type ShoppingList } from "./api";
+import { useListTitle } from "./useListTitle";
 import type { Estimator } from "./estimate";
 import { productTag, refinements, resolveName, searchNames, spellFix, type Estimate, type Resolved } from "./itemCatalog";
 import { isCountable, itemKey, sameProduct } from "./qty";
@@ -1038,6 +1039,7 @@ export function ItemSheet({
   const update = useUpdateItem(listId);
   const remove = useDeleteItem(listId);
   const move = useMoveItem(householdId, listId);
+  const listName = useListTitle(householdId);
   const restore = useRestoreItem();
   const toast = useToast();
   const fail = (err: unknown) => toast.show(errorMessage(err), "error");
@@ -1184,12 +1186,12 @@ export function ItemSheet({
                   key={l.id}
                   className="chip plain"
                   onClick={() => {
-                    move.mutate({ itemId: it.id, targetListId: l.id }, { onSuccess: () => toast.show(t("li.moved", { name: l.name }), "success"), onError: fail });
+                    move.mutate({ itemId: it.id, targetListId: l.id }, { onSuccess: () => toast.show(t("li.moved", { name: listName(l) }), "success"), onError: fail });
                     onClose();
                   }}
                 >
                   <StoreTile k={listStoreKey(l)} n={l.name} s={22} />
-                  <span className="ell">{l.name}</span>
+                  <span className="ell">{listName(l)}</span>
                 </button>
               ))}
             </div>

@@ -2,6 +2,22 @@
 
 Aktualizované 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Zoznam z receptov: jeden názov všade, zlúčenie rovnakej suroviny (10. 12. 2026, pokyn majiteľa, testovacia):**
+- *Názov:* zoznam založený z receptu sa v DB volá podľa prvého receptu (AddRecipeSheet ho tak pomenuje a názov sa potom
+  nemení). Pri 2+ čakajúcich receptoch ho appka teraz všade ukáže ako „Nákup na recepty“ – nielen Domov a Nákupy, ale aj
+  detail, výber zoznamu pri pridávaní receptu (s dňom, napr. „Nákup na recepty · Dnes“), košík, presun položky, menu,
+  hlasové zadávanie (`lists/useListTitle.ts`). Uložený názov sa nemení; keď ostane jeden recept, ukáže sa opäť jeho meno.
+- *Zlúčenie:* recept pridaný do zoznamu, kde už je rovnaká surovina z iného receptu (nekúpená, s poznámkou „na <recept>“),
+  už nepridá druhý riadok. Appka prepočíta spolu všetky recepty zoznamu (`listEntries`/`mergedEntry` v logic.ts,
+  `useListEntries.ts`) a existujúci riadok prepíše na súčet („Mlieko 1 ks · potrebné 300 ml · na Palacinky, Smash
+  burger“). Odstránenie receptu (PlanActions) spoločné riadky prepočíta späť pre zvyšné recepty, Vrátiť obnoví.
+  Migrácia `20261210170000_plan_recipes_merge.sql` (testovacia nasadená, **ostrá pri zlúčení**): `plan_recipes` prijme
+  `merge_id` + nové množstvo, prepíše len nekúpený riadok toho istého zoznamu; počas nákupu iného člena pošle žiadosť
+  a riadok nemení; nič nemaže. Hranice: staré zdvojené riadky v existujúcich zoznamoch sa samé nezlúčia; ručne pridaná
+  položka bez poznámky receptu sa nezlučuje; ručne zmenené množstvo spoločného riadku sa pri ďalšom recepte prepočíta.
+Overené: `core_test.sql` (časti bez `delete`, 103 kontrol, fails=0, nové: zlúčenie, cudzí riadok), `npm run check`,
+e2e `testy/recepty.cjs` (Palacinky + Smash burger: mlieko a vajcia jeden riadok; odstránenie vráti zoznam do pôvodného stavu).
+
 **Zoznam z receptov: zlé množstvá, zdvojené suroviny, iný názov (10. 12. 2026, screenshoty majiteľa, testovacia):**
 Zoznam „Nákup na recepty“ (3 recepty) ukazoval 35 položiek za ~45 €. Príčiny a opravy:
 - *Množstvá na nákup:* kniha ukladá „4 vetvičky tymianu“, „20 lístkov bazalky“, „8 – 10 guľôčok zmrzliny“, „5 cm zázvoru“,

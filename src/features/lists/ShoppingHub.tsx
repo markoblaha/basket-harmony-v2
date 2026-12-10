@@ -427,7 +427,7 @@ function ListCard({
               e.stopPropagation();
               void go();
             }}
-            aria-label={session ? t("ls.openShopAria", { name: list.name }) : t("ls.startShopAria", { name: list.name })}
+            aria-label={session ? t("ls.openShopAria", { name: trip.generic ? trip.title : list.name }) : t("ls.startShopAria", { name: trip.generic ? trip.title : list.name })}
           >
             <I n={session ? "play" : "basket"} w="fill" />
           </button>

@@ -7,6 +7,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "@/features/lists/useListTitle";
+import { useListEntries } from "./useListEntries";
 import { useProducts } from "@/features/analytics/api";
 import { useLists } from "@/features/lists/api";
 import { addDays, isoDay } from "@/features/lists/dates";
@@ -20,7 +22,7 @@ import { Skeleton } from "@/components/ui";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
 import { ImportSheet } from "./ImportSheet";
-import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, toListEntry } from "./logic";
+import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, mergeIngredients } from "./logic";
 import { MIN_SHOW } from "./catalog";
 import { RCATS, RCOLS, RCard, art, isCheap, recipeRows, useRecipeFacts } from "./mk";
 import { PlanSheet } from "./sheets";
@@ -97,6 +99,7 @@ export function RecipesPage() {
   const favs = useFavorites(household.id).data ?? new Set<string>();
   const plans = useRecipePlans(household.id).data ?? [];
   const lists = useLists(household.id).data ?? [];
+  const listName = useListTitle(household.id);
   const products = useProducts(household.id).data;
   const planRecipes = usePlanRecipes(household.id);
   const { facts, est, isHome } = useRecipeFacts(household.id, recipes.all, recipes.find);
@@ -155,19 +158,28 @@ export function RecipesPage() {
   const pending = plans
     .filter((p) => p.status === "PENDING")
     .sort((a, b) => planSortKey(a, listDay(a.list_id)).localeCompare(planSortKey(b, listDay(b.list_id))));
-  const missingRows = planned.flatMap((x) => recipeRows(x.r!, x.p!.portions, recipes.find, est, isHome).filter((row) => !row.home));
-  const addPlanned = () => {
+  // Suroviny naplánovaných receptov spolu (rovnaká surovina viacerých receptov = jeden riadok), bez toho, čo mám doma.
+  const plannedCart = planned.map((x) => ({ recipeId: x.r!.id, portions: x.p!.portions }));
+  const missingRows = mergeIngredients(plannedCart, recipes.find).filter((row) => !row.sources.every((s) => isHome(s.recipeId, row)));
+  const planEntries = useListEntries(household.id, target?.id);
+  const addPlanned = async () => {
     if (!target) return;
+    let items: Awaited<ReturnType<typeof planEntries>>;
+    try {
+      items = await planEntries(missingRows, plannedCart);
+    } catch (e) {
+      return toast.show(errorMessage(e), "error");
+    }
     planRecipes.mutate(
       {
         listId: target.id,
         newList: null,
-        items: missingRows.map(toListEntry),
+        items,
         recipes: planned.map((x) => ({ key: x.r!.id, name: x.r!.name, portions: x.p!.portions, day: x.k })),
       },
       {
         onSuccess: () => {
-          toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: target.name }), "success");
+          toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: listName(target) }), "success");
           navigate("/", { state: { fresh: { list: target.id, recipe: planned[0]?.r?.id ?? null } } });
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
@@ -345,7 +357,7 @@ export function RecipesPage() {
                                 {list && (
                                   <small>
                                     <I n="basket" />
-                                    {list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : list.name}
+                                    {list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : listName(list)}
                                   </small>
                                 )}
                               </span>
@@ -535,7 +547,7 @@ export function RecipesPage() {
                         const miss = r ? recipeRows(r, p.portions, recipes.find, est, isHome).filter((x) => !x.home).length : 0;
                         const sub = [
                           p.planned_on ? t("rk.wasOn", { day: formatDateTime(`${p.planned_on}T12:00:00`, { weekday: "short", day: "numeric", month: "numeric" }) }) : null,
-                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: list.name })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
+                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: listName(list) })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
                         ]
                           .filter(Boolean)
                           .join(" · ");
@@ -562,7 +574,7 @@ export function RecipesPage() {
                 <div className={`card dockc${g ? " glass2" : ""}`}>
                   <div className="grow">
                     <div className="t1">{t("rk.planMissing", { items: tn("rk.ingredients", missingRows.length) })}</div>
-                    <div className="meta">{t("rk.planTo", { name: target.name })}</div>
+                    <div className="meta">{t("rk.planTo", { name: listName(target) })}</div>
                   </div>
                   <Btn cls="pri sm" onClick={addPlanned} disabled={planRecipes.isPending}>
                     {t("rk.add")}

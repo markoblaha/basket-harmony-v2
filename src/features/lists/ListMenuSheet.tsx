@@ -9,6 +9,7 @@
 import { useEffect, useState } from "react";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "./useListTitle";
 import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
@@ -30,6 +31,7 @@ export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list:
   const { household } = useHousehold();
   const toast = useToast();
   const update = useUpdateList(household.id);
+  const listName = useListTitle(household.id);
   const items = useItems(list?.id);
   const [mode, setMode] = useState<null | "name" | "store">(null);
   const [name, setName] = useState("");
@@ -76,7 +78,7 @@ export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list:
       {
         onSuccess: () => {
           onDeleted?.();
-          toast.show(t("ls.deleted", { name: l.name }), "info", { undo: () => update.mutate({ id: l.id, patch: { is_archived: false } }, { onError: fail }) });
+          toast.show(t("ls.deleted", { name: listName(l) }), "info", { undo: () => update.mutate({ id: l.id, patch: { is_archived: false } }, { onError: fail }) });
         },
         onError: fail,
       },
@@ -87,7 +89,7 @@ export function ListMenuSheet({ list, onClose, onDeleted, onClearDone }: { list:
     <Sheet open={!!list} onClose={onClose} label={t("li.options")}>
       <div className="sh-head">
         <div className="grow">
-          <h2>{l.name}</h2>
+          <h2>{listName(l)}</h2>
           <div className="meta">
             {listDay(l)} · {tn("li.items", all.length)}
           </div>

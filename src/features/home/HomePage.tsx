@@ -467,7 +467,7 @@ function NextHero({ list, open, going, recipes, fresh, onMenu }: { list: Shoppin
       ref={freshRef(fresh)}
       {...hold}
     >
-      <button type="button" className="hit" aria-label={t("home.listAria", { name: list.name })} onClick={() => navigate(`/lists/${list.id}`)} />
+      <button type="button" className="hit" aria-label={t("home.listAria", { name: trip.generic ? trip.title : list.name })} onClick={() => navigate(`/lists/${list.id}`)} />
       <div className="hhero-top">
         <div className="grow">
           <span className="hhero-k">
@@ -519,7 +519,7 @@ function NextRow({ list, g, open, recipes, fresh, onMenu }: { list: ShoppingList
       onClick={() => navigate(`/lists/${list.id}`)}
       hold={hold}
       fresh={fresh}
-      label={t("home.listAria", { name: list.name })}
+      label={t("home.listAria", { name: trip.generic ? trip.title : list.name })}
       title={trip.title}
       sub={sub}
       extra={

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit } from "./logic";
+import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit, listEntries, sharedRecount, toListEntry } from "./logic";
 import { recipeArt } from "@/mockup/kit";
 import type { Ingredient, Recipe } from "./types";
 
@@ -247,5 +247,49 @@ describe("shopUnit – kusy, ktoré nie sú kusom na kúpu", () => {
     expect(buy("por", 10, "10 cm póru")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 10 cm" });
     expect(buy("paradajky", 16, "16 cherry paradajok")).toMatchObject({ qty: 0.25, unit: "kg", detail: "potrebné 16 ks" });
     expect(buy("paradajky", 2, "2 paradajky")).toMatchObject({ qty: 2, unit: "ks" });
+  });
+});
+
+describe("listEntries – recept do zoznamu, v ktorom už sú iné recepty", () => {
+  const segRows = mergeIngredients([{ recipeId: "segedin", portions: 4 }], find);
+  const papRows = mergeIngredients([{ recipeId: "paprikas", portions: 4 }], find);
+  const both = mergeIngredients([{ recipeId: "segedin", portions: 4 }, { recipeId: "paprikas", portions: 4 }], find);
+  const entry = (rows: typeof segRows, food: string) => toListEntry(rows.find((r) => r.food === food)!);
+  // zoznam po pridaní Segedína: jeho cibuľa
+  const seg = entry(segRows, "cibula");
+  const items = [{ id: "i1", name: seg.name, status: "OPEN", note: seg.note, quantity: seg.quantity, unit: seg.unit }];
+  const listPlans = [{ recipeId: "segedin", name: "Segedínsky guláš", portions: 4 }];
+
+  it("rovnaká surovina sa zlúči: riadok sa prepíše na množstvo pre oba recepty", () => {
+    const out = listEntries(papRows, [{ recipeId: "paprikas", portions: 4 }], listPlans, items, find);
+    const cib = out.find((e) => e.name === seg.name)!;
+    const sum = entry(both, "cibula");
+    expect(cib.merge_id).toBe("i1");
+    expect(cib).toMatchObject({ merge_quantity: sum.quantity, merge_unit: sum.unit, merge_note: sum.note });
+    expect(sum.note).toContain("Segedínsky guláš, Kurací paprikáš");
+    // ostatné suroviny paprikáša sú nové riadky
+    expect(out.filter((e) => !e.merge_id).length).toBe(out.length - 1);
+  });
+  it("kúpený riadok, iný názov alebo položka bez receptu sa nezlučuje", () => {
+    const adds = [{ recipeId: "paprikas", portions: 4 }];
+    expect(listEntries(papRows, adds, listPlans, [{ ...items[0]!, status: "PURCHASED" }], find).some((e) => e.merge_id)).toBe(false);
+    expect(listEntries(papRows, adds, listPlans, [{ ...items[0]!, note: "od babky" }], find).some((e) => e.merge_id)).toBe(false);
+  });
+  it("ten istý recept znova: riadok už je taký istý (same), iné porcie ho prepočítajú", () => {
+    const again = listEntries(segRows, [{ recipeId: "segedin", portions: 4 }], listPlans, items, find).find((e) => e.name === seg.name)!;
+    expect(again.same).toBe(true);
+    const six = mergeIngredients([{ recipeId: "segedin", portions: 8 }], find);
+    const more = listEntries(six, [{ recipeId: "segedin", portions: 8 }], listPlans, items, find).find((e) => e.name === seg.name)!;
+    expect(more.same).toBeUndefined();
+    expect(more.merge_quantity).toBe(entry(six, "cibula").quantity);
+  });
+  it("odobratie receptu: spoločný riadok sa prepočíta pre zvyšné recepty, Vrátiť dá späť pôvodný", () => {
+    const sum = entry(both, "cibula");
+    const merged = [{ id: "i1", name: sum.name, status: "OPEN", note: sum.note, quantity: sum.quantity, unit: sum.unit }];
+    const plans2 = [...listPlans, { recipeId: "paprikas", name: "Kurací paprikáš", portions: 4 }];
+    const { updates, undo } = sharedRecount(merged, "Kurací paprikáš", plans2, find);
+    expect(updates).toHaveLength(1);
+    expect(updates[0]).toMatchObject({ name: "", merge_id: "i1", merge_quantity: seg.quantity, merge_note: seg.note });
+    expect(undo[0]).toMatchObject({ merge_id: "i1", merge_quantity: sum.quantity, merge_note: sum.note });
   });
 });

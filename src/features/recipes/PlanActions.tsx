@@ -11,6 +11,7 @@ import { useNavigate } from "react-router";
 import { useToast } from "@/components/toast";
 import { haptic } from "@/components/kit";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "@/features/lists/useListTitle";
 import { useAddItem, useItems, useLists } from "@/features/lists/api";
 import { fmtQty } from "@/features/lists/ListParts";
 import { dayLabel, isoDay } from "@/features/lists/dates";
@@ -19,7 +20,9 @@ import { formatDateTime, t, tn } from "@/i18n";
 import { Sheet } from "@/mockup/Sheet";
 import { E, I } from "@/mockup/ui";
 import { Btn } from "@/mockup/kit";
-import { useCookRecipe, useRecipePlans, useRecipes, useRemovePlan, useSetPlanStatus, type RecipePlan } from "./api";
+import { useCookRecipe, usePlanRecipes, useRecipePlans, useRecipes, useRemovePlan, useSetPlanStatus, type RecipePlan } from "./api";
+import { sharedRecount } from "./logic";
+import { useListPlans } from "./useListEntries";
 import { art } from "./mk";
 import { PlanSheet } from "./sheets";
 
@@ -43,10 +46,12 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
   const plans = useRecipePlans(household.id).data ?? [];
   const recipes = useRecipes(household.id);
   const lists = useLists(household.id).data ?? [];
+  const listName = useListTitle(household.id);
   const cook = useCookRecipe(household.id);
   const removePlan = useRemovePlan(household.id);
   const setStatus = useSetPlanStatus(household.id);
   const addItem = useAddItem();
+  const replan = usePlanRecipes(household.id);
 
   // Počas zatvárania ostane posledný plán (panel pri animácii nezmení obsah).
   const found = planId ? plans.find((p) => p.id === planId) : undefined;
@@ -56,6 +61,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
   const open = !!planId && !!found && found.status === "PENDING";
 
   const list = p?.list_id ? lists.find((l) => l.id === p.list_id) : undefined;
+  const listPlans = useListPlans(household.id, list?.id);
   const items = useItems(list?.id).data ?? [];
   const r = p ? recipes.find(p.recipe_key) : undefined;
   const a = art(r ?? { id: p?.recipe_key ?? "", name: p?.recipe_name ?? "", mine: false });
@@ -110,10 +116,21 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
     if (!p) return;
     const ids = openIng.filter((x) => pick.has(x.it.id)).map((x) => x.it.id);
     const listId = p.list_id;
+    // Riadky spoločné s inými receptami (ostávajú): množstvo len pre zvyšné recepty, nie aj pre odobratý.
+    const recount = sharedRecount(
+      openIng.filter((x) => !pick.has(x.it.id)).map((x) => x.it),
+      p.recipe_name,
+      listPlans,
+      recipes.find,
+    );
+    const rewrite = (items: typeof recount.updates) => {
+      if (listId && items.length) replan.mutate({ listId, newList: null, items, recipes: [] }, { onError: fail });
+    };
     removePlan.mutate(
       { id: p.id, itemIds: ids },
       {
         onSuccess: (removed) => {
+          rewrite(recount.updates);
           haptic([8, 40, 14]);
           onClose();
           toast.show(
@@ -123,6 +140,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
               // Vrátiť: plán znova čaká a zmazané suroviny sa pridajú späť do toho istého nákupu
               undo: () => {
                 setStatus.mutate({ id: p.id, status: "PENDING" }, { onError: fail });
+                rewrite(recount.undo);
                 if (listId)
                   for (const it of removed)
                     addItem.mutate({ listId, name: it.name, quantity: it.quantity, unit: it.unit, note: it.note, categoryId: it.category_id }, { onError: fail });
@@ -156,7 +174,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
                   </span>
                   <span className="pa-tag">
                     <I n="basket" />
-                    {list ? `${list.name}${openIng.length ? ` · ${tn("rk.ingredients", openIng.length)}` : ""}` : t("rk.paNoList")}
+                    {list ? `${listName(list)}${openIng.length ? ` · ${tn("rk.ingredients", openIng.length)}` : ""}` : t("rk.paNoList")}
                   </span>
                 </div>
               </div>
@@ -184,7 +202,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
                       <button type="button" onClick={() => go(`/lists/${list.id}`)}>
                         <I n="basket" />
                         {t("rk.paList")}
-                        <span className="mv">{list.name}</span>
+                        <span className="mv">{listName(list)}</span>
                       </button>
                     )}
                     <button
@@ -213,7 +231,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
                   <p className="pa-q">{t("rk.paRemoveQ", { name: p.recipe_name })}</p>
                   {ing.length > 0 && list ? (
                     <>
-                      <p className="meta">{t("rk.paIngHint", { name: list.name })}</p>
+                      <p className="meta">{t("rk.paIngHint", { name: listName(list) })}</p>
                       {openIng.length > 1 && (
                         <div className="pa-sel">
                           <span>{t("rk.paPicked", { n: nPick, of: openIng.length })}</span>
@@ -222,7 +240,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
                           </button>
                         </div>
                       )}
-                      <div className="pa-ing" role="group" aria-label={t("rk.paIngHint", { name: list.name })}>
+                      <div className="pa-ing" role="group" aria-label={t("rk.paIngHint", { name: listName(list) })}>
                         {ing.map(({ it, bought, shared }) => {
                           const on = !bought && pick.has(it.id);
                           return (

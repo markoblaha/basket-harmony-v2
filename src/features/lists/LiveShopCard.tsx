@@ -8,6 +8,8 @@ import { Btn, listStoreKey, StoreTile } from "@/mockup/kit";
 import { t } from "@/i18n";
 import { shortDish } from "@/lib/dishName";
 import { useItems, type Session, type ShoppingList } from "./api";
+import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "./useListTitle";
 
 export function LiveShopCard({ session, list, mine, shopper, pulse, g }: { session: Session; list: ShoppingList; mine: boolean; shopper: string; pulse?: boolean; g?: boolean }) {
   const navigate = useNavigate();
@@ -17,16 +19,17 @@ export function LiveShopCard({ session, list, mine, shopper, pulse, g }: { sessi
   const n = done + items.filter((i) => i.status === "OPEN").length;
   const pct = n ? Math.round((done / n) * 100) : 0;
   const go = () => navigate(`/lists/${list.id}`);
+  const title = useListTitle(useHousehold().household.id)(list);
   return (
     <div className={`card hrow tapc has-hit ${pulse ? "hlive" : "lv-card"}${g ? " glass2" : ""}`}>
-      <button type="button" className="hit" onClick={go} aria-label={t("live.aria", { name: list.name })} />
+      <button type="button" className="hit" onClick={go} aria-label={t("live.aria", { name: title })} />
       <span className="lv-lead">
         <StoreTile k={listStoreKey(list)} n={list.name} s={40} />
       </span>
       <div className="grow">
         <b>{mine ? t("home.youShop") : t("home.shopperLive", { name: shopper })}</b>
         <small>
-          {shortDish(list.name)} · {t("home.inCart", { done, n })}
+          {shortDish(title)} · {t("home.inCart", { done, n })}
         </small>
         <span className="lv-bar lv-mini" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={t("home.inCart", { done, n })}>
           <i style={{ width: `${pct}%` }} />
