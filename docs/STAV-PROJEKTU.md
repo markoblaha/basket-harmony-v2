@@ -2,6 +2,20 @@
 
 Aktualizované 10. 12. 2026 (Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Test backendu s frontendom – Domov, Recepty, Nákupy (10. 12. 2026, pokyn majiteľa, testovacia):**
+DB: časti `core_test.sql` pre domácnosť, zoznamy, nákup, žiadosti, súkromné zoznamy, spájanie, recepty a plán týždňa
++ neprihlásený – 99 kontrol, 0 chýb (bez časti bločkov, ktorá ako jediná obsahuje `delete`). API cez účet e2e (ako appka):
+11/11 – cudzí zoznam, položky, plány nevidno, cudzie add_item/merge_lists/plan_recipes → NOT_FOUND, neplatný obchod
+a prepis autora odmietnuté, bez prihlásenia nič. Prehliadač na testovacej adrese: navigácia 10/10, nákup 10/10, panely 0,
+preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov. **Nový test `testy/recepty.cjs`** (11/11): recept → nový zoznam na
+dnes → Domov (hlavná karta, recept „Dnes“) a Nákupy s počtom ako v DB → druhý recept do toho istého zoznamu („Nákup na
+recepty“ s oboma) → odstránenie receptu aj so surovinami → uvarené → plán na zajtra bez surovín → odstránenie.
+**Nájdená a opravená chyba:** 3 rýchle ťuky na bublinu – appka ukázala 3 ks, v DB ostali 2 (úpravy množstva išli na
+server súbežne a „2“ mohla doraziť po „3“). Úpravy a mazanie položiek jedného zoznamu teraz idú na server po jednej
+v poradí (`scope` v `useUpdateItem`/`useDeleteItem`, `lists/api.ts`); pridávanie 7/7 behov. Raz (stará verzia) zmazaná
+položka nebola v DB ani po 1,5 s – príčina nepotvrdená, ďalej sa neopakovala; test teraz čaká na server až 10 s a meria čas
+(bežne ~0,5 s).
+
 **Nákupy – karty „variant A“, obchod ako údaj zoznamu, spájanie zoznamov (10. 12. 2026, pokyn majiteľa, testovacia):**
 z obrázkových variantov (https://claude.ai/artifact/PiiEaH3u8JSM2J64drs8cK) si majiteľ vybral A. Karta (`ShoppingHub.tsx`,
 štýly `src/styles/hub.css`): kalendárik dňa (`DayTile.tsx`, zdieľaný s Domovom), názov (recept alebo zoznam bez obchodu),

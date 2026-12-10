@@ -169,6 +169,12 @@ export function useAddItem() {
 
 /** Spoločný kľúč úprav položiek jedného zoznamu (rýchle +1, +1, +1 sa navzájom nevidia ako zmena zvonka). */
 const itemMutationKey = (listId: string) => ["item-mutation", listId];
+/**
+ * Úpravy položiek jedného zoznamu idú na server po jednej, v poradí ťukov (v appke sa prejavia hneď). Súbežne odoslané
+ * „množstvo 2“ a „množstvo 3“ mohli doraziť v opačnom poradí a v databáze ostalo 2, hoci appka ukazovala 3
+ * (testy/pridavanie.cjs, 3 rýchle ťuky na bublinu); rovnako rýchle odškrtnutie a vrátenie položky.
+ */
+const itemScope = (listId: string) => ({ id: `items-${listId}` });
 
 /**
  * Po úprave položky načítame zoznam zo servera, ale až po POSLEDNEJ z rýchlo za sebou idúcich úprav.
@@ -186,6 +192,7 @@ export function useUpdateItem(listId: string) {
   const key = listKeys.items(listId);
   return useMutation({
     mutationKey: itemMutationKey(listId),
+    scope: itemScope(listId),
     mutationFn: async ({ id, patch }: { id: string; patch: ItemPatch }) => {
       const { error } = await supabase.from("shopping_list_items").update(patch).eq("id", id);
       if (error) throw error;
@@ -219,6 +226,7 @@ export function useDeleteItem(listId: string) {
   const key = listKeys.items(listId);
   return useMutation({
     mutationKey: itemMutationKey(listId),
+    scope: itemScope(listId),
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("shopping_list_items").delete().eq("id", id);
       if (error) throw error;

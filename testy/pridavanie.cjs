@@ -281,9 +281,15 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     // zmazať v zozname: ťuk na riadok → detail → Zmazať
     await page.locator(".bhm-list .row", { hasText: nm }).first().locator(".tx").click();
     await page.getByRole("button", { name: "Zmazať" }).last().click();
-    await page.waitForTimeout(1500);
-    const rows = (await dbItems(listId)).filter((r) => r.status === "OPEN");
-    expect(!rows.some((r) => r.name === nm), `${nm} je stále v databáze`);
+    // v appke zmizne hneď; server potvrdí v pozadí – čakáme naň (najviac 10 s) a meriame, ako dlho to trvalo
+    const t0 = Date.now();
+    let gone = false;
+    while (!gone && Date.now() - t0 < 10_000) {
+      await page.waitForTimeout(300);
+      gone = !(await dbItems(listId)).some((r) => r.status === "OPEN" && r.name === nm);
+    }
+    expect(gone, `${nm} je stále v databáze (10 s po zmazaní)`);
+    const delMs = Date.now() - t0;
     const back = await names();
     expect(back.includes(nm), `${nm} sa do bublín nevrátil: ${back.join(", ")}`);
     expect(back[back.length - 1] === nm, `${nm} nie je na konci radu: ${back.join(", ")}`);
@@ -292,7 +298,7 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     await page.waitForTimeout(2500);
     const after = await names();
     expect(after[0] !== nm && after[after.length - 1] === nm, `po ďalšom ťuku: ${after.join(", ")}`);
-    return `${nm} → zmazané → späť na konci: ${back.join(", ")} → ${after.join(", ")}`;
+    return `${nm} → zmazané (v DB do ${delMs} ms) → späť na konci: ${back.join(", ")} → ${after.join(", ")}`;
   });
   await step("bez chýb servera a JS", async () => {
     expect(!errs.length, errs.join(" | "));
