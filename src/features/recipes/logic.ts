@@ -36,7 +36,7 @@ export function inCategory(r: Recipe, cat: string | null) {
 }
 
 /* ------------------------------------------------------------------ jednotky */
-const SPOON_UNITS = ["lyzica", "lyzicka", "strucik", "stipka", "hrst", "hrncek", "bal", "platok"];
+const SPOON_UNITS = ["lyzica", "lyzicka", "strucik", "stipka", "hrst", "hrncek", "bal", "platok", "vetvicka", "stonka", "list", "gulocka"];
 /** Množstvo bez čísla („soľ podľa chuti“, „olej na vyprážanie“) – nekupuje sa podľa množstva a vo výžive sa nepočíta. */
 export const isFreeAmount = (unit: string) => unit === "podla_chuti" || unit === "podla_potreby";
 
@@ -50,7 +50,7 @@ export function formatAmount(qty: number, rawUnit: string): string {
   if (!qty || qty <= 0) return "";
   if (!unit) return formatNumber(qty, { maximumFractionDigits: 1 });
   if (unit === "g" || unit === "ml" || unit === "kg" || unit === "l") return formatQuantity(qty, unit) ?? "";
-  if (unit === "ks") return t("rc.unit.ks", { n: formatNumber(qty, { maximumFractionDigits: 1 }) });
+  if (unit === "ks" || unit === "cherry") return t("rc.unit.ks", { n: formatNumber(qty, { maximumFractionDigits: 1 }) });
   // Pol a štvrť lyžičky sa píše ako „½ lyžičky“ a „¼ lyžičky“, nie „0,5“ či „0,3 lyžičky“.
   const frac = qty === 0.5 ? "½" : qty === 0.25 ? "¼" : null;
   if (SPOON_UNITS.includes(unit)) return tn(`rc.unit.${unit}` as PluralBase, qty, { n: frac ?? formatNumber(qty, { maximumFractionDigits: 1 }) });
@@ -76,6 +76,11 @@ export function toGrams(foodKey: string | null, qty: number, unit: string): numb
     case "pack": return food.pack?.g ? qty * food.pack.g : food.pack?.ml ? qty * food.pack.ml * food.dens : food.g ? qty * food.g : null;
     // Plátok: hmotnosť kusu potraviny (eidam 40 g), inak 15 g (saláma, slanina).
     case "platok": return qty * (food.g ?? 15);
+    // Guľôčka korenia má hmotnosť zrnka (food.g); zmrzlina g nemá → nedá sa prepočítať, kúpi sa 1 balenie.
+    case "gulocka": return food.g ? qty * food.g : null;
+    // Cherry paradajka (kniha ich ukladá ako kusy paradajok) ~15 g.
+    case "cherry": return qty * 15;
+    // Vetvička, stonka, list a centimeter sa na nákup neprepočítavajú – kúpi sa 1 kus/balenie (zväzok, hlávka, koreň).
     default: return null;
   }
 }
@@ -87,7 +92,7 @@ export function roundQty(q: number, unit: string) {
     if (q < 200) return Math.round(q / 5) * 5;
     return Math.round(q / 10) * 10;
   }
-  if (unit === "strucik" || unit === "stipka" || unit === "bal" || unit === "platok") return Math.max(1, Math.round(q));
+  if (["strucik", "stipka", "bal", "platok", "vetvicka", "stonka", "list", "gulocka", "cherry"].includes(unit)) return Math.max(1, Math.round(q));
   // Balenie (prášok do pečiva, puding) aj po polovičkách – „½ balíčka“ je bežné.
   if (unit === "ks" || unit === "lyzica" || unit === "lyzicka" || unit === "pack") return Math.max(0.5, Math.round(q * 2) / 2);
   return Math.round(q * 10) / 10;
@@ -332,11 +337,28 @@ export function rowKey(ing: Pick<Ingredient, "food" | "label">) {
 }
 
 /**
- * Jednotka na nákup. Kniha ukladá „4 strúčiky cesnaku“ ako 4 ks (~670 receptov) – kúpiť treba hlavičku, nie 4 hlavičky.
- * Kusy cesnaku sú preto strúčiky, okrem riadkov s hlávkou („1 hlávka cesnaku“).
+ * Jednotka na nákup. Kniha ukladá počet tak, ako ho píše stránka, ale s jednotkou „ks“ aj vtedy, keď nejde o kus
+ * na kúpu: „4 strúčiky cesnaku“ (~670 riadkov), „4 vetvičky tymianu“, „10 lístkov bazalky“, „8 guľôčok zmrzliny“,
+ * „5 cm zázvoru“, „16 cherry paradajok“. Kúpiť treba hlavičku, zväzok, vaničku, koreň či pár desiatok gramov – nie
+ * 4, 10 či 16 kusov. Text receptu sa nemení; podľa slova za číslom sa len zvolí jednotka, ktorú nákup prepočíta.
  */
+const SUBUNIT: [RegExp, string][] = [
+  [/^vetvi[cč]/, "vetvicka"],
+  [/^st[oô]n(ky|ka|iek|ku)\b/, "stonka"],
+  [/^(l[ií]st(o?k|ky|kov|ky)|list(y|ov|u)?)$/, "list"],
+  [/^gu[lľ][oô][cč]/, "gulocka"],
+  [/^cm$/, "cm"],
+];
 export function shopUnit(ing: Pick<Ingredient, "food" | "unit" | "orig">): string {
-  return ing.food === "cesnak" && ing.unit === "ks" && !/hl[aá]v|hlavi/i.test(ing.orig ?? "") ? "strucik" : ing.unit;
+  if (ing.unit !== "ks") return ing.unit;
+  const orig = (ing.orig ?? "").toLowerCase();
+  if (ing.food === "cesnak") return /hl[aá]v|hlavi/.test(orig) ? "ks" : "strucik";
+  // Prvé slovo za číslom („asi 20 lístkov…“, „8 – 10 guľôčok…“, „20 kusov cherry…“).
+  const word = orig.replace(/^(asi|cca\.?|približne)?[\s\d½¼¾⅓⅔.,/–-]*(ks|kus(y|ov)?)?\s*/, "").split(/[\s,(]/)[0] ?? "";
+  if (ing.food === "paradajky" && word === "cherry") return "cherry";
+  // „6 listov kari“, „2 bobkové listy“ – list je samotná potravina, nie časť hlávky.
+  for (const [re, unit] of SUBUNIT) if (re.test(word) && !(unit === "list" && /list/.test(ing.food))) return unit;
+  return "ks";
 }
 
 export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe | undefined): Row[] {
@@ -411,7 +433,9 @@ export function buyPlan(row: Row): BuyPlan {
   }
   const grams = toGrams(row.food, row.qty, row.unit);
   if (food.loose) {
-    if (row.unit === "ks") {
+    // Kus, alebo časť, ktorá sa na váhu nedá prepočítať („8 listov kapusty“, „20 lístkov šalvie“) → 1 kus (hlávka, zväzok).
+    if (row.unit === "ks" || grams == null) {
+      if (row.unit !== "ks") return { name, cat, qty: 1, unit: "ks", detail: need ? t("rc.needed", { qty: need }) : "", buyLabel: formatAmount(1, "ks") };
       const n = Math.ceil(row.qty);
       return { name, cat, qty: n, unit: "ks", detail: need ? t("rc.needed", { qty: need }) : "", buyLabel: formatAmount(n, "ks") };
     }

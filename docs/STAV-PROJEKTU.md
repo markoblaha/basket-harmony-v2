@@ -1,6 +1,23 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 10. 12. 2026 (Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Zoznam z receptov: zlé množstvá, zdvojené suroviny, iný názov (10. 12. 2026, screenshoty majiteľa, testovacia):**
+Zoznam „Nákup na recepty“ (3 recepty) ukazoval 35 položiek za ~45 €. Príčiny a opravy:
+- *Množstvá na nákup:* kniha ukladá „4 vetvičky tymianu“, „20 lístkov bazalky“, „8 – 10 guľôčok zmrzliny“, „5 cm zázvoru“,
+  „16 cherry paradajok“ ako kusy → nákup z toho robil 4 balenia tymianu, 8 zmrzlín, 16 paradajok (cenník ich ocenil ako
+  16 vaničiek cherry ≈ 38 € – hlavná časť tých ~45 €). `shopUnit` (logic.ts) podľa slova za číslom zvolí jednotku
+  vetvička/stonka/list/guľôčka/cm/cherry: kúpi sa 1 zväzok/balenie/hlávka, cherry na váhu (~15 g/ks → 0,25 kg);
+  v poznámke ostane, koľko chce recept („potrebné 8 guľôčok“). Text receptov sa nemenil. Dotknutých 303 riadkov knihy,
+  všetky prezreté (porovnanie starého a nového nákupu). Údajová chyba v knihe: tom kha kai má „3 cm galangalu“ s qty 1.
+- *Zdvojené suroviny:* `plan_recipes` pri opakovanom pridaní receptu (Orechové slimáky 2× za 15 s) pridal všetko znova.
+  Migrácia `20261210150000_plan_recipes_no_duplicates.sql` (testovacia DB nasadená, **ostrá pri zlúčení**): rovnakú
+  nekúpenú položku (názov, množstvo, jednotka, poznámka) alebo čakajúcu žiadosť preskočí, vráti `skipped`; nič nemaže.
+  Hlásenie v appke: „… ostatné už v ňom boli“ / „Všetky suroviny už v zozname … sú“. Zdvojené riadky v zozname majiteľa
+  v testovacej DB ostali (mazanie len so súhlasom).
+- *Názov:* detail zoznamu sa volá rovnako ako karta na Domove a v Nákupoch („Nákup na recepty“ pri 2+ receptoch).
+Overené: DB test plan_recipes (6 prípadov, fails=0, blok v `core_test.sql`), `npm run check`, e2e `testy/recepty.cjs`
+12/12 (nový krok: recept znova do toho istého zoznamu nezdvojí suroviny, nadpis zoznamu).
 
 **Test backendu s frontendom – Domov, Recepty, Nákupy (10. 12. 2026, pokyn majiteľa, testovacia):**
 DB: časti `core_test.sql` pre domácnosť, zoznamy, nákup, žiadosti, súkromné zoznamy, spájanie, recepty a plán týždňa

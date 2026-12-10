@@ -234,8 +234,14 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
           onClose();
           // späť na Domov: nákup aj naplánovaný recept sa tam rozsvietia
           navigate("/", { state: { fresh: { list: res.list_id, recipe: r.id } } });
+          // Čo už v zozname bolo (recept pridaný znova), databáza druhýkrát nepridá.
+          const added = res.items + res.requests;
           toast.show(
-            L ? t("rk.addedTo", { items: tn("rk.ingredients", cand.length), name: L.name }) : t("rk.newListMade", { name: title, items: tn("rk.ingredients", cand.length) }),
+            !L
+              ? t("rk.newListMade", { name: title, items: tn("rk.ingredients", added) })
+              : !added
+                ? t("rk.allInList", { name: L.name })
+                : t(res.skipped ? "rk.addedToSome" : "rk.addedTo", { items: tn("rk.ingredients", added), name: L.name }),
             "success",
           );
         },

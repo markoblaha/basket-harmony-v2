@@ -13,6 +13,7 @@ import { t, tn } from "@/i18n";
 import { useSetting } from "@/lib/settings";
 import { useTheme } from "@/theme/ThemeProvider";
 import { DishTitle, E, I, IB, Back, useScrolled } from "@/mockup/ui";
+import { recipeTrip } from "./recipeTrip";
 import { shortDish } from "@/lib/dishName";
 import { HelpBtn } from "@/features/help/Help";
 import { Avatars, Btn, eur, eur0, relDay, storeName } from "@/mockup/kit";
@@ -94,7 +95,11 @@ export function ListView({
   const navigate = useNavigate();
   // Späť tam, odkiaľ bol zoznam otvorený (Domov aj Nákupy); recept otvorený zo zoznamu ukáže „‹ názov zoznamu“.
   const back = useBack(t("nav.lists"));
-  useScreenTitle(shortDish(list.name));
+  // Rovnaký názov ako karta na Domove a v Nákupoch: zoznam z receptu s 2+ receptami = „Nákup na recepty“
+  // (inak by sa volal len podľa prvého receptu, hoci obsahuje aj ďalšie).
+  const trip = recipeTrip(list.name, recipePlans.map((p) => p.recipe_name));
+  const title = trip.generic ? trip.title : list.name;
+  useScreenTitle(shortDish(title));
   const toast = useToast();
   const scrolled = useScrolled();
   const g = useTheme().style === "glass";
@@ -323,7 +328,7 @@ export function ListView({
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
             <Back label={back.label} onClick={back.go} />
-            <span className="nbt">{shortDish(list.name)}</span>
+            <span className="nbt">{shortDish(title)}</span>
             <div className="nbr">
               <Avatars people={avatars.slice(0, 3)} sm />
               <HelpBtn screen="list" />
@@ -336,7 +341,7 @@ export function ListView({
         <div className="body" style={{ paddingBottom: dockH + 24 }}>
           <div className="lhead">
             <div className="grow">
-              <DishTitle name={list.name} />
+              <DishTitle name={title} />
               <div className="meta">{meta}</div>
             </div>
           </div>

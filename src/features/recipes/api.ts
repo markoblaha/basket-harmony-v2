@@ -391,7 +391,7 @@ export function usePlanRecipes(householdId: string) {
         p_recipes: input.recipes as unknown as Json,
       });
       if (error) throw error;
-      return data as { list_id: string; items: number; requests: number };
+      return data as { list_id: string; items: number; requests: number; skipped: number };
     },
     // Počká na nové zoznamy – aplikácia hneď otvorí (aj novo vytvorený) zoznam.
     onSuccess: () =>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig } from "./logic";
+import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit } from "./logic";
 import { recipeArt } from "@/mockup/kit";
 import type { Ingredient, Recipe } from "./types";
 
@@ -213,5 +213,39 @@ describe("časy úkonov v kroku (každý zvlášť)", () => {
   it("zverina vo vyhľadávaní", async () => {
     const { interpretQuery } = await import("./logic");
     expect(interpretQuery("guláš zo zveriny").filters.meat).toBe("zverina");
+  });
+});
+
+describe("shopUnit – kusy, ktoré nie sú kusom na kúpu", () => {
+  // Kniha ukladá „8 – 10 guľôčok zmrzliny“ ako 8 ks – nákup z toho robil 8 balení zmrzliny.
+  const line = (food: string, qty: number, orig: string) => ({ food, qty, unit: "ks", orig });
+  const buy = (food: string, qty: number, orig: string) => {
+    const i = line(food, qty, orig);
+    return buyPlan({ key: food, food, name: food, cat: "x", qty, unit: shopUnit(i), sources: [], staple: false });
+  };
+  it("podľa slova za číslom zvolí jednotku", () => {
+    expect(shopUnit(line("tymian", 4, "4 vetvičky čerstvého tymianu"))).toBe("vetvicka");
+    expect(shopUnit(line("bazalka", 20, "asi 20 lístkov čerstvej bazalky"))).toBe("list");
+    expect(shopUnit(line("zmrzlina", 8, "8 – 10 guľôčok vanilkovej zmrzliny"))).toBe("gulocka");
+    expect(shopUnit(line("zeler_stopkovy", 3, "3 stonky stonkového zeleru"))).toBe("stonka");
+    expect(shopUnit(line("zazvor", 5, "5 cm kúsok zázvoru"))).toBe("cm");
+    expect(shopUnit(line("paradajky", 20, "20 kusov cherry paradajok"))).toBe("cherry");
+    expect(shopUnit(line("cesnak", 3, "3 strúčiky cesnaku"))).toBe("strucik");
+    expect(shopUnit(line("cesnak", 1, "1 hlávka cesnaku"))).toBe("ks");
+    // list je samotná potravina; kus je kus; „na plátky“ / „1 cm hrubé“ až za názvom sa nepočíta
+    expect(shopUnit(line("bobkovy_list", 2, "2 bobkové listy"))).toBe("ks");
+    expect(shopUnit(line("kari_listy", 6, "6 listov kari korenia"))).toBe("ks");
+    expect(shopUnit(line("cibula", 2, "2 cibule nakrájané na plátky"))).toBe("ks");
+    expect(shopUnit(line("por", 4, "4 ks stredne veľkého póru, plátky cca 1 cm hrubé"))).toBe("ks");
+    expect(shopUnit({ food: "muka", unit: "g", orig: "200 g múky" })).toBe("g");
+  });
+  it("nákup: 1 zväzok/balenie, cherry na váhu, v poznámke koľko chce recept", () => {
+    expect(buy("tymian", 4, "4 vetvičky tymianu")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 4 vetvičky" });
+    expect(buy("zmrzlina", 8, "8 – 10 guľôčok vanilkovej zmrzliny")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 8 guľôčok" });
+    expect(buy("salvia", 20, "20 lístkov čerstvej šalvie")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 20 listov" });
+    expect(buy("kapusta_biela", 8, "8 listov z bielej kapusty")).toMatchObject({ qty: 1, unit: "ks" });
+    expect(buy("por", 10, "10 cm póru")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 10 cm" });
+    expect(buy("paradajky", 16, "16 cherry paradajok")).toMatchObject({ qty: 0.25, unit: "kg", detail: "potrebné 16 ks" });
+    expect(buy("paradajky", 2, "2 paradajky")).toMatchObject({ qty: 2, unit: "ks" });
   });
 });

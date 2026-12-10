@@ -164,7 +164,23 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
     await until(async () => { const h = await hero.innerText(); return /Smash burger/.test(h) && /Palacinky/.test(h) && new RegExp(`${n2} polož`).test(h); }, "hlavná karta na Domove nemá oba recepty alebo počet");
   });
 
+  await step("Smash burger znova do toho istého zoznamu: suroviny sa nezdvoja; detail zoznamu „Nákup na recepty“", async () => {
+    await page.goto(`${BASE}/recipes/r/smash_burger`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Pridať", exact: true }).click();
+    await page.locator(".app-ovl button, [role=dialog] button", { hasText: "Palacinky (základný recept)" }).first().click();
+    await page.getByRole("button", { name: /^Pridať do „/ }).last().click();
+    await page.getByText(/Všetky suroviny už v zozname/).first().waitFor({ timeout: 10000 });
+    await page.waitForTimeout(1500);
+    const c = await openItems(listId);
+    expect(c === n2, `po druhom pridaní ${c} položiek, čakal som ${n2}`);
+    await page.goto(`${BASE}/lists/${listId}`, { waitUntil: "networkidle" });
+    const head = await page.locator(".lhead").first().innerText();
+    expect(/Nákup na recepty/.test(head), `nadpis zoznamu: ${head.replace(/\n/g, " | ")}`);
+    return `stále ${c} položiek`;
+  });
+
   await step("Domov: Smash burger → Odstrániť z plánu aj so surovinami (DB: zrušený, suroviny preč)", async () => {
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     await planCard("Smash burger").locator("button.hit").click();
     await page.getByRole("button", { name: "Odstrániť z plánu" }).click();
     // suroviny receptu sa načítajú a predvolene označia; ak nie sú označené všetky, označiť

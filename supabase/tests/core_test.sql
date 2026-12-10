@@ -832,6 +832,13 @@ begin
   select count(*) into n2 from public.recipe_plans where household_id = h and status = 'PENDING' and recipe_key in ('segedin', rid::text);
   if (res->>'items')::int = 2 and n = 2 and n2 = 2 then report := report || E'ok: suroviny receptov idú do nového zoznamu a recepty čakajú na uvarenie\n';
   else report := report || 'FAIL: plan_recipes nový ' || res::text || ' ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
+  -- ten istý recept do toho istého zoznamu znova: rovnaké suroviny sa nepridajú druhýkrát, iné množstvo áno
+  res := public.plan_recipes(h, (res->>'list_id')::uuid, null,
+    '[{"name":"Bravčové pliecko","quantity":0.6,"unit":"kg","category_id":"meat_fish"},{"name":" kyslá kapusta","quantity":1,"unit":"ks","note":"potrebné 500 g "},{"name":"Bravčové pliecko","quantity":0.9,"unit":"kg"}]',
+    jsonb_build_array(jsonb_build_object('key', 'segedin', 'name', 'Segedínsky guláš', 'portions', 6)));
+  select count(*) into n from public.shopping_list_items where list_id = (res->>'list_id')::uuid;
+  if (res->>'skipped')::int = 2 and (res->>'items')::int = 1 and n = 3 then report := report || E'ok: recept pridaný znova nezdvojí suroviny v zozname\n';
+  else report := report || 'FAIL: plan_recipes znova ' || res::text || ' ' || n || E'\n'; fails := fails + 1; end if;
   s1 := public.start_shopping(l);
 
   execute 'reset role';
