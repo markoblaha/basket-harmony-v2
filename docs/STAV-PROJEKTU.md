@@ -18,7 +18,7 @@ podržanie) mení `store_key`, názov len ak obchodom začínal. Oprava: hlavič
 nemala pozadie (`useScrolled` v `ui.tsx` sa vyhodnotí hneď). Overené: `npm run check` (522 testov), testy v `core_test.sql`
 (nový blok 11 testov, fails=0 – spustený blok s prípravou, nie celý súbor), prehliadač proti testovacej DB (spojenie, Vrátiť,
 Nespájať po obnovení, Na dnes, nový zoznam s obchodom, zmena obchodu v menu), navigácia 10/10, nákup 10/10, panely 0 nálezov,
-preklikanie 10 vzhľadov × 3 obrazovky 0 nálezov. **Neoverené:** avatary pri dvoch členoch domácnosti (obe domácnosti majú
+preklikanie 10 vzhľadov × 3 obrazovky 0 nálezov. Doplnené po snímkach majiteľa: Domov radí zoznamy ako Nákupy (dnes · týždeň · zmeškané · neskôr), takže „Najbližší nákup“ už nie je 5 dní starý zoznam a dnešné nevypadnú; keď je hlavná karta zmeškaná, volá sa „Zmeškaný nákup“. Na zmeškaných kartách vypadlo „Mešká N dní“ (hovorí to hlavička skupiny a dlaždica dňa; ostalo pre čítačku) – na iPhone sa vedľa „Na dnes“ zmestila len jedna položka. **Neoverené:** avatary pri dvoch členoch domácnosti (obe domácnosti majú
 1 člena), iPhone s VoiceOver. **Pri zlúčení do `main` nasadiť migráciu do ostrej DB.**
 
 **Profesionálne doladenie frontendu (9. 12. 2026, pokyn majiteľa „sprav všetko okrem bodu 3“, testovacia):**

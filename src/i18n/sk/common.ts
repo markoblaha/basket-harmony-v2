@@ -35,6 +35,7 @@ export const skCommon = {
   "home.photo": "Odfotiť",
   "home.shopping": "Nákupy",
   "home.nextShop": "Najbližší nákup",
+  "home.lateShop": "Zmeškaný nákup",
   "home.openCount.one": "{n} otvorený",
   "home.openCount.few": "{n} otvorené",
   "home.openCount.other": "{n} otvorených",

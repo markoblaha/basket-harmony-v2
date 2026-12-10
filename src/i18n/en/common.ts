@@ -36,6 +36,7 @@ export const enCommon: Record<keyof typeof skCommon, string> = {
   "home.photo": "Photo",
   "home.shopping": "Shopping",
   "home.nextShop": "Next shop",
+  "home.lateShop": "Missed shop",
   "home.openCount.one": "{n} open",
   "home.openCount.few": "{n} open",
   "home.openCount.other": "{n} open",

@@ -374,7 +374,7 @@ function ListCard({
   }
 
   // Pre čítačku celá karta jednou vetou (deň je v dlaždici skrytý).
-  const aria = [trip.title, list.planned_for ? dayLabel(list.planned_for) : t("trip.noDay"), store, tn("shop.itemCount", open)].filter(Boolean).join(", ");
+  const aria = [trip.title, list.planned_for ? dayLabel(list.planned_for) : t("trip.noDay"), lateDays > 0 ? tn("hub.late", lateDays) : null, store, tn("shop.itemCount", open)].filter(Boolean).join(", ");
 
   return (
     <div
@@ -397,7 +397,6 @@ function ListCard({
         <div className="grow">
           <div className="lca-t">{trip.title}</div>
           <div className="lca-p">
-            {lateDays > 0 && <span className="lca-lt">{tn("hub.late", lateDays)} · </span>}
             {open > 0 ? (
               <>
                 {preview.join(", ")}

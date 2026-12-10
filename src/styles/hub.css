@@ -47,7 +47,6 @@ html.g[data-pal] .bhm .hub-h {
 /* zmeškaný nákup: medový rámik dňa, „Mešká 2 dni“ v riadku s počtom a malé tlačidlo Na dnes namiesto šípky */
 .bhm .lca.late .hday { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--honey) 60%, transparent); }
 .bhm .lca.late .hday small { color: var(--honey); opacity: 1; }
-.bhm .lca-lt { font-weight: 750; color: var(--honey); }
 .bhm .lca-today {
   position: relative; z-index: 2; flex: none; min-height: 34px; padding: 0 12px; border-radius: 99px;
   font-size: 13.5px; font-weight: 750; color: var(--acc); background: var(--accs); white-space: nowrap;
