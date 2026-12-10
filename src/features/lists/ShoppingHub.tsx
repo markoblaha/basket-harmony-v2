@@ -31,6 +31,7 @@ import { dayLabel, isoDay } from "./dates";
 import { DayTile } from "./DayTile";
 import { ListMenuSheet } from "./ListMenuSheet";
 import { recipeTrip } from "./recipeTrip";
+import { compareTrips, TRIP_BUCKETS, tripBucket } from "./tripOrder";
 import { LiveShopCard } from "./LiveShopCard";
 import { NewListSheet } from "./NewListSheet";
 import { useSetting } from "@/lib/settings";
@@ -89,12 +90,7 @@ export function ShoppingHub() {
     const all = lists.data ?? [];
     const open = all
       .filter((l) => !l.completed_at)
-      .sort(
-        (a, b) =>
-          (a.planned_for ?? "9999").localeCompare(b.planned_for ?? "9999") ||
-          (a.planned_time ?? "99").localeCompare(b.planned_time ?? "99") ||
-          b.created_at.localeCompare(a.created_at),
-      );
+      .sort((a, b) => compareTrips(a, b));
     const history = all.filter((l) => l.completed_at);
     return { open, history };
   }, [lists.data]);
@@ -110,21 +106,11 @@ export function ShoppingHub() {
   const recipesOf = (listId: string) => [...new Set((plans.data ?? []).filter((p) => p.list_id === listId && p.status === "PENDING").map((p) => p.recipe_name))];
 
   // Skupiny podľa dňa nákupu: Dnes · Tento týždeň · Zmeškané (najnovšie hore) · Neskôr a bez dňa · prázdne zbalené na konci.
+  // Poradie aj skupiny podľa dňa sú spoločné s Domovom (tripOrder.ts).
   const today = isoDay(new Date());
-  const week = isoDay(new Date(Date.now() + 6 * 86_400_000));
   const isEmpty = (l: ShoppingList) => !sessionByList.get(l.id) && stats.data?.get(l.id)?.open === 0;
-  const bucket = (l: ShoppingList) =>
-    sessionByList.get(l.id) ? "today"
-    : isEmpty(l) ? "empty"
-    : !l.planned_for ? "later"
-    : l.planned_for === today ? "today"
-    : l.planned_for < today ? "past"
-    : l.planned_for <= week ? "week"
-    : "later";
-  const groups: [string, ShoppingList[]][] = (["today", "week", "past", "later", "empty"] as const).map((k) => {
-    const v = open.filter((l) => !liveIds.has(l.id) && bucket(l) === k);
-    return [k, k === "past" ? v.reverse() : v];
-  });
+  const bucket = (l: ShoppingList) => (sessionByList.get(l.id) ? "today" : isEmpty(l) ? "empty" : tripBucket(l.planned_for));
+  const groups: [string, ShoppingList[]][] = ([...TRIP_BUCKETS, "empty"] as const).map((k) => [k, open.filter((l) => !liveIds.has(l.id) && bucket(l) === k)]);
 
   // Odhady všetkých kariet naraz – karta aj súčet skupiny počítajú z tých istých položiek.
   const priced = open.filter((l) => !liveIds.has(l.id) && openOf(l) > 0);

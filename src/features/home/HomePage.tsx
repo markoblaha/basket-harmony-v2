@@ -19,6 +19,7 @@ import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanAc
 import { art } from "@/features/recipes/mk";
 import { isoDay } from "@/features/lists/dates";
 import { recipeTrip } from "@/features/lists/recipeTrip";
+import { compareTrips } from "@/features/lists/tripOrder";
 import { useHubSessions, useListStats, useLists, useStartShopping, type ShoppingList } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
@@ -152,20 +153,6 @@ const stopThen = (fn: () => void) => (e: React.MouseEvent) => {
   fn();
 };
 
-/**
- * Poradie otvorených zoznamov ako na obrazovke Nákupy: dnes · tento týždeň · zmeškané (najnovšie hore) · neskôr a bez dňa.
- * Zmeškaný zoznam spred piatich dní nesmie byť „najbližší nákup“ a vytlačiť z Domova dnešné.
- */
-function byPlan(a: ShoppingList, b: ShoppingList) {
-  const today = isoDay(new Date());
-  const week = isoDay(new Date(Date.now() + 6 * 86_400_000));
-  const rank = (d: string | null) => (!d ? 3 : d === today ? 0 : d < today ? 2 : d <= week ? 1 : 3);
-  const ra = rank(a.planned_for);
-  const rb = rank(b.planned_for);
-  if (ra !== rb) return ra - rb;
-  const day = (a.planned_for ?? "9999").localeCompare(b.planned_for ?? "9999");
-  return (ra === 2 ? -day : day) || (a.planned_time ?? "99").localeCompare(b.planned_time ?? "99") || b.created_at.localeCompare(a.created_at);
-}
 
 export function HomePage() {
   const { household } = useHousehold();
@@ -214,7 +201,7 @@ export function HomePage() {
     const all = lists.data ?? [];
     const now = Date.now();
     return {
-      open: all.filter((l) => !l.completed_at).sort(byPlan),
+      open: all.filter((l) => !l.completed_at).sort((a, b) => compareTrips(a, b)),
       missing: all
         .filter((l) => l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= MONTH_MS)
         .sort((a, b) => (b.completed_at ?? "").localeCompare(a.completed_at ?? "")),
