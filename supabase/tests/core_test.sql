@@ -662,6 +662,38 @@ begin
 
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
+  -- meranie presnosti odhadu (migrácia 20261213130000): odhad pri začatí nákupu vs. spárované riadky bločku
+  perform public.save_list_estimate(ls, 5.30, 4.60, 6.20, 4, 5, '[
+    {"n":"Banány","q":1,"u":"kg","v":1.40,"p":[]},
+    {"n":"Jogurt biely","q":1,"u":"ks","v":1.20,"p":["nie-je-id"]},
+    {"n":"Pivo","q":1,"u":"ks","v":1.50},
+    {"n":"Mlieko","q":1,"u":"l","v":1.20},
+    {"n":"Soľ","q":1,"u":"ks","v":null}]'::jsonb);
+  res := public.estimate_accuracy(h);
+  select count(*) into n from jsonb_array_elements(res) x
+   where x->>'list_id' = ls::text and (x->>'est')::numeric = 4.10 and (x->>'act')::numeric = 4.90
+     and (x->>'missing')::numeric = 1.20 and (x->>'off_list')::numeric = 1.20 and (x->>'matched')::int = 3;
+  if n = 1 then report := report || E'ok: odhad z nákupu sa porovná len so spárovanými riadkami bločku, zvyšok je „mimo zoznamu“\n';
+  else report := report || 'FAIL: estimate_accuracy ' || coalesce(res::text, 'null') || E'\n'; fails := fails + 1; end if;
+  perform public.save_list_estimate(ls, 6.00, null, null, 4, 5, '[]'::jsonb);
+  select count(*) into n from public.list_estimates where list_id = ls and total = 6.00;
+  select count(*) into n2 from public.list_estimates where list_id = ls;
+  if n = 1 and n2 = 1 then report := report || E'ok: ďalšie začatie nákupu odhad prepíše (jeden na zoznam)\n';
+  else report := report || E'FAIL: prepísanie odhadu\n'; fails := fails + 1; end if;
+  err := null; begin perform public.save_list_estimate(ls, 1, null, null, 6, 5, '[]'::jsonb); exception when others then err := sqlerrm; end;
+  if err = 'INVALID_INPUT' then report := report || E'ok: nezmyselný odhad sa neuloží\n';
+  else report := report || 'FAIL: save_list_estimate zlý vstup -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin update public.list_estimates set total = 0 where list_id = ls; exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: uložený odhad nemožno meniť priamo\n';
+  else report := report || 'FAIL: priamy zápis odhadu -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  err := null; begin perform public.save_list_estimate(ls, 1, null, null, 0, 0, '[]'::jsonb); exception when others then err := sqlerrm; end;
+  select count(*) into n from public.list_estimates where list_id = ls;
+  txt := null; begin perform public.estimate_accuracy(h); exception when others then txt := sqlerrm; end;
+  if err = 'NOT_FOUND' and txt = 'NOT_FOUND' and n = 0 then report := report || E'ok: cudzí odhad nezapíše ani nevidí presnosť cudzej domácnosti\n';
+  else report := report || 'FAIL: cudzí odhad -> ' || coalesce(err, 'prešlo') || ' / ' || coalesce(txt, 'prešlo') || ' / ' || n || E'\n'; fails := fails + 1; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+
   perform public.add_item(ls, 'Zabudnuté mlieko');
   select completed_at into t from public.shopping_lists where id = ls;
   if t is null then report := report || E'ok: pridanie položky vráti nákup z histórie\n';

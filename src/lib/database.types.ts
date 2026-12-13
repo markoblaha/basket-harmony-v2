@@ -277,6 +277,24 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      list_estimates: {
+        // Odhad zoznamu uložený pri začatí nákupu (zapisuje len save_list_estimate).
+        Row: {
+          list_id: string;
+          household_id: string;
+          created_by: string | null;
+          created_at: string;
+          total: number;
+          lo: number | null;
+          hi: number | null;
+          priced: number;
+          items: number;
+          lines: Json;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       ai_usage: {
         Row: {
           cost_usd: number;
@@ -426,6 +444,11 @@ export type Database = {
       accept_request: { Args: { p_request_id: string }; Returns: Json };
       ai_allow: { Args: { p_household_id: string; p_fn: string }; Returns: undefined };
       item_catalog: { Args: { p_household_id: string }; Returns: Json };
+      save_list_estimate: {
+        Args: { p_list_id: string; p_total: number; p_lo: number | null; p_hi: number | null; p_priced: number; p_items: number; p_lines: Json };
+        Returns: undefined;
+      };
+      estimate_accuracy: { Args: { p_household_id: string }; Returns: Json };
       prepare_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
       save_push_subscription: { Args: { p_endpoint: string; p_p256dh: string; p_auth: string; p_locale: string; p_prefs: Json }; Returns: undefined };
       remove_push_subscription: { Args: { p_endpoint: string }; Returns: undefined };
