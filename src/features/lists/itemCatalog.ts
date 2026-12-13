@@ -413,11 +413,16 @@ export function unitPrice(r: Resolved, storeKey: string | null, keyOf: (s: strin
   const here = storeKey ? cands.map((x) => ({ ...x, buys: x.buys.filter((b) => key(b) === storeKey) })).filter((x) => x.buys.length) : [];
   const pool = here.length ? here : cands;
   const byUse = (a: (typeof pool)[number], b: (typeof pool)[number]) => b.buys.length - a.buys.length || b.buys[b.buys.length - 1]!.d.localeCompare(a.buys[a.buys.length - 1]!.d);
-  const chosen = [...pool].sort(byUse)[0]!;
   const lastOf = (buys: Buy[]) => {
     const reg = clean(buys.filter((b) => !b.a));
     return (reg.length ? reg : buys)[(reg.length ? reg : buys).length - 1]!;
   };
+  // Výrobok: ten, ktorý domácnosť kupuje najčastejšie. Keď taký nie je (3 a viac výrobkov rovnako často, typicky
+  // po 1 nákupe), ten s prostrednou cenou – naposledy kúpený môže byť výnimka (teľacie párky za 12 € namiesto
+  // bežných za 2 €). Test na ostrých bločkoch 13. 12.: 84 % chyby odhadu „Párky/Pivo/Klobása“ bol iný výrobok druhu.
+  const sorted = [...pool].sort(byUse);
+  const tied = sorted.filter((x) => x.buys.length === sorted[0]!.buys.length);
+  const chosen = tied.length < 3 ? sorted[0]! : [...tied].sort((a, b) => packPrice(lastOf(a.buys)) - packPrice(lastOf(b.buys)))[Math.floor((tied.length - 1) / 2)]!;
   // nákupy výrobku v jednej jednotke (väčšina rozhodne, či je vážený) – „banány“ raz na kusy, raz na váhu sa nemiešajú
   const raw = cands.find((x) => x.p.id === chosen.p.id)!.buys;
   const weighed = raw.filter(isWeighed).length * 2 >= raw.length;

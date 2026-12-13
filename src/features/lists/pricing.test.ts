@@ -195,3 +195,23 @@ describe("potraviny z databázy receptov (jeden zdroj pravdy)", () => {
   });
   it("neznáma vec nemá potravinu (nič sa nedomýšľa)", () => expect(foodHint("Toaletný papier")).toBeNull());
 });
+
+describe("výber výrobku druhu", () => {
+  it("bez jasného obľúbeného (všetky po 1 nákupe) prostredná cena, nie naposledy kúpený drahý", () => {
+    const c = buildCatalog([
+      prod("Bravčové párky", "Párky", null, [{ d: day(40), t: 1.99, p: 1.99 }], "deli_chilled"),
+      prod("Kuracie párky", "Párky", null, [{ d: day(30), t: 2.49, p: 2.49 }], "deli_chilled"),
+      prod("Teľacie párky Baby beef", "Párky", null, [{ d: day(2), t: 12, p: 12 }], "deli_chilled"),
+    ]);
+    const e = estimate(resolveName(c, "Párky"), 1, null, "lidl", keyOf, now, null)!;
+    expect(e.v).toBe(2.49);
+    expect(e.price.product.name).toBe("Kuracie párky");
+  });
+  it("výrobok kupovaný najčastejšie má prednosť", () => {
+    const c = buildCatalog([
+      prod("Bravčové párky", "Párky", null, packed(1.99, 3), "deli_chilled"),
+      prod("Teľacie párky Baby beef", "Párky", null, [{ d: day(2), t: 12, p: 12 }], "deli_chilled"),
+    ]);
+    expect(estimate(resolveName(c, "Párky"), 1, null, "lidl", keyOf, now, null)!.v).toBe(1.99);
+  });
+});
