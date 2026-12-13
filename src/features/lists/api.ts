@@ -624,7 +624,7 @@ export function useItemCatalog(householdId: string) {
       const { data, error } = await supabase.rpc("item_catalog", { p_household_id: householdId });
       if (error) throw error;
       const rows = (data ?? []) as unknown as CatProduct[];
-      return buildCatalog(rows.map((p) => ({ ...p, buys: p.buys.map((b) => ({ ...b, t: Number(b.t), q: b.q == null ? null : Number(b.q) })) })));
+      return buildCatalog(rows.map((p) => ({ ...p, buys: p.buys.map((b) => ({ ...b, t: Number(b.t), q: b.q == null ? null : Number(b.q), z: b.z == null ? null : Number(b.z) })) })));
     },
   });
 }

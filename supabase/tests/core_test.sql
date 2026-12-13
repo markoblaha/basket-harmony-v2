@@ -1045,6 +1045,24 @@ begin
   begin txt := public.item_catalog(h)::text; exception when others then err := sqlerrm; end;
   if err is null and left(txt, 1) = '[' then report := report || E'ok: člen vidí katalóg položiek svojej domácnosti\n';
   else report := report || 'FAIL: item_catalog člen -> ' || coalesce(err, txt, 'null') || E'\n'; fails := fails + 1; end if;
+  -- záloha za plechovku z riadku za nápojom (migrácia 20261213110000)
+  select * into rg from public.register_receipt(h, repeat('e', 64));
+  execute 'reset role';
+  rrec := public.save_receipt_extraction(rg.receipt_id, jsonb_build_object(
+    'store_name', 'Lidl', 'purchased_on', (current_date - 3)::text, 'total', 9.10,
+    'items', jsonb_build_array(
+      jsonb_build_object('name', 'Pivo Testovacie 0,5l plech', 'quantity', 6, 'unit', 'ks', 'line_total', 6.90, 'category_id', 'alcohol'),
+      jsonb_build_object('name', 'Záloh. plechovka', 'quantity', 6, 'unit', 'ks', 'line_total', 0.90, 'category_id', 'deposit'),
+      jsonb_build_object('name', 'Rožok testovací', 'quantity', 1, 'unit', 'ks', 'line_total', 0.80, 'category_id', 'bakery'),
+      jsonb_build_object('name', 'Záloha za fľaše', 'quantity', 1, 'unit', 'ks', 'line_total', 0.50, 'category_id', 'deposit'))));
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select count(*) filter (where e->>'name' ilike '%pivo testov%' and b->>'z' = '0.15' and (b->>'p')::numeric = 1.15),
+         count(*) filter (where e->>'name' ilike '%rožok testov%' and b->>'z' is not null)
+    into n, n2
+    from jsonb_array_elements(public.item_catalog(h)) e, jsonb_array_elements(e->'buys') b;
+  if n = 1 and n2 = 0 then report := report || E'ok: cenník pozná zálohu za plechovku z riadku za nápojom, cudziu zálohu nepriradí\n';
+  else report := report || 'FAIL: záloha v item_catalog ' || rrec.status::text || ' ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
   execute 'reset role';
   perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
