@@ -14,7 +14,8 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
-import { useMissingSizes, useOverview, type Overview } from "./api";
+import { useEstimateAccuracy, useMissingSizes, useOverview, type Overview } from "./api";
+import { AccuracyCard } from "./accuracy";
 import { BudgetSheet, CatRows, MissingReceipts, cat, perTitle, usePer, type Per } from "./money";
 import { DaysCard, Donut, PaceCard, Timeline } from "./charts";
 import { useTimeline } from "./timeline";
@@ -54,6 +55,7 @@ export function MoneyPage() {
   const ov = useOverview(household.id, period);
   const tl = useTimeline(household.id, per, off, show);
   const missing = useMissingSizes(household.id).data?.length ?? 0;
+  const acc = useEstimateAccuracy(household.id).data ?? [];
   const [budgetOpen, setBudgetOpen] = useState(false);
   // Ručný výdavok bez bločku (trh, hotovosť…) – priamo z Výdavkov, kam patrí.
   const [manualOpen, setManualOpen] = useState(false);
@@ -327,6 +329,7 @@ export function MoneyPage() {
                 ))}
               </>
             )}
+            {off === 0 && <AccuracyCard trips={acc} g={g} />}
             <div className={`lst${g ? " glass2" : ""}`}>
               <button type="button" className="row tap" onClick={() => navigate("/receipts")}>
                 <span className="th">

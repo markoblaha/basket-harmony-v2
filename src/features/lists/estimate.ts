@@ -31,7 +31,7 @@ export function useEstimator(householdId: string): Estimator {
  * hľadala ceny odznova a výpočty závislé od odhadu (ceny kariet receptov) by sa opakovali pri každom vykreslení.
  */
 let estMemo: { catalog: ItemCatalog | undefined; val: Estimator } | null = null;
-function estimatorFor(catalog: ItemCatalog | undefined): Estimator {
+export function estimatorFor(catalog: ItemCatalog | undefined): Estimator {
   if (estMemo && estMemo.catalog === catalog) return estMemo.val;
   const cache = new Map<string, Resolved | null>();
   const resolve = (name: string) => {

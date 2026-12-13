@@ -324,6 +324,10 @@ export function useStartShopping(listId: string) {
       if (error) throw error;
       return data;
     },
+    // Odhad v čase začatia nákupu sa uloží na meranie presnosti (porovnanie s bločkom). Načíta sa až tu, nič nezdrží.
+    onSuccess: (session) => {
+      void import("./estimateSnapshot").then((m) => m.saveEstimate(qc, listId, session as Session | null)).catch(() => undefined);
+    },
     onSettled: () => qc.invalidateQueries({ queryKey: listKeys.session(listId) }),
   });
 }
@@ -616,7 +620,12 @@ export function useUploadTripReceipt(householdId: string) {
  * (všeobecná / druh / značka) a odhadne cenu. Bez katalógu zoznam funguje ďalej, len bez cien.
  */
 export function useItemCatalog(householdId: string) {
-  return useQuery({
+  return useQuery(catalogQuery(householdId));
+}
+
+/** Dotaz na katalóg – aj mimo komponentu (uloženie odhadu pri začatí nákupu berie katalóg z tej istej pamäte). */
+export function catalogQuery(householdId: string) {
+  return {
     queryKey: listKeys.catalog(householdId),
     staleTime: 10 * 60_000,
     retry: false,
@@ -626,5 +635,5 @@ export function useItemCatalog(householdId: string) {
       const rows = (data ?? []) as unknown as CatProduct[];
       return buildCatalog(rows.map((p) => ({ ...p, buys: p.buys.map((b) => ({ ...b, t: Number(b.t), q: b.q == null ? null : Number(b.q), z: b.z == null ? null : Number(b.z) })) })));
     },
-  });
+  };
 }

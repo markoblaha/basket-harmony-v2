@@ -651,6 +651,39 @@ export function useMissingSizes(householdId: string) {
   });
 }
 
+/** Jeden nákup v prehľade presnosti odhadu (estimate_accuracy, sumy v €, err = (odhad − skutočnosť) / skutočnosť). */
+export type AccuracyTrip = {
+  list_id: string;
+  name: string;
+  date: string | null;
+  store: string | null;
+  total: number;
+  lo: number | null;
+  hi: number | null;
+  priced: number;
+  items: number;
+  matched: number;
+  est: number;
+  act: number;
+  missing: number;
+  receipt: number | null;
+  off_list: number;
+  err: number | null;
+};
+
+/** Presnosť odhadu: posledných 20 nákupov s uloženým odhadom a bločkom. Kľúč invaliduje aj uloženie odhadu. */
+export function useEstimateAccuracy(householdId: string) {
+  return useQuery({
+    queryKey: ["estimate-accuracy", householdId] as const,
+    staleTime: 10 * 60_000,
+    queryFn: async (): Promise<AccuracyTrip[]> => {
+      const { data, error } = await supabase.rpc("estimate_accuracy", { p_household_id: householdId });
+      if (error) throw error;
+      return (data ?? []) as unknown as AccuracyTrip[];
+    },
+  });
+}
+
 /** Denné súčty pre časovú os a priebeh mesiaca (bez filtra = ako veľká suma prehľadu). */
 export function useDaily(householdId: string, from: string, to: string, categoryId: string | null = null, storeKey: string | null = null) {
   return useQuery({
