@@ -1,6 +1,22 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Odhad ceny nákupu – presnejší výpočet, recepty, záloha, meranie presnosti (13. 12. 2026, pokyn majiteľa, vetva
+`claude/shopping-list-pricing-logic-m1xfev`, PR #4):** celý popis, pravidlá, čísla z ostrých dát a škálovanie je
+v **`docs/ODHAD-CIEN.md`** – pri otázkach na odhad cien čítaj ten.
+- *Výpočet:* celé balenia (50 g masla = 1 balenie), kusy cez databázu potravín (cibuľa 2 × 120 g, 10 vajec = 1 balenie),
+  záloha za obal z bločku, strážca nezmyselných cien, súčet s pokrytím „~31 € za 9 z 23“; bez jasného obľúbeného
+  výrobku druhu sa berie prostredná cena (ostré bločky: 84 % chyby „Párky/Pivo/Klobása“ bol iný výrobok).
+- *Recepty:* položka si v DB pamätá recepty (`recipe_keys`), ručne zmenené množstvo ostane (`qty_manual`), súčasné
+  pridávanie chráni `STALE_LIST`; cherry paradajky a čerstvý tymian sú samostatné výrobky.
+- *Meranie:* pri začatí nákupu sa uloží odhad (`list_estimates`), Výdavky → „Presnosť odhadu“ ho porovnajú s bločkom.
+- *Migrácie* `20261213100000_list_item_recipe_keys`, `…110000_item_catalog_deposit_history`, `…120000_price_facts_since`,
+  `…130000_list_estimates`: testovacia DB nasadená, **ostrá pri zlúčení do `main` (pred nasadením appky)**.
+Overené: `npm run check` (581 testov), `core_test.sql` na testovacej DB (všetko ok okrem kontroly, ktorú pokazilo vynechanie
+`delete`), spätný test na ostrých bločkoch (iba čítanie): známy výrobok stredná odchýlka 1,8 %, napísaný druh 14,7 %
+(predtým 17,6 %). Cieľ „80 % nákupov v ±15 %“ splnený pre známy výrobok, pre všeobecný druh nie (53 %) – vysvetlenie
+v dokumente.
 
 **Zoznam z receptov: jeden názov všade, zlúčenie rovnakej suroviny (10. 12. 2026, pokyn majiteľa, testovacia):**
 - *Názov:* zoznam založený z receptu sa v DB volá podľa prvého receptu (AddRecipeSheet ho tak pomenuje a názov sa potom
