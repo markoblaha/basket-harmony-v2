@@ -5,6 +5,7 @@
 export const skErrors = {
   "error.NOT_AUTHENTICATED": "Prihlásenie vypršalo. Prihlás sa znova.",
   "error.NOT_FOUND": "Táto vec už neexistuje alebo k nej nemáš prístup.",
+  "error.STALE_LIST": "Zoznam medzitým zmenil niekto iný. Skús to ešte raz – appka už počíta s novým stavom.",
   "error.FORBIDDEN": "Na túto akciu nemáš oprávnenie.",
   "error.VALIDATION": "Skontroluj zadané údaje.",
   "error.INVALID_INPUT": "Správa je prázdna alebo príliš dlhá (najviac 300 znakov).",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit, listEntries, sharedRecount, toListEntry } from "./logic";
+import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit, listEntries, sharedRecount, toListEntry, isForRecipe } from "./logic";
 import { recipeArt } from "@/mockup/kit";
 import type { Ingredient, Recipe } from "./types";
 
@@ -287,9 +287,44 @@ describe("listEntries – recept do zoznamu, v ktorom už sú iné recepty", () 
     const sum = entry(both, "cibula");
     const merged = [{ id: "i1", name: sum.name, status: "OPEN", note: sum.note, quantity: sum.quantity, unit: sum.unit }];
     const plans2 = [...listPlans, { recipeId: "paprikas", name: "Kurací paprikáš", portions: 4 }];
-    const { updates, undo } = sharedRecount(merged, "Kurací paprikáš", plans2, find);
+    const { updates, undo } = sharedRecount(merged, { key: "paprikas", name: "Kurací paprikáš" }, plans2, find);
     expect(updates).toHaveLength(1);
     expect(updates[0]).toMatchObject({ name: "", merge_id: "i1", merge_quantity: seg.quantity, merge_note: seg.note });
     expect(undo[0]).toMatchObject({ merge_id: "i1", merge_quantity: sum.quantity, merge_note: sum.note });
+    // staršia položka (bez kľúčov): prepočet ju prepojí so zvyšným receptom, Vrátiť vráti pôvodný stav
+    expect(updates[0]).toMatchObject({ merge_keys: ["segedin"], merge_expect: null });
+    expect(undo[0]).toMatchObject({ merge_keys: null, merge_expect: ["segedin"] });
+  });
+  it("odobratie receptu podľa uložených kľúčov – poznámka nerozhoduje", () => {
+    const sum = entry(both, "cibula");
+    const merged = [{ id: "i1", name: sum.name, status: "OPEN", note: "moja poznámka", quantity: sum.quantity, unit: sum.unit, recipe_keys: ["paprikas", "segedin"] }];
+    const plans2 = [...listPlans, { recipeId: "paprikas", name: "Kurací paprikáš", portions: 4 }];
+    const { updates, undo } = sharedRecount(merged, { key: "paprikas", name: "Kurací paprikáš" }, plans2, find);
+    expect(updates[0]).toMatchObject({ merge_id: "i1", merge_quantity: seg.quantity, merge_keys: ["segedin"], merge_expect: ["paprikas", "segedin"] });
+    expect(undo[0]).toMatchObject({ merge_keys: ["paprikas", "segedin"], merge_expect: ["segedin"] });
+  });
+  it("nová položka nesie kľúče receptov, zlúčenie pošle nové aj videné kľúče", () => {
+    expect(seg.recipes).toEqual(["segedin"]);
+    expect(entry(both, "cibula").recipes).toEqual(["paprikas", "segedin"]);
+    const keyed = [{ ...items[0]!, note: "bez poznámky receptu", recipe_keys: ["segedin"] }];
+    const cib = listEntries(papRows, [{ recipeId: "paprikas", portions: 4 }], listPlans, keyed, find).find((e) => e.name === seg.name)!;
+    expect(cib).toMatchObject({ merge_id: "i1", merge_keys: ["paprikas", "segedin"], merge_expect: ["segedin"] });
+  });
+});
+
+describe("isForRecipe – položka zoznamu a recept", () => {
+  it("uložené kľúče majú prednosť pred poznámkou", () => {
+    expect(isForRecipe({ note: "na Guláš", recipe_keys: ["rizoto"] }, "gulas", "Guláš")).toBe(false);
+    expect(isForRecipe({ note: null, recipe_keys: ["gulas"] }, "gulas", "Guláš")).toBe(true);
+  });
+  it("staršia položka: celý názov receptu v poznámke, nie jeho časť", () => {
+    expect(isForRecipe({ note: "potrebné 2 ks · na Palacinky s džemom" }, "p", "Palacinky")).toBe(false);
+    expect(isForRecipe({ note: "potrebné 2 ks · na Palacinky s džemom" }, "p", "Palacinky s džemom")).toBe(true);
+    expect(isForRecipe({ note: "na Guláš, Palacinky" }, "p", "Palacinky")).toBe(true);
+    expect(isForRecipe({ note: "na Guláš, Palacinky" }, "g", "Guláš")).toBe(true);
+    expect(isForRecipe({ note: "na Bravčový guláš" }, "g", "guláš")).toBe(false);
+    expect(isForRecipe({ note: "na Guláš · bez laktózy" }, "g", "Guláš")).toBe(true);
+    expect(isForRecipe({ note: "needed 2 pcs · for Goulash" }, "g", "Goulash")).toBe(true);
+    expect(isForRecipe({ note: "od babky" }, "g", "Guláš")).toBe(false);
   });
 });

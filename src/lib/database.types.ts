@@ -358,6 +358,10 @@ export type Database = {
           purchased_at: string | null;
           purchased_by: string | null;
           quantity: number | null;
+          /** množstvo položky z receptu zmenil človek ručne – recepty menia len poznámku */
+          qty_manual: boolean;
+          /** kľúče receptov (recipe_plans.recipe_key), pre ktoré položka je; null = nie z receptu / staršia */
+          recipe_keys: string[] | null;
           status: Database["public"]["Enums"]["item_status"];
           unit: string | null;
           updated_at: string;

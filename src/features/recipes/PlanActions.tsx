@@ -21,7 +21,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { E, I } from "@/mockup/ui";
 import { Btn } from "@/mockup/kit";
 import { useCookRecipe, usePlanRecipes, useRecipePlans, useRecipes, useRemovePlan, useSetPlanStatus, type RecipePlan } from "./api";
-import { sharedRecount } from "./logic";
+import { isForRecipe, sharedRecount } from "./logic";
 import { useListPlans } from "./useListEntries";
 import { art } from "./mk";
 import { PlanSheet } from "./sheets";
@@ -66,16 +66,17 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
   const r = p ? recipes.find(p.recipe_key) : undefined;
   const a = art(r ?? { id: p?.recipe_key ?? "", name: p?.recipe_name ?? "", mine: false });
 
-  // Suroviny receptu v jeho nákupe: poznámka „… · na <recept>“ (rovnako ich zoskupuje zoznam).
-  const others = plans.filter((x) => x.status === "PENDING" && x.id !== p?.id).map((x) => x.recipe_name);
+  // Suroviny receptu v jeho nákupe: podľa prepojenia s receptami (staršie položky podľa poznámky „… · na <recept>“),
+  // rovnako ich zoskupuje zoznam.
+  const others = plans.filter((x) => x.status === "PENDING" && x.id !== p?.id && x.recipe_key !== p?.recipe_key);
   const ing = useMemo(
     () =>
       p
         ? items
-            .filter((it) => !!it.note && it.note.includes(p.recipe_name))
-            .map((it) => ({ it, bought: it.status !== "OPEN", shared: others.find((o) => o !== p.recipe_name && it.note!.includes(o)) ?? null }))
+            .filter((it) => isForRecipe(it, p.recipe_key, p.recipe_name))
+            .map((it) => ({ it, bought: it.status !== "OPEN", shared: others.find((o) => isForRecipe(it, o.recipe_key, o.recipe_name))?.recipe_name ?? null }))
         : [],
-    [items, p?.recipe_name, others.join("|")], // eslint-disable-line react-hooks/exhaustive-deps
+    [items, p?.recipe_key, p?.recipe_name, others.map((o) => o.recipe_key).join("|")], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const openIng = ing.filter((x) => !x.bought);
 
@@ -119,7 +120,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
     // Riadky spoločné s inými receptami (ostávajú): množstvo len pre zvyšné recepty, nie aj pre odobratý.
     const recount = sharedRecount(
       openIng.filter((x) => !pick.has(x.it.id)).map((x) => x.it),
-      p.recipe_name,
+      { key: p.recipe_key, name: p.recipe_name },
       listPlans,
       recipes.find,
     );

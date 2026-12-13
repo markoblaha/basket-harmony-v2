@@ -20,6 +20,7 @@ import { Avatars, Btn, eur, eur0, relDay, storeName } from "@/mockup/kit";
 import { art as recipeArtOf } from "@/features/recipes/mk";
 import { openVoice } from "@/features/voice/open";
 import type { RecipePlan } from "@/features/recipes/api";
+import { isForRecipe } from "@/features/recipes/logic";
 import { useDeleteItem, useUpdateItem, type Item, type ShoppingList } from "./api";
 import { estLabel, listTotals, useEstimator } from "./estimate";
 import { StoreCompareTip } from "./StoreCompare";
@@ -168,12 +169,12 @@ export function ListView({
   });
   const done = items.filter((i) => i.status !== "OPEN" && !hidden.has(i.id)).sort((a, b) => (b.purchased_at ?? "").localeCompare(a.purchased_at ?? ""));
 
-  // Suroviny receptov: poznámka „na Guláš“ (rc.forRecipe) → skupina s receptom.
+  // Suroviny receptov: prepojenie s receptom (staršie položky poznámka „na Guláš“, rc.forRecipe) → skupina s receptom.
   const groupOf = useMemo(() => {
     const m = new Map<string, { label: string; plan: RecipePlan; note: string | null }>();
     for (const it of shownOpen) {
       if (!it.note) continue;
-      const hit = recipePlans.filter((p) => it.note!.includes(p.recipe_name));
+      const hit = recipePlans.filter((p) => isForRecipe(it, p.recipe_key, p.recipe_name));
       if (!hit.length) continue;
       const label = hit.map((p) => p.recipe_name).join(", ");
       const tag = t("rc.forRecipe", { names: label });

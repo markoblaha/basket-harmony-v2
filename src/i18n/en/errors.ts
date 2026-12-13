@@ -3,6 +3,7 @@ import type { skErrors } from "../sk/errors";
 export const enErrors: Record<keyof typeof skErrors, string> = {
   "error.NOT_AUTHENTICATED": "Your session has expired. Please sign in again.",
   "error.NOT_FOUND": "This item no longer exists or you don't have access to it.",
+  "error.STALE_LIST": "Someone else changed the list in the meantime. Try again – the app now uses the updated list.",
   "error.FORBIDDEN": "You don't have permission to do this.",
   "error.VALIDATION": "Check the details you entered.",
   "error.INVALID_INPUT": "The message is empty or too long (300 characters at most).",

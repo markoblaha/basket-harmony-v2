@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getLocale } from "@/i18n";
 import { supabase } from "@/lib/supabase";
+import { errorCode } from "@/lib/errors";
 import { currentHouseholdId } from "@/features/household/current";
 import type { Json } from "@/lib/database.types";
 import { injectBookPics } from "./kniha";
@@ -371,7 +372,14 @@ export function useRecipePlans(householdId: string) {
 }
 
 /** Položka do zoznamu; s merge_* prepíše riadok, ktorý už v zozname je (zlúčenie surovín viacerých receptov). */
-export type PlanItem = { name: string; quantity: number; unit: string; category_id: string; note: string; merge_id?: string; merge_quantity?: number; merge_unit?: string; merge_note?: string };
+export type PlanItem = {
+  name: string; quantity: number; unit: string; category_id: string; note: string;
+  /** kľúče receptov, pre ktoré nová položka je (shopping_list_items.recipe_keys) */
+  recipes?: string[];
+  merge_id?: string; merge_quantity?: number; merge_unit?: string; merge_note?: string;
+  /** recepty prepočítaného riadku; merge_expect = kľúče, ktoré appka videla (inak STALE_LIST) */
+  merge_keys?: string[] | null; merge_expect?: string[] | null;
+};
 export type PlanInput = {
   listId: string | null;
   newList: { name: string; planned_for: string | null; note: string } | null;
@@ -404,6 +412,8 @@ export function usePlanRecipes(householdId: string) {
         // aj keď Domov ešte nie je otvorený – po návrate z receptu ukáže nový nákup hneď so správnym počtom
         qc.invalidateQueries({ queryKey: ["list-stats"], refetchType: "all" }),
       ]),
+    // Zoznam medzitým zmenil niekto iný (STALE_LIST): načítať ho znova, aby ďalší pokus počítal z aktuálneho stavu.
+    onError: (e) => (errorCode(e) === "STALE_LIST" ? qc.invalidateQueries({ queryKey: ["items"] }) : undefined),
   });
 }
 

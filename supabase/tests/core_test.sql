@@ -879,6 +879,10 @@ begin
   err := null; begin update public.shopping_list_items set qty_manual = false, recipe_keys = null where id = pid; exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: prepojenie s receptami a ručný príznak nemožno meniť priamo\n';
   else report := report || 'FAIL: priama zmena recipe_keys -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  res := public.plan_recipes(h, rl, null, jsonb_build_array(jsonb_build_object('name', '', 'merge_id', pid, 'merge_quantity', 5, 'merge_unit', 'ks', 'merge_note', 'stará appka')), '[]');
+  select count(*) into n from public.shopping_list_items where id = pid and note = 'stará appka' and recipe_keys = array['bigos', 'rizoto', 'segedin'];
+  if (res->>'merged')::int = 1 and n = 1 then report := report || E'ok: staršia appka bez nových polí zlučuje ako doteraz, kľúče ostanú\n';
+  else report := report || 'FAIL: starý klient ' || res::text || E'\n'; fails := fails + 1; end if;
   s1 := public.start_shopping(l);
 
   execute 'reset role';
