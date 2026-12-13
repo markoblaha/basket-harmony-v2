@@ -1089,10 +1089,10 @@ begin
       jsonb_build_object('name', 'Záloha za fľaše', 'quantity', 1, 'unit', 'ks', 'line_total', 0.50, 'category_id', 'deposit'))));
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
-  select count(*) filter (where e->>'name' ilike '%pivo testov%' and b->>'z' = '0.15' and (b->>'p')::numeric = 1.15),
-         count(*) filter (where e->>'name' ilike '%rožok testov%' and b->>'z' is not null)
+  select count(*) filter (where e->>'name' ilike '%pivo testov%' and y->>'z' = '0.15' and (y->>'p')::numeric = 1.15),
+         count(*) filter (where e->>'name' ilike '%rožok testov%' and y->>'z' is not null)
     into n, n2
-    from jsonb_array_elements(public.item_catalog(h)) e, jsonb_array_elements(e->'buys') b;
+    from jsonb_array_elements(public.item_catalog(h)) e, jsonb_array_elements(e->'buys') y;
   if n = 1 and n2 = 0 then report := report || E'ok: cenník pozná zálohu za plechovku z riadku za nápojom, cudziu zálohu nepriradí\n';
   else report := report || 'FAIL: záloha v item_catalog ' || rrec.status::text || ' ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
   execute 'reset role';
