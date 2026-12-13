@@ -155,7 +155,8 @@ describe("odhad ceny (12. 11.: tvoj najčastejší výrobok v obchode zoznamu)",
   });
   it("vážený tovar v kusoch sa ráta podľa ceny za kg", () => {
     const c2 = buildCatalog([{ ...P("Banány", "Banány", null, "produce"), buys: [{ d: day(2), s: "LIDL", t: 1.6, q: 1, u: "kg" }, { d: day(9), s: "LIDL", t: 1.2, q: 0.75, u: "kg" }] }]);
-    const six = estimate(resolveName(c2, "banány"), 6, null, null, keyOf)!;
+    // hmotnosť kusu je z databázy potravín (foods.ts), tu 180 g
+    const six = estimate(resolveName(c2, "banány"), 6, null, null, keyOf, Date.now(), { pieceG: 180, pack: null, dens: 1, grams: () => null })!;
     expect(six.perKg).toBe(true);
     expect(six.kg).toBeCloseTo(1.08, 3);
     expect(six.v).toBeCloseTo(1.6 * 1.08, 2);

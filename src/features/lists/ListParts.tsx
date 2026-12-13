@@ -106,6 +106,20 @@ export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty }: {
   );
 }
 
+/**
+ * Z čoho je odhad (pravidlá docs/ODHAD-CIEN.md): koľko celých balení a akej veľkosti, či je veľkosť len bežná,
+ * záloha a stará cena. Zákazník tak vždy vidí, prečo je číslo také, aké je.
+ */
+export function EstHow({ e }: { e: Estimate }) {
+  const sz = e.size ? (e.size.g ? fmtQty(e.size.g / 1000, "kg") : e.size.ml ? fmtQty(e.size.ml / 1000, "l") : e.size.ks ? fmtQty(e.size.ks, "ks") : null) : null;
+  const parts: string[] = [];
+  if (!e.perKg && e.packs && (e.how === "need" || e.how === "pieces")) parts.push(sz ? t("li.howPacks", { n: e.packs, size: sz }) : tn("li.howPacksN", e.packs));
+  if (e.approx) parts.push(e.perKg ? t("li.approxWeigh") : sz ? t("li.approxPack", { size: sz }) : t("li.approxNoSize"));
+  if (e.deposit > 0) parts.push(t("li.depositIncl", { v: eur(e.deposit) }));
+  if (e.price.stale) parts.push(t("li.stalePrice"));
+  return parts.length ? <p className="meta">{parts.join(" ")}</p> : null;
+}
+
 /* ------------------------------------------------------------------ riadok položky */
 export function ItemRow({
   it,
@@ -1125,7 +1139,12 @@ export function ItemSheet({
               </div>
             )}
           </div>
-          {e?.perKg && <p className="meta">{e.kg != null ? t("li.weighNote", { kg: fmtQty(e.kg, "kg") }) : t("li.perKgNote")}</p>}
+          {e?.perKg && (
+            <p className="meta">
+              {e.kg == null ? t("li.perKgNote") : e.how === "typical" || e.how === "count" ? t("li.weighNote", { kg: fmtQty(e.kg, "kg") }) : e.how === "pieces" ? t("li.weighPieces", { kg: fmtQty(e.kg, "kg") }) : t("li.perKgNote")}
+            </p>
+          )}
+          {e && <EstHow e={e} />}
           {up && (
             <p className="meta">
               {t("li.withProduct", { product: productTag(up.product) })}{" "}

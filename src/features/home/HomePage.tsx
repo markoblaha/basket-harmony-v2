@@ -12,7 +12,7 @@ import { useHold } from "@/components/kit";
 import { useUserId } from "@/features/auth/AuthProvider";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useProfiles } from "@/features/household/api";
-import { useListEstimate } from "@/features/lists/estimate";
+import { estLabel, useListEstimate } from "@/features/lists/estimate";
 import { useRecipePlans, useRecipes } from "@/features/recipes/api";
 import { recipeTime } from "@/features/recipes/logic";
 import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanActions";
@@ -27,7 +27,7 @@ import { t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader } from "@/mockup/ui";
 import { FirstSteps, HelpBtn } from "@/features/help/Help";
-import { Btn, eur0, relDay } from "@/mockup/kit";
+import { Btn, relDay } from "@/mockup/kit";
 import { LiveShopCard } from "@/features/lists/LiveShopCard";
 import { DayTile } from "@/features/lists/DayTile";
 import { MissingSheet } from "@/features/lists/missing";
@@ -447,7 +447,7 @@ function useGoShop(list: ShoppingList, going: boolean) {
 function useListMeta(list: ShoppingList, open: number) {
   const { household } = useHousehold();
   const est = useListEstimate(household.id, list, open > 0);
-  return { items: tn("shop.itemCount", open), price: est?.priced ? `~${eur0(est.v)}` : "" };
+  return { items: tn("shop.itemCount", open), price: estLabel(est) };
 }
 
 /**

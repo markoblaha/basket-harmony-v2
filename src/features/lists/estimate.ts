@@ -6,7 +6,11 @@ import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { emojiFor, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { itemsQuery, useItemCatalog, useItems, type Item } from "./api";
+import { foodHint } from "./foodHint";
 import { estimate, resolveName, type Estimate, type ItemCatalog, type Resolved } from "./itemCatalog";
+import { listTotals, type Totals } from "./totals";
+
+export { estLabel, listTotals, type Totals } from "./totals";
 
 export type Estimator = {
   catalog: ItemCatalog | undefined;
@@ -35,7 +39,10 @@ function estimatorFor(catalog: ItemCatalog | undefined): Estimator {
     if (!cache.has(name)) cache.set(name, resolveName(catalog, name));
     return cache.get(name)!;
   };
-  const est = (item: Pick<Item, "name" | "quantity" | "unit">, storeKey: string | null) => estimate(resolve(item.name), item.quantity, item.unit, storeKey, storeKeyOf);
+  const est = (item: Pick<Item, "name" | "quantity" | "unit">, storeKey: string | null) => {
+    const r = resolve(item.name);
+    return r ? estimate(r, item.quantity, item.unit, storeKey, storeKeyOf, Date.now(), foodHint(item.name) ?? foodHint(r.label)) : null;
+  };
   const emoji = (name: string, categoryId?: string | null) => {
     const r = resolve(name);
     const kind = r?.level === "brand" ? (r.members[0]?.kind ?? r.members[0]?.name) : null;
@@ -44,23 +51,6 @@ function estimatorFor(catalog: ItemCatalog | undefined): Estimator {
   const val = { catalog, resolve, est, emoji };
   estMemo = { catalog, val };
   return val;
-}
-
-export type Totals = { v: number; lo: number; hi: number; priced: number; n: number };
-
-export function listTotals(items: Item[], est: Estimator["est"], storeKey: string | null): Totals {
-  const t: Totals = { v: 0, lo: 0, hi: 0, priced: 0, n: 0 };
-  for (const it of items) {
-    t.n++;
-    const e = est(it, storeKey);
-    if (e) {
-      t.v += e.v;
-      t.lo += e.lo;
-      t.hi += e.hi;
-      t.priced++;
-    }
-  }
-  return t;
 }
 
 /** Odhad otvorených položiek zoznamu (karta v Nákupoch, na Domove). */

@@ -21,7 +21,7 @@ import { art as recipeArtOf } from "@/features/recipes/mk";
 import { openVoice } from "@/features/voice/open";
 import type { RecipePlan } from "@/features/recipes/api";
 import { useDeleteItem, useUpdateItem, type Item, type ShoppingList } from "./api";
-import { listTotals, useEstimator } from "./estimate";
+import { estLabel, listTotals, useEstimator } from "./estimate";
 import { StoreCompareTip } from "./StoreCompare";
 import { Composer, ItemRow, ItemSheet, PriceLine, useRestoreItem } from "./ListParts";
 import { ListMenuSheet } from "./ListMenuSheet";
@@ -196,9 +196,9 @@ export function ListView({
   const cartTot = showEstimate && !open.length && done.length ? listTotals(done, estimator.est, storeKey) : null;
   const estMain: { text: string; zero?: boolean } | null =
     showEstimate && tot.priced
-      ? { text: `~${eur0(tot.v)}` }
+      ? { text: estLabel(tot) }
       : cartTot?.priced
-        ? { text: `~${eur0(cartTot.v)}` }
+        ? { text: estLabel(cartTot) }
         : !open.length && !done.length
           ? { text: eur0(0), zero: true }
           : null;
@@ -292,7 +292,7 @@ export function ListView({
       {!open.length && !failed.length && <p className="aw-empty">{t("li.empty")}</p>}
     </>
   );
-  const summary = tn("li.items", open.length) + (showEstimate && tot.priced ? ` · ~${eur0(tot.v)}` : "");
+  const summary = tn("li.items", open.length) + (showEstimate && tot.priced ? ` · ${estLabel(tot)}` : "");
 
   const day = list.planned_for ? relDay(list.planned_for) : t("trip.noDay");
   const sn = storeName(storeKey);

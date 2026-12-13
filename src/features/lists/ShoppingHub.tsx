@@ -4,7 +4,7 @@ import { ErrorState, Skeleton } from "@/components/ui";
 import { useLongPress, type Person } from "@/components/kit";
 import { E, I, IB, MkHeader } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
-import { Avatars, StoreTile, eur0, listStoreKey, recipeArt, storeName } from "@/mockup/kit";
+import { Avatars, StoreTile, listStoreKey, recipeArt, storeName } from "@/mockup/kit";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
@@ -13,7 +13,7 @@ import { useProfiles } from "@/features/household/api";
 import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
 import { t, tn, type Key } from "@/i18n";
-import { useListEstimates, type Totals } from "./estimate";
+import { estLabel, useListEstimates, type Totals } from "./estimate";
 import { useRecipePlans } from "@/features/recipes/api";
 import {
   useHubSessions,
@@ -115,17 +115,18 @@ export function ShoppingHub() {
   // Odhady všetkých kariet naraz – karta aj súčet skupiny počítajú z tých istých položiek.
   const priced = open.filter((l) => !liveIds.has(l.id) && openOf(l) > 0);
   const ests = useListEstimates(household.id, priced, showEstimate);
+  // súčet skupiny nesie aj pokrytie (koľko položiek má cenu) – čiastočný súčet sa netvári ako celý
   const sumOf = (ls: ShoppingList[]) => {
-    let v = 0;
-    let any = false;
+    const s = { v: 0, priced: 0, n: 0 };
     for (const l of ls) {
       const e = ests.get(l.id);
-      if (e?.priced) {
-        v += e.v;
-        any = true;
+      if (e) {
+        s.v += e.v;
+        s.priced += e.priced;
+        s.n += e.n;
       }
     }
-    return showEstimate && any ? v : null;
+    return showEstimate && s.priced ? s : null;
   };
 
   // Viac zoznamov do toho istého obchodu na ten istý deň (rovnaké súkromie, s položkami) → ponuka Spojiť.
@@ -235,7 +236,7 @@ export function ShoppingHub() {
                 <b>{t(`hub.g.${key}` as Key)}</b>
                 <span>
                   {tn("hub.trips", items.length)}
-                  {sum != null ? ` · ~${eur0(sum)}` : ""}
+                  {sum != null ? ` · ${estLabel(sum)}` : ""}
                 </span>
               </h2>
               {items.map(card)}
@@ -413,7 +414,7 @@ function ListCard({
             <span className="lca-c">
               {list.planned_time ? `${list.planned_time.slice(0, 5)} · ` : ""}
               {tn("shop.itemCount", open)}
-              {est?.priced ? ` · ~${eur0(est.v)}` : ""}
+              {est?.priced ? ` · ${estLabel(est)}` : ""}
             </span>
           </div>
         </div>
