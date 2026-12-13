@@ -312,6 +312,22 @@ describe("listEntries – recept do zoznamu, v ktorom už sú iné recepty", () 
   });
 });
 
+describe("shopVariant – iný výrobok na nákup ako potravina z databázy", () => {
+  const rowsOf = (...ings: { food: string; qty: number; unit: string; orig: string }[]) =>
+    mergeIngredients([{ recipeId: "v", portions: 4 }], () => ({ id: "v", name: "V", portions: 4, ingredients: ings.map((i) => ({ ...i, note: "" })), steps: [] }) as never);
+  it("cherry paradajky sú samostatný riadok s vlastným názvom, množstvo v gramoch ostáva", () => {
+    const rows = rowsOf({ food: "paradajky", qty: 16, unit: "ks", orig: "16 cherry paradajok" }, { food: "paradajky", qty: 2, unit: "ks", orig: "2 paradajky" });
+    expect(rows.map((r) => r.name).sort()).toEqual(["Cherry paradajky", "Paradajky"]);
+    expect(buyPlan(rows.find((r) => r.name === "Cherry paradajky")!)).toMatchObject({ name: "Cherry paradajky", qty: 0.25, unit: "kg" });
+  });
+  it("vetvičky tymianu sú čerstvý tymian v zelenine, lyžička sušeného ostáva sušený", () => {
+    const fresh = rowsOf({ food: "tymian", qty: 4, unit: "ks", orig: "4 vetvičky tymianu" })[0]!;
+    expect(fresh).toMatchObject({ name: "Tymian čerstvý", cat: "produce", staple: false });
+    expect(buyPlan(fresh)).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 4 vetvičky" });
+    expect(rowsOf({ food: "tymian", qty: 1, unit: "lyzicka", orig: "1 lyžička sušeného tymianu" })[0]!.name).toBe("Tymian sušený");
+  });
+});
+
 describe("isForRecipe – položka zoznamu a recept", () => {
   it("uložené kľúče majú prednosť pred poznámkou", () => {
     expect(isForRecipe({ note: "na Guláš", recipe_keys: ["rizoto"] }, "gulas", "Guláš")).toBe(false);

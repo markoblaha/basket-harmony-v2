@@ -361,22 +361,40 @@ export function shopUnit(ing: Pick<Ingredient, "food" | "unit" | "orig">): strin
   return "ks";
 }
 
+/**
+ * Iný výrobok na nákup, než je potravina v databáze: „16 cherry paradajok“ nie sú paradajky na váhu (kupuje sa
+ * vanička cherry, iná cena), „4 vetvičky tymianu“ nie sú sušený tymian z koreninovej poličky. V knihe je takých
+ * riadkov 110 (cherry) a 29 (čerstvý tymian). Množstvo ostáva podľa potraviny (cherry → gramy), mení sa názov,
+ * oddelenie a riadok nákupu (cherry a obyčajné paradajky sa nespoja).
+ */
+const VARIANTS: { food: string; test: (orig: string, unit: string) => boolean; key: string; name: string; cat: string }[] = [
+  { food: "paradajky", test: (o) => /cherry|koktejl/.test(o), key: "x:cherry paradajky", name: "Cherry paradajky", cat: "produce" },
+  { food: "tymian", test: (o, u) => u === "vetvicka" || /čerstv|cerstv/.test(o), key: "x:tymian cerstvy", name: "Tymian čerstvý", cat: "produce" },
+];
+export function shopVariant(ing: Pick<Ingredient, "food" | "unit" | "orig">) {
+  const orig = (ing.orig ?? "").toLowerCase();
+  return VARIANTS.find((v) => v.food === ing.food && v.test(orig, shopUnit(ing))) ?? null;
+}
+
 export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe | undefined): Row[] {
-  const groups = new Map<string, { food: string | null; name: string; cat: string; sources: Source[] }>();
+  const groups = new Map<string, { food: string | null; name: string; cat: string; sources: Source[]; variant?: boolean }>();
   for (const entry of cart) {
     const r = find(entry.recipeId);
     if (!r) continue;
     for (const ing of scaleIngredients(r, entry.portions)) {
       const food = FOODS[ing.food];
       if (food?.free) continue; // voda sa nekupuje
-      const gk = rowKey(ing);
-      if (!groups.has(gk)) groups.set(gk, { food: food ? ing.food : null, name: ingName(ing), cat: food?.cat || "other", sources: [] });
+      const v = shopVariant(ing);
+      const gk = v?.key ?? rowKey(ing);
+      if (!groups.has(gk))
+        groups.set(gk, v ? { food: ing.food, name: v.name, cat: v.cat, sources: [], variant: true } : { food: food ? ing.food : null, name: ingName(ing), cat: food?.cat || "other", sources: [] });
       groups.get(gk)!.sources.push({ recipeId: r.id, recipeName: r.name, qty: ing.qty, unit: shopUnit(ing), note: ing.note || "" });
     }
   }
   const rows: Row[] = [];
   for (const [gk, g] of groups) {
-    const base = { food: g.food, name: g.name, cat: g.cat, staple: isStaple(g.food) };
+    // čerstvý tymian nie je sušený z poličky – nepredpokladá sa, že ho človek má doma
+    const base = { food: g.food, name: g.name, cat: g.cat, staple: !g.variant && isStaple(g.food) };
     const units = new Set(g.sources.map((x) => x.unit));
     if (units.size === 1) {
       const unit = g.sources[0]!.unit;
@@ -418,7 +436,7 @@ export function buyPlan(row: Row): BuyPlan {
   // Surovina bez množstva („ocot podľa chuti“, knedle na výber) – bez „potrebné …“ (predtým „potrebné 0 undefined“).
   const hasAmount = (row.qty > 0 && !!row.unit) || isFreeAmount(row.unit);
   const need = hasAmount ? formatAmount(row.qty, row.unit) : "";
-  const name = food?.name || row.name;
+  const name = row.name || food?.name || "";
   const cat = row.cat;
   if (isFreeAmount(row.unit)) return { name, cat, qty: 1, unit: "ks", detail: need, buyLabel: need ? `${formatAmount(1, "ks")} · ${need}` : formatAmount(1, "ks") };
   if (!food) {
