@@ -5,7 +5,7 @@
  */
 import { formatCalendarDate, t, tn } from "@/i18n";
 import { E } from "@/mockup/ui";
-import { eur } from "@/mockup/kit";
+import { StoreTile, eur, storeKeyOf } from "@/mockup/kit";
 import type { AccuracyTrip } from "./api";
 
 /** Odchýlka do ±15 % sa počíta ako „sedí“ (rovnaká hranica ako pri kontrole na ostrých dátach). */
@@ -51,6 +51,7 @@ export function AccuracyCard({ trips, g }: { trips: AccuracyTrip[]; g: boolean }
       <div className={`lst${g ? " glass2" : ""}`}>
         {trips.slice(0, 5).map((x) => (
           <div className="row" key={x.list_id}>
+            <StoreTile k={storeKeyOf(x.store ?? x.name)} n={x.store ?? x.name} s={40} />
             <div className="tx">
               <b>{x.name}</b>
               <span className="sub">
