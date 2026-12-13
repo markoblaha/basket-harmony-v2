@@ -17,7 +17,7 @@ declare
   s1 public.shopping_sessions; s2 public.shopping_sessions;
   item_id uuid; req_id uuid; n int; n2 int; txt text; err text;
   rc1 uuid; rc2 uuid; rg record; rrec public.receipts; lp uuid; ls uuid; t timestamptz;
-  nl uuid; nl2 uuid; it2 uuid; pid uuid; rid uuid;
+  nl uuid; nl2 uuid; it2 uuid; pid uuid; rid uuid; rl uuid;
   m1 uuid; m2 uuid; m3 uuid; mres jsonb;
   report text := '';
   fails int := 0;
@@ -850,6 +850,35 @@ begin
   res := public.plan_recipes(h, (res->>'list_id')::uuid, null, jsonb_build_array(jsonb_build_object('name', '', 'merge_id', gen_random_uuid(), 'merge_quantity', 9)), '[]');
   if (res->>'merged')::int = 0 and (res->>'skipped')::int = 1 then report := report || E'ok: zlúčenie do riadku mimo zoznamu sa nevykoná\n';
   else report := report || 'FAIL: plan_recipes cudzí merge ' || res::text || E'\n'; fails := fails + 1; end if;
+  -- prepojenie položky s receptami (migrácia 20261213100000)
+  rl := (res->>'list_id')::uuid;
+  res := public.plan_recipes(h, rl, null, '[{"name":"Smotana na varenie","quantity":2,"unit":"ks","note":"potrebné 400 ml · na Segedínsky guláš","recipes":["segedin"," ",""]}]', '[]');
+  select id, array_to_string(recipe_keys, ',') into pid, txt from public.shopping_list_items where list_id = rl and name = 'Smotana na varenie';
+  if (res->>'items')::int = 1 and txt = 'segedin' then report := report || E'ok: položka z receptu si pamätá, pre ktoré recepty je\n';
+  else report := report || 'FAIL: recipe_keys novej položky ' || res::text || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  err := null;
+  begin
+    perform public.plan_recipes(h, rl, null, jsonb_build_array(jsonb_build_object('name', '', 'merge_id', pid, 'merge_quantity', 3, 'merge_unit', 'ks',
+      'merge_note', 'x', 'merge_keys', '["segedin","bigos"]'::jsonb, 'merge_expect', '[]'::jsonb)), '[]');
+  exception when others then err := sqlerrm; end;
+  select quantity into n from public.shopping_list_items where id = pid;
+  if err = 'STALE_LIST' and n = 2 then report := report || E'ok: zlúčenie zo zastaraného pohľadu na zoznam sa odmietne a nič nezmení\n';
+  else report := report || 'FAIL: STALE_LIST -> ' || coalesce(err, 'prešlo') || ' ' || n || E'\n'; fails := fails + 1; end if;
+  res := public.plan_recipes(h, rl, null, jsonb_build_array(jsonb_build_object('name', '', 'merge_id', pid, 'merge_quantity', 3, 'merge_unit', 'ks',
+    'merge_note', 'potrebné 580 ml · na Segedínsky guláš, Bigos', 'merge_keys', '["segedin","bigos"]'::jsonb, 'merge_expect', '["segedin"]'::jsonb)), '[]');
+  select quantity, array_to_string(recipe_keys, ',') into n, txt from public.shopping_list_items where id = pid and not qty_manual;
+  if (res->>'merged')::int = 1 and n = 3 and txt = 'bigos,segedin' then report := report || E'ok: zlúčenie s ďalším receptom prepočíta množstvo a doplní recept\n';
+  else report := report || 'FAIL: zlúčenie s kľúčmi ' || res::text || ' ' || coalesce(n, -1) || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  update public.shopping_list_items set quantity = 1, unit = 'l' where id = pid;
+  res := public.plan_recipes(h, rl, null, jsonb_build_array(jsonb_build_object('name', '', 'merge_id', pid, 'merge_quantity', 4, 'merge_unit', 'ks',
+    'merge_note', 'potrebné 780 ml · na Segedínsky guláš, Bigos, Rizoto', 'merge_keys', '["segedin","bigos","rizoto"]'::jsonb, 'merge_expect', '["bigos","segedin"]'::jsonb)), '[]');
+  select count(*) into n from public.shopping_list_items
+   where id = pid and qty_manual and quantity = 1 and unit = 'l' and note like 'potrebné 780 ml%' and recipe_keys = array['bigos', 'rizoto', 'segedin'];
+  if (res->>'merged')::int = 1 and n = 1 then report := report || E'ok: ručne zmenené množstvo recepty neprepíšu, zmenia len poznámku\n';
+  else report := report || 'FAIL: qty_manual ' || res::text || E'\n'; fails := fails + 1; end if;
+  err := null; begin update public.shopping_list_items set qty_manual = false, recipe_keys = null where id = pid; exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: prepojenie s receptami a ručný príznak nemožno meniť priamo\n';
+  else report := report || 'FAIL: priama zmena recipe_keys -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   s1 := public.start_shopping(l);
 
   execute 'reset role';
