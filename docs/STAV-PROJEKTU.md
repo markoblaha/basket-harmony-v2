@@ -13,7 +13,8 @@ v **`docs/ODHAD-CIEN.md`** – pri otázkach na odhad cien čítaj ten.
 - *Meranie:* pri začatí nákupu sa uloží odhad (`list_estimates`), Výdavky → „Presnosť odhadu“ ho porovnajú s bločkom.
 - *Migrácie* `20261213100000_list_item_recipe_keys`, `…110000_item_catalog_deposit_history`, `…120000_price_facts_since`,
   `…130000_list_estimates`: testovacia DB nasadená, **ostrá pri zlúčení do `main` (pred nasadením appky)**.
-Overené: `npm run check` (581 testov), `core_test.sql` na testovacej DB (všetko ok okrem kontroly, ktorú pokazilo vynechanie
+Overené: testovacia appka (zoznam → Nakupovať → uložený odhad = zobrazený súčet; karta presnosti; `testy/recepty.cjs`
+12/12), `npm run check` (581 testov), `core_test.sql` na testovacej DB (všetko ok okrem kontroly, ktorú pokazilo vynechanie
 `delete`), spätný test na ostrých bločkoch (iba čítanie): známy výrobok stredná odchýlka 1,8 %, napísaný druh 14,7 %
 (predtým 17,6 %). Cieľ „80 % nákupov v ±15 %“ splnený pre známy výrobok, pre všeobecný druh nie (53 %) – vysvetlenie
 v dokumente.

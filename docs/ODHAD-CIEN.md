@@ -162,7 +162,17 @@ Ako to čítať, aj s tým, čo nevyšlo:
   rozpätie lo–hi. Číslo 63 % v posudku bolo iné meranie, takže sa s týmito číslami nedá priamo porovnávať.
 - Skutočná presnosť sa odteraz meria priamo v appke (kapitola 5). Po pár týždňoch bude vidieť na vlastných nákupoch.
 
-### 6.4 Ochrany v databáze
+### 6.4 Overenie v nasadenej testovacej appke (13. 12.)
+- Nový zoznam „Mlieko, Maslo, Banány, Pivo 6, Celkom neznáma vec“: appka ukázala „~12 € za 4 z 5“. Po ťuknutí
+  na Nakupovať bol v DB uložený odhad 12,42 €, 4 z 5 s cenou. Neznáma položka je uložená bez ceny, nie ako 0 €.
+  Pivo 6 = 7,80 € (6 × 1,15 € + záloha 6 × 0,15 €).
+- `estimate_accuracy` cez REST funguje. Cudzia domácnosť dostane NOT_FOUND, priamy zápis do tabuľky je odmietnutý (403).
+- Karta „Presnosť odhadu“ vo Výdavkoch je v poriadku vo svetlom aj tmavom vzhľade. Odpoveď servera bola podstrčená,
+  aby sa do DB nezapisovali vymyslené nákupy. Výpočet servera overuje `core_test.sql`.
+- `testy/recepty.cjs` 12/12. Položky z receptov majú v DB `recipe_keys`. Po odobratí receptu sa spoločné riadky
+  prepočítajú späť a kľúč druhého receptu zmizne.
+
+### 6.5 Ochrany v databáze
 - Všetko čítanie a zápis ide cez funkcie s kontrolou členstva domácnosti (RLS + `SECURITY DEFINER` s `search_path=''`).
 - Odhad nemožno zapísať priamo do tabuľky ani do cudzej domácnosti. Vstup má limity: súčet do 100 000 €, najviac
   500 položiek a 300 riadkov, text do 200 kB.
