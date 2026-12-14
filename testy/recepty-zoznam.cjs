@@ -173,8 +173,9 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
     const home = ((await planOf("americke_pancakes")).home ?? []).map((h) => h.n);
     expect(home.includes("Vajcia") && !home.includes("Hladká múka"), `pancakes „mám doma“: ${home.join(", ")}`);
     // prepnutia platili len na toto pridanie: v recepte je znova všetko podľa Čo mám doma
-    const once = await page.evaluate(() => JSON.parse(localStorage.getItem("bh.recipeOnce") || "{}"));
-    expect(!once.americke_pancakes, `prepnutia ostali po pridaní: ${JSON.stringify(once)}`);
+    // (appka ich zruší, keď dostane odpoveď – databáza môže byť zapísaná o chvíľu skôr)
+    let once = {};
+    await until(async () => { once = await page.evaluate(() => JSON.parse(localStorage.getItem("bh.recipeOnce") || "{}")); return !once.americke_pancakes; }, `prepnutia ostali po pridaní: ${JSON.stringify(once)}`, 15000).catch(() => { throw new Error(`prepnutia ostali po pridaní: ${JSON.stringify(once)}`); });
     await page.goto(`${BASE}/recipes/r/americke_pancakes`, { waitUntil: "networkidle" });
     const egg2 = page.locator('.ing[role="button"]', { hasText: /vajc/i }).first();
     const flour2 = page.locator('.ing[role="button"]', { hasText: /múk/i }).first();
@@ -232,8 +233,9 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
     const rows = page.locator(".scr.shop .row.tap", { has: page.locator(".stk", { hasText: /^maslo$/i }) });
     await until(async () => (await rows.count()) === 1, `maslo nie je jeden riadok (${await rows.count()})`);
     const t = await rows.first().innerText();
-    expect(/2 ks/.test(t), `súčet masla nie je 2 ks: ${t.replace(/\n/g, " | ")}`);
-    expect(/Americké pancakes \(lievance\): 2 lyžice/.test(t) && /Smash burger: 50 g/.test(t) && /vlastná: 1 ks/.test(t), `rozpis: ${t.replace(/\n/g, " | ")}`);
+    // (medzi číslom a jednotkou je nezlomiteľná medzera – \s ju zahŕňa)
+    expect(/^2\s+ks$/m.test(t), `súčet masla nie je 2 ks: ${t.replace(/\n/g, " | ")}`);
+    expect(/Americké pancakes \(lievance\):\s+2\s+lyžice/.test(t) && /Smash burger:\s+50\s+g/.test(t) && /vlastná:\s+1\s+ks/.test(t), `rozpis: ${t.replace(/\n/g, " | ")}`);
     await page.screenshot({ path: path.join(OUT, `${String(n).padStart(2, "0")}-nakup.png`) });
     await rows.first().click();
     await until(async () => (await rowsOf(listId, "PURCHASED")).filter((r) => /^maslo$/i.test(r.name)).length === 2, "odškrtnutie nekúpilo obe položky masla");
@@ -260,7 +262,8 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
 
   await step("Vrátiť: recept aj suroviny späť (DB)", async () => {
     const n0 = (await rowsOf(listId)).length;
-    await page.getByRole("button", { name: "Vrátiť" }).first().click();
+    // „Vrátiť“ v hlásení po odstránení (nie ↺ pri kúpenej položke)
+    await page.locator(".toast button", { hasText: "Vrátiť" }).first().click({ timeout: 4000 });
     await until(async () => (await planOf("smash_burger"))?.status === "PENDING", "plán sa nevrátil");
     const rows = await until(async () => { const r = await rowsOf(listId); return r.length > n0 ? r : null; }, "suroviny sa nevrátili");
     expect(recipesOf(rows.find((r) => MILK.test(r.name))) === "americke_pancakes,palacinky,smash_burger", "mlieko nemá späť Smash burger");

@@ -184,14 +184,14 @@ export function ListView({
 
   const tot = listTotals(open, estimator.est, storeKey);
   const cartTot = showEstimate && !open.length && done.length ? listTotals(done, estimator.est, storeKey) : null;
-  const estMain: { text: string; zero?: boolean } | null =
-    showEstimate && tot.priced
-      ? { text: estLabel(tot) }
-      : cartTot?.priced
-        ? { text: estLabel(cartTot) }
-        : !open.length && !done.length
-          ? { text: eur0(0), zero: true }
-          : null;
+  // Veľké číslo len suma („~12 €“); koľko položiek má cenu, je v riadku pod ním („5 z 19 položiek s cenou“) –
+  // „~12 € za 5 z 19“ sa na úzkom telefóne vedľa tlačidla Nakupovať nezmestilo.
+  const mainTot = showEstimate && tot.priced ? tot : cartTot?.priced ? cartTot : null;
+  const estMain: { text: string; zero?: boolean } | null = mainTot
+    ? { text: `~${eur0(mainTot.v)}` }
+    : !open.length && !done.length
+      ? { text: eur0(0), zero: true }
+      : null;
   const estWord = !open.length ? t("li.allInCartT") : showEstimate ? t("li.noPriceYet") : tn("li.items", open.length);
   const labelOf = (it: Item) => it.name;
   const byOf = (it: Item) => (it.added_by && it.added_by !== me ? { id: it.added_by, name: names?.get(it.added_by) ?? "?" } : undefined);
@@ -370,8 +370,8 @@ export function ListView({
               {estMain ? <div className={`price nw${estMain.zero ? " zero" : ""}`}>{estMain.text}</div> : <div className="estnone">{estWord}</div>}
               <div className="estm">
                 {!open.length && estMain && <span className="nw sm">{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
-                {showEstimate && tot.priced ? <span className="nw">{t("li.range", { range: Math.floor(tot.lo) === Math.ceil(tot.hi) ? eur0(tot.v) : `${Math.floor(tot.lo)} – ${Math.ceil(tot.hi)} €` })}</span> : null}
-                {showEstimate && tot.priced > 0 && <span className="nw sm">{tot.priced === tot.n ? t("li.allPriced") : t("li.priced", { priced: tot.priced, n: tot.n })}</span>}
+                {mainTot ? <span className="nw">{t("li.range", { range: Math.floor(mainTot.lo) === Math.ceil(mainTot.hi) ? eur0(mainTot.v) : `${Math.floor(mainTot.lo)} – ${Math.ceil(mainTot.hi)} €` })}</span> : null}
+                {mainTot && <span className="nw sm">{mainTot.priced === mainTot.n ? t("li.allPriced") : t("li.priced", { priced: mainTot.priced, n: mainTot.n })}</span>}
               </div>
             </div>
             {shopBtn}
