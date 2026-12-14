@@ -83,9 +83,11 @@ export function useSmartAdd({
       // vždy najnovší stav (aj s dočasnými riadkami) – pri rýchlych ťukoch props ešte nemusia byť prekreslené
       const fresh = qc.getQueryData<Item[]>(key) ?? items;
 
+      // Rovnaká vlastná položka sa len navýši. Surovina z receptov nie: vlastná je samostatná položka (pri odobratí
+      // receptu nezmizne; v nákupe sú spolu v jednom riadku so súčtom).
       const existing = someoneElseShopping
         ? undefined
-        : fresh.find((i) => i.status === "OPEN" && sameProduct(i.name, name) && isCountable(i.unit) && isCountable(unit));
+        : fresh.find((i) => i.status === "OPEN" && !i.needs && !i.recipe_keys?.length && sameProduct(i.name, name) && isCountable(i.unit) && isCountable(unit));
       if (existing?.id.startsWith("tmp-") && existing.client_op_id) {
         // pridanie ešte beží: pripočítať k dočasnému riadku, zapíše sa po odpovedi servera
         const op = existing.client_op_id;

@@ -1,0 +1,60 @@
+import { describe, expect, it } from "vitest";
+import { listSections, shopGroups } from "./recipeSections";
+import type { RecipePlan } from "@/features/recipes/api";
+
+const fmt = (q: number, u: string) => `${q} ${u}`;
+const plan = (key: string, name: string, at: string, extra: Partial<RecipePlan> = {}): RecipePlan => ({
+  id: `p-${key}`, recipe_key: key, recipe_name: name, portions: 4, list_id: "l", status: "PENDING", created_at: at, cooked_at: null, cook_seconds: null, planned_on: null, ...extra,
+});
+const need = (r: string, n: string, k: string, q: number, u: string, f: string | null = k) => ({ r, n, k, f, q, u });
+const item = (id: string, name: string, cat: string, needs: unknown = null, x: Record<string, unknown> = {}) => ({
+  id, name, category_id: cat, note: null as string | null, quantity: 1, unit: "ks", recipe_keys: null as string[] | null, needs, created_at: id, ...x,
+});
+
+describe("zoznam po receptoch", () => {
+  const plans = [plan("pal", "Palacinky", "2026-12-14T10:00:00Z"), plan("pizza", "Pizza", "2026-12-14T09:00:00Z", { home: [{ k: "sol", n: "Soľ" }] })];
+  const maslo = item("m", "Maslo", "dairy", [need("pizza", "Pizza", "maslo", 1, "lyzica"), need("pal", "Palacinky", "maslo", 150, "g")]);
+  const muka = item("u", "Hladká múka", "pantry", [need("pal", "Palacinky", "muka", 250, "g")]);
+  const own = item("o", "Toaletný papier", "household");
+
+  it("vlastné položky zvlášť, recepty v poradí pridania, pod každým jeho potreba", () => {
+    const { own: o, sections } = listSections([maslo, muka, own], plans);
+    expect(o.map((x) => x.id)).toEqual(["o"]);
+    expect(sections.map((x) => x.name)).toEqual(["Pizza", "Palacinky"]);
+    const [pizza, pal] = sections;
+    expect(pizza!.rows.map((x) => [x.it.id, x.note])).toEqual([["m", "potrebné 1 lyžica · aj na: Palacinky"]]);
+    expect(pal!.rows.map((x) => [x.it.id, x.note])).toEqual([["m", "potrebné 150 g · aj na: Pizza"], ["u", "potrebné 250 g"]]);
+    expect(pizza!.rows[0]!.share).toBe(0.5);
+    expect(pizza!.home).toEqual(["Soľ"]);
+  });
+  it("recept bez nekúpených surovín má nadpis; recept len v potrebách (bez plánu) tiež", () => {
+    const { sections } = listSections([item("x", "Vajcia", "dairy", [need("lost", "Zmrzlina", "vajcia", 2, "ks")])], plans);
+    expect(sections.map((x) => [x.name, x.rows.length, !!x.plan])).toEqual([["Pizza", 0, true], ["Palacinky", 0, true], ["Zmrzlina", 1, false]]);
+  });
+  it("staršia položka bez potrieb ide pod recept podľa kľúčov, potreba z poznámky", () => {
+    const old = item("s", "Smotana", "dairy", null, { recipe_keys: ["pal"], note: "potrebné 200 ml · na Palacinky" });
+    const { own: o, sections } = listSections([old], plans);
+    expect(o).toEqual([]);
+    expect(sections[1]!.rows.map((x) => x.note)).toEqual(["potrebné 200 ml"]);
+  });
+});
+
+describe("aktívny nákup – jeden riadok na výrobok", () => {
+  it("vlastné aj receptové Maslo = jeden riadok, súčet a rozpis", () => {
+    const a = item("a", "Maslo", "dairy", [need("pizza", "Pizza", "maslo", 1, "lyzica"), need("pal", "Palacinky", "maslo", 150, "g")]);
+    const b = item("b", "maslo", "dairy", null, { quantity: 2 });
+    const c = item("c", "Mlieko", "dairy", [need("pal", "Palacinky", "mlieko", 500, "ml")]);
+    const g = shopGroups([a, b, c], fmt);
+    expect(g.map((x) => [x.name, x.items.length, x.amount])).toEqual([["Maslo", 2, "3 ks"], ["Mlieko", 1, "1 ks"]]);
+    expect(g[0]!.parts).toEqual([{ label: "Pizza", text: "1 lyžica" }, { label: "Palacinky", text: "150 g" }, { label: "vlastná", text: "2 ks" }]);
+    expect(g[1]!.parts).toEqual([{ label: "Palacinky", text: "500 ml" }]);
+  });
+  it("rôzne jednotky sa nesčítajú; samotná vlastná položka nemá rozpis", () => {
+    const g = shopGroups([item("a", "Syr", "dairy", null, { quantity: 0.2, unit: "kg" }), item("b", "Syr", "dairy")], fmt);
+    expect(g[0]!.amount).toBe("0.2 kg + 1 ks");
+    expect(shopGroups([item("a", "Chlieb", "bakery")], fmt)[0]!.parts).toEqual([]);
+  });
+  it("rovnaký názov v inom oddelení je iný výrobok", () => {
+    expect(shopGroups([item("a", "Hrášok", "frozen"), item("b", "Hrášok", "pantry")], fmt)).toHaveLength(2);
+  });
+});

@@ -55,3 +55,15 @@ function sumAmounts(list: string[]): string {
   const parts = [...sums].map(([u, v]) => `${formatNumber(Math.round(v * 100) / 100)} ${u}`);
   return [...parts, ...keep].join(" + ");
 }
+
+/** Vlastná časť poznámky (nie „potrebné …“, množstvo ani „na <recept>“) – napr. „bez laktózy“. */
+export function noteExtras(note: string | null | undefined): string {
+  if (!note) return "";
+  const needPrefix = t("rc.needed", { qty: "" }).trim();
+  const forPrefix = t("rc.forRecipe", { names: "" }).trim();
+  return note
+    .split("·")
+    .map((x) => x.trim())
+    .filter((x) => x && !/undefined|NaN/.test(x) && !x.startsWith(needPrefix) && !AMOUNT.test(x) && !(forPrefix && x.startsWith(`${forPrefix} `)))
+    .join(" · ");
+}

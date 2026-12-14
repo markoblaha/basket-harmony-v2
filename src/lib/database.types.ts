@@ -158,6 +158,8 @@ export type Database = {
           cooked_by: string | null;
           created_at: string;
           created_by: string | null;
+          /** suroviny označené pri pridaní do zoznamu „mám doma“ (nekupujú sa): [{k, n}] */
+          home: Json | null;
           household_id: string;
           id: string;
           list_id: string | null;
@@ -212,7 +214,7 @@ export type Database = {
         Relationships: [];
       };
       households: {
-        Row: { created_at: string; created_by: string | null; id: string; name: string };
+        Row: { created_at: string; created_by: string | null; id: string; name: string; pantry: string[] | null };
         Insert: never;
         Update: { name?: string };
         Relationships: [];
@@ -273,6 +275,24 @@ export type Database = {
       };
       budgets: {
         Row: { amount: number | null; category_id: string | null; household_id: string; id: string; updated_at: string };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      list_estimates: {
+        // Odhad zoznamu uložený pri začatí nákupu (zapisuje len save_list_estimate).
+        Row: {
+          list_id: string;
+          household_id: string;
+          created_by: string | null;
+          created_at: string;
+          total: number;
+          lo: number | null;
+          hi: number | null;
+          priced: number;
+          items: number;
+          lines: Json;
+        };
         Insert: never;
         Update: never;
         Relationships: [];
@@ -354,10 +374,16 @@ export type Database = {
           id: string;
           list_id: string;
           name: string;
+          /** čo chcú recepty: [{r, n, k, f, q, u}] (recept, výrobok, potravina, množstvo, jednotka); null = vlastná/staršia */
+          needs: Json | null;
           note: string | null;
           purchased_at: string | null;
           purchased_by: string | null;
           quantity: number | null;
+          /** množstvo položky z receptu zmenil človek ručne – recepty menia len poznámku */
+          qty_manual: boolean;
+          /** kľúče receptov (recipe_plans.recipe_key), pre ktoré položka je; null = nie z receptu / staršia */
+          recipe_keys: string[] | null;
           status: Database["public"]["Enums"]["item_status"];
           unit: string | null;
           updated_at: string;
@@ -389,10 +415,12 @@ export type Database = {
           planned_time: string | null;
           receipt_id: string | null;
           receipt_state: "NONE" | "LATER" | "ATTACHED";
+          /** Obchod zoznamu (kľúč appky: lidl, billa…); null = neuvedený, appka ho skúsi rozpoznať z názvu. */
+          store_key: string | null;
           updated_at: string;
         };
-        Insert: { household_id: string; name: string; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null };
-        Update: { is_archived?: boolean; name?: string; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null };
+        Insert: { household_id: string; name: string; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null; store_key?: string | null };
+        Update: { is_archived?: boolean; name?: string; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null; store_key?: string | null };
         Relationships: [];
       };
       shopping_sessions: {
@@ -420,6 +448,11 @@ export type Database = {
       accept_request: { Args: { p_request_id: string }; Returns: Json };
       ai_allow: { Args: { p_household_id: string; p_fn: string }; Returns: undefined };
       item_catalog: { Args: { p_household_id: string }; Returns: Json };
+      save_list_estimate: {
+        Args: { p_list_id: string; p_total: number; p_lo: number | null; p_hi: number | null; p_priced: number; p_items: number; p_lines: Json };
+        Returns: undefined;
+      };
+      estimate_accuracy: { Args: { p_household_id: string }; Returns: Json };
       prepare_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
       save_push_subscription: { Args: { p_endpoint: string; p_p256dh: string; p_auth: string; p_locale: string; p_prefs: Json }; Returns: undefined };
       remove_push_subscription: { Args: { p_endpoint: string }; Returns: undefined };
@@ -443,6 +476,8 @@ export type Database = {
       end_shopping: { Args: { p_session_id: string }; Returns: SessionRow };
       finish_shopping: { Args: { p_session_id: string; p_unbought?: "MOVE" | "KEEP" }; Returns: string | null };
       move_item: { Args: { p_item_id: string; p_target_list?: string; p_new_name?: string }; Returns: string };
+      merge_lists: { Args: { p_target: string; p_sources: string[] }; Returns: Json };
+      unmerge_lists: { Args: { p_target: string; p_undo: Json }; Returns: undefined };
       invitation_preview: { Args: { p_token: string }; Returns: Json };
       leave_household: { Args: { p_household_id: string }; Returns: undefined };
       analytics_overview: {
@@ -532,6 +567,11 @@ export type Database = {
       };
       set_recipe_plan_status: { Args: { p_plan_id: string; p_status: string }; Returns: undefined };
       remove_recipe_plan: { Args: { p_plan_id: string; p_item_ids?: string[] }; Returns: Json };
+      remove_list_recipe: {
+        Args: { p_list_id: string; p_recipe_key: string; p_item_ids?: string[]; p_updates?: Json | null; p_dismiss?: boolean };
+        Returns: Json;
+      };
+      set_pantry: { Args: { p_household_id: string; p_keys: string[] }; Returns: string[] };
       reply_request: { Args: { p_message: string; p_request_id: string }; Returns: undefined };
       frequent_items: {
         Args: { p_household_id: string; p_limit?: number };

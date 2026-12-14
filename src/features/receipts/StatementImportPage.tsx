@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
-import { Check, ChevronDown, ChevronRight, FileUp, Loader2, ShieldCheck } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, FileUp, Loader2, ShieldCheck } from "../../components/icons";
 import { Banner, Button, Group, Section, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { CATEGORIES } from "@/lib/categories";
 import { t, tn } from "@/i18n";
-import { Back, MkHeader } from "@/mockup/ui";
+import { BackBtn, MkHeader } from "@/mockup/ui";
 import { readStatement, useImportBankPayments, type StatementMatch, type StatementRow } from "./api";
 import { formatMoney, formatShortDate, readErrorMessage } from "./format";
 
@@ -141,7 +141,7 @@ export function StatementImportPage() {
 
   return (
     <div className="pb-40">
-      <MkHeader title={t("stmt.title")} back={<Back label={t("nav.receipts")} onClick={() => navigate("/receipts")} />} />
+      <MkHeader title={t("stmt.title")} back={<BackBtn fallback={t("nav.receipts")} to="/receipts" />} />
 
       <div className="mt-2 flex flex-col gap-6">
         {!data && !reading && (

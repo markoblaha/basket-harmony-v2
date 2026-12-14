@@ -14,7 +14,8 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
-import { useMissingSizes, useOverview, type Overview } from "./api";
+import { useEstimateAccuracy, useMissingSizes, useOverview, type Overview } from "./api";
+import { AccuracyCard } from "./accuracy";
 import { BudgetSheet, CatRows, MissingReceipts, cat, perTitle, usePer, type Per } from "./money";
 import { DaysCard, Donut, PaceCard, Timeline } from "./charts";
 import { useTimeline } from "./timeline";
@@ -54,6 +55,7 @@ export function MoneyPage() {
   const ov = useOverview(household.id, period);
   const tl = useTimeline(household.id, per, off, show);
   const missing = useMissingSizes(household.id).data?.length ?? 0;
+  const acc = useEstimateAccuracy(household.id).data ?? [];
   const [budgetOpen, setBudgetOpen] = useState(false);
   // Ručný výdavok bez bločku (trh, hotovosť…) – priamo z Výdavkov, kam patrí.
   const [manualOpen, setManualOpen] = useState(false);
@@ -75,7 +77,7 @@ export function MoneyPage() {
   // Porovnanie: rovnaké dni minulého obdobia; bez neho, kým v minulom období ešte neboli bločky.
   const noCompare = !!tl.first && tl.first > period.prevFrom;
   const prev = o?.prev_to_date ?? o?.prev_total ?? 0;
-  const prevLabel = o?.prev_to_date != null && o.prev_cut ? t("mn.toDay", { date: formatCalendarDate(o.prev_cut, { day: "numeric", month: "numeric" }) }) : per === "month" ? monthName(Number(period.prevFrom.slice(5, 7))) : per === "year" ? period.prevFrom.slice(0, 4) : t("mn.weekBefore");
+  const prevLabel = o?.prev_to_date != null && o.prev_cut ? t(per === "year" ? "mn.toDayLastYear" : "mn.toDay", { date: formatCalendarDate(o.prev_cut, { day: "numeric", month: "numeric" }) }) : per === "month" ? monthName(Number(period.prevFrom.slice(5, 7))) : per === "year" ? period.prevFrom.slice(0, 4) : t("mn.weekBefore");
   const d = total - prev;
   const cmp = !o ? null : noCompare ? { dir: 0, txt: t("mn.cmpNone", { date: formatCalendarDate(tl.first!, { day: "numeric", month: "numeric", year: "numeric" }) }) } : Math.abs(d) < 1 ? { dir: 0, txt: t("mn.cmpSame", { prev: prevLabel }) } : { dir: d > 0 ? 1 : -1, amt: eur0(Math.abs(d)), txt: t(d > 0 ? "mn.cmpUp" : "mn.cmpDown", { prev: prevLabel }) };
 
@@ -327,6 +329,7 @@ export function MoneyPage() {
                 ))}
               </>
             )}
+            {off === 0 && <AccuracyCard trips={acc} g={g} />}
             <div className={`lst${g ? " glass2" : ""}`}>
               <button type="button" className="row tap" onClick={() => navigate("/receipts")}>
                 <span className="th">

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Camera, FileText, Image as ImageIcon, Landmark, PenLine, X } from "lucide-react";
+import { Camera, FileText, Image as ImageIcon, Landmark, PenLine, X } from "../../components/icons";
 import { Button, IconButton, Sheet, cx } from "@/components/ui";
 import { BottomSheet, Cell, SheetHeader } from "@/components/kit";
 import { useToast } from "@/components/toast";
@@ -37,7 +37,7 @@ export function AddMenu({
   const ic = (node: ReactNode) => <span className="cat-ic sm">{node}</span>;
   return (
     <BottomSheet open={open} onClose={onClose} label={t("add.title")}>
-      <SheetHeader title={t("add.title")} sub={t("add.sub")} onClose={onClose} />
+      <SheetHeader title={t("add.title")} sub={t("add.sub")} />
       <div className="sheet-body stack g-12">
         <div className="cells">
           <Cell icon={ic(<Camera size={16} />)} title={t("add.camera")} sub={t("add.cameraHint")} onClick={pick(onCamera)} />
@@ -193,7 +193,7 @@ function ManualExpenseForm({ onClose, householdId }: { onClose: () => void; hous
 
   return (
     <>
-      <SheetHeader title={t("manual.title")} sub={t("manual.sub")} onClose={onClose} />
+      <SheetHeader title={t("manual.title")} sub={t("manual.sub")} />
       <div className="sheet-body stack g-16">
         <label className="stack g-6">
           <span className="field-label">{t("manual.name")}</span>

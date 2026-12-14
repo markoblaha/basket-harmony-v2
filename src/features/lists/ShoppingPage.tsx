@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { tabState, useBack } from "@/components/navStack";
+import { ErrorState, Skeleton } from "@/components/ui";
 import type { Person } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
@@ -9,7 +10,7 @@ import { useProfiles } from "@/features/household/api";
 import { errorMessage } from "@/lib/errors";
 import { t } from "@/i18n";
 import { useRecipePlans } from "@/features/recipes/api";
-import { storeKeyOf } from "@/mockup/kit";
+import { listStoreKey } from "@/mockup/kit";
 import { useActiveSession, useHubSessions, useItems, useLists, useRequests, useStartShopping, type ShoppingList } from "./api";
 import type { FailedAdd, FeedEntry } from "./useSmartAdd";
 import { ListView } from "./ListView";
@@ -29,6 +30,7 @@ import { useSmartAdd } from "./useSmartAdd";
  *     (?sledovat=1), vidí N4 bez ovládania.
  */
 export function ShoppingPage() {
+  const back = useBack();
   const { household } = useHousehold();
   const me = useUserId();
   const navigate = useNavigate();
@@ -87,13 +89,13 @@ export function ShoppingPage() {
     }
   }
 
-  if (lists.isPending) return <Spinner />;
+  if (lists.isPending) return <Skeleton kind="page" />;
   if (lists.isError) return <ErrorState error={errorMessage(lists.error)} onRetry={() => lists.refetch()} />;
   // Nákup neexistuje, bol odstránený z prehľadu, alebo je súkromný cudzí → späť na prehľad.
   // Zoznam zmizol (dokončený alebo zmazaný niekým iným) – prototyp ukáže prázdny stav s cestou späť.
   if (!list || !listId) {
     if (!params.listId) return <Navigate to="/lists" replace />;
-    return <EmptyScreen title={t("ls.listGone")} text={t("ls.listGoneText")} action={t("ls.toLists")} onBack={() => navigate("/lists")} onAction={() => navigate("/lists")} />;
+    return <EmptyScreen title={t("ls.listGone")} text={t("ls.listGoneText")} action={t("ls.toLists")} onBack={back.go} onAction={() => navigate("/lists", { replace: true, state: tabState() })} />;
   }
 
   const people: Person[] = names ? [...names.entries()].map(([id, name]) => ({ id, name })) : [];
@@ -104,7 +106,7 @@ export function ShoppingPage() {
   const mySessionElsewhere = (hubSessions.data ?? []).find((s) => s.shopper_id === me && s.list_id !== list.id);
   const elsewhereList = mySessionElsewhere ? lists.data?.find((l) => l.id === mySessionElsewhere.list_id) : undefined;
 
-  const storeKey = storeKeyOf(list.name);
+  const storeKey = listStoreKey(list);
   // Nákup / sledovanie začaté priamo na zozname vyjde zdola; pri príchode rovno do nákupu ho už posunie prechod obrazovky.
   const enter = listShown.current;
   if (active && iAmShopping) {
