@@ -371,8 +371,8 @@ export function ShopScreen({
                               <span className="shp">
                                 {grp.parts.map((x, i) => (
                                   <span key={i}>
-                                    {x.label ? <b>{x.label}: </b> : null}
-                                    {x.text || "—"}
+                                    {x.label ? `${x.label}: ` : null}
+                                    <b>{x.text || "—"}</b>
                                   </span>
                                 ))}
                               </span>

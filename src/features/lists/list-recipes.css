@@ -27,6 +27,7 @@
 
 /* Aktívny nákup: jeden riadok na výrobok, pod názvom rozpis po receptoch */
 .bhm .shp { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; font-size: 13.5px; line-height: 1.3; color: var(--sec); }
-.bhm .shp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bhm .shp b { font-weight: 650; color: var(--fg); opacity: .8; }
+/* Celý riadok rozpisu sa zalomí (nikdy „…“) – množstvo pre recept je pri nákupe to podstatné, nesmie sa orezať. */
+.bhm .shp > span { white-space: normal; overflow-wrap: anywhere; }
+.bhm .shp b { font-weight: 700; color: var(--fg); white-space: nowrap; }
 .bhm .shq { font-weight: 750; color: var(--fg); }
