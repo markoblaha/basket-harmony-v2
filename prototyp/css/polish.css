@@ -111,6 +111,9 @@
 
 /* ---------- obrázky: jednotné zaoblenie a pomer strán ---------- */
 .rimg { border-radius: 22px; }
+/* karta receptu je tlačidlo – bez šírky sa zúži podľa dĺžky názvu a fotka (4:3) je potom raz malá, raz veľká;
+   v mriežke (hľadanie, kategórie) vždy vyplní celý stĺpec, aby boli všetky fotky rovnako veľké */
+.rcard:not(.wide) { width: 100%; }
 .th[class*="pic-"] { background-size: cover; }
 .tst-liked .th { border-radius: 12px; }
 .sub .pk { font-size: 13px; }
