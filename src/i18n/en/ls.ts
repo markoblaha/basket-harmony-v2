@@ -535,7 +535,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   // recepty v zozname (14. 12.)
   "li.alsoFor": "also for: {names}",
   "li.ownItems": "Your items",
-  "li.homeLine": "At home: {names}",
+  "li.homeLabel": "At home",
   "li.recipeAllSet": "Everything is at home or in the cart",
   "li.recipeOptions": "Options for recipe {name}",
   "li.rOpen": "Open recipe",

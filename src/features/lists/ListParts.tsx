@@ -13,6 +13,7 @@ import { E, I, Seg, Stepper, SwipeRow } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, STORES, StoreTile, eur, listStoreKey, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
+import { splitDish } from "@/lib/dishName";
 import { useAddItem, useDeleteItem, useFrequentItems, useMoveItem, useStapleItems, useUpdateItem, type Item, type ShoppingList } from "./api";
 import { useListTitle } from "./useListTitle";
 import type { Estimator } from "./estimate";
@@ -73,7 +74,7 @@ export function unitPriceLabel(e: Estimate, qty = 1): string | null {
 }
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
-export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number }) {
+export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty, tail }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number; /** Na konci riadku (potreba receptu a „aj na“ v sekcii receptu). */ tail?: ReactNode }) {
   const unit = e ? unitPriceLabel(e, qty) : null;
   return (
     <span className={bare ? "sub-in" : "sub"}>
@@ -102,7 +103,28 @@ export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty }: {
           <i style={{ background: memberColor(by.id) }}>{by.name.trim().charAt(0).toUpperCase() || "?"}</i>
         </span>
       ) : null}
+      {tail}
     </span>
+  );
+}
+
+/** Riadok v sekcii receptu: štítok potreby receptu („potrebné 250 ml“) a pod ním tichý riadok „aj na: …“. */
+export function RecipeNeed({ need, also }: { need: string | null; also: string[] }) {
+  return (
+    <>
+      {need ? (
+        <span className="rneed">
+          <I n="cooking-pot" w="bold" />
+          {need}
+        </span>
+      ) : null}
+      {also.length ? (
+        <span className="ralso">
+          <I n="link" w="bold" />
+          <span>{t("li.alsoFor", { names: also.map((n) => splitDish(n, 0).main).join(", ") })}</span>
+        </span>
+      ) : null}
+    </>
   );
 }
 
@@ -129,6 +151,7 @@ export function ItemRow({
   kinds,
   listStore,
   note,
+  recipe,
   by,
   sel,
   setSel,
@@ -147,6 +170,8 @@ export function ItemRow({
   kinds: number;
   listStore: string | null;
   note: string | null;
+  /** V sekcii receptu: potreba tohto receptu a ďalšie recepty položky (namiesto textu v poznámke). */
+  recipe?: { need: string | null; also: string[] } | null;
   by?: { id: string; name: string };
   sel: boolean;
   setSel: (id: string | null) => void;
@@ -203,7 +228,15 @@ export function ItemRow({
         </span>
         <div className="tx">
           <b>{label}</b>
-          <PriceLine e={e} kinds={kinds} listStore={listStore} note={note} by={by} qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1} />
+          <PriceLine
+            e={e}
+            kinds={kinds}
+            listStore={listStore}
+            note={note}
+            by={by}
+            qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1}
+            tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null}
+          />
         </div>
         {sel ? (
           <Stepper cls="qs" label={fmtQty(q, u)} minDisabled={atMin} onDelete={onDelete} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />

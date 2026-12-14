@@ -14,8 +14,12 @@ type ItemLike = { id: string; name: string; note: string | null; category_id: st
 
 export type SectionRow<T> = {
   it: T;
-  /** koľko chce tento recept („potrebné 1 lyžica“) + vlastná poznámka */
+  /** koľko chce tento recept („potrebné 1 lyžica“) + vlastná poznámka + „aj na: …“ v jednom texte */
   note: string | null;
+  /** len potreba tohto receptu („potrebné 1 lyžica“) – štítok v riadku */
+  need: string | null;
+  /** vlastná poznámka položky (bez potreby a receptov) */
+  extra: string | null;
   /** ďalšie recepty, pre ktoré je tá istá položka */
   also: string[];
   /** podiel položky na recepte (cena sekcie): 1 / počet receptov */
@@ -50,7 +54,8 @@ export function listSections<T extends ItemLike>(open: T[], plans: RecipePlan[])
       const extra = noteExtras(it.note);
       for (const r of recs) {
         const also = recs.filter((x) => x.key !== r.key).map((x) => sections.get(x.key)?.name ?? x.name);
-        sec(r.key, r.name).rows.push({ it, note: rowNote(recipeNeedText(it.name, it.category_id, nd, r.key), extra, also), also, share: 1 / recs.length });
+        const need = recipeNeedText(it.name, it.category_id, nd, r.key);
+        sec(r.key, r.name).rows.push({ it, note: rowNote(need, extra, also), need: need || null, extra: extra || null, also, share: 1 / recs.length });
       }
       continue;
     }
@@ -62,7 +67,8 @@ export function listSections<T extends ItemLike>(open: T[], plans: RecipePlan[])
     }
     for (const p of hit) {
       const also = hit.filter((x) => x !== p).map((x) => x.recipe_name);
-      sec(p.recipe_key, p.recipe_name).rows.push({ it, note: rowNote(recipeNeed(it.note), "", also), also, share: 1 / hit.length });
+      const need = recipeNeed(it.note);
+      sec(p.recipe_key, p.recipe_name).rows.push({ it, note: rowNote(need, "", also), need: need || null, extra: null, also, share: 1 / hit.length });
     }
   }
   return { own, sections: [...sections.values()] };

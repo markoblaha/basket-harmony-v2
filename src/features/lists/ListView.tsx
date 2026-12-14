@@ -183,6 +183,8 @@ export function ListView({
   const recipeSec = recipeSheet ? (sections.find((x) => x.key === recipeSheet) ?? null) : null;
 
   const tot = listTotals(open, estimator.est, storeKey);
+  // súčet vlastných položiek (rovnaký odhad ako riadky); recepty majú súčet so zdieľaním položky (share)
+  const ownSum = loose.reduce((x, it) => x + (estimator.est(it, storeKey)?.v ?? 0), 0);
   const cartTot = showEstimate && !open.length && done.length ? listTotals(done, estimator.est, storeKey) : null;
   // Veľké číslo len suma („~12 €“); koľko položiek má cenu, je v riadku pod ním („5 z 19 položiek s cenou“) –
   // „~12 € za 5 z 19“ sa na úzkom telefóne vedľa tlačidla Nakupovať nezmestilo.
@@ -236,10 +238,11 @@ export function ListView({
   };
 
   // win = kópia riadku v okne pridávania (pri písaní); zasvieti a dôjde sa k nej len tam, kde ju práve vidno
-  const row = (it: Item, note: string | null, win = false, sec: RecipeSection<Item> | null = null) => (
+  const row = (it: Item, note: string | null, win = false, sec: RecipeSection<Item> | null = null, recipe: { need: string | null; also: string[] } | null = null) => (
     <ItemRow
       key={sec ? `${sec.key}|${rowKey(it)}` : rowKey(it)}
       it={it}
+      recipe={recipe}
       label={labelOf(it)}
       em={estimator.emoji(it.name, it.category_id)}
       e={showEstimate ? estimator.est(it, storeKey) : null}
@@ -398,40 +401,57 @@ export function ListView({
                 </div>
               )}
               {failLst}
-              {loose.length > 0 && sections.length > 0 && (
-                <div className="group plain own-h">
-                  <I n="pencil-simple" />
-                  <span className="gl">{t("li.ownItems")}</span>
-                </div>
-              )}
-              {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>}
+              {/* Vlastné položky a každý recept sú panel ako skupiny na Domove (návrh A+, pokyn majiteľa 14. 12.):
+                  nadpis, suroviny a „Doma máte“ sú jeden celok. Bez receptov je zoznam len karta položiek. */}
+              {loose.length > 0 &&
+                (sections.length > 0 ? (
+                  <section className="rgrp own" aria-label={t("li.ownItems")}>
+                    <div className="rsec-head">
+                      <span className="rsec-th own-th">
+                        <I n="pencil-simple" w="bold" />
+                      </span>
+                      <span className="own-t">
+                        <b>{t("li.ownItems")}</b>
+                        <small>
+                          <span>{tn("li.items", loose.length)}</span>
+                          {showEstimate && ownSum > 0 ? <span className="rsec-pr">~{eur(ownSum)}</span> : null}
+                        </small>
+                      </span>
+                    </div>
+                    <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>
+                  </section>
+                ) : (
+                  <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>
+                ))}
               {sections.map((sec) => {
                 const art = recipeArtOf({ id: sec.key, name: sec.name });
                 const gs = sec.rows.reduce((a, x) => a + (estimator.est(x.it, storeKey)?.v ?? 0) * x.share, 0);
                 const meta = [sec.plan ? tn("rc.portions", sec.plan.portions) : null, sec.rows.length ? tn("rk.ingredients", sec.rows.length) : t("li.recipeAllSet")].filter(Boolean).join(" · ");
                 return (
-                  <Fragment key={sec.key}>
-                    <div className="rsec">
-                      <button type="button" className="rsec-main" onClick={() => setRecipeSheet(sec.key)} aria-label={t("li.recipeOptions", { name: sec.name })}>
-                        {art.pic ? <span className={`rsec-th pic-${art.pic}`} /> : <span className="rsec-th em-th"><E k={art.e} /></span>}
-                        <span className="rsec-t">
-                          <b>{sec.name}</b>
-                          <small>
-                            {meta}
-                            {showEstimate && gs > 0 ? ` · ~${eur(gs)}` : ""}
-                          </small>
-                        </span>
-                        <I n="dots-three" w="bold" cls="rsec-more" />
-                      </button>
-                    </div>
-                    {sec.rows.length > 0 && <div className={`lst${gl}`}>{sec.rows.map((x) => row(x.it, x.note, false, sec))}</div>}
+                  <section className="rgrp" key={sec.key} aria-label={sec.name}>
+                    <button type="button" className="rsec-main" onClick={() => setRecipeSheet(sec.key)} aria-label={t("li.recipeOptions", { name: sec.name })}>
+                      {art.pic ? <span className={`rsec-th pic-${art.pic}`} /> : <span className="rsec-th em-th"><E k={art.e} /></span>}
+                      <span className="rsec-t">
+                        <b>{sec.name}</b>
+                        <small>
+                          <span>{meta}</span>
+                          {showEstimate && gs > 0 ? <span className="rsec-pr">~{eur(gs)}</span> : null}
+                        </small>
+                      </span>
+                      <span className="rsec-mb" aria-hidden="true">
+                        <I n="dots-three" w="bold" />
+                      </span>
+                    </button>
+                    {sec.rows.length > 0 && <div className={`lst${gl}`}>{sec.rows.map((x) => row(x.it, x.extra, false, sec, { need: x.need, also: x.also }))}</div>}
                     {sec.home.length > 0 && (
                       <p className="rsec-home">
-                        <I n="house" />
-                        <span>{t("li.homeLine", { names: sec.home.join(", ") })}</span>
+                        <I n="house" w="fill" />
+                        <span>
+                          <b>{t("li.homeLabel")}</b> {sec.home.join(", ")}
+                        </span>
                       </p>
                     )}
-                  </Fragment>
+                  </section>
                 );
               })}
               {done.length > 0 && (

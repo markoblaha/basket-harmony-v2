@@ -1,6 +1,21 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 14. 12. 2026 (úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Zoznam s receptami – panely „A+“ (14. 12. 2026, výber majiteľa z variantov https://claude.ai/artifact/Whegjkictaa1GJ88vYQUE3, testovacia):**
+- Vlastné položky a každý recept sú panel ako skupiny na Domove (`.rgrp`, `list-recipes.css`): svetlo z rohu vo farbe
+  témy, tenký okraj, karta surovín so zaoblením 22 v paneli 28. Hlavička: fotka 52 px, celý názov (až 3 riadky),
+  „porcie · suroviny“ a cena ako štítok, „…“ ako okrúhle tlačidlo. Vlastné položky = sivý panel s ceruzkou, počtom
+  a súčtom. „Doma máte“ je päta panelu receptu. Bez receptov je zoznam len karta položiek (ako doteraz).
+- Riadok suroviny v recepte: štítok „potrebné 250 ml“ (`.rneed`) a pod ním „aj na: …“ (`.ralso`, názvy receptov bez
+  zátvoriek cez `splitDish`). Údaje idú zo štruktúry (`SectionRow.need/extra/also` v `recipeSections.ts`, `RecipeNeed`
+  v `ListParts.tsx`), nie z rozdelenia textu poznámky. Okno pridávania (pri písaní) ostalo po starom.
+- Databáza bez zmeny. Kontrola UI ↔ DB na zozname s 3 receptami: položky každého panelu, potreba receptu, „aj na“
+  a „Doma máte“ zodpovedajú `shopping_list_items.needs` a `recipe_plans.home`; súčet panelov 16,33 € = odhad ~16 €
+  (spoločná položka sa delí medzi recepty). „0,5 ks“ ľadového šalátu pri potrebe 0,25 je zámerné (`roundQty`: kusy
+  po polovičkách).
+Overené: `npm run check`, `testy/recepty-zoznam.cjs` 10/10 (upravený na nové štítky), `testy/recepty.cjs` 12/12,
+`testy/nakup.cjs` 13/13, snímky tmavý aj svetlý režim (svetlý: tmavšia dlaždica ceruzky kvôli kontrastu). Neoverené na iPhone.
 
 **Úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu (14. 12. 2026, snímky majiteľa, testovacia):**
 - *Domov:* zoznam, v ktorom sa práve nakupuje, je len v „Aktívne nákupy“. Skupina Nákupy ho nepočíta („1 otvorený“)

@@ -205,9 +205,17 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
     const heads = await until(async () => { const h = await page.locator(".rsec-t b").allInnerTexts(); return h.length === 3 ? h : null; }, "nie sú 3 nadpisy receptov");
     expect(heads.join("|") === "Palacinky (základný recept)|Americké pancakes (lievance)|Smash burger", `poradie receptov: ${heads.join(" | ")}`);
     const txt = await page.locator(".bhm-list .body").innerText();
-    expect(/potrebné 2 lyžice · aj na: Smash burger/.test(txt), "maslo pod pancakes nemá „potrebné 2 lyžice · aj na: Smash burger“");
-    expect(/potrebné 50 g · aj na: Americké pancakes/.test(txt), "maslo pod burgrom nemá „potrebné 50 g · aj na: Americké pancakes“");
-    expect(/Doma máte: [^\n]*Hladká múka/.test(txt), "pod Palacinkami nie je „Doma máte: … Hladká múka“");
+    // každý recept je panel (.rgrp): v riadku štítok potreby tohto receptu (.rneed) a pod ním „aj na: …“ (.ralso)
+    const butter = async (recipe) => {
+      const row = page.locator(".rgrp", { has: page.locator(".rsec-t b", { hasText: recipe }) }).locator(".row", { has: page.locator(".tx b", { hasText: /^Maslo$/ }) });
+      return [await row.locator(".rneed").innerText(), await row.locator(".ralso").innerText()];
+    };
+    const [n1, a1] = await butter("Americké pancakes");
+    expect(n1 === "potrebné 2 lyžice" && a1 === "aj na: Smash burger", `maslo pod pancakes: „${n1}“ / „${a1}“`);
+    const [n2, a2] = await butter("Smash burger");
+    expect(n2 === "potrebné 50 g" && a2 === "aj na: Americké pancakes", `maslo pod burgrom: „${n2}“ / „${a2}“`);
+    const home = await page.locator(".rgrp", { has: page.locator(".rsec-t b", { hasText: "Palacinky" }) }).locator(".rsec-home").innerText();
+    expect(/^Doma máte\s[^\n]*Hladká múka/.test(home), `pod Palacinkami nie je „Doma máte … Hladká múka“: ${home}`);
     expect(!/Vlastné položky/.test(txt), "nadpis Vlastné položky bez vlastných položiek");
     return heads.join(" · ");
   });

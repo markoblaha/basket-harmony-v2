@@ -533,7 +533,7 @@ export const skLs = {
   // recepty v zozname (14. 12.)
   "li.alsoFor": "aj na: {names}",
   "li.ownItems": "Vlastné položky",
-  "li.homeLine": "Doma máte: {names}",
+  "li.homeLabel": "Doma máte",
   "li.recipeAllSet": "Všetko je doma alebo v košíku",
   "li.recipeOptions": "Možnosti receptu {name}",
   "li.rOpen": "Otvoriť recept",
