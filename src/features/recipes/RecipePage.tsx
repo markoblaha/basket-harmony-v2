@@ -18,7 +18,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur } from "@/mockup/kit";
 import { useDeleteRecipe, useFavorites, useRecipes, useToggleFavorite } from "./api";
 import { NUTRIENTS, fmtNutrient, formatAmount, recipeNutrition, renderStep, riPct, scaleIngredients, stepTimers, type NutrientId } from "./logic";
-import { RCATS, RecipeNotFound, art, fullCost, recipeRows, useHave } from "./mk";
+import { HomeTag, OnceBar, RCATS, RecipeNotFound, art, fullCost, recipeRows, useHave } from "./mk";
 import { recipeAllergens } from "./kniha";
 import { AddRecipeSheet, PlanSheet } from "./sheets";
 import { BookIngredients, BookInfo, BookSteps, bookStepSegs, duration, stepPlain } from "./book";
@@ -45,7 +45,7 @@ export function RecipePage() {
   const toggleFav = useToggleFavorite(household.id);
   const del = useDeleteRecipe(household.id);
   const est = useEstimator(household.id);
-  const { isHome, toggle } = useHave();
+  const { isHome, toggle, reset } = useHave();
   const [nutritionOn] = useSetting("nutrition");
   const scrolled = useScrolled(220);
   // Biele sklenené tlačidlá nad fotkou len v tmavom Skle – vo svetlom je vrch fotky svetlý (prechod z lišty).
@@ -244,12 +244,13 @@ export function RecipePage() {
                   {r.book.portionsGuess && ` ${t("kb.portionsGuess")}`}
                 </p>
               )}
+              <OnceBar rows={rows} onReset={() => reset(r.id)} />
               {r.book ? (
                 <BookIngredients r={r} portions={por} rows={rows} est={est} onToggle={(x) => toggle(r.id, x)} />
               ) : (
               <div className="ings">
                 {rows.map((x) => (
-                  <div key={x.key} className={`ing${x.home ? " home" : ""}${x.staple && !x.home ? " nohome" : ""}`} onClick={() => toggle(r.id, x)} role="button" aria-pressed={x.home}>
+                  <div key={x.key} className={`ing${x.home ? " home" : ""}${x.pantry && !x.home ? " nohome" : ""}`} onClick={() => toggle(r.id, x)} role="button" aria-pressed={x.home}>
                     <span className="th">
                       <E k={est.emoji(x.name, x.cat)} />
                     </span>
@@ -257,7 +258,7 @@ export function RecipePage() {
                       <b>{x.name}</b>
                       <span className="sub">
                         {formatAmount(x.qty, x.unit)}
-                        {x.home ? ` · ${t("rk.haveHome")}` : x.staple ? ` · ${t("rk.noHome")}` : x.cost ? ` · ~${eur(x.cost)}` : ""}
+                        {x.home || x.pantry ? <HomeTag x={x} /> : x.cost ? ` · ~${eur(x.cost)}` : ""}
                       </span>
                     </div>
                     <span className={`cbx${x.home ? " on" : ""}`} aria-hidden="true">

@@ -10,7 +10,7 @@ import type { Estimator } from "@/features/lists/estimate";
 import { FOOD_EMOJI, FOODS } from "./foods";
 import { bookCheck, recipeAllergens, stepAmounts, type CheckRow, type StepSeg } from "./kniha";
 import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, shopKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
-import type { IngRow } from "./mk";
+import { HomeTag, type IngRow } from "./mk";
 import type { Ingredient, PrepHow, Recipe, Step } from "./types";
 
 /** „2 h 30 min“ / „45 min“. */
@@ -87,11 +87,10 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                 const home = !!row?.home;
                 // Riadok zo zdroja sa ukáže presne (množstvo je jeho súčasťou), inak názov + množstvo zvlášť.
                 const name = ing.orig ? scaleOrig(ing.orig, portions / r.portions) : metric(ing.label || ingName(ing));
-                const state = free ? "" : home ? ` · ${t("rk.haveHome")}` : row?.staple ? ` · ${t("rk.noHome")}` : "";
                 return (
                   <div
                     key={`${ing.food}${k}`}
-                    className={`ing${home ? " home" : ""}${row?.staple && !home ? " nohome" : ""}`}
+                    className={`ing${home ? " home" : ""}${row?.pantry && !home ? " nohome" : ""}`}
                     onClick={() => row && onToggle(row)}
                     role={row ? "button" : undefined}
                     aria-pressed={row ? home : undefined}
@@ -107,7 +106,7 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                       <span className="sub">
                         {ing.orig ? spoonGrams(ing) : bookAmount(ing)}
                         {ing.note ? `${ing.orig && !spoonGrams(ing) ? "" : " · "}${metric(ing.note)}` : ""}
-                        {state}
+                        {row && <HomeTag x={row} />}
                       </span>
                       {ing.how && <PrepBox how={ing.how} />}
                     </div>

@@ -19,7 +19,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur, relDay } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes, useSetPlanStatus } from "./api";
 import { recipeTime } from "./logic";
-import { art, fullCost, recipeRows, useHave, type IngRow } from "./mk";
+import { art, clearOnce, fullCost, homeOf, recipeRows, useHave } from "./mk";
 import { useEstimator } from "@/features/lists/estimate";
 import type { Recipe } from "./types";
 
@@ -107,6 +107,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
       { listId: rows.length && target ? target.id : null, newList: null, items, recipes: [{ key: r.id, name: r.name, portions: r.portions, day: d, ...(rows.length ? { home } : {}) }] },
       {
         onSuccess: () => {
+          if (rows.length) clearOnce([r.id]);
           toast.show(t("rk.planned", { name: r.name, day: dayLabel(d) }) + (rows.length ? ` · ${t("rk.plannedIng")}` : ""), "success");
           onClose();
         },
@@ -209,8 +210,6 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
   );
 }
 
-/** Suroviny „mám doma“ (nekúpia sa) – zoznam ich ukáže pod receptom: kľúč výrobku a názov ako v nákupe. */
-const homeOf = (rows: IngRow[]) => rows.filter((x) => x.home).map((x) => ({ k: x.key, n: x.plan.name }));
 
 /** Pridanie surovín receptu do zoznamu (nový – predvolene s názvom receptu – alebo existujúci) a voliteľne deň v pláne. */
 export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; onClose: () => void; r: Recipe; portions: number }) {
@@ -222,7 +221,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const listName = useListTitle(household.id);
   const plan = usePlanRecipes(household.id);
   const est = useEstimator(household.id);
-  const { isHome } = useHave();
+  const { isHome, toggle } = useHave();
   const [lid, setLid] = useState<string | null>(null);
   const entriesFor = useListEntries(household.id, lid);
   // nový zoznam sa predvolene volá ako recept (dá sa prepísať)
@@ -234,6 +233,8 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const L = lists.find((l) => l.id === lid);
   const allRows = recipeRows(r, portions, recipes.find, est, isHome);
   const cand = allRows.filter((x) => !x.home);
+  // Čo sa nekúpi, lebo to máte doma – tu sa to dá ešte prepnúť (napr. múku máte v Čo mám doma, ale práve došla).
+  const homeRows = allRows.filter((x) => x.home || x.pantry);
   const total = fullCost(cand);
   const title = name.trim() || r.name || t("rk.recipeList");
   const a = art(r);
@@ -256,6 +257,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
       {
         onSuccess: (res) => {
           onClose();
+          clearOnce([r.id]);
           // späť na Domov: nákup aj naplánovaný recept sa tam rozsvietia
           navigate("/", { state: { fresh: { list: res.list_id, recipe: r.id } } });
           // Čo už v zozname bolo (recept pridaný znova), databáza druhýkrát nepridá.
@@ -327,7 +329,23 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
             })}
           </div>
         </div>
-        <p className="meta">{t("rk.buyNote")}</p>
+        {homeRows.length > 0 ? (
+          <div className="homepick">
+            <span className="k">{t("rk.homeQ")}</span>
+            <div className="chips wrap">
+              {homeRows.map((x) => (
+                <button type="button" key={x.key} className={`chip plain hchip${x.home ? " on" : " buy"}`} aria-pressed={x.home} onClick={() => toggle(r.id, x)}>
+                  <I n={x.home ? "house" : "basket"} />
+                  {x.plan.name}
+                  {!x.home && <small>{t("rk.buyIt")}</small>}
+                </button>
+              ))}
+            </div>
+            <p className="meta sm">{t("rk.homeQHelp")}</p>
+          </div>
+        ) : (
+          <p className="meta">{t("rk.buyNote")}</p>
+        )}
       </div>
       <div className="sh-foot">
         {cand.length ? (
@@ -394,7 +412,7 @@ export function HaveSheet({ open, onClose, r, onBuy, onOpen }: { open: boolean; 
                 <li key={x.key}>
                   <E k={est.emoji(x.name, x.cat)} />
                   <b>{x.plan.name}</b>
-                  <span className="hv-q">{[x.plan.buyLabel, x.staple ? t("rk.noHome") : ""].filter(Boolean).join(" · ")}</span>
+                  <span className="hv-q">{[x.plan.buyLabel, x.pantry ? t("rk.noHome") : ""].filter(Boolean).join(" · ")}</span>
                   <span className="hv-price">{x.cost > 0 ? `~${eur(x.cost)}` : ""}</span>
                 </li>
               ))}

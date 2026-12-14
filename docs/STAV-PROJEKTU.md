@@ -21,7 +21,7 @@ do ktorého receptu čo ide“, testovacia):**
   odobratí receptu, bez knihy receptov. Staršie položky bez `needs` fungujú ako doteraz (pri prvom prepočte ich dostanú).
 - *Vlastná položka* (napísaná, hlasom) sa už nenavyšuje do receptovej („maslo“ k maslu z receptu = samostatná položka;
   pri odobratí receptu nezmizne, v nákupe sú spolu v jednom riadku).
-- *Migrácia* `20261214100000_list_item_needs` (stĺpce `needs`, `home`, funkcia `remove_list_recipe`, `plan_recipes`
+- *Migrácia* `20261214100000_recipes_in_list` (stĺpce `needs`, `home`, funkcia `remove_list_recipe`, `plan_recipes`
   ukladá potreby) – testovacia DB, **ostrá pri zlúčení do `main` (pred nasadením appky – appka číta `home`)**.
 - *„Mám doma“ – zistenia (nič nezmenené, na rozhodnutie majiteľa):* zoznam „Čo mám doma“ (Viac) aj ťuknutia „mám doma“
   v recepte sú uložené **len v telefóne** (localStorage `bh.pantry`, `bh.have`), nie v domácnosti – iný člen alebo nový

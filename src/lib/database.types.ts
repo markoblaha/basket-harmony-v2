@@ -214,7 +214,7 @@ export type Database = {
         Relationships: [];
       };
       households: {
-        Row: { created_at: string; created_by: string | null; id: string; name: string };
+        Row: { created_at: string; created_by: string | null; id: string; name: string; pantry: string[] | null };
         Insert: never;
         Update: { name?: string };
         Relationships: [];
@@ -571,6 +571,7 @@ export type Database = {
         Args: { p_list_id: string; p_recipe_key: string; p_item_ids?: string[]; p_updates?: Json | null; p_dismiss?: boolean };
         Returns: Json;
       };
+      set_pantry: { Args: { p_household_id: string; p_keys: string[] }; Returns: string[] };
       reply_request: { Args: { p_message: string; p_request_id: string }; Returns: undefined };
       frequent_items: {
         Args: { p_household_id: string; p_limit?: number };

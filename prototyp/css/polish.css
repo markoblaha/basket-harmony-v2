@@ -422,6 +422,22 @@
 /* surovina predvolene „doma“, ale v recepte prepnutá na „nemám“ */
 .ing.nohome { background: color-mix(in srgb, var(--honey) 12%, transparent); }
 .ing.nohome .sub { color: var(--honey); font-weight: 600; }
+/* „len teraz“: prepnuté v recepte len na najbližšie pridanie do nákupu (potom sa vráti podľa Čo mám doma) */
+.ing .sub .once { font-style: normal; display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: 12px; font-weight: 750; line-height: 1.5; vertical-align: 1px; background: var(--honeys); color: var(--honey); }
+.once-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--honeys); font-size: 14px; line-height: 1.35; }
+.once-bar > .ico { flex: none; width: 18px; height: 18px; color: var(--honey); }
+.once-bar > span { flex: 1; min-width: 0; }
+.once-bar > button { flex: none; min-height: 36px; padding: 0 12px; border-radius: 99px; background: var(--card); font-weight: 700; font-size: 14px; }
+/* Pridanie receptu do nákupu: čo máte doma (nekúpi sa) – ťuk prepne na „kúpiť“ len pre tento nákup */
+.homepick { display: flex; flex-direction: column; gap: 8px; }
+.homepick .chips { gap: 8px; }
+.hchip { height: auto; min-height: 40px; }
+.hchip .ico { width: 16px; height: 16px; }
+.hchip.on { background: color-mix(in srgb, var(--ok) 16%, var(--card)); color: var(--fg); }
+.hchip.on .ico { color: var(--ok); }
+.hchip.buy { background: var(--honeys); color: var(--fg); box-shadow: none; }
+.hchip.buy .ico { color: var(--honey); }
+.hchip small { font-size: 12px; font-weight: 750; color: var(--honey); }
 
 /* ===== Domov – variant A: skupiny s nadpismi ===== */
 .home-a { gap: 10px; }

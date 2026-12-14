@@ -16,6 +16,7 @@ import { t, tn, type Key } from "@/i18n";
 import { useRecipes, recipeVariants, suggestRecipe, type RecipeDraft } from "@/features/recipes/api";
 import { interpretQuery, matchesFilters, matchesTerms } from "@/features/recipes/logic";
 import { Cover, RIcon } from "@/features/recipes/common";
+import { usePantry } from "@/features/recipes/mk";
 import type { Recipe } from "@/features/recipes/types";
 import { guessCategory } from "@/lib/categories";
 import type { DraftItem, VoicePlan } from "./api";
@@ -190,21 +191,24 @@ export function useRecipeCards(householdId: string) {
   };
 }
 
-/** Odškrtnuté suroviny – kým človek nič nezmení, sú to tie, ktoré zvyčajne máš doma. Suroviny AI prídu až po výbere, preto sa to počíta až tu. */
-export function offOf(card: Card): string[] {
-  return card.off ?? cardRows(card).filter((r) => r.staple).map((r) => r.key);
+/**
+ * Odškrtnuté suroviny – kým človek nič nezmení, sú to tie z „Čo mám doma“ domácnosti (pantry). Suroviny AI prídu až
+ * po výbere, preto sa to počíta až tu.
+ */
+export function offOf(card: Card, pantry: readonly string[]): string[] {
+  return card.off ?? cardRows(card).filter((r) => !!r.food && pantry.includes(r.food)).map((r) => r.key);
 }
 
 /** Zaškrtnúť/odškrtnúť surovinu. */
-export const toggled = (card: Card, key: string, off?: boolean): string[] => {
-  const cur = offOf(card);
+export const toggled = (card: Card, pantry: readonly string[], key: string, off?: boolean): string[] => {
+  const cur = offOf(card, pantry);
   const turnOff = off ?? !cur.includes(key);
   return turnOff ? [...new Set([...cur, key])] : cur.filter((k) => k !== key);
 };
 
 /** Položky zoznamu zo zaškrtnutých surovín. */
-export function cardItems(card: Card): DraftItem[] {
-  const off = offOf(card);
+export function cardItems(card: Card, pantry: readonly string[]): DraftItem[] {
+  const off = offOf(card, pantry);
   return cardRows(card)
     .filter((r) => !off.includes(r.key))
     .map((r) => {
@@ -255,7 +259,9 @@ export function RecipeCardView({
 }) {
   const sel = card.sel != null ? card.options[card.sel] : undefined;
   const rows = useMemo(() => cardRows(card), [card]);
-  const off = offOf(card);
+  const { keys: pantry } = usePantry();
+  const off = offOf(card, pantry);
+  const pantryHas = (r: IngredientRow) => !!r.food && pantry.includes(r.food);
   const on = rows.filter((r) => !off.includes(r.key)).length;
   const skeletons = card.status === "loading" ? Math.max(0, MAX - card.options.length) : 0;
 
@@ -351,8 +357,8 @@ export function RecipeCardView({
                       <span className={cx("v-check", checked && "on")}>{checked && <Check size={14} strokeWidth={3} />}</span>
                       <span className="grow v-col g-1" style={{ minWidth: 0 }}>
                         <span className="t-body fw-5 wrap-text">{r.buy.name}</span>
-                        {(detailOf(r) || (r.staple && !checked)) && (
-                          <span className="t-xs t-2 wrap-text">{!checked && r.staple ? t("voice.rc.usuallyHome") : detailOf(r)}</span>
+                        {(detailOf(r) || (pantryHas(r) && !checked)) && (
+                          <span className="t-xs t-2 wrap-text">{!checked && pantryHas(r) ? t("voice.rc.usuallyHome") : detailOf(r)}</span>
                         )}
                       </span>
                       <span className="t-sm fw-6 num" style={{ whiteSpace: "nowrap" }}>{r.buy.buyLabel}</span>

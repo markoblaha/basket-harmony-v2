@@ -1,13 +1,15 @@
 /**
  * Recepty v zozname a v aktívnom nákupe (pokyn majiteľa 14. 12.), ako to robí človek – frontend aj databáza naraz:
- *  Viac → Čo mám doma: múka ostane „mám doma“, soľ sa vypne → Palacinky do nového zoznamu (DB: múka nie, soľ áno,
- *  recept si pamätá „mám doma“) → Americké pancakes: v recepte ťuk „mám doma“ na vajcia → do toho istého zoznamu
- *  (DB: vajcia len pre Palacinky) → Smash burger do toho istého zoznamu (DB: maslo jeden riadok – pancakes 2 lyžice +
+ *  Viac → Čo mám doma (spoločné pre domácnosť, DB households.pantry): múka ostane „mám doma“, soľ sa vypne →
+ *  Palacinky do nového zoznamu (DB: múka nie, soľ áno, recept si pamätá „mám doma“) → Americké pancakes: v recepte
+ *  ťuk „mám doma“ na vajcia („len teraz“), pri pridaní ťuk na múku („kúpiť“) → do toho istého zoznamu (DB: vajcia len
+ *  pre Palacinky, múka len pre pancakes; prepnutia sa po pridaní zrušia) → Smash burger do toho istého zoznamu (DB: maslo jeden riadok – pancakes 2 lyžice +
  *  burger 50 g; mlieko pre 3 recepty) → zoznam: nadpisy 3 receptov, maslo pod oboma so svojou potrebou, „Doma máte“
  *  → vlastné „maslo“ (samostatná položka, receptové maslo sa nezmení) → aktívny nákup: maslo jeden riadok so súčtom
  *  a rozpisom po receptoch, odškrtnutie kúpi obe položky → Smash burger preč zo zoznamu (DB: jeho suroviny zmiznú,
  *  spoločné sa prepočítajú, plán zrušený) → Vrátiť (DB: všetko späť).
- * Zapisuje do testovacej DB (zoznam v testovacej domácnosti, na konci sa archivuje; plány sa zrušia).
+ * Zapisuje do testovacej DB (zoznam v testovacej domácnosti, na konci sa archivuje; plány sa zrušia; Čo mám doma sa
+ * vráti na pôvodný zoznam – ak nebol nastavený, ostane predvolený zoznam).
  *
  * Spustenie: E2E_EMAIL=… E2E_PASSWORD=… node testy/recepty-zoznam.cjs [adresa] [priečinok na fotky]
  */
@@ -51,7 +53,10 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
 
   let listId = null;
   let n = 0;
+  const hh = (await get("households?select=id,pantry&order=created_at&limit=1"))[0];
+  const pantry0 = hh.pantry ?? ["sol", "olej", "korenie", "cukor", "rasca", "paprika_mleta", "muka"];
   const cleanup = async () => {
+    await rpc("set_pantry", { p_household_id: hh.id, p_keys: pantry0 });
     if (listId) {
       for (const s of await get(`shopping_sessions?select=id&status=eq.ACTIVE&list_id=eq.${listId}`)) await rpc("end_shopping", { p_session_id: s.id });
       await patch(`shopping_lists?id=eq.${listId}`, { is_archived: true });
@@ -103,20 +108,28 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
     await page.waitForURL((u) => !u.pathname.startsWith("/auth"), { timeout: 20000 });
   });
 
-  await step("Viac → Čo mám doma: múka ostáva „mám doma“, soľ vypnúť (budem ju kupovať)", async () => {
+  await step("Viac → Čo mám doma (domácnosť): múka „mám doma“, soľ vypnúť (budem ju kupovať) – uloží sa v DB", async () => {
+    await rpc("set_pantry", { p_household_id: hh.id, p_keys: ["sol", "olej", "korenie", "cukor", "rasca", "paprika_mleta", "muka"] });
     await page.goto(`${BASE}/more`, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: /Čo mám doma/ }).first().click();
+    const sub = await page.getByRole("button", { name: /Čo mám doma/ }).first().innerText();
+    expect(/spoločné pre domácnosť/.test(sub), `pri Čo mám doma chýba „spoločné pre domácnosť“: ${sub}`);
     const chip = (name) => page.locator(".chips.pantry .chip", { hasText: name }).first();
-    expect(/\bon\b/.test(await chip("Hladká múka").getAttribute("class")), "múka nie je predvolene „mám doma“");
-    if (/\bon\b/.test(await chip("Soľ").getAttribute("class"))) await chip("Soľ").click();
-    const pantry = await page.evaluate(() => JSON.parse(localStorage.getItem("bh.pantry") || "null"));
-    expect(pantry && pantry.includes("muka") && !pantry.includes("sol"), `bh.pantry: ${JSON.stringify(pantry)}`);
-    return `doma: ${pantry.join(", ")}`;
+    expect(/\bon\b/.test(await chip("Hladká múka").getAttribute("class")), "múka nie je „mám doma“");
+    await chip("Soľ").click();
+    await until(async () => !/\bon\b/.test(await chip("Soľ").getAttribute("class")), "soľ sa nevypla");
+    const db = await until(async () => { const p = (await get(`households?select=pantry&id=eq.${hh.id}`))[0].pantry; return p && !p.includes("sol") ? p : null; }, "Čo mám doma sa neuložilo v domácnosti (DB)");
+    expect(db.includes("muka"), `DB pantry: ${db.join(", ")}`);
+    const local = await page.evaluate(() => localStorage.getItem("bh.pantry"));
+    expect(!local, `Čo mám doma je stále len v zariadení: ${local}`);
+    return `DB doma: ${db.join(", ")}`;
   });
 
   await step("Palacinky → nový zoznam (DB: múka sa nekúpi, soľ áno, recept si pamätá „mám doma“)", async () => {
     await page.goto(`${BASE}/recipes/r/palacinky`, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Pridať", exact: true }).click();
+    const chips = await until(async () => { const c = await page.locator(".homepick .hchip").allInnerTexts(); return c.length ? c : null; }, "v okne pridania chýba „Máte doma – nekúpi sa“");
+    expect(chips.some((c) => /Hladká múka/.test(c)), `v okne pridania nie je múka ako „mám doma“: ${chips.join(" | ")}`);
     await page.getByRole("button", { name: "Dnes", exact: true }).click();
     await page.getByRole("button", { name: /Vytvoriť zoznam/ }).click();
     const l = await until(async () => (await get(`shopping_lists?select=id,name&name=eq.Palacinky%20(z%C3%A1kladn%C3%BD%20recept)&created_at=gte.${since}&order=created_at.desc&limit=1`))[0], "nový zoznam nevznikol v DB", 15000);
@@ -132,13 +145,22 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
     return `${names.join(", ")} · doma: ${home.join(", ")}`;
   });
 
-  await step("Americké pancakes: v recepte ťuk „mám doma“ na vajcia → do toho istého zoznamu (DB: vajcia len pre Palacinky)", async () => {
+  await step("Americké pancakes: v recepte ťuk „mám doma“ na vajcia (len teraz), v okne pridania múka „kúpiť“ → do toho istého zoznamu", async () => {
     await page.goto(`${BASE}/recipes/r/americke_pancakes`, { waitUntil: "networkidle" });
     const egg = page.locator('.ing[role="button"]', { hasText: /vajc/i }).first();
-    if ((await egg.getAttribute("aria-pressed")) !== "true") await egg.click();
+    expect((await egg.getAttribute("aria-pressed")) !== "true", "vajcia sú „mám doma“ ešte pred ťuknutím");
+    await egg.click();
     await until(async () => (await egg.getAttribute("aria-pressed")) === "true", "vajcia sa neoznačili ako „mám doma“", 4000);
+    expect(/len teraz/.test(await egg.innerText()), `pri vajciach chýba „len teraz“: ${(await egg.innerText()).replace(/\n/g, " | ")}`);
+    await page.locator(".once-bar").waitFor({ timeout: 4000 });
+    await page.screenshot({ path: path.join(OUT, `${String(n).padStart(2, "0")}-recept.png`) });
     await page.getByRole("button", { name: "Pridať", exact: true }).click();
     await page.locator(".app-ovl button, [role=dialog] button", { hasText: "Palacinky (základný recept)" }).first().click();
+    const flour = page.locator(".homepick .hchip", { hasText: "Hladká múka" }).first();
+    expect((await flour.getAttribute("aria-pressed")) === "true", "múka nie je v okne pridania „mám doma“");
+    await flour.click();
+    await until(async () => (await flour.getAttribute("aria-pressed")) === "false" && /kúpiť/.test(await flour.innerText()), "múka sa neprepla na „kúpiť“", 4000);
+    await page.screenshot({ path: path.join(OUT, `${String(n).padStart(2, "0")}-pridanie.png`) });
     await page.getByRole("button", { name: /^Pridať do „/ }).last().click();
     await until(async () => (await planOf("americke_pancakes"))?.list_id === listId, "pancakes sa nepridali do zoznamu", 15000);
     await page.waitForTimeout(800);
@@ -146,9 +168,19 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
     const by = (name) => rows.find((r) => r.name === name);
     expect(recipesOf(by("Vajcia")) === "palacinky", `vajcia: ${JSON.stringify(by("Vajcia")?.needs)}`);
     expect(recipesOf(by("Mlieko")) === "americke_pancakes,palacinky", `mlieko: ${JSON.stringify(by("Mlieko")?.needs)}`);
+    expect(recipesOf(by("Hladká múka")) === "americke_pancakes", `múka (kúpiť len pre pancakes): ${JSON.stringify(by("Hladká múka")?.needs)}`);
     const home = ((await planOf("americke_pancakes")).home ?? []).map((h) => h.n);
-    expect(home.includes("Vajcia"), `pancakes si nepamätajú vajcia „mám doma“: ${home.join(", ")}`);
-    return `mlieko ${Number(by("Mlieko").quantity)} ${by("Mlieko").unit} (${by("Mlieko").note})`;
+    expect(home.includes("Vajcia") && !home.includes("Hladká múka"), `pancakes „mám doma“: ${home.join(", ")}`);
+    // prepnutia platili len na toto pridanie: v recepte je znova všetko podľa Čo mám doma
+    const once = await page.evaluate(() => JSON.parse(localStorage.getItem("bh.recipeOnce") || "{}"));
+    expect(!once.americke_pancakes, `prepnutia ostali po pridaní: ${JSON.stringify(once)}`);
+    await page.goto(`${BASE}/recipes/r/americke_pancakes`, { waitUntil: "networkidle" });
+    const egg2 = page.locator('.ing[role="button"]', { hasText: /vajc/i }).first();
+    const flour2 = page.locator('.ing[role="button"]', { hasText: /múk/i }).first();
+    expect((await egg2.getAttribute("aria-pressed")) === "false", "vajcia ostali „mám doma“ aj po pridaní");
+    expect((await flour2.getAttribute("aria-pressed")) === "true", "múka sa nevrátila na „mám doma“ podľa nastavení");
+    expect((await page.locator(".once-bar").count()) === 0, "lišta „len teraz“ ostala po pridaní");
+    return `mlieko ${Number(by("Mlieko").quantity)} ${by("Mlieko").unit} · múka pre pancakes · doma: ${home.join(", ")}`;
   });
 
   await step("Smash burger do toho istého zoznamu (DB: maslo jeden riadok – 2 lyžice + 50 g, mlieko pre 3 recepty)", async () => {

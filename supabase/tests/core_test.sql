@@ -973,6 +973,24 @@ begin
   err := null; begin update public.shopping_list_items set needs = null where id = pid; exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: potreby receptov nemožno meniť priamo\n';
   else report := report || 'FAIL: priama zmena needs -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  -- Čo mám doma: spoločné pre domácnosť
+  select coalesce(array_to_string(pantry, ','), 'null') into txt from public.households where id = h;
+  if txt = 'null' then report := report || E'ok: nová domácnosť nemá Čo mám doma nastavené (appka dá predvolené)\n';
+  else report := report || 'FAIL: pantry novej domácnosti = ' || txt || E'\n'; fails := fails + 1; end if;
+  perform public.set_pantry(h, array['sol', 'muka', 'sol', 'olej']);
+  select array_to_string(pantry, ',') into txt from public.households where id = h;
+  if txt = 'sol,muka,olej' then report := report || E'ok: Čo mám doma sa uloží bez duplikátov v poradí\n';
+  else report := report || 'FAIL: set_pantry = ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.set_pantry(h, array['sol', 'Soľ; drop']); exception when others then err := sqlerrm; end;
+  select array_to_string(pantry, ',') into txt from public.households where id = h;
+  if err = 'VALIDATION' and txt = 'sol,muka,olej' then report := report || E'ok: zlý kľúč v Čo mám doma sa odmietne a nič sa nezmení\n';
+  else report := report || 'FAIL: set_pantry zlý kľúč -> ' || coalesce(err, 'prešlo') || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.set_pantry(hb, array['sol']); exception when others then err := sqlerrm; end;
+  if err = 'FORBIDDEN' then report := report || E'ok: Čo mám doma cudzej domácnosti nemožno meniť\n';
+  else report := report || 'FAIL: set_pantry cudzej domácnosti -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin update public.households set pantry = '{}' where id = h; exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: Čo mám doma nemožno meniť priamo\n';
+  else report := report || 'FAIL: priama zmena pantry -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   s1 := public.start_shopping(l);
 
   execute 'reset role';
@@ -987,6 +1005,13 @@ begin
   err := null; begin update public.recipes set created_by = c where id = rid; exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: autora receptu nemožno prepísať\n';
   else report := report || 'FAIL: zmena autora -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  select coalesce(array_to_string(pantry, ','), 'null') into txt from public.households where id = h;
+  if txt = 'sol,muka,olej' then report := report || E'ok: Čo mám doma nastavené Annou vidí aj Cyril\n';
+  else report := report || 'FAIL: člen nevidí pantry ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  perform public.set_pantry(h, '{}');
+  select array_to_string(pantry, ',') into txt from public.households where id = h;
+  if txt = '' then report := report || E'ok: Čo mám doma vidí a mení každý člen domácnosti (aj na prázdne)\n';
+  else report := report || 'FAIL: set_pantry člen = ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
   err := null; begin perform public.remove_list_recipe(l, 'segedin', '{}', null); exception when others then err := sqlerrm; end;
   if err = 'SESSION_ALREADY_ACTIVE' then report := report || E'ok: recept nemožno odobrať zo zoznamu, v ktorom nakupuje niekto iný\n';
   else report := report || 'FAIL: remove_list_recipe počas cudzieho nákupu -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
@@ -1030,6 +1055,9 @@ begin
   err := null; begin perform public.plan_recipes(hb, l, null, '[]', '[]'); exception when others then err := sqlerrm; end;
   if err = 'NOT_FOUND' then report := report || E'ok: suroviny nejdú do zoznamu inej domácnosti\n';
   else report := report || 'FAIL: plan_recipes cudzí zoznam -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.remove_list_recipe(rl, 'pal', '{}', null); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí neodoberie recept z cudzieho zoznamu\n';
+  else report := report || 'FAIL: cudzí remove_list_recipe -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   err := null; begin perform public.set_recipe_plan_status(pid, 'DISMISSED'); exception when others then err := sqlerrm; end;
   if err = 'NOT_FOUND' then report := report || E'ok: cudzí neodoberie cudzí čakajúci recept\n';
   else report := report || 'FAIL: cudzí set_recipe_plan_status -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;

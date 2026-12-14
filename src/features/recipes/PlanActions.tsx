@@ -284,7 +284,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
                     <p className="meta">{t("rk.paRemoveInfo")}</p>
                   )}
                   <div className="pa-act">
-                    <Btn cls="danger full" onClick={remove} disabled={removePlan.isPending}>
+                    <Btn cls="danger full" onClick={remove} disabled={removePlan.isPending || removeFromList.isPending}>
                       <I n="trash" />
                       {nPick ? t("rk.paRemoveWith", { items: tn("rk.ingredientsAcc", nPick) }) : t("rk.paRemoveBtn")}
                     </Btn>

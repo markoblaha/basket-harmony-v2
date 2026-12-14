@@ -18,7 +18,9 @@
 -- 5. Domov/Recepty → Odstrániť z plánu volá pri recepte so zoznamom remove_list_recipe s p_dismiss = true (zruší
 --    recept aj s dňom); spoločné suroviny sa prepočítajú v tom istom kroku (doteraz druhým volaním, ktoré mohlo
 --    zlyhať samostatne). remove_recipe_plan ostáva pre staršiu appku a recepty bez zoznamu.
--- Nič sa nemaže (ani funkcie) okrem surovín, ktoré človek pri odobratí receptu sám potvrdí. Klient needs/home meniť priamo nemôže.
+-- 6. households.pantry – „Čo mám doma“ je spoločné pre celú domácnosť (doteraz len v jednom telefóne): každý člen
+--    ho vidí a môže meniť (set_pantry). null = ešte nenastavené, appka použije predvolené suroviny (soľ, olej…).
+-- Nič sa nemaže (ani funkcie) okrem surovín, ktoré človek pri odobratí receptu sám potvrdí. Klient needs/home/pantry meniť priamo nemôže.
 
 alter table public.shopping_list_items add column if not exists needs jsonb;
 comment on column public.shopping_list_items.needs is
@@ -247,3 +249,28 @@ end $$;
 
 revoke all on function public.remove_list_recipe(uuid, text, uuid[], jsonb, boolean) from public, anon;
 grant execute on function public.remove_list_recipe(uuid, text, uuid[], jsonb, boolean) to authenticated;
+
+-- ------------------------------------------------------------------ Čo mám doma (spoločné pre domácnosť)
+alter table public.households add column if not exists pantry text[];
+comment on column public.households.pantry is
+  'Čo mám doma: kľúče potravín, ktoré domácnosť bežne má (recepty ich predvolene nekúpia). null = nenastavené – appka použije predvolené. Mení sa cez set_pantry.';
+
+-- Celý zoznam naraz (appka pošle zoznam po ťuknutí); duplikáty sa vynechajú, poradie ostane.
+create or replace function public.set_pantry(p_household_id uuid, p_keys text[]) returns text[]
+language plpgsql security definer set search_path = '' as $$
+declare
+  k text[];
+begin
+  perform public._require_uid();
+  if not public.is_member(p_household_id) then raise exception 'FORBIDDEN'; end if;
+  if p_keys is null or cardinality(p_keys) > 200 or exists (select 1 from unnest(p_keys) x where x is null or x !~ '^[a-z0-9_]{1,40}$') then
+    raise exception 'VALIDATION';
+  end if;
+  select coalesce(array_agg(x order by o), '{}') into k
+    from (select x, min(o) o from unnest(p_keys) with ordinality u(x, o) group by x) s;
+  update public.households set pantry = k where id = p_household_id;
+  return k;
+end $$;
+
+revoke all on function public.set_pantry(uuid, text[]) from public, anon;
+grant execute on function public.set_pantry(uuid, text[]) to authenticated;
