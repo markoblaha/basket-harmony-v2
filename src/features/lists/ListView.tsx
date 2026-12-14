@@ -345,6 +345,12 @@ export function ListView({
               <div className="meta">{meta}</div>
             </div>
           </div>
+          {iAmShopping && (
+            <div className="callout">
+              <span className="live" />
+              <span>{t("ls.editingBanner")}</span>
+            </div>
+          )}
           {someoneElse && (
             <div className="callout">
               <span className="live" />
@@ -422,7 +428,7 @@ export function ListView({
                             <PriceLine e={showEstimate ? estimator.est(it, storeKey) : null} kinds={kindsOf(it)} listStore={storeKey} />
                           )}
                         </div>
-                        {!active && (
+                        {(!active || iAmShopping) && (
                           <button
                             type="button"
                             className="qty"

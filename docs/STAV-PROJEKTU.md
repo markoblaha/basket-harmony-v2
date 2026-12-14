@@ -1,6 +1,18 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 14. 12. 2026 (úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu); predtým 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu (14. 12. 2026, snímky majiteľa, testovacia):**
+- *Domov:* zoznam, v ktorom sa práve nakupuje, je len v „Aktívne nákupy“. Skupina Nákupy ho nepočíta („1 otvorený“)
+  a keď iný otvorený zoznam nie je, počas nákupu sa vôbec neukáže (`waiting` v `HomePage.tsx`). Nákupy (záložka) to už robili.
+- *Počas nákupu sa dalo len odškrtávať* – doplniť položku, zmeniť množstvo či nájsť vrátenie z košíka nešlo. Teraz
+  „Upraviť zoznam“ (ceruzka v lište nákupu aj odkaz na koncovej obrazovke vedľa „Späť k nákupu“) ukáže bežný zoznam
+  s pruhom „Nákup beží…“: pridávanie, množstvá, „Vrátiť do zoznamu“ pri kúpenej položke; nákup beží ďalej (čas, košík)
+  a tlačidlo Pokračovať vráti nákup (`editing` v `ShoppingPage.tsx`). Nič sa neukladá navyše, databáza bez zmeny
+  (pridanie vlastnému nákupu už `add_item` povoľoval). „Späť k nákupu“ z koncovej obrazovky rozbalí košík, aby sa omylom
+  odškrtnutá položka dala hneď vrátiť.
+Overené: `npm run check`, `testy/nakup.cjs` 13/13 proti testovacej DB (nové kroky: Domov počas nákupu, Upraviť zoznam
+z koncovej obrazovky – doplnenie banánov a vrátenie chleba, Upraviť zoznam z lišty, rozbalený košík). Neoverené na iPhone.
 
 **Odhad ceny nákupu – presnejší výpočet, recepty, záloha, meranie presnosti (13. 12. 2026, pokyn majiteľa, vetva
 `claude/shopping-list-pricing-logic-m1xfev`, PR #4):** celý popis, pravidlá, čísla z ostrých dát a škálovanie je

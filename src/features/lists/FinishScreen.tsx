@@ -78,6 +78,7 @@ const fmtCount = (v: number) => String(Math.round(v));
 export function FinishScreen({
   celebrate,
   onBack,
+  onEdit,
   list,
   session,
   householdId,
@@ -95,6 +96,8 @@ export function FinishScreen({
   /** Všetko kúpené (oslava s taškou); inak ručné ukončenie s nekúpenými. */
   celebrate: boolean;
   onBack: () => void;
+  /** Nič neuloží a ukáže zoznam na úpravu (nákup beží ďalej). */
+  onEdit: () => void;
   list: ShoppingList;
   session: Session;
   householdId: string;
@@ -245,10 +248,10 @@ export function FinishScreen({
     }
   }
 
-  const back = () => {
+  const back = (then: () => void) => {
     if (leaving) return;
     setLeaving(true);
-    timers.current.push(setTimeout(onBack, reduceMotion() ? 0 : 200));
+    timers.current.push(setTimeout(then, reduceMotion() ? 0 : 200));
   };
 
   // ---- obsah ----
@@ -452,10 +455,18 @@ export function FinishScreen({
         <Btn cls="soft full rv-a" disabled={busy || st < 6} onClick={() => void end("later")}>
           {t("sp.receiptLater")}
         </Btn>
-        <button type="button" className="lnk c sd-back rv-a" onClick={back} disabled={busy}>
-          <I n="arrow-counter-clockwise" w="bold" />
-          {t("sp.backToShop")}
-        </button>
+        {/* Ešte nič nie je uložené: späť k nákupu (košík rozbalený – vrátiť omylom odškrtnuté) alebo do zoznamu
+            (doplniť zabudnuté, zmeniť množstvo). Pokyn majiteľa 14. 12. */}
+        <div className="sd-backs rv-a">
+          <button type="button" className="lnk c sd-back" onClick={() => back(onBack)} disabled={busy}>
+            <I n="arrow-counter-clockwise" w="bold" />
+            {t("sp.backToShop")}
+          </button>
+          <button type="button" className="lnk c sd-back" onClick={() => back(onEdit)} disabled={busy}>
+            <I n="pencil-simple" w="bold" />
+            {t("sp.editList")}
+          </button>
+        </div>
       </div>
     </div>
   );

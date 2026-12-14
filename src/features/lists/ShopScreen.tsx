@@ -92,6 +92,7 @@ export function ShopScreen({
   estimator,
   pending,
   onClosed,
+  onEdit,
   enter,
 }: {
   list: ShoppingList;
@@ -103,6 +104,8 @@ export function ShopScreen({
   estimator: Estimator;
   pending: AdditionRequest[];
   onClosed: () => void;
+  /** Ukáže zoznam na úpravu (doplniť, zmeniť, vrátiť z košíka) – nákup beží ďalej. */
+  onEdit: () => void;
   /** Nákup sa začal na otvorenom zozname – okno vyjde zdola (pri príchode z inej obrazovky sa neanimuje). */
   enter?: boolean;
 }) {
@@ -272,6 +275,7 @@ export function ShopScreen({
               added={justAdded}
               wake={wake}
               help={<HelpBtn screen="m-shop" />}
+              onEdit={onEdit}
               onClose={close}
             />
           </header>
@@ -451,7 +455,12 @@ export function ShopScreen({
       {finishing && (
         <FinishScreen
           celebrate={finishing.celebrate}
-          onBack={() => setFinishing(null)}
+          onBack={() => {
+            // späť k nákupu: košík rozbalený, aby sa omylom odškrtnutá položka dala hneď vrátiť
+            setShowDone(true);
+            setFinishing(null);
+          }}
+          onEdit={onEdit}
           list={list}
           session={session}
           householdId={householdId}
