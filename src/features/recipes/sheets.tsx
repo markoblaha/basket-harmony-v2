@@ -332,12 +332,12 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
         {homeRows.length > 0 ? (
           <div className="homepick">
             <span className="k">{t("rk.homeQ")}</span>
-            <div className="chips wrap">
+            <div className="hrow">
               {homeRows.map((x) => (
-                <button type="button" key={x.key} className={`chip plain hchip${x.home ? " on" : " buy"}`} aria-pressed={x.home} onClick={() => toggle(r.id, x)}>
+                <button type="button" key={x.key} className={`hchip${x.home ? " on" : " buy"}`} aria-pressed={x.home} onClick={() => toggle(r.id, x)}>
                   <I n={x.home ? "house" : "basket"} />
                   {x.plan.name}
-                  {!x.home && <small>{t("rk.buyIt")}</small>}
+                  {x.home !== x.pantry && <small>{t(x.home ? "rk.onlyNow" : "rk.buyIt")}</small>}
                 </button>
               ))}
             </div>

@@ -1652,14 +1652,14 @@
 .bhm .once-bar > span { flex: 1; min-width: 0; }
 .bhm .once-bar > button { flex: none; min-height: 36px; padding: 0 12px; border-radius: 99px; background: var(--card); font-weight: 700; font-size: 14px; }
 .bhm .homepick { display: flex; flex-direction: column; gap: 8px; }
-.bhm .homepick .chips { gap: 8px; }
-.bhm .hchip { height: auto; min-height: 40px; }
-.bhm .hchip .ico { width: 16px; height: 16px; }
-.bhm .hchip.on { background: color-mix(in srgb, var(--ok) 16%, var(--card)); color: var(--fg); }
+.bhm .homepick .hrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.bhm .hchip { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px 6px 11px; border-radius: 99px; font-size: 15px; font-weight: 650; line-height: 1.2; text-align: left; color: var(--fg); transition: background-color var(--dur-2), box-shadow var(--dur-2); }
+.bhm .hchip .ico { width: 18px; height: 18px; flex: none; }
+.bhm .hchip.on { background: color-mix(in srgb, var(--ok) 15%, var(--card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ok) 45%, transparent); }
 .bhm .hchip.on .ico { color: var(--ok); }
-.bhm .hchip.buy { background: var(--honeys); color: var(--fg); box-shadow: none; }
+.bhm .hchip.buy { background: var(--honeys); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--honey) 50%, transparent); }
 .bhm .hchip.buy .ico { color: var(--honey); }
-.bhm .hchip small { font-size: 12px; font-weight: 750; color: var(--honey); }
+.bhm .hchip small { font-size: 12px; font-weight: 800; letter-spacing: .3px; color: var(--honey); }
 .bhm .home-a { gap: 10px; }
 .bhm .hsec { display: flex; flex-direction: column; gap: 8px; }
 .bhm .hsec + .hsec { margin-top: 8px; }
