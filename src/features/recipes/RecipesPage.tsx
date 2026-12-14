@@ -24,7 +24,7 @@ import { VoiceSearch } from "./common";
 import { ImportSheet } from "./ImportSheet";
 import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, mergeIngredients } from "./logic";
 import { MIN_SHOW } from "./catalog";
-import { RCATS, RCOLS, RCard, art, isCheap, recipeRows, useRecipeFacts } from "./mk";
+import { RCATS, RCOLS, RCard, art, clearOnce, homeOf, isCheap, recipeRows, useRecipeFacts } from "./mk";
 import { PlanSheet } from "./sheets";
 import { PlanActions, planDayText, planSortKey } from "./PlanActions";
 import type { Recipe } from "./types";
@@ -175,10 +175,11 @@ export function RecipesPage() {
         listId: target.id,
         newList: null,
         items,
-        recipes: planned.map((x) => ({ key: x.r!.id, name: x.r!.name, portions: x.p!.portions, day: x.k })),
+        recipes: planned.map((x) => ({ key: x.r!.id, name: x.r!.name, portions: x.p!.portions, day: x.k, home: homeOf(recipeRows(x.r!, x.p!.portions, recipes.find, est, isHome)) })),
       },
       {
         onSuccess: () => {
+          clearOnce(planned.map((x) => x.r!.id));
           toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: listName(target) }), "success");
           navigate("/", { state: { fresh: { list: target.id, recipe: planned[0]?.r?.id ?? null } } });
         },

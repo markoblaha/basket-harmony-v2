@@ -3,7 +3,11 @@
  * s fotkami, rýchly výber, „mám doma“ pri surovinách a cena za porciu z bločkov domácnosti.
  */
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { t } from "@/i18n";
+import { t, tn } from "@/i18n";
+import { errorMessage } from "@/lib/errors";
+import { useToast } from "@/components/toast";
+import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useSavePantry } from "@/features/household/api";
 import { useBack } from "@/components/navStack";
 import { Back, E, I } from "@/mockup/ui";
 import { Btn, eur, recipeArt } from "@/mockup/kit";
@@ -78,75 +82,155 @@ export function art(r: Pick<Recipe, "id" | "name" | "mine"> & Partial<Pick<Recip
   return { ...guessArt(r), pic: null };
 }
 
-/* ------------------------------------------------------------------ mám doma (v zariadení) */
-const KEY = "bh.recipeHave";
-type HaveMap = Record<string, Record<string, boolean>>;
+/* ------------------------------------------------------------------ mám doma */
+/*
+ * Dve vrstvy (pokyn majiteľa 14. 12.):
+ * 1. „Čo mám doma“ (Viac → Nastavenia) – spoločné pre celú domácnosť (households.pantry), recepty to predvolene nekúpia.
+ *    Kým ho nikto nezmenil (null), platí predvolený zoznam (soľ, olej, korenie…).
+ * 2. Prepnutie v recepte („mám doma“ / „nemám, kúpi sa“) – len v tomto zariadení a len do najbližšieho pridania
+ *    receptu do nákupu (potom sa vymaže, clearOnce). Takto neostane mesiac staré „mám doma“ pri masle.
+ */
+const ONCE = "bh.recipeOnce";
+type OnceMap = Record<string, Record<string, boolean>>;
 const listeners = new Set<() => void>();
-function load(): HaveMap {
+const notify = () => listeners.forEach((l) => l());
+function store(key: string, v: unknown) {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "{}") as HaveMap;
+    if (v == null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(v));
   } catch {
-    return {};
+    /* súkromné okno – platí do zatvorenia */
   }
 }
-let have: HaveMap = load();
+function read<T>(key: string): T | null {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? "null") as T | null;
+  } catch {
+    return null;
+  }
+}
+// Staršia appka si „mám doma“ v recepte pamätala natrvalo (bh.recipeHave) – po zmene na jednorazové sa zahodí,
+// inak by sa pri receptoch zrazu ukázali dávne prepnutia ako „len teraz“.
+store("bh.recipeHave", null);
+let once: OnceMap = read<OnceMap>(ONCE) ?? {};
 const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
-/* ------------------------------------------------------------------ Čo mám doma (Viac → Nastavenia) */
-const PANTRY = "bh.pantry";
-let pantry: string[] = (() => {
-  try {
-    const v = JSON.parse(localStorage.getItem(PANTRY) ?? "null") as string[] | null;
-    return Array.isArray(v) ? v : [...STAPLE_KEYS];
-  } catch {
-    return [...STAPLE_KEYS];
-  }
-})();
-/** Suroviny, ktoré doma bežne máte – recepty ich predvolene nekúpia (v recepte sa dajú prepnúť). */
+/** Po pridaní receptov do nákupu: ich prepnutia „mám doma“ sa zrušia (platili len na tento nákup). */
+export function clearOnce(rids: string[]) {
+  if (!rids.some((r) => once[r])) return;
+  once = Object.fromEntries(Object.entries(once).filter(([r]) => !rids.includes(r)));
+  store(ONCE, once);
+  notify();
+}
+
+/* ------------------------------------------------------------------ Čo mám doma (Viac → Nastavenia, domácnosť) */
+const DEFAULT_PANTRY: readonly string[] = [...STAPLE_KEYS];
+const LOCAL_PANTRY = "bh.pantry"; // staršia appka: len v zariadení
+let movedLocal = false;
+
+/** Čo mám doma v domácnosti; staršie nastavenie zo zariadenia sa raz presunie do domácnosti (ak tam ešte nič nie je). */
+function usePantryKeys() {
+  const { household } = useHousehold();
+  const save = useSavePantry(household.id);
+  const keys = household.pantry ?? DEFAULT_PANTRY;
+  useEffect(() => {
+    if (movedLocal) return;
+    movedLocal = true;
+    const local = read<string[]>(LOCAL_PANTRY);
+    if (!Array.isArray(local)) return;
+    const same = local.length === DEFAULT_PANTRY.length && local.every((k) => DEFAULT_PANTRY.includes(k));
+    if (household.pantry != null || same) return store(LOCAL_PANTRY, null);
+    save.mutate(local.filter((k) => /^[a-z0-9_]{1,40}$/.test(k)), { onSuccess: () => store(LOCAL_PANTRY, null) });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return { keys, save };
+}
+
+/** Suroviny, ktoré doma bežne máte – recepty ich predvolene nekúpia (v recepte sa dajú na jeden nákup prepnúť). */
 export function usePantry() {
-  const keys = useSyncExternalStore(subscribe, () => pantry);
-  const toggle = useCallback((food: string) => {
-    pantry = pantry.includes(food) ? pantry.filter((x) => x !== food) : [...pantry, food];
-    try {
-      localStorage.setItem(PANTRY, JSON.stringify(pantry));
-    } catch {
-      /* súkromné okno */
-    }
-    listeners.forEach((l) => l());
-  }, []);
+  const { keys, save } = usePantryKeys();
+  const toast = useToast();
+  const toggle = useCallback(
+    (food: string) => save.mutate(keys.includes(food) ? keys.filter((x) => x !== food) : [...keys, food], { onError: (e) => toast.show(errorMessage(e), "error") }),
+    [keys, save, toast],
+  );
   return { keys, toggle };
 }
-const homeDefault = (row: Row) => (row.food ? pantry.includes(row.food) : false);
 
-let isHomeMemo: { map: HaveMap; pk: unknown; fn: (rid: string, row: Row) => boolean } | null = null;
-function isHomeFor(map: HaveMap, pk: unknown) {
-  if (!isHomeMemo || isHomeMemo.map !== map || isHomeMemo.pk !== pk) isHomeMemo = { map, pk, fn: (rid: string, row: Row) => map[rid]?.[row.key] ?? homeDefault(row) };
+/** Funkcia „mám doma?“ pre riadok receptu; nesie aj zoznam Čo mám doma (na rozlíšenie „stále“ / „len teraz“). */
+export type HomeFn = { (rid: string, row: Row): boolean; pantry: readonly string[] };
+const inPantry = (pk: readonly string[], row: Pick<Row, "food">) => !!row.food && pk.includes(row.food);
+let isHomeMemo: { map: OnceMap; pk: unknown; fn: HomeFn } | null = null;
+function isHomeFor(map: OnceMap, pk: readonly string[]) {
+  if (!isHomeMemo || isHomeMemo.map !== map || isHomeMemo.pk !== pk) {
+    const fn = ((rid: string, row: Row) => map[rid]?.[row.key] ?? inPantry(pk, row)) as HomeFn;
+    fn.pantry = pk;
+    isHomeMemo = { map, pk, fn };
+  }
   return isHomeMemo.fn;
 }
 
-/** Čo mám pri recepte doma (ťuk prepne). Bez ťuknutia podľa „Čo mám doma“ (predvolene soľ, olej, korenie…). */
+/** Čo mám pri recepte doma (ťuk prepne – len do najbližšieho pridania do nákupu). Bez ťuknutia podľa „Čo mám doma“. */
 export function useHave() {
-  const map = useSyncExternalStore(subscribe, () => have);
-  const pk = useSyncExternalStore(subscribe, () => pantry);
+  const map = useSyncExternalStore(subscribe, () => once);
+  const { keys: pk } = usePantryKeys();
   // Spoločná funkcia pre všetky obrazovky, kým sa „mám doma“ nezmení (na jej totožnosti stojí pamäť cien kariet).
   const isHome = useMemo(() => isHomeFor(map, pk), [map, pk]);
-  const toggle = useCallback((rid: string, row: Row) => {
-    const cur = have[rid]?.[row.key] ?? homeDefault(row);
-    have = { ...have, [rid]: { ...have[rid], [row.key]: !cur } };
-    try {
-      localStorage.setItem(KEY, JSON.stringify(have));
-    } catch {
-      /* súkromné okno – platí do zatvorenia */
-    }
-    listeners.forEach((l) => l());
-  }, []);
-  return { isHome, toggle };
+  const toggle = useCallback(
+    (rid: string, row: Row) => {
+      const def = inPantry(pk, row);
+      const next = !(once[rid]?.[row.key] ?? def);
+      const cur = { ...once[rid] };
+      // Späť na nastavenie domácnosti = žiadna výnimka.
+      if (next === def) delete cur[row.key];
+      else cur[row.key] = next;
+      const { [rid]: _drop, ...rest } = once;
+      once = Object.keys(cur).length ? { ...rest, [rid]: cur } : rest;
+      store(ONCE, once);
+      notify();
+    },
+    [pk],
+  );
+  return { isHome, toggle, reset: (rid: string) => clearOnce([rid]) };
+}
+
+/** Suroviny „mám doma“ (nekúpia sa) – zoznam ich ukáže pod receptom: kľúč výrobku a názov ako v nákupe. */
+export const homeOf = (rows: IngRow[]) => rows.filter((x) => x.home).map((x) => ({ k: x.key, n: x.plan.name }));
+
+/**
+ * Text pri surovine: „mám doma“ (podľa Čo mám doma), „mám doma · len teraz“ (prepnuté v recepte) alebo
+ * „nemám, kúpi sa · len teraz“ (je v Čo mám doma, ale tentoraz sa kúpi). Inak nič.
+ */
+export function HomeTag({ x }: { x: Pick<IngRow, "home" | "pantry"> }) {
+  if (!x.home && !x.pantry) return null;
+  return (
+    <>
+      {" · "}
+      {t(x.home ? "rk.haveHome" : "rk.noHome")}
+      {x.home !== x.pantry && <em className="once">{t("rk.onlyNow")}</em>}
+    </>
+  );
+}
+
+/** Lišta nad surovinami: koľko prepnutí „mám doma“ platí len na najbližší nákup + ich zrušenie. */
+export function OnceBar({ rows, onReset }: { rows: Pick<IngRow, "home" | "pantry">[]; onReset: () => void }) {
+  const n = rows.filter((x) => x.home !== x.pantry).length;
+  if (!n) return null;
+  return (
+    <div className="once-bar" role="status">
+      <I n="info" />
+      <span>{tn("rk.onceN", n)}</span>
+      <button type="button" onClick={onReset}>
+        {t("rk.onceReset")}
+      </button>
+    </div>
+  );
 }
 
 /* ------------------------------------------------------------------ suroviny a cena */
-export type IngRow = Row & { home: boolean; cost: number; plan: ReturnType<typeof buyPlan> };
+/** Riadok suroviny receptu: home = nekúpi sa, pantry = je v „Čo mám doma“ (home ≠ pantry → prepnuté len na tento nákup). */
+export type IngRow = Row & { home: boolean; pantry: boolean; cost: number; plan: ReturnType<typeof buyPlan> };
 
 /**
  * Súčet cien riadkov, len keď appka pozná cenu každej suroviny s množstvom; inak 0 = cenu neukázať
@@ -155,11 +239,11 @@ export type IngRow = Row & { home: boolean; cost: number; plan: ReturnType<typeo
 export { fullCost, PRICE_COVERAGE } from "./logic";
 
 /** Suroviny receptu pre daný počet porcií: čo mám doma a koľko stojí to, čo treba kúpiť. */
-export function recipeRows(r: Recipe, portions: number, find: (id: string) => Recipe | undefined, est: Estimator, isHome: (rid: string, row: Row) => boolean): IngRow[] {
+export function recipeRows(r: Recipe, portions: number, find: (id: string) => Recipe | undefined, est: Estimator, isHome: HomeFn): IngRow[] {
   return mergeIngredients([{ recipeId: r.id, portions }], find).map((row) => {
     const plan = buyPlan(row);
     const e = est.est({ name: plan.name, quantity: plan.qty, unit: plan.unit }, null);
-    return { ...row, home: isHome(r.id, row), cost: e?.v ?? 0, plan };
+    return { ...row, home: isHome(r.id, row), pantry: inPantry(isHome.pantry, row), cost: e?.v ?? 0, plan };
   });
 }
 

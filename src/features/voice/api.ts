@@ -201,7 +201,8 @@ export function useSaveVoiceList(householdId: string) {
         if (ins.error) throw ins.error;
         listId = ins.data.id;
       }
-      const open = await supabase.from("shopping_list_items").select("id, name, quantity, unit").eq("list_id", listId).eq("status", "OPEN");
+      // len vlastné položky: surovina z receptov sa nenavyšuje (vlastná je samostatná, v nákupe sú spolu v jednom riadku)
+      const open = await supabase.from("shopping_list_items").select("id, name, quantity, unit").eq("list_id", listId).eq("status", "OPEN").is("needs", null).is("recipe_keys", null);
       if (open.error) throw open.error;
 
       let added = 0;

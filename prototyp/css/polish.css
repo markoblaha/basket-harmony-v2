@@ -111,6 +111,9 @@
 
 /* ---------- obrázky: jednotné zaoblenie a pomer strán ---------- */
 .rimg { border-radius: 22px; }
+/* karta receptu je tlačidlo – bez šírky sa zúži podľa dĺžky názvu a fotka (4:3) je potom raz malá, raz veľká;
+   v mriežke (hľadanie, kategórie) vždy vyplní celý stĺpec, aby boli všetky fotky rovnako veľké */
+.rcard:not(.wide) { width: 100%; }
 .th[class*="pic-"] { background-size: cover; }
 .tst-liked .th { border-radius: 12px; }
 .sub .pk { font-size: 13px; }
@@ -419,6 +422,23 @@
 /* surovina predvolene „doma“, ale v recepte prepnutá na „nemám“ */
 .ing.nohome { background: color-mix(in srgb, var(--honey) 12%, transparent); }
 .ing.nohome .sub { color: var(--honey); font-weight: 600; }
+/* „len teraz“: prepnuté v recepte len na najbližšie pridanie do nákupu (potom sa vráti podľa Čo mám doma) */
+.ing .sub .once { font-style: normal; display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: 12px; font-weight: 750; line-height: 1.5; vertical-align: 1px; background: var(--honeys); color: var(--honey); }
+.once-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--honeys); font-size: 14px; line-height: 1.35; }
+.once-bar > .ico { flex: none; width: 18px; height: 18px; color: var(--honey); }
+.once-bar > span { flex: 1; min-width: 0; }
+.once-bar > button { flex: none; min-height: 36px; padding: 0 12px; border-radius: 99px; background: var(--card); font-weight: 700; font-size: 14px; }
+/* Pridanie receptu do nákupu: čo máte doma (nekúpi sa) – ťuk prepne na „kúpiť“ len pre tento nákup.
+   Vlastné tlačidlá (nie .chip), aby ich nepreplnili tmavé „vybrané“ štýly čipov v okne. */
+.homepick { display: flex; flex-direction: column; gap: 8px; }
+.homepick .hrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.hchip { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px 6px 11px; border-radius: 99px; font-size: 15px; font-weight: 650; line-height: 1.2; text-align: left; color: var(--fg); transition: background-color var(--dur-2), box-shadow var(--dur-2); }
+.hchip .ico { width: 18px; height: 18px; flex: none; }
+.hchip.on { background: color-mix(in srgb, var(--ok) 15%, var(--card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ok) 45%, transparent); }
+.hchip.on .ico { color: var(--ok); }
+.hchip.buy { background: var(--honeys); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--honey) 50%, transparent); }
+.hchip.buy .ico { color: var(--honey); }
+.hchip small { font-size: 12px; font-weight: 800; letter-spacing: .3px; color: var(--honey); }
 
 /* ===== Domov – variant A: skupiny s nadpismi ===== */
 .home-a { gap: 10px; }
