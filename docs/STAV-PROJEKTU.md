@@ -51,6 +51,9 @@ Vysvetľujúca stránka so snímkami pre majiteľa: artefakt „Recepty, Mám do
   surovín, žiadny recept už nemá v nákupe dvakrát rovnaký názov. Platí aj pre košík a pre zlúčenie receptov v zozname.
 - *Chyba z 13. 12.:* cherry paradajky a čerstvý tymian (samostatný výrobok) mali na obrazovke receptu „netreba kupovať“ –
   riadok receptu hľadal riadok nákupu iným kľúčom. Spoločný kľúč `shopKey` (logic.ts) pre nákup aj recept.
+- *Úprava 14. 12. (pokyn majiteľa, vedomá výnimka z „presne ako na stránke“):* Krémový cheesecake so sušienkami –
+  originál (Kuchyňa Lidla) má „Neo sušienok Sondey“, v knihe je „Oreo sušienok“ (3 riadky + `verification.deviation`).
+  **Zatiaľ len testovacia DB** – pri zlúčení do `main` treba rovnaký `update book_recipes` aj v ostrej DB.
 - *Chyby v údajoch knihy (neopravené, treba dávku podľa `tools/kniha/POSTUP.md`):* 10 riadkov vrecúškového cukru
   („2 balíčky trstinového cukru s rumovou arómou“, „1 vanilínový cukor“) má potravinu `cukor` (1 kg) → nákup 3 × 1 kg;
   smash burger „1 vajce na potretie žemlí“ a „20 g masla na opekanie žemlí“ majú potravinu `zemla`; ďalšie podozrivé
