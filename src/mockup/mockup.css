@@ -1322,6 +1322,7 @@
 .bhm .step > button { position: relative; }
 .bhm .step > button::after { content: ""; position: absolute; inset: -6px -3px; }
 .bhm .rimg { border-radius: 22px; }
+.bhm .rcard:not(.wide) { width: 100%; }
 .bhm .th[class*="pic-"] { background-size: cover; }
 .bhm .tst-liked .th { border-radius: 12px; }
 .bhm .sub .pk { font-size: 13px; }
