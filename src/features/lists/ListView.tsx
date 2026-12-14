@@ -338,7 +338,9 @@ export function ListView({
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
             <Back label={back.label} onClick={back.go} />
-            <span className="nbt">{shortDish(title)}</span>
+            {/* Bez zmenšeného názvu pri posúvaní (pokyn majiteľa 14. 12.): medzi Späť a ikony sa dlhý názov nezmestí;
+                prázdny stĺpec drží ikony vpravo. */}
+            <span aria-hidden="true" />
             <div className="nbr">
               <Avatars people={avatars.slice(0, 3)} sm />
               <HelpBtn screen="list" />

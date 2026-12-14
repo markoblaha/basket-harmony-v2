@@ -11,6 +11,8 @@ Aktualizované 14. 12. 2026 (úprava zoznamu počas nákupu, Domov bez zdvojené
   a tlačidlo Pokračovať vráti nákup (`editing` v `ShoppingPage.tsx`). Nič sa neukladá navyše, databáza bez zmeny
   (pridanie vlastnému nákupu už `add_item` povoľoval). „Späť k nákupu“ z koncovej obrazovky rozbalí košík, aby sa omylom
   odškrtnutá položka dala hneď vrátiť.
+- *Hlavička zoznamu:* pri posúvaní sa medzi Späť a ikony už nezobrazuje zmenšený názov (dlhý sa nezmestil, pokyn
+  majiteľa 14. 12.). Ostatné obrazovky (recept, bloček, obchod, oddelenie) ho zatiaľ majú.
 Overené: `npm run check`, `testy/nakup.cjs` 13/13 proti testovacej DB (nové kroky: Domov počas nákupu, Upraviť zoznam
 z koncovej obrazovky – doplnenie banánov a vrátenie chleba, Upraviť zoznam z lišty, rozbalený košík). Neoverené na iPhone.
 
