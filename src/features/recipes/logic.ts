@@ -329,7 +329,14 @@ export const riPct = (v: number, ri: number | null) => (ri ? (v / ri) * 100 : nu
 /* ------------------------------------------------------------------ spájanie surovín z košíka receptov */
 export type CartEntry = { recipeId: string; portions: number };
 export type Source = { recipeId: string; recipeName: string; qty: number; unit: string; note: string };
-export type Row = { key: string; food: string | null; name: string; cat: string; qty: number; unit: string; sources: Source[]; staple: boolean };
+export type Row = {
+  key: string; food: string | null; name: string; cat: string; qty: number; unit: string; sources: Source[]; staple: boolean;
+  /**
+   * Surovina z viacerých miest v rôznych jednotkách: čo chcú recepty, po jednotkách tak, ako ich píšu („150 g + 1 lyžica“,
+   * „2 lyžice + podľa potreby“). qty/unit je potom spolu na nákup (prepočítané na g/ml, kde sa dá).
+   */
+  parts?: { qty: number; unit: string }[];
+};
 
 /** Kľúč riadku nákupu: potravina z databázy podľa kľúča, iná surovina podľa názvu („x:mangove pyre“). */
 export function rowKey(ing: Pick<Ingredient, "food" | "label">) {
@@ -375,6 +382,47 @@ export function shopVariant(ing: Pick<Ingredient, "food" | "unit" | "orig">) {
   const orig = (ing.orig ?? "").toLowerCase();
   return VARIANTS.find((v) => v.food === ing.food && v.test(orig, shopUnit(ing))) ?? null;
 }
+/** Kľúč riadku nákupu pre surovinu receptu – rovnaký v nákupe aj pri riadku receptu („mám doma“, cherry ≠ paradajky). */
+export const shopKey = (ing: Pick<Ingredient, "food" | "label" | "unit" | "orig">) => shopVariant(ing)?.key ?? rowKey(ing);
+
+/**
+ * Jedna surovina z viacerých miest receptu (alebo receptov) v rôznych jednotkách: „1 lyžica oleja“ do omáčky, „1 lyžica“
+ * do cesta a „olivový olej“ bez množstva na potretie. V nákupe je to vždy jeden riadok – kupuje sa jedna fľaša oleja.
+ * Na nákup sa sčíta, čo sa dá prepočítať na gramy (150 g + 1 lyžica masla → 165 g → 1 balenie); v poznámke ostanú
+ * časti po jednotkách tak, ako ich píšu recepty („potrebné 150 g + 1 lyžica“, „2 lyžice + podľa potreby“), aby sa dali
+ * nájsť v recepte a aby prepočet „1 kačica + 400 g mäsa“ nevyzeral ako „2 900 g“.
+ */
+function combine(foodKey: string | null, sources: Source[]): { qty: number; unit: string; parts?: { qty: number; unit: string }[] } {
+  const hasAmt = (x: Source) => x.qty > 0 && !!x.unit && !isFreeAmount(x.unit);
+  const amts = sources.filter(hasAmt);
+  // bez množstva: „podľa chuti“ ostane, inak „podľa potreby“ (riadok receptu bez čísla, napr. olej na potretie)
+  const free = [...new Set(sources.filter((x) => !hasAmt(x)).map((x) => (x.unit === "podla_chuti" ? x.unit : "podla_potreby")))];
+  if (!amts.length) return free.length ? { qty: 0, unit: free[0]! } : { qty: 0, unit: sources[0]?.unit ?? "" };
+  const sumIn = (src: Source[], unit: string) => ({ qty: roundQty(src.reduce((a, x) => a + x.qty, 0), unit), unit });
+  const units = [...new Set(amts.map((x) => x.unit))];
+  const parts = [...units.map((u) => sumIn(amts.filter((x) => x.unit === u), u)), ...free.map((u) => ({ qty: 0, unit: u }))];
+  const food = foodKey ? FOODS[foodKey] : undefined;
+  const conv = food ? amts.filter((x) => toGrams(foodKey, x.qty, x.unit) != null) : [];
+  let buy: { qty: number; unit: string };
+  if (units.length === 1) buy = parts[0]!;
+  else if (food && conv.length) {
+    const cu = new Set(conv.map((x) => x.unit));
+    if (cu.size === 1) buy = sumIn(conv, conv[0]!.unit);
+    else {
+      const sum = conv.reduce((a, x) => a + toGrams(foodKey, x.qty, x.unit)!, 0);
+      // Tekutiny (olej, mlieko) ostanú v ml, aby sedeli s balením „1 l“.
+      const liquid = cu.has("ml") || !!food.pack?.ml;
+      const unit = liquid ? "ml" : "g";
+      buy = { qty: roundQty(liquid ? sum / food.dens : sum, unit), unit };
+    }
+  } else {
+    // nič sa nedá prepočítať: na nákup jednotka, v ktorej to recepty píšu najčastejšie (gramy/ml majú prednosť)
+    const score = (u: string) => (u === "g" || u === "ml" ? 1000 : 0) + amts.filter((x) => x.unit === u).length;
+    const mu = units.reduce((a, u) => (score(u) > score(a) ? u : a), units[0]!);
+    buy = parts.find((x) => x.unit === mu)!;
+  }
+  return parts.length > 1 ? { ...buy, parts } : buy;
+}
 
 export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe | undefined): Row[] {
   const groups = new Map<string, { food: string | null; name: string; cat: string; sources: Source[]; variant?: boolean }>();
@@ -385,7 +433,7 @@ export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe
       const food = FOODS[ing.food];
       if (food?.free) continue; // voda sa nekupuje
       const v = shopVariant(ing);
-      const gk = v?.key ?? rowKey(ing);
+      const gk = shopKey(ing);
       if (!groups.has(gk))
         groups.set(gk, v ? { food: ing.food, name: v.name, cat: v.cat, sources: [], variant: true } : { food: food ? ing.food : null, name: ingName(ing), cat: food?.cat || "other", sources: [] });
       groups.get(gk)!.sources.push({ recipeId: r.id, recipeName: r.name, qty: ing.qty, unit: shopUnit(ing), note: ing.note || "" });
@@ -401,21 +449,7 @@ export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe
       rows.push({ ...base, key: gk, unit, qty: roundQty(g.sources.reduce((a, x) => a + x.qty, 0), unit), sources: g.sources });
       continue;
     }
-    const grams = g.sources.map((x) => toGrams(g.food, x.qty, x.unit));
-    const food = g.food ? FOODS[g.food] : undefined;
-    if (food && grams.every((x) => x != null)) {
-      const sum = (grams as number[]).reduce((a, x) => a + x, 0);
-      // Tekutiny (olej, mlieko) ostanú v ml, aby sedeli s balením „1 l“.
-      const liquid = units.has("ml") || !!food.pack?.ml;
-      const unit = liquid ? "ml" : "g";
-      rows.push({ ...base, key: gk, unit, qty: roundQty(liquid ? sum / food.dens : sum, unit), sources: g.sources });
-      continue;
-    }
-    // Nedá sa sčítať (napr. hrsť + gramy) – samostatné riadky podľa jednotky.
-    for (const unit of units) {
-      const src = g.sources.filter((x) => x.unit === unit);
-      rows.push({ ...base, key: `${gk}|${unit}`, unit, qty: roundQty(src.reduce((a, x) => a + x.qty, 0), unit), sources: src });
-    }
+    rows.push({ ...base, key: gk, ...combine(g.food, g.sources), sources: g.sources });
   }
   return rows.sort((a, b) => categoryOrder(a.cat) - categoryOrder(b.cat) || a.name.localeCompare(b.name, "sk"));
 }
@@ -431,11 +465,17 @@ const packLabel = (p: { g?: number; ml?: number; ks?: number }) =>
   : p.ml ? formatAmount(p.ml >= 1000 ? p.ml / 1000 : p.ml, p.ml >= 1000 ? "l" : "ml")
   : formatAmount(p.ks ?? 1, "ks");
 
+/** Koľko suroviny chcú recepty: „2 lyžice“, „2 lyžice + podľa potreby“, „150 g + 1 lyžica“. */
+export function rowAmount(row: Pick<Row, "qty" | "unit" | "parts">, hasAmount = true) {
+  if (row.parts) return row.parts.map((m) => formatAmount(m.qty, m.unit)).filter(Boolean).join(" + ");
+  return hasAmount ? formatAmount(row.qty, row.unit) : "";
+}
+
 export function buyPlan(row: Row): BuyPlan {
   const food = row.food ? FOODS[row.food] : undefined;
   // Surovina bez množstva („ocot podľa chuti“, knedle na výber) – bez „potrebné …“ (predtým „potrebné 0 undefined“).
   const hasAmount = (row.qty > 0 && !!row.unit) || isFreeAmount(row.unit);
-  const need = hasAmount ? formatAmount(row.qty, row.unit) : "";
+  const need = rowAmount(row, hasAmount);
   const name = row.name || food?.name || "";
   const cat = row.cat;
   if (isFreeAmount(row.unit)) return { name, cat, qty: 1, unit: "ks", detail: need, buyLabel: need ? `${formatAmount(1, "ks")} · ${need}` : formatAmount(1, "ks") };
@@ -708,7 +748,7 @@ function mergedEntry(item: ListItemLite, name: string, key: string, adds: CartEn
   const addIds = new Set(adds.map((a) => a.recipeId));
   const cart = [...listPlans.filter((p) => !addIds.has(p.recipeId) && isForRecipe(item, p.recipeId, p.name)).map((p) => ({ recipeId: p.recipeId, portions: p.portions })), ...adds];
   const rows = mergeIngredients(cart, find).filter((m) => (key ? baseKey(m.key) === baseKey(key) : true) && sameName(buyPlan(m).name, name));
-  // Rôzne jednotky, ktoré sa nedajú sčítať (hrsť + gramy), ostanú samostatne.
+  // Surovina je v nákupe jeden riadok (aj pri rôznych jednotkách), takže zhoda je najviac jedna.
   return rows.length === 1 ? toListEntry(rows[0]!) : null;
 }
 

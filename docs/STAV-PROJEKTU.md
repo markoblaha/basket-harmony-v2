@@ -1,6 +1,22 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 14. 12. 2026 (jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Rovnaká surovina z viacerých častí receptu = jeden riadok nákupu (14. 12. 2026, screenshoty majiteľa – Domáca pizza, testovacia):**
+- *Chyba:* pizza má olivový olej v omáčke (1 lyžica), v ceste (1 lyžica) a na pizzu bez množstva → zoznam mal „Olivový olej“
+  dvakrát (riadky sa delili podľa jednotky, keď sa nedali sčítať). Teraz `combine` v logic.ts: surovina je v nákupe vždy
+  jeden riadok; na nákup sa sčíta, čo sa dá prepočítať na gramy, v poznámke ostanú časti po jednotkách ako v recepte
+  („potrebné 2 lyžice + podľa potreby“, „1 lyžica + 150 g“, „1 ks + 400 g“). Audit celej knihy (1 417 receptov): 361 takých
+  surovín, žiadny recept už nemá v nákupe dvakrát rovnaký názov. Platí aj pre košík a pre zlúčenie receptov v zozname.
+- *Chyba z 13. 12.:* cherry paradajky a čerstvý tymian (samostatný výrobok) mali na obrazovke receptu „netreba kupovať“ –
+  riadok receptu hľadal riadok nákupu iným kľúčom. Spoločný kľúč `shopKey` (logic.ts) pre nákup aj recept.
+- *Chyby v údajoch knihy (neopravené, treba dávku podľa `tools/kniha/POSTUP.md`):* 10 riadkov vrecúškového cukru
+  („2 balíčky trstinového cukru s rumovou arómou“, „1 vanilínový cukor“) má potravinu `cukor` (1 kg) → nákup 3 × 1 kg;
+  smash burger „1 vajce na potretie žemlí“ a „20 g masla na opekanie žemlí“ majú potravinu `zemla`; ďalšie podozrivé
+  priradenia (poľníček → ľadový šalát, tequila → brandy, kačací výpek → kačica) – hrubá kontrola našla ~190 kandidátov,
+  väčšina sú len tvary slov („5 vajec“).
+- Staré zoznamy so zdvojenými riadkami (napr. „Domáca pizza“ majiteľa v testovacej DB) sa samé nezlúčia.
+Overené: testy logiky (nové: olej z 3 častí, lyžica + gramy, hrsť + gramy, žiadny názov 2×, kľúč cherry), `npm run check`.
 
 **Odhad ceny nákupu – presnejší výpočet, recepty, záloha, meranie presnosti (13. 12. 2026, pokyn majiteľa, vetva
 `claude/shopping-list-pricing-logic-m1xfev`, PR #4):** celý popis, pravidlá, čísla z ostrých dát a škálovanie je

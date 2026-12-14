@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit, listEntries, sharedRecount, toListEntry, isForRecipe } from "./logic";
+import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit, listEntries, sharedRecount, shopKey, toListEntry, isForRecipe } from "./logic";
 import { recipeArt } from "@/mockup/kit";
 import type { Ingredient, Recipe } from "./types";
 
@@ -342,5 +342,60 @@ describe("isForRecipe – položka zoznamu a recept", () => {
     expect(isForRecipe({ note: "na Guláš · bez laktózy" }, "g", "Guláš")).toBe(true);
     expect(isForRecipe({ note: "needed 2 pcs · for Goulash" }, "g", "Goulash")).toBe(true);
     expect(isForRecipe({ note: "od babky" }, "g", "Guláš")).toBe(false);
+  });
+});
+
+describe("jedna surovina z viacerých častí receptu = jeden riadok nákupu", () => {
+  const part = (food: string, qty: number, unit: string | undefined, orig: string, group: string, label?: string): Ingredient =>
+    ({ food, qty, unit: unit as string, orig, group, ...(label ? { label } : {}) });
+  const pizza: Recipe = {
+    ...base, id: "pizza", name: "Domáca pizza", category: "pecivo" as Recipe["category"], meat: null as unknown as Recipe["meat"],
+    ingredients: [
+      part("olivovy_olej", 1, "lyzica", "1 lyžica olivového oleja", "OMÁČKA"),
+      part("olivovy_olej", 1, "lyzica", "1 lyžica olivového oleja", "CESTO"),
+      part("olivovy_olej", 0, undefined, "olivový olej", "PIZZA"),
+      part("maslo", 1, "lyzica", "1 lyžica masla", "CESTO"),
+      part("maslo", 150, "g", "150 g masla", "PIZZA"),
+      part("pyre_x", 200, "g", "200 g mangového pyré", "OMÁČKA", "mangové pyré"),
+      part("pyre_x", 1, "hrst", "1 hrsť mangového pyré", "PIZZA", "mangové pyré"),
+      part("paradajky", 250, "g", "250 g cherry paradajok", "PIZZA"),
+      part("paradajky", 2, "ks", "2 paradajky", "OMÁČKA"),
+    ],
+  };
+  const rows = mergeIngredients([{ recipeId: "pizza", portions: 4 }], () => pizza);
+  const byName = (n: string) => rows.filter((r) => buyPlan(r).name === n);
+
+  it("olej z omáčky, cesta a na potretie: jeden riadok, jedna fľaša, v poznámke obe časti", () => {
+    const oil = byName("Olivový olej");
+    expect(oil).toHaveLength(1);
+    const p = buyPlan(oil[0]!);
+    expect(p.qty).toBe(1);
+    expect(p.detail).toBe("potrebné 2 lyžice + podľa potreby");
+    expect(toListEntry(oil[0]!).note).toBe("potrebné 2 lyžice + podľa potreby · na Domáca pizza");
+  });
+
+  it("lyžica + gramy: jeden riadok, nákup zo súčtu, v poznámke ako v recepte", () => {
+    const butter = byName("Maslo");
+    expect(butter).toHaveLength(1);
+    expect(butter[0]!.qty).toBe(165); // 150 g + lyžica (15 g) na nákup
+    expect(butter[0]!.unit).toBe("g");
+    expect(buyPlan(butter[0]!).detail).toBe("potrebné 1 lyžica + 150 g");
+  });
+
+  it("surovina mimo databázy v gramoch a hrsti: jeden riadok", () => {
+    const pyre = rows.filter((r) => r.key === "x:mangove pyre");
+    expect(pyre).toHaveLength(1);
+    expect(buyPlan(pyre[0]!).detail).toBe("potrebné 200 g + 1 hrsť");
+  });
+
+  it("žiadna surovina nie je v nákupe dvakrát a cherry ostanú samostatným výrobkom", () => {
+    const names = rows.map((r) => buyPlan(r).name);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toContain("Cherry paradajky");
+    expect(names).toContain("Paradajky");
+  });
+
+  it("riadok receptu nájde svoj riadok nákupu (mám doma, cena) – aj cherry paradajky", () => {
+    for (const ing of pizza.ingredients) expect(rows.some((r) => r.key === shopKey(ing))).toBe(true);
   });
 });
