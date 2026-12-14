@@ -156,7 +156,7 @@ export function useAddItem() {
         id: `tmp-${input.opId}`, list_id: input.listId, household_id: items[0]?.household_id ?? "", name: input.name.trim(),
         quantity: input.quantity ?? null, unit: input.unit ?? null, note: input.note ?? null, category_id: input.categoryId ?? guessCategory(input.name) ?? "other",
         status: "OPEN", added_by: null, purchased_at: null, purchased_by: null, client_op_id: input.opId, created_at: now, updated_at: now,
-        recipe_keys: null, qty_manual: false,
+        recipe_keys: null, qty_manual: false, needs: null,
       };
       qc.setQueryData<Item[]>(key, [temp, ...items]);
     },

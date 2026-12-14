@@ -424,6 +424,17 @@ function combine(foodKey: string | null, sources: Source[]): { qty: number; unit
   return parts.length > 1 ? { ...buy, parts } : buy;
 }
 
+/** Riadok nákupu z častí (riadkov receptov) jednej suroviny: rovnaká jednotka sa sčíta, rôzne spojí combine. */
+function groupRow(key: string, food: string | null, name: string, cat: string, sources: Source[], staple: boolean): Row {
+  const base = { key, food, name, cat, staple, sources };
+  const units = new Set(sources.map((x) => x.unit));
+  if (units.size <= 1) {
+    const unit = sources[0]?.unit ?? "";
+    return { ...base, unit, qty: roundQty(sources.reduce((a, x) => a + x.qty, 0), unit) };
+  }
+  return { ...base, ...combine(food, sources) };
+}
+
 export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe | undefined): Row[] {
   const groups = new Map<string, { food: string | null; name: string; cat: string; sources: Source[]; variant?: boolean }>();
   for (const entry of cart) {
@@ -440,17 +451,8 @@ export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe
     }
   }
   const rows: Row[] = [];
-  for (const [gk, g] of groups) {
-    // čerstvý tymian nie je sušený z poličky – nepredpokladá sa, že ho človek má doma
-    const base = { food: g.food, name: g.name, cat: g.cat, staple: !g.variant && isStaple(g.food) };
-    const units = new Set(g.sources.map((x) => x.unit));
-    if (units.size === 1) {
-      const unit = g.sources[0]!.unit;
-      rows.push({ ...base, key: gk, unit, qty: roundQty(g.sources.reduce((a, x) => a + x.qty, 0), unit), sources: g.sources });
-      continue;
-    }
-    rows.push({ ...base, key: gk, ...combine(g.food, g.sources), sources: g.sources });
-  }
+  // čerstvý tymian nie je sušený z poličky – nepredpokladá sa, že ho človek má doma
+  for (const [gk, g] of groups) rows.push(groupRow(gk, g.food, g.name, g.cat, g.sources, !g.variant && isStaple(g.food)));
   return rows.sort((a, b) => categoryOrder(a.cat) - categoryOrder(b.cat) || a.name.localeCompare(b.name, "sk"));
 }
 
@@ -535,10 +537,53 @@ export function toListEntry(row: Row) {
     note: [p.detail, t("rc.forRecipe", { names })].filter(Boolean).join(" · "),
     /** presné prepojenie s receptami (shopping_list_items.recipe_keys) – poznámka je len na čítanie */
     recipes: recipeKeysOf(row),
+    /** čo chce ktorý recept (shopping_list_items.needs) – z toho zoznam ukáže sekcie receptov a nákup rozpis */
+    needs: needsOf(row),
   };
 }
 
 const recipeKeysOf = (row: Row) => [...new Set(row.sources.map((x) => x.recipeId))].sort();
+
+/* ------------------------------------------------------------------ potreby receptov v položke zoznamu
+ * Položka z receptov si pamätá, koľko chce ktorý recept (shopping_list_items.needs): jeden záznam za riadok
+ * suroviny v recepte. Z nich sa vždy znova spočíta množstvo na kúpu (pridanie aj odobratie receptu), v zozname
+ * sa ukážu po receptoch („Maslo – potrebné 1 lyžica“ pod Pizzou) a v nákupe ako rozpis pri súčte.
+ */
+export type Need = { r: string; n: string; k: string; f: string | null; q: number; u: string };
+
+export const needsOf = (row: Row): Need[] => row.sources.map((x) => ({ r: x.recipeId, n: x.recipeName, k: row.key, f: row.food, q: x.qty, u: x.unit }));
+
+/** needs z databázy (jsonb) – len platné záznamy; nič = null (vlastná alebo staršia položka). */
+export function itemNeeds(item: { needs?: unknown }): Need[] | null {
+  const v = item.needs;
+  if (!Array.isArray(v)) return null;
+  const out = v.filter((x): x is Need => !!x && typeof x === "object" && typeof (x as Need).r === "string" && (x as Need).r !== "");
+  return out.length ? out.map((x) => ({ r: x.r, n: x.n ?? "", k: x.k ?? "", f: x.f && FOODS[x.f] ? x.f : null, q: Number(x.q) || 0, u: x.u ?? "" })) : null;
+}
+
+/** Riadok nákupu z uložených potrieb (bez knihy receptov – recept sa medzitým mohol zmeniť alebo zmiznúť). */
+export function needsRow(name: string, cat: string, needs: Need[]): Row {
+  const sources = needs.map((x) => ({ recipeId: x.r, recipeName: x.n, qty: x.q, unit: x.u, note: "" }));
+  return groupRow(needs[0]?.k ?? "", needs[0]?.f ?? null, name, cat, sources, false);
+}
+
+/** Položka zoznamu z potrieb receptov: množstvo na kúpu, poznámka („potrebné … · na A, B“), recepty a potreby. */
+export function needsEntry(name: string, cat: string, needs: Need[]) {
+  return { ...toListEntry(needsRow(name, cat, needs)), needs };
+}
+
+/** Recepty položky v poradí, ako prišli: [{kľúč, názov}]. */
+export function needRecipes(needs: Need[]) {
+  const seen = new Map<string, string>();
+  for (const x of needs) if (!seen.has(x.r)) seen.set(x.r, x.n);
+  return [...seen].map(([key, name]) => ({ key, name }));
+}
+
+/** Koľko chce jeden recept („potrebné 1 lyžica + 150 g“, „podľa chuti“); recept bez potreby → "". */
+export function recipeNeedText(name: string, cat: string, needs: Need[], key: string) {
+  const own = needs.filter((x) => x.r === key);
+  return own.length ? buyPlan(needsRow(name, cat, own)).detail : "";
+}
 
 /* ------------------------------------------------------------------ odporúčania „Pre teba“
  * Podľa nákupov za posledné 2 týždne: čím viac surovín receptu ste nedávno kúpili, tým vyššie.
@@ -712,38 +757,46 @@ export function fullCost(rows: { cost: number; qty: number }[]) {
 }
 
 /* ------------------------------------------------------------------ zlúčenie so zoznamom
- * Recept pridaný do zoznamu, v ktorom už sú suroviny iných receptov: rovnaká surovina nemá byť dvakrát
+ * Recept pridaný do zoznamu, v ktorom už sú suroviny iných receptov: rovnaký výrobok nemá byť dvakrát
  * („Maslo · na Slimáky“ + „Maslo · na Filety“ = 2 balenia, hoci 330 g sa zmestí do dvoch 250 g… alebo jedného).
- * Riadok, ktorý už v zozname je (nekúpený, rovnaký názov, poznámka „na <recept zo zoznamu>“), sa prepočíta
- * z receptov spolu: koľko treba celkovo a koľko balení kúpiť. Databáza ho len prepíše (plan_recipes, merge_*);
- * keď to nejde (nakupuje niekto iný), pridá samostatný riadok receptu ako doteraz.
+ * Položka zoznamu je jeden výrobok na kúpu; v needs si pamätá, koľko chce ktorý recept. Pridaný recept do nej
+ * pridá svoje potreby (pridaný znova ich nahradí) a množstvo na kúpu sa spočíta z potrieb všetkých receptov.
+ * Databáza riadok len prepíše (plan_recipes, merge_*); keď to nejde (nakupuje niekto iný), pridá samostatný riadok.
+ * Staršie položky bez needs sa zlučujú a prepočítavajú ako doteraz – z kníh receptov podľa recipe_keys/poznámky.
  */
-export type ListItemLite = { id: string; name: string; status: string; note: string | null; quantity?: number | null; unit?: string | null; recipe_keys?: string[] | null };
+export type ListItemLite = {
+  id: string; name: string; status: string; note: string | null; quantity?: number | null; unit?: string | null;
+  recipe_keys?: string[] | null; needs?: unknown; category_id?: string | null;
+};
 export type ListPlanLite = { recipeId: string; name: string; portions: number };
-export type ListEntry = Omit<ReturnType<typeof toListEntry>, "recipes"> & {
+export type ListEntry = Omit<ReturnType<typeof toListEntry>, "recipes" | "needs"> & {
   recipes?: string[];
+  needs?: Need[];
   merge_id?: string; merge_quantity?: number; merge_unit?: string; merge_note?: string;
-  merge_keys?: string[] | null; merge_expect?: string[] | null;
+  merge_keys?: string[] | null; merge_expect?: string[] | null; merge_needs?: Need[];
   /** riadok už je presne taký – netreba posielať */ same?: boolean;
 };
 
 const sameName = (a: string, b: string) => normalizeName(a) === normalizeName(b);
 const baseKey = (k: string) => k.split("|")[0];
 const sameKeys = (a: string[] | null | undefined, b: string[] | null | undefined) => [...(a ?? [])].sort().join("|") === [...(b ?? [])].sort().join("|");
+const sameNeeds = (a: Need[] | null, b: Need[]) => JSON.stringify(a ?? []) === JSON.stringify(b);
 
 /**
- * Je položka zoznamu surovinou tohto receptu? Podľa uložených kľúčov (shopping_list_items.recipe_keys). Staršia
+ * Je položka zoznamu surovinou tohto receptu? Podľa uložených potrieb/kľúčov (needs, recipe_keys). Staršia
  * položka bez kľúčov podľa poznámky „… · na A, B“ – celý názov receptu za „na “/„for “ alebo čiarkou, nie jeho časť
  * („Palacinky“ nie je „Palacinky s džemom“).
  */
-export function isForRecipe(item: { note: string | null; recipe_keys?: string[] | null }, key: string, name: string): boolean {
+export function isForRecipe(item: { note: string | null; recipe_keys?: string[] | null; needs?: unknown }, key: string, name: string): boolean {
+  const nd = itemNeeds(item);
+  if (nd) return nd.some((x) => x.r === key);
   if (item.recipe_keys) return item.recipe_keys.includes(key);
   const note = item.note;
   if (!note || !name) return false;
   return ["na ", "for ", ", "].some((pre) => note.endsWith(pre + name) || note.includes(`${pre}${name}, `) || note.includes(`${pre}${name} · `));
 }
 
-/** Riadok zoznamu prepočítaný z jeho receptov (a pridávaných), alebo null. */
+/** Staršia položka (bez needs) prepočítaná z jej receptov v knihe (a pridávaných), alebo null. */
 function mergedEntry(item: ListItemLite, name: string, key: string, adds: CartEntry[], listPlans: ListPlanLite[], find: (id: string) => Recipe | undefined) {
   const addIds = new Set(adds.map((a) => a.recipeId));
   const cart = [...listPlans.filter((p) => !addIds.has(p.recipeId) && isForRecipe(item, p.recipeId, p.name)).map((p) => ({ recipeId: p.recipeId, portions: p.portions })), ...adds];
@@ -752,43 +805,90 @@ function mergedEntry(item: ListItemLite, name: string, key: string, adds: CartEn
   return rows.length === 1 ? toListEntry(rows[0]!) : null;
 }
 
+/**
+ * Prepis riadku na nové potreby (merge_*) a pôvodné hodnoty na „Vrátiť“. Staršia položka (bez needs) prepočítaná
+ * z knihy receptov dostane potreby tiež – ďalej sa už počíta z nich.
+ */
+function rewrite(it: ListItemLite, to: ReturnType<typeof needsEntry> | ReturnType<typeof toListEntry>, from: Need[] | null) {
+  const blank = { name: "", quantity: 0, unit: "", category_id: "", note: "", recipes: [] as string[] };
+  const merge = { merge_id: it.id, merge_quantity: to.quantity, merge_unit: to.unit, merge_note: to.note, merge_keys: to.recipes, merge_expect: it.recipe_keys ?? null, ...(to.needs?.length ? { merge_needs: to.needs } : {}) };
+  const undo: ListEntry = { ...blank, merge_id: it.id, merge_quantity: it.quantity ?? 0, merge_unit: it.unit ?? "", merge_note: it.note ?? "", merge_keys: it.recipe_keys ?? null, merge_expect: to.recipes, ...(from ? { merge_needs: from } : {}) };
+  return { merge, update: { ...blank, ...merge } as ListEntry, undo };
+}
+
 /** Položky do plan_recipes: nové riadky, alebo prepočet riadku, ktorý už v zozname je. */
 export function listEntries(rows: Row[], adds: CartEntry[], listPlans: ListPlanLite[], items: ListItemLite[] | undefined, find: (id: string) => Recipe | undefined): ListEntry[] {
+  const addIds = new Set(adds.map((a) => a.recipeId));
   const known = [...listPlans.map((p) => ({ key: p.recipeId, name: p.name })), ...adds.map((a) => ({ key: a.recipeId, name: find(a.recipeId)?.name ?? "" }))];
+  const open = (items ?? []).filter((i) => i.status === "OPEN");
   return rows.map((row) => {
     const own = toListEntry(row);
-    const hit = items?.find((i) => i.status === "OPEN" && sameName(i.name, own.name) && known.some((p) => isForRecipe(i, p.key, p.name)));
-    const m = hit ? mergedEntry(hit, own.name, row.key, adds, listPlans, find) : null;
-    if (!m) return own;
-    const same = Number(hit!.quantity ?? 0) === m.quantity && (hit!.unit ?? "") === m.unit && hit!.note === m.note && (!hit!.recipe_keys || sameKeys(hit!.recipe_keys, m.recipes));
-    return {
-      ...own,
-      merge_id: hit!.id,
-      merge_quantity: m.quantity,
-      merge_unit: m.unit,
-      merge_note: m.note,
-      merge_keys: m.recipes,
-      merge_expect: hit!.recipe_keys ?? null,
-      ...(same ? { same } : {}),
-    };
+    // výrobok, ktorý už v zozname je (s potrebami receptov): rovnaký kľúč výrobku
+    const hit = open.find((i) => itemNeeds(i)?.some((x) => x.k === row.key));
+    if (hit) {
+      const had = itemNeeds(hit)!;
+      const all = [...had.filter((x) => !addIds.has(x.r)), ...own.needs];
+      const m = needsEntry(hit.name, row.cat, all);
+      const same = Number(hit.quantity ?? 0) === m.quantity && (hit.unit ?? "") === m.unit && hit.note === m.note && sameNeeds(had, all);
+      return { ...own, ...rewrite(hit, m, had).merge, ...(same ? { same } : {}) };
+    }
+    // staršia položka bez potrieb: podľa názvu a receptu, prepočet z knihy receptov
+    const old = open.find((i) => !itemNeeds(i) && sameName(i.name, own.name) && known.some((p) => isForRecipe(i, p.key, p.name)));
+    const m = old ? mergedEntry(old, own.name, row.key, adds, listPlans, find) : null;
+    if (!old || !m) return own;
+    const same = Number(old.quantity ?? 0) === m.quantity && (old.unit ?? "") === m.unit && old.note === m.note && (!old.recipe_keys || sameKeys(old.recipe_keys, m.recipes));
+    return { ...own, ...rewrite(old, m, null).merge, ...(same ? { same } : {}) };
   });
 }
 
 /**
- * Odobratie receptu z plánu: riadky spoločné s inými receptami (nemažú sa) sa prepočítajú len pre zvyšné recepty.
- * Vráti prepisy pre plan_recipes (len merge_*, bez nového riadku) – a pôvodné hodnoty na „Vrátiť“.
+ * Recept preč zo zoznamu: čo sa zmaže (položky len pre tento recept), čo sa prepočíta (spoločné s inými receptami –
+ * množstvo len pre zvyšné) a pôvodné hodnoty prepočtov na „Vrátiť“. Kúpené položky ostávajú (sú v košíku).
+ * `only` = len tieto položky (odobratie jednej suroviny z receptu v zozname).
  */
-export function sharedRecount(items: (ListItemLite & { quantity: number | null; unit: string | null })[], removed: { key: string; name: string }, listPlans: ListPlanLite[], find: (id: string) => Recipe | undefined) {
+export function recipeRemoval(
+  items: (ListItemLite & { quantity: number | null; unit: string | null })[],
+  removed: { key: string; name: string },
+  listPlans: ListPlanLite[],
+  find: (id: string) => Recipe | undefined,
+  only?: Set<string>,
+) {
   const rest = listPlans.filter((p) => p.recipeId !== removed.key);
+  const del: string[] = [];
   const updates: ListEntry[] = [];
   const undo: ListEntry[] = [];
+  const kept: { id: string; name: string; others: string[] }[] = [];
   for (const it of items) {
-    if (it.status !== "OPEN" || !isForRecipe(it, removed.key, removed.name)) continue;
-    const m = mergedEntry(it, it.name, "", [], rest, find);
-    if (!m) continue;
-    const blank = { name: "", quantity: 0, unit: "", category_id: "", note: "", recipes: [] as string[] };
-    updates.push({ ...blank, merge_id: it.id, merge_quantity: m.quantity, merge_unit: m.unit, merge_note: m.note, merge_keys: m.recipes, merge_expect: it.recipe_keys ?? null });
-    undo.push({ ...blank, merge_id: it.id, merge_quantity: it.quantity ?? 0, merge_unit: it.unit ?? "", merge_note: it.note ?? "", merge_keys: it.recipe_keys ?? null, merge_expect: m.recipes });
+    if (it.status !== "OPEN" || (only && !only.has(it.id)) || !isForRecipe(it, removed.key, removed.name)) continue;
+    const nd = itemNeeds(it);
+    if (nd) {
+      const left = nd.filter((x) => x.r !== removed.key);
+      if (!left.length) {
+        del.push(it.id);
+        continue;
+      }
+      const r = rewrite(it, needsEntry(it.name, it.category_id ?? "other", left), nd);
+      updates.push(r.update);
+      undo.push(r.undo);
+      kept.push({ id: it.id, name: it.name, others: needRecipes(left).map((x) => x.name) });
+      continue;
+    }
+    // staršia položka: spoločná s iným receptom zo zoznamu sa prepočíta z knihy, inak sa zmaže
+    const others = rest.filter((p) => isForRecipe(it, p.recipeId, p.name));
+    const m = others.length ? mergedEntry(it, it.name, "", [], rest, find) : null;
+    if (!others.length) del.push(it.id);
+    else if (m) {
+      const r = rewrite(it, m, null);
+      updates.push(r.update);
+      undo.push(r.undo);
+      kept.push({ id: it.id, name: it.name, others: others.map((p) => p.name) });
+    } else kept.push({ id: it.id, name: it.name, others: others.map((p) => p.name) });
   }
-  return { updates, undo };
+  return { del, updates, undo, kept };
+}
+
+/** Zmazaná položka (remove_list_recipe → removed) späť do zoznamu pri „Vrátiť“. */
+export function restoreEntry(x: { name: string; quantity: number | null; unit: string | null; note: string | null; category_id: string; recipe_keys?: string[] | null; needs?: unknown }): ListEntry {
+  const nd = itemNeeds(x);
+  return { name: x.name, quantity: x.quantity ?? 1, unit: x.unit ?? "", category_id: x.category_id, note: x.note ?? "", recipes: x.recipe_keys ?? undefined, ...(nd ? { needs: nd } : {}) };
 }

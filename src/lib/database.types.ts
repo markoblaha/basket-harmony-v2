@@ -158,6 +158,8 @@ export type Database = {
           cooked_by: string | null;
           created_at: string;
           created_by: string | null;
+          /** suroviny označené pri pridaní do zoznamu „mám doma“ (nekupujú sa): [{k, n}] */
+          home: Json | null;
           household_id: string;
           id: string;
           list_id: string | null;
@@ -372,6 +374,8 @@ export type Database = {
           id: string;
           list_id: string;
           name: string;
+          /** čo chcú recepty: [{r, n, k, f, q, u}] (recept, výrobok, potravina, množstvo, jednotka); null = vlastná/staršia */
+          needs: Json | null;
           note: string | null;
           purchased_at: string | null;
           purchased_by: string | null;
@@ -563,6 +567,10 @@ export type Database = {
       };
       set_recipe_plan_status: { Args: { p_plan_id: string; p_status: string }; Returns: undefined };
       remove_recipe_plan: { Args: { p_plan_id: string; p_item_ids?: string[] }; Returns: Json };
+      remove_list_recipe: {
+        Args: { p_list_id: string; p_recipe_key: string; p_item_ids?: string[]; p_updates?: Json | null; p_dismiss?: boolean };
+        Returns: Json;
+      };
       reply_request: { Args: { p_message: string; p_request_id: string }; Returns: undefined };
       frequent_items: {
         Args: { p_household_id: string; p_limit?: number };

@@ -19,7 +19,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur, relDay } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes, useSetPlanStatus } from "./api";
 import { recipeTime } from "./logic";
-import { art, fullCost, recipeRows, useHave } from "./mk";
+import { art, fullCost, recipeRows, useHave, type IngRow } from "./mk";
 import { useEstimator } from "@/features/lists/estimate";
 import type { Recipe } from "./types";
 
@@ -94,7 +94,9 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
 
   const go = async (r: Recipe) => {
     if (!d) return;
-    const rows = addIng && target ? recipeRows(r, r.portions, recipes.find, est, isHome).filter((x) => !x.home) : [];
+    const all = addIng && target ? recipeRows(r, r.portions, recipes.find, est, isHome) : [];
+    const rows = all.filter((x) => !x.home);
+    const home = homeOf(all);
     let items: Awaited<ReturnType<typeof planEntries>> = [];
     try {
       items = rows.length ? await planEntries(rows, [{ recipeId: r.id, portions: r.portions }]) : [];
@@ -102,7 +104,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
       return fail(e);
     }
     plan.mutate(
-      { listId: rows.length && target ? target.id : null, newList: null, items, recipes: [{ key: r.id, name: r.name, portions: r.portions, day: d }] },
+      { listId: rows.length && target ? target.id : null, newList: null, items, recipes: [{ key: r.id, name: r.name, portions: r.portions, day: d, ...(rows.length ? { home } : {}) }] },
       {
         onSuccess: () => {
           toast.show(t("rk.planned", { name: r.name, day: dayLabel(d) }) + (rows.length ? ` · ${t("rk.plannedIng")}` : ""), "success");
@@ -207,6 +209,9 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
   );
 }
 
+/** Suroviny „mám doma“ (nekúpia sa) – zoznam ich ukáže pod receptom: kľúč výrobku a názov ako v nákupe. */
+const homeOf = (rows: IngRow[]) => rows.filter((x) => x.home).map((x) => ({ k: x.key, n: x.plan.name }));
+
 /** Pridanie surovín receptu do zoznamu (nový – predvolene s názvom receptu – alebo existujúci) a voliteľne deň v pláne. */
 export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; onClose: () => void; r: Recipe; portions: number }) {
   const { household } = useHousehold();
@@ -227,7 +232,8 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   }, [open, r.name]);
   const [day, setDay] = useState<string | null>(null);
   const L = lists.find((l) => l.id === lid);
-  const cand = recipeRows(r, portions, recipes.find, est, isHome).filter((x) => !x.home);
+  const allRows = recipeRows(r, portions, recipes.find, est, isHome);
+  const cand = allRows.filter((x) => !x.home);
   const total = fullCost(cand);
   const title = name.trim() || r.name || t("rk.recipeList");
   const a = art(r);
@@ -245,7 +251,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
         listId: L?.id ?? null,
         newList: L ? null : { name: title, planned_for: day ?? isoDay(addDays(today, 1)), note: r.name },
         items,
-        recipes: [{ key: r.id, name: r.name, portions, day }],
+        recipes: [{ key: r.id, name: r.name, portions, day, home: homeOf(allRows) }],
       },
       {
         onSuccess: (res) => {

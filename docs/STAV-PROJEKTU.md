@@ -1,6 +1,33 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 14. 12. 2026 (jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 14. 12. 2026 (recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Recepty v zozname po receptoch, v aktívnom nákupe spolu (14. 12. 2026, pokyn majiteľa – „pri nákupe chcem vedieť,
+do ktorého receptu čo ide“, testovacia):**
+- *Zoznam:* „Vlastné položky“ (len keď sú v zozname aj recepty) a pod nadpisom každého receptu (fotka, porcie, počet
+  surovín, ~cena) presne to, čo chce ten recept: „Maslo · potrebné 2 lyžice · aj na: Smash burger“ pod pancakes,
+  „potrebné 50 g · aj na: Americké pancakes“ pod burgrom. Výrobok pre viac receptov je v DB **jedna položka** (kupuje sa
+  raz – história, bločky aj odhad ostávajú správne), zobrazí sa pod každým svojím receptom. Pod receptom aj
+  „Doma máte: Soľ, Hladká múka“ – čo sa pri pridaní vynechalo ako „mám doma“ (`recipe_plans.home`).
+- *Aktívny nákup:* rovnaký výrobok (oddelenie + názov) je jeden riadok: súčet na kúpu („2 ks“) a pod ním rozpis
+  („Americké pancakes: 2 lyžice“, „Smash burger: 50 g“, „vlastná: 1 ks“); ťuk odškrtne všetky jeho položky, „Nemali“
+  tiež. Počty v hlavičke a pri oddeleniach sú výrobky. Pomocné funkcie `src/features/lists/recipeSections.ts`.
+- *Odstránenie receptu zo zoznamu:* ťuk na nadpis receptu → Odstrániť recept zo zoznamu. Okno ukáže, čo zmizne, čo
+  ostane pre iné recepty (s menším množstvom) a čo je už v košíku; jedným krokom v DB (`remove_list_recipe`), „Vrátiť“
+  všetko vráti. Recept s dňom v pláne ostane naplánovaný, len bez nákupu. Zmazanie (potiahnutie) suroviny pod receptom,
+  ktorá je aj pre iný recept, odoberie len potrebu tohto receptu. Domov → Odstrániť z plánu používa to isté (`p_dismiss`).
+- *Ako sa to počíta:* položka si v `shopping_list_items.needs` pamätá každý riadok receptu (recept, výrobok, potravina,
+  množstvo, jednotka); množstvo na kúpu sa vždy spočíta z nich (`needsRow`/`needsEntry` v logic.ts) – pri pridaní aj
+  odobratí receptu, bez knihy receptov. Staršie položky bez `needs` fungujú ako doteraz (pri prvom prepočte ich dostanú).
+- *Vlastná položka* (napísaná, hlasom) sa už nenavyšuje do receptovej („maslo“ k maslu z receptu = samostatná položka;
+  pri odobratí receptu nezmizne, v nákupe sú spolu v jednom riadku).
+- *Migrácia* `20261214100000_list_item_needs` (stĺpce `needs`, `home`, funkcia `remove_list_recipe`, `plan_recipes`
+  ukladá potreby) – testovacia DB, **ostrá pri zlúčení do `main` (pred nasadením appky – appka číta `home`)**.
+- *„Mám doma“ – zistenia (nič nezmenené, na rozhodnutie majiteľa):* zoznam „Čo mám doma“ (Viac) aj ťuknutia „mám doma“
+  v recepte sú uložené **len v telefóne** (localStorage `bh.pantry`, `bh.have`), nie v domácnosti – iný člen alebo nový
+  telefón má predvolené; ťuk v recepte platí natrvalo pre ten recept (aj o mesiac). Stránka košíka (`/recipes/cart`)
+  berie len predvolené suroviny, nie nastavenie – ale nedá sa na ňu dostať (nič nepridáva do košíka).
+Overené: testy logiky a sekcií (`logic.test.ts`, `recipeSections.test.ts`), `npm run check`; DB a prehliadač: pozri nižšie.
 
 **Rovnaká surovina z viacerých častí receptu = jeden riadok nákupu (14. 12. 2026, screenshoty majiteľa – Domáca pizza, testovacia):**
 - *Chyba:* pizza má olivový olej v omáčke (1 lyžica), v ceste (1 lyžica) a na pizzu bez množstva → zoznam mal „Olivový olej“
