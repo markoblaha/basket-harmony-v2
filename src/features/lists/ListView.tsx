@@ -19,9 +19,8 @@ import { HelpBtn } from "@/features/help/Help";
 import { Avatars, Btn, eur0, relDay, storeName } from "@/mockup/kit";
 import { openVoice } from "@/features/voice/open";
 import type { RecipePlan } from "@/features/recipes/api";
-import { itemNeeds, recipeRemoval, restoreEntry } from "@/features/recipes/logic";
+import { itemNeeds, restoreEntry } from "@/features/recipes/logic";
 import { useItemHome, usePlanRecipes, useRecipes } from "@/features/recipes/api";
-import { useListPlans } from "@/features/recipes/useListEntries";
 import { useDeleteItem, useUpdateItem, type Item, type ShoppingList } from "./api";
 import { estLabel, listTotals, useEstimator } from "./estimate";
 import { StoreCompareTip } from "./StoreCompare";
@@ -188,6 +187,12 @@ export function ListView({
   // Nadpis: „Nákup na 2 recepty“ a pod ním „+ položky navyše“, keď sú v zozname aj vlastné položky (pokyn 15. 12.).
   const trip = recipeTrip(list.name, recipePlans.map((p) => p.recipe_name), loose.length > 0);
   const recipeLines = useMemo(() => [...new Map(sections.flatMap((x) => x.rows.map((r) => [r.it.id, r.it] as const))).values()], [sections]);
+  // Navyše toho istého výrobku ako surovina receptu: pri vlastnej položke „na recepty už 600 ml“ (a pri surovine „+1 ks navyše“).
+  const recipeTotals = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const it of recipeLines) m.set(shopKeyOf(it), recipeAmount(it)?.total ?? qtyLabel(it.quantity, it.unit));
+    return m;
+  }, [recipeLines]);
   // Značky receptov (písmeno a farba) – rovnaké v zozname aj v nákupe, zo všetkých položiek aj plánov.
   const marks = useMemo(() => new Map(listRecipeMarks(items, recipePlans.map((p) => p.recipe_name)).map((r) => [r.name, r])), [items, recipePlans]);
   const [recipeSheet, setRecipeSheet] = useState<string | null>(null);
@@ -209,37 +214,16 @@ export function ListView({
   const kindsOf = (it: Item) => estimator.resolve(it.name)?.kinds ?? 1;
 
   const setQty = (it: Item, quantity: number) => update.mutate({ id: it.id, patch: { quantity } }, { onError: fail });
+  // Surovina z receptov: „Vrátiť“ ju vráti aj s potrebami receptov (nie ako vlastnú položku).
+  const replan = usePlanRecipes(householdId);
   const del = (it: Item) => {
     remove.mutate(it.id, { onError: fail });
-    toast.show(t("li.deleted", { name: it.name }), "info", { undo: () => void restore(it) });
-  };
-  // Surovina z receptov: zmazanie celej suroviny vráti „Vrátiť“ aj s potrebami receptov (nie ako vlastnú položku);
-  // pri vybranom recepte sa odoberie len jeho potreba – položka pre iné recepty ostane s menším množstvom.
-  const replan = usePlanRecipes(householdId);
-  const recipeBook = useRecipes(householdId);
-  const listPlans = useListPlans(householdId, list.id);
-  const delRecipeItem = (it: Item) => {
-    remove.mutate(it.id, { onError: fail });
     toast.show(t("li.deleted", { name: it.name }), "info", {
-      undo: () => replan.mutate({ listId: list.id, newList: null, items: [restoreEntry(it)], recipes: [] }, { onError: fail }),
+      undo: () => (itemNeeds(it) ? replan.mutate({ listId: list.id, newList: null, items: [restoreEntry(it)], recipes: [] }, { onError: fail }) : void restore(it)),
     });
   };
-  const delIn = (it: Item, key: string | null) => {
-    const sec = key ? sections.find((x) => x.key === key) : null;
-    if (!sec) return itemNeeds(it) ? delRecipeItem(it) : del(it);
-    const r = recipeRemoval([it], { key: sec.key, name: sec.name }, listPlans, recipeBook.find, new Set([it.id]));
-    if (!r.updates.length) return itemNeeds(it) ? delRecipeItem(it) : del(it);
-    replan.mutate(
-      { listId: list.id, newList: null, items: r.updates, recipes: [] },
-      {
-        onSuccess: () =>
-          toast.show(t("li.needDropped", { item: it.name, recipe: sec.name }), "info", {
-            undo: () => replan.mutate({ listId: list.id, newList: null, items: r.undo, recipes: [] }, { onError: fail }),
-          }),
-        onError: fail,
-      },
-    );
-  };
+  const recipeBook = useRecipes(householdId);
+
   // „Mám doma“: surovina sa nekúpi pre žiadny svoj recept a ukáže sa v „Doma máte“ (jedným krokom v databáze).
   const itemHome = useItemHome(householdId, list.id);
   const setHome = (it: Item) =>
@@ -263,25 +247,6 @@ export function ListView({
     }
     return m;
   }, [loose, me, names]);
-  // „Aj pre mňa“ NASTAVÍ množstvo pre teba (jedno, v jednej jednotke) – nie pridá navrch. Bez vlastnej položky ju
-  // pridá (add_item), inak upraví prvú a prípadné staršie duplikáty odoberie; Vrátiť vráti pôvodný stav.
-  const forMe = (it: Item, mine: Item[], quantity: number, unit: string | null) => {
-    const [first, ...rest] = mine;
-    if (!first) {
-      void smartAdd({ name: it.name, quantity, unit, categoryId: it.category_id });
-      return;
-    }
-    const before = { quantity: first.quantity, unit: first.unit };
-    update.mutate({ id: first.id, patch: { quantity, unit } }, { onError: fail });
-    for (const r of rest) remove.mutate(r.id, { onError: fail });
-    toast.show(t("li.forMeSet", { name: it.name, qty: qtyLabel(quantity, unit) }), "success", {
-      undo: () => {
-        update.mutate({ id: first.id, patch: before }, { onError: fail });
-        for (const r of rest) void smartAdd({ name: r.name, quantity: r.quantity, unit: r.unit, quiet: true });
-      },
-    });
-  };
-
   const clearDone = () => {
     flushDel();
     const ids = done.map((i) => i.id);
@@ -306,6 +271,7 @@ export function ListView({
       e={showEstimate && rowPrices ? estimator.est(it, storeKey) : null}
       kinds={kindsOf(it)}
       listStore={storeKey}
+      recipe={recipeTotals.has(shopKeyOf(it)) ? { need: t("li.alsoRecipes", { amount: recipeTotals.get(shopKeyOf(it))! }), also: [] } : null}
       note={note}
       by={byOf(it)}
       sel={sel === it.id}
@@ -514,9 +480,7 @@ export function ListView({
                   isNew={(it) => !!seen.current && !seen.current.has(rowKey(it))}
                   isLeaving={(it) => leaving.has(rowKey(it))}
                   onRecipeMenu={setRecipeSheet}
-                  onDelete={delIn}
                   onHome={setHome}
-                  onForMe={forMe}
                   ownOf={(it) => ownBy.get(shopKeyOf(it)) ?? { text: null, items: [] }}
                   onMore={(it) => setSheet({ id: it.id, open: true })}
                 />
@@ -526,7 +490,7 @@ export function ListView({
                   <section className="rgrp own" aria-label={t("li.ownItems")}>
                     <div className="rsec-head">
                       <span className="rsec-th own-th">
-                        <I n="pencil-simple" w="bold" />
+                        <I n="list-plus" w="bold" />
                       </span>
                       <span className="own-t">
                         <b>{t("li.ownItems")}</b>

@@ -51,20 +51,17 @@ function StoreMark({ store }: { store: string }) {
   );
 }
 
-/**
- * Orientačná cena za jednotku k cene položky (pokyn majiteľa 29. 11.): vážené €/kg, balené podľa veľkosti balenia
- * výrobku €/kg alebo €/l, kusové balenia (vajcia 10 ks) €/ks; pri viac kusoch bez veľkosti cena za kus.
- */
-export function unitPriceLabel(e: Estimate, qty = 1): string | null {
-  if (e.perKg) return `${eur(e.price.up)}/kg`;
-  const v = e.price.product.size_value, u = e.price.product.size_unit;
-  if (v && v > 0) {
-    if (u === "g") return `${eur((e.price.up / v) * 1000)}/kg`;
-    if (u === "ml") return `${eur((e.price.up / v) * 1000)}/l`;
-    if (u === "ks" && v > 1) return `${eur(e.price.up / v)}/ks`;
-  }
-  return qty > 1 ? `${eur(e.price.up)}/ks` : null;
+export { unitPriceLabel } from "./ItemLine";
+
+/** Krúžok člena, ktorý položku pridal (iný ako ja). */
+export function Avatar({ by }: { by: { id: string; name: string } }) {
+  return (
+    <span className="avs sm" role="img" aria-label={t("li.addedBy", { name: by.name })}>
+      <i style={{ background: memberColor(by.id) }}>{by.name.trim().charAt(0).toUpperCase() || "?"}</i>
+    </span>
+  );
 }
+import { ItemAmt, ItemSub, productParts, unitPriceLabel } from "./ItemLine";
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
 export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty, tail, hidePrice }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number; /** Na konci riadku (potreba receptu a „aj na“ v sekcii receptu). */ tail?: ReactNode; /** Bez ceny (cena je len v súčte a v detaile – Nastavenia → Ceny pri položkách). */ hidePrice?: boolean }) {
@@ -239,31 +236,35 @@ export function ItemRow({
         </span>
         <div className="tx">
           <b>{label}</b>
-          <PriceLine
-            e={e}
-            kinds={kinds}
-            listStore={listStore}
-            note={note}
-            by={by}
-            qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1}
-            tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null}
-            hidePrice={hidePrice}
+          <ItemSub
+            parts={[
+              recipe?.need ? { key: "need", node: recipe.need, tone: "ter" } : null,
+              ...(hidePrice ? [] : productParts(e, listStore, it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1, kinds)),
+              !hidePrice && !e ? { key: "np", node: t("li.noPrice"), tone: "ter" } : null,
+              note ? { key: "note", node: note, tone: "note" } : null,
+              by ? { key: "by", node: <Avatar by={by} /> } : null,
+            ]}
           />
         </div>
         {sel ? (
           <Stepper cls="qs" label={fmtQty(q, u)} minDisabled={atMin} onDelete={onDelete} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />
         ) : (
-          <button
-            type="button"
-            className={`qty${wasSel ? " qback" : ""}`}
-            onClick={(ev) => {
-              ev.stopPropagation();
-              setSel(it.id);
-            }}
-            aria-label={t("li.qtyAria", { qty: fmtQty(q, u) })}
-          >
-            <span className="qv">{fmtQty(q, u)}</span>
-          </button>
+          <ItemAmt
+            main={
+              <button
+                type="button"
+                className={`qty${wasSel ? " qback" : ""}`}
+                onClick={(ev) => {
+                  ev.stopPropagation();
+                  setSel(it.id);
+                }}
+                aria-label={t("li.qtyAria", { qty: fmtQty(q, u) })}
+              >
+                <span className="qv">{fmtQty(q, u)}</span>
+              </button>
+            }
+            price={hidePrice ? null : (e?.v ?? null)}
+          />
         )}
       </div>
     </SwipeRow>

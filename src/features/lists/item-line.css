@@ -1,0 +1,22 @@
+/* Spoločný riadok položky (ItemLine.tsx) – zoznam, suroviny receptov, nákup, košík. Len farby z rolí témy. */
+.bhm .il-sub { display: flex; flex-wrap: wrap; align-items: center; row-gap: 1px; margin-top: 3px; min-width: 0;
+  font-size: 14px; line-height: 1.35; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .il-s { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.bhm .il-s + .il-s::before { content: "·"; margin: 0 6px 0 2px; color: var(--ter); font-weight: 700; }
+.bhm .il-s.acc { color: var(--acc); font-weight: 700; }
+.bhm .il-s.ter { color: var(--ter); }
+.bhm .il-s.note { color: var(--honey); font-weight: 600; }
+.bhm .il-s > b { font-weight: 650; color: var(--sec); }
+.bhm .il-s .rmk { margin-right: 1px; }
+.bhm .il-s .avs { margin-left: 2px; }
+
+.bhm .il-amt { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex: none; max-width: 44%;
+  margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+.bhm .il-q { font-size: 17px; font-weight: 750; line-height: 1.2; color: var(--fg); overflow-wrap: anywhere; }
+.bhm .il-x { font-size: 14px; font-weight: 750; line-height: 1.2; color: var(--acc); white-space: nowrap; }
+.bhm .il-p { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--sec); white-space: nowrap; }
+.bhm .il-amt .qty { margin-bottom: 1px; }
+
+/* odškrtnuté (nákup, košík): preškrtnutý názov, fajka v ikone (CkIcon), tlmený zvyšok */
+.bhm .row.il-ck .tx > b { color: var(--ter); text-decoration: line-through; text-decoration-thickness: 2px; }
+.bhm .row.il-ck .il-sub, .bhm .row.il-ck .il-amt { opacity: .55; }

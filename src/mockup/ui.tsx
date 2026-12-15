@@ -254,6 +254,7 @@ export function SwipeRow({
   disabled,
   enter,
   leaving,
+  delAs,
 }: {
   children: ReactNode;
   onPlus?: () => void;
@@ -265,6 +266,8 @@ export function SwipeRow({
   disabled?: boolean;
   enter?: boolean;
   leaving?: boolean;
+  /** Iná akcia namiesto zmazania (napr. „Nekúpiť“ pri surovine receptu): ikona a text, pokojná farba. */
+  delAs?: { icon: string; label: string };
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [dx, setDx] = useState(0);
@@ -385,7 +388,7 @@ export function SwipeRow({
       className={`swr ${cls}${drag ? " drag" : ""}${out ? " out" : ""}${leaving ? " leaving" : ""}`}
       style={{ "--dx": `${dx}px`, "--p": p } as CSSProperties}
     >
-      <div className={`swbg ${look}`} aria-hidden="true">
+      <div className={`swbg ${look}${delAs ? " soft" : ""}`} aria-hidden="true">
         <span className="l">
           <span className="swa">
             <I n="plus" w="bold" />1
@@ -395,8 +398,8 @@ export function SwipeRow({
           <span className="swa">
             {del ? (
               <>
-                <I n="trash" w="bold" />
-                <span className="swl">{t("li.swDelete")}</span>
+                <I n={delAs?.icon ?? "trash"} w="bold" />
+                <span className="swl">{delAs?.label ?? t("li.swDelete")}</span>
               </>
             ) : (
               <>
