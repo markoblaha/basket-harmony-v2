@@ -1,13 +1,13 @@
 # Register zistení
 
-Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **needitovať ručne**. Stav k 2026-12-01.
+Vygenerované z `issues.json` (`python3 docs/product-audit/register.py`) – **needitovať ručne**. Stav k 2026-12-02.
 
 | Závažnosť | P0 | P1 | P2 | P3 | P4 | Spolu |
 |---|---|---|---|---|---|---|
-| Počet | 0 | 7 | 29 | 33 | 7 | 76 |
+| Počet | 0 | 7 | 39 | 48 | 7 | 101 |
 
-Stavy: Open 15, Confirmed 3, In Progress 2, Fixed 32, Verified 14, Requires Approval 9, Not Applicable 1.  
-Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 8, FUNCTIONAL 2, PRIVACY 3, CONTENT 6, DEVOPS 11.
+Stavy: Open 15, Confirmed 11, In Progress 2, Fixed 32, Verified 28, Requires Approval 12, Not Applicable 1.  
+Kategórie: UI 28, UX 13, A11Y 9, FRONTEND 3, BACKEND 2, DATABASE 3, SECURITY 11, PERFORMANCE 8, FUNCTIONAL 4, PRIVACY 3, CONTENT 6, DEVOPS 11.
 
 | ID | Záv. | Stav | Názov | Istota |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 | [SECURITY-001](#security-001) | P1 | Requires Approval | OSTRÁ DB: vnútorné funkcie párovania bločkov môže volať ktokoľvek prihlásený (zápis do cudzej domácnosti) | confirmed |
 | [SECURITY-002](#security-002) | P1 | Requires Approval | OSTRÁ DB: AI funkcie pravdepodobne chráni len prihlásenie – ktokoľvek s účtom míňa Gemini | hypothesis |
 | [A11Y-001](#a11y-001) | P2 | Verified | Karty zoznamov: tlačidlo v tlačidle a aria-label prekrýva obsah karty | confirmed |
+| [A11Y-007](#a11y-007) | P2 | Confirmed | Panely a dialógy nepresunú zameranie, nedržia ho vnútri ani ho nevrátia; pozadie nie je inert | confirmed |
 | [BACKEND-002](#backend-002) | P2 | Fixed | Celkový mesačný rozpočet AI domácnosti (aj bločky a zjednotenie produktov) blokuje hlas a recepty – deň s veľa bločkami na začiatku mesiaca vypne hlas na 1–2 dni | confirmed |
 | [CONTENT-005](#content-005) | P2 | Fixed | Texty: dátum „19. 9.“ rozdelený na dva riadky, „každých 2.4 dní“ s bodkou, „Sviečka zdražel“ (zlý rod), „1150 %“ bez medzery | confirmed |
 | [CONTENT-006](#content-006) | P2 | Fixed | Recept → nákup: „4 strúčiky cesnaku“ kúpi 4 hlavičky; pri presnom množstve (4 cibule, 750 g mäsa) chýba „potrebné“ | confirmed |
@@ -30,6 +31,7 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 | [FRONTEND-001](#frontend-001) | P2 | Verified | Chýbal ErrorBoundary – chyba jednej obrazovky by zhodila celú appku (biela obrazovka) | confirmed |
 | [FUNCTIONAL-001](#functional-001) | P2 | Fixed | Odhad ceny „Maslo“ z výrobku „Bageta s maslom a cesnakom“ | confirmed |
 | [FUNCTIONAL-002](#functional-002) | P2 | Verified | Po bločku sa zjednotilo najviac 20 nových produktov – zvyšok ostal so surovým názvom z pokladne | confirmed |
+| [FUNCTIONAL-003](#functional-003) | P2 | Verified | Varenie: čip suroviny „0 undefined“ a množstvá pri kroku z inej časti receptu | confirmed |
 | [PERFORMANCE-004](#performance-004) | P2 | In Progress | Prvé načítanie na mobile: LCP 3,2–3,5 s (cieľ ≤ 2,5 s), hlavný JS 257 KiB a CSS 82 KiB blokuje vykreslenie | confirmed |
 | [PERFORMANCE-005](#performance-005) | P2 | Verified | Výdavky: obsah pri načítaní poskakoval (CLS 0,52–0,69, cieľ ≤ 0,1) | confirmed |
 | [PERFORMANCE-006](#performance-006) | P2 | Fixed | Kategória receptov: karty po otvorení preskočia (CLS Polievky 0,71, Všetky 0,06–0,26) | confirmed |
@@ -46,12 +48,22 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 | [UI-015](#ui-015) | P2 | Fixed | Nová skupina tém Bistro (Ľan / Noc) – dospelý editoriálny vzhľad | confirmed |
 | [UI-016](#ui-016) | P2 | Fixed | 5 farebných tém (Jantár, Oceán, Smaragd, Indigo, Grafit) namiesto Teplej kuchyne, Skla a Bistra | confirmed |
 | [UI-017](#ui-017) | P2 | Fixed | Jednotné nadpisy a zvýraznenie potreby do receptu vo farbe témy | confirmed |
+| [UI-018](#ui-018) | P2 | Verified | Hláška (toast) je v starom dizajne a má farbu hlavného tlačidla – vyzerá ako tlačidlo, bez ikony | confirmed |
+| [UI-020](#ui-020) | P2 | Confirmed | Tri rôzne spodné panely a zdvojené súčiastky (Seg, Stepper, Toggle, 5 avatarov, Button/Btn) – viditeľné rozdiely | confirmed |
+| [UI-021](#ui-021) | P2 | Confirmed | Päť druhov hlavičiek, nejednotné „Späť“ a hlavné záložky bez nadpisu | confirmed |
+| [UI-026](#ui-026) | P2 | Verified | Žiadne kostry obrazoviek (skeleton) – pri prvom načítaní tri bodky na prázdnej ploche | confirmed |
+| [UI-028](#ui-028) | P2 | Verified | Varenie: krok je stena tučného písma s hustým riadkovaním | confirmed |
 | [UX-002](#ux-002) | P2 | Verified | Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie | confirmed |
+| [UX-006](#ux-006) | P2 | Verified | Hláška po vytvorení zoznamu je zbytočná (bez slovesa) a ~4 s zakrýva bubliny Často kupuješ | confirmed |
+| [UX-008](#ux-008) | P2 | Verified | Chýbajúce bločky: tri rôzne čísla (59 / 60 / 9+) a červené upozornenia na 4 miestach | confirmed |
+| [UX-010](#ux-010) | P2 | Verified | Pomlčka „–“ namiesto sumy pôsobí ako chyba | confirmed |
 | [A11Y-002](#a11y-002) | P3 | Verified | Tmavé Sklo: slabý kontrast počtu v nadpise a červeného odznaku | confirmed |
 | [A11Y-003](#a11y-003) | P3 | Verified | Ochutnávač: galéria fotiek sa nedá ovládať klávesnicou | confirmed |
 | [A11Y-004](#a11y-004) | P3 | Open | Varenie vo vzhľade Sklo: oranžové množstvá surovín na fotke sú ťažko čitateľné | hypothesis |
 | [A11Y-005](#a11y-005) | P3 | Fixed | Dolná lišta: odznak „9+“ nesedí s textom pre čítačku („Výdavky, 27 čaká“) | confirmed |
 | [A11Y-006](#a11y-006) | P3 | Fixed | Typografia: najmenšie písmo 10,5 px, sivý text ilustrácie bločku s kontrastom 3,4:1 | confirmed |
+| [A11Y-008](#a11y-008) | P3 | Verified | Obľúbený obchod sa líši len farbou hviezdy (ružová vs. čierna, obe plné) | confirmed |
+| [A11Y-009](#a11y-009) | P3 | Verified | Hlasový názov sa nezhoduje s viditeľným textom (axe label-content-name-mismatch, 37×) | confirmed |
 | [CONTENT-001](#content-001) | P3 | Requires Approval | Rovnaký zdroj receptov pod rôznymi názvami (Apetit / apetitonline.cz …) | confirmed |
 | [CONTENT-004](#content-004) | P3 | Fixed | Suroviny bez množstva mali v nákupe poznámku „potrebné 0 undefined“ | confirmed |
 | [DATABASE-001](#database-001) | P3 | Open | Chýbajú kontroly (CHECK) na sumy a množstvá bločkov a nákladov AI | confirmed |
@@ -59,6 +71,8 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 | [DEVOPS-003](#devops-003) | P3 | Verified | Preklikanie netestovalo detail receptu ani varenie (zastarané id receptu) | confirmed |
 | [DEVOPS-006](#devops-006) | P3 | Open | npm audit: zraniteľnosti len vo vývojových knižniciach (vitest/tinypool, undici cez wrangler) | confirmed |
 | [DEVOPS-008](#devops-008) | P3 | Fixed | Automatická kontrola nevidela text mimo bubliny (tlačidlá, štítky, prepínače) | confirmed |
+| [FRONTEND-003](#frontend-003) | P3 | Confirmed | 22 súborov štýlov (~430 kB) závislých od poradia, 136× !important, mŕtve štýly zrušených tém | confirmed |
+| [FUNCTIONAL-004](#functional-004) | P3 | Requires Approval | Varenie: krok bez skupiny ukazuje pri čipe množstvo z niektorej skupiny (voda na varenie = voda do cesta) | confirmed |
 | [PERFORMANCE-001](#performance-001) | P3 | Confirmed | Nákupy: samostatný dotaz na položky za každý zoznam (N+1) | confirmed |
 | [PERFORMANCE-002](#performance-002) | P3 | Confirmed | Pri štarte sa domácnosti načítajú dvakrát | confirmed |
 | [PERFORMANCE-003](#performance-003) | P3 | Confirmed | Prvé spustenie stiahne celú knihu receptov (~4,9 MB údajov) už na Domove | confirmed |
@@ -76,10 +90,21 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 | [UI-007](#ui-007) | P3 | Fixed | Položka z receptu: mätúce dve čísla („250 g · potrebné 65 g“), cena za jednotku len pri vážených | confirmed |
 | [UI-011](#ui-011) | P3 | Fixed | Nákupy: dlhý názov zoznamu zalomený do 5 riadkov (vedľa avatar, cena a košík) | confirmed |
 | [UI-012](#ui-012) | P3 | Fixed | Zoznam (Sklo): dlhý názov receptu VEĽKÝMI PÍSMENAMI na 3 riadky | confirmed |
+| [UI-019](#ui-019) | P3 | Requires Approval | Štyri rodiny upozornení s rôznym vzhľadom (bublina, hláška hore/dole, banner, plochý pásik Bez signálu) | confirmed |
+| [UI-022](#ui-022) | P3 | Confirmed | Nadpisy sekcií v dvoch štýloch (VEĽKÉ riedke písmená vs. tučná veta) | confirmed |
+| [UI-023](#ui-023) | P3 | Confirmed | Dve sady ikon vedľa seba (Phosphor + Lucide) | confirmed |
+| [UI-024](#ui-024) | P3 | Requires Approval | Farba „hotovo“ a „vybrané“ nemá pravidlo (zelená vs. farba témy vs. čierna) | confirmed |
+| [UI-025](#ui-025) | P3 | Confirmed | Dizajnové hodnoty sa nepoužívajú: 38 veľkostí písma, 24 hrúbok, 47 zaoblení, 257 tieňov, 34 vrstiev, ~1 470 farieb natvrdo | confirmed |
+| [UI-027](#ui-027) | P3 | Confirmed | Animácie bez spoločného rytmu: 86 dĺžok, 32 kriviek, 383 dĺžok natvrdo | confirmed |
 | [UX-001](#ux-001) | P3 | Verified | Varenie neznámeho receptu = prázdna obrazovka bez cesty späť | confirmed |
 | [UX-003](#ux-003) | P3 | Verified | Výdavky počas načítania ukazujú „Minuté 0 €“ | confirmed |
 | [UX-004](#ux-004) | P3 | Fixed | Po znovunačítaní stránky História chvíľu neukazuje práve dokončený nákup | confirmed |
 | [UX-005](#ux-005) | P3 | Fixed | Domov ukazoval len jeden zoznam – majiteľ musel prechádzať do Nákupov | confirmed |
+| [UX-007](#ux-007) | P3 | Verified | Naraz len jedna hláška – nová prepíše starú (aj chybu) | confirmed |
+| [UX-009](#ux-009) | P3 | Verified | Upozornenia: prepínače svietia naplno, hoci telefón upozornenia zakázal | confirmed |
+| [UX-011](#ux-011) | P3 | Verified | Chybové a prázdne obrazovky každá iná; súhrny pôsobia rozporne | confirmed |
+| [UX-012](#ux-012) | P3 | Verified | Koniec nákupu trvá ~3,5 s do použiteľných tlačidiel | confirmed |
+| [UX-013](#ux-013) | P3 | Verified | Zlúčenie výrobkov sa pýta systémovým oknom prehliadača (window.confirm) | confirmed |
 | [CONTENT-002](#content-002) | P4 | Open | Dva recepty s rovnakým názvom (Hrášková polievka, Krupicová kaša) | confirmed |
 | [CONTENT-003](#content-003) | P4 | Requires Approval | Suroviny z receptu sa v nákupe spájajú a zaokrúhľujú (2 mrkvy + 75 g → 0,25 kg) | confirmed |
 | [DATABASE-003](#database-003) | P4 | Open | Údržba DB: duplicitná pozícia v `favorite_tiles`, search_path `recipe_subcategory_ok`, siroty súkromných zoznamov, Realtime DELETE bez filtra | confirmed |
@@ -188,6 +213,17 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 - **Náročnosť:** M
 - **Zdroj:** WCAG 2.2 SC 4.1.2 Name, Role, Value; ARIA APG – no interactive content inside role=button; https://dequeuniversity.com/rules/axe/4.10/nested-interactive
 - **Poznámky:** Karta má tlačidlo `.hit` cez celú plochu pod obsahom (HomePage HRow, ShoppingHub). Overené (náhľadová adresa vetvy 28. 11.): ťuk otvorí zoznam raz (+1 v histórii), Enter otvorí, rámček fokusu, dlhé podržanie otvorí ponuku, axe na Domove/Nákupoch/Uvítaní 0 nálezov.
+
+## A11Y-007
+
+**Panely a dialógy nepresunú zameranie, nedržia ho vnútri ani ho nevrátia; pozadie nie je inert** · A11Y · P2 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** `mockup/Sheet.tsx`, `components/kit.tsx` (BottomSheet, ConfirmDialog), `components/ui.tsx` (Sheet), Help, Coach
+- **Aktuálne:** Po otvorení ostane zameranie na tlačidle za panelom; VoiceOver môže čítať obsah za panelom.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Vzor ARIA APG Dialog v jednotnom paneli: zameranie na nadpis, inert na zvyšok appky, návrat zamerania.
+- **Riziko opravy:** nízke
+- **Náročnosť:** M
 
 ## BACKEND-002
 
@@ -324,6 +360,23 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Zdroj:** audit 1. 12. 2026
+
+## FUNCTIONAL-003
+
+**Varenie: čip suroviny „0 undefined“ a množstvá pri kroku z inej časti receptu** · FUNCTIONAL · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** Recepty → Varenie (`/recipes/r/:id/cook`), čipy surovín pod textom kroku
+- **Očakávané:** Pri kroku len suroviny tej časti receptu, ku ktorej krok patrí, s ich množstvom; riadok bez množstva bez čísla.
+- **Aktuálne:** Pirohy so zemiakovo-tvarohovou plnkou, krok 1 (plnka): „čierne korenie 0 undefined“ a „soľ 1 lyžička (6 g)“ – to je soľ do cesta. Rovnako krok „Krém“ v Alpskej kysnutej knedli ukazoval mlieko 250 ml z cesta namiesto 600 ml z krému.
+- **Reprodukcia:** Otvoriť varenie receptu s viacerými skupinami surovín (napr. pirohy_s_bramborovo_tvarohovou_naplni), krok 1.
+- **Súbory:** `src/features/recipes/logic.ts`, `src/features/recipes/kniha.ts`, `src/features/recipes/CookPage.tsx`
+- **Dôkaz:** Snímka náhľadu 2. 12. (varenie.png); porovnanie starých a nových čipov na všetkých 1417 receptoch testovacej DB: 476 krokov v 282 receptoch správne množstvo alebo odobratý čip z neskoršej časti, žiadna surovina nepribudla; nahlad.cjs „suroviny bez undefined“ OK.
+- **Príčina:** formatAmount(0, undefined) skladal „0 undefined“; stepFoods nepoznal skupinu kroku (ingGroup), ktorú už rešpektovalo zvýraznenie množstiev v texte (stepAmounts).
+- **Oprava:** formatAmount pri nulovom množstve vráti prázdny text (čip ho vynechá); stepFoods berie skupinu kroku ako kontext a vynechá suroviny skupín, ktoré prídu až neskôr – rovnaké pravidlá ako stepAmounts. Testy v logic.test.ts a kniha.test.ts.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Zdroj:** Kontrola náhľadu UI-028 (2. 12.)
+- **Poznámky:** Commit c7f1d80 v testovacej appke (design/v2-mobile-redesign); overené na nasadenej adrese 2. 12.: krok 1 pirohov „zemiaky 250 g | soľ | čierne korenie | cibuľa 2 ks | maslo | tvaroh“ (predtým „soľ 1 lyžička (6 g) | voda 140 ml | … | čierne korenie 0 undefined“).
 
 ## PERFORMANCE-004
 
@@ -510,6 +563,65 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 
+## UI-018
+
+**Hláška (toast) je v starom dizajne a má farbu hlavného tlačidla – vyzerá ako tlačidlo, bez ikony** · UI · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `components/toast.tsx`, `design.css` (.toast, --ink = --primary)
+- **Aktuálne:** Appka nepoužíva hlášku z mockupu (.bhm .toast – tmavé sklo, ikona), ale starú z design.css: plná pilulka vo farbe --primary (v Jantári oranžovo-hnedá ako Nakupovať); úspech/info/chyba sa líšia len farbou, chyba je celá červená.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Jedna hláška v štýle mockupu (neutrálny podklad, ikona podľa tónu, akcia Vrátiť vpravo); najprv náhľad na schválenie.
+- **Riziko opravy:** nízke
+- **Náročnosť:** M
+- **Poznámky:** Sklenená hláška s ikonou podľa tónu (check-circle / info / warning-circle), chyba s jemným červeným okrajom. Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit d3b42e9. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
+
+## UI-020
+
+**Tri rôzne spodné panely a zdvojené súčiastky (Seg, Stepper, Toggle, 5 avatarov, Button/Btn) – viditeľné rozdiely** · UI · P2 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** `mockup/Sheet.tsx`, `components/kit.tsx` (BottomSheet, Seg, Stepper, Switch, PersonAvatar, Avatars), `components/ui.tsx` (Sheet, Button, Avatar, EmptyState), `mockup/ui.tsx`, `mockup/kit.tsx`
+- **Aktuálne:** Panely raz s krížikom a nadpisom 17 px (Nová domácnosť, Export), inde bez krížika s nadpisom 22 px (Rozpočet, O aplikácii, Kam pridať); pole s dvojitým oranžovým rámom; RecipePage používa dva rôzne Seg naraz.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Jeden panel (mockup) s voliteľným nadpisom/podnadpisom/krížikom, preniesť všetky použitia, staré súčiastky zmazať; rovnako tlačidlá, prepínače, avatary.
+- **Riziko opravy:** stredné
+- **Náročnosť:** L
+
+## UI-021
+
+**Päť druhov hlavičiek, nejednotné „Späť“ a hlavné záložky bez nadpisu** · UI · P2 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** `mockup/ui.tsx` (MkHeader, Back), `components/kit.tsx` (ScreenHeader), MatchPage, recepty/hľadanie, MorePage
+- **Aktuálne:** Veľký nadpis s „‹ Nákupy“; Párovanie s okrúhlou šípkou a malým nadpisom; Hľadanie v jednom riadku; Viac „‹ Späť“ s malým nadpisom v strede; Domov/Nákupy/Recepty/Výdavky bez nadpisu.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Jednotné hlavičky detailov (Párovanie, Hľadanie) a jednotné „Späť“; hlavné záložky ostávajú bez veľkého nadpisu (rozhodnutie majiteľa 2. 12.).
+- **Riziko opravy:** nízke
+- **Náročnosť:** M
+- **Poznámky:** Časť z etapy 1 (97833af, overené): lišta a prepínače na 320 px, „Späť“ z Nastavení vedie na záložku, odkiaľ človek prišiel. Veľké nadpisy hlavných záložiek (náhľad 12cdc1e) majiteľ 2. 12. 2026 zamietol – platí pokyn z 30. 11. (názov len v spodnej lište), v náhľadovej vetve vrátené (3b682cc). Zostáva etapa 3: jednotné hlavičky Párovania a Hľadania a jednotné „Späť“.
+
+## UI-026
+
+**Žiadne kostry obrazoviek (skeleton) – pri prvom načítaní tri bodky na prázdnej ploche** · UI · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `components/ui.tsx` Spinner (29 použití: analytika, recept, varenie, párovanie…)
+- **Aktuálne:** Prvé načítanie detailov Výdavkov, receptu a pod. ukáže „Načítavam…“; obsah potom naskočí naraz.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Súčiastka Skeleton (riadok, veľké číslo, graf, karta receptu) s leskom, ktorý sa pri Obmedziť pohyb zastaví.
+- **Riziko opravy:** nízke
+- **Náročnosť:** M
+- **Poznámky:** Komponent Skeleton (list, page, detail, recipe, cards) so shimmerom po 250 ms, pri obmedzení pohybu bez pohybu; nasadený na 17 obrazovkách a v HouseholdProvider. Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit 3ba09ea. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
+
+## UI-028
+
+**Varenie: krok je stena tučného písma s hustým riadkovaním** · UI · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `features/recipes/CookPage.tsx`, štýly varenia
+- **Aktuálne:** ~22 px tučne, riadkovanie ~1,25, dlhý krok zaberie obrazovku a končí pod tlačidlami; zvýraznené suroviny nevyniknú, lebo tučné je všetko.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Hrúbka 500, riadkovanie 1,45, suroviny tučné vo farbe; súvisí s A11Y-004.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Text kroku 26 px / 500 / 1,32 (dlhšie kroky 23 a 21 px); suroviny rovnako hrubé, líšia sa farbou (pokyn 29. 11.). Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit 5957945. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
+
 ## UX-002
 
 **Vypršané/zrušené prihlásenie: výzva „Prihlás sa znova“ bez tlačidla na prihlásenie** · UX · P2 · Verified · istota: confirmed
@@ -526,6 +638,42 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 - **Náročnosť:** S
 - **Zdroj:** Nielsen #9; OWASP ASVS V3 (session management) – relácia odmietnutá serverom sa má ukončiť aj v klientovi
 - **Poznámky:** Overené aj na nasadenej náhľadovej adrese vetvy 28. 11. (Playwright).
+
+## UX-006
+
+**Hláška po vytvorení zoznamu je zbytočná (bez slovesa) a ~4 s zakrýva bubliny Často kupuješ** · UX · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `features/lists/NewListSheet.tsx` / ShoppingHub (toast po vytvorení)
+- **Aktuálne:** Po Vytvoriť: „Zoznam Audit dizajnu 08:00 · zajtra“ nad bublinami častých vecí, ktoré človek práve chce ťukať; zoznam už vidí na obrazovke.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Pri vytvorení z Nákupov hlášku vynechať; pri vytvorení inde (hlas, recept) „Zoznam vytvorený · Otvoriť“.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Hláška po vytvorení zoznamu odstránená (zoznam sa hneď otvorí). Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit d3b42e9. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
+
+## UX-008
+
+**Chýbajúce bločky: tri rôzne čísla (59 / 60 / 9+) a červené upozornenia na 4 miestach** · UX · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `features/lists/missing.tsx` (MISSING_MS 30 dní), `HistoryScreens.tsx` (všetky LATER), lišta, avatar
+- **Aktuálne:** Domov a Výdavky „59“ (30 dní), História „Bez bločku · 60“ (bez limitu), lišta „9+“ natrvalo, červená bodka na avatare, červený štítok „chýba bloček“ na každom riadku Histórie – únava z upozornení.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Jedna definícia čísla; odznak len za nové od poslednej návštevy (alebo 7 dní); v Histórii sivý text namiesto červeného štítku. Rozhodnutie majiteľa.
+- **Riziko opravy:** nízke
+- **Náročnosť:** M
+- **Poznámky:** isMissing() – jedno pravidlo (30 dní) pre Domov, Výdavky a Históriu; odznak len za 7 dní (+ bločky na kontrolu); v Histórii sivý text namiesto červeného štítku. Pozn.: odznak v testovacej DB ukazuje 9+ aj tak – 12 bločkov čaká na kontrolu. Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit 762840f. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
+
+## UX-010
+
+**Pomlčka „–“ namiesto sumy pôsobí ako chyba** · UX · P2 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** Detail nákupu (HistoryScreens), karta Odhad nákupu (ListView)
+- **Aktuálne:** „SPOLU –“ pri nákupe bez bločku; „Odhad nákupu –“ pri prázdnom zozname alebo všetkom v košíku.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.
+- **Oprava:** „Suma príde z bločku · odhad ~X €“; pri prázdnom zozname číslo skryť.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Detail nákupu: „Odhad ~X €“, inak „Suma príde z bločku“ / „Suma nie je známa“; karta odhadu: „Všetko je v košíku“ / „Cena zatiaľ neznáma“, nikdy samotná pomlčka.
 
 ## A11Y-002
 
@@ -586,6 +734,30 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Zvyšok axe (popisy stĺpcov grafov „aug: 36 €“, časté položky „ťukaním pridáš kusy“, riadok Bez dňa) je len pre čítačku obrazovky, nie vizuálny – nechané na fázu prístupnosti.
+
+## A11Y-008
+
+**Obľúbený obchod sa líši len farbou hviezdy (ružová vs. čierna, obe plné)** · A11Y · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** Viac → Moje obchody
+- **Aktuálne:** Obľúbený = ružová plná hviezda (mimo palety témy), ostatné = čierna plná; WCAG 1.4.1.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.
+- **Oprava:** Obľúbený = plná hviezda vo farbe témy, ostatné = obrys.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Obľúbený obchod: plná hviezda vo farbe témy (--acc), ostatné obrys (Phosphor bold).
+
+## A11Y-009
+
+**Hlasový názov sa nezhoduje s viditeľným textom (axe label-content-name-mismatch, 37×)** · A11Y · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** grafy Výdavkov (stĺpce), bubliny Často kupuješ, Plán týždňa (.rmain)
+- **Aktuálne:** Stĺpec „sep: 681 €“ pri viditeľnom „681“; bublina „Chlieb – ťukaním pridáš kusy“ pri viditeľnom „Chlieb ~1,09 €“ (WCAG 2.5.3).
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.
+- **Oprava:** Názov začať viditeľným textom, nápovedu do aria-describedby.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** axe label-content-name-mismatch 37× → 0: stĺpce grafov (aria-label začína viditeľným mesiacom, medzera medzi textami), čipy výberu (aria-describedby namiesto aria-label), naplánovaný recept (aria-haspopup).
 
 ## CONTENT-001
 
@@ -661,6 +833,33 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Pribudlo testy/panely.cjs – 8 panelov (Pridať suroviny, Naplánovať, menu zoznamu, detail položky, Nová domácnosť, Rozpočet, Export, O aplikácii) pri 390 a 320 px: 0 nálezov. Neprekryté: skutočný iPhone/Safari (emulácia Chromium).
+
+## FRONTEND-003
+
+**22 súborov štýlov (~430 kB) závislých od poradia, 136× !important, mŕtve štýly zrušených tém** · FRONTEND · P3 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** `main.tsx` (poradie importov), `mockup/mockup.css` (.w 177 pravidiel), `styles.css`, `design.css`, `styles/themes.css`
+- **Aktuálne:** Opravy sa robia „navrch“ – hlavná príčina nejednotností (napr. hláška z design.css).
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Postupne: zmazať štýly zrušených tém, hlášky/bannery/stavy do mockupu, zlúčiť malé súbory; cieľ < 250 kB; po každom kroku preklikanie 10 vzhľadov.
+- **Riziko opravy:** stredné
+- **Náročnosť:** L
+
+## FUNCTIONAL-004
+
+**Varenie: krok bez skupiny ukazuje pri čipe množstvo z niektorej skupiny (voda na varenie = voda do cesta)** · FUNCTIONAL · P3 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** Recepty → Varenie, čipy surovín pri kroku bez skupiny (ingGroup) alebo pri ďalšej zmienke suroviny
+- **Očakávané:** Čip s množstvom len tam, kde je množstvo jasné – rovnako ako množstvá v texte kroku (prvá zmienka, „druhú cibuľu“ = časť).
+- **Aktuálne:** Pirohy, krok 3 „Vo veľkom hrnci priveďte do varu vodu, osoľte…“: čipy „soľ 1 lyžička | voda 140 ml“ (soľ a voda do cesta); krok 4 „druhú cibuľu“: čip „cibuľa 2 ks“. Krokov bez skupiny s čipom zo skupiny je v testovacej DB 284 v 198 receptoch (nie všetky chybné).
+- **Reprodukcia:** Varenie receptu pirohy_s_bramborovo_tvarohovou_naplni, kroky 3 a 4.
+- **Súbory:** `src/features/recipes/kniha.ts (stepFoods)`, `src/features/recipes/CookPage.tsx`
+- **Dôkaz:** Výpočet stepFoods nad 1417 receptami testovacej DB (2. 12.).
+- **Príčina:** Čipy (stepFoods) ukazujú každú spomenutú surovinu s celým množstvom, kým text kroku (stepAmounts) dopĺňa množstvo len pri prvej zmienke a pri časti píše „z 2 ks“.
+- **Oprava:** Odporúčanie: čipy odvodiť z toho istého výpočtu ako množstvá v texte (pri ďalšej zmienke čip bez čísla alebo „z …“). Mení to, čo varenie ukazuje, preto najprv rozhodnutie majiteľa.
+- **Riziko opravy:** stredné
+- **Náročnosť:** M
+- **Zdroj:** Kontrola opravy FUNCTIONAL-003 (2. 12.)
 
 ## PERFORMANCE-001
 
@@ -851,6 +1050,72 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 - **Náročnosť:** S
 - **Poznámky:** Overené pred/po.
 
+## UI-019
+
+**Štyri rodiny upozornení s rôznym vzhľadom (bublina, hláška hore/dole, banner, plochý pásik Bez signálu)** · UI · P3 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** `components/toast.tsx`, `components/ui.tsx` (OfflineBanner), `AppShell.tsx` (reconnecting)
+- **Aktuálne:** Pásik pripojenia je plochý pás z Tailwindu (bg-warning-soft), nie sklo témy; bublina, hláška a banner majú každá iný tvar a miesto.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Hierarchia: stav na mieste / hláška = moja akcia / banner = akcia iného / pásik = pripojenie; jeden vzhľad pre každú, pásik v skle témy.
+- **Riziko opravy:** nízke
+- **Náročnosť:** M
+
+## UI-022
+
+**Nadpisy sekcií v dvoch štýloch (VEĽKÉ riedke písmená vs. tučná veta)** · UI · P3 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** Párovanie, Kam pridať, Nový zoznam, grafy (MESIACE) vs. Čo sa kúpilo, Kúpené
+- **Aktuálne:** „NA ZOZNAME, NIE NA BLOČKU (2)“, „KAM PRIDAŤ“ popri „Čo sa kúpilo“, „Obchody a ceny“.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Tučná veta = nadpis sekcie; veľké písmená len popis poľa vnútri karty/panela.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+
+## UI-023
+
+**Dve sady ikon vedľa seba (Phosphor + Lucide)** · UI · P3 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** 25 súborov s `lucide-react` (toast, kit, ui, CategoryIcon, AuthPage…), `mockup/icons.ts`
+- **Aktuálne:** Hlášky, krížiky panelov, plus/mínus, bannery, ikony kategórií a oko pri hesle sú Lucide (iná hrúbka a zaoblenie) popri Phosphor (309 použití).
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Všetko na Phosphor, `lucide-react` odstrániť.
+- **Riziko opravy:** nízke
+- **Náročnosť:** M
+
+## UI-024
+
+**Farba „hotovo“ a „vybrané“ nemá pravidlo (zelená vs. farba témy vs. čierna)** · UI · P3 · Requires Approval · istota: confirmed
+
+- **Oblasť / komponent:** nákup (fajka položky), FinishScreen, čipy výberu
+- **Aktuálne:** Fajka položky zelená, Všetko v košíku a taška vo farbe témy, vybraný čip čierny, hlavné tlačidlo vo farbe témy.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Rozhodnúť raz (napr. hotovo = zelená, vybrané = farba témy) a zapísať do štýlov.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+
+## UI-025
+
+**Dizajnové hodnoty sa nepoužívajú: 38 veľkostí písma, 24 hrúbok, 47 zaoblení, 257 tieňov, 34 vrstiev, ~1 470 farieb natvrdo** · UI · P3 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** všetkých 22 súborov štýlov (najmä generovaný mockup.css, styles.css, design.css)
+- **Aktuálne:** Napr. písmo 13 / 13,5 / 14 / 14,5 / 15 / 15,5 px, hrúbky 440–820 – „takmer rovnaké“ hodnoty na susedných kartách.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Postupne bez zmeny vzhľadu: stupnica písma 7 krokov, hrúbky 400–800, zaoblenia 8/12/16/22/28/pilulka, pomenované vrstvy.
+- **Riziko opravy:** stredné
+- **Náročnosť:** L
+
+## UI-027
+
+**Animácie bez spoločného rytmu: 86 dĺžok, 32 kriviek, 383 dĺžok natvrdo** · UI · P3 · Confirmed · istota: confirmed
+
+- **Oblasť / komponent:** všetky súbory štýlov; premenné --dur-1…5, --ease-* (217 použití)
+- **Aktuálne:** 12 rôznych pružných prekmitov, dĺžky 25 ms až 10 s.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Gramatika pohybu (100–150 / 200–250 / 280–350 ms / oslava ≤ 1,2 s, 3 krivky + 1 pružina) a nahradenie hodnôt premennými.
+- **Riziko opravy:** nízke
+- **Náročnosť:** M
+
 ## UX-001
 
 **Varenie neznámeho receptu = prázdna obrazovka bez cesty späť** · UX · P3 · Verified · istota: confirmed
@@ -905,6 +1170,66 @@ Kategórie: UI 17, UX 5, A11Y 6, FRONTEND 2, BACKEND 2, DATABASE 3, SECURITY 11,
 - **Riziko opravy:** nízke
 - **Náročnosť:** S
 - **Poznámky:** Pokyn majiteľa 29. 11.
+
+## UX-007
+
+**Naraz len jedna hláška – nová prepíše starú (aj chybu)** · UX · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `components/toast.tsx` (jeden stav toast)
+- **Aktuálne:** Chyba a hneď po nej informácia: chyba zmizne skôr, než sa dá prečítať.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Rad hlášok (vidno jednu, ďalšia po nej), chyba má prednosť.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Rad hlášok: duplicita sa ignoruje, chyba predbehne bežnú (hláška s Vrátiť sa vráti do radu), najviac 3 čakajúce, bežná sa pri čakajúcej skráti na 1,5 s; 7 testov enqueue. Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit d3b42e9. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
+
+## UX-009
+
+**Upozornenia: prepínače svietia naplno, hoci telefón upozornenia zakázal** · UX · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `features/more/` – obrazovka Upozornenia
+- **Aktuálne:** Oznam „Upozornenia sú v telefóne zakázané“ a pod ním 6 zapnutých prepínačov vo farbe témy.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.
+- **Oprava:** Kým telefón nepovolí, prepínače stlmiť (voľby ostanú uložené), ťuk ukáže, kde povoliť.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Vyriešené inak, než navrhoval audit: prepínače sa NEstlmia, lebo ovládajú aj oznámenia v otvorenej appke (stlmenie by klamalo). Kým upozornenia do telefónu nie sú zapnuté, text pod prepínačmi (push.footerAppOnly) vysvetlí, že voľby platia pre upozornenia v appke.
+
+## UX-011
+
+**Chybové a prázdne obrazovky každá iná; súhrny pôsobia rozporne** · UX · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** RecipePage (nenájdený), ListView (neexistuje), App (neznáma adresa), `components/ui.tsx` ErrorState, Bločky, Výdavky Rok
+- **Aktuálne:** „Recept sa nenašiel“ len ikona a nadpis bez vysvetlenia a tlačidla; neznáma adresa potichu na Domov; ErrorState v starom banneri; Bločky „0 bločkov · spolu 0,00 €“ nad „Na kontrolu 12“; „▲ 1 617 € viac ako k 2. 12.“ bez „vlani“.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.
+- **Oprava:** Jedna súčiastka stavu v štýle mockupu (ikona, nadpis, veta, akcia) podľa vzoru „Zoznam už neexistuje“; doplniť texty súhrnov.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Chybová obrazovka v štýle appky (ErrorState), „Recept sa nenašiel“ s cestou späť na detaile aj vo varení, súhrny „December: 0 bločkov · spolu 0,00 €“ a „viac ako vlani k 2. 12.“.
+
+## UX-012
+
+**Koniec nákupu trvá ~3,5 s do použiteľných tlačidiel** · UX · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `features/lists/FinishScreen.tsx`, `styles/shopdone.css`
+- **Aktuálne:** Snímky: fajka 0 s → rozostrenie ~1,1 s → taška ~2,0 s → konečný stav ~3,4 s; ťuk preskočí, ale nie je to zjavné.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs)
+- **Oprava:** Celé do ~1,5 s, dlhšia verzia len pri prvom nákupe. Rozhodnutie majiteľa (návrh D).
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Posledná položka 300/420 ms, koniec sa otvorí po 80 ms, skrátené animácie tašky; namerané lokálne: otvorenie ~0,5 s, tlačidlá ~1,5 s po poslednom ťuku (predtým ~3,5 s). Schválené majiteľom 2. 12. 2026 („všetky okrem čísla 3“); v testovacej appke commit 568138c. Overené na nasadenej testovacej adrese: nahlad.cjs – všetkých 14 kontrol schválených návrhov OK (kontroly veľkých nadpisov vynechané, návrh zamietnutý), hláška a kostra v témach Jantár/Smaragd/Indigo tmavá a Grafit svetlá; preklikanie.cjs 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui.cjs 11 veľkostí × 36 obrazoviek 0 nálezov aj axe, panely svetlé aj tmavé 0, nakup.cjs 10/10, pridavanie.cjs 14/14 (nová verzia testu z 39da19f), 0 chýb JS.
+
+## UX-013
+
+**Zlúčenie výrobkov sa pýta systémovým oknom prehliadača (window.confirm)** · UX · P3 · Verified · istota: confirmed
+
+- **Oblasť / komponent:** `features/analytics/ProductPage.tsx:408`
+- **Aktuálne:** Sivé okno prehliadača s adresou stránky mimo vzhľadu appky.
+- **Dôkaz:** Audit dizajnu 2. 12. 2026 – docs/product-audit/UI_UX_AUDIT.md; snímky zo scratchpadu (audit-ui 36 obrazoviek × 320/390/1440, panely svetlé/tmavé, stavy.cjs) | Etapa 1 – commit 97833af, nasadené do testovacej appky 2. 12. 2026; overené na nasadenej adrese: vlastná kontrola overenie1.cjs 24/24, preklikanie 10 vzhľadov × 36 obrazoviek 0 nálezov, audit-ui 11 veľkostí × 36 obrazoviek 0 nálezov (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.
+- **Oprava:** ConfirmDialog ako pri mazaní zoznamu.
+- **Riziko opravy:** nízke
+- **Náročnosť:** S
+- **Poznámky:** Zlúčenie výrobkov potvrdzuje ConfirmDialog appky namiesto window.confirm.
 
 ## CONTENT-002
 

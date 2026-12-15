@@ -14,14 +14,14 @@ export const keys = {
   invitations: (hid: string) => ["invitations", hid] as const,
 };
 
-export type Household = Pick<Row<"households">, "id" | "name" | "created_at">;
+export type Household = Pick<Row<"households">, "id" | "name" | "created_at" | "pantry">;
 export type Member = Row<"household_members"> & { display_name: string };
 
 export function useHouseholds() {
   return useQuery({
     queryKey: keys.households,
     queryFn: async (): Promise<Household[]> => {
-      const { data, error } = await supabase.from("households").select("id, name, created_at").order("created_at");
+      const { data, error } = await supabase.from("households").select("id, name, created_at, pantry").order("created_at");
       if (error) throw error;
       return data;
     },
@@ -190,6 +190,35 @@ export function useUpdateDisplayName(userId: string) {
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.profiles }),
+  });
+}
+
+/**
+ * „Čo mám doma“ (Viac → Nastavenia) – spoločné pre celú domácnosť, mení ho každý člen. Appka pošle celý zoznam;
+ * ťuknutia idú do databázy po jednom v poradí (scope) a zobrazia sa hneď (bez čakania na odpoveď).
+ */
+export function useSavePantry(householdId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationKey: ["pantry", householdId],
+    scope: { id: `pantry:${householdId}` },
+    mutationFn: async (pantry: string[]) => {
+      const { error } = await supabase.rpc("set_pantry", { p_household_id: householdId, p_keys: pantry });
+      if (error) throw error;
+    },
+    onMutate: async (pantry) => {
+      await qc.cancelQueries({ queryKey: keys.households });
+      const prev = qc.getQueryData<Household[]>(keys.households);
+      qc.setQueryData<Household[]>(keys.households, (old) => old?.map((h) => (h.id === householdId ? { ...h, pantry } : h)));
+      return { prev };
+    },
+    onError: (_e, _v, ctx) => {
+      if (ctx?.prev) qc.setQueryData(keys.households, ctx.prev);
+    },
+    // Načítať znova až po poslednom ťuknutí (inak by staršia odpoveď na chvíľu vrátila predošlý stav).
+    onSettled: () => {
+      if (qc.isMutating({ mutationKey: ["pantry", householdId] }) <= 1) void qc.invalidateQueries({ queryKey: keys.households });
+    },
   });
 }
 

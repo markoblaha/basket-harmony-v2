@@ -52,13 +52,32 @@ describe("rozpoznanie položky (appka nič nedomýšľa)", () => {
     expect(r.members).toHaveLength(1);
   });
 
-  it("„smotana“ = smotany, nie smotanová nátierka", () => {
-    const r = resolveName(cat, "smotana")!;
-    expect(r.level).toBe("general");
-    expect(r.label).toBe("Smotana");
-    const names = r.members.map((p) => p.name);
-    expect(names).toContain("Kyslá smotana 16 %");
-    expect(names).not.toContain("Smotanová nátierka");
+  it("„smotana“ sa nehádže – kyslá a na šľahanie sú iné výrobky, len sa ponúknu (2. 12.)", () => {
+    expect(resolveName(cat, "smotana")).toBeNull();
+    const offer = searchNames(cat, "smotana").map((x) => x.label);
+    expect(offer).toEqual(expect.arrayContaining(["Kyslá smotana 16 %", "Smotana na šľahanie 33 %"]));
+  });
+
+  it("jahody nie sú jahody sušené mrazom ani sirup (2. 12.)", () => {
+    const c = buildCatalog([
+      P("Jahody sušené mrazom", "Jahody sušené mrazom", null, "snacks_sweets", [[5, 2.29]]),
+      P("Sirup jahoda", "Sirup jahoda", "Jupí", "beverages", [[9, 1.99]]),
+    ]);
+    expect(resolveName(c, "jahody")).toBeNull();
+    expect(searchNames(c, "jahody").map((x) => x.label)).toContain("Jahody sušené mrazom");
+    expect(resolveName(c, "jahody sušené mrazom")!.level).toBe("kind");
+  });
+
+  it("mlieko = len druh Mlieko, nie dojčenské, sójové ani kokosové (2. 12.)", () => {
+    const c = buildCatalog([
+      P("Mlieko polotučné", "Mlieko", "Rajo", "dairy_eggs", [[1, 0.99]]),
+      P("Sójový nápoj natural", "Sójové mlieko", "Alpro", "dairy_eggs", [[3, 2.49]]),
+      P("Dojčenské mlieko 2", "Dojčenské mlieko", "Sunar", "dairy_eggs", [[4, 19.9]]),
+      P("Kokosové mlieko", "Kokosové mlieko", null, "pantry", [[6, 1.69]]),
+    ]);
+    const r = resolveName(c, "mlieko")!;
+    expect(r.level).toBe("kind");
+    expect(r.members.map((p) => p.name)).toEqual(["Mlieko polotučné"]);
   });
 
   it("mlieko nie je telové mlieko (iná kategória)", () => {
@@ -136,7 +155,8 @@ describe("odhad ceny (12. 11.: tvoj najčastejší výrobok v obchode zoznamu)",
   });
   it("vážený tovar v kusoch sa ráta podľa ceny za kg", () => {
     const c2 = buildCatalog([{ ...P("Banány", "Banány", null, "produce"), buys: [{ d: day(2), s: "LIDL", t: 1.6, q: 1, u: "kg" }, { d: day(9), s: "LIDL", t: 1.2, q: 0.75, u: "kg" }] }]);
-    const six = estimate(resolveName(c2, "banány"), 6, null, null, keyOf)!;
+    // hmotnosť kusu je z databázy potravín (foods.ts), tu 180 g
+    const six = estimate(resolveName(c2, "banány"), 6, null, null, keyOf, Date.now(), { pieceG: 180, pack: null, dens: 1, grams: () => null })!;
     expect(six.perKg).toBe(true);
     expect(six.kg).toBeCloseTo(1.08, 3);
     expect(six.v).toBeCloseTo(1.6 * 1.08, 2);

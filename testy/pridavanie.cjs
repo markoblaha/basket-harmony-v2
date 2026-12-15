@@ -1,8 +1,10 @@
 /**
  * Pridávanie do zoznamu ťukaním na bubliny (návrh prototyp/pridavanie-navrh.html): nový zoznam → okno pridávania →
- * „ban“ → 3 rýchle ťuky na prvú známu bublinu = jeden riadok s 3 ks, pole sa vyprázdni → mínus = 2 ks →
- * po dokončení ťukania sa návrhy vymenia za časté veci (v databáze 2 ks) → ťuk na častú vec: odíde a nahradí ju ďalšia →
- * „rozky 2“ + Enter → posúvanie zoznamu nechá klávesnicu (pole ostane aktívne) → ťuk do zoznamu okno zavrie.
+ * „ban“ → 3 rýchle ťuky na prvú známu bublinu = jeden riadok s 3 ks, pole sa vyprázdni, bublina sa nezväčší
+ * (počet je odznak na ikone, pásik beží vnútri) → po dokončení ťukania sa návrhy vymenia za časté veci (v databáze 3 ks)
+ * → ťuk na častú vec: ostane rovnako veľká, susedné sa nepohnú, potom odíde a nahradí ju ďalšia →
+ * „rozky 2“ + Enter → posúvanie zoznamu nechá klávesnicu (pole ostane aktívne) → ťuk do zoznamu okno zavrie →
+ * ťuk na častú vec (odíde) a jej zmazanie v zozname = bublina sa vráti na koniec radu (v tomto zozname).
  * Zapisuje do testovacej databázy (zoznam „Pridávanie …“ v testovacej domácnosti, na konci sa archivuje).
  *
  * Spustenie: E2E_EMAIL=… E2E_PASSWORD=… node testy/pridavanie.cjs [adresa] [priečinok na fotky]
@@ -64,6 +66,8 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     if (!ok) throw new Error(msg);
   };
   const box = () => page.locator(".dock .field input");
+  /** Názvy v bublinách, ktoré sa nezmestili celé (skrátené „…“). */
+  const cut = () => page.locator(".bb-row .bb .bb-t b").evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 0.5).map((e) => e.textContent));
   const focused = () => page.evaluate(() => document.activeElement?.tagName === "INPUT");
 
   await step("prihlásenie", async () => {
@@ -95,6 +99,7 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     const first = page.locator(".bb-row .bb:not(.typed) .bb-m").first();
     expect(await first.count(), `žiadna známa bublina pre „ban“: ${JSON.stringify(chips)}`);
     chipName = (await first.locator(".bb-t b").innerText()).trim();
+    const w0 = (await first.locator("xpath=..").boundingBox()).width;
     await first.tap();
     await page.waitForTimeout(110);
     await page.locator(".bb-row .bb.act .bb-m").tap();
@@ -103,27 +108,43 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     await page.waitForTimeout(200);
     const ui = await page.locator(".aw-body .row").first().innerText();
     expect(/3\s*ks/.test(ui), `riadok hneď po ťuknutiach: ${ui.replace(/\n/g, " | ")}`);
-    expect((await page.locator(".bb-row .bb.act .bb-n").innerText()).trim() === "3", "bublina neukazuje 3");
+    expect((await page.locator(".bb-row .bb.act .bb-n > [aria-hidden]").innerText()).trim() === "3", "bublina neukazuje 3");
+    // bublina ostala rovnako veľká (bez mínusu, počet na ikone) a pásik beží vnútri nej
+    const act = await page.locator(".bb-row .bb.act").boundingBox();
+    const bar = await page.locator(".bb-row .bb.act .bb-bar").boundingBox();
+    expect(Math.abs(act.width - w0) < 1.5, `bublina sa zväčšila: ${Math.round(w0)} → ${Math.round(act.width)} px`);
+    expect(bar && bar.x >= act.x && bar.x + bar.width <= act.x + act.width + 0.5, "pásik nie je vnútri bubliny");
+    expect(!(await page.locator(".bb-row .bb-min").count()), "v bubline je mínus");
     expect((await box().inputValue()) === "", "pole sa po ťuknutí nevyprázdnilo");
     expect(await focused(), "ťuk na bublinu zobral poľu kurzor");
-    return `${chipName}, bubliny: ${chips.join(" / ")}`;
+    return `${chipName} ${Math.round(w0)} px, bubliny: ${chips.join(" / ")}`;
   });
-  await step("mínus počas ťukania = 2 ks, potom sa návrhy vymenia za časté veci", async () => {
-    await page.locator(".bb-row .bb.act .bb-min").tap();
-    await page.waitForTimeout(150);
-    expect((await page.locator(".bb-row .bb.act .bb-n").innerText()).trim() === "2", "bublina po mínuse neukazuje 2");
+  await step("po dokončení ťukania sa návrhy vymenia za časté veci (v databáze 3 ks)", async () => {
     await page.waitForTimeout(2600);
     expect(await page.locator(".bb-row .bb-lab", { hasText: "Často kupuješ" }).count(), "po dokončení sa nevrátili časté veci");
     const rows = (await dbItems(listId)).filter((r) => r.status === "OPEN");
-    expect(rows.length === 1 && Number(rows[0].quantity) === 2, `v databáze: ${JSON.stringify(rows)}`);
+    expect(rows.length === 1 && Number(rows[0].quantity) === 3, `v databáze: ${JSON.stringify(rows)}`);
   });
-  await step("ťuk na častú vec: pridá sa, bublina odíde a nahradí ju ďalšia", async () => {
+  await step("ťuk na častú vec: rovnako veľká, potom ju na tom istom mieste nahradí ďalšia, rad sa nepohne", async () => {
     const f = page.locator(".bb-row .bb .bb-m").first();
     const before = (await f.locator(".bb-t b").innerText()).trim();
+    const chip = () => page.locator(".bb-row .bb").nth(0).boundingBox();
+    const next = () => page.locator(".bb-row .bb").nth(1).boundingBox();
+    const [c0, n0] = [await chip(), await next()];
     await f.tap();
-    await page.waitForTimeout(2400);
+    await page.waitForTimeout(500);
+    const [c1, n1] = [await chip(), await next()];
+    expect(Math.abs(c1.width - c0.width) < 1.5, `bublina sa zväčšila: ${Math.round(c0.width)} → ${Math.round(c1.width)} px`);
+    expect(!n0 || Math.abs(n1.x - n0.x) < 1.5, `susedná bublina sa posunula o ${Math.round(n1.x - n0.x)} px`);
+    await page.waitForTimeout(2300);
     const after = (await page.locator(".bb-row .bb .bb-m").first().locator(".bb-t b").innerText()).trim();
     expect(after !== before, `bublina ${before} neodišla`);
+    // náhrada je na tom istom mieste s tou istou šírkou, rad sa neposunul
+    const [c2, n2] = [await chip(), await next()];
+    expect(Math.abs(c2.x - c0.x) < 1.5 && Math.abs(c2.width - c0.width) < 1.5, `náhrada má iné miesto: ${Math.round(c0.x)}+${Math.round(c0.width)} → ${Math.round(c2.x)}+${Math.round(c2.width)}`);
+    expect(!n0 || Math.abs(n2.x - n0.x) < 1.5, `po výmene sa susedná posunula o ${Math.round(n2.x - n0.x)} px`);
+    const c = await cut();
+    expect(!c.length, `skrátené názvy: ${c.join(", ")}`);
     const rows = (await dbItems(listId)).filter((r) => r.status === "OPEN");
     expect(rows.length === 2, `v databáze: ${JSON.stringify(rows)}`);
     return `${before} → ${after}`;
@@ -226,6 +247,58 @@ const API = env.VITE_SUPABASE_URL, KEY = env.VITE_SUPABASE_PUBLISHABLE_KEY;
     await page.waitForTimeout(600);
     expect(!(await page.locator(".dock.addwin").count()), "okno ostalo otvorené");
     expect(!(await page.locator(".sheet .sh-head").count()), "otvoril sa detail");
+  });
+  await step("ťuk na dve bubliny za sebou: obe sa nahradia na mieste celými názvami, rad sa vôbec nepohne", async () => {
+    await page.waitForTimeout(600);
+    const boxes = () => page.locator(".bb-row .bb").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.x * 10) / 10, Math.round(r.width * 10) / 10, e.querySelector(".bb-t b")?.textContent || "·"]; }));
+    const b0 = await boxes();
+    await page.locator(".bb-row .bb .bb-m").nth(0).tap();
+    await page.waitForTimeout(250);
+    await page.locator(".bb-row .bb .bb-m").nth(1).tap();
+    await page.waitForTimeout(400);
+    const mid = await boxes();
+    await page.waitForTimeout(2600);
+    const b1 = await boxes();
+    for (const [i, x] of b0.entries()) {
+      for (const [when, arr] of [["počas", mid], ["po", b1]]) {
+        const y = arr[i];
+        expect(y && Math.abs(y[0] - x[0]) < 1.5 && Math.abs(y[1] - x[1]) < 1.5, `${when} výmeny sa bublina ${i + 1} pohla: ${x} → ${y}`);
+      }
+    }
+    expect(b1[0][2] !== b0[0][2] && b1[1][2] !== b0[1][2], `bubliny sa nenahradili: ${b1.map((x) => x[2]).join(", ")}`);
+    const c = await cut();
+    expect(!c.length, `skrátené názvy: ${c.join(", ")}`);
+    return `${b0.slice(0, 3).map((x) => x[2]).join(", ")} → ${b1.slice(0, 3).map((x) => x[2]).join(", ")}`;
+  });
+  await step("omylom ťuknutá častá vec: po zmazaní zo zoznamu sa bublina vráti na koniec radu", async () => {
+    await page.waitForTimeout(600);
+    const f = page.locator(".bb-row .bb .bb-m").first();
+    const nm = (await f.locator(".bb-t b").innerText()).trim();
+    await f.tap();
+    await page.waitForTimeout(2500);
+    const names = () => page.locator(".bb-row .bb .bb-t b").allInnerTexts().then((a) => a.map((x) => x.trim()));
+    expect(!(await names()).includes(nm), `bublina ${nm} neodišla`);
+    // zmazať v zozname: ťuk na riadok → detail → Zmazať
+    await page.locator(".bhm-list .row", { hasText: nm }).first().locator(".tx").click();
+    await page.getByRole("button", { name: "Zmazať" }).last().click();
+    // v appke zmizne hneď; server potvrdí v pozadí – čakáme naň (najviac 10 s) a meriame, ako dlho to trvalo
+    const t0 = Date.now();
+    let gone = false;
+    while (!gone && Date.now() - t0 < 10_000) {
+      await page.waitForTimeout(300);
+      gone = !(await dbItems(listId)).some((r) => r.status === "OPEN" && r.name === nm);
+    }
+    expect(gone, `${nm} je stále v databáze (10 s po zmazaní)`);
+    const delMs = Date.now() - t0;
+    const back = await names();
+    expect(back.includes(nm), `${nm} sa do bublín nevrátil: ${back.join(", ")}`);
+    expect(back[back.length - 1] === nm, `${nm} nie je na konci radu: ${back.join(", ")}`);
+    // ďalší ťuk na prvú bublinu: odchádzajúcu nahradí iná vec, vrátená ostane na konci
+    await page.locator(".bb-row .bb .bb-m").first().tap();
+    await page.waitForTimeout(2500);
+    const after = await names();
+    expect(after[0] !== nm && after[after.length - 1] === nm, `po ďalšom ťuku: ${after.join(", ")}`);
+    return `${nm} → zmazané (v DB do ${delMs} ms) → späť na konci: ${back.join(", ")} → ${after.join(", ")}`;
   });
   await step("bez chýb servera a JS", async () => {
     expect(!errs.length, errs.join(" | "));

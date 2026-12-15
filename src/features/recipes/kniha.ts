@@ -375,7 +375,7 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
  * Pri surovine vo viacerých skupinách (múka do omáčky aj do halušiek) rozhodne skupina odkazov v kroku,
  * inak tá bez vlastného ref. Krok môže suroviny určiť priamo (uses).
  */
-export function stepFoods(st: Pick<Step, "text" | "uses">, scaled: Ingredient[]): Ingredient[] {
+export function stepFoods(st: Pick<Step, "text" | "uses" | "ingGroup">, scaled: Ingredient[], steps?: Pick<Step, "ingGroup">[], si?: number): Ingredient[] {
   const pick = new Set<Ingredient>();
   if (st.uses) {
     for (const k of st.uses) {
@@ -385,11 +385,17 @@ export function stepFoods(st: Pick<Step, "text" | "uses">, scaled: Ingredient[])
   } else {
     const refs = [...st.text.matchAll(/\{([^}]+)\}/g)].map((m) => findRef(scaled, m[1]!)).filter((x): x is Ingredient => !!x);
     refs.forEach((x) => pick.add(x));
+    // Skupina surovín kroku má prednosť („osoľte“ v kroku plnky je soľ plnky, nie soľ do cesta) – ako pri množstvách v texte.
     const ctx = new Set(refs.map((x) => x.group));
+    if (st.ingGroup) ctx.add(st.ingGroup);
+    const firstOf = new Map<string, number>();
+    steps?.forEach((x, k) => { if (x.ingGroup && !firstOf.has(x.ingGroup)) firstOf.set(x.ingGroup, k); });
+    // Surovina skupiny, ktorej kroky prídu až neskôr, nepatrí skoršiemu kroku inej skupiny (voda do cesta ≠ voda na zemiaky).
+    const notYet = (x: Ingredient) => !!st.ingGroup && si != null && !!x.group && x.group !== st.ingGroup && si < (firstOf.get(x.group) ?? -1);
     const text = st.text.replace(/\{[^}]+\}/g, " ");
     for (const food of new Set(scaled.map((x) => x.food))) {
       if ([...pick].some((x) => x.food === food) || !SAID[food] || !said(food).test(text)) continue;
-      const cand = scaled.filter((x) => x.food === food && x.note !== "do vody");
+      const cand = scaled.filter((x) => x.food === food && x.note !== "do vody" && !notYet(x));
       const x = cand.find((c) => ctx.has(c.group)) ?? cand.find((c) => !c.ref) ?? cand[0];
       if (x) pick.add(x);
     }

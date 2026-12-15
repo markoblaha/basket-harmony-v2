@@ -202,6 +202,8 @@ def check(r, d):
                      for x in re.split(r"(?<=[.!?])\s+", line)]
             for sent in sents:
                 sent = re.sub(r"^Tip:\s*", "", sent).strip()
+                # slovník kuchyne (pokyn majiteľa 26. 11.): „v robote / do robota“ píšeme „v kuchynskom robote / do kuchynského robota“
+                sent = re.sub(r"\bv robote\b", "v kuchynskom robote", re.sub(r"\bdo robota\b", "do kuchynského robota", sent))
                 if len(sent) < 15: continue
                 if re.search(r"nájdete\s+(tu|TU|na|v)\b|celý recept nájdete|vy[zs]kúšajte napríklad|dozviete v sekcii|pozri našu ponuku|pozri si ako|pozri sa ako|pozri ako", sent, re.I): continue  # odkaz na iný článok / reklama výrobku
                 if re.sub(r"[^\w°]+", " ", sent.lower()).strip() in flat: continue
