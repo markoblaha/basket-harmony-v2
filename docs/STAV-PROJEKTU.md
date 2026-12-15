@@ -2,6 +2,22 @@
 
 Aktualizované 15. 12. 2026 (vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Gramy/ml pre mňa sa sčítajú s receptom, kus ostane kus; jednotné počty (15. 12. popoludní, pokyn majiteľa, testovacia):**
+- *Pravidlo (rovnaké v DB aj v appke):* vlastná položka sa pripočíta k vlastnej rovnakého výrobku (`public.item_key` =
+  `itemKey` v `qty.ts` – „rožky“ = „Rožok“; parita overená testom) v **rovnakom druhu jednotky** (g/dkg/kg, ml/dl/l,
+  ks, bal) v jednotke riadku (500 g + 1 kg = 1500 g); kusy a gramy sa nesčítajú (nevieme, koľko váži kus – žiadne
+  odhady). Nové pridanie s poznámkou ostane samostatné. Migrácia **`20261215140000_add_item_merge_units.sql`**
+  (nahrádza pravidlo z `…120000`; obe len v testovacej DB, do ostrej pri zlúčení do `main`, v tomto poradí).
+  `add_item` vracia pri spojení `added` + `unit` (Vrátiť odpočíta presne pridané). `accept_request` sa nemenil
+  (schválená žiadosť je riadok iného člena; v nákupe sa aj tak ukáže v súčte).
+- *„Aj pre mňa“* pri surovine v g/ml ponúkne „+ 1 ks“ alebo „+ množstvo receptu“ (napr. + 250 ml); pri kusovej
+  pridá 1 ks hneď. V zozname pri surovine riadok „✎ 500 ml + 1 ks pre teba“.
+- *Nákup:* rovnaký výrobok podľa `itemKey` (aj iný tvar slova); vpravo súčet po jednotkách pod sebou („750 ml“ /
+  „+ 1 ks“), kusy vždy na konci; ⋮ zarovnané. Tlačidlo „ešte N“, „V košíku (N)“ a obrazovka sledovania nákupu
+  počítajú **výrobky** ako lišta (predtým riadky – „Zostáva 11“ vs. „ešte 16“). Košík tiež po výrobkoch.
+- *Čiara postupu:* malá žiariaca bodka (10 px) namiesto veľkého kruhu.
+- *Testy:* `qty.test.ts`, `recipeSections.test.ts`, `core_test.sql` (+3), simulácia `testy/nakup-moje.cjs` 15 krokov.
+
 **Vlastné položky bez duplikátov, súčet v nákupe, lišta nákupu (15. 12., pokyn majiteľa „Pomaranč 2-krát, +1 +1“, testovacia):**
 - *Príčina duplikátov:* spájanie robil len frontend podľa načítaných dát; dvojité ťuknutie na „Aj pre mňa“ (alebo dve
   rýchle pridania) prišlo do DB skôr, než sa zoznam obnovil → dva riadky. *Oprava v DB:* migrácia
