@@ -27,7 +27,7 @@ export type SectionRow<T> = {
   /** podiel položky na recepte (cena sekcie): 1 / počet receptov */
   share: number;
 };
-export type RecipeSection<T> = { key: string; name: string; plan: RecipePlan | null; rows: SectionRow<T>[]; home: string[] };
+export type RecipeSection<T> = { key: string; name: string; plan: RecipePlan | null; rows: SectionRow<T>[]; home: { k: string; n: string }[] };
 
 /** Riadok v sekcii receptu: potreba receptu, vlastná poznámka, „aj na: …“. */
 const rowNote = (need: string, extra: string, also: string[]) =>
@@ -42,7 +42,7 @@ export function listSections<T extends ItemLike>(open: T[], plans: RecipePlan[])
   const sections = new Map<string, RecipeSection<T>>();
   const byAge = [...plans].sort((a, b) => a.created_at.localeCompare(b.created_at));
   for (const p of byAge)
-    if (!sections.has(p.recipe_key)) sections.set(p.recipe_key, { key: p.recipe_key, name: p.recipe_name, plan: p, rows: [], home: (p.home ?? []).map((h) => h.n) });
+    if (!sections.has(p.recipe_key)) sections.set(p.recipe_key, { key: p.recipe_key, name: p.recipe_name, plan: p, rows: [], home: p.home ?? [] });
   const sec = (key: string, name: string) => {
     let s = sections.get(key);
     if (!s) sections.set(key, (s = { key, name, plan: null, rows: [], home: [] }));

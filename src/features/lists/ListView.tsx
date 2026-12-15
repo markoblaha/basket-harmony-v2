@@ -19,7 +19,7 @@ import { HelpBtn } from "@/features/help/Help";
 import { Avatars, Btn, eur0, relDay, storeName } from "@/mockup/kit";
 import { openVoice } from "@/features/voice/open";
 import type { RecipePlan } from "@/features/recipes/api";
-import { itemNeeds, restoreEntry } from "@/features/recipes/logic";
+import { itemNeeds, mergeIngredients, restoreEntry, toListEntry } from "@/features/recipes/logic";
 import { useItemHome, usePlanRecipes, useRecipes } from "@/features/recipes/api";
 import { useDeleteItem, useUpdateItem, type Item, type ShoppingList } from "./api";
 import { estLabel, listTotals, useEstimator } from "./estimate";
@@ -235,6 +235,14 @@ export function ListView({
         onError: fail,
       },
     );
+  // „Kúpiť“ v päte Máte doma: surovinu zostaví z receptov, pre ktoré ju máte doma (množstvá a potreby ako pri pridaní
+  // receptu), a databáza ju vráti do zoznamu (unset_item_home). Späť ide zas potiahnutím „Nekúpiť“.
+  const buyHome = (k: string, name: string) => {
+    const refs = sections.filter((x) => x.plan && x.home.some((h) => h.k === k)).map((x) => ({ recipeId: x.key, portions: x.plan!.portions }));
+    const row = mergeIngredients(refs, recipeBook.find).find((r) => r.key === k);
+    if (!row) return toast.show(t("error.generic"), "error");
+    itemHome.mutate({ unset: { ...toListEntry(row), k } }, { onSuccess: () => toast.show(t("li.homeBought", { name }), "success"), onError: fail });
+  };
   // „Aj pre mňa“: vlastná položka navyše (1 ks); množstvo z receptov sa nemení.
   // Položky navyše po výrobkoch (rovnaký kľúč ako nákup): pri surovine receptu „✎ 1 ks navyše“
   const ownBy = useMemo(() => {
@@ -481,6 +489,7 @@ export function ListView({
                   isLeaving={(it) => leaving.has(rowKey(it))}
                   onRecipeMenu={setRecipeSheet}
                   onHome={setHome}
+                  onBuyHome={buyHome}
                   ownOf={(it) => ownBy.get(shopKeyOf(it)) ?? { text: null, items: [] }}
                   onMore={(it) => setSheet({ id: it.id, open: true })}
                 />

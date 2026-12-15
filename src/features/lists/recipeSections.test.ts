@@ -24,7 +24,7 @@ describe("zoznam po receptoch", () => {
     expect(pizza!.rows.map((x) => [x.it.id, x.note])).toEqual([["m", "potrebné 1 lyžica · aj na: Palacinky"]]);
     expect(pal!.rows.map((x) => [x.it.id, x.note])).toEqual([["m", "potrebné 150 g · aj na: Pizza"], ["u", "potrebné 250 g"]]);
     expect(pizza!.rows[0]!.share).toBe(0.5);
-    expect(pizza!.home).toEqual(["Soľ"]);
+    expect(pizza!.home.map((h) => h.n)).toEqual(["Soľ"]);
   });
   it("recept bez nekúpených surovín má nadpis; recept len v potrebách (bez plánu) tiež", () => {
     const { sections } = listSections([item("x", "Vajcia", "dairy", [need("lost", "Zmrzlina", "vajcia", 2, "ks")])], plans);

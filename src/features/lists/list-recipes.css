@@ -208,3 +208,21 @@
 .bhm .pk-ref { display: flex; flex-direction: column; gap: 10px; }
 .bhm .pk-ref .meta { margin: 0; font-size: 13px; color: var(--sec); }
 .bhm .pk-open { align-self: flex-start; gap: 6px; margin-top: 4px; }
+
+/* „Nekupuje sa – máte doma“ (návrh 15. 12., bod 10): zbalená päta, každá surovina raz, „Kúpiť“ ju vráti */
+.bhm .rp-home { margin: 10px 0 0; border-radius: 18px; background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.bhm .rp-hb { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 14px; border: 0; background: none; font: inherit; color: var(--fg); text-align: left; cursor: pointer; }
+.bhm .rp-hb > .ico:first-child { width: 30px; height: 30px; flex: none; padding: 7px; border-radius: 15px; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.bhm .rp-hb > .ico:last-child { width: 14px; height: 14px; flex: none; color: var(--ter); }
+.bhm .rp-ht { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.bhm .rp-ht b { font-size: 15px; font-weight: 700; }
+.bhm .rp-ht small { font-size: 13.5px; color: var(--sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bhm .rp-hl { padding: 0 8px 10px 54px; }
+.bhm .rp-hr { display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid color-mix(in srgb, var(--fg) 7%, transparent); }
+.bhm .rp-hn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--sec); }
+.bhm .rp-hn .rp-hm { gap: 3px; }
+.bhm .rp-buy { flex: none; min-height: 36px; padding: 0 12px 0 9px; gap: 4px; font-weight: 700; color: var(--acc); }
+.bhm .rp-buy .ico { width: 14px; height: 14px; }
+.bhm .rp-hnote { margin: 6px 0 0; font-size: 13px; color: var(--ter); }
+/* značka receptu na fotke karty: plná výplň (tlmená značka by na fotke zanikla) */
+.bhm .rp-thm .rmk { background: color-mix(in srgb, var(--rh) 30%, var(--card, #222)); color: var(--fg); }
