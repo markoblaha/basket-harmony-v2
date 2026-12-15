@@ -13,12 +13,12 @@ import { useUserId } from "@/features/auth/AuthProvider";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useProfiles } from "@/features/household/api";
 import { estLabel, useListEstimate } from "@/features/lists/estimate";
-import { useRecipePlans, useRecipes } from "@/features/recipes/api";
+import { useRecipePlans, useRecipes, type RecipePlan } from "@/features/recipes/api";
 import { recipeTime } from "@/features/recipes/logic";
 import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanActions";
 import { art } from "@/features/recipes/mk";
 import { isoDay } from "@/features/lists/dates";
-import { recipeTrip } from "@/features/lists/recipeTrip";
+import { TripName, tripText, useTrip } from "@/features/lists/TripTitle";
 import { compareTrips } from "@/features/lists/tripOrder";
 import { useHubSessions, useListStats, useLists, useStartShopping, type ShoppingList } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
@@ -88,7 +88,7 @@ function HRow({
   hold,
 }: {
   lead: ReactNode;
-  title: string;
+  title: ReactNode;
   sub?: string;
   action?: ReactNode;
   /** Doplnok pod podnadpisom (napr. recepty v nákupe). */
@@ -117,7 +117,7 @@ function HRow({
     >
       {/* Klikateľná plocha celej karty ako skutočné tlačidlo pod obsahom – akcia (napr. Nakupovať) je nad ním,
           takže nie je „tlačidlo v tlačidle“ (audit A11Y-001). Klávesnica aj čítačka ho nájdu, ťuk funguje všade. */}
-      {onClick && <button type="button" className="hit" aria-label={label ?? title} onClick={onClick} />}
+      {onClick && <button type="button" className="hit" aria-label={label ?? (typeof title === "string" ? title : undefined)} onClick={onClick} />}
       {lead}
       <div className="grow">
         <b>
@@ -296,7 +296,7 @@ export function HomePage() {
                 list={heroList}
                 open={stats.data?.get(heroList.id)?.open ?? 0}
                 going={myListSession(heroList.id)}
-                recipes={pendingPlans.filter((p) => p.list_id === heroList.id).map((p) => p.recipe_name)}
+                plans={pendingPlans.filter((p) => p.list_id === heroList.id)}
                 fresh={freshList === heroList ? 1 : undefined}
                 onMenu={setMenuFor}
                 key={freshList === heroList && fresh ? `${heroList.id}-${fresh.at}` : heroList.id}
@@ -309,7 +309,7 @@ export function HomePage() {
                     list={l}
                     g={g}
                     open={stats.data?.get(l.id)?.open ?? 0}
-                    recipes={pendingPlans.filter((p) => p.list_id === l.id).map((p) => p.recipe_name)}
+                    plans={pendingPlans.filter((p) => p.list_id === l.id)}
                     fresh={freshList === l ? 1 : undefined}
                     onMenu={setMenuFor}
                     key={freshList === l && fresh ? `${l.id}-${fresh.at}` : l.id}
@@ -461,12 +461,12 @@ function useListMeta(list: ShoppingList, open: number) {
  * Najbližší nákup – veľká hlavná karta vo farbe témy (pokyn majiteľa 8. 12., návrh 3): štítok „Najbližší nákup · deň“,
  * veľký názov, údaje ako štítky a jediná hlavná akcia obrazovky Nakupovať. Ťuk na kartu otvorí zoznam.
  */
-function NextHero({ list, open, going, recipes, fresh, onMenu }: { list: ShoppingList; open: number; going: boolean; recipes: string[]; fresh?: number; onMenu: (l: ShoppingList) => void }) {
+function NextHero({ list, open, going, plans, fresh, onMenu }: { list: ShoppingList; open: number; going: boolean; plans: RecipePlan[]; fresh?: number; onMenu: (l: ShoppingList) => void }) {
   const navigate = useNavigate();
   const hold = useHold(() => onMenu(list));
   const { go, pending } = useGoShop(list, going);
   const meta = useListMeta(list, open);
-  const trip = recipeTrip(list.name, recipes);
+  const trip = useTrip(list, plans, { enabled: open > 0 });
   return (
     <div
       className={`hhero has-hit${fresh ? " hhl" : ""}`}
@@ -474,7 +474,7 @@ function NextHero({ list, open, going, recipes, fresh, onMenu }: { list: Shoppin
       ref={freshRef(fresh)}
       {...hold}
     >
-      <button type="button" className="hit" aria-label={t("home.listAria", { name: trip.generic ? trip.title : list.name })} onClick={() => navigate(`/lists/${list.id}`)} />
+      <button type="button" className="hit" aria-label={t("home.listAria", { name: trip.generic ? tripText(trip) : list.name })} onClick={() => navigate(`/lists/${list.id}`)} />
       <div className="hhero-top">
         <div className="grow">
           <span className="hhero-k">
@@ -482,7 +482,7 @@ function NextHero({ list, open, going, recipes, fresh, onMenu }: { list: Shoppin
           </span>
           <b className="hhero-t">
             {fresh ? <span className="hnew">{t("home.freshTag")}</span> : null}
-            {trip.title}
+            <TripName trip={trip} />
           </b>
         </div>
         <DayTile day={list.planned_for} />
@@ -510,15 +510,15 @@ function NextHero({ list, open, going, recipes, fresh, onMenu }: { list: Shoppin
 /**
  * Ďalší nákup na Domove – riadok v zoskupenej karte so šípkou (nákup sa začne v zozname).
  * Ikona: logo obchodu, inak košík (nie písmeno – vyzeralo ako avatar človeka).
- * Názov a recepty pod ním: recipeTrip (2+ recepty v zozname z receptu = „Nákup na recepty“, recepty pod sebou).
+ * Názov a recepty pod ním: useTrip („Nákup na 2 recepty + položky navyše“, recepty pod sebou).
  */
-function NextRow({ list, g, open, recipes, fresh, onMenu }: { list: ShoppingList; g: boolean; open: number; recipes: string[]; fresh?: number; onMenu: (l: ShoppingList) => void }) {
+function NextRow({ list, g, open, plans, fresh, onMenu }: { list: ShoppingList; g: boolean; open: number; plans: RecipePlan[]; fresh?: number; onMenu: (l: ShoppingList) => void }) {
   const navigate = useNavigate();
   const hold = useHold(() => onMenu(list));
   const meta = useListMeta(list, open);
   const day = list.planned_for ? relDay(list.planned_for) : t("trip.noDay");
   const sub = cap([day, meta.items, meta.price].filter(Boolean).join(" · "));
-  const trip = recipeTrip(list.name, recipes);
+  const trip = useTrip(list, plans, { enabled: open > 0 });
   return (
     <HRow
       g={g}
@@ -526,8 +526,8 @@ function NextRow({ list, g, open, recipes, fresh, onMenu }: { list: ShoppingList
       onClick={() => navigate(`/lists/${list.id}`)}
       hold={hold}
       fresh={fresh}
-      label={t("home.listAria", { name: trip.generic ? trip.title : list.name })}
-      title={trip.title}
+      label={t("home.listAria", { name: trip.generic ? tripText(trip) : list.name })}
+      title={<TripName trip={trip} />}
       sub={sub}
       extra={
         trip.recipes.length > 0 && (

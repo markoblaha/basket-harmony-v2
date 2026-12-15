@@ -29,6 +29,7 @@ import { Composer, ItemRow, ItemSheet, PriceLine, useRestoreItem } from "./ListP
 import { ListMenuSheet } from "./ListMenuSheet";
 import { noteExtras, recipeNeed } from "./recipeNote";
 import { listSections, shopGroups, shopKeyOf } from "./recipeSections";
+import { recipeTrip } from "./recipeTrip";
 import { RecipeInListSheet } from "./RecipeInList";
 import { RecipePanel } from "./RecipePanel";
 import { listRecipeMarks } from "./recipeMarks";
@@ -184,6 +185,8 @@ export function ListView({
     return { own: [...r.own].sort((a, b) => b.created_at.localeCompare(a.created_at)), sections: r.sections };
   }, [shownOpen, recipePlans]);
   // každá surovina z receptov raz (aj keď je pre viac receptov)
+  // Nadpis: „Nákup na 2 recepty“ a pod ním „+ položky navyše“, keď sú v zozname aj vlastné položky (pokyn 15. 12.).
+  const trip = recipeTrip(list.name, recipePlans.map((p) => p.recipe_name), loose.length > 0);
   const recipeLines = useMemo(() => [...new Map(sections.flatMap((x) => x.rows.map((r) => [r.it.id, r.it] as const))).values()], [sections]);
   // Značky receptov (písmeno a farba) – rovnaké v zozname aj v nákupe, zo všetkých položiek aj plánov.
   const marks = useMemo(() => new Map(listRecipeMarks(items, recipePlans.map((p) => p.recipe_name)).map((r) => [r.name, r])), [items, recipePlans]);
@@ -380,27 +383,22 @@ export function ListView({
   const sheetItem = sheet ? (items.find((i) => i.id === sheet.id) ?? null) : null;
   const avatars = list.is_private ? people.filter((p) => p.id === me) : people;
 
-  // Tlačidlo nákupu v karte odhadu.
-  const shopBtn = (
-    <>
-      {someoneElse ? (
-              <Btn cls="pri sm" onClick={onWatch}>
-                <span className="live" />
-                {t("ls.watchShort")}
-              </Btn>
-            ) : elsewhere ? (
-              <Btn cls="soft sm" onClick={() => navigate(`/lists/${elsewhere.id}`)} label={t("ls.finishFirst", { name: listName(elsewhere) })}>
-                <I n="basket" />
-                {t("ls.otherTrip")}
-              </Btn>
-            ) : (
-              <Btn cls={`pri sm${g ? " a" : ""}`} onClick={onShop} disabled={startPending || (!iAmShopping && !open.length)}>
-                <I n="basket" />
-                {iAmShopping ? t("ls.continueShort") : t("li.shop")}
-              </Btn>
-            )}
-    </>
-  );
+  // Hlavná akcia karty odhadu cez celú šírku (pokyn majiteľa 15. 12.): sledovať cudzí nákup, pokračovať vo svojom,
+  // inak Nakupovať. Prázdny zoznam (alebo všetko v košíku) tlačidlo nemá – nebolo by čo nakúpiť.
+  const shopAct = someoneElse ? (
+    <Btn cls="pri full" onClick={onWatch}>
+      <span className="live" />
+      {t("ls.watch")}
+    </Btn>
+  ) : iAmShopping || open.length ? (
+    <Btn cls={`pri full${g ? " a" : ""}`} onClick={onShop} disabled={startPending}>
+      <I n={iAmShopping ? "play" : "basket"} />
+      {iAmShopping ? t("shop.continue") : t("li.shop")}
+    </Btn>
+  ) : null;
+  // Koľko položiek odhad nezahŕňa (appka ich cenu nepozná) – veľké číslo inak vyzerá ako cena celého nákupu.
+  const unpriced = mainTot ? mainTot.n - mainTot.priced : 0;
+  const range = mainTot && Math.floor(mainTot.lo) !== Math.ceil(mainTot.hi) ? `${Math.floor(mainTot.lo)} – ${Math.ceil(mainTot.hi)} €` : null;
   return (
     <>
       <div className="bhm bhm-top">
@@ -422,7 +420,14 @@ export function ListView({
         <div className="body" style={{ paddingBottom: dockH + 24 }}>
           <div className="lhead">
             <div className="grow">
-              <DishTitle name={title} />
+              {trip.generic ? (
+                <h1 className="lt">
+                  {trip.title}
+                  {trip.extra && <span className="lt-x">{t("shop.extraItems")}</span>}
+                </h1>
+              ) : (
+                <DishTitle name={title} />
+              )}
               <div className="meta">{meta}</div>
             </div>
           </div>
@@ -440,18 +445,38 @@ export function ListView({
           )}
           {requestsTop}
           <div className={`card est${gl}`}>
-            <div className="grow estc">
-              <div className="k">{t("li.estimate")}</div>
-              {/* Nikdy samotná pomlčka (pôsobí ako chyba): odhad, pri všetkom v košíku odhad celého nákupu, pri
-                  prázdnom zozname 0 €, inak slovami, prečo číslo chýba. */}
-              {estMain ? <div className={`price nw${estMain.zero ? " zero" : ""}`}>{estMain.text}</div> : <div className="estnone">{estWord}</div>}
-              <div className="estm">
-                {!open.length && estMain && <span className="nw sm">{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
-                {mainTot ? <span className="nw">{t("li.range", { range: Math.floor(mainTot.lo) === Math.ceil(mainTot.hi) ? eur0(mainTot.v) : `${Math.floor(mainTot.lo)} – ${Math.ceil(mainTot.hi)} €` })}</span> : null}
-                {mainTot && <span className="nw sm">{mainTot.priced === mainTot.n ? t("li.allPriced") : t("li.priced", { priced: mainTot.priced, n: mainTot.n })}</span>}
-              </div>
+            <div className="est-hd">
+              <span className="k">{t("li.estimate")}</span>
+              {showEstimate && open.length > 0 && <span className="est-n">{tn("li.items", open.length)}</span>}
             </div>
-            {shopBtn}
+            {/* Nikdy samotná pomlčka (pôsobí ako chyba): odhad, pri všetkom v košíku odhad celého nákupu, pri
+                prázdnom zozname 0 €, inak slovami, prečo číslo chýba. */}
+            <div className="est-v">
+              {estMain ? <span className={`price${estMain.zero ? " zero" : ""}`}>{estMain.text}</span> : <span className="estnone">{estWord}</span>}
+              {range && <span className="est-r">{t("li.range", { range })}</span>}
+            </div>
+            {(mainTot || (!open.length && estMain)) && (
+              <div className="est-m">
+                {!open.length && estMain && <span>{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
+                {mainTot &&
+                  (unpriced > 0 ? (
+<span className="est-miss">{tn("li.unpriced", unpriced)}</span>
+                  ) : (
+                    <span>{t("li.allPriced")}</span>
+                  ))}
+              </div>
+            )}
+            {shopAct && <div className="est-act">{shopAct}</div>}
+            {/* Nakupuješ aj v inom zozname (napr. dva zoznamy v jednom obchode) – cesta späť k nemu. */}
+            {elsewhere && !iAmShopping && (
+              <button type="button" className="est-also" onClick={() => navigate(`/lists/${elsewhere.id}`)} aria-label={t("li.alsoOpen", { name: listName(elsewhere) })}>
+                <span className="live" />
+                <span className="grow">
+                  {t("li.alsoShopping")} <b>{listName(elsewhere)}</b>
+                </span>
+                <I n="caret-right" w="bold" />
+              </button>
+            )}
           </div>
           {showEstimate && !iAmShopping && <StoreCompareTip items={open} estimator={estimator} storeKey={storeKey} gl={gl} />}
 

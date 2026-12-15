@@ -2,7 +2,7 @@
  * Recepty → nákup → Domov a Nákupy, ako to robí človek (frontend aj databáza naraz):
  *  recept Palacinky → Pridať → nový zoznam na dnes (DB: zoznam, suroviny, plán čaká) → Domov: hlavná karta a recept
  *  „Dnes“ → Nákupy: karta v skupine Dnes s rovnakým počtom položiek ako v DB → Smash burger → Pridať do toho istého
- *  zoznamu (DB: 2 plány, viac položiek) → karta „Nákup na recepty“ s oboma receptami (Domov aj Nákupy) → Domov:
+ *  zoznamu (DB: 2 plány, viac položiek) → karta „Nákup na 2 recepty“ s oboma receptami (Domov aj Nákupy) → Domov:
  *  Smash burger → Odstrániť z plánu so surovinami (DB: plán zrušený, suroviny preč) → Palacinky → Označiť ako uvarené
  *  (DB: COOKED, recept zmizne z Domova) → Smash burger → Naplánovať na zajtra bez surovín (DB: deň, bez nákupu,
  *  Domov „Zajtra“) → odstrániť z plánu.
@@ -149,7 +149,8 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
   await step("Smash burger → Pridať do toho istého zoznamu (DB: 2 plány, viac položiek)", async () => {
     await page.goto(`${BASE}/recipes/r/smash_burger`, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Pridať", exact: true }).click();
-    await page.locator(".app-ovl button, [role=dialog] button", { hasText: "Palacinky (základný recept)" }).first().click();
+    // výber zoznamu: riadok s receptami, ktoré v ňom už sú (názov „Nákup na jeden recept“, pod ním Palacinky)
+    await page.locator("[role=dialog] .lp-o", { hasText: "Palacinky" }).first().click();
     await page.getByRole("button", { name: /^Pridať do „/ }).last().click();
     await until(async () => (await plansOf("smash_burger"))?.list_id === listId, "Smash burger sa nepridal do zoznamu", 15000);
     n2 = await until(async () => { const c = await openItems(listId); return c > n1 ? c : 0; }, "počet položiek sa nezvýšil");
@@ -162,31 +163,34 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
     return `${n1} → ${n2} položiek, zlúčené: ${shared.map((r) => `${r.name} ${Number(r.quantity)} ${r.unit} (${r.note.split(" · ")[0]})`).join(", ")}`;
   });
 
-  await step("Nákupy a Domov: „Nákup na recepty“ s oboma receptami a rovnakým počtom", async () => {
+  await step("Nákupy a Domov: „Nákup na 2 recepty“ s oboma receptami a rovnakým počtom", async () => {
     await page.goto(`${BASE}/lists`, { waitUntil: "networkidle" });
     const card = hubCard("Smash burger");
     await card.waitFor({ timeout: 8000 });
     const t = await card.innerText();
-    expect(/Nákup na recepty/.test(t) && /Palacinky/.test(t), `karta v Nákupoch: ${t.replace(/\n/g, " | ")}`);
+    expect(/Nákup na 2 recepty/.test(t) && /Palacinky/.test(t), `karta v Nákupoch: ${t.replace(/\n/g, " | ")}`);
     await until(async () => new RegExp(`${n2} polož`).test(await card.innerText()), `počet v Nákupoch nie je ${n2}`);
     await tab("Domov");
     const hero = page.locator(".hhero");
     await until(async () => { const h = await hero.innerText(); return /Smash burger/.test(h) && /Palacinky/.test(h) && new RegExp(`${n2} polož`).test(h); }, "hlavná karta na Domove nemá oba recepty alebo počet");
   });
 
-  await step("Smash burger znova do toho istého zoznamu: suroviny sa nezdvoja; detail zoznamu „Nákup na recepty“", async () => {
+  await step("Smash burger znova do toho istého zoznamu: suroviny sa nezdvoja; detail zoznamu „Nákup na 2 recepty“", async () => {
     await page.goto(`${BASE}/recipes/r/smash_burger`, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Pridať", exact: true }).click();
-    // zoznam s dvoma receptami sa aj pri výbere volá „Nákup na recepty“ (s dňom)
-    await page.locator(".app-ovl button, [role=dialog] button", { hasText: "Nákup na recepty" }).first().click();
-    await page.getByRole("button", { name: /^Pridať do „Nákup na recepty/ }).last().click();
+    // zoznam s dvoma receptami sa aj pri výbere volá „Nákup na 2 recepty“ a pod názvom sú jeho recepty
+    const opt = page.locator("[role=dialog] .lp-o", { hasText: "Nákup na 2 recepty" }).first();
+    const optT = (await opt.innerText()).replace(/\s+/g, " ");
+    expect(/Palacinky/.test(optT) && /Smash burger/.test(optT), `riadok zoznamu pri výbere: ${optT}`);
+    await opt.click();
+    await page.getByRole("button", { name: /^Pridať do „Nákup na 2 recepty/ }).last().click();
     await page.getByText(/Všetky suroviny už v zozname/).first().waitFor({ timeout: 10000 });
     await page.waitForTimeout(1500);
     const c = await openItems(listId);
     expect(c === n2, `po druhom pridaní ${c} položiek, čakal som ${n2}`);
     await page.goto(`${BASE}/lists/${listId}`, { waitUntil: "networkidle" });
     const head = await page.locator(".lhead").first().innerText();
-    expect(/Nákup na recepty/.test(head), `nadpis zoznamu: ${head.replace(/\n/g, " | ")}`);
+    expect(/Nákup na 2 recepty/.test(head), `nadpis zoznamu: ${head.replace(/\n/g, " | ")}`);
     return `stále ${c} položiek`;
   });
 
@@ -210,7 +214,7 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
   await step("Nákupy: karta je znova len Palacinky", async () => {
     await tab("Nákupy");
     const card = hubCard("Palacinky");
-    await until(async () => !/Smash burger|Nákup na recepty/.test(await card.innerText()), "karta stále ukazuje Smash burger");
+    await until(async () => { const x = await card.innerText(); return !/Smash burger|Nákup na 2 recepty/.test(x) && /Nákup na jeden recept/.test(x); }, "karta stále ukazuje Smash burger (alebo nie je „Nákup na jeden recept“)");
   });
 
   await step("Domov: Palacinky → Označiť ako uvarené (DB: COOKED, zmizne z Domova)", async () => {

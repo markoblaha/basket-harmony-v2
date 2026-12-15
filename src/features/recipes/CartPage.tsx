@@ -7,7 +7,8 @@ import { cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
 import { useHousehold } from "@/features/household/HouseholdProvider";
-import { useListTitle } from "@/features/lists/useListTitle";
+import { listRecipeNames, useListTitle } from "@/features/lists/useListTitle";
+import { shortDish } from "@/lib/dishName";
 import { useListEntries } from "./useListEntries";
 import { useProfiles } from "@/features/household/api";
 import { useHubSessions, useListStats, useLists } from "@/features/lists/api";
@@ -18,7 +19,7 @@ import { errorMessage } from "@/lib/errors";
 import { parseItemInput } from "@/lib/parseItem";
 import { shortName } from "@/lib/shortName";
 import { t, tn } from "@/i18n";
-import { usePlanRecipes, useRecipes } from "./api";
+import { usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { cart, useCart, type CartState } from "./cart";
 import { Cover, NoTabScreen } from "./common";
 import { buyPlan, formatAmount, mergeIngredients, recipeMeta, rowAmount, type Row } from "./logic";
@@ -314,6 +315,7 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
   const profiles = useProfiles().data;
   const plan = usePlanRecipes(household.id);
   const listName = useListTitle(household.id);
+  const plansAll = useRecipePlans(household.id).data ?? [];
   const names = recipes.map((x) => x.r.name);
   const openLists = (lists.data ?? []).filter((l) => !l.is_archived && !l.completed_at);
   const [mode, setMode] = useState<"new" | "existing">("new");
@@ -418,6 +420,8 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
                   <span className="grow stack g-2" style={{ minWidth: 0 }}>
                     <span className="t-body fw-6 ellipsis">{listName(l)}</span>
                     <span className="t-sm t-2">{listDay(l)} · {tn("shop.itemCount", stats.data?.get(l.id)?.open ?? 0)}</span>
+                    {/* recepty, ktoré už v zozname sú – rozlíšia aj dva „Nákupy na 2 recepty“ */}
+                    {listRecipeNames(l.id, plansAll).length > 0 && <span className="t-sm t-2 ellipsis">{listRecipeNames(l.id, plansAll).map(shortDish).join(", ")}</span>}
                     {ss && <span className="badge b-violet" style={{ alignSelf: "flex-start" }}>{t("ls.someoneShops", { name: shortName(profiles?.get(ss.shopper_id) ?? "") })}</span>}
                   </span>
                   {target === l.id && <Check size={20} />}

@@ -1,6 +1,25 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 15. 12. 2026 (vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Nadpis s počtom receptov, karta odhadu, výber zoznamu pri recepte (15. 12. večer, pokyn majiteľa, testovacia):**
+- *Nadpis* (`recipeTrip.ts`, `TripTitle.tsx`): zoznam z receptu (v DB sa volá ako prvý recept) sa ukazuje ako „Nákup na
+  jeden recept / na 2 recepty / na 5 receptov“ – aj pri jednom recepte, recepty sú pod ním. Keď sú v ňom aj vlastné
+  položky (to, čo zoznam ukazuje v „Moje položky“), pribudne „+ položky navyše“ (v zozname pod nadpisom, na Domove
+  a v Nákupoch menším za nadpisom). Vlastný názov („Lidl“, „Víkend“) ostáva vždy, bez „+ položky navyše“. V hláškach,
+  výbere zoznamu a tlačidlách je krátky názov („Nákup na 2 recepty“). Bez zmeny DB.
+- *Karta odhadu* (`ListView.tsx`, štýly `.est-*` v `prototyp/css/polish.css`): „Odhad nákupu · 7 položiek“, veľká suma
+  a vedľa rozpätie, „3 položky bez ceny“ (keď odhad nezahŕňa všetko), pod tým **Nakupovať cez celú šírku**
+  (Pokračovať v nákupe / Sledovať). Prázdny zoznam tlačidlo nemá. **„Iný nákup“ zrušené:** databáza aj Domov dovoľujú
+  nakupovať naraz v dvoch zoznamoch, len táto obrazovka to blokovala – teraz je Nakupovať aj tu a pod ním riadok
+  „● Nakupuješ aj: Nákup na jeden recept ›“, ktorý vedie do toho nákupu.
+- *Kam pridať recept* (`AddRecipeSheet` v `recipes/sheets.tsx`, štýly `.lpick`/`.lp-*`): namiesto čipov riadky – fotky
+  receptov, názov zoznamu, pod ním jeho recepty bez zátvoriek („Americké pancakes, Palacinky“), vpravo deň, fajka pri
+  vybranom. V košíku receptov (`CartPage`) má riadok zoznamu tiež jeho recepty.
+- *Test:* `testy/nadpis-odhad.cjs` (8 krokov: nadpis 1 → 2 recepty → + položky navyše, výber zoznamu sa zmestí na
+  obrazovku, karta odhadu, nakupuješ aj inde, Domov a Nákupy, svetlý 360 px). `testy/recepty.cjs` upravený (12/12).
+  `testy/recepty-zoznam.cjs` krok 6 hľadá staré panely receptov (`.rsec-t`) spred „Na recepty“ (15. 12.) – zlyháva už
+  pred touto zmenou, treba ho prepísať na nový panel.
 
 **„Pre mňa“ = jedno množstvo v jednej jednotke (15. 12. večer, oprava podľa majiteľa – platí namiesto bodu nižšie):**
 - *Pravidlo majiteľa:* „500 g na recept + 1 ks pre mňa, ALEBO namiesto kusu 200 g → spolu 700 g. Nie recept + 200 g +

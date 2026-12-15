@@ -246,3 +246,5 @@
   .bhm .hrc-card.hhl, .bhm .hrc-ph, .bhm .home-a.hin > * { animation: none; }
   .bhm .hrc-card.hrc-wait::after { animation: none; display: none; }
 }
+/* „+ položky navyše“ za názvom nákupu (Domov, Nákupy): menším a tlmene, zalomí sa ako celok */
+.bhm .tt-x { font-size: .74em; font-weight: 650; letter-spacing: -.1px; opacity: .7; white-space: nowrap; }

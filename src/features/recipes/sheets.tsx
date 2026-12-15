@@ -8,7 +8,8 @@ import { useIncremental } from "@/components/useIncremental";
 import { useNavigate } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
-import { useListTitle } from "@/features/lists/useListTitle";
+import { listRecipeNames, useListTitle } from "@/features/lists/useListTitle";
+import { recipeTrip } from "@/features/lists/recipeTrip";
 import { useListEntries } from "./useListEntries";
 import { useLists } from "@/features/lists/api";
 import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
@@ -211,6 +212,9 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
 }
 
 
+/** Názov jedla bez zátvorky („Palacinky (základný recept)“ → „Palacinky“) – do úzkeho riadku výberu zoznamu. */
+const plainDish = (n: string) => n.replace(/\s*\([^)]*\)/g, "").trim() || n;
+
 /** Pridanie surovín receptu do zoznamu (nový – predvolene s názvom receptu – alebo existujúci) a voliteľne deň v pláne. */
 export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; onClose: () => void; r: Recipe; portions: number }) {
   const { household } = useHousehold();
@@ -219,6 +223,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const recipes = useRecipes(household.id);
   const lists = (useLists(household.id).data ?? []).filter((l) => !l.completed_at);
   const listName = useListTitle(household.id);
+  const plans = useRecipePlans(household.id).data ?? [];
   const plan = usePlanRecipes(household.id);
   const est = useEstimator(household.id);
   const { isHome, toggle } = useHave();
@@ -290,17 +295,57 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
       <div className="sh-body">
         <div>
           <span className="k">{t("rk.whereAdd")}</span>
-          <div className="chips wrap">
-            <button type="button" className={`chip plain${lid === null ? " on" : ""}`} onClick={() => setLid(null)}>
-              <I n="plus" w="bold" />
-              {t("rk.newList")}
+          {/* Zoznamy po riadkoch s fotkami a názvami receptov, ktoré už v nich sú (pokyn majiteľa 15. 12.: dva
+              „Nákupy na recepty“ sa inak nedali rozlíšiť). Jeden riadok na zoznam, aby sa okno zmestilo na obrazovku. */}
+          <div className="lpick" role="radiogroup" aria-label={t("rk.whereAdd")}>
+            <button type="button" role="radio" aria-checked={lid === null} className={`lp-o${lid === null ? " on" : ""}`} onClick={() => setLid(null)}>
+              <span className="lp-th lp-new">
+                <I n="plus" w="bold" />
+              </span>
+              <span className="lp-t">
+                <b>{t("rk.newList")}</b>
+              </span>
+              <I n="check-circle" cls="lp-ck" />
             </button>
-            {lists.map((l) => (
-              <button type="button" key={l.id} className={`chip plain${lid === l.id ? " on" : ""}`} onClick={() => setLid(l.id)}>
-                {/* „Nákup na recepty“ môže byť viac – rozlíši ich deň nákupu */}
-                <span className="ell">{listName(l) !== l.name && l.planned_for ? `${listName(l)} · ${relDay(l.planned_for)}` : listName(l)}</span>
-              </button>
-            ))}
+            {lists.map((l) => {
+              const names = listRecipeNames(l.id, plans);
+              const trip = recipeTrip(l.name, names);
+              const pics = names.slice(0, 3).map((n) => {
+                const p = plans.find((x) => x.list_id === l.id && x.recipe_name === n);
+                const rr = p ? recipes.find(p.recipe_key) : undefined;
+                return { n, a: rr ? art(rr) : null };
+              });
+              return (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={lid === l.id}
+                  key={l.id}
+                  className={`lp-o${lid === l.id ? " on" : ""}`}
+                  onClick={() => setLid(l.id)}
+                  aria-label={[listName(l), trip.recipes.join(", "), l.planned_for ? relDay(l.planned_for) : ""].filter(Boolean).join(" · ")}
+                >
+                  {pics.length ? (
+                    <span className={`lp-ph n${pics.length}`} aria-hidden="true">
+                      {pics.map(({ n, a }) => (
+                        <i key={n} className={a?.pic ? `pic-${a.pic}` : `bg-${a?.bg ?? "peach"}`}>{!a?.pic && <E k={a?.e ?? "pot"} s={16} />}</i>
+                      ))}
+                    </span>
+                  ) : (
+                    <span className="lp-th">
+                      <I n="basket" />
+                    </span>
+                  )}
+                  <span className="lp-t">
+                    {/* názov ako všade v appke („Nákup na 2 recepty“, „Lidl“) a pod ním recepty, ktoré už v ňom sú */}
+                    <b>{listName(l)}</b>
+                    {trip.recipes.length > 0 && <small>{trip.recipes.map(plainDish).join(", ")}</small>}
+                  </span>
+                  {l.planned_for && <span className="lp-d">{relDay(l.planned_for)}</span>}
+                  <I n="check-circle" cls="lp-ck" />
+                </button>
+              );
+            })}
           </div>
         </div>
         {lid === null && (

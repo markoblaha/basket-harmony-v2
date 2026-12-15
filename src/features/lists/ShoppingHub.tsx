@@ -14,7 +14,7 @@ import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
 import { t, tn, type Key } from "@/i18n";
 import { estLabel, useListEstimates, type Totals } from "./estimate";
-import { useRecipePlans } from "@/features/recipes/api";
+import { useRecipePlans, type RecipePlan } from "@/features/recipes/api";
 import {
   useHubSessions,
   useListStats,
@@ -30,7 +30,7 @@ import {
 import { dayLabel, isoDay } from "./dates";
 import { DayTile } from "./DayTile";
 import { ListMenuSheet } from "./ListMenuSheet";
-import { recipeTrip } from "./recipeTrip";
+import { TripName, tripText, useTrip } from "./TripTitle";
 import { compareTrips, TRIP_BUCKETS, tripBucket } from "./tripOrder";
 import { LiveShopCard } from "./LiveShopCard";
 import { NewListSheet } from "./NewListSheet";
@@ -103,7 +103,7 @@ export function ShoppingHub() {
   const nameOf = (id: string) => names?.get(id) ?? t("done.memberFallback");
   const openOf = (l: ShoppingList) => stats.data?.get(l.id)?.open ?? 0;
   // Recepty, na ktoré sa nakupuje (čakajú na uvarenie) – všetky, koľko ich v zozname je.
-  const recipesOf = (listId: string) => [...new Set((plans.data ?? []).filter((p) => p.list_id === listId && p.status === "PENDING").map((p) => p.recipe_name))];
+  const plansOf = (listId: string) => (plans.data ?? []).filter((p) => p.list_id === listId && p.status === "PENDING");
 
   // Skupiny podľa dňa nákupu: Dnes · Tento týždeň · Zmeškané (najnovšie hore) · Neskôr a bez dňa · prázdne zbalené na konci.
   // Poradie aj skupiny podľa dňa sú spoločné s Domovom (tripOrder.ts).
@@ -187,7 +187,7 @@ export function ShoppingHub() {
       est={showEstimate ? ests.get(l.id) : undefined}
       session={sessionByList.get(l.id)}
       people={participants(l, stats.data?.get(l.id)?.adders ?? [], people)}
-      recipes={recipesOf(l.id)}
+      plans={plansOf(l.id)}
       fresh={fresh?.id === l.id && Date.now() - fresh.at < 7000}
       onActions={() => setActionsFor(l)}
       onToday={toToday}
@@ -313,7 +313,7 @@ function ListCard({
   est,
   session,
   people,
-  recipes,
+  plans,
   fresh,
   onActions,
   onToday,
@@ -324,7 +324,7 @@ function ListCard({
   est?: Totals;
   session?: Session;
   people: Person[];
-  recipes: string[];
+  plans: RecipePlan[];
   fresh: boolean;
   onActions: () => void;
   onToday: (l: ShoppingList, title: string) => void;
@@ -335,7 +335,7 @@ function ListCard({
   const start = useStartShopping(list.id);
   const sk = listStoreKey(list);
   const store = storeName(sk);
-  const trip = recipeTrip(withoutStore(list.name, store), recipes);
+  const trip = useTrip(list, plans, { name: withoutStore(list.name, store), enabled: (stats?.open ?? 0) > 0 });
   const showStore = !!store && trip.title.trim().toLowerCase() !== store.toLowerCase();
   const open = stats?.open ?? 0;
   const lp = useLongPress({ onTap: () => navigate(`/lists/${list.id}`), onLong: onActions });
@@ -361,7 +361,7 @@ function ListCard({
   }
 
   // Pre čítačku celá karta jednou vetou (deň je v dlaždici skrytý).
-  const aria = [trip.title, list.planned_for ? dayLabel(list.planned_for) : t("trip.noDay"), lateDays > 0 ? tn("hub.late", lateDays) : null, store, tn("shop.itemCount", open)].filter(Boolean).join(", ");
+  const aria = [tripText(trip), list.planned_for ? dayLabel(list.planned_for) : t("trip.noDay"), lateDays > 0 ? tn("hub.late", lateDays) : null, store, tn("shop.itemCount", open)].filter(Boolean).join(", ");
 
   return (
     <div
@@ -382,7 +382,9 @@ function ListCard({
       <div className="lca-r">
         <DayTile day={list.planned_for} />
         <div className="grow">
-          <div className="lca-t">{trip.title}</div>
+          <div className="lca-t">
+            <TripName trip={trip} />
+          </div>
           <div className="lca-p">
             {open > 0 ? (
               <>
@@ -428,7 +430,7 @@ function ListCard({
               e.stopPropagation();
               void go();
             }}
-            aria-label={session ? t("ls.openShopAria", { name: trip.generic ? trip.title : list.name }) : t("ls.startShopAria", { name: trip.generic ? trip.title : list.name })}
+            aria-label={session ? t("ls.openShopAria", { name: trip.generic ? tripText(trip) : list.name }) : t("ls.startShopAria", { name: trip.generic ? tripText(trip) : list.name })}
           >
             <I n={session ? "play" : "basket"} w="fill" />
           </button>

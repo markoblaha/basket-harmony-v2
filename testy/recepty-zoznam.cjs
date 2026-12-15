@@ -96,7 +96,7 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
   const addTo = async (key, listName) => {
     await page.goto(`${BASE}/recipes/r/${key}`, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Pridať", exact: true }).click();
-    await page.locator(".app-ovl button, [role=dialog] button", { hasText: listName }).first().click();
+    await page.locator("[role=dialog] .lp-o", { hasText: listName }).first().click();
     await page.getByRole("button", { name: /^Pridať do „/ }).last().click();
     await until(async () => (await planOf(key))?.list_id === listId, `${key} sa nepridal do zoznamu`, 15000);
   };
@@ -156,7 +156,7 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
     await page.locator(".once-bar").waitFor({ timeout: 4000 });
     await page.screenshot({ path: path.join(OUT, `${String(n).padStart(2, "0")}-recept.png`) });
     await page.getByRole("button", { name: "Pridať", exact: true }).click();
-    await page.locator(".app-ovl button, [role=dialog] button", { hasText: "Palacinky (základný recept)" }).first().click();
+    await page.locator("[role=dialog] .lp-o", { hasText: "Palacinky" }).first().click();
     const flour = page.locator(".homepick .hchip", { hasText: "Hladká múka" }).first();
     expect((await flour.getAttribute("aria-pressed")) === "true", "múka nie je v okne pridania „mám doma“");
     await flour.click();
@@ -186,7 +186,7 @@ const KEYS = ["palacinky", "americke_pancakes", "smash_burger"];
   });
 
   await step("Smash burger do toho istého zoznamu (DB: maslo jeden riadok – 2 lyžice + 50 g, mlieko pre 3 recepty)", async () => {
-    await addTo("smash_burger", "Nákup na recepty");
+    await addTo("smash_burger", "Nákup na 2 recepty");
     await page.waitForTimeout(800);
     const rows = await rowsOf(listId);
     const dup = rows.map((r) => r.name).filter((x, i, a) => a.indexOf(x) !== i);
