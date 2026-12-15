@@ -1,6 +1,23 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 15. 12. 2026 (zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 15. 12. 2026 (vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Vlastné položky bez duplikátov, súčet v nákupe, lišta nákupu (15. 12., pokyn majiteľa „Pomaranč 2-krát, +1 +1“, testovacia):**
+- *Príčina duplikátov:* spájanie robil len frontend podľa načítaných dát; dvojité ťuknutie na „Aj pre mňa“ (alebo dve
+  rýchle pridania) prišlo do DB skôr, než sa zoznam obnovil → dva riadky. *Oprava v DB:* migrácia
+  **`20261215120000_add_item_merge_own.sql`** – `add_item` zamkne zoznam a vlastnú položku v ks/bal **bez poznámky**
+  pripočíta k existujúcemu otvorenému vlastnému riadku (rovnaký `name_key`, bez `needs`/`recipe_keys`); vráti
+  `merged: true` a nové množstvo (Vrátiť v `useSmartAdd` potom len odpočíta). Položky v kg/g/l, s poznámkou a z receptov
+  sa nespájajú. Žiadosti iného člena počas nákupu bez zmeny. **Len testovacia DB; do ostrej pri zlúčení do `main`.**
+- *Riadok aktívneho nákupu* (`shopGroups` v `recipeSections.ts`): vpravo **jeden súčet** recept + moje po jednotkách
+  (ks/bal spolu, kg→g, l→ml; „podľa potreby“ sa nepripočíta) – napr. „6 ks“, „500 g + 1 ks“, „1,5 kg“; pod názvom rozpis
+  raz: „P 2 ks · ✎ 4 ks pre teba“. Zrušené „+1 +1“. Staré duplicitné riadky v zozname sa zobrazia ako súčet (v DB ostali).
+- *Lišta nákupu* (`ShopBar.tsx`, `shopbar.css`): 1. riadok obchod + Pomoc/Upraviť/Ukončiť; 2. kruh, „Zostáva N“ +
+  čas, vpravo suma „v košíku“; 3. čiara priebehu + čip receptov; recepty sa rozbalia 10 px pod čiarou.
+- *Testy:* `core_test.sql` (rožok 6+2=8 v jednom riadku, kg/poznámka zvlášť, recept sa nespája), `recipeSections.test.ts`
+  (+4), nová simulácia **`testy/nakup-moje.cjs`** (12 krokov: dvojité „Aj pre mňa“, písané „vajcia“, rýchle 2× Pomaranč
+  + „Pomaranč 1 kg“, kontrola DB, súčty v nákupe, zlomy slov, pretekanie, lišta v tmavom/svetlom vzhľade 360 px,
+  odškrtnutie kúpi všetky riadky; `KEEP=1` nechá dáta).
 
 **Zoznam „Na recepty“ + „Moje položky“, presné množstvá z receptov (návrh 2, pokyn majiteľa 14. 12. – „zrušiť
 automatický prepočet na balenia, presný súčet z receptov a oddelene moje položky“, testovacia):**
