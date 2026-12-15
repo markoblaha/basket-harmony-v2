@@ -1240,3 +1240,16 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
   /* Prepínač s tromi časťami („Kniha receptov · Moje · Plán týždňa“): o 6 px užší text, aby sa nezrezal. */
   .seg > button { padding-left: 2px; padding-right: 2px; font-size: 12.5px; letter-spacing: -.3px; }
 }
+
+/* ---------- Pridať recept do nákupu – jedno okno (návrh 15. 12., body 1 a 6) ---------- */
+.ar-to { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k c" "b c" "s c"; align-items: center; column-gap: 10px; width: 100%; padding: 12px 14px; border: 0; border-radius: 18px; text-align: left; font: inherit; color: var(--fg); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.ar-to .k { grid-area: k; margin: 0; }
+.ar-to b { grid-area: b; font-size: 17px; font-weight: 750; letter-spacing: -.2px; min-width: 0; }
+.ar-to small { grid-area: s; font-size: 14px; color: var(--sec); min-width: 0; }
+.ar-to > .ico { grid-area: c; width: 16px; height: 16px; color: var(--ter); }
+.ar-to.open { box-shadow: inset 0 0 0 2px var(--acc); }
+.ar-ing { display: flex; flex-direction: column; gap: 8px; }
+.ar-to, .ar-ing, .sh-body > .lpick, .sh-body > .days { flex: none; }
+.ar-ing .ings { margin: 0 -8px; }
+.ar-foot { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
+.ar-sum { margin: 0; text-align: center; font-size: 14px; font-weight: 650; color: var(--sec); font-variant-numeric: tabular-nums; }
