@@ -176,13 +176,16 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 .bhm .sb-route .sg.cur { box-shadow: 0 0 0 1.5px var(--a1, var(--acc)); }
 .bhm .sb-now { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 13px; font-weight: 650; color: var(--fg); }
 .bhm .sb-now .nx { color: var(--ter); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* čipy receptov: legenda a filter; posun prstom, nič nebeží samo */
-.bhm .sb-chips { display: flex; gap: 6px; margin: 12px -12px 0 -4px; padding: 0 12px 2px 4px; overflow-x: auto; scrollbar-width: none; }
+/* čipy receptov: legenda a filter; posun prstom, nič nebeží samo. Viditeľne 36 px, dotyk 44 px (priehľadný okraj –
+   presah cez ::before by riadok s posunom orezal) */
+.bhm .sb-chips { display: flex; gap: 6px; margin: 8px -12px -4px -4px; padding: 0 12px 2px 4px; overflow-x: auto; scrollbar-width: none; }
 .bhm .sb-chips::-webkit-scrollbar { display: none; }
-.bhm .sb-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 70%; min-height: 36px; padding: 0 12px 0 6px; border: 0; border-radius: 99px;
+.bhm .sb-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 70%; min-height: 44px; padding: 0 12px 0 6px; border: 0; border-block: 4px solid transparent; border-radius: 99px;
   font: inherit; font-size: 14px; font-weight: 650; color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); cursor: pointer; }
 .bhm .sb-chip .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bhm .sb-chip .rmk { min-width: 22px; height: 22px; font-size: 11px; }
 .bhm .sb-chip.on { color: var(--fg); background: color-mix(in srgb, var(--acc) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--acc); }
+/* až za skratkou „background“ (tá by orezanie vrátila na border-box) */
+.bhm .sb-chip, .bhm .sb-chip.on { background-clip: padding-box; }
 /* filter receptu: ostatné riadky stíšené, ostávajú ťukateľné */
 .bhm .row.dim { opacity: .38; transition: opacity .25s; }

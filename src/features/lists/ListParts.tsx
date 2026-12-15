@@ -197,7 +197,9 @@ export function ItemRow({
   const atMin = q <= minQty(u);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (flash) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    // v okne pridávania stačí „nearest“; v zozname by riadok skončil pod dokom s poľom, preto do stredu
+    const el = ref.current;
+    if (flash && el) el.scrollIntoView({ block: el.closest(".aw-body") ? "nearest" : "center", behavior: "smooth" });
   }, [flash]);
   // Po zavretí − / + sa štítok množstva jemne vráti na miesto (len vtedy, nie pri každom vykreslení zoznamu).
   const [wasSel, setWasSel] = useState(false);

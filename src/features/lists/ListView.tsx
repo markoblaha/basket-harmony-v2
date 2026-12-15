@@ -165,9 +165,14 @@ export function ListView({
     if (!was || typing || !lastLanded.current) return;
     const id = lastLanded.current;
     lastLanded.current = null;
-    setFlash(id);
-    const tm = setTimeout(() => setFlash(null), 1600);
-    return () => clearTimeout(tm);
+    // až po návrate stránky na miesto pred písaním (pole v doku ju vráti hneď pri zatvorení) – inak by ho prebil
+    setFlash(null);
+    const on = setTimeout(() => setFlash(id), 350);
+    const off = setTimeout(() => setFlash(null), 350 + 1600);
+    return () => {
+      clearTimeout(on);
+      clearTimeout(off);
+    };
   }, [typing]);
 
   // Odškrtnuté položky sa odstránia až po chvíli – dovtedy sa dá Vrátiť.
