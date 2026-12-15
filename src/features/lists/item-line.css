@@ -1,14 +1,15 @@
-/* Spoločný riadok položky (ItemLine.tsx) – zoznam, suroviny receptov, nákup, košík. Len farby z rolí témy. */
-.bhm .il-sub { display: flex; flex-wrap: wrap; align-items: center; row-gap: 1px; margin-top: 3px; min-width: 0;
-  font-size: 14px; line-height: 1.35; color: var(--sec); font-variant-numeric: tabular-nums; }
-.bhm .il-s { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
-.bhm .il-s + .il-s::before { content: "·"; margin: 0 6px 0 2px; color: var(--ter); font-weight: 700; }
+/* Spoločný riadok položky (ItemLine.tsx) – zoznam, suroviny receptov, nákup. Len farby z rolí témy. */
+.bhm .il-sub { display: block; margin-top: 3px; min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 14px; line-height: 1.4; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .il-sub.q { margin-top: 1px; font-size: 13.5px; color: var(--ter); }
+.bhm .il-s { display: inline; }
+.bhm .il-s + .il-s::before { content: "·"; margin: 0 6px; color: var(--ter); font-weight: 700; }
 .bhm .il-s.acc { color: var(--acc); font-weight: 700; }
 .bhm .il-s.ter { color: var(--ter); }
 .bhm .il-s.note { color: var(--honey); font-weight: 600; }
 .bhm .il-s > b { font-weight: 650; color: var(--sec); }
-.bhm .il-s .rmk { margin-right: 1px; }
-.bhm .il-s .avs { margin-left: 2px; }
+.bhm .il-s .rmk { margin-right: 4px; vertical-align: -3px; }
+.bhm .il-s .avs { vertical-align: middle; }
 
 .bhm .il-amt { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex: none; max-width: 44%;
   margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
@@ -33,6 +34,5 @@
 .bhm .group.cat-done > .ico:last-child { width: 14px; height: 14px; color: var(--ter); }
 .bhm .group .cnt .ico { width: 15px; height: 15px; color: var(--ok); vertical-align: -2px; }
 
-/* položka, pri ktorej sa appka po odškrtnutí opýta na balenie (bod 5) – vysvetlené slovami, nie „g?“ */
-.bhm .pq-hint { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 13px; font-weight: 650; line-height: 1.3; color: var(--acc); }
-.bhm .pq-hint .ico { width: 15px; height: 15px; flex: none; }
+/* ikona v riadku (napr. váha pri „Spýta sa na balenie“) */
+.bhm .il-s .ico { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }

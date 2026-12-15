@@ -12,6 +12,7 @@ import { t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { StoreTile, eur } from "@/mockup/kit";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
+import { splitDish } from "@/lib/dishName";
 
 const R = 27;
 const C = 2 * Math.PI * R;
@@ -228,7 +229,7 @@ export function ShopBar({
       {route.length > 1 && (
         <div className="sb-route" role="img" aria-label={t("sp.routeAria", { name: cur?.name ?? "", done: route.filter((r) => r.done >= r.n).length, n: route.length })}>
           {route.map((r) => (
-            <span key={r.cat} className={`sg${r.done >= r.n ? " ok" : ""}${r === cur ? " cur" : ""}`} style={{ flexGrow: r.n }}>
+            <span key={r.cat} className={`sg${r.done >= r.n ? " fin" : ""}${r === cur ? " cur" : ""}`} style={{ flexGrow: r.n }}>
               <i style={{ width: `${(r.done / r.n) * 100}%` }} />
             </span>
           ))}
@@ -246,7 +247,7 @@ export function ShopBar({
           {recipes.map((r) => (
             <button key={r.name} type="button" className={`sb-chip${focus === r.name ? " on" : ""}`} aria-pressed={focus === r.name} onClick={() => onFocus(focus === r.name ? null : r.name)}>
               <RecipeMark r={r} />
-              <span className="ell">{r.name}</span>
+              <span className="nm">{splitDish(r.name, 0).main}</span>
             </button>
           ))}
         </div>

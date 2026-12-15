@@ -19,7 +19,7 @@ import { recipeAmount, type RecipePart } from "./amounts";
 import type { Item } from "./api";
 import type { Estimator } from "./estimate";
 import { fmtQty } from "./ListParts";
-import { ItemAmt, ItemSub, extraPart, productParts } from "./ItemLine";
+import { ItemAmt, ItemSub, extraByPart, productParts } from "./ItemLine";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { recipeNeed } from "./recipeNote";
 import type { RecipeSection } from "./recipeSections";
@@ -120,8 +120,8 @@ export function RecipePanel({
       : others.length > 1
         ? others.map((p) => ({ key: p.key, node: <>{mk(p.name)}<b>{p.text || "—"}</b></> }))
         : multi && others[0]
-          ? [{ key: others[0].key, node: <>{mk(others[0].name)}<span className="ell">{splitDish(others[0].name, 0).main}</span></> }]
-          : productParts(e0, storeKey);
+          ? [{ key: others[0].key, node: <>{mk(others[0].name)}{splitDish(others[0].name, 0).main}</> }]
+          : [];
     const amount = mine ? mine.text || l.total : l.total;
     return (
       <SwipeRow
@@ -140,7 +140,7 @@ export function RecipePanel({
           </span>
           <div className="tx">
             <b>{it.name}</b>
-            <ItemSub parts={[...(cur && others.length ? [{ key: "oth", node: t("li.others"), tone: "ter" as const }] : []), ...src, extraPart(own, ownBy)]} />
+            <ItemSub parts={[...(cur && others.length ? [{ key: "oth", node: t("li.others"), tone: "ter" as const }] : []), ...src, extraByPart(own, ownBy)]} quiet={productParts(e0, storeKey)} />
           </div>
           <ItemAmt main={amount} extra={own} price={price} />
         </div>

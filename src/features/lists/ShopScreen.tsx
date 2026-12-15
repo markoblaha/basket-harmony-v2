@@ -27,7 +27,7 @@ import {
 } from "./api";
 import { itemHint, type Estimator } from "./estimate";
 import { Avatar, fmtQty } from "./ListParts";
-import { ItemAmt, ItemSub, extraPart, productParts, type SubPart } from "./ItemLine";
+import { ItemAmt, ItemSub, extraByPart, productParts, type SubPart } from "./ItemLine";
 import type { AddOutcome } from "./useSmartAdd";
 import { noteExtras } from "./recipeNote";
 import { ShopBar, type JustAdded } from "./ShopBar";
@@ -38,6 +38,7 @@ import { buyParts, shopGroups, shopKeyOf, type ShopGroup } from "./recipeSection
 import { FinishScreen } from "./FinishScreen";
 import { packCandidates, packLabel, type PackUnit } from "./packAsk";
 import { PackQuestion, usePackPlan } from "./PackQuestion";
+import { splitDish } from "@/lib/dishName";
 
 export function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -289,7 +290,7 @@ export function ShopScreen({
             ...grp.older.map((x, i) => ({ key: `o${i}`, node: <>{x.recipes.map(mk)}{x.need ? <b>{x.need}</b> : null}</> })),
           ]
         : sources === 1 && trip.length >= 2
-          ? [{ key: "r1", node: <>{per[0] ? mk(per[0].name) : grp.older[0]?.recipes.map(mk)}<span className="ell">{per[0]?.name ?? grp.older[0]?.recipes[0]}</span></> }]
+          ? [{ key: "r1", node: <>{per[0] ? mk(per[0].name) : grp.older[0]?.recipes.map(mk)}{splitDish(per[0]?.name ?? grp.older[0]?.recipes[0] ?? "", 0).main}</> }]
           : [];
     const es = rowPrices ? grp.items.map((x) => estimator.est(x, storeKey)) : [];
     const e0 = es[0] ?? null;
@@ -319,20 +320,16 @@ export function ShopScreen({
           <ItemSub
             parts={[
               ...src,
-              extraPart(own, ownBy),
+              extraByPart(own, ownBy),
               ...(sources ? [] : [!many && noteExtras(it.note) ? { key: "note", node: noteExtras(it.note), tone: "note" as const } : null]),
-              ...productParts(e0, storeKey, it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1, 0),
-              rowPrices && !e0 ? { key: "np", node: t("li.noPrice"), tone: "ter" as const } : null,
-              ans ? { key: "pk", node: t("pk.answered", { size: packLabel(ans.size_value, ans.size_unit) }), tone: "ter" as const } : null,
               !sources && !many && byOf(it) ? { key: "by", node: <Avatar by={byOf(it)!} /> } : null,
+              asking(grp.key) && !done ? { key: "pk", node: <><I n="scales" w="bold" />{t("pk.markText")}</>, tone: "acc" as const } : null,
+            ]}
+            quiet={[
+              ...productParts(e0, storeKey, it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1, 0),
+              ans ? { key: "pk", node: t("pk.answered", { size: packLabel(ans.size_value, ans.size_unit) }) } : null,
             ]}
           />
-          {asking(grp.key) && !done ? (
-            <span className="pq-hint">
-              <I n="scales" w="bold" />
-              {t("pk.markText")}
-            </span>
-          ) : null}
         </div>
         <ItemAmt main={main} extra={own} price={price} />
         {menu === grp.key && (

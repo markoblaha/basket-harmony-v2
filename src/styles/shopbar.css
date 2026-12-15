@@ -172,7 +172,7 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 .bhm .sb-route { display: flex; gap: 4px; height: 8px; margin-top: 14px; }
 .bhm .sb-route .sg { position: relative; flex-basis: 0; min-width: 10px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .bhm .sb-route .sg > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--a1, var(--acc)); transition: width .6s cubic-bezier(.16, 1, .3, 1); }
-.bhm .sb-route .sg.ok > i { background: var(--ok); }
+.bhm .sb-route .sg.fin > i { background: var(--ok); }
 .bhm .sb-route .sg.cur { box-shadow: 0 0 0 1.5px var(--a1, var(--acc)); }
 .bhm .sb-now { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 13px; font-weight: 650; color: var(--fg); }
 .bhm .sb-now .nx { color: var(--ter); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -181,6 +181,7 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 .bhm .sb-chips::-webkit-scrollbar { display: none; }
 .bhm .sb-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 70%; min-height: 36px; padding: 0 12px 0 6px; border: 0; border-radius: 99px;
   font: inherit; font-size: 14px; font-weight: 650; color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); cursor: pointer; }
+.bhm .sb-chip .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bhm .sb-chip .rmk { min-width: 22px; height: 22px; font-size: 11px; }
 .bhm .sb-chip.on { color: var(--fg); background: color-mix(in srgb, var(--acc) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--acc); }
 /* filter receptu: ostatné riadky stíšené, ostávajú ťukateľné */

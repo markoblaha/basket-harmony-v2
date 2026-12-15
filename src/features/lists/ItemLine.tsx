@@ -3,12 +3,12 @@
  * v nákupe aj v košíku. Riadok rieši len vzhľad – ťuk, potiahnutie a menu sú v obale (SwipeRow, role=checkbox).
  *
  *   [ikona]  Názov                                   hlavné množstvo
- *            druhý riadok: odkiaľ · výrobok · €/kg     + navyše
- *                                                     ~cena
+ *            na čo: Ⓟ 250 ml · Ⓐ 350 ml               + 1 ks navyše
+ *            výrobok: Rajo 1 l · 0,99 €/l             ~1,98 €
  *
- * Pravidlá druhého riadku: pôvod (recepty s množstvami) len keď je zdrojov viac, „+1 ks navyše“ vždy oranžovo,
- * výrobok z bločku a cena za jednotku ako tichý text, obchod len keď je iný ako obchod zoznamu.
- * Pravý stĺpec má vždy to isté poradie: koľko kúpiť → navyše → odhad ceny. Štýly: item-line.css.
+ * Pravidlá: pôvod (recepty s množstvami) len keď je zdrojov viac alebo receptov v zozname viac; výrobok z bločku a cena
+ * za jednotku na vlastnom tichom riadku; obchod len pri zozname s obchodom, keď je cena odinakiaľ. Každý riadok na jeden
+ * riadok (…). Pravý stĺpec má vždy to isté poradie: koľko kúpiť → navyše (oranžovo) → odhad ceny. Štýly: item-line.css.
  */
 import type { ReactNode } from "react";
 import { t } from "@/i18n";
@@ -31,20 +31,33 @@ export function unitPriceLabel(e: Estimate, qty = 1): string | null {
   return qty > 1 ? `${eur(e.price.up)}/ks` : null;
 }
 
-/** Časť druhého riadku; medzi časťami je bodka (CSS). */
+/** Časť riadku pod názvom; medzi časťami je bodka (CSS). */
 export type SubPart = { key: string; node: ReactNode; tone?: "acc" | "ter" | "note" } | null | false | undefined | "";
+type Part = Exclude<SubPart, null | false | undefined | "">;
+const clean = (ps: SubPart[]) => ps.filter(Boolean) as Part[];
 
-export function ItemSub({ parts, cls = "" }: { parts: SubPart[]; cls?: string }) {
-  const ps = parts.filter(Boolean) as Exclude<SubPart, null | false | undefined | "">[];
-  if (!ps.length) return null;
-  return (
-    <span className={`il-sub ${cls}`}>
+/**
+ * Pod názvom najviac dva tiché riadky, každý s jedným významom a vždy na jeden riadok (dlhé sa skrátia „…“, detail je
+ * po ťuknutí): `parts` = na čo a pre koho (recepty s množstvami, poznámka, kto pridal), `quiet` = aký výrobok a za koľko
+ * (výrobok z bločku · cena za jednotku · iný obchod).
+ */
+export function ItemSub({ parts, quiet = [], cls = "" }: { parts: SubPart[]; quiet?: SubPart[]; cls?: string }) {
+  const a = clean(parts),
+    b = clean(quiet);
+  const line = (ps: Part[], c: string) => (
+    <span className={`il-sub${c}${cls ? ` ${cls}` : ""}`}>
       {ps.map((p) => (
         <span key={p.key} className={`il-s${p.tone ? ` ${p.tone}` : ""}`}>
           {p.node}
         </span>
       ))}
     </span>
+  );
+  return (
+    <>
+      {a.length ? line(a, "") : null}
+      {b.length ? line(b, " q") : null}
+    </>
   );
 }
 
@@ -53,7 +66,7 @@ export function ItemAmt({ main, extra, price, cls = "" }: { main: ReactNode; ext
   return (
     <span className={`il-amt ${cls}`}>
       {typeof main === "string" ? <b className="il-q">{main}</b> : main}
-      {extra ? <small className="il-x">+&nbsp;{extra}</small> : null}
+      {extra ? <small className="il-x">{t("li.extraAmt", { qty: extra })}</small> : null}
       {price != null ? <small className="il-p">~{eur(price)}</small> : null}
     </span>
   );
@@ -68,7 +81,8 @@ export function productParts(e: Estimate | null, listStore: string | null, qty =
   const unit = unitPriceLabel(e, qty);
   const prod = kinds > 0 || e.price.product.brand ? productTag(e.price.product) : null;
   const sk = e.price.store ? storeKeyOf(e.price.store) : null;
-  const other = e.price.store && !e.price.same && sk !== listStore ? (storeName(sk) ?? e.price.store) : null;
+  // obchod len pri zozname s obchodom, keď je cena odinakiaľ (bez obchodu by sa „Lidl“ opakoval pri každej položke)
+  const other = listStore && e.price.store && !e.price.same && sk !== listStore ? (storeName(sk) ?? e.price.store) : null;
   return [
     prod && { key: "prod", node: prod },
     unit && { key: "unit", node: unit },
@@ -76,8 +90,8 @@ export function productParts(e: Estimate | null, listStore: string | null, qty =
   ];
 }
 
-/** „+1 ks navyše“ (od iného člena: „+1 ks navyše · Lucia“). */
-export function extraPart(qty: string | null | undefined, by?: string | null): SubPart {
-  if (!qty) return null;
-  return { key: "extra", node: by ? t("li.forYouBy", { qty: `+${qty}`, name: by }) : t("li.forYou", { qty: `+${qty}` }), tone: "acc" };
+/** Navyše od iného člena domácnosti: „navyše: Lucia“ (množstvo je vpravo „+ 1 ks navyše“). */
+export function extraByPart(qty: string | null | undefined, by?: string | null): SubPart {
+  if (!qty || !by) return null;
+  return { key: "extra", node: t("li.extraBy", { name: by }), tone: "acc" };
 }

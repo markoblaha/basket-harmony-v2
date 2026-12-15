@@ -239,11 +239,10 @@ export function ItemRow({
           <ItemSub
             parts={[
               recipe?.need ? { key: "need", node: recipe.need, tone: "ter" } : null,
-              ...(hidePrice ? [] : productParts(e, listStore, it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1, kinds)),
-              !hidePrice && !e ? { key: "np", node: t("li.noPrice"), tone: "ter" } : null,
               note ? { key: "note", node: note, tone: "note" } : null,
               by ? { key: "by", node: <Avatar by={by} /> } : null,
             ]}
+            quiet={hidePrice ? [] : productParts(e, listStore, it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1, kinds)}
           />
         </div>
         {sel ? (
