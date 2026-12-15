@@ -2,6 +2,16 @@
 
 Aktualizované 15. 12. 2026 (vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**„Pre mňa“ = jedno množstvo v jednej jednotke (15. 12. večer, oprava podľa majiteľa – platí namiesto bodu nižšie):**
+- *Pravidlo majiteľa:* „500 g na recept + 1 ks pre mňa, ALEBO namiesto kusu 200 g → spolu 700 g. Nie recept + 200 g +
+  1 ks.“ Vlastná položka výrobku je jedna: rovnaký druh jednotky sa sčíta, **iný druh nahradí** doterajšiu
+  (DB `add_item`, migrácia **`20261215160000_add_item_own_single.sql`**, vracia `replaced`, `prev_quantity`, `prev_unit`;
+  len testovacia DB). Pri písaní sa nahradenie vždy oznámi („pre teba teraz 1 kg · namiesto 2 ks“ + Vrátiť).
+- *„Aj pre mňa“* (`ForMe.tsx`) **nastaví** množstvo, nepridáva navrch: prepínač ks | g/ml (podľa receptu), − číslo +
+  (krok podľa receptu: 10/50/100/250), náhľad „Spolu na nákup: 700 g“ tým istým výpočtom ako nákup (`buyParts`
+  v `recipeSections.ts`), Uložiť. Keď už niečo pre teba je, tlačidlo je „Pre mňa: 200 g“ a výber začne od toho;
+  staršie duplikáty toho výrobku Uložiť zlúči do jedného (Vrátiť ich vráti).
+
 **Gramy/ml pre mňa sa sčítajú s receptom, kus ostane kus; jednotné počty (15. 12. popoludní, pokyn majiteľa, testovacia):**
 - *Pravidlo (rovnaké v DB aj v appke):* vlastná položka sa pripočíta k vlastnej rovnakého výrobku (`public.item_key` =
   `itemKey` v `qty.ts` – „rožky“ = „Rožok“; parita overená testom) v **rovnakom druhu jednotky** (g/dkg/kg, ml/dl/l,
@@ -10,8 +20,7 @@ Aktualizované 15. 12. 2026 (vlastné položky sa zlučujú v DB, súčet v riad
   (nahrádza pravidlo z `…120000`; obe len v testovacej DB, do ostrej pri zlúčení do `main`, v tomto poradí).
   `add_item` vracia pri spojení `added` + `unit` (Vrátiť odpočíta presne pridané). `accept_request` sa nemenil
   (schválená žiadosť je riadok iného člena; v nákupe sa aj tak ukáže v súčte).
-- *„Aj pre mňa“* pri surovine v g/ml ponúkne „+ 1 ks“ alebo „+ množstvo receptu“ (napr. + 250 ml); pri kusovej
-  pridá 1 ks hneď. V zozname pri surovine riadok „✎ 500 ml + 1 ks pre teba“.
+- *(nahradené vyššie)* „Aj pre mňa“ s ponukou „+ 1 ks“ / „+ množstvo receptu“. V zozname pri surovine riadok „✎ 500 ml + 1 ks pre teba“.
 - *Nákup:* rovnaký výrobok podľa `itemKey` (aj iný tvar slova); vpravo súčet po jednotkách pod sebou („750 ml“ /
   „+ 1 ks“), kusy vždy na konci; ⋮ zarovnané. Tlačidlo „ešte N“, „V košíku (N)“ a obrazovka sledovania nákupu
   počítajú **výrobky** ako lišta (predtým riadky – „Zostáva 11“ vs. „ešte 16“). Košík tiež po výrobkoch.
