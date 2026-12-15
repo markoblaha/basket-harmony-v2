@@ -662,3 +662,7 @@ button.cell:active, .cell.tap:active { background: var(--pressed); }
 
 }
 
+/* hľadať v kategórii receptov (návrh 15. 12., bod 13) – vyzerá ako pole, otvorí vyhľadávanie s filtrom kategórie */
+.rc-search-btn { width: 100%; gap: 10px; border: 0; font: inherit; font-size: 16px; color: var(--text-3, var(--sec)); text-align: left; cursor: pointer; }
+.rc-search-btn .ico { width: 20px; height: 20px; flex: none; }
+.rc-search-btn span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

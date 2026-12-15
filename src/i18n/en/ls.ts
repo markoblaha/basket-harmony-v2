@@ -406,6 +406,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "sp.restNoPrice.other": "{n} items without a price",
   "sp.noPricesYet": "Prices are learned from receipts",
   "sp.routeAria": "Store route: now {name}, {done} of {n} aisles done",
+  "sp.routeLearned": "Aisle order learned from your {n} trips",
   "sp.routeNow": "Now {name}",
   "sp.routeNext": "then {name}",
   "sp.cartLbl": "in the cart",

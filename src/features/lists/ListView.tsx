@@ -148,12 +148,27 @@ export function ListView({
 
   // Riadok, do ktorého dopadlo pridanie, krátko zasvieti.
   const [flash, setFlash] = useState<string | null>(null);
+  const lastLanded = useRef<string | null>(null);
   useEffect(() => {
     if (!landed) return;
+    lastLanded.current = landed.id;
     setFlash(landed.id);
     const tm = setTimeout(() => setFlash(null), 1600);
     return () => clearTimeout(tm);
   }, [landed]);
+  // Po zatvorení okna pridávania sa zoznam posunie na naposledy pridanú položku a tá zasvieti (bod 11) – predtým
+  // svietila len v okne pridávania a v zozname človek nevidel, kam dopadla (napr. do „Položky navyše“).
+  const wasTyping = useRef(false);
+  useEffect(() => {
+    const was = wasTyping.current;
+    wasTyping.current = typing;
+    if (!was || typing || !lastLanded.current) return;
+    const id = lastLanded.current;
+    lastLanded.current = null;
+    setFlash(id);
+    const tm = setTimeout(() => setFlash(null), 1600);
+    return () => clearTimeout(tm);
+  }, [typing]);
 
   // Odškrtnuté položky sa odstránia až po chvíli – dovtedy sa dá Vrátiť.
   const [hidden, setHidden] = useState<Set<string>>(new Set());

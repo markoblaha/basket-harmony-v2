@@ -36,3 +36,7 @@
 
 /* ikona v riadku (napr. váha pri „Spýta sa na balenie“) */
 .bhm .il-s .ico { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
+
+/* naučená trasa (bod 2): appka priznáva, podľa čoho zoradila oddelenia */
+.bhm .route-note { display: flex; align-items: center; gap: 6px; margin: 2px 4px 0; font-size: 13px; font-weight: 600; color: var(--ter); }
+.bhm .route-note .ico { width: 14px; height: 14px; color: var(--acc); flex: none; }

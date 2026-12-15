@@ -564,6 +564,7 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "rk.plusNoPrice.one": "+ {n} without a price",
   "rk.plusNoPrice.few": "+ {n} without a price",
   "rk.plusNoPrice.other": "+ {n} without a price",
+  "rk.searchIn": "Search in {name}",
   "rk.whereAdd": "Where to add",
   "rk.newList": "New list",
   "rk.listName": "List name",

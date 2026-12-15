@@ -6,7 +6,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
-import { category, storeRouteOrder } from "@/lib/categories";
+import { category } from "@/lib/categories";
 import { errorMessage } from "@/lib/errors";
 import { t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -39,6 +39,8 @@ import { FinishScreen } from "./FinishScreen";
 import { packCandidates, packLabel, type PackUnit } from "./packAsk";
 import { PackQuestion, usePackPlan } from "./PackQuestion";
 import { splitDish } from "@/lib/dishName";
+import { routeSort } from "./route";
+import { useStoreRoute } from "./useStoreRoute";
 
 export function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -159,7 +161,9 @@ export function ShopScreen({
   const open = all.filter((i) => i.status === "OPEN");
   const done = all.filter((i) => i.status === "PURCHASED").sort((a, b) => (b.purchased_at ?? "").localeCompare(a.purchased_at ?? ""));
   const doneV = done.reduce((a, i) => a + (estimator.est(i, storeKey)?.v ?? 0), 0);
-  const cats = useMemo(() => [...new Set(all.map((i) => i.category_id))].sort((a, b) => storeRouteOrder(a) - storeRouteOrder(b)), [all]);
+  // Poradie oddelení: naučená trasa z tvojich nákupov (po 3 nákupoch), inak bežný supermarket (bod 2).
+  const learned = useStoreRoute(householdId, storeKey).data ?? null;
+  const cats = useMemo(() => routeSort([...new Set(all.map((i) => i.category_id))], learned), [all, learned]);
   const curCat = cats.find((c) => open.some((i) => i.category_id === c));
   // Rovnaký výrobok je v nákupe jeden riadok (vlastné „Maslo“ aj „Maslo“ z receptov): súčet na kúpu, pod ním rozpis po
   // receptoch; odškrtnutie odškrtne všetky jeho položky. Počty v hlavičke a pri oddeleniach sú výrobky, nie položky.
@@ -449,6 +453,13 @@ export function ShopScreen({
                 </div>
               );
             })}
+            {learned && (
+              <p className="route-note">
+                <I n="path" w="bold" />
+                {t("sp.routeLearned", { n: learned.trips })}
+                {storeKey ? ` · ${storeName(storeKey)}` : ""}
+              </p>
+            )}
             {catRuns.map((run) =>
               run.done ? (
                 // Hotové oddelenia za sebou = jeden tichý riadok („✓ Ovocie · Pečivo · 5“); ťuk ich rozbalí (preškrtnuté).

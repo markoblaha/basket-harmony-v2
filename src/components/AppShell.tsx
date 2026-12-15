@@ -108,6 +108,20 @@ export function AppShell() {
     document.body.classList.toggle("no-tabs", !showTabs);
   }, [showTabs]);
 
+  // Klávesnica v celej appke (bod 13): kým je zameraný vstup, spodná lišta sa skryje (inak sa pri posúvaní výsledkov
+  // ukáže nad klávesnicou). Predtým to robil len zoznam pre svoje pole.
+  useEffect(() => {
+    const isField = (el: Element | null) => !!el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !/^(checkbox|radio|button|submit|range)$/.test((el as HTMLInputElement).type)));
+    const sync = () => document.body.classList.toggle("kb-field", isField(document.activeElement));
+    const later = () => setTimeout(sync, 0);
+    document.addEventListener("focusin", sync);
+    document.addEventListener("focusout", later);
+    return () => {
+      document.removeEventListener("focusin", sync);
+      document.removeEventListener("focusout", later);
+      document.body.classList.remove("kb-field");
+    };
+  }, []);
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col pt-safe">
       {!online && <OfflineBanner />}

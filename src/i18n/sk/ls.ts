@@ -404,6 +404,7 @@ export const skLs = {
   "sp.restNoPrice.other": "{n} položiek bez ceny",
   "sp.noPricesYet": "Ceny sa naučí z bločkov",
   "sp.routeAria": "Trasa obchodu: teraz {name}, hotové {done} z {n} oddelení",
+  "sp.routeLearned": "Poradie oddelení podľa tvojich {n} nákupov",
   "sp.routeNow": "Teraz {name}",
   "sp.routeNext": "potom {name}",
   "sp.cartLbl": "v košíku",

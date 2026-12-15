@@ -574,6 +574,7 @@ export const skRecipes = {
   "rk.plusNoPrice.one": "+ {n} bez ceny",
   "rk.plusNoPrice.few": "+ {n} bez ceny",
   "rk.plusNoPrice.other": "+ {n} bez ceny",
+  "rk.searchIn": "Hľadať v kategórii {name}",
   "rk.whereAdd": "Kam pridať",
   "rk.newList": "Nový zoznam",
   "rk.listName": "Názov zoznamu",

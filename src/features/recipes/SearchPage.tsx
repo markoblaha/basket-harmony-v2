@@ -78,7 +78,8 @@ export function SearchPage() {
   );
 
   return (
-    <div className="stack">
+    // Posun výsledkov prstom zavrie klávesnicu (ako v systémových appkách) – výsledky sú vidieť celé (bod 13).
+    <div className="stack" onTouchMove={(e) => document.activeElement === input.current && !(e.target as HTMLElement).closest("form") && input.current?.blur()}>
       <ScreenHeader onBack={back.go} title={title} sub={similarTo?.name} />
       <div className="stack g-10" style={{ padding: "0 16px 8px" }}>
         {mode === "search" && (
