@@ -65,7 +65,8 @@ function HGroup({ icon, title, sub, link, onLink, children }: { icon: string; ti
 }
 
 /** Riadky skupiny v jednej karte, oddelené tenkou čiarou (ako zoznamy v Nastaveniach iPhonu). */
-const HList = ({ children }: { children: ReactNode }) => <div className="hlist">{children}</div>;
+/** sep = každý riadok ako samostatná karta s medzerou (ďalšie nákupy – riadky s receptami inak splývali). */
+const HList = ({ children, sep }: { children: ReactNode; sep?: boolean }) => <div className={`hlist${sep ? " sep" : ""}`}>{children}</div>;
 
 /** Práve pridaný riadok/karta sa po načítaní posunie do stredu obrazovky (len prvý z rozsvietených). */
 const freshRef = (fresh?: number) => (fresh === 1 ? (n: HTMLElement | null) => void (n && setTimeout(() => n.scrollIntoView({ block: "center", behavior: "smooth" }), 350)) : undefined);
@@ -297,7 +298,7 @@ export function HomePage() {
               />
             )}
             {restLists.length > 0 ? (
-              <HList>
+              <HList sep>
                 {restLists.map((l) => (
                   <NextRow
                     list={l}
