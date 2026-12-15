@@ -36,7 +36,7 @@ export function inCategory(r: Recipe, cat: string | null) {
 }
 
 /* ------------------------------------------------------------------ jednotky */
-const SPOON_UNITS = ["lyzica", "lyzicka", "strucik", "stipka", "hrst", "hrncek", "bal", "platok"];
+const SPOON_UNITS = ["lyzica", "lyzicka", "strucik", "stipka", "hrst", "hrncek", "bal", "platok", "vetvicka", "stonka", "list", "gulocka"];
 /** Množstvo bez čísla („soľ podľa chuti“, „olej na vyprážanie“) – nekupuje sa podľa množstva a vo výžive sa nepočíta. */
 export const isFreeAmount = (unit: string) => unit === "podla_chuti" || unit === "podla_potreby";
 
@@ -46,8 +46,13 @@ export function formatAmount(qty: number, rawUnit: string): string {
   const unit = rawUnit === "pack" ? "bal" : rawUnit;
   if (unit === "podla_chuti") return t("rc.unit.toTaste");
   if (unit === "podla_potreby") return t("rc.unit.asNeeded");
+  // Riadok bez množstva („čerstvo mleté korenie“) nemá čo ukázať – nie „0 undefined“.
+  if (!qty || qty <= 0) return "";
+  if (!unit) return formatNumber(qty, { maximumFractionDigits: 1 });
+  // nad 1000 g/ml kilá a litre („1 kg“, nie „1 000 g“) – ako v texte receptu (metric)
+  if ((unit === "g" || unit === "ml") && qty >= 1000) return formatQuantity(Math.round(qty) / 1000, unit === "g" ? "kg" : "l") ?? "";
   if (unit === "g" || unit === "ml" || unit === "kg" || unit === "l") return formatQuantity(qty, unit) ?? "";
-  if (unit === "ks") return t("rc.unit.ks", { n: formatNumber(qty, { maximumFractionDigits: 1 }) });
+  if (unit === "ks" || unit === "cherry") return t("rc.unit.ks", { n: formatNumber(qty, { maximumFractionDigits: 1 }) });
   // Pol a štvrť lyžičky sa píše ako „½ lyžičky“ a „¼ lyžičky“, nie „0,5“ či „0,3 lyžičky“.
   const frac = qty === 0.5 ? "½" : qty === 0.25 ? "¼" : null;
   if (SPOON_UNITS.includes(unit)) return tn(`rc.unit.${unit}` as PluralBase, qty, { n: frac ?? formatNumber(qty, { maximumFractionDigits: 1 }) });
@@ -73,6 +78,11 @@ export function toGrams(foodKey: string | null, qty: number, unit: string): numb
     case "pack": return food.pack?.g ? qty * food.pack.g : food.pack?.ml ? qty * food.pack.ml * food.dens : food.g ? qty * food.g : null;
     // Plátok: hmotnosť kusu potraviny (eidam 40 g), inak 15 g (saláma, slanina).
     case "platok": return qty * (food.g ?? 15);
+    // Guľôčka korenia má hmotnosť zrnka (food.g); zmrzlina g nemá → nedá sa prepočítať, kúpi sa 1 balenie.
+    case "gulocka": return food.g ? qty * food.g : null;
+    // Cherry paradajka (kniha ich ukladá ako kusy paradajok) ~15 g.
+    case "cherry": return qty * 15;
+    // Vetvička, stonka, list a centimeter sa na nákup neprepočítavajú – kúpi sa 1 kus/balenie (zväzok, hlávka, koreň).
     default: return null;
   }
 }
@@ -84,7 +94,7 @@ export function roundQty(q: number, unit: string) {
     if (q < 200) return Math.round(q / 5) * 5;
     return Math.round(q / 10) * 10;
   }
-  if (unit === "strucik" || unit === "stipka" || unit === "bal" || unit === "platok") return Math.max(1, Math.round(q));
+  if (["strucik", "stipka", "bal", "platok", "vetvicka", "stonka", "list", "gulocka", "cherry"].includes(unit)) return Math.max(1, Math.round(q));
   // Balenie (prášok do pečiva, puding) aj po polovičkách – „½ balíčka“ je bežné.
   if (unit === "ks" || unit === "lyzica" || unit === "lyzicka" || unit === "pack") return Math.max(0.5, Math.round(q * 2) / 2);
   return Math.round(q * 10) / 10;
@@ -321,7 +331,14 @@ export const riPct = (v: number, ri: number | null) => (ri ? (v / ri) * 100 : nu
 /* ------------------------------------------------------------------ spájanie surovín z košíka receptov */
 export type CartEntry = { recipeId: string; portions: number };
 export type Source = { recipeId: string; recipeName: string; qty: number; unit: string; note: string };
-export type Row = { key: string; food: string | null; name: string; cat: string; qty: number; unit: string; sources: Source[]; staple: boolean };
+export type Row = {
+  key: string; food: string | null; name: string; cat: string; qty: number; unit: string; sources: Source[]; staple: boolean;
+  /**
+   * Surovina z viacerých miest v rôznych jednotkách: čo chcú recepty, po jednotkách tak, ako ich píšu („150 g + 1 lyžica“,
+   * „2 lyžice + podľa potreby“). qty/unit je potom spolu na nákup (prepočítané na g/ml, kde sa dá).
+   */
+  parts?: { qty: number; unit: string }[];
+};
 
 /** Kľúč riadku nákupu: potravina z databázy podľa kľúča, iná surovina podľa názvu („x:mangove pyre“). */
 export function rowKey(ing: Pick<Ingredient, "food" | "label">) {
@@ -329,51 +346,115 @@ export function rowKey(ing: Pick<Ingredient, "food" | "label">) {
 }
 
 /**
- * Jednotka na nákup. Kniha ukladá „4 strúčiky cesnaku“ ako 4 ks (~670 receptov) – kúpiť treba hlavičku, nie 4 hlavičky.
- * Kusy cesnaku sú preto strúčiky, okrem riadkov s hlávkou („1 hlávka cesnaku“).
+ * Jednotka na nákup. Kniha ukladá počet tak, ako ho píše stránka, ale s jednotkou „ks“ aj vtedy, keď nejde o kus
+ * na kúpu: „4 strúčiky cesnaku“ (~670 riadkov), „4 vetvičky tymianu“, „10 lístkov bazalky“, „8 guľôčok zmrzliny“,
+ * „5 cm zázvoru“, „16 cherry paradajok“. Kúpiť treba hlavičku, zväzok, vaničku, koreň či pár desiatok gramov – nie
+ * 4, 10 či 16 kusov. Text receptu sa nemení; podľa slova za číslom sa len zvolí jednotka, ktorú nákup prepočíta.
  */
+const SUBUNIT: [RegExp, string][] = [
+  [/^vetvi[cč]/, "vetvicka"],
+  [/^st[oô]n(ky|ka|iek|ku)\b/, "stonka"],
+  [/^(l[ií]st(o?k|ky|kov|ky)|list(y|ov|u)?)$/, "list"],
+  [/^gu[lľ][oô][cč]/, "gulocka"],
+  [/^cm$/, "cm"],
+];
 export function shopUnit(ing: Pick<Ingredient, "food" | "unit" | "orig">): string {
-  return ing.food === "cesnak" && ing.unit === "ks" && !/hl[aá]v|hlavi/i.test(ing.orig ?? "") ? "strucik" : ing.unit;
+  if (ing.unit !== "ks") return ing.unit;
+  const orig = (ing.orig ?? "").toLowerCase();
+  if (ing.food === "cesnak") return /hl[aá]v|hlavi/.test(orig) ? "ks" : "strucik";
+  // Prvé slovo za číslom („asi 20 lístkov…“, „8 – 10 guľôčok…“, „20 kusov cherry…“).
+  const word = orig.replace(/^(asi|cca\.?|približne)?[\s\d½¼¾⅓⅔.,/–-]*(ks|kus(y|ov)?)?\s*/, "").split(/[\s,(]/)[0] ?? "";
+  if (ing.food === "paradajky" && word === "cherry") return "cherry";
+  // „6 listov kari“, „2 bobkové listy“ – list je samotná potravina, nie časť hlávky.
+  for (const [re, unit] of SUBUNIT) if (re.test(word) && !(unit === "list" && /list/.test(ing.food))) return unit;
+  return "ks";
+}
+
+/**
+ * Iný výrobok na nákup, než je potravina v databáze: „16 cherry paradajok“ nie sú paradajky na váhu (kupuje sa
+ * vanička cherry, iná cena), „4 vetvičky tymianu“ nie sú sušený tymian z koreninovej poličky. V knihe je takých
+ * riadkov 110 (cherry) a 29 (čerstvý tymian). Množstvo ostáva podľa potraviny (cherry → gramy), mení sa názov,
+ * oddelenie a riadok nákupu (cherry a obyčajné paradajky sa nespoja).
+ */
+const VARIANTS: { food: string; test: (orig: string, unit: string) => boolean; key: string; name: string; cat: string }[] = [
+  { food: "paradajky", test: (o) => /cherry|koktejl/.test(o), key: "x:cherry paradajky", name: "Cherry paradajky", cat: "produce" },
+  { food: "tymian", test: (o, u) => u === "vetvicka" || /čerstv|cerstv/.test(o), key: "x:tymian cerstvy", name: "Tymian čerstvý", cat: "produce" },
+];
+export function shopVariant(ing: Pick<Ingredient, "food" | "unit" | "orig">) {
+  const orig = (ing.orig ?? "").toLowerCase();
+  return VARIANTS.find((v) => v.food === ing.food && v.test(orig, shopUnit(ing))) ?? null;
+}
+/** Kľúč riadku nákupu pre surovinu receptu – rovnaký v nákupe aj pri riadku receptu („mám doma“, cherry ≠ paradajky). */
+export const shopKey = (ing: Pick<Ingredient, "food" | "label" | "unit" | "orig">) => shopVariant(ing)?.key ?? rowKey(ing);
+
+/**
+ * Jedna surovina z viacerých miest receptu (alebo receptov) v rôznych jednotkách: „1 lyžica oleja“ do omáčky, „1 lyžica“
+ * do cesta a „olivový olej“ bez množstva na potretie. V nákupe je to vždy jeden riadok – kupuje sa jedna fľaša oleja.
+ * Na nákup sa sčíta, čo sa dá prepočítať na gramy (150 g + 1 lyžica masla → 165 g → 1 balenie); v poznámke ostanú
+ * časti po jednotkách tak, ako ich píšu recepty („potrebné 150 g + 1 lyžica“, „2 lyžice + podľa potreby“), aby sa dali
+ * nájsť v recepte a aby prepočet „1 kačica + 400 g mäsa“ nevyzeral ako „2 900 g“.
+ */
+function combine(foodKey: string | null, sources: Source[]): { qty: number; unit: string; parts?: { qty: number; unit: string }[] } {
+  const hasAmt = (x: Source) => x.qty > 0 && !!x.unit && !isFreeAmount(x.unit);
+  const amts = sources.filter(hasAmt);
+  // bez množstva: „podľa chuti“ ostane, inak „podľa potreby“ (riadok receptu bez čísla, napr. olej na potretie)
+  const free = [...new Set(sources.filter((x) => !hasAmt(x)).map((x) => (x.unit === "podla_chuti" ? x.unit : "podla_potreby")))];
+  if (!amts.length) return free.length ? { qty: 0, unit: free[0]! } : { qty: 0, unit: sources[0]?.unit ?? "" };
+  const sumIn = (src: Source[], unit: string) => ({ qty: roundQty(src.reduce((a, x) => a + x.qty, 0), unit), unit });
+  const units = [...new Set(amts.map((x) => x.unit))];
+  const parts = [...units.map((u) => sumIn(amts.filter((x) => x.unit === u), u)), ...free.map((u) => ({ qty: 0, unit: u }))];
+  const food = foodKey ? FOODS[foodKey] : undefined;
+  const conv = food ? amts.filter((x) => toGrams(foodKey, x.qty, x.unit) != null) : [];
+  let buy: { qty: number; unit: string };
+  if (units.length === 1) buy = parts[0]!;
+  else if (food && conv.length) {
+    const cu = new Set(conv.map((x) => x.unit));
+    if (cu.size === 1) buy = sumIn(conv, conv[0]!.unit);
+    else {
+      const sum = conv.reduce((a, x) => a + toGrams(foodKey, x.qty, x.unit)!, 0);
+      // Tekutiny (olej, mlieko) ostanú v ml, aby sedeli s balením „1 l“.
+      const liquid = cu.has("ml") || !!food.pack?.ml;
+      const unit = liquid ? "ml" : "g";
+      buy = { qty: roundQty(liquid ? sum / food.dens : sum, unit), unit };
+    }
+  } else {
+    // nič sa nedá prepočítať: na nákup jednotka, v ktorej to recepty píšu najčastejšie (gramy/ml majú prednosť)
+    const score = (u: string) => (u === "g" || u === "ml" ? 1000 : 0) + amts.filter((x) => x.unit === u).length;
+    const mu = units.reduce((a, u) => (score(u) > score(a) ? u : a), units[0]!);
+    buy = parts.find((x) => x.unit === mu)!;
+  }
+  return parts.length > 1 ? { ...buy, parts } : buy;
+}
+
+/** Riadok nákupu z častí (riadkov receptov) jednej suroviny: rovnaká jednotka sa sčíta, rôzne spojí combine. */
+function groupRow(key: string, food: string | null, name: string, cat: string, sources: Source[], staple: boolean): Row {
+  const base = { key, food, name, cat, staple, sources };
+  const units = new Set(sources.map((x) => x.unit));
+  if (units.size <= 1) {
+    const unit = sources[0]?.unit ?? "";
+    return { ...base, unit, qty: roundQty(sources.reduce((a, x) => a + x.qty, 0), unit) };
+  }
+  return { ...base, ...combine(food, sources) };
 }
 
 export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe | undefined): Row[] {
-  const groups = new Map<string, { food: string | null; name: string; cat: string; sources: Source[] }>();
+  const groups = new Map<string, { food: string | null; name: string; cat: string; sources: Source[]; variant?: boolean }>();
   for (const entry of cart) {
     const r = find(entry.recipeId);
     if (!r) continue;
     for (const ing of scaleIngredients(r, entry.portions)) {
       const food = FOODS[ing.food];
       if (food?.free) continue; // voda sa nekupuje
-      const gk = rowKey(ing);
-      if (!groups.has(gk)) groups.set(gk, { food: food ? ing.food : null, name: ingName(ing), cat: food?.cat || "other", sources: [] });
+      const v = shopVariant(ing);
+      const gk = shopKey(ing);
+      if (!groups.has(gk))
+        groups.set(gk, v ? { food: ing.food, name: v.name, cat: v.cat, sources: [], variant: true } : { food: food ? ing.food : null, name: ingName(ing), cat: food?.cat || "other", sources: [] });
       groups.get(gk)!.sources.push({ recipeId: r.id, recipeName: r.name, qty: ing.qty, unit: shopUnit(ing), note: ing.note || "" });
     }
   }
   const rows: Row[] = [];
-  for (const [gk, g] of groups) {
-    const base = { food: g.food, name: g.name, cat: g.cat, staple: isStaple(g.food) };
-    const units = new Set(g.sources.map((x) => x.unit));
-    if (units.size === 1) {
-      const unit = g.sources[0]!.unit;
-      rows.push({ ...base, key: gk, unit, qty: roundQty(g.sources.reduce((a, x) => a + x.qty, 0), unit), sources: g.sources });
-      continue;
-    }
-    const grams = g.sources.map((x) => toGrams(g.food, x.qty, x.unit));
-    const food = g.food ? FOODS[g.food] : undefined;
-    if (food && grams.every((x) => x != null)) {
-      const sum = (grams as number[]).reduce((a, x) => a + x, 0);
-      // Tekutiny (olej, mlieko) ostanú v ml, aby sedeli s balením „1 l“.
-      const liquid = units.has("ml") || !!food.pack?.ml;
-      const unit = liquid ? "ml" : "g";
-      rows.push({ ...base, key: gk, unit, qty: roundQty(liquid ? sum / food.dens : sum, unit), sources: g.sources });
-      continue;
-    }
-    // Nedá sa sčítať (napr. hrsť + gramy) – samostatné riadky podľa jednotky.
-    for (const unit of units) {
-      const src = g.sources.filter((x) => x.unit === unit);
-      rows.push({ ...base, key: `${gk}|${unit}`, unit, qty: roundQty(src.reduce((a, x) => a + x.qty, 0), unit), sources: src });
-    }
-  }
+  // čerstvý tymian nie je sušený z poličky – nepredpokladá sa, že ho človek má doma
+  for (const [gk, g] of groups) rows.push(groupRow(gk, g.food, g.name, g.cat, g.sources, !g.variant && isStaple(g.food)));
   return rows.sort((a, b) => categoryOrder(a.cat) - categoryOrder(b.cat) || a.name.localeCompare(b.name, "sk"));
 }
 
@@ -388,12 +469,18 @@ const packLabel = (p: { g?: number; ml?: number; ks?: number }) =>
   : p.ml ? formatAmount(p.ml >= 1000 ? p.ml / 1000 : p.ml, p.ml >= 1000 ? "l" : "ml")
   : formatAmount(p.ks ?? 1, "ks");
 
+/** Koľko suroviny chcú recepty: „2 lyžice“, „2 lyžice + podľa potreby“, „150 g + 1 lyžica“. */
+export function rowAmount(row: Pick<Row, "qty" | "unit" | "parts">, hasAmount = true) {
+  if (row.parts) return row.parts.map((m) => formatAmount(m.qty, m.unit)).filter(Boolean).join(" + ");
+  return hasAmount ? formatAmount(row.qty, row.unit) : "";
+}
+
 export function buyPlan(row: Row): BuyPlan {
   const food = row.food ? FOODS[row.food] : undefined;
   // Surovina bez množstva („ocot podľa chuti“, knedle na výber) – bez „potrebné …“ (predtým „potrebné 0 undefined“).
   const hasAmount = (row.qty > 0 && !!row.unit) || isFreeAmount(row.unit);
-  const need = hasAmount ? formatAmount(row.qty, row.unit) : "";
-  const name = food?.name || row.name;
+  const need = rowAmount(row, hasAmount);
+  const name = row.name || food?.name || "";
   const cat = row.cat;
   if (isFreeAmount(row.unit)) return { name, cat, qty: 1, unit: "ks", detail: need, buyLabel: need ? `${formatAmount(1, "ks")} · ${need}` : formatAmount(1, "ks") };
   if (!food) {
@@ -408,7 +495,9 @@ export function buyPlan(row: Row): BuyPlan {
   }
   const grams = toGrams(row.food, row.qty, row.unit);
   if (food.loose) {
-    if (row.unit === "ks") {
+    // Kus, alebo časť, ktorá sa na váhu nedá prepočítať („8 listov kapusty“, „20 lístkov šalvie“) → 1 kus (hlávka, zväzok).
+    if (row.unit === "ks" || grams == null) {
+      if (row.unit !== "ks") return { name, cat, qty: 1, unit: "ks", detail: need ? t("rc.needed", { qty: need }) : "", buyLabel: formatAmount(1, "ks") };
       const n = Math.ceil(row.qty);
       return { name, cat, qty: n, unit: "ks", detail: need ? t("rc.needed", { qty: need }) : "", buyLabel: formatAmount(n, "ks") };
     }
@@ -441,8 +530,61 @@ export function buyPlan(row: Row): BuyPlan {
 /** Položka do zoznamu (plan_recipes). Poznámka hovorí, na ktorý recept to je. */
 export function toListEntry(row: Row) {
   const p = buyPlan(row);
-  const recipes = [...new Set(row.sources.map((x) => x.recipeName))].join(", ");
-  return { name: p.name, quantity: p.qty, unit: p.unit, category_id: p.cat, note: [p.detail, t("rc.forRecipe", { names: recipes })].filter(Boolean).join(" · ") };
+  const names = [...new Set(row.sources.map((x) => x.recipeName))].join(", ");
+  return {
+    name: p.name,
+    quantity: p.qty,
+    unit: p.unit,
+    category_id: p.cat,
+    note: [p.detail, t("rc.forRecipe", { names })].filter(Boolean).join(" · "),
+    /** presné prepojenie s receptami (shopping_list_items.recipe_keys) – poznámka je len na čítanie */
+    recipes: recipeKeysOf(row),
+    /** čo chce ktorý recept (shopping_list_items.needs) – z toho zoznam ukáže sekcie receptov a nákup rozpis */
+    needs: needsOf(row),
+  };
+}
+
+const recipeKeysOf = (row: Row) => [...new Set(row.sources.map((x) => x.recipeId))].sort();
+
+/* ------------------------------------------------------------------ potreby receptov v položke zoznamu
+ * Položka z receptov si pamätá, koľko chce ktorý recept (shopping_list_items.needs): jeden záznam za riadok
+ * suroviny v recepte. Z nich sa vždy znova spočíta množstvo na kúpu (pridanie aj odobratie receptu), v zozname
+ * sa ukážu po receptoch („Maslo – potrebné 1 lyžica“ pod Pizzou) a v nákupe ako rozpis pri súčte.
+ */
+export type Need = { r: string; n: string; k: string; f: string | null; q: number; u: string };
+
+export const needsOf = (row: Row): Need[] => row.sources.map((x) => ({ r: x.recipeId, n: x.recipeName, k: row.key, f: row.food, q: x.qty, u: x.unit }));
+
+/** needs z databázy (jsonb) – len platné záznamy; nič = null (vlastná alebo staršia položka). */
+export function itemNeeds(item: { needs?: unknown }): Need[] | null {
+  const v = item.needs;
+  if (!Array.isArray(v)) return null;
+  const out = v.filter((x): x is Need => !!x && typeof x === "object" && typeof (x as Need).r === "string" && (x as Need).r !== "");
+  return out.length ? out.map((x) => ({ r: x.r, n: x.n ?? "", k: x.k ?? "", f: x.f && FOODS[x.f] ? x.f : null, q: Number(x.q) || 0, u: x.u ?? "" })) : null;
+}
+
+/** Riadok nákupu z uložených potrieb (bez knihy receptov – recept sa medzitým mohol zmeniť alebo zmiznúť). */
+export function needsRow(name: string, cat: string, needs: Need[]): Row {
+  const sources = needs.map((x) => ({ recipeId: x.r, recipeName: x.n, qty: x.q, unit: x.u, note: "" }));
+  return groupRow(needs[0]?.k ?? "", needs[0]?.f ?? null, name, cat, sources, false);
+}
+
+/** Položka zoznamu z potrieb receptov: množstvo na kúpu, poznámka („potrebné … · na A, B“), recepty a potreby. */
+export function needsEntry(name: string, cat: string, needs: Need[]) {
+  return { ...toListEntry(needsRow(name, cat, needs)), needs };
+}
+
+/** Recepty položky v poradí, ako prišli: [{kľúč, názov}]. */
+export function needRecipes(needs: Need[]) {
+  const seen = new Map<string, string>();
+  for (const x of needs) if (!seen.has(x.r)) seen.set(x.r, x.n);
+  return [...seen].map(([key, name]) => ({ key, name }));
+}
+
+/** Koľko chce jeden recept („potrebné 1 lyžica + 150 g“, „podľa chuti“); recept bez potreby → "". */
+export function recipeNeedText(name: string, cat: string, needs: Need[], key: string) {
+  const own = needs.filter((x) => x.r === key);
+  return own.length ? buyPlan(needsRow(name, cat, own)).detail : "";
 }
 
 /* ------------------------------------------------------------------ odporúčania „Pre teba“
@@ -614,4 +756,141 @@ export function fullCost(rows: { cost: number; qty: number }[]) {
   if (!rows.length) return 0;
   const priced = rows.filter((x) => x.qty > 0 && x.cost > 0);
   return priced.length / rows.length >= PRICE_COVERAGE ? priced.reduce((s, x) => s + x.cost, 0) : 0;
+}
+
+/* ------------------------------------------------------------------ zlúčenie so zoznamom
+ * Recept pridaný do zoznamu, v ktorom už sú suroviny iných receptov: rovnaký výrobok nemá byť dvakrát
+ * („Maslo · na Slimáky“ + „Maslo · na Filety“ = 2 balenia, hoci 330 g sa zmestí do dvoch 250 g… alebo jedného).
+ * Položka zoznamu je jeden výrobok na kúpu; v needs si pamätá, koľko chce ktorý recept. Pridaný recept do nej
+ * pridá svoje potreby (pridaný znova ich nahradí) a množstvo na kúpu sa spočíta z potrieb všetkých receptov.
+ * Databáza riadok len prepíše (plan_recipes, merge_*); keď to nejde (nakupuje niekto iný), pridá samostatný riadok.
+ * Staršie položky bez needs sa zlučujú a prepočítavajú ako doteraz – z kníh receptov podľa recipe_keys/poznámky.
+ */
+export type ListItemLite = {
+  id: string; name: string; status: string; note: string | null; quantity?: number | null; unit?: string | null;
+  recipe_keys?: string[] | null; needs?: unknown; category_id?: string | null;
+};
+export type ListPlanLite = { recipeId: string; name: string; portions: number };
+export type ListEntry = Omit<ReturnType<typeof toListEntry>, "recipes" | "needs"> & {
+  recipes?: string[];
+  needs?: Need[];
+  merge_id?: string; merge_quantity?: number; merge_unit?: string; merge_note?: string;
+  merge_keys?: string[] | null; merge_expect?: string[] | null; merge_needs?: Need[];
+  /** riadok už je presne taký – netreba posielať */ same?: boolean;
+};
+
+const sameName = (a: string, b: string) => normalizeName(a) === normalizeName(b);
+const baseKey = (k: string) => k.split("|")[0];
+const sameKeys = (a: string[] | null | undefined, b: string[] | null | undefined) => [...(a ?? [])].sort().join("|") === [...(b ?? [])].sort().join("|");
+const sameNeeds = (a: Need[] | null, b: Need[]) => JSON.stringify(a ?? []) === JSON.stringify(b);
+
+/**
+ * Je položka zoznamu surovinou tohto receptu? Podľa uložených potrieb/kľúčov (needs, recipe_keys). Staršia
+ * položka bez kľúčov podľa poznámky „… · na A, B“ – celý názov receptu za „na “/„for “ alebo čiarkou, nie jeho časť
+ * („Palacinky“ nie je „Palacinky s džemom“).
+ */
+export function isForRecipe(item: { note: string | null; recipe_keys?: string[] | null; needs?: unknown }, key: string, name: string): boolean {
+  const nd = itemNeeds(item);
+  if (nd) return nd.some((x) => x.r === key);
+  if (item.recipe_keys) return item.recipe_keys.includes(key);
+  const note = item.note;
+  if (!note || !name) return false;
+  return ["na ", "for ", ", "].some((pre) => note.endsWith(pre + name) || note.includes(`${pre}${name}, `) || note.includes(`${pre}${name} · `));
+}
+
+/** Staršia položka (bez needs) prepočítaná z jej receptov v knihe (a pridávaných), alebo null. */
+function mergedEntry(item: ListItemLite, name: string, key: string, adds: CartEntry[], listPlans: ListPlanLite[], find: (id: string) => Recipe | undefined) {
+  const addIds = new Set(adds.map((a) => a.recipeId));
+  const cart = [...listPlans.filter((p) => !addIds.has(p.recipeId) && isForRecipe(item, p.recipeId, p.name)).map((p) => ({ recipeId: p.recipeId, portions: p.portions })), ...adds];
+  const rows = mergeIngredients(cart, find).filter((m) => (key ? baseKey(m.key) === baseKey(key) : true) && sameName(buyPlan(m).name, name));
+  // Surovina je v nákupe jeden riadok (aj pri rôznych jednotkách), takže zhoda je najviac jedna.
+  return rows.length === 1 ? toListEntry(rows[0]!) : null;
+}
+
+/**
+ * Prepis riadku na nové potreby (merge_*) a pôvodné hodnoty na „Vrátiť“. Staršia položka (bez needs) prepočítaná
+ * z knihy receptov dostane potreby tiež – ďalej sa už počíta z nich.
+ */
+function rewrite(it: ListItemLite, to: ReturnType<typeof needsEntry> | ReturnType<typeof toListEntry>, from: Need[] | null) {
+  const blank = { name: "", quantity: 0, unit: "", category_id: "", note: "", recipes: [] as string[] };
+  const merge = { merge_id: it.id, merge_quantity: to.quantity, merge_unit: to.unit, merge_note: to.note, merge_keys: to.recipes, merge_expect: it.recipe_keys ?? null, ...(to.needs?.length ? { merge_needs: to.needs } : {}) };
+  const undo: ListEntry = { ...blank, merge_id: it.id, merge_quantity: it.quantity ?? 0, merge_unit: it.unit ?? "", merge_note: it.note ?? "", merge_keys: it.recipe_keys ?? null, merge_expect: to.recipes, ...(from ? { merge_needs: from } : {}) };
+  return { merge, update: { ...blank, ...merge } as ListEntry, undo };
+}
+
+/** Položky do plan_recipes: nové riadky, alebo prepočet riadku, ktorý už v zozname je. */
+export function listEntries(rows: Row[], adds: CartEntry[], listPlans: ListPlanLite[], items: ListItemLite[] | undefined, find: (id: string) => Recipe | undefined): ListEntry[] {
+  const addIds = new Set(adds.map((a) => a.recipeId));
+  const known = [...listPlans.map((p) => ({ key: p.recipeId, name: p.name })), ...adds.map((a) => ({ key: a.recipeId, name: find(a.recipeId)?.name ?? "" }))];
+  const open = (items ?? []).filter((i) => i.status === "OPEN");
+  return rows.map((row) => {
+    const own = toListEntry(row);
+    // výrobok, ktorý už v zozname je (s potrebami receptov): rovnaký kľúč výrobku
+    const hit = open.find((i) => itemNeeds(i)?.some((x) => x.k === row.key));
+    if (hit) {
+      const had = itemNeeds(hit)!;
+      const all = [...had.filter((x) => !addIds.has(x.r)), ...own.needs];
+      const m = needsEntry(hit.name, row.cat, all);
+      const same = Number(hit.quantity ?? 0) === m.quantity && (hit.unit ?? "") === m.unit && hit.note === m.note && sameNeeds(had, all);
+      return { ...own, ...rewrite(hit, m, had).merge, ...(same ? { same } : {}) };
+    }
+    // staršia položka bez potrieb: podľa názvu a receptu, prepočet z knihy receptov
+    const old = open.find((i) => !itemNeeds(i) && sameName(i.name, own.name) && known.some((p) => isForRecipe(i, p.key, p.name)));
+    const m = old ? mergedEntry(old, own.name, row.key, adds, listPlans, find) : null;
+    if (!old || !m) return own;
+    const same = Number(old.quantity ?? 0) === m.quantity && (old.unit ?? "") === m.unit && old.note === m.note && (!old.recipe_keys || sameKeys(old.recipe_keys, m.recipes));
+    return { ...own, ...rewrite(old, m, null).merge, ...(same ? { same } : {}) };
+  });
+}
+
+/**
+ * Recept preč zo zoznamu: čo sa zmaže (položky len pre tento recept), čo sa prepočíta (spoločné s inými receptami –
+ * množstvo len pre zvyšné) a pôvodné hodnoty prepočtov na „Vrátiť“. Kúpené položky ostávajú (sú v košíku).
+ * `only` = len tieto položky (odobratie jednej suroviny z receptu v zozname).
+ */
+export function recipeRemoval(
+  items: (ListItemLite & { quantity: number | null; unit: string | null })[],
+  removed: { key: string; name: string },
+  listPlans: ListPlanLite[],
+  find: (id: string) => Recipe | undefined,
+  only?: Set<string>,
+) {
+  const rest = listPlans.filter((p) => p.recipeId !== removed.key);
+  const del: string[] = [];
+  const updates: ListEntry[] = [];
+  const undo: ListEntry[] = [];
+  const kept: { id: string; name: string; others: string[] }[] = [];
+  for (const it of items) {
+    if (it.status !== "OPEN" || (only && !only.has(it.id)) || !isForRecipe(it, removed.key, removed.name)) continue;
+    const nd = itemNeeds(it);
+    if (nd) {
+      const left = nd.filter((x) => x.r !== removed.key);
+      if (!left.length) {
+        del.push(it.id);
+        continue;
+      }
+      const r = rewrite(it, needsEntry(it.name, it.category_id ?? "other", left), nd);
+      updates.push(r.update);
+      undo.push(r.undo);
+      kept.push({ id: it.id, name: it.name, others: needRecipes(left).map((x) => x.name) });
+      continue;
+    }
+    // staršia položka: spoločná s iným receptom zo zoznamu sa prepočíta z knihy, inak sa zmaže
+    const others = rest.filter((p) => isForRecipe(it, p.recipeId, p.name));
+    const m = others.length ? mergedEntry(it, it.name, "", [], rest, find) : null;
+    if (!others.length) del.push(it.id);
+    else if (m) {
+      const r = rewrite(it, m, null);
+      updates.push(r.update);
+      undo.push(r.undo);
+      kept.push({ id: it.id, name: it.name, others: others.map((p) => p.name) });
+    } else kept.push({ id: it.id, name: it.name, others: others.map((p) => p.name) });
+  }
+  return { del, updates, undo, kept };
+}
+
+/** Zmazaná položka (remove_list_recipe → removed) späť do zoznamu pri „Vrátiť“. */
+export function restoreEntry(x: { name: string; quantity: number | null; unit: string | null; note: string | null; category_id: string; recipe_keys?: string[] | null; needs?: unknown }): ListEntry {
+  const nd = itemNeeds(x);
+  return { name: x.name, quantity: x.quantity ?? 1, unit: x.unit ?? "", category_id: x.category_id, note: x.note ?? "", recipes: x.recipe_keys ?? undefined, ...(nd ? { needs: nd } : {}) };
 }

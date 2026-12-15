@@ -14,14 +14,15 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
-import { useMissingSizes, useOverview, type Overview } from "./api";
+import { useEstimateAccuracy, useMissingSizes, useOverview, usePackReview, type Overview } from "./api";
+import { AccuracyCard } from "./accuracy";
 import { BudgetSheet, CatRows, MissingReceipts, cat, perTitle, usePer, type Per } from "./money";
 import { DaysCard, Donut, PaceCard, Timeline } from "./charts";
 import { useTimeline } from "./timeline";
 import { monthName } from "./period";
 
 /** „Oplatí sa vedieť“: zdraženie / zlacnenie, čo asi dochádza a výrobky bez veľkosti balenia. */
-function insights(o: Overview, missing: number) {
+function insights(o: Overview, missing: number, review: number) {
   const out: { key: string; e: string; t: string; d: string; to: string }[] = [];
   for (const p of o.price_changes.filter((x) => x.kind === "CHANGE").slice(0, 2)) {
     const pct = Math.round(p.change * 100);
@@ -42,7 +43,9 @@ function insights(o: Overview, missing: number) {
       to: `/analytics/product/${r.product_id}`,
     });
   }
-  if (missing > 0) out.push({ key: "sizes", e: "tag", t: tn("mn.insSizes", missing), d: t("mn.insSizesD"), to: "/analytics/sizes" });
+  // odpovede z obchodu na kontrolu majú prednosť pred „doplň veľkosť“ (rovnaká stránka Spresniť výrobky)
+  if (review > 0) out.push({ key: "pack", e: "tag", t: tn("mn.insPack", review), d: t("mn.insPackD"), to: "/analytics/sizes" });
+  else if (missing > 0) out.push({ key: "sizes", e: "tag", t: tn("mn.insSizes", missing), d: t("mn.insSizesD"), to: "/analytics/sizes" });
   return out.slice(0, 3);
 }
 
@@ -54,6 +57,8 @@ export function MoneyPage() {
   const ov = useOverview(household.id, period);
   const tl = useTimeline(household.id, per, off, show);
   const missing = useMissingSizes(household.id).data?.length ?? 0;
+  const review = (usePackReview(household.id).data?.answers ?? []).filter((a) => a.state === "conflict" || a.state === "unmatched").length;
+  const acc = useEstimateAccuracy(household.id).data ?? [];
   const [budgetOpen, setBudgetOpen] = useState(false);
   // Ručný výdavok bez bločku (trh, hotovosť…) – priamo z Výdavkov, kam patrí.
   const [manualOpen, setManualOpen] = useState(false);
@@ -70,12 +75,12 @@ export function MoneyPage() {
   const stores = o?.stores ?? [];
   const openCat = (id: string) => navigate(`/analytics/category/${id}${qs}`);
   const openStore = (key: string) => navigate(`/analytics/store/${encodeURIComponent(key)}${qs}`);
-  const ins = o && off === 0 ? insights(o, missing) : [];
+  const ins = o && off === 0 ? insights(o, missing, review) : [];
 
   // Porovnanie: rovnaké dni minulého obdobia; bez neho, kým v minulom období ešte neboli bločky.
   const noCompare = !!tl.first && tl.first > period.prevFrom;
   const prev = o?.prev_to_date ?? o?.prev_total ?? 0;
-  const prevLabel = o?.prev_to_date != null && o.prev_cut ? t("mn.toDay", { date: formatCalendarDate(o.prev_cut, { day: "numeric", month: "numeric" }) }) : per === "month" ? monthName(Number(period.prevFrom.slice(5, 7))) : per === "year" ? period.prevFrom.slice(0, 4) : t("mn.weekBefore");
+  const prevLabel = o?.prev_to_date != null && o.prev_cut ? t(per === "year" ? "mn.toDayLastYear" : "mn.toDay", { date: formatCalendarDate(o.prev_cut, { day: "numeric", month: "numeric" }) }) : per === "month" ? monthName(Number(period.prevFrom.slice(5, 7))) : per === "year" ? period.prevFrom.slice(0, 4) : t("mn.weekBefore");
   const d = total - prev;
   const cmp = !o ? null : noCompare ? { dir: 0, txt: t("mn.cmpNone", { date: formatCalendarDate(tl.first!, { day: "numeric", month: "numeric", year: "numeric" }) }) } : Math.abs(d) < 1 ? { dir: 0, txt: t("mn.cmpSame", { prev: prevLabel }) } : { dir: d > 0 ? 1 : -1, amt: eur0(Math.abs(d)), txt: t(d > 0 ? "mn.cmpUp" : "mn.cmpDown", { prev: prevLabel }) };
 
@@ -327,6 +332,7 @@ export function MoneyPage() {
                 ))}
               </>
             )}
+            {off === 0 && <AccuracyCard trips={acc} g={g} />}
             <div className={`lst${g ? " glass2" : ""}`}>
               <button type="button" className="row tap" onClick={() => navigate("/receipts")}>
                 <span className="th">

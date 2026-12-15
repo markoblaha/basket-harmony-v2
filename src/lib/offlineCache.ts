@@ -7,7 +7,7 @@ import { dehydrate, hydrate, type QueryClient } from "@tanstack/react-query";
 
 const KEY = "bh.cache.v1";
 /** Ktoré údaje majú zmysel bez signálu (podľa prvej časti kľúča dopytu). */
-const KEEP = new Set(["lists", "items", "hub-sessions", "session", "requests", "households", "members", "profiles", "item-catalog", "frequent", "staples", "list-stats"]);
+const KEEP = new Set(["lists", "items", "hub-sessions", "session", "requests", "households", "members", "profiles", "item-catalog", "frequent", "staples", "list-stats", "recipe-plans"]);
 /** Staršie ako 7 dní sa nepoužijú (mohli by mýliť). */
 const MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 

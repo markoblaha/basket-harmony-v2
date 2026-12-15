@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import { Check, ChevronRight, House, Plus, ShoppingBasket, X } from "lucide-react";
+import { tabState, useBack } from "@/components/navStack";
+import { Check, ChevronRight, House, Plus, ShoppingBasket, X } from "../../components/icons";
 import { BottomSheet, CatIcon, Empty, ScreenHeader, Seg, SheetHeader, Stepper, StoreBadge, haptic } from "@/components/kit";
 import { cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { listRecipeNames, useListTitle } from "@/features/lists/useListTitle";
+import { shortDish } from "@/lib/dishName";
+import { useListEntries } from "./useListEntries";
 import { useProfiles } from "@/features/household/api";
 import { useHubSessions, useListStats, useLists } from "@/features/lists/api";
 import { listDay } from "@/features/lists/dates";
@@ -15,10 +19,10 @@ import { errorMessage } from "@/lib/errors";
 import { parseItemInput } from "@/lib/parseItem";
 import { shortName } from "@/lib/shortName";
 import { t, tn } from "@/i18n";
-import { usePlanRecipes, useRecipes } from "./api";
+import { usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { cart, useCart, type CartState } from "./cart";
 import { Cover, NoTabScreen } from "./common";
-import { buyPlan, formatAmount, mergeIngredients, recipeMeta, toListEntry, type Row } from "./logic";
+import { buyPlan, formatAmount, mergeIngredients, recipeMeta, rowAmount, type Row } from "./logic";
 import { NutritionSheet } from "./RecipePage";
 import type { Recipe } from "./types";
 import { orderStores, useSetting } from "@/lib/settings";
@@ -53,6 +57,7 @@ function Mark({ x }: { x: Marked }) {
 
 /** R5 – „Čo máš doma?“ Spojené suroviny všetkých receptov z košíka. */
 export function CartPage() {
+  const back = useBack();
   const { household } = useHousehold();
   const navigate = useNavigate();
   const toast = useToast();
@@ -97,7 +102,7 @@ export function CartPage() {
     return (
       <NoTabScreen>
         <div className="rc-full-scroll">
-        <ScreenHeader onBack={() => navigate(-1)} title={t("rc.cartEmptyTitle")} />
+        <ScreenHeader onBack={back.go} title={t("rc.cartEmptyTitle")} />
         <Empty
           icon={ShoppingBasket}
           title={t("rc.cartEmpty")}
@@ -116,7 +121,7 @@ export function CartPage() {
   return (
     <NoTabScreen>
       <div className="rc-full-scroll">
-      <ScreenHeader onBack={() => navigate(-1)} title={t("rc.whatAtHome")} sub={t("rc.step1", { what: `${tn("rc.ingFor", recipes.length)} · ${recipes.length}` })} />
+      <ScreenHeader onBack={back.go} title={t("rc.whatAtHome")} sub={t("rc.step1", { what: `${tn("rc.ingFor", recipes.length)} · ${recipes.length}` })} />
       <div className="stack g-16" style={{ padding: "0 16px" }}>
         <span className="field-label" style={{ marginBottom: -8 }}>{t("rc.recipesInShop")}</span>
         <div className="row wrap g-8">
@@ -169,7 +174,7 @@ export function CartPage() {
                   <CatIcon id={row.cat} size="sm" /> {category(row.cat).name}
                 </span>
                 <span className="rc-name">{row.name}</span>
-                <span className="t-sm num">{formatAmount(row.qty, row.unit)}</span>
+                <span className="t-sm num">{rowAmount(row)}</span>
                 <span className="grow" />
                 <span className="row g-6">
                   {isHome ? (
@@ -259,7 +264,7 @@ function SourcesSheet({ rowKey, onClose }: { rowKey: string | null; onClose: () 
     <BottomSheet open={!!row} onClose={onClose} label={row?.name ?? ""}>
       {row && plan && (
         <>
-          <SheetHeader title={row.name} sub={t("rc.total", { qty: formatAmount(row.qty, row.unit) })} onClose={onClose} />
+          <SheetHeader title={row.name} sub={t("rc.total", { qty: rowAmount(row) })} />
           <div className="sheet-body stack g-12">
             <div className="cells">
               {row.sources.map((src, i) => {
@@ -309,6 +314,8 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
   const sessions = useHubSessions(household.id);
   const profiles = useProfiles().data;
   const plan = usePlanRecipes(household.id);
+  const listName = useListTitle(household.id);
+  const plansAll = useRecipePlans(household.id).data ?? [];
   const names = recipes.map((x) => x.r.name);
   const openLists = (lists.data ?? []).filter((l) => !l.is_archived && !l.completed_at);
   const [mode, setMode] = useState<"new" | "existing">("new");
@@ -322,20 +329,29 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
   const [date, setDate] = useState<string | null>(iso(new Date()));
   const [picked, setTarget] = useState<string | null>(null);
   const target = picked ?? openLists[0]?.id ?? null;
+  // do existujúceho zoznamu: rovnaké suroviny, ktoré tam už sú pre iný recept, sa zlúčia do jedného riadku
+  const entriesFor = useListEntries(household.id, mode === "existing" ? target : null);
 
-  const entries = [...buy.map(toListEntry), ...extras.map((x) => ({ name: x.name, quantity: x.qty, unit: x.unit, category_id: x.cat, note: "" }))];
+  const extraEntries = extras.map((x) => ({ name: x.name, quantity: x.qty, unit: x.unit, category_id: x.cat, note: "" }));
+  const nEntries = buy.length + extraEntries.length;
   const sess = target ? sessions.data?.find((s) => s.list_id === target) : undefined;
   const viaRequest = mode === "existing" && !!sess && sess.shopper_id !== me;
 
-  const finish = () => {
+  const finish = async () => {
     // Názov zoznamu v aplikácii je obchod; vlastný názov (recepty) ide do poznámky.
     const title = name.trim() || names.join(", ");
     const newList = mode === "new" ? { name: (store ?? title).slice(0, 60), planned_for: date, note: store ? title : "" } : null;
+    let items: Awaited<ReturnType<typeof entriesFor>>;
+    try {
+      items = [...(await entriesFor(buy, recipes.map((x) => ({ recipeId: x.recipeId, portions: x.portions })))), ...extraEntries];
+    } catch (e) {
+      return toast.show(errorMessage(e), "error");
+    }
     plan.mutate(
       {
         listId: mode === "existing" ? target : null,
         newList,
-        items: entries,
+        items,
         recipes: recipes.map((x) => ({ key: x.recipeId, name: x.r.name, portions: x.portions })),
       },
       {
@@ -347,7 +363,7 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
             "success",
           );
           // späť na prehľad zoznamov – nový (doplnený) zoznam sa krátko rozsvieti
-          navigate("/lists", { replace: true, state: { highlight: res.list_id } });
+          navigate("/lists", { replace: true, state: tabState({ highlight: res.list_id }) });
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
       },
@@ -365,7 +381,7 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
 
   return (
     <BottomSheet open={open} onClose={onClose} label={t("rc.whereTo")}>
-      <SheetHeader title={t("rc.whereTo")} sub={t("rc.step2", { buy: tn("shop.itemCount", entries.length), home: home.length })} onClose={onClose} />
+      <SheetHeader title={t("rc.whereTo")} sub={t("rc.step2", { buy: tn("shop.itemCount", nEntries), home: home.length })} />
       <div className="sheet-body stack g-16">
         <Seg options={[{ value: "new", label: t("rc.newList") }, { value: "existing", label: t("rc.existingList") }]} value={mode} onChange={setMode} />
         {mode === "new" ? (
@@ -402,8 +418,10 @@ function TargetSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
                 <button key={l.id} type="button" className="cell" onClick={() => setTarget(l.id)} aria-pressed={target === l.id}>
                   <StoreBadge name={l.name} />
                   <span className="grow stack g-2" style={{ minWidth: 0 }}>
-                    <span className="t-body fw-6 ellipsis">{l.name}</span>
+                    <span className="t-body fw-6 ellipsis">{listName(l)}</span>
                     <span className="t-sm t-2">{listDay(l)} · {tn("shop.itemCount", stats.data?.get(l.id)?.open ?? 0)}</span>
+                    {/* recepty, ktoré už v zozname sú – rozlíšia aj dva „Nákupy na 2 recepty“ */}
+                    {listRecipeNames(l.id, plansAll).length > 0 && <span className="t-sm t-2 ellipsis">{listRecipeNames(l.id, plansAll).map(shortDish).join(", ")}</span>}
                     {ss && <span className="badge b-violet" style={{ alignSelf: "flex-start" }}>{t("ls.someoneShops", { name: shortName(profiles?.get(ss.shopper_id) ?? "") })}</span>}
                   </span>
                   {target === l.id && <Check size={20} />}
@@ -449,7 +467,7 @@ function AddRecipeSheet({ open, onClose }: { open: boolean; onClose: () => void 
     <BottomSheet open={open} onClose={close} label={t("rc.addAnother")}>
       {pick ? (
         <>
-          <SheetHeader title={pick.name} sub={t("rc.howManyPortions")} onClose={close} />
+          <SheetHeader title={pick.name} sub={t("rc.howManyPortions")} />
           <div className="sheet-body stack g-16">
             <div className="row g-8">
               <div className="row g-6 grow">
@@ -469,7 +487,7 @@ function AddRecipeSheet({ open, onClose }: { open: boolean; onClose: () => void 
         </>
       ) : (
         <>
-          <SheetHeader title={t("rc.addAnother")} sub={t("rc.addAnotherSub")} onClose={close} />
+          <SheetHeader title={t("rc.addAnother")} sub={t("rc.addAnotherSub")} />
           <div className="sheet-body stack g-12">
             <input className="input" placeholder={t("rc.searchRecipe")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("rc.searchRecipe")} />
             <div className="cells">

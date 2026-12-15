@@ -1,6 +1,8 @@
 /**
  * Tok nákupu cez obrazovky, ako ho robí človek: nový zoznam → 3 položky (písaním) → Nakupovať →
- * všetko do košíka → Dokončiť nákup → Teraz nie → zoznam je v Histórii nákupov.
+ * Dokončiť skôr („Ukončiť nákup?“, Späť) → Domov počas nákupu (zoznam len v „Aktívne nákupy“) → „Ukončiť nákup?“ →
+ * Upraviť zoznam (doplniť banány, vrátiť položku z košíka, Pokračovať) → zvyšok do košíka → koncová obrazovka s taškou sama → Späť k nákupu →
+ * Dokončiť nákup → Bloček neskôr (Domov rozsvieti pásik chýbajúcich bločkov) → zoznam je v Histórii nákupov.
  * Zapisuje do testovacej databázy (vznikne zoznam „Tok nákupu …“ v testovacej domácnosti).
  *
  * Spustenie: E2E_EMAIL=… E2E_PASSWORD=… node testy/nakup.cjs [adresa] [priečinok na fotky]
@@ -31,7 +33,7 @@ if (!EMAIL || !PASSWORD) {
   page.on("pageerror", (e) => errs.push(`js: ${e.message}`));
   page.on("response", (r) => { if (r.status() >= 400 && /supabase\.co/.test(r.url())) errs.push(`http ${r.status()}: ${r.url().replace(/\?.*/, "").slice(-70)}`); });
 
-  const name = `Tok nákupu ${new Date().toISOString().slice(5, 16).replace("T", " ")}`;
+  const name = `Tok nákupu ${new Date().toISOString().slice(5, 19).replace("T", " ")}`;
   const items = ["mlieko", "chlieb", "2 jablká"];
   let n = 0;
   const step = async (title, fn) => {
@@ -90,20 +92,95 @@ if (!EMAIL || !PASSWORD) {
     await page.getByRole("button", { name: /Nakupovať/ }).first().click();
     await page.getByRole("button", { name: /Odškrtni|Dokončiť nákup/ }).first().waitFor({ timeout: 10000 });
   });
-  await step("všetko do košíka", async () => {
-    // ťuk = položka sa označí a po chvíli presunie do košíka (druhý ťuk by ju vrátil)
-    for (let i = 0; i < 10; i++) {
-      const row = page.locator('.lst [role="checkbox"][aria-checked="false"]').first();
-      if (!(await row.count())) break;
-      await row.click();
-      await page.waitForTimeout(400);
+  await step("Dokončiť pred poslednou položkou → „Ukončiť nákup?“ → Späť k nákupu", async () => {
+    // dve položky do košíka, tretia ostane – ručné ukončenie ukáže pokojnú obrazovku s voľbou „nechať na budúce“
+    for (let i = 0; i < 2; i++) {
+      await page.locator('.lst [role="checkbox"][aria-checked="false"]').first().click();
+      await page.waitForTimeout(1500);
     }
-    await page.getByRole("button", { name: "Dokončiť nákup", exact: true }).waitFor({ timeout: 10000 });
+    await page.getByRole("button", { name: /Dokončiť nákup · ešte 1/ }).click();
+    await page.getByRole("region", { name: "Ukončiť nákup?" }).getByText("Nechať v zozname na budúce").waitFor({ timeout: 5000 });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: path.join(OUT, "koniec-rucne.png") });
+    await page.getByRole("button", { name: "Späť k nákupu" }).click();
+    await page.getByRole("region", { name: "Ukončiť nákup?" }).waitFor({ state: "detached", timeout: 5000 });
   });
-  await step("Dokončiť nákup → Teraz nie", async () => {
+  await step("Domov počas nákupu: zoznam je len v „Aktívne nákupy“, nie aj v skupine Nákupy", async () => {
+    const url = page.url();
+    await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+    await page.getByText("Aktívne nákupy").waitFor({ timeout: 10000 });
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(OUT, "domov-pocas-nakupu.png") });
+    const inLive = await page.locator(".hgroup, section").filter({ hasText: "Aktívne nákupy" }).count();
+    if (!inLive) throw new Error("chýba skupina Aktívne nákupy");
+    // skupina Nákupy (ak je) nesmie ukazovať tento zoznam
+    const shopGroup = page.locator("section, .hgroup").filter({ has: page.getByText("Nákupy", { exact: true }) });
+    for (let i = 0; i < (await shopGroup.count()); i++) {
+      const txt = await shopGroup.nth(i).innerText();
+      if (!txt.includes("Aktívne nákupy") && txt.includes(name)) throw new Error("zoznam je aj v skupine Nákupy");
+    }
+    await page.goto(url, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /Dokončiť nákup · ešte 1/ }).waitFor({ timeout: 10000 });
+  });
+  await step("„Ukončiť nákup?“ → Upraviť zoznam → doplniť banány, vrátiť chlieb z košíka → Pokračovať", async () => {
+    await page.getByRole("button", { name: /Dokončiť nákup · ešte 1/ }).click();
+    const fin = page.getByRole("region", { name: "Ukončiť nákup?" });
+    await fin.waitFor({ timeout: 5000 });
+    await page.waitForTimeout(1200);
+    await fin.getByRole("button", { name: "Upraviť zoznam" }).click();
+    await page.getByText("Nákup beží. Doplň alebo uprav položky").waitFor({ timeout: 5000 });
+    const box = page.locator('input[enterkeyhint="done"]').last();
+    await box.click();
+    await box.fill("banány");
+    await box.press("Enter");
+    await page.waitForTimeout(900);
+    await box.blur();
+    await page.locator(".lst .row", { hasText: "Banány" }).first().waitFor({ timeout: 10000 });
+    await page.locator(".done-lst .row", { hasText: "Chlieb" }).getByRole("button", { name: "Vrátiť do zoznamu" }).click();
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: path.join(OUT, "uprava-pocas-nakupu.png") });
+    await page.getByRole("button", { name: /^Pokračovať/ }).first().click();
+    for (const w of ["Banány", "Chlieb"]) await page.locator('.lst [role="checkbox"]', { hasText: w }).first().waitFor({ timeout: 8000 });
+    await page.getByRole("button", { name: /Dokončiť nákup · ešte 3/ }).waitFor({ timeout: 5000 });
+  });
+  await step("lišta nákupu: Upraviť zoznam → Pokračovať", async () => {
+    await page.getByRole("button", { name: "Upraviť zoznam" }).click();
+    await page.getByText("Nákup beží. Doplň alebo uprav položky").waitFor({ timeout: 5000 });
+    await page.getByRole("button", { name: /^Pokračovať/ }).first().click();
+    await page.getByRole("button", { name: /Dokončiť nákup · ešte 3/ }).waitFor({ timeout: 5000 });
+  });
+  await step("posledné položky → sama sa ukáže koncová obrazovka s taškou", async () => {
+    for (let i = 0; i < 2; i++) {
+      await page.locator('.lst [role="checkbox"][aria-checked="false"]').first().click();
+      await page.waitForTimeout(1500);
+    }
+    await page.locator('.lst [role="checkbox"][aria-checked="false"]').first().click();
+    const fin = page.getByRole("region", { name: "Všetko je v taške" });
+    await fin.waitFor({ timeout: 8000 });
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: path.join(OUT, "koniec-taska-pocas.png") });
+    await page.getByRole("button", { name: "Bloček neskôr" }).waitFor({ timeout: 6000 });
+    await page.waitForTimeout(800);
+    await fin.getByText("4/4").waitFor({ timeout: 3000 });
+  });
+  await step("Späť k nákupu → košík rozbalený (dá sa vrátiť položka), Dokončiť nákup → taška (ťuk preskočí animáciu)", async () => {
+    await page.getByRole("button", { name: "Späť k nákupu" }).click();
+    await page.getByRole("button", { name: "Banány – vrátiť z košíka" }).waitFor({ timeout: 5000 });
     await page.getByRole("button", { name: "Dokončiť nákup", exact: true }).click();
-    await page.getByRole("button", { name: "Teraz nie" }).click();
-    await page.waitForTimeout(1500);
+    const fin = page.getByRole("region", { name: "Všetko je v taške" });
+    await fin.waitFor({ timeout: 5000 });
+    await page.mouse.click(196, 300);
+    await page.getByRole("button", { name: "Bloček neskôr" }).waitFor({ timeout: 1500 });
+  });
+  await step("Bloček neskôr → Domov, rozsvieti sa pásik chýbajúcich bločkov s týmto nákupom", async () => {
+    await page.getByRole("button", { name: "Bloček neskôr" }).click();
+    await page.waitForURL((u) => u.pathname === "/", { timeout: 10000 });
+    const card = page.locator(".hrow.warn.hhl");
+    await card.waitFor({ timeout: 8000 });
+    await card.getByText("Nové").waitFor({ timeout: 3000 });
+    await card.getByText(name).waitFor({ timeout: 3000 });
+    await page.waitForTimeout(1400);
+    await page.screenshot({ path: path.join(OUT, "domov-chyba-blocek.png") });
   });
   await step("zoznam je v Histórii nákupov", async () => {
     await page.goto(`${BASE}/history`, { waitUntil: "networkidle" });
