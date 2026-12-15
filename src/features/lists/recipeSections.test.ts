@@ -83,6 +83,21 @@ describe("aktívny nákup – jeden riadok na výrobok", () => {
     expect(nb(shopGroups([r, item("a", "Zemiaky", "produce")])[0]!.amount)).toBe("500 g + 1 ks");
     expect(nb(shopGroups([r, item("a", "Zemiaky", "produce", null, { quantity: 1, unit: "kg" })])[0]!.amount)).toBe("1,5 kg");
   });
+  it("pokyn 15. 12.: 500 g na recept + 500 g pre mňa = 1 kg; 1 kus pre mňa ostane vedľa (na dvoch riadkoch)", () => {
+    const r = item("r", "Zemiaky", "produce", [need("b", "Bryndzové halušky", "zemiaky", 500, "g")]);
+    const g = shopGroups([r, item("a", "Zemiaky", "produce", null, { quantity: 500, unit: "g" })])[0]!;
+    expect(nb(g.amount)).toBe("1 kg");
+    expect(g.own.map(nb)).toEqual(["500 g"]);
+    const k = shopGroups([r, item("a", "zemiaky", "produce")])[0]!;
+    expect(k.amountParts.map(nb)).toEqual(["500 g", "1 ks"]);
+    expect(k.own.map(nb)).toEqual(["1 ks"]);
+  });
+  it("tvar slova nerozdelí výrobok (Pomaranče z receptu + Pomaranč pre mňa = jeden riadok)", () => {
+    const r = item("r", "Pomaranče", "produce", [need("m", "Mexické kura", "pomaranc", 2, "ks")]);
+    const gs = shopGroups([r, item("a", "Pomaranč", "produce")]);
+    expect(gs).toHaveLength(1);
+    expect(nb(gs[0]!.amount)).toBe("3 ks");
+  });
   it("bez čísla v recepte a bez vlastnej položky ukáže text receptu", () => {
     const r = item("r", "Petržlenová vňať", "produce", [need("mex", "Mexické fajitas", "petrzlen", 0, "")]);
     expect(nb(shopGroups([r])[0]!.amount)).toBe("bez množstva");

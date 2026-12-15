@@ -7,6 +7,10 @@
  *  vpravo súčet „recept + 4 ks“ v jednom čísle, „4 ks pre teba“ raz, žiadne „+ 1 ks + 1 ks“; pomaranč „1 kg + 2 ks“;
  *  názvy sa nelámu v strede slova; lišta: celý názov zoznamu, nič sa neprekrýva, recepty sa vysunú tesne pod lištou
  *  postupu a posúvajú sa v nej; svetlý aj tmavý vzhľad, úzky aj široký telefón.
+ *  Doplnené 15. 12. (pokyn „500 g na recept + 500 g pre mňa = 1 kg, kus pre mňa ostane kus“): pri mlieku „Aj pre mňa“
+ *  ponúkne „+ 1 ks“ aj „+ 250 ml“; ml sa v databáze aj v nákupe sčítajú s ml (aj napísané „… 250 ml“), kus ostane
+ *  zvlášť a v nákupe je na druhom riadku („+ 1 ks“). Počty: „Zostáva N“ v lište = „ešte N“ na tlačidle; košík po
+ *  výrobkoch; bodka na čiare postupu je malá.
  * Zapisuje do testovacej DB (zoznam v testovacej domácnosti, na konci sa nákup ukončí, zoznam archivuje, plán zruší).
  *
  * Spustenie: E2E_EMAIL=… E2E_PASSWORD=… node testy/nakup-moje.cjs [adresa] [priečinok na fotky]
@@ -152,13 +156,49 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     return `${o.map((x) => `${Number(x.quantity)} ${x.unit ?? "ks"}`).join(" + ")}; „Vajcia“ na obrazovke ${eggsInMine}×`;
   });
 
+  let milkNeed = 0, milkName = "";
+  await step("Mlieko: „Aj pre mňa“ ponúkne „+ 1 ks“ aj „+ ml receptu“; ml sa sčítajú (aj napísané), kus ostane zvlášť", async () => {
+    const milk = (await rowsOf(listId)).find((r) => /^Mlieko/.test(r.name) && r.needs);
+    expect(milk, "v zozname nie je mlieko z receptu");
+    milkName = milk.name;
+    milkNeed = milk.needs.reduce((s, x) => s + (x.u === "ml" ? Number(x.q) : x.u === "l" ? Number(x.q) * 1000 : 0), 0);
+    expect(milkNeed > 0, `mlieko z receptu bez ml: ${JSON.stringify(milk.needs)}`);
+    const row = page.locator(".rp-row", { has: page.locator(".tx > b", { hasText: milkName }) }).first();
+    await row.click();
+    await page.getByRole("button", { name: "Aj pre mňa" }).first().click();
+    const pick = page.getByRole("group", { name: "Pre mňa navyše:" });
+    await pick.waitFor({ timeout: 5000 });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(OUT, "aj-pre-mna-vyber.png") });
+    expect(await pick.getByRole("button", { name: "Pridať pre mňa 1 ks" }).count(), "v ponuke chýba „+ 1 ks“");
+    await pick.getByRole("button", { name: `Pridať pre mňa ${milkNeed} ml` }).click();
+    const mine = () => ownOf(listId, new RegExp(`^${milkName}$`, "i"));
+    await until(async () => { const o = await mine(); return o.length === 1 && o[0].unit === "ml" && Number(o[0].quantity) === milkNeed; }, `vlastné mlieko nie je ${milkNeed} ml`);
+    await typeAdd(`${milkName} ${milkNeed} ml`);
+    await until(async () => { const o = await mine(); return o.length === 1 && Number(o[0].quantity) === 2 * milkNeed; }, "napísané ml sa nepripočítali k ml");
+    await page.keyboard.press("Escape").catch(() => {});
+    await page.goto(`${BASE}/lists/${listId}`, { waitUntil: "networkidle" });
+    await page.locator(".rp-row", { has: page.locator(".tx > b", { hasText: milkName }) }).first().click();
+    await page.getByRole("button", { name: "Aj pre mňa" }).first().click();
+    await page.getByRole("group", { name: "Pre mňa navyše:" }).getByRole("button", { name: "Pridať pre mňa 1 ks" }).click();
+    const o = await until(async () => { const x = await mine(); return x.length === 2 ? x : null; }, "kus mlieka nevznikol ako samostatná položka");
+    const want = `${2 * milkNeed} ml + 1 ks pre teba`;
+    let hint = "";
+    await until(async () => {
+      hint = nb(await page.locator(".rp-row", { has: page.locator(".tx > b", { hasText: milkName }) }).first().locator(".rp-me").innerText().catch(() => ""));
+      return hint === want;
+    }, `v zozname pri mlieku „${hint}“, čakané „${want}“`).catch(() => { throw new Error(`v zozname pri mlieku „${hint}“, čakané „${want}“`); });
+    return `DB: ${o.map((x) => `${Number(x.quantity)} ${x.unit ?? "ks"}`).join(" a ")}; v zozname „${hint}“`;
+  });
+
+  const amtOf = async (row) => (await row.locator(".shamt > b").allInnerTexts()).map(nb);
   const shopRow = (re) => page.locator(".scr.shop .row.tap", { has: page.locator(".stk", { hasText: re }) });
   await step("Aktívny nákup: vajcia jeden riadok, súčet v jednom čísle, „4 ks pre teba“ raz", async () => {
     await page.getByRole("button", { name: /Nakupovať/ }).first().click();
     await page.locator(".scr.shop").waitFor({ timeout: 10000 });
     const rows = shopRow(/^Vajcia/);
     await until(async () => (await rows.count()) === 1, "vajcia nie sú jeden riadok");
-    const amt = nb(await rows.first().locator(".shamt > b").innerText());
+    const amt = (await amtOf(rows.first())).join(" ");
     expect(amt === `${eggNeed + 4} ks`, `vajcia vpravo „${amt}“, čakané „${eggNeed + 4} ks“`);
     const sub = nb(await rows.first().locator(".rp-src").innerText());
     expect((sub.match(/pre teba/g) ?? []).length === 1 && /4 ks pre teba/.test(sub), `rozpis vajec: „${sub}“`);
@@ -166,11 +206,30 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     return `vpravo „${amt}“, pod názvom „${sub}“`;
   });
 
-  await step("Pomaranč: „1 kg + 2 ks“ (rôzne jednotky vedľa seba), rozpis „pre teba“ raz", async () => {
+  await step("Pomaranč: „2 ks“ a pod tým „+ 1 kg“ (rôzne jednotky na dvoch riadkoch)", async () => {
     const r = shopRow(/^Pomaran/).first();
-    const amt = nb(await r.locator(".shamt > b").innerText());
-    expect(amt === "1 kg + 2 ks" || amt === "2 ks + 1 kg", `pomaranč vpravo „${amt}“`);
-    return amt;
+    const amt = await amtOf(r);
+    expect(amt.length === 2 && amt[1].startsWith("+ ") && /^(2 ks|1 kg)$/.test(amt[0]), `pomaranč vpravo „${amt.join(" | ")}“`);
+    return amt.join(" | ");
+  });
+
+  await step("Mlieko v nákupe: recept + moje ml v jednom čísle, kus na druhom riadku", async () => {
+    const r = shopRow(new RegExp(`^${milkName}`)).first();
+    const amt = await amtOf(r);
+    const ml = 3 * milkNeed;
+    const want = ml >= 1000 ? `${String(ml / 1000).replace(".", ",")} l` : `${ml} ml`;
+    expect(amt.join(" | ") === `${want} | + 1 ks`, `mlieko vpravo „${amt.join(" | ")}“, čakané „${want} | + 1 ks“`);
+    const sub = nb(await r.locator(".rp-src").innerText());
+    expect(sub.includes(`${2 * milkNeed} ml + 1 ks pre teba`), `rozpis mlieka „${sub}“`);
+    return `${amt.join(" / ")}; „${sub}“`;
+  });
+
+  await step("Počty sedia: „Zostáva N“ v lište = „ešte N“ na tlačidle = riadky v nákupe", async () => {
+    const left = Number((nb(await page.locator(".sbar .sb-l2").innerText()).match(/Zostáva (\d+)/) ?? [])[1]);
+    const rows = await page.locator(".scr.shop .lst .row.tap").count();
+    const ring = nb(await page.locator(".sbar .sb-ring").innerText());
+    expect(left === rows, `lišta hovorí ${left}, riadkov je ${rows}`);
+    return `zostáva ${left}, riadkov ${rows}, kruh „${ring}“`;
   });
 
   await step("Názvy sa nelámu v strede slova, množstvo sa nezmenšuje na nečitateľné", async () => {
@@ -259,10 +318,19 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     await page.evaluate(() => { localStorage.setItem("bh.theme", "dark"); localStorage.setItem("bh.style", "indigo"); });
   });
 
-  await step("Odškrtnutie vajec kúpi recept aj moje položky naraz", async () => {
+  await step("Odškrtnutie vajec kúpi recept aj moje položky naraz; košík a tlačidlo počítajú výrobky", async () => {
     await page.setViewportSize({ width: 393, height: 852 });
     await shopRow(/^Vajcia/).first().click();
     await until(async () => !(await rowsOf(listId)).some((r) => /^vajc/i.test(r.name)), "nie všetky vajcia sú kúpené", 15000);
+    const cart = await until(async () => { const t = nb(await page.locator(".tgl-g .gl").innerText().catch(() => "")); return /V košíku/.test(t) ? t : null; }, "chýba „V košíku“");
+    expect(cart === "V košíku (1)", `košík: „${cart}“ (vajcia sú jeden výrobok)`);
+    const left = Number((nb(await page.locator(".sbar .sb-l2").innerText()).match(/Zostáva (\d+)/) ?? [])[1]);
+    const btn = nb(await page.locator(".dock .btn").last().innerText());
+    expect(btn === `Dokončiť nákup · ešte ${left}`, `tlačidlo „${btn}“, lišta zostáva ${left}`);
+    const dot = await page.locator(".sbar .sb-pg .hd").boundingBox();
+    expect(dot && dot.width <= 11, `bodka na čiare postupu má ${dot && Math.round(dot.width)} px`);
+    await page.locator(".sbar").screenshot({ path: path.join(OUT, "lista-bodka.png") });
+    return `${cart}, „${btn}“, bodka ${Math.round(dot.width)} px`;
   });
 
   if (errs.length) await fail(`chyby počas behu: ${errs.join(" | ")}`);

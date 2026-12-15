@@ -550,6 +550,22 @@ begin
   select count(*) into n from public.shopping_list_items where list_id = lb and public.name_key(name) = 'rozok';
   if n = 3 then report := report || E'ok: iná jednotka (kg) alebo poznámka = samostatný riadok\n';
   else report := report || 'FAIL: rožky riadkov = ' || n || E' (čakané 3)\n'; fails := fails + 1; end if;
+  -- iný tvar slova = ten istý výrobok (public.item_key, migrácia 20261215140000) – rovnako ako appka
+  res := public.add_item(lb, 'rožky', 1);
+  select count(*) into n from public.shopping_list_items where list_id = lb and public.name_key(name) = 'rozok';
+  if res ->> 'merged' = 'true' and (res ->> 'quantity')::numeric = 9 and n = 3 then
+    report := report || E'ok: „rožky“ sa pripočítajú k „Rožok“ (8 + 1 = 9 ks)\n';
+  else report := report || 'FAIL: tvar slova -> ' || res::text || ' riadkov=' || n || E'\n'; fails := fails + 1; end if;
+  -- gramy a kilá sa sčítajú v jednotke riadku; kus ku gramom ostane zvlášť (pokyn majiteľa 15. 12.)
+  perform public.add_item(lb, 'Zemiaky', 500, 'g');
+  res := public.add_item(lb, 'zemiaky', 1, 'kg');
+  if res ->> 'merged' = 'true' and (res ->> 'quantity')::numeric = 1500 and res ->> 'unit' = 'g' and (res ->> 'added')::numeric = 1000 then
+    report := report || E'ok: 500 g + 1 kg = 1500 g v jednom riadku, „added“ v jednotke riadku\n';
+  else report := report || 'FAIL: gramy + kilá -> ' || res::text || E'\n'; fails := fails + 1; end if;
+  res := public.add_item(lb, 'zemiaky', 1);
+  select count(*) into n from public.shopping_list_items where list_id = lb and public.item_key(name) = 'zemiak';
+  if res ->> 'merged' is null and n = 2 then report := report || E'ok: 1 ks ku gramom = samostatný riadok (kusy a gramy sa nesčítajú)\n';
+  else report := report || 'FAIL: kus ku gramom -> ' || res::text || ' riadkov=' || n || E'\n'; fails := fails + 1; end if;
   res := public.add_item(lb, 'Vajcia', 2);
   execute 'reset role';
   update public.shopping_list_items set recipe_keys = array['palacinky'] where id = (res ->> 'id')::uuid;

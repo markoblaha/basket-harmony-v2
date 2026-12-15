@@ -4,12 +4,11 @@
  * receptov je v zozname jedna položka (kupuje sa raz), preto je pod každým svojím receptom s jeho potrebou a
  * s „aj na: …“. Aktívny nákup ukazuje ten istý výrobok raz – súčet na kúpu a rozpis po receptoch (shopGroups).
  */
-import { normalizeName } from "@/lib/categories";
 import { t } from "@/i18n";
 import type { RecipePlan } from "@/features/recipes/api";
 import { formatAmount, isForRecipe, isFreeAmount, itemNeeds, needRecipes, recipeNeedText } from "@/features/recipes/logic";
 import { recipeAmountOf, ownAmount, type RecipeAmount } from "./amounts";
-import { countOf, isCountable } from "./qty";
+import { countOf, isCountable, itemKey, unitFactor, unitFamily } from "./qty";
 import { recipesOfNote } from "./recipeMarks";
 import { noteExtras, recipeNeed } from "./recipeNote";
 
@@ -91,6 +90,8 @@ export type ShopGroup<T> = {
   items: T[];
   /** Na kúpu spolu: „3 ks“, „500 g + 1 ks“; bez čísla text receptu („bez množstva“). */
   amount: string;
+  /** To isté po jednotkách („500 g“, „1 ks“) – v nákupe každá na svojom riadku. */
+  amountParts: string[];
   /** Suroviny z receptov: spolu a po receptoch (null = žiadna). */
   recipe: RecipeAmount | null;
   /** Vlastné položky spolu po jednotkách („2 ks“, „1 kg“) – každá jednotka raz. */
@@ -99,23 +100,26 @@ export type ShopGroup<T> = {
   older: { text: string; need: string | null; recipes: string[] }[];
 };
 
-/** Rovnaký výrobok v nákupe: oddelenie + názov (vlastné „Maslo“ aj „Maslo“ z receptov = jeden riadok). */
-export const shopKeyOf = (it: { name: string; category_id: string }) => `${it.category_id}|${normalizeName(it.name)}`;
+/**
+ * Rovnaký výrobok v nákupe: oddelenie + kľúč názvu (vlastné „Maslo“ aj „Maslo“ z receptov = jeden riadok; „Pomaranče“
+ * a „Pomaranč“ tiež) – ten istý kľúč, podľa ktorého databáza spája vlastné položky (public.item_key).
+ */
+export const shopKeyOf = (it: { name: string; category_id: string }) => `${it.category_id}|${itemKey(it.name)}`;
 
 type Part = { qty: number; unit: string };
-/** Jednotka vlastnej položky v reči receptov: bez jednotky/kusy → ks, kg → g, l → ml (aby sa dali sčítať). */
+/** Jednotka vlastnej položky v reči receptov: bez jednotky/kusy → ks, kg/dkg → g, l/dl → ml (aby sa dali sčítať). */
 function ownPart(it: { quantity: number | null; unit: string | null }): Part {
   if (isCountable(it.unit)) return { qty: countOf(it.quantity), unit: it.unit === "bal" ? "bal" : "ks" };
-  const q = Number(it.quantity) || 0;
-  if (it.unit === "kg") return { qty: q * 1000, unit: "g" };
-  if (it.unit === "l") return { qty: q * 1000, unit: "ml" };
-  return { qty: q, unit: it.unit ?? "ks" };
+  const fam = unitFamily(it.unit);
+  return { qty: countOf(it.quantity) * unitFactor(it.unit), unit: fam };
 }
-/** Sčíta rovnaké jednotky, poradie podľa prvého výskytu. */
+/** Kusy a balenia vždy na konci („500 ml + 1 ks“), nech je položka pridaná v akomkoľvek poradí; ostatné ako prišli. */
+const unitRank = (u: string) => (u === "ks" ? 1 : u === "bal" ? 2 : 0);
+/** Sčíta rovnaké jednotky; poradie ako v recepte („1 lyžica + 150 g“), kusy a balenia za nimi. */
 function sumParts(parts: Part[]): Part[] {
   const m = new Map<string, number>();
   for (const p of parts) if (p.qty > 0) m.set(p.unit, (m.get(p.unit) ?? 0) + p.qty);
-  return [...m].map(([unit, qty]) => ({ qty, unit }));
+  return [...m].map(([unit, qty]) => ({ qty, unit })).sort((a, b) => unitRank(a.unit) - unitRank(b.unit));
 }
 const fmtParts = (ps: Part[]) => ps.map((p) => formatAmount(p.qty, p.unit)).filter(Boolean).join(" + ");
 
@@ -140,8 +144,9 @@ export function shopGroups<T extends ItemLike>(items: T[]): ShopGroup<T>[] {
       } else mine.push(ownPart(it));
     }
     const rParts = (recipe?.parts ?? []).filter((p) => p.qty > 0 && !isFreeAmount(p.unit));
-    const amount = fmtParts(sumParts([...rParts, ...olderParts, ...mine])) || recipe?.total || ownAmount(its[0]!);
-    return { key, name: its[0]!.name, cat: its[0]!.category_id, items: its, amount, recipe, own: mine.length ? [fmtParts(sumParts(mine))] : [], older };
+    const sum = sumParts([...rParts, ...olderParts, ...mine]).map((p) => formatAmount(p.qty, p.unit)).filter(Boolean);
+    const amountParts = sum.length ? sum : [recipe?.total || ownAmount(its[0]!)];
+    return { key, name: its[0]!.name, cat: its[0]!.category_id, items: its, amount: amountParts.join(" + "), amountParts, recipe, own: mine.length ? [fmtParts(sumParts(mine))] : [], older };
   });
 }
 

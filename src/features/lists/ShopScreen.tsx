@@ -85,7 +85,6 @@ function CkIcon({ em, on }: { em: string; on: boolean }) {
   );
 }
 
-const qtyOf = (it: Item) => (it.quantity && it.quantity > 0 ? Number(it.quantity) : 1);
 const SEEN_REQ = new Set<string>();
 
 export function ShopScreen({
@@ -163,6 +162,7 @@ export function ShopScreen({
   // Rovnaký výrobok je v nákupe jeden riadok (vlastné „Maslo“ aj „Maslo“ z receptov): súčet na kúpu, pod ním rozpis po
   // receptoch; odškrtnutie odškrtne všetky jeho položky. Počty v hlavičke a pri oddeleniach sú výrobky, nie položky.
   const openGroups = useMemo(() => shopGroups(open), [open]);
+  const doneGroups = useMemo(() => shopGroups(done), [done]);
   const allKeys = useMemo(() => new Set(all.map(shopKeyOf)), [all]);
   const openKeys = useMemo(() => new Set(open.map(shopKeyOf)), [open]);
 
@@ -438,7 +438,11 @@ export function ShopScreen({
                             )}
                           </div>
                           <span className="rp-amt shamt">
-                            <b>{grp.amount || fmtQty(qtyOf(it), it.unit)}</b>
+                            {grp.amountParts.map((a, i) => (
+                              <b key={i} className={i ? "shamt-x" : undefined}>
+                                {i ? `+\u00a0${a}` : a}
+                              </b>
+                            ))}
                             {e ? <small>~{eur(e)}</small> : null}
                             {asking(grp.key) ? (
                               <small className="pq-mark" role="img" aria-label={t("pk.markAria")} title={t("pk.markAria")}>
@@ -493,7 +497,7 @@ export function ShopScreen({
                 <div>
                   <div className="ttl">{t("sp.allDone")}</div>
                   <div className="meta">
-                    {tn("li.items", done.length)} · ~{eur(doneV)}
+                    {tn("li.items", doneGroups.length)} · ~{eur(doneV)}
                   </div>
                 </div>
               </div>
@@ -526,21 +530,23 @@ export function ShopScreen({
               <>
                 <button type="button" className="group plain tgl-g" onClick={() => setShowDone(!showDone)} aria-expanded={showDone}>
                   <I n="check-circle" />
-                  <span className="gl">{t("sp.inCart", { n: done.length })}</span>
+                  <span className="gl">{t("sp.inCart", { n: doneGroups.length })}</span>
                   <I n={showDone ? "caret-up" : "caret-down"} w="bold" />
                 </button>
                 {showDone && (
                   <div className={`lst${gl}`}>
-                    {done.map((it) => {
-                      const key = shopKeyOf(it);
+                    {doneGroups.map((grp) => {
+                      // rovnaký výrobok raz (ako pri nákupe): súčet, vrátenie vráti všetky jeho položky
+                      const it = grp.items[0]!;
+                      const key = grp.key;
                       const ans = packOn ? answerOf(key) : null;
                       return (
-                        <div key={it.id} className="row done tap" onClick={() => unbuy(it)} role="button" aria-label={t("sp.backFromCart", { name: it.name })}>
+                        <div key={key} className="row done tap" onClick={() => grp.items.forEach(unbuy)} role="button" aria-label={t("sp.backFromCart", { name: it.name })}>
                           <CkIcon em={estimator.emoji(it.name, it.category_id)} on />
                           <div className="tx">
                             <b>{it.name}</b>
                             <span className="sub">
-                              {fmtQty(qtyOf(it), it.unit)}
+                              {grp.amount}
                               {ans ? ` · ${t("pk.answered", { size: packLabel(ans.size_value, ans.size_unit) })}` : ""}
                             </span>
                           </div>
@@ -582,7 +588,8 @@ export function ShopScreen({
             />
           ) : null}
           <Btn cls={`${open.length ? "soft" : "pri"} full big${g ? (open.length ? " gl" : " a") : ""}`} onClick={openFinish} disabled={!done.length}>
-            {open.length ? (done.length ? t("sp.finishLeft", { n: open.length }) : t("sp.tickFirst")) : t("sp.finish")}
+            {/* výrobky, nie položky – rovnako ako „Zostáva“ v lište */}
+            {open.length ? (done.length ? t("sp.finishLeft", { n: openKeys.size }) : t("sp.tickFirst")) : t("sp.finish")}
           </Btn>
         </div>
       </div>
@@ -645,11 +652,13 @@ export function FollowScreen({
   const since = new Date(session.started_at).getTime();
   const inTrip = items.filter((i) => i.status === "OPEN" || (i.status === "PURCHASED" && new Date(i.purchased_at ?? 0).getTime() >= since));
   const done = inTrip.filter((i) => i.status === "PURCHASED");
-  const fin = inTrip.length > 0 && done.length === inTrip.length;
   const doneV = done.reduce((a, i) => a + (estimator.est(i, storeKey)?.v ?? 0), 0);
-  const sorted = [...inTrip].sort((a, b) =>
-    a.status === b.status ? (b.purchased_at ?? "").localeCompare(a.purchased_at ?? "") : a.status === "OPEN" ? -1 : 1,
-  );
+  // rovnako ako u nakupujúceho: jeden riadok na výrobok so súčtom, počty vo výrobkoch
+  const openG = shopGroups(inTrip.filter((i) => i.status === "OPEN"));
+  const doneG = shopGroups([...done].sort((a, b) => (b.purchased_at ?? "").localeCompare(a.purchased_at ?? ""))).filter((x) => !openG.some((o) => o.key === x.key));
+  const sorted = [...openG, ...doneG];
+  const nAll = sorted.length;
+  const fin = nAll > 0 && openG.length === 0;
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     const v = txt.trim();
@@ -682,7 +691,7 @@ export function FollowScreen({
                 <div className="grow">
                   <div className={g ? "t1" : "t"}>{storeName(storeKey) ?? list.name}</div>
                   <div className={g ? "t2" : "s"}>
-                    {fin ? t("sp.done") : t("sp.since", { ago: ago(session.started_at) })} · <span className="nw">{t("sp.ofN", { done: done.length, n: inTrip.length })}</span>
+                    {fin ? t("sp.done") : t("sp.since", { ago: ago(session.started_at) })} · <span className="nw">{t("sp.ofN", { done: doneG.length, n: nAll })}</span>
                   </div>
                 </div>
                 <div className="ra">
@@ -692,24 +701,25 @@ export function FollowScreen({
               </div>
               {!fin && (
                 <div className={g ? "bar" : "prog"}>
-                  <i style={{ width: `${inTrip.length ? (done.length / inTrip.length) * 100 : 0}%` }} />
+                  <i style={{ width: `${nAll ? (doneG.length / nAll) * 100 : 0}%` }} />
                 </div>
               )}
             </div>
             <p className="hint c">{t("sp.live")}</p>
             <div className={`lst${g ? " glass2" : ""}`}>
-              {sorted.map((it) => {
+              {sorted.map((grp) => {
+                const it = grp.items[0]!;
                 const fresh = it.purchased_at && Date.now() - new Date(it.purchased_at).getTime() < 4000;
                 return (
-                  <div key={it.id} className={`row${it.status === "PURCHASED" ? " done" : ""}${fresh ? " flash" : ""}`}>
+                  <div key={grp.key} className={`row${it.status === "PURCHASED" ? " done" : ""}${fresh ? " flash" : ""}`}>
                     <span className="th">
                       <E k={estimator.emoji(it.name, it.category_id)} />
                     </span>
                     <div className="tx">
                       <b>{it.name}</b>
                       <span className="sub">
-                        {fmtQty(qtyOf(it), it.unit)}
-                        {it.status === "PURCHASED" && it.purchased_at ? ` · ${t("sp.inCartAgo", { ago: ago(it.purchased_at) })}` : it.added_by === me ? ` · ${t("sp.byYou")}` : ""}
+                        {grp.amount}
+                        {it.status === "PURCHASED" && it.purchased_at ? ` · ${t("sp.inCartAgo", { ago: ago(it.purchased_at) })}` : grp.items.some((x) => x.added_by === me) ? ` · ${t("sp.byYou")}` : ""}
                       </span>
                     </div>
                     {it.status === "PURCHASED" ? (

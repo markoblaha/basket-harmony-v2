@@ -109,7 +109,10 @@
 .bhm .rp-one { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600; color: var(--sec); }
 .bhm .rp-one .ell { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .bhm .rp-many { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: var(--sec); }
-.bhm .rp-pt { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.bhm .rp-pt { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-width: 0; }
+/* „1 ks + podľa potreby“ sa radšej zalomí, než by vošlo pod množstvo vpravo (snímka 15. 12., Limetka) */
+.bhm .rp-pt > b { min-width: 0; overflow-wrap: break-word; }
+.bhm .rp-pt > .rmk, .bhm .rp-pt > .ico { flex: none; }
 .bhm .rp-pt b { font-weight: 650; color: var(--sec); font-variant-numeric: tabular-nums; }
 .bhm .rp-pt .rmk + .rmk { margin-left: -2px; }
 .bhm .rp-oth { font-weight: 600; }
@@ -139,6 +142,10 @@
 .bhm .rp-xb .chip { flex: 1 1 auto; justify-content: center; height: 42px; padding: 0 12px; font-size: 14.5px; font-weight: 650; white-space: nowrap; }
 .bhm .rp-xb .chip .ico { width: 17px; height: 17px; }
 .bhm .rp-xb .rp-xm { flex: none; width: 42px; padding: 0; }
+/* „Aj pre mňa“ pri surovine v g/ml: 1 ks (v nákupe zvlášť) alebo množstvo receptu (v nákupe sa sčíta) */
+.bhm .rp-fm { flex-wrap: wrap; align-items: center; animation: rp-in 0.18s ease-out; }
+.bhm .rp-fml { flex: 1 0 100%; font-size: 13.5px; font-weight: 650; color: var(--sec); }
+.bhm .rp-fm .chip:not(.plain) { color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); font-weight: 750; }
 .bhm .rp-hm { display: inline-flex; align-items: center; gap: 5px; }
 
 /* detail položky z receptov: spolu a rozpis po receptoch namiesto − / + */
@@ -149,8 +156,10 @@
 
 /* aktívny nákup: množstvo vpravo (recepty + vlastné). Názov má vždy miesto aspoň na bežné slovo – inak sa pri dlhom
    množstve lámal v strede slova („Lime/tka“, snímky 15. 12.); množstvo sa radšej zalomí pri „+“. */
-.bhm .shamt { max-width: 40%; }
-.bhm .shamt > b { font-size: 18px; overflow-wrap: normal; }
+.bhm .shamt { max-width: 40%; min-width: 3.2em; margin-left: 4px; }
+.bhm .shamt > b { font-size: 18px; white-space: nowrap; }
+/* rôzne jednotky pod sebou: „500 g“ a pod tým „+ 1 ks“ (nie natlačené vedľa seba) */
+.bhm .shamt > b.shamt-x { margin-top: -1px; font-size: 16px; font-weight: 700; color: var(--fg); }
 .bhm .scr.shop .row .tx, .bhm .rp-row .tx { min-width: min(6.5em, 34%); flex: 1 1 auto; }
 .bhm .scr.shop .row .stk, .bhm .rp-row .tx > b { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
 

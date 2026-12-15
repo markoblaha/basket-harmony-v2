@@ -15,7 +15,9 @@ import { E, I, SwipeRow } from "@/mockup/ui";
 import { eur } from "@/mockup/kit";
 import { art as recipeArt } from "@/features/recipes/mk";
 import type { Recipe } from "@/features/recipes/types";
+import { formatAmount } from "@/features/recipes/logic";
 import { recipeAmount, type RecipePart } from "./amounts";
+import { qtyLabel, unitFamily } from "./qty";
 import type { Item } from "./api";
 import type { Estimator } from "./estimate";
 import { EstWhy, fmtQty } from "./ListParts";
@@ -59,6 +61,7 @@ export function RecipePanel({
   onDelete,
   onHome,
   onForMe,
+  ownOf,
   onMore,
 }: {
   sections: RecipeSection<Item>[];
@@ -81,11 +84,16 @@ export function RecipePanel({
   /** Potiahnutie doľava: pri vybranom recepte odoberie len jeho potrebu, inak celú surovinu. */
   onDelete: (it: Item, recipeKey: string | null) => void;
   onHome: (it: Item) => void;
-  onForMe: (it: Item) => void;
+  /** „Aj pre mňa“: vlastná položka navyše (1 ks, alebo v gramoch/ml receptu – tie sa v nákupe sčítajú). */
+  onForMe: (it: Item, quantity: number, unit: string | null) => void;
+  /** Koľko z toho istého výrobku je v Mojich položkách („1 ks“, „500 g“), null = nič. */
+  ownOf: (it: Item) => string | null;
   onMore: (it: Item) => void;
 }) {
   const [sel, setSel] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
+  /** Surovina, pri ktorej sa vyberá „pre mňa navyše: 1 ks / 500 g“. */
+  const [pick, setPick] = useState<string | null>(null);
   const selSec = sel ? (sections.find((s) => s.key === sel) ?? null) : null;
   // vybraný recept medzitým zmizol (odstránený zo zoznamu) → späť na všetky
   const cur = selSec ? sel : null;
@@ -131,6 +139,14 @@ export function RecipePanel({
         </span>
       ) : null;
     const amount = mine ? mine.text || l.total : l.total;
+    const own = ownOf(it);
+    // „Aj pre mňa“ v jednotke receptu (500 g k 500 g = 1 kg v nákupe), alebo kus – ten ostane v nákupe zvlášť
+    const wt = (recipeAmount(it)?.parts ?? []).find((p) => p.qty > 0 && ["g", "ml"].includes(unitFamily(p.unit))) ?? null;
+    const wtLabel = wt ? formatAmount(wt.qty, wt.unit) : "";
+    const forMe = (q: number, u: string | null) => {
+      setPick(null);
+      onForMe(it, q, u);
+    };
     const under = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : rowPrices && e ? `~${eur(e.v)}` : null;
     return (
       <Fragment key={it.id}>
@@ -142,6 +158,14 @@ export function RecipePanel({
             <div className="tx">
               <b>{it.name}</b>
               {src ? <span className="sub rp-src">{src}</span> : null}
+              {own ? (
+                <span className="sub rp-src">
+                  <span className="rp-pt rp-me">
+                    <I n="pencil-simple" w="bold" />
+                    {t("li.forYou", { qty: own })}
+                  </span>
+                </span>
+              ) : null}
             </div>
             <span className="rp-amt">
               <b>{amount}</b>
@@ -179,6 +203,20 @@ export function RecipePanel({
                 <EstWhy e={e} />
               </div>
             )}
+            {pick === it.id ? (
+              <div className="rp-xb rp-fm" role="group" aria-label={t("li.forMeAsk")}>
+                <span className="rp-fml">{t("li.forMeAsk")}</span>
+                <button type="button" className="chip" onClick={() => forMe(1, null)} aria-label={t("li.forMeAddAria", { qty: qtyLabel(1, null) })}>
+                  +&nbsp;{qtyLabel(1, null)}
+                </button>
+                <button type="button" className="chip" onClick={() => forMe(wt!.qty, wt!.unit)} aria-label={t("li.forMeAddAria", { qty: wtLabel })}>
+                  +&nbsp;{wtLabel}
+                </button>
+                <button type="button" className="chip plain rp-xm" onClick={() => setPick(null)} aria-label={t("li.forMeClose")}>
+                  <I n="x" w="bold" />
+                </button>
+              </div>
+            ) : (
             <div className="rp-xb">
               {itemHasNeeds(it) && (
                 <button type="button" className="chip plain" onClick={() => onHome(it)}>
@@ -186,7 +224,7 @@ export function RecipePanel({
                   {t("li.haveHome")}
                 </button>
               )}
-              <button type="button" className="chip plain" onClick={() => onForMe(it)}>
+              <button type="button" className="chip plain" onClick={() => (wt ? setPick(it.id) : forMe(1, null))}>
                 <I n="plus" w="bold" />
                 {t("li.forMeToo")}
               </button>
@@ -194,6 +232,7 @@ export function RecipePanel({
                 <I n="dots-three" w="bold" />
               </button>
             </div>
+            )}
           </div>
         )}
       </Fragment>

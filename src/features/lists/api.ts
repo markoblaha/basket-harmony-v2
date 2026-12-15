@@ -124,7 +124,16 @@ export type AddItemInput = {
   optimistic?: boolean;
 };
 /** merged = databáza pripočítala k rovnakej vlastnej položke (quantity = nový súčet), nevznikol nový riadok. */
-export type AddItemResult = { kind: "ITEM" | "REQUEST"; id: string; shopper_id?: string; merged?: boolean; quantity?: number };
+export type AddItemResult = {
+  kind: "ITEM" | "REQUEST";
+  id: string;
+  shopper_id?: string;
+  /** Databáza pripočítala k existujúcej vlastnej položke: nové množstvo, jednotka riadku a koľko pribudlo v nej. */
+  merged?: boolean;
+  quantity?: number;
+  unit?: string | null;
+  added?: number;
+};
 
 export function useAddItem() {
   const qc = useQueryClient();

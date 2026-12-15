@@ -28,7 +28,7 @@ import { StoreCompareTip } from "./StoreCompare";
 import { Composer, ItemRow, ItemSheet, PriceLine, useRestoreItem } from "./ListParts";
 import { ListMenuSheet } from "./ListMenuSheet";
 import { noteExtras, recipeNeed } from "./recipeNote";
-import { listSections } from "./recipeSections";
+import { listSections, shopGroups, shopKeyOf } from "./recipeSections";
 import { RecipeInListSheet } from "./RecipeInList";
 import { RecipePanel } from "./RecipePanel";
 import { listRecipeMarks } from "./recipeMarks";
@@ -249,7 +249,9 @@ export function ListView({
       },
     );
   // „Aj pre mňa“: vlastná položka navyše (1 ks); množstvo z receptov sa nemení.
-  const forMe = (it: Item) => void smartAdd({ name: it.name, quantity: 1, unit: null, categoryId: it.category_id });
+  const forMe = (it: Item, quantity: number, unit: string | null) => void smartAdd({ name: it.name, quantity, unit, categoryId: it.category_id });
+  // Moje položky po výrobkoch (rovnaký kľúč ako nákup): pri surovine receptu „✎ 1 ks pre teba“
+  const ownBy = useMemo(() => new Map(shopGroups(loose).map((g) => [g.key, g.own[0] ?? null] as const)), [loose]);
 
   const clearDone = () => {
     flushDel();
@@ -461,6 +463,7 @@ export function ListView({
                   onDelete={delIn}
                   onHome={setHome}
                   onForMe={forMe}
+                  ownOf={(it) => ownBy.get(shopKeyOf(it)) ?? null}
                   onMore={(it) => setSheet({ id: it.id, open: true })}
                 />
               )}
