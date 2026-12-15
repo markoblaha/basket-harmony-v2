@@ -133,6 +133,10 @@ export type AddItemResult = {
   quantity?: number;
   unit?: string | null;
   added?: number;
+  /** Iný druh jednotky („pre mňa“ bolo 1 ks, teraz 200 g): množstvo sa nahradilo; pôvodné na Vrátiť. */
+  replaced?: boolean;
+  prev_quantity?: number;
+  prev_unit?: string | null;
 };
 
 export function useAddItem() {

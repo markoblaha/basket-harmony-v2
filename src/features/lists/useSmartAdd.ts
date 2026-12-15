@@ -29,9 +29,10 @@ export type FailedAdd = {
  *
  * Ak rovnaká vlastná položka už na zozname je, pripočíta sa k nemu – nevznikne druhý riadok „Banány“.
  * Pravidlo je to isté ako v databáze (add_item): rovnaký výrobok aj v inom tvare (itemKey), jednotky jedného
- * druhu (kusy, balenia, g/kg, ml/l – addedIn), nové pridanie bez poznámky. Kusy a gramy ostanú dve položky
- * („500 g na recept + 1 ks pre teba“). Výnimka: keď nakupuje niekto iný, ide všetko cez add_item, lebo
- * databáza z toho musí urobiť žiadosť pre nakupujúceho.
+ * druhu (kusy, balenia, g/kg, ml/l – addedIn), nové pridanie bez poznámky. „Pre mňa“ je jedno množstvo v jednej
+ * jednotke (pokyn majiteľa 15. 12.): iný druh jednotky (bolo 1 ks, teraz 200 g) množstvo nahradí – rozhodne
+ * databáza a hláška povie „namiesto 1 ks“ s Vrátiť. Výnimka: keď nakupuje niekto iný, ide všetko cez add_item,
+ * lebo databáza z toho musí urobiť žiadosť pre nakupujúceho.
  *
  * Rýchle ťukanie (bublina 3×): nová položka sa ukáže hneď ako dočasný riadok. Ťuky, kým server
  * neodpovie, sa pripočítajú k dočasnému riadku a po odpovedi sa zapíšu jednou úpravou – inak by
@@ -88,10 +89,11 @@ export function useSmartAdd({
 
       // Rovnaká vlastná položka sa len navýši. Surovina z receptov nie: vlastná je samostatná položka (pri odobratí
       // receptu nezmizne; v nákupe sú spolu v jednom riadku so súčtom).
-      const existing =
-        someoneElseShopping || input.note
-          ? undefined
-          : fresh.find((i) => i.status === "OPEN" && !i.needs && !i.recipe_keys?.length && sameProduct(i.name, name) && addedIn(i.unit, input.quantity, unit) != null);
+      const ownSame = (i: Item) => i.status === "OPEN" && !i.needs && !i.recipe_keys?.length && !i.note && sameProduct(i.name, name);
+      const skip = someoneElseShopping || !!input.note;
+      const existing = skip ? undefined : fresh.find((i) => ownSame(i) && addedIn(i.unit, input.quantity, unit) != null);
+      // vlastná položka v inom druhu jednotky – databáza ju nahradí (nie nový riadok, preto ani dočasný riadok)
+      const other = skip || existing ? undefined : fresh.find(ownSame);
       if (existing?.id.startsWith("tmp-") && existing.client_op_id) {
         // pridanie ešte beží: pripočítať k dočasnému riadku, zapíše sa po odpovedi servera
         const op = existing.client_op_id;
@@ -137,7 +139,7 @@ export function useSmartAdd({
           note: input.note ?? null,
           categoryId: input.categoryId ?? null,
           opId,
-          optimistic: !!input.instant && !someoneElseShopping,
+          optimistic: !!input.instant && !someoneElseShopping && !other,
         });
         const extra = queued.current.get(opId);
         queued.current.delete(opId);
@@ -152,6 +154,16 @@ export function useSmartAdd({
           }
         }
         if (result.kind === "ITEM") onLanded?.(result.id);
+        if (result.kind === "ITEM" && result.replaced) {
+          const prev = { quantity: result.prev_quantity ?? null, unit: result.prev_unit ?? null };
+          // aj pri tichom pridaní (písanie v okne): mení sa to, čo človek zadal predtým – musí to vidieť a vedieť vrátiť
+          onFeed({
+            name,
+            tail: t("feed.replaced", { qty: qtyLabel(Number(result.quantity), result.unit ?? null), prev: qtyLabel(prev.quantity, prev.unit) }),
+            undo: () => update.mutate({ id: result.id, patch: prev }, { onError: fail }),
+          });
+          return "MERGED";
+        }
         if (!input.quiet)
           onFeed({
             name,

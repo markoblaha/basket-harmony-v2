@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listSections, shopGroups } from "./recipeSections";
+import { buyParts, listSections, shopGroups } from "./recipeSections";
 import type { RecipePlan } from "@/features/recipes/api";
 
 const plan = (key: string, name: string, at: string, extra: Partial<RecipePlan> = {}): RecipePlan => ({
@@ -97,6 +97,13 @@ describe("aktívny nákup – jeden riadok na výrobok", () => {
     const gs = shopGroups([r, item("a", "Pomaranč", "produce")]);
     expect(gs).toHaveLength(1);
     expect(nb(gs[0]!.amount)).toBe("3 ks");
+  });
+  it("pokyn 15. 12. (smotana): 500 g na recept + 200 g pre mňa = 700 g; alebo + 1 ks vedľa – nikdy oboje naraz", () => {
+    const r = item("r", "Smotana na varenie", "dairy", [need("k", "Kura na smotane", "smotana", 500, "g")]);
+    const rec = shopGroups([r])[0]!.recipe;
+    expect(buyParts(rec, [{ quantity: 200, unit: "g" }]).map(nb)).toEqual(["700 g"]);
+    expect(buyParts(rec, [{ quantity: 1, unit: null }]).map(nb)).toEqual(["500 g", "1 ks"]);
+    expect(buyParts(rec, [{ quantity: 0.2, unit: "kg" }]).map(nb)).toEqual(["700 g"]);
   });
   it("bez čísla v recepte a bez vlastnej položky ukáže text receptu", () => {
     const r = item("r", "Petržlenová vňať", "produce", [need("mex", "Mexické fajitas", "petrzlen", 0, "")]);

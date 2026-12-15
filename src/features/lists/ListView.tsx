@@ -249,9 +249,33 @@ export function ListView({
       },
     );
   // „Aj pre mňa“: vlastná položka navyše (1 ks); množstvo z receptov sa nemení.
-  const forMe = (it: Item, quantity: number, unit: string | null) => void smartAdd({ name: it.name, quantity, unit, categoryId: it.category_id });
   // Moje položky po výrobkoch (rovnaký kľúč ako nákup): pri surovine receptu „✎ 1 ks pre teba“
-  const ownBy = useMemo(() => new Map(shopGroups(loose).map((g) => [g.key, g.own[0] ?? null] as const)), [loose]);
+  const ownBy = useMemo(() => {
+    const m = new Map<string, { text: string | null; items: Item[] }>();
+    for (const g of shopGroups(loose)) {
+      const items = g.items.filter((x) => !x.note && !x.needs && !x.recipe_keys?.length);
+      m.set(g.key, { text: g.own[0] ?? null, items });
+    }
+    return m;
+  }, [loose]);
+  // „Aj pre mňa“ NASTAVÍ množstvo pre teba (jedno, v jednej jednotke) – nie pridá navrch. Bez vlastnej položky ju
+  // pridá (add_item), inak upraví prvú a prípadné staršie duplikáty odoberie; Vrátiť vráti pôvodný stav.
+  const forMe = (it: Item, mine: Item[], quantity: number, unit: string | null) => {
+    const [first, ...rest] = mine;
+    if (!first) {
+      void smartAdd({ name: it.name, quantity, unit, categoryId: it.category_id });
+      return;
+    }
+    const before = { quantity: first.quantity, unit: first.unit };
+    update.mutate({ id: first.id, patch: { quantity, unit } }, { onError: fail });
+    for (const r of rest) remove.mutate(r.id, { onError: fail });
+    toast.show(t("li.forMeSet", { name: it.name, qty: qtyLabel(quantity, unit) }), "success", {
+      undo: () => {
+        update.mutate({ id: first.id, patch: before }, { onError: fail });
+        for (const r of rest) void smartAdd({ name: r.name, quantity: r.quantity, unit: r.unit, quiet: true });
+      },
+    });
+  };
 
   const clearDone = () => {
     flushDel();
@@ -463,7 +487,7 @@ export function ListView({
                   onDelete={delIn}
                   onHome={setHome}
                   onForMe={forMe}
-                  ownOf={(it) => ownBy.get(shopKeyOf(it)) ?? null}
+                  ownOf={(it) => ownBy.get(shopKeyOf(it)) ?? { text: null, items: [] }}
                   onMore={(it) => setSheet({ id: it.id, open: true })}
                 />
               )}

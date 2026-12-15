@@ -49,6 +49,7 @@ export const skLists = {
   "feed.sentForApproval": "poslané na schválenie",
   "feed.onList": "na zozname",
   "feed.alsoRecipes": "aj pre teba · na recepty už {amount}",
+  "feed.replaced": "pre teba teraz {qty} · namiesto {prev}",
   "request.quick.inCart": "Už je v košíku",
   "request.quick.unavailable": "Nemajú to",
   "request.quick.similar": "Vezmem podobné",

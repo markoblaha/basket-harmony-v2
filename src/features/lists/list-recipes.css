@@ -142,10 +142,24 @@
 .bhm .rp-xb .chip { flex: 1 1 auto; justify-content: center; height: 42px; padding: 0 12px; font-size: 14.5px; font-weight: 650; white-space: nowrap; }
 .bhm .rp-xb .chip .ico { width: 17px; height: 17px; }
 .bhm .rp-xb .rp-xm { flex: none; width: 42px; padding: 0; }
-/* „Aj pre mňa“ pri surovine v g/ml: 1 ks (v nákupe zvlášť) alebo množstvo receptu (v nákupe sa sčíta) */
-.bhm .rp-fm { flex-wrap: wrap; align-items: center; animation: rp-in 0.18s ease-out; }
-.bhm .rp-fml { flex: 1 0 100%; font-size: 13.5px; font-weight: 650; color: var(--sec); }
-.bhm .rp-fm .chip:not(.plain) { color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); font-weight: 750; }
+/* „Aj pre mňa“: jedno množstvo pre teba v kusoch alebo v g/ml receptu (ForMe.tsx) – nastaví sa, nepridáva navrch */
+.bhm .rp-fm { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; padding: 12px; border-radius: 18px; background: color-mix(in srgb, var(--acc) 9%, transparent); animation: rp-in 0.18s ease-out; }
+.bhm .rp-fmh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bhm .rp-fml { font-size: 14px; font-weight: 700; color: var(--fg); }
+.bhm .rp-seg { display: inline-flex; padding: 3px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.bhm .rp-seg button { min-width: 52px; height: 34px; padding: 0 12px; border: 0; border-radius: 99px; background: none; color: var(--sec); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.bhm .rp-seg button.on { background: var(--card); color: var(--fg); box-shadow: var(--sh); }
+.bhm .rp-stp { display: flex; align-items: center; gap: 10px; }
+.bhm .rp-stp .ib { flex: none; width: 46px; height: 46px; border-radius: 99px; }
+.bhm .rp-stp .ib:disabled { opacity: .4; }
+.bhm .rp-val { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px; height: 46px; padding: 0 12px; border-radius: 14px; background: var(--card); }
+.bhm .rp-val input { width: 4.2em; min-width: 0; border: 0; background: none; color: var(--fg); font: inherit; font-size: 22px; font-weight: 800; line-height: 46px; text-align: right; font-variant-numeric: tabular-nums; outline: none; }
+.bhm .rp-val span { font-size: 17px; font-weight: 700; color: var(--sec); }
+.bhm .rp-fmt { margin: 0; font-size: 14px; color: var(--sec); }
+.bhm .rp-fmt b { color: var(--fg); font-weight: 800; font-variant-numeric: tabular-nums; }
+.bhm .rp-fm .rp-xb { padding-top: 0; }
+.bhm .rp-fm .rp-fms { color: var(--onpri); background: var(--pri); box-shadow: var(--prish); font-weight: 750; }
+.bhm .rp-fm .rp-fms:disabled { opacity: .5; }
 .bhm .rp-hm { display: inline-flex; align-items: center; gap: 5px; }
 
 /* detail položky z receptov: spolu a rozpis po receptoch namiesto − / + */

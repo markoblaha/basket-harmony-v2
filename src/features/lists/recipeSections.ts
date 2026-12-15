@@ -123,6 +123,15 @@ function sumParts(parts: Part[]): Part[] {
 }
 const fmtParts = (ps: Part[]) => ps.map((p) => formatAmount(p.qty, p.unit)).filter(Boolean).join(" + ");
 
+/**
+ * Na kúpu spolu po jednotkách: časti z receptov + vlastné („500 g“ + 200 g = [„700 g“]; + 1 ks = [„500 g“, „1 ks“]).
+ * Ten istý výpočet pre riadok nákupu aj náhľad „Spolu na nákup“ pri „Aj pre mňa“ v zozname.
+ */
+export function buyParts(recipe: RecipeAmount | null, own: { quantity: number | null; unit: string | null }[]): string[] {
+  const rParts = (recipe?.parts ?? []).filter((p) => p.qty > 0 && !isFreeAmount(p.unit));
+  return sumParts([...rParts, ...own.map(ownPart)]).map((p) => formatAmount(p.qty, p.unit)).filter(Boolean);
+}
+
 /** Položky nákupu po výrobkoch v poradí, v akom prišli. */
 export function shopGroups<T extends ItemLike>(items: T[]): ShopGroup<T>[] {
   const m = new Map<string, T[]>();
