@@ -2354,6 +2354,12 @@
 .bhm .ar-ing .ings { margin: 0 -8px; }
 .bhm .ar-foot { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
 .bhm .ar-sum { margin: 0; text-align: center; font-size: 14px; font-weight: 650; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .est .est-m { flex-direction: column; align-items: flex-start; gap: 6px; }
+.bhm .est .est-m .est-miss { display: block; padding: 0; border-radius: 0; background: none; font-weight: 500; color: var(--sec); line-height: 1.4; }
+.bhm .est .est-miss b { font-weight: 700; color: var(--fg); }
+.bhm .est-split { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; font-weight: 650; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .est-split > span { display: inline-flex; align-items: center; gap: 6px; }
+.bhm .est-split .ico { width: 16px; height: 16px; flex: none; color: var(--ter); }
 .g { --shade: 0 1px 2px rgb(40 25 10 / .05), 0 8px 18px -10px rgb(40 25 10 / .14), 0 24px 44px -24px rgb(40 25 10 / .42);
   --mat-spec: linear-gradient(162deg, rgb(255 255 255 / .62) 0%, rgb(255 255 255 / .16) 34%, rgb(255 255 255 / 0) 58%, rgb(255 255 255 / .1) 100%);
   --mat-edge: inset 0 0 0 .5px rgb(255 255 255 / .8), inset 0 1px 0 rgb(255 255 255 / 1), inset 0 -1px 0 rgb(255 255 255 / .35);

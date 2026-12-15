@@ -221,7 +221,8 @@
 .bhm .rp-hr { display: flex; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid color-mix(in srgb, var(--fg) 7%, transparent); }
 .bhm .rp-hn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--sec); }
 .bhm .rp-hn .rp-hm { gap: 3px; }
-.bhm .rp-buy { flex: none; min-height: 36px; padding: 0 12px 0 9px; gap: 4px; font-weight: 700; color: var(--acc); }
+.bhm .rp-buy { position: relative; flex: none; min-height: 32px; padding: 0 10px 0 8px; gap: 4px; font-size: 14px; font-weight: 700; color: var(--acc); background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc) 45%, transparent); }
+.bhm .rp-buy::before { content: ""; position: absolute; inset: -6px -4px; }
 .bhm .rp-buy .ico { width: 14px; height: 14px; }
 .bhm .rp-hnote { margin: 6px 0 0; font-size: 13px; color: var(--ter); }
 /* značka receptu na fotke karty: plná výplň (tlmená značka by na fotke zanikla) */

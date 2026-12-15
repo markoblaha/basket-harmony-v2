@@ -477,10 +477,14 @@ export function ListView({
                   ))}
                 {mainTot === tot && estG.rv > 0 && estG.ov > 0 && (
                   <span className="est-split">
-                    <I n="cooking-pot" w="bold" />
-                    {t("li.estRecipes", { v: eur0(estG.rv) })}
-                    <I n="list-plus" w="bold" />
-                    {t("li.estOwn", { v: eur0(estG.ov) })}
+                    <span>
+                      <I n="cooking-pot" w="bold" />
+                      {t("li.estRecipes", { v: eur0(estG.rv) })}
+                    </span>
+                    <span>
+                      <I n="list-plus" w="bold" />
+                      {t("li.estOwn", { v: eur0(estG.ov) })}
+                    </span>
                   </span>
                 )}
               </div>
