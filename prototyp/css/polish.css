@@ -1253,3 +1253,11 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .ar-ing .ings { margin: 0 -8px; }
 .ar-foot { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
 .ar-sum { margin: 0; text-align: center; font-size: 14px; font-weight: 650; color: var(--sec); font-variant-numeric: tabular-nums; }
+/* karta odhadu (návrh 15. 12., bod 8): mená bez ceny v texte (nie bublina), rozdelenie recepty / navyše */
+.est .est-m { flex-direction: column; align-items: flex-start; gap: 6px; }
+.est .est-miss { display: block; padding: 0; border-radius: 0; background: none; font-weight: 500; color: var(--sec); line-height: 1.4; }
+.est .est-miss b { font-weight: 700; color: var(--fg); }
+.est-split { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 650; color: var(--sec); font-variant-numeric: tabular-nums; }
+.est-split .ico { width: 15px; height: 15px; color: var(--ter); }
+.est-split .ico + * { margin: 0; }
+.est-split .ico:not(:first-child) { margin-left: 8px; }
