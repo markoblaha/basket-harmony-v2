@@ -637,3 +637,44 @@ export function catalogQuery(householdId: string) {
     },
   };
 }
+
+// ------------------------------------------------------------------ balenia z obchodu (fáza 2, 14. 12.)
+
+export type PackUnit = "g" | "ml" | "ks";
+export type PackAnswer = Pick<Row<"pack_answers">, "id" | "item_id" | "size_value" | "size_unit" | "state">;
+export const packKeys = {
+  list: (listId: string) => ["pack-answers", listId] as const,
+  review: (hid: string) => ["pack-review", hid] as const,
+};
+
+/** Odpovede „koľko je v balení“ v tomto nákupe (zrušené nie). */
+export function usePackAnswers(listId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: packKeys.list(listId),
+    enabled,
+    queryFn: async (): Promise<PackAnswer[]> => {
+      const { data, error } = await supabase
+        .from("pack_answers")
+        .select("id, item_id, size_value, size_unit, state")
+        .eq("list_id", listId)
+        .neq("state", "dismissed");
+      if (error) throw error;
+      return (data ?? []).map((a) => ({ ...a, size_value: Number(a.size_value) }));
+    },
+  });
+}
+
+/** Odpoveď pri položke (databáza ju po bločku zapíše k výrobku); value null = zrušiť („Vrátiť“). */
+export function useAnswerPack(listId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ itemId, value, unit }: { itemId: string; value: number | null; unit: PackUnit | null }) => {
+      const { error } = await supabase.rpc("answer_pack", { p_item_id: itemId, p_size_value: value, p_size_unit: unit });
+      if (error) throw error;
+    },
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: packKeys.list(listId) });
+      void qc.invalidateQueries({ queryKey: ["pack-review"] });
+    },
+  });
+}

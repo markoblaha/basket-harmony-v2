@@ -16,7 +16,7 @@ import { E, I, Toggle } from "@/mockup/ui";
 import { Btn, eur } from "@/mockup/kit";
 import { useDeleteItem, useFinishShopping, useSetReceiptLater, type AdditionRequest, type Item, type Session, type ShoppingList } from "./api";
 import type { Estimator } from "./estimate";
-import { RecipeMark, recipesOfNote, type TripRecipe } from "./recipeMarks";
+import { RecipeMark, recipesOfItem, type TripRecipe } from "./recipeMarks";
 
 /** Najviac toľko položiek padne do tašky; zvyšok ukáže krúžok „+N“. */
 const MAX_TOKENS = 7;
@@ -259,7 +259,7 @@ export function FinishScreen({
   const meta = [storeLabel, formatDateTime(now, { weekday: "long", day: "numeric", month: "numeric" }), formatDateTime(now, { hour: "2-digit", minute: "2-digit" })].join(" · ");
   const mins = Math.max(1, Math.round((now.getTime() - new Date(session.started_at).getTime()) / 60000));
   const missing = [...left, ...na];
-  const recipes = trip.slice(0, 3).map((r) => ({ r, miss: missing.filter((i) => recipesOfNote(i.note).includes(r.name)).map((i) => i.name.toLowerCase()) }));
+  const recipes = trip.slice(0, 3).map((r) => ({ r, miss: missing.filter((i) => recipesOfItem(i).includes(r.name)).map((i) => i.name.toLowerCase()) }));
   const cls = ["sd", celebrate ? "sd-cel" : "sd-man", st >= 1 && "s-toks", st >= 2 && "s-bag", st >= 4 && "s-done", st >= 5 && "txt", st >= 6 && "act", instant && "s-inst", fast && "fast", leaving && "out"]
     .filter(Boolean)
     .join(" ");

@@ -155,3 +155,18 @@
 .bhm .mrc-h.an-mrct { width: 100%; min-height: 48px; align-items: center; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .bhm .mrc-h.an-mrct .grow { min-width: 0; }
 .bhm .mrc-h.an-mrct .chev { flex: none; opacity: .6; }
+
+/* Spresniť výrobky: pokrytie balení a odpovede z obchodu (fáza 2, 14. 12.) */
+.bhm .an-fh { display: flex; gap: 12px; align-items: center; }
+.bhm .an-cov { display: flex; flex-direction: column; gap: 8px; }
+.bhm .an-cov b { font-size: 17px; font-weight: 700; }
+.bhm .an-cov small { font-size: 13px; line-height: 1.35; color: var(--sec); }
+.bhm .an-cov .cbar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 8%, transparent); overflow: hidden; }
+.bhm .an-cov .cbar i { display: block; height: 100%; border-radius: 99px; background: var(--ok); transition: width var(--dur-4, .3s); }
+.bhm .an-st { margin-top: 20px; }
+.bhm .an-sd { margin: -2px 0 10px; font-size: 13px; color: var(--sec); }
+.bhm .an-lines { display: flex; flex-direction: column; gap: 6px; }
+.bhm .an-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--fg); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.bhm .an-line .ell { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bhm .an-line:disabled { opacity: .6; }
+.bhm .an-rc { margin-right: 6px; }

@@ -49,6 +49,8 @@ export function formatAmount(qty: number, rawUnit: string): string {
   // Riadok bez množstva („čerstvo mleté korenie“) nemá čo ukázať – nie „0 undefined“.
   if (!qty || qty <= 0) return "";
   if (!unit) return formatNumber(qty, { maximumFractionDigits: 1 });
+  // nad 1000 g/ml kilá a litre („1 kg“, nie „1 000 g“) – ako v texte receptu (metric)
+  if ((unit === "g" || unit === "ml") && qty >= 1000) return formatQuantity(Math.round(qty) / 1000, unit === "g" ? "kg" : "l") ?? "";
   if (unit === "g" || unit === "ml" || unit === "kg" || unit === "l") return formatQuantity(qty, unit) ?? "";
   if (unit === "ks" || unit === "cherry") return t("rc.unit.ks", { n: formatNumber(qty, { maximumFractionDigits: 1 }) });
   // Pol a štvrť lyžičky sa píše ako „½ lyžičky“ a „¼ lyžičky“, nie „0,5“ či „0,3 lyžičky“.

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { listSections, shopGroups } from "./recipeSections";
 import type { RecipePlan } from "@/features/recipes/api";
 
-const fmt = (q: number, u: string) => `${q} ${u}`;
 const plan = (key: string, name: string, at: string, extra: Partial<RecipePlan> = {}): RecipePlan => ({
   id: `p-${key}`, recipe_key: key, recipe_name: name, portions: 4, list_id: "l", status: "PENDING", created_at: at, cooked_at: null, cook_seconds: null, planned_on: null, ...extra,
 });
@@ -40,21 +39,35 @@ describe("zoznam po receptoch", () => {
 });
 
 describe("aktívny nákup – jeden riadok na výrobok", () => {
-  it("vlastné aj receptové Maslo = jeden riadok, súčet a rozpis", () => {
+  const nb = (x: string) => x.replace(/\u00a0/g, " ");
+  it("vlastné aj receptové Maslo = jeden riadok: recepty presne, vlastná ako napísaná", () => {
     const a = item("a", "Maslo", "dairy", [need("pizza", "Pizza", "maslo", 1, "lyzica"), need("pal", "Palacinky", "maslo", 150, "g")]);
     const b = item("b", "maslo", "dairy", null, { quantity: 2 });
     const c = item("c", "Mlieko", "dairy", [need("pal", "Palacinky", "mlieko", 500, "ml")]);
-    const g = shopGroups([a, b, c], fmt);
-    expect(g.map((x) => [x.name, x.items.length, x.amount])).toEqual([["Maslo", 2, "3 ks"], ["Mlieko", 1, "1 ks"]]);
-    expect(g[0]!.parts).toEqual([{ label: "Pizza", text: "1 lyžica" }, { label: "Palacinky", text: "150 g" }, { label: "vlastná", text: "2 ks" }]);
-    expect(g[1]!.parts).toEqual([{ label: "Palacinky", text: "500 ml" }]);
+    const g = shopGroups([a, b, c]);
+    expect(g.map((x) => [x.name, x.items.length, nb(x.amount)])).toEqual([["Maslo", 2, "1 lyžica + 150 g + 2 ks"], ["Mlieko", 1, "500 ml"]]);
+    expect(g[0]!.recipe!.per).toEqual([{ key: "pizza", name: "Pizza", text: "1 lyžica" }, { key: "pal", name: "Palacinky", text: "150 g" }]);
+    expect(g[0]!.own.map(nb)).toEqual(["2 ks"]);
+    expect(g[1]!.own).toEqual([]);
   });
-  it("rôzne jednotky sa nesčítajú; samotná vlastná položka nemá rozpis", () => {
-    const g = shopGroups([item("a", "Syr", "dairy", null, { quantity: 0.2, unit: "kg" }), item("b", "Syr", "dairy")], fmt);
-    expect(g[0]!.amount).toBe("0.2 kg + 1 ks");
-    expect(shopGroups([item("a", "Chlieb", "bakery")], fmt)[0]!.parts).toEqual([]);
+  it("rovnaká jednotka z viacerých receptov sa sčíta (550 g + 200 g = 750 g)", () => {
+    const g = shopGroups([item("s", "Kyslá smotana", "dairy", [need("k", "Krémový cheesecake", "kysla_smotana", 300, "g"), need("k", "Krémový cheesecake", "kysla_smotana", 250, "g"), need("b", "Bryndzové halušky", "kysla_smotana", 200, "g")])]);
+    expect(g[0]!.amount).toBe("750 g");
+    expect(g[0]!.recipe!.per.map((x) => [x.name, x.text])).toEqual([["Krémový cheesecake", "550 g"], ["Bryndzové halušky", "200 g"]]);
+  });
+  it("rôzne jednotky sa nesčítajú; samotná vlastná položka je len jej množstvo", () => {
+    const g = shopGroups([item("a", "Syr", "dairy", null, { quantity: 0.2, unit: "kg" }), item("b", "Syr", "dairy")]);
+    expect(nb(g[0]!.amount)).toBe("200 g + 1 ks");
+    const c = shopGroups([item("a", "Chlieb", "bakery")])[0]!;
+    expect([c.recipe, nb(c.amount)]).toEqual([null, "1 ks"]);
+  });
+  it("staršia položka z receptu (bez needs) ukáže potrebu a recepty z poznámky", () => {
+    const old = item("s", "Smotana", "dairy", null, { recipe_keys: ["pal"], note: "potrebné 200 ml · na Palacinky" });
+    const g = shopGroups([old])[0]!;
+    expect(g.own).toEqual([]);
+    expect(g.older.map((x) => [nb(x.text), x.need, x.recipes])).toEqual([["1 ks", "200 ml", ["Palacinky"]]]);
   });
   it("rovnaký názov v inom oddelení je iný výrobok", () => {
-    expect(shopGroups([item("a", "Hrášok", "frozen"), item("b", "Hrášok", "pantry")], fmt)).toHaveLength(2);
+    expect(shopGroups([item("a", "Hrášok", "frozen"), item("b", "Hrášok", "pantry")])).toHaveLength(2);
   });
 });

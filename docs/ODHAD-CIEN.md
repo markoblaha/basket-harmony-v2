@@ -59,7 +59,12 @@ Platí sa za **celé balenia**, nie za pomernú časť:
 | presná váha váženého tovaru | váha × cena za kg | 0,5 kg × 7,99 € |
 
 - Veľkosť balenia je z bločkov (výrobok). Ak ju appka nepozná, vezme bežné balenie potraviny z databázy potravín
-  (`foods.ts`) a odhad označí „~“.
+  (`foods.ts`) a odhad označí „~“. Veľkosť sa dá spresniť (15. 12.): v obchode odpoveďou „koľko je v balení“
+  (zapíše sa k výrobku po bločku), vo Výdavkoch → Spresniť výrobky a v detaile položky („Spresniť veľkosť balenia“).
+  Odkiaľ je veľkosť, pamätá `products.size_source` (`user` / `trip` / null = bloček, AI).
+- **Surovina z receptov** (15. 12., návrh 2): zoznam ukazuje presný súčet z receptov („750 g“), nie počet balení.
+  Odhad počíta z tej istej presnej potreby (`priceQty` v `amounts.ts`: `needs` → množstvo, jednotka, potravina) a
+  na celé balenia ju prepočíta sám. Ručne zmenené množstvo (`qty_manual`) a vlastné položky idú ako napísané.
 - Jednotky receptu, ktoré sa nedajú prepočítať (vetvička, list), sa rátajú ako 1 balenie s označením „~“.
 - **Záloha za obal** (plechovka 0,15 €, fľaša 0,15–0,30 €) sa pripočíta, ak ju mala väčšina posledných nákupov
   výrobku. Na bločku je to riadok zálohy hneď za nápojom.
@@ -231,6 +236,8 @@ o súkromí a nie je súčasťou tejto práce.
 | Cenník z bločkov | migrácie `20261213110000_item_catalog_deposit_history.sql`, `20261213120000_price_facts_since.sql` |
 | Prepojenie s receptami | migrácia `20261213100000_list_item_recipe_keys.sql` |
 | Meranie presnosti | migrácia `20261213130000_list_estimates.sql` |
+| Presné množstvo z receptov (zoznam, nákup, odhad) | `src/features/lists/amounts.ts` (`recipeAmount`, `priceQty`) |
+| Spresňovanie balení (otázka v nákupe, Spresniť výrobky) | `src/features/lists/packAsk.ts`, `PackQuestion.tsx`, `analytics/SizesPage.tsx`, migrácia `20261215100000_pack_sizes.sql` |
 
 **Migrácie:** všetky štyri sú nasadené v testovacej DB. **V ostrej nie sú.** Nasadiť pri zlúčení do `main`, až na pokyn
 majiteľa, a **pred** nasadením appky. Inak nová appka volá funkcie, ktoré v ostrej DB ešte nie sú. Appka to prežije

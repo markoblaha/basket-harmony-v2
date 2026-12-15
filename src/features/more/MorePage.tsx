@@ -35,8 +35,9 @@ import { setHelp } from "@/features/help/state";
 /** Prepínače zobrazovania (uložené v zariadení, src/lib/settings.ts). Hlavné sú vždy vidno, ostatné pod „Rozšírené“. */
 type Toggle = [keyof Settings & string, Key, Key];
 const MAIN_TOGGLES: Toggle[] = [
-  ["prices", "more.set.prices", "more.set.pricesSub"],
+  ["rowPrices", "more.set.prices", "more.set.pricesSub"],
   ["estimate", "more.set.estimate", "more.set.estimateSub"],
+  ["packAsk", "more.set.packAsk", "more.set.packAskSub"],
   ["micAutostart", "more.set.micAutostart", "more.set.micAutostartSub"],
   // Vibrácie len tam, kde ich telefón vie (inak by prepínač nič nerobil).
   ...(hapticsSupported() ? ([["haptics", "more.set.haptics", "more.set.hapticsSub"]] as Toggle[]) : []),

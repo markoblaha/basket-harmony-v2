@@ -504,6 +504,36 @@ export function useRemoveListRecipe(householdId: string) {
     onError: (e) => (errorCode(e) === "STALE_LIST" ? qc.invalidateQueries({ queryKey: ["items"] }) : undefined),
   });
 }
+/** Surovina z receptov odobratá cez „Mám doma“ (set_item_home) – na „Vrátiť“ (unset_item_home). */
+export type HomeItem = RemovedItem & { k: string };
+
+/**
+ * „Mám doma“ pri surovine z receptov v zozname: jedným krokom v databáze sa odoberie zo zoznamu a pridá do „Doma máte“
+ * pri svojich receptoch. undo = Vrátiť (položka späť aj s potrebami receptov, z „Doma máte“ preč).
+ */
+export function useItemHome(householdId: string, listId: string) {
+  const qc = useQueryClient();
+  const done = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: recipeKeys.plans(householdId) }),
+      qc.invalidateQueries({ queryKey: ["items"] }),
+      qc.invalidateQueries({ queryKey: ["list-stats"] }),
+    ]);
+  return useMutation({
+    mutationFn: async (v: { set: string } | { unset: HomeItem }) => {
+      if ("set" in v) {
+        const { data, error } = await supabase.rpc("set_item_home", { p_item_id: v.set });
+        if (error) throw error;
+        return data as unknown as HomeItem;
+      }
+      const { error } = await supabase.rpc("unset_item_home", { p_list_id: listId, p_item: v.unset as unknown as Json });
+      if (error) throw error;
+      return null;
+    },
+    onSuccess: done,
+  });
+}
+
 /** Recept zrušený / odpojený od zoznamu pri odobratí (na „Vrátiť“). */
 export type PlanRef = { id: string; recipe_name: string; portions: number; planned_on: string | null; home: { k: string; n: string }[] | null };
 

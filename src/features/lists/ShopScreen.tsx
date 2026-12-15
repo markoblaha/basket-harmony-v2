@@ -15,23 +15,28 @@ import { HelpBtn } from "@/features/help/Help";
 import { CATS } from "@/mockup/catalog";
 import { Av, Btn, StoreTile, eur, storeName } from "@/mockup/kit";
 import {
+  useAnswerPack,
   useDecideRequest,
   useEndShopping,
+  usePackAnswers,
   useUpdateItem,
   type AdditionRequest,
   type Item,
   type Session,
   type ShoppingList,
 } from "./api";
-import type { Estimator } from "./estimate";
+import { itemHint, type Estimator } from "./estimate";
 import { PriceLine, fmtQty } from "./ListParts";
 import type { AddOutcome } from "./useSmartAdd";
-import { recipeNeed } from "./recipeNote";
+import { noteExtras } from "./recipeNote";
 import { ShopBar, type JustAdded } from "./ShopBar";
 import { useRecipePlans } from "@/features/recipes/api";
-import { RecipeMark, recipesOfNote, tripRecipes } from "./recipeMarks";
+import { useSetting } from "@/lib/settings";
+import { RecipeMark, listRecipeMarks } from "./recipeMarks";
 import { shopGroups, shopKeyOf, type ShopGroup } from "./recipeSections";
 import { FinishScreen } from "./FinishScreen";
+import { packCandidates, packLabel, type PackUnit } from "./packAsk";
+import { PackQuestion, usePackPlan } from "./PackQuestion";
 
 export function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -119,18 +124,13 @@ export function ShopScreen({
   // volá podľa receptu, len „Nákup“ (recept je v riadku receptov).
   const plans = useRecipePlans(householdId);
   const planKey = (plans.data ?? []).filter((p) => p.list_id === list.id && p.status === "PENDING").map((p) => p.recipe_name).join("\n");
-  const trip = useMemo(() => tripRecipes(items.map((i) => i.note), planKey ? planKey.split("\n") : []), [items, planKey]);
+  const trip = useMemo(() => listRecipeMarks(items, planKey ? planKey.split("\n") : []), [items, planKey]);
   const tripByName = useMemo(() => new Map(trip.map((r) => [r.name, r])), [trip]);
-  const marksOf = (note: string | null) => {
-    const rs = recipesOfNote(note).flatMap((n) => tripByName.get(n) ?? []);
-    return rs.length ? (
-      <span className="rmks">
-        {rs.map((r) => (
-          <RecipeMark key={r.name} r={r} />
-        ))}
-      </span>
-    ) : null;
+  const mk = (name: string) => {
+    const r = tripByName.get(name);
+    return r ? <RecipeMark key={name} r={r} /> : null;
   };
+  const [rowPrices] = useSetting("rowPrices");
   const tripLabel = storeName(storeKey) ?? (trip.some((r) => r.name === list.name.trim()) ? t("sp.trip") : list.name);
   const gl = g ? " glass2" : "";
   const toast = useToast();
@@ -162,9 +162,45 @@ export function ShopScreen({
   const curCat = cats.find((c) => open.some((i) => i.category_id === c));
   // Rovnaký výrobok je v nákupe jeden riadok (vlastné „Maslo“ aj „Maslo“ z receptov): súčet na kúpu, pod ním rozpis po
   // receptoch; odškrtnutie odškrtne všetky jeho položky. Počty v hlavičke a pri oddeleniach sú výrobky, nie položky.
-  const openGroups = useMemo(() => shopGroups(open, fmtQty), [open]);
+  const openGroups = useMemo(() => shopGroups(open), [open]);
   const allKeys = useMemo(() => new Set(all.map(shopKeyOf)), [all]);
   const openKeys = useMemo(() => new Set(open.map(shopKeyOf)), [open]);
+
+  // Spresňovanie balení (nastavenie, fáza 2): pri pár veciach bez známej veľkosti balenia sa po odškrtnutí opýta,
+  // koľko je v balení. Výber otázok je na celý nákup (usePackPlan), odpovede sú v databáze pri položke.
+  const [packOn] = useSetting("packAsk");
+  const allGroups = useMemo(() => shopGroups(all), [all]);
+  const plan = usePackPlan(session.id, packOn && !!estimator.catalog, () =>
+    packCandidates(allGroups, (it) => estimator.est(it, storeKey), estimator.resolve, (it) => itemHint(it, estimator.resolve(it.name)?.label)),
+  );
+  const answers = usePackAnswers(list.id, packOn);
+  const answerPack = useAnswerPack(list.id);
+  const askOf = (key: string) => plan.asks.find((a) => a.key === key);
+  const answerOf = (key: string) => {
+    const ids = new Set(allGroups.find((x) => x.key === key)?.items.map((i) => i.id) ?? []);
+    return (answers.data ?? []).find((a) => a.item_id && ids.has(a.item_id)) ?? null;
+  };
+  // ešte sa opýta: je vo výbere, bez odpovede a nepreskočené
+  const asking = (key: string) => !!askOf(key) && !answerOf(key) && !plan.skipped.has(key);
+  const [q, setQ] = useState<string | null>(null);
+  const qAsk = q ? askOf(q) : undefined;
+  const answer = (key: string, value: number, unit: PackUnit) => {
+    const grp = allGroups.find((x) => x.key === key);
+    const it = grp?.items[0];
+    if (!grp || !it) return setQ(null);
+    answerPack.mutate(
+      { itemId: it.id, value, unit },
+      {
+        onSuccess: () => {
+          setQ(null);
+          toast.show(t("pk.saved", { name: grp.name, size: packLabel(value, unit) }), "success", {
+            undo: () => answerPack.mutate({ itemId: it.id, value: null, unit: null }, { onError: fail }),
+          });
+        },
+        onError: fail,
+      },
+    );
+  };
 
   // Práve vložená položka (najnovšia v košíku) – lišta ju na chvíľu ukáže s cenou. Pri prvom zobrazení nič.
   const prevDone = useRef<number | null>(null);
@@ -193,6 +229,7 @@ export function ShopScreen({
     (timers.current[key] ?? []).forEach(clearTimeout);
     delete timers.current[key];
     buy(key);
+    if (asking(key)) setQ(key);
     setPend((x) => {
       const y = { ...x };
       delete y[key];
@@ -269,7 +306,7 @@ export function ShopScreen({
   const n = allKeys.size;
   return (
     <div className={`bhm bhm-full${enter ? " bhm-enter" : ""}`}>
-      <div className={`scr shop${finishing ? " sd-on" : ""}`}>
+      <div className={`scr shop${finishing ? " sd-on" : ""}${qAsk ? " pq-on" : ""}`}>
         {g && (
           <div className="bgl">
             <div className="bgb pic-trh_p" />
@@ -344,11 +381,39 @@ export function ShopScreen({
                     {grs.map((grp) => {
                       const it = grp.items[0]!;
                       const many = grp.items.length > 1;
-                      const ests = grp.items.map((x) => estimator.est(x, storeKey));
-                      const e = ests.every(Boolean) ? { ...ests[0]!, v: ests.reduce((a, x) => a + x!.v, 0), lo: ests.reduce((a, x) => a + x!.lo, 0), hi: ests.reduce((a, x) => a + x!.hi, 0) } : null;
-                      // rozpis po receptoch („Pizza: 1 lyžica“); staršia položka bez receptov len potrebu ako doteraz
-                      const recipeParts = grp.parts.filter((x) => x.label);
-                      const note = recipeParts.length ? null : (grp.parts.map((x) => x.text).join(" · ") || recipeNeed(it.note) || null);
+                      // Návrh 2: vpravo presne, čo treba kúpiť – recepty spolu („750 g“), vlastné ako napísané („+ 1 ks“).
+                      // Pod názvom z ktorého receptu je koľko a „1 ks pre teba“; bez receptov poznámka a kto pridal.
+                      const amounts = [grp.recipe?.total, ...grp.older.map((x) => x.text), ...grp.own].filter((x): x is string => !!x);
+                      const per = grp.recipe?.per ?? [];
+                      const fromRecipes = per.length > 0 || grp.older.length > 0;
+                      const e = rowPrices ? sumEst(grp.items.map((x) => estimator.est(x, storeKey))) : null;
+                      const src = !fromRecipes ? null : per.length === 1 && !grp.own.length && !grp.older.length ? (
+                        <span className="rp-one">
+                          {mk(per[0]!.name)}
+                          <span className="ell">{per[0]!.name}</span>
+                        </span>
+                      ) : (
+                        <span className="rp-many">
+                          {per.map((p) => (
+                            <span key={p.key} className="rp-pt">
+                              {mk(p.name)}
+                              <b>{p.text}</b>
+                            </span>
+                          ))}
+                          {grp.older.map((x, i) => (
+                            <span key={`o${i}`} className="rp-pt">
+                              {x.recipes.map(mk)}
+                              {x.need ? <b>{x.need}</b> : null}
+                            </span>
+                          ))}
+                          {grp.own.map((x, i) => (
+                            <span key={`m${i}`} className="rp-pt rp-me">
+                              <I n="pencil-simple" w="bold" />
+                              {t("li.forYou", { qty: x })}
+                            </span>
+                          ))}
+                        </span>
+                      );
                       return (
                         <div
                           key={grp.key}
@@ -367,21 +432,22 @@ export function ShopScreen({
                             <b>
                               <span className="stk">{grp.name}</span>
                             </b>
-                            <span className="sub">
-                              <span className="shq">{grp.amount}</span> ·{" "}
-                              <PriceLine e={e} kinds={many ? 1 : (estimator.resolve(it.name)?.kinds ?? 1)} listStore={storeKey} note={note} marks={recipeParts.length ? null : marksOf(it.note)} by={many ? undefined : byOf(it)} bare />
-                            </span>
-                            {recipeParts.length > 0 && (
-                              <span className="shp">
-                                {grp.parts.map((x, i) => (
-                                  <span key={i}>
-                                    {x.label ? `${x.label}: ` : null}
-                                    <b>{x.text || "—"}</b>
-                                  </span>
-                                ))}
-                              </span>
+                            {src ? (
+                              <span className="sub rp-src">{src}</span>
+                            ) : (
+                              <PriceLine e={null} kinds={1} listStore={storeKey} note={many ? null : noteExtras(it.note) || null} by={many ? undefined : byOf(it)} hidePrice />
                             )}
                           </div>
+                          <span className="rp-amt shamt">
+                            <b>{amounts[0] ?? fmtQty(qtyOf(it), it.unit)}</b>
+                            {amounts.length > 1 ? <small className="rp-plus">+ {amounts.slice(1).join(" + ")}</small> : null}
+                            {e ? <small>~{eur(e)}</small> : null}
+                            {asking(grp.key) ? (
+                              <small className="pq-mark" role="img" aria-label={t("pk.markAria")} title={t("pk.markAria")}>
+                                {askOf(grp.key)!.unit}?
+                              </small>
+                            ) : null}
+                          </span>
                           <button
                             type="button"
                             className="more"
@@ -467,15 +533,35 @@ export function ShopScreen({
                 </button>
                 {showDone && (
                   <div className={`lst${gl}`}>
-                    {done.map((it) => (
-                      <div key={it.id} className="row done tap" onClick={() => unbuy(it)} role="button" aria-label={t("sp.backFromCart", { name: it.name })}>
-                        <CkIcon em={estimator.emoji(it.name, it.category_id)} on />
-                        <div className="tx">
-                          <b>{it.name}</b>
-                          <span className="sub">{fmtQty(qtyOf(it), it.unit)}</span>
+                    {done.map((it) => {
+                      const key = shopKeyOf(it);
+                      const ans = packOn ? answerOf(key) : null;
+                      return (
+                        <div key={it.id} className="row done tap" onClick={() => unbuy(it)} role="button" aria-label={t("sp.backFromCart", { name: it.name })}>
+                          <CkIcon em={estimator.emoji(it.name, it.category_id)} on />
+                          <div className="tx">
+                            <b>{it.name}</b>
+                            <span className="sub">
+                              {fmtQty(qtyOf(it), it.unit)}
+                              {ans ? ` · ${t("pk.answered", { size: packLabel(ans.size_value, ans.size_unit) })}` : ""}
+                            </span>
+                          </div>
+                          {asking(key) && q !== key ? (
+                            <button
+                              type="button"
+                              className="pq-mark btn-mark"
+                              aria-label={t("pk.askAria", { name: it.name })}
+                              onClick={(ev) => {
+                                ev.stopPropagation();
+                                setQ(key);
+                              }}
+                            >
+                              {askOf(key)!.unit}?
+                            </button>
+                          ) : null}
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </>
@@ -483,6 +569,20 @@ export function ShopScreen({
           </div>
         </div>
         <div className="dock solo">
+          {qAsk && q && asking(q) ? (
+            <PackQuestion
+              ask={qAsk}
+              emoji={estimator.emoji(qAsk.name, qAsk.key.split("|")[0])}
+              index={plan.asks.indexOf(qAsk) + 1}
+              total={plan.asks.length}
+              busy={answerPack.isPending}
+              onAnswer={(v, u) => answer(q, v, u)}
+              onSkip={() => {
+                plan.skip(q);
+                setQ(null);
+              }}
+            />
+          ) : null}
           <Btn cls={`${open.length ? "soft" : "pri"} full big${g ? (open.length ? " gl" : " a") : ""}`} onClick={openFinish} disabled={!done.length}>
             {open.length ? (done.length ? t("sp.finishLeft", { n: open.length }) : t("sp.tickFirst")) : t("sp.finish")}
           </Btn>
@@ -640,4 +740,9 @@ export function FollowScreen({
       </div>
     </div>
   );
+}
+
+/** Súčet odhadov riadku nákupu; keď niektorá položka nemá cenu, nič (čiastočný súčet by klamal). */
+function sumEst(es: ({ v: number } | null)[]) {
+  return es.length && es.every(Boolean) ? es.reduce((a, x) => a + x!.v, 0) : null;
 }

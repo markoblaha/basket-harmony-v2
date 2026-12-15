@@ -8,6 +8,8 @@ import { normalizeName } from "@/lib/categories";
 import { t } from "@/i18n";
 import type { RecipePlan } from "@/features/recipes/api";
 import { isForRecipe, itemNeeds, needRecipes, recipeNeedText } from "@/features/recipes/logic";
+import { recipeAmountOf, ownAmount, type RecipeAmount } from "./amounts";
+import { recipesOfNote } from "./recipeMarks";
 import { noteExtras, recipeNeed } from "./recipeNote";
 
 type ItemLike = { id: string; name: string; note: string | null; category_id: string; quantity: number | null; unit: string | null; recipe_keys?: string[] | null; needs?: unknown };
@@ -75,55 +77,53 @@ export function listSections<T extends ItemLike>(open: T[], plans: RecipePlan[])
 }
 
 /* ------------------------------------------------------------------ aktívny nákup: jeden riadok na výrobok */
-export type ShopPart = { label: string; text: string };
-export type ShopGroup<T> = { key: string; name: string; cat: string; items: T[]; amount: string; parts: ShopPart[] };
+/**
+ * Riadok nákupu (návrh 2): rovnaký výrobok raz – suroviny z receptov presne („200 g“), vlastné položky tak, ako sú
+ * napísané („1 ks“), spolu „200 g + 1 ks“. Pod tým značky receptov s množstvami a „1 ks pre teba“. V databáze ostávajú
+ * položky oddelené; spájajú sa len na obrazovke a odškrtnutie odškrtne všetky naraz.
+ */
+export type ShopGroup<T> = {
+  key: string;
+  name: string;
+  cat: string;
+  items: T[];
+  /** Spolu: „200 g + 1 ks“. */
+  amount: string;
+  /** Suroviny z receptov: spolu a po receptoch (null = žiadna). */
+  recipe: RecipeAmount | null;
+  /** Vlastné položky, ako sú napísané („1 ks“). */
+  own: string[];
+  /** Staršie položky z receptov (bez needs): množstvo na kúpu, potreba a recepty z poznámky. */
+  older: { text: string; need: string | null; recipes: string[] }[];
+};
 
 /** Rovnaký výrobok v nákupe: oddelenie + názov (vlastné „Maslo“ aj „Maslo“ z receptov = jeden riadok). */
 export const shopKeyOf = (it: { name: string; category_id: string }) => `${it.category_id}|${normalizeName(it.name)}`;
 
-const qtyOf = (it: ItemLike) => (it.quantity && it.quantity > 0 ? Number(it.quantity) : 1);
-const unitOf = (it: ItemLike) => it.unit || "ks";
-
-type Fmt = (q: number, unit: string) => string;
-
-/** Spolu na kúpu: rovnaká jednotka sa sčíta („1 ks + 1 ks“ = „2 ks“), rôzne ostanú vedľa seba („1 ks + 500 g“). */
-export function groupAmount(items: ItemLike[], fmt: Fmt) {
-  const sums = new Map<string, number>();
-  for (const it of items) sums.set(unitOf(it), (sums.get(unitOf(it)) ?? 0) + qtyOf(it));
-  return [...sums].map(([u, q]) => fmt(Math.round(q * 1000) / 1000, u)).join(" + ");
-}
-
-/**
- * Rozpis riadku nákupu: koľko chce ktorý recept („Pizza: 1 lyžica“, „Palacinky: 150 g“); vlastná položka pri
- * spojení s receptami „vlastná: 1 ks“. Staršia položka bez needs: potreba z poznámky.
- */
-export function shopParts(items: ItemLike[], fmt: Fmt): ShopPart[] {
-  const out: ShopPart[] = [];
-  const many = items.length > 1;
-  for (const it of items) {
-    const nd = itemNeeds(it);
-    if (nd) {
-      for (const r of needRecipes(nd)) out.push({ label: r.name, text: bare(recipeNeedText(it.name, it.category_id, nd, r.key)) });
-      continue;
-    }
-    const need = recipeNeed(it.note);
-    if (need) out.push({ label: "", text: need });
-    else if (many) out.push({ label: t("sp.own"), text: fmt(qtyOf(it), unitOf(it)) });
-  }
-  return out;
-}
-/** „potrebné 1 lyžica“ → „1 lyžica“ (pri názve receptu je „potrebné“ zbytočné). */
-const bare = (s: string) => {
-  const pre = t("rc.needed", { qty: "" }).trim();
-  return s.startsWith(pre) ? s.slice(pre.length).trim() : s;
-};
-
-/** Položky nákupu po výrobkoch v poradí oddelení a názvov. */
-export function shopGroups<T extends ItemLike>(items: T[], fmt: Fmt): ShopGroup<T>[] {
+/** Položky nákupu po výrobkoch v poradí, v akom prišli. */
+export function shopGroups<T extends ItemLike>(items: T[]): ShopGroup<T>[] {
   const m = new Map<string, T[]>();
   for (const it of items) {
     const k = shopKeyOf(it);
     m.set(k, [...(m.get(k) ?? []), it]);
   }
-  return [...m].map(([key, its]) => ({ key, name: its[0]!.name, cat: its[0]!.category_id, items: its, amount: groupAmount(its, fmt), parts: shopParts(its, fmt) }));
+  return [...m].map(([key, its]) => {
+    const recipe = recipeAmountOf(its);
+    const own: string[] = [];
+    const older: ShopGroup<T>["older"] = [];
+    for (const it of its) {
+      if (itemNeeds(it)) continue;
+      const recipes = recipesOfNote(it.note);
+      if (recipes.length || it.recipe_keys?.length) older.push({ text: ownAmount(it), need: bare(recipeNeed(it.note)) || null, recipes });
+      else own.push(ownAmount(it));
+    }
+    const amount = [recipe?.total, ...older.map((x) => x.text), ...own].filter(Boolean).join(" + ");
+    return { key, name: its[0]!.name, cat: its[0]!.category_id, items: its, amount, recipe, own, older };
+  });
 }
+
+/** „potrebné 200 ml“ → „200 ml“ (pri značke receptu je „potrebné“ zbytočné). */
+const bare = (s: string) => {
+  const pre = t("rc.needed", { qty: "" }).trim();
+  return s.startsWith(pre) ? s.slice(pre.length).trim() : s;
+};

@@ -1,8 +1,53 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 15. 12. 2026 (zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
-**Zoznam s receptami – panely „A+“ (14. 12. 2026, výber majiteľa z variantov https://claude.ai/artifact/Whegjkictaa1GJ88vYQUE3, testovacia):**
+**Zoznam „Na recepty“ + „Moje položky“, presné množstvá z receptov (návrh 2, pokyn majiteľa 14. 12. – „zrušiť
+automatický prepočet na balenia, presný súčet z receptov a oddelene moje položky“, testovacia):**
+- *Jeden výpočet množstva* pre zoznam, detail, nákup aj odhad ceny: `src/features/lists/amounts.ts` (`recipeAmount` =
+  presný súčet z `needs` – „750 g“, „1 lyžica + 150 g“ –, rozpis po receptoch; `priceQty` = s čím počíta odhad ceny).
+  Balenia sa v zozname už nepočítajú; odhad ceny si ich prepočíta sám (potreba v g/ml → celé balenia).
+- *Zoznam:* panel **Na recepty** (`RecipePanel.tsx`): karty receptov s fotkou a farebným písmenom (P, A, S…), ťuk na
+  kartu = len suroviny toho receptu („Všetky recepty“ vráti), suroviny po oddeleniach v poradí obchodu, vpravo presný
+  súčet, pod názvom písmená receptov s množstvami. Ťuk na riadok rozbalí rozpis po receptoch, „Spolu na recepty“,
+  odhad ceny s vysvetlením a tlačidlá **Mám doma** / **Aj pre mňa** / ⋯ (detail). Množstvo z receptov sa ručne nemení
+  (mení sa porciami); „Aj pre mňa“ pridá vlastnú položku. Panel **Moje položky** = vlastné položky ako napísané (stepper).
+- *Ceny:* v riadkoch len so zapnutým Nastavenia → „Ceny pri položkách“ (`rowPrices`, predvolene vypnuté); inak v súčte
+  a v detaile položky.
+- *Aktívny nákup:* jeden riadok na výrobok, vpravo „200 g + 1 ks“, pod názvom „P 200 g · ✎ 1 ks pre teba“; písmená
+  receptov rovnaké ako v zozname (`listRecipeMarks`).
+- *Pridanie vlastnej položky, ktorú už chcú recepty:* hlásenie „… · recepty už chcú 750 g“ s Vrátiť (`useSmartAdd`).
+- *Mám doma v zozname:* `set_item_home` odoberie surovinu (len tú jednu položku, ako potiahnutie) a zapíše ju do „Doma
+  máte“ jej receptov; Vrátiť = `unset_item_home`. Migrácia **`20261215090000_item_home.sql`**.
+
+**Spresňovanie balení v obchode, Spresniť výrobky (fáza 2, pokyn majiteľa 14. 12., testovacia):**
+- *Prečo:* odhad receptu potrebuje vedieť, koľko gramov je v balení (šunka, chorizo); bloček to často nepíše.
+- *Nastavenia → „Spresňovať balenia v obchode“* (`packAsk`, v zariadení, predvolene vypnuté). V nákupe appka vyberie
+  najviac 4 veci (`packAsk.ts`): balený tovar z bločkov bez známej veľkosti; poradie suroviny receptu s potrebou v g/ml →
+  kupované opakovane → ostatné. Nie vážený tovar, nie výrobok so známou veľkosťou, nie to, čo sa bežne predáva na kusy
+  či váhu (zelenina, ovocie, pečivo bez balenia v g/ml). Výber sa uloží v zariadení pre ten nákup (`bh.pack.<nákup>`).
+- Riadok má značku „g?“. Ťuk ho odškrtne ako vždy a nad tlačidlom konca nákupu sa ukáže neblokujúca otázka
+  (`PackQuestion.tsx`): návrhy (veľkosti iných výrobkov druhu, inak bežné balenia), Iné… (g/ml/ks), Predáva sa na kusy,
+  Preskočiť, „Otázka 1 z 3“; nezvyčajná veľkosť → „Naozaj 1 kg?“. Odpoveď → hlásenie s Vrátiť; v košíku „150 g v balení“.
+- *Databáza* (migrácia **`20261215100000_pack_sizes.sql`**): odpoveď sa uloží pri položke (`pack_answers`, `answer_pack`)
+  a k výrobku sa zapíše až **po spárovaní s bločkom** (spúšťač na bločkoch): riadok bločka podľa výrobku z odhadu pri
+  začatí nákupu, inak zhoda slov; dva rôzne rovnako dobré riadky → appka nehádá („Nenašli sme na bločku“). Výrobok bez
+  veľkosti ju dostane (`products.size_source = 'trip'`), iná veľkosť → „Skontrolovať“, vážený riadok alebo nekúpená
+  položka → nič. AI zjednotenie výrobkov veľkosť od človeka (`'user'`) neprepíše; z obchodu prepíše len inou veľkosťou
+  z bločka (odpoveď ide na kontrolu).
+- *Výdavky → Spresniť výrobky* (`SizesPage.tsx`, predtým „Doplniť veľkosť“): „Balenie poznáme pri X % nákupov“,
+  Skontrolovať (Platí 150 g / Nechať 100 g), Nenašli sme na bločku (vyber riadok bločka), Z nákupu (zapísané / čaká na
+  bloček), Chýba veľkosť (suroviny z receptov prvé, aj keď sa druh inak sleduje za kus). Karta vo Výdavkoch ukáže
+  „Skontroluj N balení z nákupu“ pred „Doplň veľkosť“.
+- *Detail položky:* pri odhade s bežným (nie známym) balením tlačidlo **Spresniť veľkosť balenia** – zapíše veľkosť
+  priamo k výrobku, s ktorým odhad počíta (`set_product_size`, platí pre všetky jeho nákupy).
+- Nespravené (zámerne, malý prínos): riadok „spresnené z nákupu“ v detaile bločka; zdieľanie veľkostí medzi domácnosťami.
+
+**Stav nasadenia (15. 12.):** obe migrácie (`20261215090000_item_home`, `20261215100000_pack_sizes`) sú overené na
+lokálnej kópii schémy (všetky migrácie + `core_test.sql`: 226 kontrol, `fails=0`, z toho 29 nových). **Do testovacej DB
+čakajú na potvrdenie majiteľa** (nástroj sa pýta) – až potom push appky. Do ostrej pri zlúčení do `main`, **pred** appkou.
+
+**Zoznam s receptami – panely „A+“ (14. 12. 2026, výber majiteľa z variantov https://claude.ai/artifact/Whegjkictaa1GJ88vYQUE3, testovacia; panely receptov 15. 12. nahradil panel „Na recepty“ – vyššie):**
 - Vlastné položky a každý recept sú panel ako skupiny na Domove (`.rgrp`, `list-recipes.css`): svetlo z rohu vo farbe
   témy, tenký okraj, karta surovín so zaoblením 22 v paneli 28. Hlavička: fotka 52 px, celý názov (až 3 riadky),
   „porcie · suroviny“ a cena ako štítok, „…“ ako okrúhle tlačidlo. Vlastné položky = sivý panel s ceruzkou, počtom

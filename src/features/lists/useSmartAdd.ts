@@ -5,6 +5,7 @@ import { errorMessage } from "@/lib/errors";
 import { t } from "@/i18n";
 import { listKeys, useAddItem, useDeleteItem, useUpdateItem, type Item } from "./api";
 import { countOf, isCountable, qtyLabel, sameProduct } from "./qty";
+import { recipeAmount } from "./amounts";
 
 /** Potvrdenie pridania pre bublinu hore: „Banány +3 ks · na zozname“. */
 export type FeedEntry = { id: number; name: string; qty?: string; tail: string; out?: boolean; undo?: () => void };
@@ -123,6 +124,9 @@ export function useSmartAdd({
         }
       }
 
+      // Surovina, ktorú už potrebujú recepty: vlastná položka sa pridá navyše a hláška to povie („na recepty už 200 g“),
+      // aby sa nekúpila dvakrát omylom. Späť ju odoberie.
+      const forRecipes = someoneElseShopping ? undefined : fresh.find((i) => i.status === "OPEN" && sameProduct(i.name, name) && recipeAmount(i));
       const opId = crypto.randomUUID();
       try {
         const result = await add.mutateAsync({
@@ -150,7 +154,12 @@ export function useSmartAdd({
           onFeed({
             name,
             qty: label,
-            tail: result.kind === "REQUEST" ? t("feed.sentForApproval") : t("ls.added"),
+            tail:
+              result.kind === "REQUEST"
+                ? t("feed.sentForApproval")
+                : forRecipes
+                  ? t("feed.alsoRecipes", { amount: recipeAmount(forRecipes)!.total })
+                  : t("ls.added"),
             // Žiadosť už odišla nakupujúcemu – tú vrátiť nejde; novú položku áno.
             undo: result.kind === "ITEM" ? () => remove.mutate(result.id, { onError: fail }) : undefined,
           });
