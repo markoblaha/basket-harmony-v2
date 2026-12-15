@@ -17,6 +17,22 @@
 .bhm .il-p { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--sec); white-space: nowrap; }
 .bhm .il-amt .qty { margin-bottom: 1px; }
 
-/* odškrtnuté (nákup, košík): preškrtnutý názov, fajka v ikone (CkIcon), tlmený zvyšok */
-.bhm .row.il-ck .tx > b { color: var(--ter); text-decoration: line-through; text-decoration-thickness: 2px; }
-.bhm .row.il-ck .il-sub, .bhm .row.il-ck .il-amt { opacity: .55; }
+/* odškrtnuté v nákupe (bod 16): fajka v ikone, preškrtnutý názov, tlmený zvyšok. Rovnaký koncový stav ako animácia
+   .row.ck (polish.css), aby prechod z „práve odškrtnuté“ na „odškrtnuté“ nebolo vidieť. */
+.bhm .row.il-ck .stk { color: var(--ter); }
+.bhm .row.il-ck .stk::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 2px; border-radius: 2px; background: currentColor; }
+.bhm .row.il-ck .ckth .em { transform: scale(.82) rotate(-8deg); filter: saturate(.6); }
+.bhm .row.il-ck .il-sub, .bhm .row.il-ck .il-amt, .bhm .row.ck .il-amt { opacity: .55; transition: opacity var(--dur-3, .2s); }
+.bhm .row.ck .il-sub { opacity: .55; }
+
+/* hotové oddelenia za sebou: jeden tichý riadok, ťuk rozbalí */
+.bhm .group.cat-done { width: 100%; min-height: 44px; margin-top: 8px; padding: 0 12px; border-radius: 14px; gap: 8px;
+  color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, transparent); }
+.bhm .group.cat-done .gl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--sec); font-weight: 650; }
+.bhm .group.cat-done .cnt { color: var(--sec); font-weight: 700; }
+.bhm .group.cat-done > .ico:last-child { width: 14px; height: 14px; color: var(--ter); }
+.bhm .group .cnt .ico { width: 15px; height: 15px; color: var(--ok); vertical-align: -2px; }
+
+/* položka, pri ktorej sa appka po odškrtnutí opýta na balenie (bod 5) – vysvetlené slovami, nie „g?“ */
+.bhm .pq-hint { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 13px; font-weight: 650; line-height: 1.3; color: var(--acc); }
+.bhm .pq-hint .ico { width: 15px; height: 15px; flex: none; }

@@ -1,15 +1,14 @@
 /**
- * Lišta aktívneho nákupu (návrh 1B, schválený 1. 12.): kruh s počtom v košíku, obchod so živým časom nákupu,
- * koľko ešte zostáva a suma; pod tým súvislá lišta postupu vo farbe témy (bez oddelení – postup = vložené / všetky,
- * v akomkoľvek poradí, s míľnikmi 25/50/75 %). Pri vložení položky sa riadok so stavom na chvíľu vymení za
- * potvrdenie „✓ Chlieb +1,09 €“, kruh pruží a svetelná hlava lišty vyšle vlnu. Ťuknutím na lištu (alebo na štítok
- * s počtom receptov) sa tesne pod lištou postupu vysunú recepty nákupu s ich značkami (recipeMarks.tsx); dlhé sa posúvajú.
- * Rozloženie (15. 12., pokyn majiteľa „natlačené na seba“): hore celý názov nákupu a akcie, v strede kruh, zostáva + čas
- * a suma v košíku, dole lišta postupu so štítkom receptov.
+ * Lišta aktívneho nákupu (návrh „jeden systém“, 15. 12.). Každý údaj raz a každý tvar s jedným významom:
+ *  - kruh = položky (koľko z koľkých je v košíku),
+ *  - text pri ňom = peniaze (v košíku ~X €, ešte ~Y € + koľko položiek nemá cenu – nič si nevymýšľa),
+ *  - čiara = trasa obchodu: úseky sú oddelenia v poradí, v akom nimi prechádzaš, aktuálne je zvýraznené,
+ *  - čipy receptov (pri 2 a viac receptoch) = legenda značiek a filter: ťuk zvýrazní suroviny receptu.
+ * Nič sa nehýbe samo (bez bežiaceho textu); pri vložení položky sa text peňazí na chvíľu vymení za „✓ Chlieb +1,09 €“.
  * Štýly: src/styles/shopbar.css.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { t } from "@/i18n";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { StoreTile, eur } from "@/mockup/kit";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
@@ -56,80 +55,8 @@ function useElapsed(startedAt: string) {
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
-/**
- * Recepty nákupu v jednom riadku (značka + názov). Keď sa nezmestia, riadok po chvíli pokojne prejde doľava a plynule
- * nadviaže od začiatku (ako dlhý názov skladby), s prestávkou na začiatku; ťuknutím sa zastaví. Beží len keď je
- * riadok vysunutý; pri „Obmedziť pohyb“ sa neposúva. Čítačka dostane zoznam receptov raz.
- */
-function RecipeLine({ recipes, active }: { recipes: TripRecipe[]; active: boolean }) {
-  const box = useRef<HTMLDivElement>(null);
-  const row = useRef<HTMLSpanElement>(null);
-  const one = useRef<HTMLSpanElement>(null);
-  const anim = useRef<Animation | null>(null);
-  const [moving, setMoving] = useState(false);
-  const sig = recipes.map((r) => r.name).join("|");
-  useLayoutEffect(() => {
-    const b = box.current,
-      r = row.current,
-      x = one.current;
-    if (!b || !r || !x || !active) return;
-    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    let w = -1;
-    const measure = () => {
-      const tw = Math.ceil(x.getBoundingClientRect().width);
-      const over = !still && tw - b.clientWidth > 2;
-      if (over === !!anim.current && tw === w) return;
-      w = tw;
-      anim.current?.cancel();
-      anim.current = null;
-      setMoving(over);
-      if (!over || !r.animate) return;
-      // posun o celý obsah + medzeru (druhá kópia nadviaže), ~32 px/s, na začiatku 2,5 s prestávka
-      const dx = w + GAP,
-        move = (dx / 32) * 1000,
-        hold = 2500,
-        dur = move + hold;
-      anim.current = r.animate([{ transform: "translateX(0)" }, { transform: "translateX(0)", offset: hold / dur }, { transform: `translateX(${-dx}px)` }], {
-        duration: dur,
-        iterations: Infinity,
-        easing: "linear",
-      });
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(b);
-    return () => {
-      ro.disconnect();
-      anim.current?.cancel();
-      anim.current = null;
-    };
-  }, [sig, active]);
-  const toggle = (e: MouseEvent) => {
-    const a = anim.current;
-    if (!a) return;
-    e.stopPropagation();
-    if (a.playState === "paused") a.play();
-    else a.pause();
-  };
-  const items = recipes.map((r) => (
-    <span key={r.name} className="ri">
-      <RecipeMark r={r} />
-      {r.name}
-    </span>
-  ));
-  return (
-    <div ref={box} className={`sb-rcb${moving ? " mv" : ""}`} onClick={toggle}>
-      <span className="sr-only">{t("sp.recipes", { names: recipes.map((r) => r.name).join(", ") })}</span>
-      <span ref={row} className="sb-rct" aria-hidden="true">
-        <span ref={one} className="cp1">
-          {items}
-        </span>
-        {moving && <span className="cp1">{items}</span>}
-      </span>
-    </div>
-  );
-}
-const GAP = 28;
+/** Úsek trasy: oddelenie, koľko v ňom položiek a koľko z nich už je v košíku. */
+export type RouteSeg = { cat: string; name: string; n: number; done: number };
 
 export type JustAdded = { key: string; name: string; price: number | null };
 
@@ -141,6 +68,11 @@ export function ShopBar({
   done,
   total,
   cart,
+  rest,
+  restNoPrice,
+  route,
+  focus,
+  onFocus,
   added,
   wake,
   help,
@@ -150,13 +82,22 @@ export function ShopBar({
   storeKey: string | null;
   /** Obchod, inak názov zoznamu. */
   storeLabel: string;
-  /** Recepty nákupu so značkami (vysúvací riadok pod lištou postupu). */
+  /** Recepty nákupu so značkami – čipy (len pri 2 a viac). */
   recipes: TripRecipe[];
   startedAt: string;
   done: number;
   total: number;
-  /** Suma v košíku (odhad). */
+  /** Suma v košíku (odhad položiek s cenou). */
   cart: number;
+  /** Odhad ešte nekúpených položiek s cenou (null = žiadna nekúpená nemá cenu). */
+  rest: number | null;
+  /** Koľko nekúpených položiek nemá cenu. */
+  restNoPrice: number;
+  /** Oddelenia v poradí trasy. */
+  route: RouteSeg[];
+  /** Recept, ktorého suroviny sú zvýraznené (null = všetky). */
+  focus: string | null;
+  onFocus: (name: string | null) => void;
   /** Práve vložená položka – na chvíľu ju ukáže namiesto stavu. */
   added: JustAdded | null;
   wake: boolean;
@@ -168,9 +109,8 @@ export function ShopBar({
   const elapsed = useElapsed(startedAt);
   const pct = total ? Math.min(1, done / total) : 0;
   const full = total > 0 && done >= total;
-  const left = Math.max(0, total - done);
 
-  // potvrdenie vloženej položky (1,8 s) a pruženie kruhu + vlna na lište
+  // potvrdenie vloženej položky (1,8 s) a pruženie kruhu
   const [shown, setShown] = useState<JustAdded | null>(null);
   const [alt, setAlt] = useState(false);
   const [pulse, setPulse] = useState(0);
@@ -185,23 +125,27 @@ export function ShopBar({
     return () => clearTimeout(id);
   }, [added]);
 
-  // recepty sa vysunú ťuknutím na lištu (tlačidlá v nej si ťuknutie nechajú)
-  const [open, setOpen] = useState(false);
-  const canOpen = recipes.length > 0;
-  const onCard = (e: MouseEvent) => {
-    if (!canOpen || (e.target as HTMLElement).closest("button, a")) return;
-    setOpen((o) => !o);
-  };
-
-  const marks = [0.25, 0.5, 0.75];
+  const anyPrice = cart > 0 || rest != null;
+  const cur = route.find((r) => r.done < r.n);
+  const restText = [rest != null && !full ? t("sp.restEur", { eur: eur(rest) }) : null, restNoPrice ? tn("sp.restNoPrice", restNoPrice) : null].filter(Boolean).join(" · ");
   return (
-    <div className={`sbar card${full ? " full" : ""}${canOpen ? " can" : ""}${open ? " open" : ""}`} onClick={onCard}>
-      {/* hore: celý názov nákupu (až 2 riadky) a akcie – názov už nesúperí s kruhom o miesto */}
+    <div className={`sbar card${full ? " full" : ""}`}>
       <div className="sb-top">
         <div className="sb-l1">
           <span className="live" aria-hidden="true" />
           {storeKey && <StoreTile k={storeKey} n={storeLabel} s={20} />}
           <b className="sb-store">{storeLabel}</b>
+          <span className="tm">
+            <I n="timer" w="bold" />
+            <span aria-hidden="true">{elapsed}</span>
+            <span className="sr-only">{t("sp.elapsed", { time: elapsed })}</span>
+            {wake && (
+              <span className="wk" title={t("sp.wake")}>
+                <I n="sun" />
+                <span className="sr-only">{t("sp.wake")}</span>
+              </span>
+            )}
+          </span>
         </div>
         <div className="sb-act">
           {help}
@@ -213,7 +157,7 @@ export function ShopBar({
           </button>
         </div>
       </div>
-      {/* stred: kruh s počtom, koľko zostáva (pod tým čas), vpravo suma v košíku */}
+      {/* kruh = položky; vedľa peniaze */}
       <div className="sb-row">
         <div className={`sb-ring${pulse ? (pulse % 2 ? " bump-a" : " bump-b") : ""}`} role="img" aria-label={t("sp.progress", { done, n: total })}>
           <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -236,9 +180,6 @@ export function ShopBar({
               strokeDasharray={C}
               strokeDashoffset={C * (1 - pct)}
             />
-            <g className={`kb${done === 0 || full ? " off" : ""}`} style={{ transform: `rotate(${pct * 360}deg)` }}>
-              <circle cx={32 + R} cy="32" r="4.6" />
-            </g>
           </svg>
           <span className="disc" aria-hidden="true" />
           <span className="in" aria-hidden="true">
@@ -254,21 +195,18 @@ export function ShopBar({
         <div className="sb-mid">
           <div className={`sb-l2${alt ? " alt" : ""}`} aria-live="polite">
             <div className="s1">
-              <span className="ic">
-                <I n={full ? "check-circle" : "basket"} />
-              </span>
               {full ? (
                 <span className="nm">{t("sp.allIn")}</span>
-              ) : (
+              ) : anyPrice ? (
                 <span className="nm">
-                  <span aria-hidden="true">
-                    {t("sp.left")}&nbsp;
-                    <b>
-                      <Roll text={String(left)} />
-                    </b>
-                  </span>
-                  <span className="sr-only">{t("sp.leftAria", { n: left })}</span>
+                  <b aria-hidden="true">
+                    <Roll text={`~${eur(cart)}`} />
+                  </b>
+                  <small aria-hidden="true">{t("sp.cartLbl")}</small>
+                  <span className="sr-only">{t("sp.cartAria", { cart: eur(cart) })}</span>
                 </span>
+              ) : (
+                <span className="nm np">{t("sp.noPricesYet")}</span>
               )}
             </div>
             <div className="s2" aria-hidden={!alt}>
@@ -279,59 +217,38 @@ export function ShopBar({
               {shown?.price != null && <span className="add">+{eur(shown.price)}</span>}
             </div>
           </div>
-          <span className="tm">
-            <I n="timer" w="bold" />
-            <span aria-hidden="true">{elapsed}</span>
-            <span className="sr-only">{t("sp.elapsed", { time: elapsed })}</span>
-            {wake && (
-              <span className="wk" title={t("sp.wake")}>
-                <I n="sun" />
-                <span className="sr-only">{t("sp.wake")}</span>
-              </span>
-            )}
-          </span>
-        </div>
-        <div className="sb-sum">
-          <b aria-hidden="true">
-            <Roll text={eur(cart)} />
-          </b>
-          <small aria-hidden="true">{t("sp.cartLbl")}</small>
-          <span className="sr-only">{t("sp.cartAria", { cart: eur(cart) })}</span>
+          {full ? (
+            anyPrice ? <span className="sb-rest">{t("sp.cartAria", { cart: eur(cart) })}</span> : null
+          ) : restText ? (
+            <span className="sb-rest">{restText}</span>
+          ) : null}
         </div>
       </div>
-      <div className="sb-pgr">
-        <div className="sb-pg" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t("sp.progress", { done, n: total })}>
-          <i className="fl" style={{ width: `${pct * 100}%` }} />
-          {marks.map((m) => (
-            <span key={m} className={`sb-mk${pct >= m ? " on" : ""}`} style={{ left: `${m * 100}%` }} />
+      {/* čiara = trasa: oddelenia v poradí, šírka podľa počtu položiek */}
+      {route.length > 1 && (
+        <div className="sb-route" role="img" aria-label={t("sp.routeAria", { name: cur?.name ?? "", done: route.filter((r) => r.done >= r.n).length, n: route.length })}>
+          {route.map((r) => (
+            <span key={r.cat} className={`sg${r.done >= r.n ? " ok" : ""}${r === cur ? " cur" : ""}`} style={{ flexGrow: r.n }}>
+              <i style={{ width: `${(r.done / r.n) * 100}%` }} />
+            </span>
           ))}
-          <span className={`hd${done === 0 || full ? " off" : ""}`} style={{ left: `${pct * 100}%` }}>
-            {pulse > 0 && <i key={pulse} className="rp" />}
-          </span>
         </div>
-        {canOpen && (
-          <button
-            type="button"
-            className="sb-rcn"
-            aria-expanded={open}
-            aria-controls="sb-rcw"
-            aria-label={t(open ? "sp.recipesHide" : "sp.recipesShow", {
-              n: recipes.length,
-            })}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <I n="cooking-pot" w="bold" />
-            {recipes.length}
-            <I n="caret-down" w="bold" />
-          </button>
-        )}
-      </div>
-
-      {canOpen && (
-        <div id="sb-rcw" className="sb-rcw" aria-hidden={!open}>
-          <div className="sb-rci">
-            <RecipeLine recipes={recipes} active={open} />
-          </div>
+      )}
+      {cur && route.length > 1 && (
+        <div className="sb-now">
+          <span>{t("sp.routeNow", { name: cur.name })}</span>
+          {route[route.indexOf(cur) + 1] ? <span className="nx">{t("sp.routeNext", { name: route[route.indexOf(cur) + 1]!.name })}</span> : null}
+        </div>
+      )}
+      {/* recepty: legenda značiek a filter (ťuk zvýrazní suroviny receptu, druhý ťuk zruší) */}
+      {recipes.length > 1 && (
+        <div className="sb-chips" role="group" aria-label={t("sp.recipes", { names: recipes.map((r) => r.name).join(", ") })}>
+          {recipes.map((r) => (
+            <button key={r.name} type="button" className={`sb-chip${focus === r.name ? " on" : ""}`} aria-pressed={focus === r.name} onClick={() => onFocus(focus === r.name ? null : r.name)}>
+              <RecipeMark r={r} />
+              <span className="ell">{r.name}</span>
+            </button>
+          ))}
         </div>
       )}
     </div>

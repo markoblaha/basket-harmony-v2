@@ -25,6 +25,7 @@
 .bhm .swr .swbg.plus.armed .l { background: var(--ok); color: #fff; }
 .bhm .swr .swbg.minus.armed .r { background: var(--honey); color: #fff; }
 .bhm .swr .swbg.del.armed .r { background: var(--danger); color: #fff; }
+.bhm .swr .swbg.del.soft.armed .r { background: color-mix(in srgb, var(--ok) 78%, #000); color: #fff; } /* „Nekúpiť“: pokojná farba, nie mazanie */
 
 /* ikona ide s okrajom riadku: postupne sa objaví a narastie, po prekročení hranice poskočí */
 .bhm .swbg .swa {
