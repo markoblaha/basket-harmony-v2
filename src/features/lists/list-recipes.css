@@ -227,3 +227,19 @@
 .bhm .rp-hnote { margin: 6px 0 0; font-size: 13px; color: var(--ter); }
 /* značka receptu na fotke karty: plná výplň (tlmená značka by na fotke zanikla) */
 .bhm .rp-thm .rmk { background: color-mix(in srgb, var(--rh) 30%, var(--card, #222)); color: var(--fg); }
+
+/* otázka na balenie (návrh 15. 12., bod 5): veľké dlaždice veľkostí, tiché voľby, jednotky ako prepínač */
+.bhm .pq-c { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; }
+.bhm .pq-o { min-height: 52px; border: 0; border-radius: 16px; font: inherit; font-size: 17px; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 8%, transparent); cursor: pointer; }
+.bhm .pq-o:active { background: color-mix(in srgb, var(--acc) 18%, transparent); }
+.bhm .pq-alt { display: flex; gap: 8px; }
+.bhm .pq-alt button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 0; border-radius: 14px; font: inherit; font-size: 14.5px; font-weight: 650; color: var(--sec); background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); cursor: pointer; }
+.bhm .pq-alt button.on { color: var(--acc); box-shadow: inset 0 0 0 1.5px var(--acc); }
+.bhm .pq-alt .ico { width: 15px; height: 15px; }
+.bhm .pq-u { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.bhm .pq-u button { flex: 1; min-height: 38px; border: 0; border-radius: 9px; font: inherit; font-size: 15px; font-weight: 700; color: var(--sec); background: none; cursor: pointer; }
+.bhm .pq-u button.on { color: var(--fg); background: var(--card); box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
+.bhm .pq-f { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--ter); }
+.bhm .pq-skip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 4px 0 12px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--acc); cursor: pointer; }
+.bhm .pq-skip .ico { width: 13px; height: 13px; }

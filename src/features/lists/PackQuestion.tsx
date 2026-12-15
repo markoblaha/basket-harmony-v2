@@ -29,7 +29,7 @@ export function PackPicker({
 }) {
   const toast = useToast();
   const [custom, setCustom] = useState(false);
-  const [cu, setCu] = useState<PackUnit>(unit);
+  const [cu2, setCu2] = useState<"g" | "kg" | "ml" | "l" | "ks">(unit);
   const [val, setVal] = useState("");
   const [sure, setSure] = useState<{ v: number; u: PackUnit } | null>(null);
   const pick = (v: number, u: PackUnit) => (packOdd(v, u) ? setSure({ v, u }) : onPick(v, u));
@@ -47,18 +47,26 @@ export function PackPicker({
         </div>
       </div>
     );
+  // Vlastná veľkosť (bod 5): všetky bežné jednotky z obalu – g, kg, ml, l, ks (kg a l sa uložia ako g a ml).
+  const UNITS = ["g", "kg", "ml", "l", "ks"] as const;
+  const toPack = (n: number, u: (typeof UNITS)[number]): [number, PackUnit] => (u === "kg" ? [n * 1000, "g"] : u === "l" ? [n * 1000, "ml"] : [n, u]);
   return (
     <>
-      <div className="chips wrap pq-c">
+      {/* návrhy ako veľké dlaždice v mriežke (jeden ťuk), pod nimi tiché voľby */}
+      <div className="pq-c">
         {options.map((v) => (
-          <button type="button" key={v} className="chip plain" disabled={busy} onClick={() => pick(v, unit)}>
+          <button type="button" key={v} className="pq-o" disabled={busy} onClick={() => pick(v, unit)}>
             {packLabel(v, unit)}
           </button>
         ))}
-        <button type="button" className={`chip plain${custom ? " on" : ""}`} aria-expanded={custom} onClick={() => setCustom(!custom)}>
+      </div>
+      <div className="pq-alt">
+        <button type="button" className={custom ? "on" : ""} aria-expanded={custom} onClick={() => setCustom(!custom)}>
+          <I n="pencil-simple" w="bold" />
           {t("pk.other")}
         </button>
-        <button type="button" className="chip plain" disabled={busy} onClick={() => onPick(1, "ks")}>
+        <button type="button" disabled={busy} onClick={() => onPick(1, "ks")}>
+          <I n="hash" w="bold" />
           {t("pk.piece")}
         </button>
       </div>
@@ -68,30 +76,31 @@ export function PackPicker({
           onSubmit={(e) => {
             e.preventDefault();
             const n = parseAmount(val);
-            if (!n || n <= 0 || (cu === "ks" && !Number.isInteger(n)) || n > 50000) return toast.show(t("pk.invalid"), "error");
-            pick(Math.round(n * 10) / 10, cu);
+            const [v, u] = toPack(n ?? 0, cu2);
+            if (!n || n <= 0 || (u === "ks" && !Number.isInteger(v)) || v > 50000) return toast.show(t("pk.invalid"), "error");
+            pick(Math.round(v * 10) / 10, u);
           }}
         >
-          <div className="chips" role="radiogroup" aria-label={t("pk.unitAria")}>
-            {([unit, "ks"] as PackUnit[]).map((u) => (
-              <button type="button" key={u} role="radio" aria-checked={cu === u} className={`chip plain${cu === u ? " on" : ""}`} onClick={() => setCu(u)}>
-                {u}
-              </button>
-            ))}
-          </div>
           <div className="search">
             <input
               id={`pack-${idKey}`}
               inputMode="decimal"
               value={val}
               onChange={(e) => setVal(e.target.value)}
-              placeholder={cu === "ks" ? t("pk.phKs") : t("pk.ph")}
+              placeholder={cu2 === "ks" ? t("pk.phKs") : t("pk.ph")}
               aria-label={t("pk.title")}
               autoFocus
             />
             <button type="submit" className="m" aria-label={t("pk.save")} disabled={busy}>
               <I n="check" w="bold" />
             </button>
+          </div>
+          <div className="seg pq-u" role="radiogroup" aria-label={t("pk.unitAria")}>
+            {UNITS.map((u) => (
+              <button type="button" key={u} role="radio" aria-checked={cu2 === u} className={cu2 === u ? "on" : ""} onClick={() => setCu2(u)}>
+                {u}
+              </button>
+            ))}
           </div>
         </form>
       )}
@@ -136,8 +145,9 @@ export function PackQuestion({
       <PackPicker key={ask.key} unit={ask.unit} options={ask.options} busy={busy} onPick={onAnswer} idKey={ask.key} />
       <div className="pq-f">
         <span>{t("pk.nOf", { i: index, n: total })}</span>
-        <button type="button" className="chip plain" onClick={onSkip}>
+        <button type="button" className="pq-skip" onClick={onSkip}>
           {t("pk.skip")}
+          <I n="caret-right" w="bold" />
         </button>
       </div>
     </section>
