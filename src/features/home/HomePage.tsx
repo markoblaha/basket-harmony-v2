@@ -222,7 +222,9 @@ export function HomePage() {
   // práve vytvorený nákup sa ukáže namiesto najbližšieho (inak by ho na Domove nebolo vidno)
   const freshList = fresh?.list ? open.find((l) => l.id === fresh.list && !liveIds.has(l.id)) : undefined;
   // Tri najbližšie otvorené zoznamy (pokyn majiteľa 29. 11.: jeden je málo): práve vytvorený, potom s položkami, potom prázdne.
-  const others = open.filter((l) => !liveIds.has(l.id) && l.id !== freshList?.id);
+  // otvorené zoznamy, v ktorých sa práve nenakupuje
+  const waiting = open.filter((l) => !liveIds.has(l.id));
+  const others = waiting.filter((l) => l.id !== freshList?.id);
   const hasItems = (l: { id: string }) => (stats.data?.get(l.id)?.open ?? 0) > 0;
   const nextLists = [...(freshList ? [freshList] : []), ...others.filter(hasItems), ...others.filter((l) => !hasItems(l))].slice(0, 3);
   // Najbližší nákup s položkami je veľká hlavná karta (jediná hlavná akcia obrazovky); keď niekto práve nakupuje,
@@ -285,7 +287,10 @@ export function HomePage() {
             </HGroup>
           )}
 
-          <HGroup icon="basket" title={t("home.shopping")} sub={open.length ? tn("home.openCount", open.length) : undefined} link={t("home.all")} onLink={() => navigate("/lists")}>
+          {/* Zoznam, v ktorom sa práve nakupuje, je len v „Aktívne nákupy“ – nepočíta sa ani neopakuje v skupine
+              Nákupy (pokyn majiteľa 14. 12.). Keď iný otvorený zoznam nie je, skupina Nákupy sa počas nákupu neukáže. */}
+          {(waiting.length > 0 || !liveList) && (
+          <HGroup icon="basket" title={t("home.shopping")} sub={waiting.length ? tn("home.openCount", waiting.length) : undefined} link={t("home.all")} onLink={() => navigate("/lists")}>
             {heroList && (
               <NextHero
                 list={heroList}
@@ -332,6 +337,7 @@ export function HomePage() {
               )
             )}
           </HGroup>
+          )}
 
           <HGroup icon="cooking-pot" title={t("nav.recipes")} sub={pendingPlans.length ? tn("home.plannedCount", pendingPlans.length) : undefined} link={t("home.weekPlan")} onLink={() => navigate("/recipes?t=plan")}>
             {planned.length ? (

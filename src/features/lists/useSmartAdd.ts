@@ -5,6 +5,7 @@ import { errorMessage } from "@/lib/errors";
 import { t } from "@/i18n";
 import { listKeys, useAddItem, useDeleteItem, useUpdateItem, type Item } from "./api";
 import { countOf, isCountable, qtyLabel, sameProduct } from "./qty";
+import { recipeAmount } from "./amounts";
 
 /** Potvrdenie pridania pre bublinu hore: „Banány +3 ks · na zozname“. */
 export type FeedEntry = { id: number; name: string; qty?: string; tail: string; out?: boolean; undo?: () => void };
@@ -83,9 +84,11 @@ export function useSmartAdd({
       // vždy najnovší stav (aj s dočasnými riadkami) – pri rýchlych ťukoch props ešte nemusia byť prekreslené
       const fresh = qc.getQueryData<Item[]>(key) ?? items;
 
+      // Rovnaká vlastná položka sa len navýši. Surovina z receptov nie: vlastná je samostatná položka (pri odobratí
+      // receptu nezmizne; v nákupe sú spolu v jednom riadku so súčtom).
       const existing = someoneElseShopping
         ? undefined
-        : fresh.find((i) => i.status === "OPEN" && sameProduct(i.name, name) && isCountable(i.unit) && isCountable(unit));
+        : fresh.find((i) => i.status === "OPEN" && !i.needs && !i.recipe_keys?.length && sameProduct(i.name, name) && isCountable(i.unit) && isCountable(unit));
       if (existing?.id.startsWith("tmp-") && existing.client_op_id) {
         // pridanie ešte beží: pripočítať k dočasnému riadku, zapíše sa po odpovedi servera
         const op = existing.client_op_id;
@@ -121,6 +124,9 @@ export function useSmartAdd({
         }
       }
 
+      // Surovina, ktorú už potrebujú recepty: vlastná položka sa pridá navyše a hláška to povie („na recepty už 200 g“),
+      // aby sa nekúpila dvakrát omylom. Späť ju odoberie.
+      const forRecipes = someoneElseShopping ? undefined : fresh.find((i) => i.status === "OPEN" && sameProduct(i.name, name) && recipeAmount(i));
       const opId = crypto.randomUUID();
       try {
         const result = await add.mutateAsync({
@@ -148,7 +154,12 @@ export function useSmartAdd({
           onFeed({
             name,
             qty: label,
-            tail: result.kind === "REQUEST" ? t("feed.sentForApproval") : t("ls.added"),
+            tail:
+              result.kind === "REQUEST"
+                ? t("feed.sentForApproval")
+                : forRecipes
+                  ? t("feed.alsoRecipes", { amount: recipeAmount(forRecipes)!.total })
+                  : t("ls.added"),
             // Žiadosť už odišla nakupujúcemu – tú vrátiť nejde; novú položku áno.
             undo: result.kind === "ITEM" ? () => remove.mutate(result.id, { onError: fail }) : undefined,
           });

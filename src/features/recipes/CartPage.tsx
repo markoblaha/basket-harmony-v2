@@ -21,7 +21,7 @@ import { t, tn } from "@/i18n";
 import { usePlanRecipes, useRecipes } from "./api";
 import { cart, useCart, type CartState } from "./cart";
 import { Cover, NoTabScreen } from "./common";
-import { buyPlan, formatAmount, mergeIngredients, recipeMeta, type Row } from "./logic";
+import { buyPlan, formatAmount, mergeIngredients, recipeMeta, rowAmount, type Row } from "./logic";
 import { NutritionSheet } from "./RecipePage";
 import type { Recipe } from "./types";
 import { orderStores, useSetting } from "@/lib/settings";
@@ -173,7 +173,7 @@ export function CartPage() {
                   <CatIcon id={row.cat} size="sm" /> {category(row.cat).name}
                 </span>
                 <span className="rc-name">{row.name}</span>
-                <span className="t-sm num">{formatAmount(row.qty, row.unit)}</span>
+                <span className="t-sm num">{rowAmount(row)}</span>
                 <span className="grow" />
                 <span className="row g-6">
                   {isHome ? (
@@ -263,7 +263,7 @@ function SourcesSheet({ rowKey, onClose }: { rowKey: string | null; onClose: () 
     <BottomSheet open={!!row} onClose={onClose} label={row?.name ?? ""}>
       {row && plan && (
         <>
-          <SheetHeader title={row.name} sub={t("rc.total", { qty: formatAmount(row.qty, row.unit) })} />
+          <SheetHeader title={row.name} sub={t("rc.total", { qty: rowAmount(row) })} />
           <div className="sheet-body stack g-12">
             <div className="cells">
               {row.sources.map((src, i) => {

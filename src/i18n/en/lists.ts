@@ -49,6 +49,7 @@ export const enLists: Record<keyof typeof skLists, string> = {
   "feed.total": "{qty} total",
   "feed.sentForApproval": "sent for approval",
   "feed.onList": "on the list",
+  "feed.alsoRecipes": "for you too · recipes already need {amount}",
   "request.quick.inCart": "Already in the cart",
   "request.quick.unavailable": "They don't have it",
   "request.quick.similar": "I'll get something similar",

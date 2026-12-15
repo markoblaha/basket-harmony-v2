@@ -6,19 +6,30 @@ import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { emojiFor, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { itemsQuery, useItemCatalog, useItems, type Item } from "./api";
-import { foodHint } from "./foodHint";
-import { estimate, resolveName, type Estimate, type ItemCatalog, type Resolved } from "./itemCatalog";
+import { priceQty } from "./amounts";
+import { foodHint, foodHintOf } from "./foodHint";
+import { estimate, resolveName, type Estimate, type FoodHint, type ItemCatalog, type Resolved } from "./itemCatalog";
 import { listTotals, type Totals } from "./totals";
 
 export { estLabel, listTotals, type Totals } from "./totals";
 
+/** Položka na odhad: názov a množstvo; pri surovine z receptov aj potreby (needs) a ručná zmena množstva. */
+export type EstItem = Pick<Item, "name" | "quantity" | "unit"> & { category_id?: string | null; needs?: unknown; qty_manual?: boolean | null };
+
 export type Estimator = {
   catalog: ItemCatalog | undefined;
   resolve: (name: string) => Resolved | null;
-  est: (item: Pick<Item, "name" | "quantity" | "unit">, storeKey: string | null) => Estimate | null;
+  /** Surovina z receptov sa odhaduje z presnej potreby (needs), nie z počtu balení v quantity – pozri priceQty. */
+  est: (item: EstItem, storeKey: string | null) => Estimate | null;
   /** 3D ikona položky; pri značke podľa jej druhu („Pilsner Urquell“ → pivo). */
   emoji: (name: string, categoryId?: string | null) => string;
 };
+
+/** Potravina položky pre odhad: zo suroviny receptu (needs.f), inak podľa názvu položky alebo rozpoznaného názvu. */
+export function itemHint(item: EstItem, label?: string | null): FoodHint | null {
+  const q = priceQty({ ...item, category_id: item.category_id ?? null });
+  return (q.food ? foodHintOf(q.food) : null) ?? foodHint(item.name) ?? (label ? foodHint(label) : null);
+}
 
 export function useEstimator(householdId: string): Estimator {
   const catalog = useItemCatalog(householdId).data;
@@ -39,9 +50,11 @@ export function estimatorFor(catalog: ItemCatalog | undefined): Estimator {
     if (!cache.has(name)) cache.set(name, resolveName(catalog, name));
     return cache.get(name)!;
   };
-  const est = (item: Pick<Item, "name" | "quantity" | "unit">, storeKey: string | null) => {
+  const est = (item: EstItem, storeKey: string | null) => {
     const r = resolve(item.name);
-    return r ? estimate(r, item.quantity, item.unit, storeKey, storeKeyOf, Date.now(), foodHint(item.name) ?? foodHint(r.label)) : null;
+    if (!r) return null;
+    const q = priceQty({ ...item, category_id: item.category_id ?? null });
+    return estimate(r, q.quantity, q.unit, storeKey, storeKeyOf, Date.now(), itemHint(item, r.label));
   };
   const emoji = (name: string, categoryId?: string | null) => {
     const r = resolve(name);

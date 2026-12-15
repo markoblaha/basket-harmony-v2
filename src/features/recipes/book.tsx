@@ -9,8 +9,8 @@ import { E, I } from "@/mockup/ui";
 import type { Estimator } from "@/features/lists/estimate";
 import { FOOD_EMOJI, FOODS } from "./foods";
 import { bookCheck, recipeAllergens, stepAmounts, type CheckRow, type StepSeg } from "./kniha";
-import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, rowKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
-import type { IngRow } from "./mk";
+import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, shopKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
+import { HomeTag, type IngRow } from "./mk";
 import type { Ingredient, PrepHow, Recipe, Step } from "./types";
 
 /** „2 h 30 min“ / „45 min“. */
@@ -80,17 +80,17 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
               .map((ing, k) => {
                 const food = FOODS[ing.food];
                 const free = !!food?.free;
-                // Riadok nákupu podľa rovnakého kľúča ako v nákupe (aj surovina mimo databázy potravín, napr. mangové pyré).
-                const key = rowKey(ing);
-                const row = free ? undefined : rows.find((x) => x.key === key || x.key.startsWith(`${key}|`));
+                // Riadok nákupu podľa rovnakého kľúča ako v nákupe (aj surovina mimo databázy potravín, napr. mangové pyré,
+                // a samostatný výrobok ako cherry paradajky). Surovina z viacerých častí receptu má jeden riadok.
+                const key = shopKey(ing);
+                const row = free ? undefined : rows.find((x) => x.key === key);
                 const home = !!row?.home;
                 // Riadok zo zdroja sa ukáže presne (množstvo je jeho súčasťou), inak názov + množstvo zvlášť.
                 const name = ing.orig ? scaleOrig(ing.orig, portions / r.portions) : metric(ing.label || ingName(ing));
-                const state = free ? "" : home ? ` · ${t("rk.haveHome")}` : row?.staple ? ` · ${t("rk.noHome")}` : "";
                 return (
                   <div
                     key={`${ing.food}${k}`}
-                    className={`ing${home ? " home" : ""}${row?.staple && !home ? " nohome" : ""}`}
+                    className={`ing${home ? " home" : ""}${row?.pantry && !home ? " nohome" : ""}`}
                     onClick={() => row && onToggle(row)}
                     role={row ? "button" : undefined}
                     aria-pressed={row ? home : undefined}
@@ -106,7 +106,7 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                       <span className="sub">
                         {ing.orig ? spoonGrams(ing) : bookAmount(ing)}
                         {ing.note ? `${ing.orig && !spoonGrams(ing) ? "" : " · "}${metric(ing.note)}` : ""}
-                        {state}
+                        {row && <HomeTag x={row} />}
                       </span>
                       {ing.how && <PrepBox how={ing.how} />}
                     </div>

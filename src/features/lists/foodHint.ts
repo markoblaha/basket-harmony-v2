@@ -41,9 +41,17 @@ export function foodKeyOf(name: string): string | null {
 export function foodHint(name: string): FoodHint | null {
   if (hintCache.has(name)) return hintCache.get(name)!;
   const key = foodKeyOf(name);
-  const f = key ? FOODS[key] : undefined;
-  const hint: FoodHint | null = f ? { pieceG: f.g, pack: f.pack, dens: f.dens || 1, grams: (q, u) => toGrams(key, q, u) } : null;
+  const hint = key ? foodHintOf(key) : null;
   hintCache.set(name, hint);
+  return hint;
+}
+const keyCache = new Map<string, FoodHint | null>();
+/** Potravina podľa kľúča (surovina z receptu ho pozná presne – needs.f), bez hádania podľa názvu. */
+export function foodHintOf(key: string): FoodHint | null {
+  if (keyCache.has(key)) return keyCache.get(key)!;
+  const f = FOODS[key];
+  const hint: FoodHint | null = f ? { pieceG: f.g, pack: f.pack, dens: f.dens || 1, grams: (q, u) => toGrams(key, q, u) } : null;
+  keyCache.set(key, hint);
   return hint;
 }
 

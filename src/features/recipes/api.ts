@@ -13,7 +13,7 @@ import { currentHouseholdId } from "@/features/household/current";
 import type { Json } from "@/lib/database.types";
 import { injectBookPics } from "./kniha";
 import { FOODS } from "./foods";
-import { pageTimeText } from "./logic";
+import { pageTimeText, type Need } from "./logic";
 import { CATEGORY_IDS, TAXONOMY } from "./catalog";
 import type { BookCheck, Ingredient, Meat, QA, Recipe, RecipeCategory, Step } from "./types";
 import { bigGet, bigSet } from "@/lib/bigCache";
@@ -352,6 +352,8 @@ export type RecipePlan = {
   cook_seconds: number | null;
   /** Deň v pláne týždňa (RRRR-MM-DD). */
   planned_on: string | null;
+  /** Suroviny označené pri pridaní do zoznamu „mám doma“ (nekupujú sa). */
+  home?: { k: string; n: string }[] | null;
 };
 
 export function useRecipePlans(householdId: string) {
@@ -360,7 +362,7 @@ export function useRecipePlans(householdId: string) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("recipe_plans")
-        .select("id, recipe_key, recipe_name, portions, list_id, status, created_at, cooked_at, cook_seconds, planned_on")
+        .select("id, recipe_key, recipe_name, portions, list_id, status, created_at, cooked_at, cook_seconds, planned_on, home")
         .eq("household_id", householdId)
         .neq("status", "DISMISSED")
         .order("created_at", { ascending: false })
@@ -379,12 +381,17 @@ export type PlanItem = {
   merge_id?: string; merge_quantity?: number; merge_unit?: string; merge_note?: string;
   /** recepty prepočítaného riadku; merge_expect = kľúče, ktoré appka videla (inak STALE_LIST) */
   merge_keys?: string[] | null; merge_expect?: string[] | null;
+  /** čo chce ktorý recept (shopping_list_items.needs): nová položka / prepočítaný riadok */
+  needs?: Need[]; merge_needs?: Need[];
 };
 export type PlanInput = {
   listId: string | null;
   newList: { name: string; planned_for: string | null; note: string } | null;
   items: PlanItem[];
-  recipes: { key: string; name: string; portions: number; /** deň v pláne týždňa */ day?: string | null }[];
+  recipes: {
+    key: string; name: string; portions: number; /** deň v pláne týždňa */ day?: string | null;
+    /** suroviny „mám doma“ (nekúpia sa) – zoznam ich ukáže pod receptom */ home?: { k: string; n: string }[];
+  }[];
 };
 
 /** Suroviny receptov do zoznamu (nového alebo existujúceho) + recepty čakajú na uvarenie. */
@@ -446,7 +453,7 @@ export function useSetPlanStatus(householdId: string) {
 }
 
 /** Položka zmazaná spolu s receptom z plánu – na „Vrátiť“. */
-export type RemovedItem = { name: string; quantity: number | null; unit: string | null; note: string | null; category_id: string };
+export type RemovedItem = { name: string; quantity: number | null; unit: string | null; note: string | null; category_id: string; recipe_keys?: string[] | null; needs?: unknown };
 
 /** Odstránenie receptu z plánu aj s vybranými (nekúpenými) surovinami v jeho nákupe – jednou akciou v DB. */
 export function useRemovePlan(householdId: string) {
@@ -466,6 +473,69 @@ export function useRemovePlan(householdId: string) {
       ]),
   });
 }
+
+/**
+ * Recept preč zo zoznamu jedným krokom v DB (remove_list_recipe): zmaže jeho nekúpené suroviny (`itemIds`), prepočíta
+ * spoločné s inými receptami (`updates` = merge_* ako pri plan_recipes) a recept bez dňa zruší (s dňom ostane v pláne,
+ * len bez nákupu; `dismiss` = zrušiť aj s dňom – Odstrániť z plánu).
+ */
+export function useRemoveListRecipe(householdId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { listId: string; key: string; itemIds: string[]; updates: PlanItem[]; dismiss?: boolean }) => {
+      const { data, error } = await supabase.rpc("remove_list_recipe", {
+        p_list_id: v.listId,
+        p_recipe_key: v.key,
+        p_item_ids: v.itemIds,
+        p_updates: v.updates as unknown as Json,
+        p_dismiss: !!v.dismiss,
+      });
+      if (error) throw error;
+      const d = (data ?? {}) as { removed?: RemovedItem[]; dismissed?: PlanRef[]; detached?: PlanRef[] };
+      return { removed: d.removed ?? [], dismissed: d.dismissed ?? [], detached: d.detached ?? [] };
+    },
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: recipeKeys.plans(householdId) }),
+        qc.invalidateQueries({ queryKey: ["items"] }),
+        qc.invalidateQueries({ queryKey: ["lists"] }),
+        qc.invalidateQueries({ queryKey: ["list-stats"] }),
+      ]),
+    onError: (e) => (errorCode(e) === "STALE_LIST" ? qc.invalidateQueries({ queryKey: ["items"] }) : undefined),
+  });
+}
+/** Surovina z receptov odobratá cez „Mám doma“ (set_item_home) – na „Vrátiť“ (unset_item_home). */
+export type HomeItem = RemovedItem & { k: string };
+
+/**
+ * „Mám doma“ pri surovine z receptov v zozname: jedným krokom v databáze sa odoberie zo zoznamu a pridá do „Doma máte“
+ * pri svojich receptoch. undo = Vrátiť (položka späť aj s potrebami receptov, z „Doma máte“ preč).
+ */
+export function useItemHome(householdId: string, listId: string) {
+  const qc = useQueryClient();
+  const done = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: recipeKeys.plans(householdId) }),
+      qc.invalidateQueries({ queryKey: ["items"] }),
+      qc.invalidateQueries({ queryKey: ["list-stats"] }),
+    ]);
+  return useMutation({
+    mutationFn: async (v: { set: string } | { unset: HomeItem }) => {
+      if ("set" in v) {
+        const { data, error } = await supabase.rpc("set_item_home", { p_item_id: v.set });
+        if (error) throw error;
+        return data as unknown as HomeItem;
+      }
+      const { error } = await supabase.rpc("unset_item_home", { p_list_id: listId, p_item: v.unset as unknown as Json });
+      if (error) throw error;
+      return null;
+    },
+    onSuccess: done,
+  });
+}
+
+/** Recept zrušený / odpojený od zoznamu pri odobratí (na „Vrátiť“). */
+export type PlanRef = { id: string; recipe_name: string; portions: number; planned_on: string | null; home: { k: string; n: string }[] | null };
 
 /* ------------------------------------------------------------------ Gemini (edge funkcia recipe-ai) */
 /** Zoznam potravín pre Gemini, aby suroviny priradil ku kľúčom (kvôli výžive a baleniam). */

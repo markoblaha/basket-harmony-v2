@@ -14,6 +14,7 @@ import { useKeyboardHeight } from "@/mockup/Sheet";
 import { Btn, StoreTile, eur, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
 import { usePlanRecipes, useRecipePlans, useSaveRecipe } from "@/features/recipes/api";
+import { usePantry } from "@/features/recipes/mk";
 import { guessCategory, normalizeName } from "@/lib/categories";
 import { t, tn } from "@/i18n";
 import { errorMessage } from "@/lib/errors";
@@ -89,6 +90,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   const save = useSaveVoiceList(household.id);
   const saveRecipe = useSaveRecipe(household.id);
   const planRecipes = usePlanRecipes(household.id);
+  const { keys: pantry } = usePantry();
   const cards = useRecipeCards(household.id);
   const toast = useToast();
   const today = isoDay(new Date());
@@ -263,7 +265,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   /** Suroviny vybraného receptu → položky (hore), recept čaká na uloženie. */
   const addRecipe = useCallback(
     (card: Card) => {
-      const add = cardItems(card);
+      const add = cardItems(card, pantry);
       const plan = cardPlan(card);
       if (!add.length || !plan) return;
       present([...add, ...itemsRef.current.filter((i) => i.recipeCard !== card.id)]);
@@ -278,7 +280,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
         },
       });
     },
-    [present, cards, toast],
+    [present, cards, toast, pantry],
   );
 
   /** Zmeniť výber: suroviny z receptu sa vrátia späť a karta sa znova otvorí. */
@@ -319,7 +321,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       else if (cmd.kind === "portions") cards.update(card.id, (c) => ({ ...c, portions: cmd.n }));
       else if (cmd.kind === "without" || cmd.kind === "with") {
         const key = rows[cmd.index]!.key;
-        cards.update(card.id, (c) => ({ ...c, off: toggled(c, key, cmd.kind === "without") }));
+        cards.update(card.id, (c) => ({ ...c, off: toggled(c, pantry, key, cmd.kind === "without") }));
       } else if (cmd.kind === "add") {
         if (card.sel == null) toast.show(t("voice.rc.pickFirst"));
         else addRecipe(card);
@@ -327,7 +329,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       return true;
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cards, addRecipe, dropRecipe, toast],
+    [cards, addRecipe, dropRecipe, toast, pantry],
   );
 
   // ---------------------------------------------------------------- uloženie
@@ -925,7 +927,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
                   active={c.id === active?.id}
                   onPick={(i) => cards.pick(c.id, i)}
                   onPortions={(p) => cards.update(c.id, (x) => ({ ...x, portions: p }))}
-                  onToggle={(key) => cards.update(c.id, (x) => ({ ...x, off: toggled(x, key) }))}
+                  onToggle={(key) => cards.update(c.id, (x) => ({ ...x, off: toggled(x, pantry, key) }))}
                   onAdd={() => addRecipe(c)}
                   onClose={() => dropRecipe(c.id)}
                   onRetry={() => cards.retry(c.id)}

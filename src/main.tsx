@@ -28,6 +28,7 @@ import "./mockup/assets.css";
 import "./features/recipes/kniha.css";
 import "./mockup/adapt.css";
 import "./features/lists/pick.css";
+import "./features/lists/list-recipes.css";
 import "./styles/analytics-v2.css";
 import "./styles/perf.css";
 import "./styles/palettes.css";

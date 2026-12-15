@@ -13,12 +13,16 @@ import { E, I, Seg, Stepper, SwipeRow } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, STORES, StoreTile, eur, listStoreKey, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
+import { splitDish } from "@/lib/dishName";
 import { useAddItem, useDeleteItem, useFrequentItems, useMoveItem, useStapleItems, useUpdateItem, type Item, type ShoppingList } from "./api";
 import { useListTitle } from "./useListTitle";
 import type { Estimator } from "./estimate";
 import { productTag, refinements, resolveName, searchNames, spellFix, type Estimate, type Resolved } from "./itemCatalog";
-import { isCountable, itemKey, sameProduct } from "./qty";
+import { fmtQty, isCountable, itemKey, sameProduct } from "./qty";
 import type { AddOutcome } from "./useSmartAdd";
+import { recipeAmount } from "./amounts";
+import { RecipeMark, type TripRecipe } from "./recipeMarks";
+import { PackRefine, packUnknown } from "./PackQuestion";
 
 /* ------------------------------------------------------------------ množstvo (mockup logic.js) */
 export const unitOf = (u: string | null | undefined) => (u === "bal" ? "bal" : u || "ks");
@@ -33,17 +37,7 @@ function stepFor(q: number, u: string, dir: number) {
 export function bump(q: number, u: string, dir: number) {
   return Math.max(minQty(u), Math.round((q + dir * stepFor(q, u, dir)) * 1000) / 1000);
 }
-const f2 = (x: number) => formatNumber(x, { maximumFractionDigits: 2 });
-/** „3 ks“, „500 g“ (pri kg pod 1), „1,5 kg“, „2 bal.“ */
-export function fmtQty(q: number | null, u: string | null): string {
-  const n = q ?? 1;
-  const uu = unitOf(u);
-  // nezlomiteľná medzera: „800 g“ sa nerozdelí na dva riadky
-  if (uu === "kg") return n < 1 ? `${f2(Math.round(n * 1000))}\u00a0g` : `${f2(Math.round(n * 100) / 100)}\u00a0kg`;
-  if (uu === "l") return n < 1 ? `${f2(Math.round(n * 1000))}\u00a0ml` : `${f2(Math.round(n * 100) / 100)}\u00a0l`;
-  if (uu === "ks" || uu === "bal") return `${f2(n)}\u00a0${unitLabel(uu)}`;
-  return `${f2(n)}\u00a0${uu}`;
-}
+export { fmtQty };
 const qtyOf = (it: Pick<Item, "quantity">) => (it.quantity && it.quantity > 0 ? Number(it.quantity) : 1);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -73,11 +67,12 @@ export function unitPriceLabel(e: Estimate, qty = 1): string | null {
 }
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
-export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number }) {
+export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty, tail, hidePrice }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number; /** Na konci riadku (potreba receptu a „aj na“ v sekcii receptu). */ tail?: ReactNode; /** Bez ceny (cena je len v súčte a v detaile – Nastavenia → Ceny pri položkách). */ hidePrice?: boolean }) {
   const unit = e ? unitPriceLabel(e, qty) : null;
+  if (hidePrice && !note && !marks && !by && !tail) return null;
   return (
     <span className={bare ? "sub-in" : "sub"}>
-      {!e ? (
+      {hidePrice ? null : !e ? (
         <span className="noprice">{t("li.noPrice")}</span>
       ) : (
         <>
@@ -92,7 +87,7 @@ export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty }: {
       )}
       {note || marks ? (
         <span className={`note${note ? "" : " only"}`}>
-          <i className="nd">· </i>
+          {hidePrice ? null : <i className="nd">· </i>}
           {marks}
           {note}
         </span>
@@ -102,7 +97,28 @@ export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty }: {
           <i style={{ background: memberColor(by.id) }}>{by.name.trim().charAt(0).toUpperCase() || "?"}</i>
         </span>
       ) : null}
+      {tail}
     </span>
+  );
+}
+
+/** Riadok v sekcii receptu: štítok potreby receptu („potrebné 250 ml“) a pod ním tichý riadok „aj na: …“. */
+export function RecipeNeed({ need, also }: { need: string | null; also: string[] }) {
+  return (
+    <>
+      {need ? (
+        <span className="rneed">
+          <I n="cooking-pot" w="bold" />
+          {need}
+        </span>
+      ) : null}
+      {also.length ? (
+        <span className="ralso">
+          <I n="link" w="bold" />
+          <span>{t("li.alsoFor", { names: also.map((n) => splitDish(n, 0).main).join(", ") })}</span>
+        </span>
+      ) : null}
+    </>
   );
 }
 
@@ -120,6 +136,20 @@ export function EstHow({ e }: { e: Estimate }) {
   return parts.length ? <p className="meta">{parts.join(" ")}</p> : null;
 }
 
+/** Prečo je odhad taký: pri váženom tovare z akej váhy, pri balenom koľko balení a akých (EstHow). */
+export function EstWhy({ e }: { e: Estimate }) {
+  return (
+    <>
+      {e.perKg && (
+        <p className="meta">
+          {e.kg == null ? t("li.perKgNote") : e.how === "typical" || e.how === "count" ? t("li.weighNote", { kg: fmtQty(e.kg, "kg") }) : e.how === "pieces" ? t("li.weighPieces", { kg: fmtQty(e.kg, "kg") }) : t("li.perKgNote")}
+        </p>
+      )}
+      <EstHow e={e} />
+    </>
+  );
+}
+
 /* ------------------------------------------------------------------ riadok položky */
 export function ItemRow({
   it,
@@ -129,6 +159,7 @@ export function ItemRow({
   kinds,
   listStore,
   note,
+  recipe,
   by,
   sel,
   setSel,
@@ -138,6 +169,7 @@ export function ItemRow({
   onOpen,
   enter,
   leaving,
+  hidePrice,
 }: {
   it: Item;
   label: string;
@@ -147,6 +179,8 @@ export function ItemRow({
   kinds: number;
   listStore: string | null;
   note: string | null;
+  /** V sekcii receptu: potreba tohto receptu a ďalšie recepty položky (namiesto textu v poznámke). */
+  recipe?: { need: string | null; also: string[] } | null;
   by?: { id: string; name: string };
   sel: boolean;
   setSel: (id: string | null) => void;
@@ -158,6 +192,8 @@ export function ItemRow({
   enter?: boolean;
   /** Položka zmizla (zmazaná inde) – riadok sa zbalí a potom ho zoznam odstráni. */
   leaving?: boolean;
+  /** Bez ceny v riadku (cena je v súčte a v detaile). */
+  hidePrice?: boolean;
 }) {
   const u = unitOf(it.unit);
   const q = qtyOf(it);
@@ -203,7 +239,16 @@ export function ItemRow({
         </span>
         <div className="tx">
           <b>{label}</b>
-          <PriceLine e={e} kinds={kinds} listStore={listStore} note={note} by={by} qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1} />
+          <PriceLine
+            e={e}
+            kinds={kinds}
+            listStore={listStore}
+            note={note}
+            by={by}
+            qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1}
+            tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null}
+            hidePrice={hidePrice}
+          />
         </div>
         {sel ? (
           <Stepper cls="qs" label={fmtQty(q, u)} minDisabled={atMin} onDelete={onDelete} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />
@@ -1030,6 +1075,7 @@ export function ItemSheet({
   listStore,
   otherLists,
   addedBy,
+  recipeMarks,
   onClose,
 }: {
   open: boolean;
@@ -1041,6 +1087,8 @@ export function ItemSheet({
   listStore: string | null;
   otherLists: ShoppingList[];
   addedBy?: string;
+  /** Značky receptov zoznamu (pri surovine z receptov rozpis po receptoch). */
+  recipeMarks?: Map<string, TripRecipe>;
   onClose: () => void;
 }) {
   const [note, setNote] = useState(note0 ?? "");
@@ -1083,6 +1131,8 @@ export function ItemSheet({
     onClose();
   };
   const unitWord = e?.perKg ? "kg" : u === "l" ? "l" : unitLabel("ks");
+  // Surovina z receptov: množstvo je presne to, čo chcú recepty – mení sa porciami receptu, nie tu (návrh 2).
+  const fromRecipes = it.qty_manual ? null : recipeAmount(it);
   const store = listStore ? (storeName(listStore) ?? "") : "";
 
   return (
@@ -1100,6 +1150,31 @@ export function ItemSheet({
         </div>
       </div>
       <div className="sh-body">
+        {fromRecipes ? (
+          <div className="rp-sa">
+            <div className="rp-sat">
+              <span className="k">{t("li.forRecipesTotal")}</span>
+              <b>{fromRecipes.total}</b>
+            </div>
+            {fromRecipes.per.length > 0 && (
+              <ul className="rp-xl">
+                {fromRecipes.per.map((p) => {
+                  const m = recipeMarks?.get(p.name);
+                  return (
+                    <li key={p.key}>
+                      {m ? <RecipeMark r={m} /> : null}
+                      <span className="rp-xn">
+                        <b>{p.name}</b>
+                      </span>
+                      <b className="rp-xa">{p.text}</b>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            <p className="meta">{t("li.recipeAmountNote")}</p>
+          </div>
+        ) : (
         <div className="qblock">
           <Stepper label={fmtQty(q, u)} minDisabled={q <= minQty(u)} onMinus={() => setQty(bump(q, u, -1))} onPlus={() => setQty(bump(q, u, 1))} />
           {weighable && (
@@ -1124,6 +1199,7 @@ export function ItemSheet({
             ))}
           </div>
         </div>
+        )}
         <div className="pinfo">
           <div className="pi-top">
             <div>
@@ -1139,20 +1215,24 @@ export function ItemSheet({
               </div>
             )}
           </div>
-          {e?.perKg && (
-            <p className="meta">
-              {e.kg == null ? t("li.perKgNote") : e.how === "typical" || e.how === "count" ? t("li.weighNote", { kg: fmtQty(e.kg, "kg") }) : e.how === "pieces" ? t("li.weighPieces", { kg: fmtQty(e.kg, "kg") }) : t("li.perKgNote")}
-            </p>
-          )}
-          {e && <EstHow e={e} />}
+          {e && <EstWhy e={e} />}
           {up && (
             <p className="meta">
               {t("li.withProduct", { product: productTag(up.product) })}{" "}
-              {t(up.promo ? "li.priceFromPromo" : "li.priceFrom", { store: storeName(storeKeyOf(up.store ?? "")) ?? up.store ?? "", date: shortDate(up.date) })}
+              {/* „2. 11.“ už končí bodkou – veta za dátumom by mala dve („2. 11..“) */}
+              {t(up.promo ? "li.priceFromPromo" : "li.priceFrom", { store: storeName(storeKeyOf(up.store ?? "")) ?? up.store ?? "", date: shortDate(up.date) }).replace(/\.\.(\s|$)/, ".$1")}
               {r && r.members.length > 1 && eur(up.min) !== eur(up.max) ? ` ${t("li.rangeProducts", { min: eur(up.min), max: eur(up.max) })}` : ""}
               {!up.same && listStore && store ? ` ${t("li.notHereYet", { store })}` : ""}
               {r && r.members.length > 1 ? ` ${t("li.refineProduct")}` : ""}
             </p>
+          )}
+          {packUnknown(e) && (
+            <PackRefine
+              key={e.price.product.id}
+              e={e}
+              sizes={(r?.members ?? []).filter((m) => m.size_value).map((m) => ({ v: Number(m.size_value), u: m.size_unit }))}
+              liquid={it.category_id === "beverages" || it.category_id === "alcohol"}
+            />
           )}
           {!up && <p className="meta">{t("li.noPriceNote")}</p>}
           {up && up.history.length > 0 && (

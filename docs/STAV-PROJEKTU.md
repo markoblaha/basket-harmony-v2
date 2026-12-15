@@ -1,6 +1,139 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 15. 12. 2026 (zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Zoznam „Na recepty“ + „Moje položky“, presné množstvá z receptov (návrh 2, pokyn majiteľa 14. 12. – „zrušiť
+automatický prepočet na balenia, presný súčet z receptov a oddelene moje položky“, testovacia):**
+- *Jeden výpočet množstva* pre zoznam, detail, nákup aj odhad ceny: `src/features/lists/amounts.ts` (`recipeAmount` =
+  presný súčet z `needs` – „750 g“, „1 lyžica + 150 g“ –, rozpis po receptoch; `priceQty` = s čím počíta odhad ceny).
+  Balenia sa v zozname už nepočítajú; odhad ceny si ich prepočíta sám (potreba v g/ml → celé balenia).
+- *Zoznam:* panel **Na recepty** (`RecipePanel.tsx`): karty receptov s fotkou a farebným písmenom (P, A, S…), ťuk na
+  kartu = len suroviny toho receptu („Všetky recepty“ vráti), suroviny po oddeleniach v poradí obchodu, vpravo presný
+  súčet, pod názvom písmená receptov s množstvami. Ťuk na riadok rozbalí rozpis po receptoch, „Spolu na recepty“,
+  odhad ceny s vysvetlením a tlačidlá **Mám doma** / **Aj pre mňa** / ⋯ (detail). Množstvo z receptov sa ručne nemení
+  (mení sa porciami); „Aj pre mňa“ pridá vlastnú položku. Panel **Moje položky** = vlastné položky ako napísané (stepper).
+- *Ceny:* v riadkoch len so zapnutým Nastavenia → „Ceny pri položkách“ (`rowPrices`, predvolene vypnuté); inak v súčte
+  a v detaile položky.
+- *Aktívny nákup:* jeden riadok na výrobok, vpravo „200 g + 1 ks“, pod názvom „P 200 g · ✎ 1 ks pre teba“; písmená
+  receptov rovnaké ako v zozname (`listRecipeMarks`).
+- *Pridanie vlastnej položky, ktorú už chcú recepty:* hlásenie „… · recepty už chcú 750 g“ s Vrátiť (`useSmartAdd`).
+- *Mám doma v zozname:* `set_item_home` odoberie surovinu (len tú jednu položku, ako potiahnutie) a zapíše ju do „Doma
+  máte“ jej receptov; Vrátiť = `unset_item_home`. Migrácia **`20261215090000_item_home.sql`**.
+
+**Spresňovanie balení v obchode, Spresniť výrobky (fáza 2, pokyn majiteľa 14. 12., testovacia):**
+- *Prečo:* odhad receptu potrebuje vedieť, koľko gramov je v balení (šunka, chorizo); bloček to často nepíše.
+- *Nastavenia → „Spresňovať balenia v obchode“* (`packAsk`, v zariadení, predvolene vypnuté). V nákupe appka vyberie
+  najviac 4 veci (`packAsk.ts`): balený tovar z bločkov bez známej veľkosti; poradie suroviny receptu s potrebou v g/ml →
+  kupované opakovane → ostatné. Nie vážený tovar, nie výrobok so známou veľkosťou, nie to, čo sa bežne predáva na kusy
+  či váhu (zelenina, ovocie, pečivo bez balenia v g/ml). Výber sa uloží v zariadení pre ten nákup (`bh.pack.<nákup>`).
+- Riadok má značku „g?“. Ťuk ho odškrtne ako vždy a nad tlačidlom konca nákupu sa ukáže neblokujúca otázka
+  (`PackQuestion.tsx`): návrhy (veľkosti iných výrobkov druhu, inak bežné balenia), Iné… (g/ml/ks), Predáva sa na kusy,
+  Preskočiť, „Otázka 1 z 3“; nezvyčajná veľkosť → „Naozaj 1 kg?“. Odpoveď → hlásenie s Vrátiť; v košíku „150 g v balení“.
+- *Databáza* (migrácia **`20261215100000_pack_sizes.sql`**): odpoveď sa uloží pri položke (`pack_answers`, `answer_pack`)
+  a k výrobku sa zapíše až **po spárovaní s bločkom** (spúšťač na bločkoch): riadok bločka podľa výrobku z odhadu pri
+  začatí nákupu, inak zhoda slov; dva rôzne rovnako dobré riadky → appka nehádá („Nenašli sme na bločku“). Výrobok bez
+  veľkosti ju dostane (`products.size_source = 'trip'`), iná veľkosť → „Skontrolovať“, vážený riadok alebo nekúpená
+  položka → nič. AI zjednotenie výrobkov veľkosť od človeka (`'user'`) neprepíše; z obchodu prepíše len inou veľkosťou
+  z bločka (odpoveď ide na kontrolu).
+- *Výdavky → Spresniť výrobky* (`SizesPage.tsx`, predtým „Doplniť veľkosť“): „Balenie poznáme pri X % nákupov“,
+  Skontrolovať (Platí 150 g / Nechať 100 g), Nenašli sme na bločku (vyber riadok bločka), Z nákupu (zapísané / čaká na
+  bloček), Chýba veľkosť (suroviny z receptov prvé, aj keď sa druh inak sleduje za kus). Karta vo Výdavkoch ukáže
+  „Skontroluj N balení z nákupu“ pred „Doplň veľkosť“.
+- *Detail položky:* pri odhade s bežným (nie známym) balením tlačidlo **Spresniť veľkosť balenia** – zapíše veľkosť
+  priamo k výrobku, s ktorým odhad počíta (`set_product_size`, platí pre všetky jeho nákupy).
+- Nespravené (zámerne, malý prínos): riadok „spresnené z nákupu“ v detaile bločka; zdieľanie veľkostí medzi domácnosťami.
+
+**Stav nasadenia (15. 12.):** obe migrácie (`20261215090000_item_home`, `20261215100000_pack_sizes`) sú v **testovacej**
+DB (na lokálnej kópii schémy predtým `core_test.sql`: 226 kontrol, `fails=0`, z toho 29 nových). Overené na testovacej
+adrese: „Mám doma“ + Vrátiť (položka sa vráti s rovnakými potrebami), otázka v nákupe (Chorizo → 80 g → záznam
+`pending` v `pack_answers`), Spresniť výrobky (pokrytie 57 %, Z nákupu, Chýba veľkosť), Výdavky bez chýb, oba vzhľady.
+Do ostrej DB pri zlúčení do `main`, **pred** appkou.
+
+**Zoznam s receptami – panely „A+“ (14. 12. 2026, výber majiteľa z variantov https://claude.ai/artifact/Whegjkictaa1GJ88vYQUE3, testovacia; panely receptov 15. 12. nahradil panel „Na recepty“ – vyššie):**
+- Vlastné položky a každý recept sú panel ako skupiny na Domove (`.rgrp`, `list-recipes.css`): svetlo z rohu vo farbe
+  témy, tenký okraj, karta surovín so zaoblením 22 v paneli 28. Hlavička: fotka 52 px, celý názov (až 3 riadky),
+  „porcie · suroviny“ a cena ako štítok, „…“ ako okrúhle tlačidlo. Vlastné položky = sivý panel s ceruzkou, počtom
+  a súčtom. „Doma máte“ je päta panelu receptu. Bez receptov je zoznam len karta položiek (ako doteraz).
+- Riadok suroviny v recepte: štítok „potrebné 250 ml“ (`.rneed`) a pod ním „aj na: …“ (`.ralso`, názvy receptov bez
+  zátvoriek cez `splitDish`). Údaje idú zo štruktúry (`SectionRow.need/extra/also` v `recipeSections.ts`, `RecipeNeed`
+  v `ListParts.tsx`), nie z rozdelenia textu poznámky. Okno pridávania (pri písaní) ostalo po starom.
+- Databáza bez zmeny. Kontrola UI ↔ DB na zozname s 3 receptami: položky každého panelu, potreba receptu, „aj na“
+  a „Doma máte“ zodpovedajú `shopping_list_items.needs` a `recipe_plans.home`; súčet panelov 16,33 € = odhad ~16 €
+  (spoločná položka sa delí medzi recepty). „0,5 ks“ ľadového šalátu pri potrebe 0,25 je zámerné (`roundQty`: kusy
+  po polovičkách).
+Overené: `npm run check`, `testy/recepty-zoznam.cjs` 10/10 (upravený na nové štítky), `testy/recepty.cjs` 12/12,
+`testy/nakup.cjs` 13/13, snímky tmavý aj svetlý režim (svetlý: tmavšia dlaždica ceruzky kvôli kontrastu). Neoverené na iPhone.
+
+**Úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu (14. 12. 2026, snímky majiteľa, testovacia):**
+- *Domov:* zoznam, v ktorom sa práve nakupuje, je len v „Aktívne nákupy“. Skupina Nákupy ho nepočíta („1 otvorený“)
+  a keď iný otvorený zoznam nie je, počas nákupu sa vôbec neukáže (`waiting` v `HomePage.tsx`). Nákupy (záložka) to už robili.
+- *Počas nákupu sa dalo len odškrtávať* – doplniť položku, zmeniť množstvo či nájsť vrátenie z košíka nešlo. Teraz
+  „Upraviť zoznam“ (ceruzka v lište nákupu aj odkaz na koncovej obrazovke vedľa „Späť k nákupu“) ukáže bežný zoznam
+  s pruhom „Nákup beží…“: pridávanie, množstvá, „Vrátiť do zoznamu“ pri kúpenej položke; nákup beží ďalej (čas, košík)
+  a tlačidlo Pokračovať vráti nákup (`editing` v `ShoppingPage.tsx`). Nič sa neukladá navyše, databáza bez zmeny
+  (pridanie vlastnému nákupu už `add_item` povoľoval). „Späť k nákupu“ z koncovej obrazovky rozbalí košík, aby sa omylom
+  odškrtnutá položka dala hneď vrátiť.
+- *Hlavička zoznamu:* pri posúvaní sa medzi Späť a ikony už nezobrazuje zmenšený názov (dlhý sa nezmestil, pokyn
+  majiteľa 14. 12.). Ostatné obrazovky (recept, bloček, obchod, oddelenie) ho zatiaľ majú.
+Overené: `npm run check`, `testy/nakup.cjs` 13/13 proti testovacej DB (nové kroky: Domov počas nákupu, Upraviť zoznam
+z koncovej obrazovky – doplnenie banánov a vrátenie chleba, Upraviť zoznam z lišty, rozbalený košík). Neoverené na iPhone.
+
+**Recepty v zozname po receptoch, v aktívnom nákupe spolu (14. 12. 2026, pokyn majiteľa – „pri nákupe chcem vedieť,
+do ktorého receptu čo ide“, testovacia):**
+- *Zoznam:* „Vlastné položky“ (len keď sú v zozname aj recepty) a pod nadpisom každého receptu (fotka, porcie, počet
+  surovín, ~cena) presne to, čo chce ten recept: „Maslo · potrebné 2 lyžice · aj na: Smash burger“ pod pancakes,
+  „potrebné 50 g · aj na: Americké pancakes“ pod burgrom. Výrobok pre viac receptov je v DB **jedna položka** (kupuje sa
+  raz – história, bločky aj odhad ostávajú správne), zobrazí sa pod každým svojím receptom. Pod receptom aj
+  „Doma máte: Soľ, Hladká múka“ – čo sa pri pridaní vynechalo ako „mám doma“ (`recipe_plans.home`).
+- *Aktívny nákup:* rovnaký výrobok (oddelenie + názov) je jeden riadok: súčet na kúpu („2 ks“) a pod ním rozpis
+  („Americké pancakes: 2 lyžice“, „Smash burger: 50 g“, „vlastná: 1 ks“); ťuk odškrtne všetky jeho položky, „Nemali“
+  tiež. Počty v hlavičke a pri oddeleniach sú výrobky. Pomocné funkcie `src/features/lists/recipeSections.ts`.
+- *Odstránenie receptu zo zoznamu:* ťuk na nadpis receptu → Odstrániť recept zo zoznamu. Okno ukáže, čo zmizne, čo
+  ostane pre iné recepty (s menším množstvom) a čo je už v košíku; jedným krokom v DB (`remove_list_recipe`), „Vrátiť“
+  všetko vráti. Recept s dňom v pláne ostane naplánovaný, len bez nákupu. Zmazanie (potiahnutie) suroviny pod receptom,
+  ktorá je aj pre iný recept, odoberie len potrebu tohto receptu. Domov → Odstrániť z plánu používa to isté (`p_dismiss`).
+- *Ako sa to počíta:* položka si v `shopping_list_items.needs` pamätá každý riadok receptu (recept, výrobok, potravina,
+  množstvo, jednotka); množstvo na kúpu sa vždy spočíta z nich (`needsRow`/`needsEntry` v logic.ts) – pri pridaní aj
+  odobratí receptu, bez knihy receptov. Staršie položky bez `needs` fungujú ako doteraz (pri prvom prepočte ich dostanú).
+- *Vlastná položka* (napísaná, hlasom) sa už nenavyšuje do receptovej („maslo“ k maslu z receptu = samostatná položka;
+  pri odobratí receptu nezmizne, v nákupe sú spolu v jednom riadku).
+- *Migrácia* `20261214100000_recipes_in_list` (stĺpce `needs`, `home`, funkcia `remove_list_recipe`, `plan_recipes`
+  ukladá potreby, `households.pantry` + `set_pantry`) – testovacia DB, **ostrá pri zlúčení do `main` (pred nasadením
+  appky – appka číta `home` a `pantry`)**.
+- *„Mám doma“ (rozhodnutie majiteľa 14. 12.): dve vrstvy.*
+  1. **Čo mám doma – spoločné pre domácnosť:** `households.pantry text[]` (null = predvolené `STAPLE_KEYS`), mení sa cez
+     `set_pantry(p_household_id, p_keys)` (len člen – inak FORBIDDEN; kľúče `^[a-z0-9_]{1,40}$`, max 200 – inak VALIDATION;
+     duplicity odstráni). Viac → Nastavenia → Čo mám doma, vidí a mení každý člen. Staré `bh.pantry` z telefónu sa raz
+     presunie do domácnosti, ak tam ešte nič nie je a líši sa od predvoleného. Platí aj pre hlasový recept.
+  2. **V recepte „len teraz“:** ťuk na surovinu (obrazovka receptu alebo okno „Pridať“ – čipy „Máte doma – nekúpi sa“)
+     prepne mám doma ↔ kúpiť **len pre najbližšie pridanie tohto receptu** (aj keď je v Nastaveniach „mám doma“). Zmena
+     má štítok „len teraz“ a lištu „N zmeny … Zrušiť zmeny“; uloží sa v telefóne (`bh.recipeOnce` {recept: {riadok: bool}})
+     a po úspešnom pridaní do zoznamu sa zmaže (`clearOnce`) – recept sa potom vráti podľa Nastavení. Staré `bh.recipeHave`
+     (natrvalo) sa zahadzuje.
+  Stránka košíka (`/recipes/cart`) berie len predvolené suroviny – nedá sa na ňu dostať, neriešené.
+- *Drobnosti:* karta odhadu v zozname ukazuje len „~12 €“ (rozpätie a „z 18 položiek s cenou“ pod ním – predtým text
+  prekrýval tlačidlo Nakupovať); rozpis po receptoch v aktívnom nákupe sa zalomí, množstvá tučne a nikdy sa neorežú.
+Overené 14. 12.: `npm run check` (598 testov); DB – časť `core_test.sql` pre recepty, potreby, `remove_list_recipe`,
+`set_pantry` a RLS v testovacej DB `fails=0`; prehliadač – `testy/recepty-zoznam.cjs` proti nasadenej testovacej appke
+10/10 krokov (Nastavenia v DB, palacinky bez múky, „len teraz“ v recepte aj v okne Pridať a ich zmazanie po pridaní,
+maslo „2 lyžice + 50 g“, vlastná položka zvlášť, nákup jeden riadok s rozpisom, odstránenie receptu 18 → 7 a Vrátiť).
+Vysvetľujúca stránka so snímkami pre majiteľa: artefakt „Recepty, Mám doma a nákup – ako to funguje“.
+
+**Rovnaká surovina z viacerých častí receptu = jeden riadok nákupu (14. 12. 2026, screenshoty majiteľa – Domáca pizza, testovacia):**
+- *Chyba:* pizza má olivový olej v omáčke (1 lyžica), v ceste (1 lyžica) a na pizzu bez množstva → zoznam mal „Olivový olej“
+  dvakrát (riadky sa delili podľa jednotky, keď sa nedali sčítať). Teraz `combine` v logic.ts: surovina je v nákupe vždy
+  jeden riadok; na nákup sa sčíta, čo sa dá prepočítať na gramy, v poznámke ostanú časti po jednotkách ako v recepte
+  („potrebné 2 lyžice + podľa potreby“, „1 lyžica + 150 g“, „1 ks + 400 g“). Audit celej knihy (1 417 receptov): 361 takých
+  surovín, žiadny recept už nemá v nákupe dvakrát rovnaký názov. Platí aj pre košík a pre zlúčenie receptov v zozname.
+- *Chyba z 13. 12.:* cherry paradajky a čerstvý tymian (samostatný výrobok) mali na obrazovke receptu „netreba kupovať“ –
+  riadok receptu hľadal riadok nákupu iným kľúčom. Spoločný kľúč `shopKey` (logic.ts) pre nákup aj recept.
+- *Chyby v údajoch knihy (neopravené, treba dávku podľa `tools/kniha/POSTUP.md`):* 10 riadkov vrecúškového cukru
+  („2 balíčky trstinového cukru s rumovou arómou“, „1 vanilínový cukor“) má potravinu `cukor` (1 kg) → nákup 3 × 1 kg;
+  smash burger „1 vajce na potretie žemlí“ a „20 g masla na opekanie žemlí“ majú potravinu `zemla`; ďalšie podozrivé
+  priradenia (poľníček → ľadový šalát, tequila → brandy, kačací výpek → kačica) – hrubá kontrola našla ~190 kandidátov,
+  väčšina sú len tvary slov („5 vajec“).
+- Staré zoznamy so zdvojenými riadkami (napr. „Domáca pizza“ majiteľa v testovacej DB) sa samé nezlúčia.
+Overené: testy logiky (nové: olej z 3 častí, lyžica + gramy, hrsť + gramy, žiadny názov 2×, kľúč cherry), `npm run check`.
 
 **Odhad ceny nákupu – presnejší výpočet, recepty, záloha, meranie presnosti (13. 12. 2026, pokyn majiteľa, vetva
 `claude/shopping-list-pricing-logic-m1xfev`, PR #4):** celý popis, pravidlá, čísla z ostrých dát a škálovanie je
@@ -631,7 +764,7 @@ Známe: pri veľmi rýchlych vetách za sebou (bez pauzy) sa môžu výsledky AI
 `RecipesPage.tsx` (Kniha receptov: hľadanie aj hlasom – tiché nahrávanie, Ochutnávač, kategórie s fotkami, rýchly výber,
 odporúčané, zdroje; Moje: pridať vlastný, obľúbené, pridané vami, naposledy varené; Plán týždňa: 7 dní, chýbajúce suroviny
 do najbližšieho zoznamu), `CollectionPage.tsx` (`/recipes/c/:druh/:id`, triedenie), `RecipePage.tsx` (detail: fotka,
-čas, kcal, cena za porciu z bločkov, porcie, „mám doma“ ťukom – pamätá sa v zariadení `bh.recipeHave`, základné suroviny
+čas, kcal, cena za porciu z bločkov, porcie, „mám doma“ ťukom – pamätá sa v zariadení `bh.recipeHave` (od 14. 12. nahradené, pozri začiatok), základné suroviny
 predvolene doma; postup; listovanie; dole Kúpiť N surovín), `sheets.tsx` (Naplánovať, Pridať suroviny – nový zoznam
 alebo existujúci, deň), `CookPage.tsx` (kroky, viac časovačov naraz, Hotové je keď / Tip, suroviny), `TastePage.tsx`
 (`/recipes/taste`, potiahnutie, dvojťuk = Chcem, Zhoda! keď recept chce aj iný člen). Kategórie knihy sú mapované
@@ -729,6 +862,9 @@ nepreskočí; `napovedy.cjs` a celá ukážka `sprievodca.cjs FLOW=all` (37 krok
   odznak chýbajúcich bločkov len za 7 dní, kratší koniec nákupu, tenšie písmo pri varení, kostry pri načítaní.
 - Appka tyká (3. 11. 2026). Dokument = „bloček“.
 - Položka pridaná počas cudzieho nákupu ide cez schválenie nakupujúcim (3. 11. 2026).
+- **„Mám doma“ (14. 12. 2026):** „Čo mám doma“ v Nastaveniach je spoločné pre domácnosť – vidí a mení každý člen.
+  V recepte sa dá každá surovina (aj tá z Nastavení) odkliknúť/zakliknúť **len raz pre daný recept pred vložením do
+  zoznamu**; po pridaní sa recept vráti podľa Nastavení. Suroviny „mám doma“ musia byť v recepte viditeľne vyznačené.
 - **Recepty – poradie (16. 11. 2026): najprv slovenské a české, potom zahraničné, nakoniec exotické.** Recepty musia byť
   skutočné a overené metódou „kotva“ (žiadne priemery), s fotkami. Analýza zdrojov (16. 11.): dokument „Zdroje receptov:
   najprv slovenské a české…“ na https://claude.ai/artifact/4RnqjfoFYcEBJ7z44YNiak. Pre SK/CZ: Toprecepty.cz, Apetitonline.cz,
@@ -2057,7 +2193,7 @@ nepreskočí; `napovedy.cjs` a celá ukážka `sprievodca.cjs FLOW=all` (37 krok
   Ukončenie nákupu: kúpené idú do Histórie nákupov (`history`), zoznam sa zavrie (ostane len s nekúpenými, ak sa
   nechajú), appka skočí na Domov; Nákupy → História nákupov → detail (bloček/chýba, Odfotiť, Nakúpiť znova).
   „Mám doma“ v recepte: každá surovina sa dá prepnúť (aj bežne doma / z Nastavení) len pre daný recept
-  (`recipeHave`), Nastavenia sa nemenia. „Čo mám doma“ v Nastaveniach: mriežka 2 stĺpce s vysvetlením.
+  (`recipeHave`; od 14. 12. len pre najbližšie pridanie, pozri začiatok), Nastavenia sa nemenia. „Čo mám doma“ v Nastaveniach: mriežka 2 stĺpce s vysvetlením.
   Domov – variant A (schválený z `prototyp/domov-varianty-navrh.html`): skupiny s nadpismi Treba vybaviť (chýbajúce
   bločky, len keď nejaké sú) / Nákupy (Lucia nakupuje, najbližší zoznam s Nakupovať) / Dnes večer (recept, ▶ Variť)
   / Rýchlo (3 dlaždice). Každý riadok má jednu hlavnú akciu vpravo. „Dnes večer“ premenované na „Naplánované

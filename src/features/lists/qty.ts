@@ -8,6 +8,18 @@ import { formatNumber } from "@/i18n";
 import { formatQuantity, unitLabel } from "@/lib/parseItem";
 import { normalizeName } from "@/lib/categories";
 
+const f2 = (x: number) => formatNumber(x, { maximumFractionDigits: 2 });
+/** „3 ks“, „500 g“ (pri kg pod 1), „1,5 kg“, „2 bal.“ – množstvo položky v riadku zoznamu a nákupu. */
+export function fmtQty(q: number | null, u: string | null): string {
+  const n = q ?? 1;
+  const uu = u === "bal" ? "bal" : u || "ks";
+  // nezlomiteľná medzera: „800 g“ sa nerozdelí na dva riadky
+  if (uu === "kg") return n < 1 ? `${f2(Math.round(n * 1000))}\u00a0g` : `${f2(Math.round(n * 100) / 100)}\u00a0kg`;
+  if (uu === "l") return n < 1 ? `${f2(Math.round(n * 1000))}\u00a0ml` : `${f2(Math.round(n * 100) / 100)}\u00a0l`;
+  if (uu === "ks" || uu === "bal") return `${f2(n)}\u00a0${unitLabel(uu)}`;
+  return `${f2(n)}\u00a0${uu}`;
+}
+
 export function isCountable(unit: string | null | undefined): boolean {
   return !unit || unit === "ks" || unit === "bal";
 }

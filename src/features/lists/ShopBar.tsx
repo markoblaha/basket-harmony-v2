@@ -142,6 +142,7 @@ export function ShopBar({
   added,
   wake,
   help,
+  onEdit,
   onClose,
 }: {
   storeKey: string | null;
@@ -158,6 +159,8 @@ export function ShopBar({
   added: JustAdded | null;
   wake: boolean;
   help: ReactNode;
+  /** Upraviť zoznam počas nákupu (doplniť položku, zmeniť množstvo). */
+  onEdit: () => void;
   onClose: () => void;
 }) {
   const elapsed = useElapsed(startedAt);
@@ -248,6 +251,9 @@ export function ShopBar({
         </div>
         <div className="sb-act">
           {help}
+          <button type="button" className="ib sb-ed" onClick={onEdit} aria-label={t("sp.editList")} title={t("sp.editList")}>
+            <I n="pencil-simple" w="bold" />
+          </button>
           <button type="button" className="ib sb-x" onClick={onClose} aria-label={t("sp.close")}>
             <I n="x" w="bold" />
           </button>

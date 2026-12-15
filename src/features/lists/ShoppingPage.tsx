@@ -25,9 +25,9 @@ import { useSmartAdd } from "./useSmartAdd";
 /**
  * Zoznam. Dva stavy jednej obrazovky:
  *  1. Plánovanie – obrazovka z mockupu (ListView): položky, odhad, pole na pridávanie.
- *  2. Práve nakupujem – celá obrazovka N4 (ShoppingMode); šípka späť ju len zavrie,
- *     nákup beží ďalej a tu sa ukáže „Pokračovať v nákupe“. Kto nakup sleduje
- *     (?sledovat=1), vidí N4 bez ovládania.
+ *  2. Práve nakupujem – celá obrazovka nákupu (ShopScreen). „Upraviť zoznam“ (lišta nákupu aj koncová obrazovka)
+ *     ukáže počas nákupu zoznam (ListView): doplniť, zmeniť množstvo, vrátiť z košíka; nákup beží ďalej
+ *     a „Pokračovať“ vráti nákup (pokyn majiteľa 14. 12.). Kto nákup sleduje (?sledovat=1), vidí ho bez ovládania.
  */
 export function ShoppingPage() {
   const back = useBack();
@@ -61,6 +61,9 @@ export function ShoppingPage() {
   const active = session.data ?? null;
   const iAmShopping = !!active && active.shopper_id === me;
   const someoneElse = !!active && !iAmShopping;
+  // Úprava zoznamu počas vlastného nákupu (nákup beží ďalej). Patrí k jednému nákupu – po jeho konci sa zabudne.
+  const [editing, setEditing] = useState<string | null>(null);
+  const editingNow = iAmShopping && editing === active?.id;
   const shopperName = active ? (names?.get(active.shopper_id) ?? t("household.fallbackName")) : null;
 
 
@@ -109,9 +112,10 @@ export function ShoppingPage() {
   const storeKey = listStoreKey(list);
   // Nákup / sledovanie začaté priamo na zozname vyjde zdola; pri príchode rovno do nákupu ho už posunie prechod obrazovky.
   const enter = listShown.current;
-  if (active && iAmShopping) {
+  if (active && iAmShopping && !editingNow) {
     return (
       <ShopScreen
+        onEdit={() => setEditing(active.id)}
         list={list}
         items={all}
         session={active}
@@ -172,7 +176,7 @@ export function ShoppingPage() {
       iAmShopping={iAmShopping}
       shopperName={shopperName}
       startPending={start.isPending}
-      onShop={() => void startShopping()}
+      onShop={() => (iAmShopping ? setEditing(null) : void startShopping())}
       onWatch={() => setSearch({ sledovat: "1" })}
       elsewhere={!iAmShopping && mySessionElsewhere ? { id: mySessionElsewhere.list_id, name: elsewhereList?.name ?? "" } : null}
       requestsTop={

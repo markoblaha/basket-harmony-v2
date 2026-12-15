@@ -19,6 +19,7 @@ declare
   rc1 uuid; rc2 uuid; rg record; rrec public.receipts; lp uuid; ls uuid; t timestamptz;
   nl uuid; nl2 uuid; it2 uuid; pid uuid; rid uuid; rl uuid;
   m1 uuid; m2 uuid; m3 uuid; mres jsonb;
+  pk uuid; pa1 uuid; pa2 uuid; pa3 uuid; pa4 uuid; pa5 uuid; pa6 uuid; prc uuid; pp1 uuid; pp2 uuid;
   report text := '';
   fails int := 0;
 begin
@@ -849,6 +850,142 @@ begin
   if nl = ls then report := report || E'ok: „Bez nákupu“ neodpojí už priradený doklad\n';
   else report := report || E'FAIL: dismiss odpojil doklad\n'; fails := fails + 1; end if;
 
+  -- ---------------------------------------------------------------- balenia z obchodu (migrácia 20261215100000)
+  insert into public.shopping_lists (household_id, name) values (h, 'Balenia test') returning id into pk;
+  pa1 := (public.add_item(pk, 'Šunka')->>'id')::uuid;
+  pa2 := (public.add_item(pk, 'Saláma')->>'id')::uuid;
+  pa3 := (public.add_item(pk, 'Syr')->>'id')::uuid;
+  pa4 := (public.add_item(pk, 'Jogurt')->>'id')::uuid;
+  pa5 := (public.add_item(pk, 'Chorizo')->>'id')::uuid;
+  pa6 := (public.add_item(pk, 'Tvaroh')->>'id')::uuid;
+  s1 := public.start_shopping(pk);
+  update public.shopping_list_items set status = 'PURCHASED' where list_id = pk and id <> pa5;
+  err := null; begin perform public.answer_pack(pa1, 150, 'kg'); exception when others then err := sqlerrm; end;
+  if err = 'INVALID_INPUT' then report := report || E'ok: veľkosť balenia v zlej jednotke sa odmietne\n';
+  else report := report || 'FAIL: answer_pack kg -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.answer_pack(pa1, 1.5, 'ks'); exception when others then err := sqlerrm; end;
+  if err = 'INVALID_INPUT' then report := report || E'ok: necelý počet kusov v balení sa odmietne\n';
+  else report := report || 'FAIL: answer_pack 1,5 ks -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  perform public.answer_pack(pa1, 100, 'g');
+  res := public.answer_pack(pa1, 150, 'g');
+  select count(*) into n from public.pack_answers x where x.item_id = pa1 and size_value = 150 and size_unit = 'g' and state = 'pending';
+  if res->>'state' = 'pending' and n = 1 then report := report || E'ok: odpoveď z obchodu sa uloží a druhá ju opraví (jedna na položku)\n';
+  else report := report || 'FAIL: answer_pack ' || coalesce(res::text, 'null') || ' ' || n || E'\n'; fails := fails + 1; end if;
+  perform public.answer_pack(pa2, 120, 'g');
+  perform public.answer_pack(pa3, 200, 'g');
+  perform public.answer_pack(pa4, 150, 'g');
+  perform public.answer_pack(pa5, 100, 'g');
+  perform public.answer_pack(pa6, 250, 'g');
+  res := public.answer_pack(pa6, null, null);
+  select state into txt from public.pack_answers x where x.item_id = pa6;
+  if res->>'state' = 'dismissed' and txt = 'dismissed' then report := report || E'ok: „Vrátiť“ odpoveď z obchodu zruší\n';
+  else report := report || 'FAIL: answer_pack vrátiť ' || coalesce(res::text, 'null') || E'\n'; fails := fails + 1; end if;
+  err := null;
+  begin insert into public.pack_answers (household_id, list_id, name, size_value, size_unit) values (h, pk, 'X', 1, 'g');
+  exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: odpovede z obchodu nemožno zapisovať priamo\n';
+  else report := report || 'FAIL: priamy zápis pack_answers -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  -- jogurt už má veľkosť 180 g (zadanú človekom) → odpoveď 150 g pôjde na kontrolu
+  select coalesce(p.merged_into, p.id) into pp2 from public.receipt_items ri join public.products p on p.id = ri.product_id
+   where ri.household_id = h and ri.name_key = 'jogurt bio biely' limit 1;
+  perform public.set_product_size(pp2, 180, 'g');
+  select size_source into txt from public.products where id = pp2;
+  if txt = 'user' then report := report || E'ok: veľkosť zadaná človekom sa označí ako jeho\n';
+  else report := report || 'FAIL: size_source po set_product_size = ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  err := null; begin perform public.answer_pack(pa1, 200, 'g'); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí neodpovie za položku inej domácnosti\n';
+  else report := report || 'FAIL: cudzí answer_pack -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  select count(*) into n from public.pack_answers where list_id = pk;
+  err := null; begin perform public.pack_review(h); exception when others then err := sqlerrm; end;
+  if n = 0 and err = 'FORBIDDEN' then report := report || E'ok: cudzí nevidí odpovede z obchodu inej domácnosti\n';
+  else report := report || 'FAIL: cudzí pack_review -> ' || coalesce(err, 'prešlo') || ' ' || n || E'\n'; fails := fails + 1; end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select * into rg from public.register_receipt(h, repeat('7', 64));
+  prc := rg.receipt_id;
+  perform public.attach_receipt_to_list(prc, pk);
+  execute 'reset role';
+  rrec := public.save_receipt_extraction(prc, jsonb_build_object(
+    'store_name', 'Lidl', 'purchased_on', current_date::text, 'total', 11.76,
+    'items', jsonb_build_array(
+      jsonb_build_object('name', 'SUNKA BRAV VYB', 'line_total', 1.99, 'category_id', 'deli_chilled'),
+      jsonb_build_object('name', 'SALAMA MILANO', 'line_total', 2.49, 'category_id', 'deli_chilled'),
+      jsonb_build_object('name', 'SALAMA POLIC', 'line_total', 1.89, 'category_id', 'deli_chilled'),
+      jsonb_build_object('name', 'SYR EIDAM', 'quantity', 0.214, 'unit', 'kg', 'line_total', 1.71, 'category_id', 'dairy_eggs'),
+      jsonb_build_object('name', 'JOGURT BIO BIELY', 'line_total', 0.69, 'category_id', 'dairy_eggs'),
+      jsonb_build_object('name', 'CHORIZO PIKANT', 'line_total', 2.99, 'category_id', 'deli_chilled'))));
+  select product_id into pp1 from public.pack_answers x where x.item_id = pa1;
+  select count(*) into n from public.pack_answers x where x.item_id = pa1 and state = 'applied' and prev_value is null;
+  select count(*) into n2 from public.products where id = pp1 and size_value = 150 and size_unit = 'g' and size_source = 'trip';
+  if rrec.list_id = pk and n = 1 and n2 = 1 then report := report || E'ok: po bločku sa veľkosť z obchodu zapíše k výrobku (bez veľkosti)\n';
+  else report := report || 'FAIL: zápis odpovede ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
+  select string_agg(state, ',' order by name) into txt from public.pack_answers x where x.list_id = pk and x.item_id in (pa2, pa3, pa4, pa5);
+  -- Chorizo (nekúpené), Jogurt (iná veľkosť), Saláma (dva rôzne riadky), Syr (vážený)
+  if txt = 'dismissed,conflict,unmatched,dismissed' then
+    report := report || E'ok: nekúpené a vážené sa nepoužije, iná veľkosť ide na kontrolu, dvojznačný riadok appka nehádá\n';
+  else report := report || 'FAIL: stavy odpovedí = ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  select size_value into n from public.products where id = pp2;
+  select count(*) into n2 from public.pack_answers x where x.item_id = pa4 and prev_value = 180 and product_id = pp2;
+  if n = 180 and n2 = 1 then report := report || E'ok: pri rozpore sa veľkosť výrobku sama nezmení\n';
+  else report := report || 'FAIL: rozpor zmenil veľkosť ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
+
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  res := public.pack_review(h);
+  select count(*) into n from jsonb_array_elements(res->'answers') e where e->>'list_id' = pk::text;
+  select jsonb_array_length(e->'lines') into n2 from jsonb_array_elements(res->'answers') e where e->>'name' = 'Saláma';
+  select e->'lines'->0->>'raw' into txt from jsonb_array_elements(res->'answers') e where e->>'name' = 'Saláma';
+  -- ponuka: obe salámy (zhoda slova) prvé, potom zvyšok bločka okrem použitých a váženého (chorizo)
+  if n = 3 and res->'answers'->0->>'state' = 'conflict' and n2 = 3 and txt like 'SALAMA%' and (res->'coverage'->>'total')::int > 0 then
+    report := report || E'ok: Spresniť výrobky ukáže rozpor prvý, pri nenájdenom riadku ponúkne riadky bločka (bez váženého)\n';
+  else report := report || 'FAIL: pack_review ' || n || '/' || coalesce(n2, -1) || ' ' || left(res::text, 300) || E'\n'; fails := fails + 1; end if;
+  select id into it2 from public.receipt_items where receipt_id = prc and raw_name = 'SALAMA MILANO';
+  select id into rid from public.pack_answers x where x.item_id = pa2;
+  txt := public.resolve_pack_answer(rid, 'apply', it2);
+  select count(*) into n from public.products p join public.pack_answers a on a.product_id = p.id
+   where a.id = rid and p.size_value = 120 and p.size_source = 'user';
+  if txt = 'applied' and n = 1 then report := report || E'ok: vybraný riadok bločka dostane veľkosť z obchodu\n';
+  else report := report || 'FAIL: resolve riadok ' || coalesce(txt, 'null') || ' ' || n || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.resolve_pack_answer(rid, 'apply', it2); exception when others then err := sqlerrm; end;
+  if err = 'INVALID_INPUT' then report := report || E'ok: už zapísanú odpoveď nemožno použiť znova\n';
+  else report := report || 'FAIL: resolve znova -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  select id into rid from public.pack_answers x where x.item_id = pa4;
+  txt := public.resolve_pack_answer(rid, 'apply');
+  select count(*) into n from public.products where id = pp2 and size_value = 150 and size_source = 'user';
+  if txt = 'applied' and n = 1 then report := report || E'ok: pri rozpore človek potvrdí veľkosť z obchodu\n';
+  else report := report || 'FAIL: resolve rozpor ' || coalesce(txt, 'null') || ' ' || n || E'\n'; fails := fails + 1; end if;
+  res := public.analytics_missing_sizes(h);
+  if jsonb_typeof(res) = 'array' then report := report || E'ok: Chýba veľkosť sa načíta aj so surovinami z receptov\n';
+  else report := report || E'FAIL: analytics_missing_sizes\n'; fails := fails + 1; end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  err := null; begin perform public.resolve_pack_answer(rid, 'dismiss'); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí nerozhodne o odpovedi z obchodu\n';
+  else report := report || 'FAIL: cudzí resolve_pack_answer -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+
+  -- zjednotenie (AI): veľkosť od človeka ostane, veľkosť z obchodu prepíše len iná veľkosť z bločka (a ide na kontrolu)
+  execute 'reset role';
+  perform public.apply_product_normalization(h, jsonb_build_array(
+    jsonb_build_object('product_id', pp1, 'name', 'Šunka bravčová výberová', 'size_value', 100, 'size_unit', 'g', 'category_id', 'deli_chilled'),
+    jsonb_build_object('product_id', pp2, 'name', 'Jogurt biely bio', 'size_value', null, 'size_unit', null)));
+  select count(*) into n from public.products where id = pp1 and size_value = 100 and size_source is null;
+  select count(*) into n2 from public.products where id = pp2 and size_value = 150 and size_source = 'user';
+  select state into txt from public.pack_answers x where x.item_id = pa1;
+  if n = 1 and n2 = 1 and txt = 'conflict' then
+    report := report || E'ok: AI neprepíše veľkosť od človeka; inú veľkosť z bločka zapíše a odpoveď z obchodu dá na kontrolu\n';
+  else report := report || 'FAIL: normalizácia a veľkosti ' || n || '/' || n2 || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.end_shopping(s1.id);
+
   -- ---------------------------------------------------------------- recepty (migrácia 27)
   execute 'reset role';
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
@@ -915,6 +1052,122 @@ begin
   select count(*) into n from public.shopping_list_items where id = pid and note = 'stará appka' and recipe_keys = array['bigos', 'rizoto', 'segedin'];
   if (res->>'merged')::int = 1 and n = 1 then report := report || E'ok: staršia appka bez nových polí zlučuje ako doteraz, kľúče ostanú\n';
   else report := report || 'FAIL: starý klient ' || res::text || E'\n'; fails := fails + 1; end if;
+  -- koľko chce ktorý recept (migrácia 20261214100000): needs pri položke, home pri recepte, odobratie receptu zo zoznamu
+  res := public.plan_recipes(h, rl, null,
+    jsonb_build_array(
+      jsonb_build_object('name', 'Maslo', 'quantity', 1, 'unit', 'ks', 'category_id', 'dairy_eggs', 'note', 'potrebné 1 lyžica · na Pizza',
+        'needs', jsonb_build_array(jsonb_build_object('r', 'pizza', 'n', 'Pizza', 'k', 'maslo', 'f', 'maslo', 'q', 1, 'u', 'lyzica'), jsonb_build_object('r', ' ', 'q', 'x'), 'zlé')),
+      jsonb_build_object('name', 'Droždie', 'quantity', 1, 'unit', 'ks', 'note', 'potrebné 1 ks · na Pizza',
+        'needs', jsonb_build_array(jsonb_build_object('r', 'pizza', 'n', 'Pizza', 'k', 'drozdie', 'q', 'veľa', 'u', 'ks')))),
+    jsonb_build_array(jsonb_build_object('key', 'pizza', 'name', 'Pizza', 'portions', 2, 'home', jsonb_build_array(jsonb_build_object('k', 'sol', 'n', 'Soľ'), jsonb_build_object('k', 'x', 'n', ' ')))));
+  select id, array_to_string(recipe_keys, ',') into pid, txt from public.shopping_list_items where list_id = rl and name = 'Maslo';
+  select count(*) into n from public.shopping_list_items
+   where id = pid and jsonb_array_length(needs) = 1 and needs->0->>'r' = 'pizza' and (needs->0->>'q')::numeric = 1 and needs->0->>'u' = 'lyzica';
+  select count(*) into n2 from public.shopping_list_items where list_id = rl and name = 'Droždie' and (needs->0->>'q')::numeric = 0 and needs->0->>'f' is null;
+  if (res->>'items')::int = 2 and n = 1 and n2 = 1 and txt = 'pizza' then report := report || E'ok: položka z receptu si pamätá, koľko chce recept (zlé záznamy sa vynechajú)\n';
+  else report := report || 'FAIL: needs novej položky ' || res::text || ' ' || n || '/' || n2 || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  select count(*) into n from public.recipe_plans where household_id = h and recipe_key = 'pizza' and status = 'PENDING' and home = '[{"k": "sol", "n": "Soľ"}]'::jsonb;
+  if n = 1 then report := report || E'ok: recept si pamätá suroviny „mám doma“\n';
+  else report := report || E'FAIL: home pri recepte\n'; fails := fails + 1; end if;
+  -- druhý recept s maslom: appka pošle potreby oboch → jeden riadok, kľúče z potrieb
+  res := public.plan_recipes(h, rl, null, jsonb_build_array(jsonb_build_object('name', '', 'merge_id', pid, 'merge_quantity', 1, 'merge_unit', 'ks',
+    'merge_note', 'potrebné 1 lyžica + 150 g · na Pizza, Palacinky', 'merge_expect', '["pizza"]'::jsonb,
+    'merge_needs', jsonb_build_array(jsonb_build_object('r', 'pizza', 'n', 'Pizza', 'k', 'maslo', 'f', 'maslo', 'q', 1, 'u', 'lyzica'), jsonb_build_object('r', 'pal', 'n', 'Palacinky', 'k', 'maslo', 'f', 'maslo', 'q', 150, 'u', 'g')))),
+    '[{"key":"pal","name":"Palacinky","portions":4}]');
+  select count(*) into n from public.shopping_list_items where id = pid and recipe_keys = array['pal', 'pizza'] and jsonb_array_length(needs) = 2;
+  if (res->>'merged')::int = 1 and n = 1 then report := report || E'ok: ďalší recept pridá svoje potreby do toho istého riadku\n';
+  else report := report || 'FAIL: merge_needs ' || res::text || E'\n'; fails := fails + 1; end if;
+  -- Pizza preč zo zoznamu: droždie zmizne, maslo ostane len pre palacinky, recept bez dňa sa zruší
+  select id into it2 from public.shopping_list_items where list_id = rl and name = 'Droždie';
+  select id into item_id from public.shopping_list_items where list_id <> rl and household_id = h and status = 'OPEN' limit 1;
+  res := public.remove_list_recipe(rl, 'pizza', array[it2, item_id], jsonb_build_array(jsonb_build_object('name', '', 'merge_id', pid, 'merge_quantity', 1, 'merge_unit', 'ks',
+    'merge_note', 'potrebné 150 g · na Palacinky', 'merge_keys', '["pal"]'::jsonb, 'merge_expect', '["pal","pizza"]'::jsonb,
+    'merge_needs', jsonb_build_array(jsonb_build_object('r', 'pal', 'n', 'Palacinky', 'k', 'maslo', 'f', 'maslo', 'q', 150, 'u', 'g')))));
+  -- položka iného zoznamu (podstrčená v p_item_ids) sa nezmaže
+  select count(*) into n from public.shopping_list_items where id = it2;
+  if item_id is not null and not exists (select 1 from public.shopping_list_items where id = item_id) then n := n + 10; end if;
+  select count(*) into n2 from public.shopping_list_items where id = pid and recipe_keys = array['pal'] and jsonb_array_length(needs) = 1 and note = 'potrebné 150 g · na Palacinky';
+  select status::text into txt from public.recipe_plans where household_id = h and recipe_key = 'pizza' order by created_at desc limit 1;
+  if jsonb_array_length(res->'removed') = 1 and res->'removed'->0->>'name' = 'Droždie' and res->'removed'->0->'needs' is not null
+     and n = 0 and n2 = 1 and txt = 'DISMISSED' and jsonb_array_length(res->'dismissed') = 1 then
+    report := report || E'ok: recept preč zo zoznamu – jeho suroviny zmiznú, spoločné sa prepočítajú, cudzia položka ostane\n';
+  else report := report || 'FAIL: remove_list_recipe ' || res::text || ' ' || n || '/' || n2 || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  -- recept s dňom ostane naplánovaný, len bez nákupu
+  res := public.plan_recipes(h, rl, null, '[]', jsonb_build_array(jsonb_build_object('key', 'pal', 'name', 'Palacinky', 'portions', 4, 'day', (current_date + 5)::text)));
+  res := public.remove_list_recipe(rl, 'pal', '{}', null);
+  select count(*) into n from public.recipe_plans where household_id = h and recipe_key = 'pal' and status = 'PENDING' and list_id is null and planned_on = current_date + 5;
+  if n = 1 and jsonb_array_length(res->'detached') = 1 then report := report || E'ok: recept s dňom ostane v pláne, len bez nákupu\n';
+  else report := report || 'FAIL: remove_list_recipe s dňom ' || res::text || ' ' || n || E'\n'; fails := fails + 1; end if;
+  -- zastaraný pohľad: nič sa nezmaže ani neprepíše
+  select count(*) into n2 from public.shopping_list_items where list_id = rl;
+  err := null;
+  begin
+    perform public.remove_list_recipe(rl, 'pal', array(select id from public.shopping_list_items where list_id = rl and status = 'OPEN' and id <> pid), jsonb_build_array(jsonb_build_object('name', '', 'merge_id', pid, 'merge_quantity', 9, 'merge_expect', '["iny"]'::jsonb)));
+  exception when others then err := sqlerrm; end;
+  select count(*) into n from public.shopping_list_items where list_id = rl;
+  if err = 'STALE_LIST' and n = n2 then report := report || E'ok: odobratie receptu zo zastaraného pohľadu sa nevykoná vôbec\n';
+  else report := report || 'FAIL: remove_list_recipe STALE -> ' || coalesce(err, 'prešlo') || ' ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
+  err := null; begin update public.shopping_list_items set needs = null where id = pid; exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: potreby receptov nemožno meniť priamo\n';
+  else report := report || 'FAIL: priama zmena needs -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  -- „Mám doma“ priamo v zozname (migrácia 20261215090000)
+  res := public.plan_recipes(h, rl, null,
+    jsonb_build_array(jsonb_build_object('name', 'Kryštálový cukor', 'quantity', 1, 'unit', 'ks', 'category_id', 'pantry', 'note', 'potrebné 200 g · na Koláč',
+      'needs', jsonb_build_array(jsonb_build_object('r', 'kolac', 'n', 'Koláč', 'k', 'krystalovy cukor', 'f', 'cukor', 'q', 200, 'u', 'g')))),
+    '[{"key":"kolac","name":"Koláč","portions":2}]');
+  select id into it2 from public.shopping_list_items where list_id = rl and name = 'Kryštálový cukor';
+  res := public.set_item_home(it2);
+  select count(*) into n from public.shopping_list_items where id = it2;
+  select count(*) into n2 from public.recipe_plans where household_id = h and list_id = rl and recipe_key = 'kolac' and status = 'PENDING'
+     and home @> '[{"k": "krystalovy cukor", "n": "Kryštálový cukor"}]'::jsonb;
+  if n = 0 and n2 = 1 and res->>'k' = 'krystalovy cukor' and res->'needs' is not null then
+    report := report || E'ok: „Mám doma“ v zozname odoberie surovinu a zapíše ju k receptu\n';
+  else report := report || 'FAIL: set_item_home ' || coalesce(res::text, 'null') || ' ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
+  res2 := public.unset_item_home(rl, res);
+  select count(*) into n from public.shopping_list_items where list_id = rl and name = 'Kryštálový cukor' and status = 'OPEN'
+     and recipe_keys = array['kolac'] and (needs->0->>'q')::numeric = 200;
+  select count(*) into n2 from public.recipe_plans where household_id = h and list_id = rl and recipe_key = 'kolac' and status = 'PENDING'
+     and coalesce(home, '[]'::jsonb) @> '[{"k": "krystalovy cukor"}]'::jsonb;
+  if n = 1 and n2 = 0 then report := report || E'ok: „Vrátiť“ vráti surovinu aj s potrebami a zruší „mám doma“\n';
+  else report := report || 'FAIL: unset_item_home ' || coalesce(res2::text, 'null') || ' ' || n || '/' || n2 || E'\n'; fails := fails + 1; end if;
+  select id into it2 from public.shopping_list_items where list_id = rl and status = 'OPEN' and needs is null limit 1;
+  err := null; begin perform public.set_item_home(coalesce(it2, gen_random_uuid())); exception when others then err := sqlerrm; end;
+  if err = 'INVALID_INPUT' or (it2 is null and err = 'NOT_FOUND') then report := report || E'ok: „Mám doma“ len pri surovine z receptu\n';
+  else report := report || 'FAIL: set_item_home vlastná položka -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.set_item_home(gen_random_uuid()); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: „Mám doma“ pri neexistujúcej položke sa odmietne\n';
+  else report := report || 'FAIL: set_item_home náhodné id -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  select id into it2 from public.shopping_list_items where list_id = rl and name = 'Kryštálový cukor';
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  err := null; begin perform public.set_item_home(it2); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí neoznačí „mám doma“ v cudzom zozname\n';
+  else report := report || 'FAIL: cudzí set_item_home -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.unset_item_home(rl, res); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí nevráti surovinu do cudzieho zoznamu\n';
+  else report := report || 'FAIL: cudzí unset_item_home -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  -- Čo mám doma: spoločné pre domácnosť
+  select coalesce(array_to_string(pantry, ','), 'null') into txt from public.households where id = h;
+  if txt = 'null' then report := report || E'ok: nová domácnosť nemá Čo mám doma nastavené (appka dá predvolené)\n';
+  else report := report || 'FAIL: pantry novej domácnosti = ' || txt || E'\n'; fails := fails + 1; end if;
+  perform public.set_pantry(h, array['sol', 'muka', 'sol', 'olej']);
+  select array_to_string(pantry, ',') into txt from public.households where id = h;
+  if txt = 'sol,muka,olej' then report := report || E'ok: Čo mám doma sa uloží bez duplikátov v poradí\n';
+  else report := report || 'FAIL: set_pantry = ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.set_pantry(h, array['sol', 'Soľ; drop']); exception when others then err := sqlerrm; end;
+  select array_to_string(pantry, ',') into txt from public.households where id = h;
+  if err = 'VALIDATION' and txt = 'sol,muka,olej' then report := report || E'ok: zlý kľúč v Čo mám doma sa odmietne a nič sa nezmení\n';
+  else report := report || 'FAIL: set_pantry zlý kľúč -> ' || coalesce(err, 'prešlo') || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.set_pantry(hb, array['sol']); exception when others then err := sqlerrm; end;
+  if err = 'FORBIDDEN' then report := report || E'ok: Čo mám doma cudzej domácnosti nemožno meniť\n';
+  else report := report || 'FAIL: set_pantry cudzej domácnosti -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin update public.households set pantry = '{}' where id = h; exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: Čo mám doma nemožno meniť priamo\n';
+  else report := report || 'FAIL: priama zmena pantry -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   s1 := public.start_shopping(l);
 
   execute 'reset role';
@@ -929,6 +1182,16 @@ begin
   err := null; begin update public.recipes set created_by = c where id = rid; exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: autora receptu nemožno prepísať\n';
   else report := report || 'FAIL: zmena autora -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  select coalesce(array_to_string(pantry, ','), 'null') into txt from public.households where id = h;
+  if txt = 'sol,muka,olej' then report := report || E'ok: Čo mám doma nastavené Annou vidí aj Cyril\n';
+  else report := report || 'FAIL: člen nevidí pantry ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  perform public.set_pantry(h, '{}');
+  select array_to_string(pantry, ',') into txt from public.households where id = h;
+  if txt = '' then report := report || E'ok: Čo mám doma vidí a mení každý člen domácnosti (aj na prázdne)\n';
+  else report := report || 'FAIL: set_pantry člen = ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.remove_list_recipe(l, 'segedin', '{}', null); exception when others then err := sqlerrm; end;
+  if err = 'SESSION_ALREADY_ACTIVE' then report := report || E'ok: recept nemožno odobrať zo zoznamu, v ktorom nakupuje niekto iný\n';
+  else report := report || 'FAIL: remove_list_recipe počas cudzieho nákupu -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   res := public.plan_recipes(h, l, null, '[{"name":"Smotana","quantity":1,"unit":"ks"}]', '[{"key":"segedin","name":"Segedínsky guláš","portions":6}]');
   select count(*) into n from public.recipe_plans where household_id = h and recipe_key = 'segedin' and status = 'PENDING';
   select portions into n2 from public.recipe_plans where household_id = h and recipe_key = 'segedin' and status = 'PENDING';
@@ -969,6 +1232,9 @@ begin
   err := null; begin perform public.plan_recipes(hb, l, null, '[]', '[]'); exception when others then err := sqlerrm; end;
   if err = 'NOT_FOUND' then report := report || E'ok: suroviny nejdú do zoznamu inej domácnosti\n';
   else report := report || 'FAIL: plan_recipes cudzí zoznam -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null; begin perform public.remove_list_recipe(rl, 'pal', '{}', null); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzí neodoberie recept z cudzieho zoznamu\n';
+  else report := report || 'FAIL: cudzí remove_list_recipe -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   err := null; begin perform public.set_recipe_plan_status(pid, 'DISMISSED'); exception when others then err := sqlerrm; end;
   if err = 'NOT_FOUND' then report := report || E'ok: cudzí neodoberie cudzí čakajúci recept\n';
   else report := report || 'FAIL: cudzí set_recipe_plan_status -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;

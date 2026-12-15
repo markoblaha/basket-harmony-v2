@@ -158,6 +158,8 @@ export type Database = {
           cooked_by: string | null;
           created_at: string;
           created_by: string | null;
+          /** suroviny označené pri pridaní do zoznamu „mám doma“ (nekupujú sa): [{k, n}] */
+          home: Json | null;
           household_id: string;
           id: string;
           list_id: string | null;
@@ -212,7 +214,7 @@ export type Database = {
         Relationships: [];
       };
       households: {
-        Row: { created_at: string; created_by: string | null; id: string; name: string };
+        Row: { created_at: string; created_by: string | null; id: string; name: string; pantry: string[] | null };
         Insert: never;
         Update: { name?: string };
         Relationships: [];
@@ -259,6 +261,8 @@ export type Database = {
           product_key: string;
           size_unit: "g" | "ml" | "ks" | null;
           size_value: number | null;
+          /** odkiaľ je veľkosť: user = zadal človek, trip = odpoveď z obchodu po bločku, null = z bločka / AI */
+          size_source: "user" | "trip" | null;
           updated_at: string;
         };
         Insert: never;
@@ -290,6 +294,29 @@ export type Database = {
           priced: number;
           items: number;
           lines: Json;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      pack_answers: {
+        // Odpoveď z obchodu „koľko je v balení“ pri položke nákupu (zapisujú len answer_pack / resolve_pack_answer).
+        Row: {
+          id: string;
+          household_id: string;
+          list_id: string;
+          item_id: string | null;
+          name: string;
+          size_value: number;
+          size_unit: "g" | "ml" | "ks";
+          state: "pending" | "applied" | "conflict" | "unmatched" | "dismissed";
+          product_id: string | null;
+          receipt_item_id: string | null;
+          prev_value: number | null;
+          prev_unit: "g" | "ml" | "ks" | null;
+          answered_by: string | null;
+          created_at: string;
+          resolved_at: string | null;
         };
         Insert: never;
         Update: never;
@@ -372,6 +399,8 @@ export type Database = {
           id: string;
           list_id: string;
           name: string;
+          /** čo chcú recepty: [{r, n, k, f, q, u}] (recept, výrobok, potravina, množstvo, jednotka); null = vlastná/staršia */
+          needs: Json | null;
           note: string | null;
           purchased_at: string | null;
           purchased_by: string | null;
@@ -563,6 +592,16 @@ export type Database = {
       };
       set_recipe_plan_status: { Args: { p_plan_id: string; p_status: string }; Returns: undefined };
       remove_recipe_plan: { Args: { p_plan_id: string; p_item_ids?: string[] }; Returns: Json };
+      remove_list_recipe: {
+        Args: { p_list_id: string; p_recipe_key: string; p_item_ids?: string[]; p_updates?: Json | null; p_dismiss?: boolean };
+        Returns: Json;
+      };
+      set_pantry: { Args: { p_household_id: string; p_keys: string[] }; Returns: string[] };
+      set_item_home: { Args: { p_item_id: string }; Returns: Json };
+      answer_pack: { Args: { p_item_id: string; p_size_value: number | null; p_size_unit: string | null }; Returns: Json };
+      pack_review: { Args: { p_household_id: string }; Returns: Json };
+      resolve_pack_answer: { Args: { p_answer_id: string; p_action: string; p_line_id?: string }; Returns: string };
+      unset_item_home: { Args: { p_list_id: string; p_item: Json }; Returns: Json };
       reply_request: { Args: { p_message: string; p_request_id: string }; Returns: undefined };
       frequent_items: {
         Args: { p_household_id: string; p_limit?: number };

@@ -20,6 +20,7 @@
 .bhm .sd.act .sd-acts .btn:disabled { opacity: 1; }
 .bhm .sd-back { align-self: center; min-height: 44px; padding: 0 14px; gap: 7px; font-size: 15px; border-radius: 12px; }
 .bhm .sd-back .ico { width: 16px; height: 16px; }
+.bhm .sd-backs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
 .bhm .sd-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 2px; font-size: 13px; color: var(--sec); text-align: center; }
 .bhm .sd-hint .ico { width: 14px; height: 14px; color: var(--acc); }
 

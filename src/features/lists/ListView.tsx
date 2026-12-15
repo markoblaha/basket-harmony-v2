@@ -4,7 +4,7 @@
  * (potiahnutie +1/−1, ťuk na množstvo = − / +, ťuk na riadok = detail), skupiny receptov, „V košíku“
  * a dole pole na pridávanie. Nákup, žiadosti a sledovanie rieši ShoppingPage.
  */
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router";
 import { useBack, useScreenTitle } from "@/components/navStack";
 import { useToast } from "@/components/toast";
@@ -16,17 +16,23 @@ import { DishTitle, E, I, IB, Back, useScrolled } from "@/mockup/ui";
 import { useListTitle } from "./useListTitle";
 import { shortDish } from "@/lib/dishName";
 import { HelpBtn } from "@/features/help/Help";
-import { Avatars, Btn, eur, eur0, relDay, storeName } from "@/mockup/kit";
-import { art as recipeArtOf } from "@/features/recipes/mk";
+import { Avatars, Btn, eur0, relDay, storeName } from "@/mockup/kit";
 import { openVoice } from "@/features/voice/open";
 import type { RecipePlan } from "@/features/recipes/api";
-import { isForRecipe } from "@/features/recipes/logic";
+import { itemNeeds, recipeRemoval, restoreEntry } from "@/features/recipes/logic";
+import { useItemHome, usePlanRecipes, useRecipes } from "@/features/recipes/api";
+import { useListPlans } from "@/features/recipes/useListEntries";
 import { useDeleteItem, useUpdateItem, type Item, type ShoppingList } from "./api";
 import { estLabel, listTotals, useEstimator } from "./estimate";
 import { StoreCompareTip } from "./StoreCompare";
 import { Composer, ItemRow, ItemSheet, PriceLine, useRestoreItem } from "./ListParts";
 import { ListMenuSheet } from "./ListMenuSheet";
-import { recipeNeed } from "./recipeNote";
+import { noteExtras, recipeNeed } from "./recipeNote";
+import { listSections } from "./recipeSections";
+import { RecipeInListSheet } from "./RecipeInList";
+import { RecipePanel } from "./RecipePanel";
+import { listRecipeMarks } from "./recipeMarks";
+import { recipeAmount } from "./amounts";
 import { qtyLabel } from "./qty";
 import type { AddOutcome, FailedAdd } from "./useSmartAdd";
 
@@ -106,6 +112,8 @@ export function ListView({
   const gl = g ? " glass2" : "";
   const estimator = useEstimator(householdId);
   const [showEstimate] = useSetting("estimate");
+  const [rowPrices] = useSetting("rowPrices");
+  const [showHome] = useSetting("homeSection");
   const update = useUpdateItem(list.id);
   const remove = useDeleteItem(list.id);
   const restore = useRestoreItem();
@@ -169,40 +177,29 @@ export function ListView({
   });
   const done = items.filter((i) => i.status !== "OPEN" && !hidden.has(i.id)).sort((a, b) => (b.purchased_at ?? "").localeCompare(a.purchased_at ?? ""));
 
-  // Suroviny receptov: prepojenie s receptom (staršie položky poznámka „na Guláš“, rc.forRecipe) → skupina s receptom.
-  const groupOf = useMemo(() => {
-    const m = new Map<string, { label: string; plan: RecipePlan; note: string | null }>();
-    for (const it of shownOpen) {
-      if (!it.note) continue;
-      const hit = recipePlans.filter((p) => isForRecipe(it, p.recipe_key, p.recipe_name));
-      if (!hit.length) continue;
-      const label = hit.map((p) => p.recipe_name).join(", ");
-      const tag = t("rc.forRecipe", { names: label });
-      const rest = it.note.includes(tag) ? it.note.replace(tag, "").replace(/^\s*·\s*|\s*·\s*$/g, "").trim() : it.note;
-      m.set(it.id, { label, plan: hit[0]!, note: recipeNeed(rest) || null });
-    }
-    return m;
+  // Zoznam po receptoch: vlastné položky (najnovšie hore) a pod nadpisom každého receptu jeho suroviny s tým, koľko
+  // chce ten recept; výrobok pre viac receptov je pod každým z nich („aj na: …“). Pozri recipeSections.ts.
+  const { own: loose, sections } = useMemo(() => {
+    const r = listSections(shownOpen, recipePlans);
+    return { own: [...r.own].sort((a, b) => b.created_at.localeCompare(a.created_at)), sections: r.sections };
   }, [shownOpen, recipePlans]);
-  const loose = shownOpen.filter((i) => !groupOf.has(i.id)).sort((a, b) => b.created_at.localeCompare(a.created_at));
-  const groups = new Map<string, { plan: RecipePlan; items: Item[] }>();
-  for (const it of shownOpen) {
-    const g = groupOf.get(it.id);
-    if (!g) continue;
-    const x = groups.get(g.label) ?? { plan: g.plan, items: [] };
-    x.items.push(it);
-    groups.set(g.label, x);
-  }
+  // každá surovina z receptov raz (aj keď je pre viac receptov)
+  const recipeLines = useMemo(() => [...new Map(sections.flatMap((x) => x.rows.map((r) => [r.it.id, r.it] as const))).values()], [sections]);
+  // Značky receptov (písmeno a farba) – rovnaké v zozname aj v nákupe, zo všetkých položiek aj plánov.
+  const marks = useMemo(() => new Map(listRecipeMarks(items, recipePlans.map((p) => p.recipe_name)).map((r) => [r.name, r])), [items, recipePlans]);
+  const [recipeSheet, setRecipeSheet] = useState<string | null>(null);
+  const recipeSec = recipeSheet ? (sections.find((x) => x.key === recipeSheet) ?? null) : null;
 
   const tot = listTotals(open, estimator.est, storeKey);
   const cartTot = showEstimate && !open.length && done.length ? listTotals(done, estimator.est, storeKey) : null;
-  const estMain: { text: string; zero?: boolean } | null =
-    showEstimate && tot.priced
-      ? { text: estLabel(tot) }
-      : cartTot?.priced
-        ? { text: estLabel(cartTot) }
-        : !open.length && !done.length
-          ? { text: eur0(0), zero: true }
-          : null;
+  // Veľké číslo len suma („~12 €“); koľko položiek má cenu, je v riadku pod ním („5 z 19 položiek s cenou“) –
+  // „~12 € za 5 z 19“ sa na úzkom telefóne vedľa tlačidla Nakupovať nezmestilo.
+  const mainTot = showEstimate && tot.priced ? tot : cartTot?.priced ? cartTot : null;
+  const estMain: { text: string; zero?: boolean } | null = mainTot
+    ? { text: `~${eur0(mainTot.v)}` }
+    : !open.length && !done.length
+      ? { text: eur0(0), zero: true }
+      : null;
   const estWord = !open.length ? t("li.allInCartT") : showEstimate ? t("li.noPriceYet") : tn("li.items", open.length);
   const labelOf = (it: Item) => it.name;
   const byOf = (it: Item) => (it.added_by && it.added_by !== me ? { id: it.added_by, name: names?.get(it.added_by) ?? "?" } : undefined);
@@ -213,6 +210,47 @@ export function ListView({
     remove.mutate(it.id, { onError: fail });
     toast.show(t("li.deleted", { name: it.name }), "info", { undo: () => void restore(it) });
   };
+  // Surovina z receptov: zmazanie celej suroviny vráti „Vrátiť“ aj s potrebami receptov (nie ako vlastnú položku);
+  // pri vybranom recepte sa odoberie len jeho potreba – položka pre iné recepty ostane s menším množstvom.
+  const replan = usePlanRecipes(householdId);
+  const recipeBook = useRecipes(householdId);
+  const listPlans = useListPlans(householdId, list.id);
+  const delRecipeItem = (it: Item) => {
+    remove.mutate(it.id, { onError: fail });
+    toast.show(t("li.deleted", { name: it.name }), "info", {
+      undo: () => replan.mutate({ listId: list.id, newList: null, items: [restoreEntry(it)], recipes: [] }, { onError: fail }),
+    });
+  };
+  const delIn = (it: Item, key: string | null) => {
+    const sec = key ? sections.find((x) => x.key === key) : null;
+    if (!sec) return itemNeeds(it) ? delRecipeItem(it) : del(it);
+    const r = recipeRemoval([it], { key: sec.key, name: sec.name }, listPlans, recipeBook.find, new Set([it.id]));
+    if (!r.updates.length) return itemNeeds(it) ? delRecipeItem(it) : del(it);
+    replan.mutate(
+      { listId: list.id, newList: null, items: r.updates, recipes: [] },
+      {
+        onSuccess: () =>
+          toast.show(t("li.needDropped", { item: it.name, recipe: sec.name }), "info", {
+            undo: () => replan.mutate({ listId: list.id, newList: null, items: r.undo, recipes: [] }, { onError: fail }),
+          }),
+        onError: fail,
+      },
+    );
+  };
+  // „Mám doma“: surovina sa nekúpi pre žiadny svoj recept a ukáže sa v „Doma máte“ (jedným krokom v databáze).
+  const itemHome = useItemHome(householdId, list.id);
+  const setHome = (it: Item) =>
+    itemHome.mutate(
+      { set: it.id },
+      {
+        onSuccess: (removed) =>
+          toast.show(t("li.homeSet", { name: it.name }), "info", { undo: () => removed && itemHome.mutate({ unset: removed }, { onError: fail }) }),
+        onError: fail,
+      },
+    );
+  // „Aj pre mňa“: vlastná položka navyše (1 ks); množstvo z receptov sa nemení.
+  const forMe = (it: Item) => void smartAdd({ name: it.name, quantity: 1, unit: null, categoryId: it.category_id });
+
   const clearDone = () => {
     flushDel();
     const ids = done.map((i) => i.id);
@@ -234,7 +272,7 @@ export function ListView({
       it={it}
       label={labelOf(it)}
       em={estimator.emoji(it.name, it.category_id)}
-      e={showEstimate ? estimator.est(it, storeKey) : null}
+      e={showEstimate && rowPrices ? estimator.est(it, storeKey) : null}
       kinds={kindsOf(it)}
       listStore={storeKey}
       note={note}
@@ -247,6 +285,7 @@ export function ListView({
       onOpen={() => setSheet({ id: it.id, open: true })}
       enter={!!seen.current && !seen.current.has(rowKey(it))}
       leaving={leaving.has(rowKey(it))}
+      hidePrice={!rowPrices}
     />
   );
 
@@ -282,14 +321,28 @@ export function ListView({
     <>
       {failLst}
       {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null, true))}</div>}
-      {[...groups.entries()].map(([label, { items: gi }]) => (
-        <Fragment key={label}>
+      {recipeLines.length > 0 && (
+        <>
           <div className="group plain">
-            <span className="gl">{label}</span>
+            <span className="gl">{t("li.forRecipes")}</span>
           </div>
-          <div className={`lst${gl}`}>{gi.map((it) => row(it, groupOf.get(it.id)?.note ?? null, true))}</div>
-        </Fragment>
-      ))}
+          <div className={`lst${gl}`}>
+            {recipeLines.map((it) => (
+              <div className="row" key={rowKey(it)}>
+                <span className="th">
+                  <E k={estimator.emoji(it.name, it.category_id)} />
+                </span>
+                <div className="tx">
+                  <b>{it.name}</b>
+                </div>
+                <span className="rp-amt">
+                  <b>{recipeAmount(it)?.total ?? qtyLabel(it.quantity, it.unit)}</b>
+                </span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
       {!open.length && !failed.length && <p className="aw-empty">{t("li.empty")}</p>}
     </>
   );
@@ -328,7 +381,9 @@ export function ListView({
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
             <Back label={back.label} onClick={back.go} />
-            <span className="nbt">{shortDish(title)}</span>
+            {/* Bez zmenšeného názvu pri posúvaní (pokyn majiteľa 14. 12.): medzi Späť a ikony sa dlhý názov nezmestí;
+                prázdny stĺpec drží ikony vpravo. */}
+            <span aria-hidden="true" />
             <div className="nbr">
               <Avatars people={avatars.slice(0, 3)} sm />
               <HelpBtn screen="list" />
@@ -345,6 +400,12 @@ export function ListView({
               <div className="meta">{meta}</div>
             </div>
           </div>
+          {iAmShopping && (
+            <div className="callout">
+              <span className="live" />
+              <span>{t("ls.editingBanner")}</span>
+            </div>
+          )}
           {someoneElse && (
             <div className="callout">
               <span className="live" />
@@ -360,8 +421,8 @@ export function ListView({
               {estMain ? <div className={`price nw${estMain.zero ? " zero" : ""}`}>{estMain.text}</div> : <div className="estnone">{estWord}</div>}
               <div className="estm">
                 {!open.length && estMain && <span className="nw sm">{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
-                {showEstimate && tot.priced ? <span className="nw">{t("li.range", { range: Math.floor(tot.lo) === Math.ceil(tot.hi) ? eur0(tot.v) : `${Math.floor(tot.lo)} – ${Math.ceil(tot.hi)} €` })}</span> : null}
-                {showEstimate && tot.priced > 0 && <span className="nw sm">{tot.priced === tot.n ? t("li.allPriced") : t("li.priced", { priced: tot.priced, n: tot.n })}</span>}
+                {mainTot ? <span className="nw">{t("li.range", { range: Math.floor(mainTot.lo) === Math.ceil(mainTot.hi) ? eur0(mainTot.v) : `${Math.floor(mainTot.lo)} – ${Math.ceil(mainTot.hi)} €` })}</span> : null}
+                {mainTot && <span className="nw sm">{mainTot.priced === mainTot.n ? t("li.allPriced") : t("li.priced", { priced: mainTot.priced, n: mainTot.n })}</span>}
               </div>
             </div>
             {shopBtn}
@@ -380,21 +441,48 @@ export function ListView({
                 </div>
               )}
               {failLst}
-              {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>}
-              {[...groups.entries()].map(([label, { plan, items: gi }]) => {
-                const art = recipeArtOf({ id: plan.recipe_key, name: plan.recipe_name });
-                const gs = gi.reduce((a, i) => a + (estimator.est(i, storeKey)?.v ?? 0), 0);
-                return (
-                  <Fragment key={label}>
-                    <button type="button" className="group" onClick={() => navigate(`/recipes/r/${encodeURIComponent(plan.recipe_key)}`)}>
-                      {g && art.pic ? <span className={`gth pic-${art.pic}`} /> : <E k={art.e} />}
-                      <span className="gl">{label}</span>
-                      {showEstimate && gs > 0 && <span className="tag">~{eur(gs)}</span>}
-                    </button>
-                    <div className={`lst${gl}`}>{gi.map((it) => row(it, groupOf.get(it.id)?.note ?? null))}</div>
-                  </Fragment>
-                );
-              })}
+              {/* Návrh 2 (pokyn majiteľa 14. 12.): panel „Na recepty“ (karty receptov, suroviny po oddeleniach s presným
+                  množstvom) a pod ním „Moje položky“ – tak, ako ich človek napísal. Bez receptov je zoznam len karta položiek. */}
+              {sections.length > 0 && (
+                <RecipePanel
+                  sections={sections}
+                  marks={marks}
+                  findRecipe={recipeBook.find}
+                  estimator={estimator}
+                  storeKey={storeKey}
+                  showEstimate={showEstimate}
+                  rowPrices={rowPrices}
+                  showHome={showHome}
+                  gl={gl}
+                  flash={flash}
+                  isNew={(it) => !!seen.current && !seen.current.has(rowKey(it))}
+                  isLeaving={(it) => leaving.has(rowKey(it))}
+                  onRecipeMenu={setRecipeSheet}
+                  onDelete={delIn}
+                  onHome={setHome}
+                  onForMe={forMe}
+                  onMore={(it) => setSheet({ id: it.id, open: true })}
+                />
+              )}
+              {loose.length > 0 &&
+                (sections.length > 0 ? (
+                  <section className="rgrp own" aria-label={t("li.ownItems")}>
+                    <div className="rsec-head">
+                      <span className="rsec-th own-th">
+                        <I n="pencil-simple" w="bold" />
+                      </span>
+                      <span className="own-t">
+                        <b>{t("li.ownItems")}</b>
+                        <small>
+                          <span>{t("li.outsideRecipes", { items: tn("li.items", loose.length) })}</span>
+                        </small>
+                      </span>
+                    </div>
+                    <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>
+                  </section>
+                ) : (
+                  <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>
+                ))}
               {done.length > 0 && (
                 <>
                   <div className="group plain">
@@ -422,7 +510,7 @@ export function ListView({
                             <PriceLine e={showEstimate ? estimator.est(it, storeKey) : null} kinds={kindsOf(it)} listStore={storeKey} />
                           )}
                         </div>
-                        {!active && (
+                        {(!active || iAmShopping) && (
                           <button
                             type="button"
                             className="qty"
@@ -466,7 +554,8 @@ export function ListView({
         open={!!sheet?.open && !!sheetItem}
         item={sheetItem}
         label={sheetItem?.name ?? ""}
-        note={sheetItem ? (groupOf.has(sheetItem.id) ? (groupOf.get(sheetItem.id)?.note ?? null) : sheetItem.note) : null}
+        note={sheetItem ? sheetNote(sheetItem, sections.some((x) => x.rows.some((y) => y.it.id === sheetItem.id))) : null}
+        recipeMarks={marks}
         householdId={householdId}
         estimator={estimator}
         listStore={storeKey}
@@ -478,8 +567,18 @@ export function ListView({
         }}
       />
       <ListMenuSheet list={menuOpen ? list : null} onClose={() => setMenuOpen(false)} onDeleted={back.go} onClearDone={clearDone} />
+      <RecipeInListSheet section={recipeSec} items={items} listId={list.id} householdId={householdId} onClose={() => setRecipeSheet(null)} />
     </>
   );
+}
+
+/**
+ * Vlastná poznámka v detaile položky: pri surovine z receptov len to, čo k nej človek pripísal (rozpis po receptoch
+ * je v detaile zvlášť), pri staršej surovine z receptu potreba, inak celá poznámka.
+ */
+function sheetNote(it: Item, inRecipe: boolean) {
+  if (itemNeeds(it)) return noteExtras(it.note) || null;
+  return inRecipe ? recipeNeed(it.note) || null : it.note;
 }
 
 /** Stály kľúč riadku: dočasná položka (bez signálu) a tá istá zo servera majú rovnaké ID požiadavky – riadok sa neprekreslí. */
