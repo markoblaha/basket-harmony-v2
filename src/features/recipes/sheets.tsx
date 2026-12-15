@@ -337,9 +337,19 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
                     </span>
                   )}
                   <span className="lp-t">
-                    {/* názov ako všade v appke („Nákup na 2 recepty“, „Lidl“) a pod ním recepty, ktoré už v ňom sú */}
-                    <b>{listName(l)}</b>
-                    {trip.recipes.length > 0 && <small>{trip.recipes.map(plainDish).join(", ")}</small>}
+                    {/* Zoznam z receptov: v okne výberu rozhodujú recepty – dva „Nákup na jeden recept“ by sa nedali rozlíšiť.
+                        Hore recepty, pod nimi názov ako všade v appke. Vlastný názov („Lidl“) ostáva hore. */}
+                    {trip.generic ? (
+                      <>
+                        <b>{trip.recipes.map(plainDish).join(", ")}</b>
+                        <small>{listName(l)}</small>
+                      </>
+                    ) : (
+                      <>
+                        <b>{listName(l)}</b>
+                        {trip.recipes.length > 0 && <small>{trip.recipes.map(plainDish).join(", ")}</small>}
+                      </>
+                    )}
                   </span>
                   {l.planned_for && <span className="lp-d">{relDay(l.planned_for)}</span>}
                   <I n="check-circle" cls="lp-ck" />

@@ -17,6 +17,8 @@ import { usePlanRecipes, useRecipes, useRemoveListRecipe } from "@/features/reci
 import { isForRecipe, recipeRemoval, restoreEntry } from "@/features/recipes/logic";
 import { useListPlans } from "@/features/recipes/useListEntries";
 import { fmtQty } from "./ListParts";
+import { recipeAmount } from "./amounts";
+import { splitDish } from "@/lib/dishName";
 import type { Item } from "./api";
 import type { RecipeSection } from "./recipeSections";
 
@@ -60,6 +62,10 @@ export function RecipeInListSheet({
   const gone = (rem?.del ?? []).map((id) => byId.get(id)).filter((x): x is Item => !!x);
   const bought = s ? items.filter((i) => i.status === "PURCHASED" && isForRecipe(i, s.key, s.name)) : [];
   const fail = (e: unknown) => toast.show(errorMessage(e), "error");
+  // Rovnaké množstvo ako v zozname (presný súčet z receptov), nie počet balení uložený v položke.
+  const amountOf = (i: Item) => recipeAmount(i)?.total ?? fmtQty(i.quantity, i.unit);
+  // Koľko z riadku odíde s týmto receptom („−350 ml“) – zvyšok ostane ostatným receptom.
+  const partOf = (i: Item | undefined) => (i && s ? recipeAmount(i)?.per.find((p) => p.key === s.key)?.text : undefined);
   const day = plan?.planned_on ? formatDateTime(`${plan.planned_on}T12:00:00`, { weekday: "short", day: "numeric", month: "numeric" }) : null;
 
   const remove = () => {
@@ -129,11 +135,15 @@ export function RecipeInListSheet({
               <div className="confirm pa-confirm">
                 <p className="pa-q">{t("li.rRemoveQ", { name: s.name })}</p>
                 {!gone.length && !rem?.kept.length && <p className="meta">{t("li.rNothing")}</p>}
-                {gone.length > 0 && <RmList title={t("li.rGone")} tone="gone" rows={gone.map((i) => ({ id: i.id, name: i.name, sub: fmtQty(i.quantity, i.unit) }))} />}
+                {gone.length > 0 && <RmList title={t("li.rGone")} tone="gone" rows={gone.map((i) => ({ id: i.id, name: i.name, sub: amountOf(i) }))} />}
                 {rem && rem.kept.length > 0 && (
-                  <RmList title={t("li.rStays")} rows={rem.kept.map((k) => ({ id: k.id, name: k.name, sub: t("li.rStaysFor", { names: k.others.join(", ") }) }))} />
+                  <RmList title={t("li.rStays")} rows={rem.kept.map((k) => {
+                      const part = partOf(byId.get(k.id));
+                      const stays = t("li.rStaysFor", { names: k.others.map((n) => splitDish(n, 0).main).join(", ") });
+                      return { id: k.id, name: k.name, sub: part ? `${t("li.rLess", { amount: part })} · ${stays}` : stays };
+                    })} />
                 )}
-                {bought.length > 0 && <RmList title={t("li.rBought")} tone="bought" rows={bought.map((i) => ({ id: i.id, name: i.name, sub: fmtQty(i.quantity, i.unit) }))} />}
+                {bought.length > 0 && <RmList title={t("li.rBought")} tone="bought" rows={bought.map((i) => ({ id: i.id, name: i.name, sub: amountOf(i) }))} />}
                 {day && <p className="meta">{t("li.rKeepDay", { day })}</p>}
                 <div className="pa-act">
                   <Btn cls="danger full" onClick={remove} disabled={removeFromList.isPending}>
