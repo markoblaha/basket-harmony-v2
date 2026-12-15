@@ -1,0 +1,28 @@
+=== houbovy_kuba
+nazov: Hubový kuba
+pod: obilniny
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=> 60 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/houbovy-kuba | Apetit | Redakcia Apetit (Apetit 2014/12) | 3.8 | 26
+jazyk: cs
+[suroviny]
+100 g sušených húb | sušené huby | huby_susene | 100 | g
+300 g krúp – lámané krúpy | jačmenné krúpy | krupy | 300 | g
+40 g bravčovej masti (alebo olej) | bravčová masť | mast | 40 | g
+2 cibule – nakrájané nadrobno | cibuľa | cibula | 2 | ks
+soľ | soľ | sol | 0 | 
+čerstvo mleté korenie | čierne korenie | korenie | 0 | 
+1 lyžička rasce – drvenej | rasca | rasca | 1 | lyzicka
+5 strúčikov cesnaku – roztlačeného | cesnak | cesnak | 5 | ks
+1 lyžica majoránky (drhnutej) | majoránka | majoran | 1 | lyzica
+3 huby – hríby alebo šampiňóny na ozdobenie (pozri Niečo navyše) | huby | huby_lesne | 3 | ks
+čerstvá majoránka (alebo petržlenová vňať) – na ozdobenie | majoránka | majoran | 0 | 
+[postup]
+Sušené huby zalejte 250 ml vriacej vody, prikryte a nechajte asi 30 minút zmäknúť. Krúpy prepláchnite studenou vodou.
+V kastróli rozohrejte približne polovicu masti, pridajte cibuľu a opražte ju dozlatista. Prisypte odkvapkané krúpy, krátko ich opražte, osoľte a ochuťte rascou.
+Namočené huby nasekajte a spolu s nálevom ich pridajte ku krúpam. Dolejte toľko vody, aby boli krúpy ponorené, prikryte a varte domäkka podľa ich veľkosti, približne 25 – 35 minút.
+Uvarené krúpy ochuťte cesnakom, sušenou majoránkou a korením a dobre premiešajte.
+Rúru predhrejte na 180 °C. Jednoporciové zapekacie misky alebo jednu väčšiu zapekaciu formu vymažte časťou zvyšnej masti a naplňte pripravenou zmesou.
+Čerstvé huby nakrájajte na plátky hrubé asi 0,5 cm a rozložte ich na povrch. Pokvapkajte zvyšnou rozpustenou masťou alebo olejom a zapekajte asi 20 minút.
+TIP: Použiť môžete akékoľvek hríbovité huby, čerstvé aj mrazené. Mrazené huby nechajte vopred mierne povoliť. Namiesto plátkov lesných húb môžete povrch kuby zakryť aj klobúkom šampiňónov portobello.
+Hotového kubu ozdobte čerstvou majoránkou alebo petržlenovou vňaťou a ihneď podávajte.

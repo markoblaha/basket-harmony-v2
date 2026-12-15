@@ -2,6 +2,20 @@
 
 Aktualizované 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Vianočné recepty a zemiakový šalát s majonézou (15. 12., pokyn majiteľa, `davka34`, batch 62, len testovacia DB):**
+- *Kontrola, čo už kniha má:* šošovicová (5×), fazuľová (4×), kapustová (Apetit), vianočná kapustnica, vianočná rybacia
+  polievka z kapra, vianočný kapor, bobáľky, vianočka, medovník, makovník, orechový závin, šúľance, cukrovie – áno.
+- *Pridané (6, značka `sviatocne`):* **Zemiakový šalát s majonézou** (fajnrecepty.sk – odkaz od majiteľa; blog autorky
+  „Kuchárka“ s vlastnou fotkou a 38 hodnoteniami, nie redakcia – výnimka na pokyn majiteľa; fotka 800 px = `male_fotky`),
+  Vyprážaný kapor so zemiakovým šalátom, Kapor na čierno so slivkovou omáčkou, Štedrák, Biskupský chlebík (všetko Kuchyňa
+  Lidla), Hubový kuba (Apetit, redakcia; Ryža a obilniny). Nové potraviny `praclik`, `vegeta` (s alergénmi, `check`).
+- *Vyradené:* polievka zo sušených hríbov Lidl (stránka „18 porcií“ z 2 l vývaru), vianočná štóla Lidl („0 porcií“),
+  kapor s kyslou kapustou a šunkou (nie tradičný), „Kuba“ Apetit 2017 (vybraný vianočný „Hubový kuba“).
+- *Kontroly:* linka, overit, presne = 0 chýb. `presne` nevie čítať fajnrecepty.sk (0 riadkov) → šalát porovnaný ručne
+  riadok po riadku (rozdiel len „ČL“ → „lyžička“, „1/4“ → „¼“; „Kúpiť zeleninu“ je reklamný odkaz). `overit.py` pozná
+  pravidlo „v robote“ → „v kuchynskom robote“, slovník `trhan`→`laman`. Biskupský chlebík: „Čas odležania ovocia:
+  12 hodín“ je tip pri 1. kroku (stĺpec `wait` appka neukazuje). Do ostrej DB pri zlúčení do `main`.
+
 **Nadpis s počtom receptov, karta odhadu, výber zoznamu pri recepte (15. 12. večer, pokyn majiteľa, testovacia):**
 - *Nadpis* (`recipeTrip.ts`, `TripTitle.tsx`): zoznam z receptu (v DB sa volá ako prvý recept) sa ukazuje ako „Nákup na
   jeden recept / na 2 recepty / na 5 receptov“ – aj pri jednom recepte, recepty sú pod ním. Keď sú v ňom aj vlastné
