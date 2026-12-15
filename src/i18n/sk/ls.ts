@@ -382,6 +382,7 @@ export const skLs = {
   "sp.left": "Zostáva",
   "sp.leftAria": "Zostáva {n} položiek",
   "sp.cartAria": "V košíku za {cart}",
+  "sp.cartLbl": "v košíku",
   "sp.trip": "Nákup",
   "sp.recipesShow": "Ukázať recepty nákupu ({n})",
   "sp.recipesHide": "Skryť recepty nákupu",

@@ -146,7 +146,9 @@ export function useSmartAdd({
           setTimeout(() => realOf.current.delete(opId), 30_000);
           if (extra) {
             const tmp = qc.getQueryData<Item[]>(key)?.find((i) => i.client_op_id === opId && i.id.startsWith("tmp-"));
-            update.mutate({ id: result.id, patch: { quantity: tmp ? countOf(tmp.quantity) : countOf(input.quantity) + extra } }, { onError: fail });
+            // Databáza pripočítala k existujúcemu riadku (appka o ňom nevedela): k jej súčtu pridať len ťuky navyše.
+            const qty = result.merged ? Number(result.quantity ?? 0) + extra : tmp ? countOf(tmp.quantity) : countOf(input.quantity) + extra;
+            update.mutate({ id: result.id, patch: { quantity: qty } }, { onError: fail });
           }
         }
         if (result.kind === "ITEM") onLanded?.(result.id);
@@ -157,11 +159,19 @@ export function useSmartAdd({
             tail:
               result.kind === "REQUEST"
                 ? t("feed.sentForApproval")
-                : forRecipes
+                : result.merged
+                  ? t("feed.total", { qty: qtyLabel(Number(result.quantity), unit) })
+                  : forRecipes
                   ? t("feed.alsoRecipes", { amount: recipeAmount(forRecipes)!.total })
                   : t("ls.added"),
             // Žiadosť už odišla nakupujúcemu – tú vrátiť nejde; novú položku áno.
-            undo: result.kind === "ITEM" ? () => remove.mutate(result.id, { onError: fail }) : undefined,
+            // Pripočítané k existujúcemu riadku: vrátiť len pridané množstvo, riadok ostane.
+            undo:
+              result.kind !== "ITEM"
+                ? undefined
+                : result.merged
+                  ? () => update.mutate({ id: result.id, patch: { quantity: Math.max(1, Number(result.quantity) - countOf(input.quantity)) } }, { onError: fail })
+                  : () => remove.mutate(result.id, { onError: fail }),
           });
         return result.kind;
       } catch (err) {

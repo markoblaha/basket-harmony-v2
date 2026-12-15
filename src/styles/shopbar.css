@@ -2,12 +2,14 @@
  * --a1/--a2 prechod, --acc odkazy a ikony, --pal-t podfarbenie, --pal-g žiara. Animácie len posun/priehľadnosť
  * (okrem dĺžky výplne), pri „Obmedziť pohyb“ vypnuté. */
 .bhm .nb.shopnb.sbn { padding-bottom: 10px; }
-.bhm .sbar { padding: 14px 14px 14px 12px; border-radius: 26px; }
+.bhm .sbar { gap: 0; padding: 12px 12px 14px 16px; border-radius: 26px; }
+/* hore: celý názov nákupu (až 2 riadky) a akcie vpravo */
+.bhm .sb-top { display: flex; align-items: flex-start; gap: 12px; }
 .bhm .sbar.can { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.bhm .sb-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 32px 30px; column-gap: 12px; row-gap: 6px; align-items: center; }
+.bhm .sb-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; align-items: center; margin-top: 10px; }
 
 /* kruh s počtom: oblúk v prechode témy so žiarou, gombík na konci oblúka (ako hlava lišty postupu), vnútorný disk */
-.bhm .sb-ring { grid-row: 1 / 3; position: relative; width: 68px; height: 68px; display: grid; place-items: center; }
+.bhm .sb-ring { position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
 .bhm .sb-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .bhm .sb-ring .s1 { stop-color: var(--a1, var(--acc)); }
 .bhm .sb-ring .s2 { stop-color: var(--a2, var(--acc)); }
@@ -34,48 +36,54 @@ html[data-pal="grafit"].t-d .bhm .sb-ring .kb circle { fill: #131316; stroke: #f
 @keyframes sb-bump-a { 40% { transform: scale(1.08); } }
 @keyframes sb-bump-b { 40% { transform: scale(1.08); } }
 
-/* horný riadok: obchod a čas */
-.bhm .sb-l1 { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; font-size: 13px; font-weight: 650; color: var(--sec); }
+/* názov nákupu: živý bod, logo obchodu, názov celý (2 riadky, zalomí sa medzi slovami) */
+.bhm .sb-l1 { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 36px; }
 .bhm .sb-l1 .live { width: 6px; height: 6px; border-radius: 99px; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); flex: none; animation: sb-live 2s ease-in-out infinite; }
 @keyframes sb-live { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ok) 6%, transparent); } }
 .bhm .sb-l1 .stile { flex: none; font-weight: 800; color: #fff; display: grid; place-items: center; }
-.bhm .sb-store { color: var(--fg); font-weight: 700; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.bhm .sb-l1 .sep { width: 3px; height: 3px; border-radius: 99px; background: var(--ter); flex: none; }
-.bhm .sb-l1 .tm { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; flex: none; }
-.bhm .sb-l1 .tm .ico { width: 13px; height: 13px; color: var(--acc); }
-.bhm .sb-l1 .wk { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; color: var(--acc); }
-.bhm .sb-l1 .wk .ico { width: 14px; height: 14px; }
-html[data-pal="grafit"].t-d .bhm .sb-l1 .tm .ico, html[data-pal="grafit"].t-d .bhm .sb-l1 .wk { color: #ffd466; }
-.bhm .sb-rcn { flex: none; margin: -4px -2px -4px 0; display: inline-flex; align-items: center; gap: 3px; height: 22px; padding: 0 6px 0 7px; border: 0; border-radius: 99px; cursor: pointer;
-  font: inherit; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--acc); background: rgb(var(--pal-t, 128 128 128) / .16); }
-.bhm .sb-rcn .ico { width: 13px; height: 13px; }
+.bhm .sb-store { min-width: 0; font-size: 18px; font-weight: 750; letter-spacing: -.3px; line-height: 1.25; color: var(--fg); overflow-wrap: normal; word-break: normal;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* čas nákupu (a slniečko, keď obrazovka ostáva zapnutá) pod „Zostáva“ */
+.bhm .sbar .tm { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 650; color: var(--sec); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bhm .sbar .tm .ico { width: 14px; height: 14px; color: var(--acc); }
+.bhm .sbar .wk { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; flex: none; color: var(--acc); }
+.bhm .sbar .wk .ico { width: 14px; height: 14px; }
+html[data-pal="grafit"].t-d .bhm .sbar .tm .ico, html[data-pal="grafit"].t-d .bhm .sbar .wk { color: #ffd466; }
+.bhm .sb-rcn { flex: none; position: relative; display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px 0 9px; border: 0; border-radius: 99px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--acc); background: rgb(var(--pal-t, 128 128 128) / .16); }
+.bhm .sb-rcn::before { content: ""; position: absolute; inset: -9px -4px; }
+.bhm .sb-rcn .ico { width: 14px; height: 14px; }
 .bhm .sb-rcn .ico:last-child { width: 10px; height: 10px; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
 .bhm .sbar.open .sb-rcn .ico:last-child { transform: rotate(180deg); }
 html[data-pal="grafit"] .bhm .sb-rcn { color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, transparent); }
 
 /* akcie vpravo hore */
-.bhm .sb-act { grid-column: 3; grid-row: 1; display: flex; gap: 6px; justify-self: end; }
-.bhm .sb-act .ib { width: 30px; height: 30px; box-shadow: none; background: color-mix(in srgb, var(--fg) 8%, transparent); }
-.bhm .sb-act .ib .ico { width: 14px; height: 14px; }
+.bhm .sb-act { flex: none; display: flex; gap: 8px; }
+.bhm .sb-act .ib { position: relative; width: 36px; height: 36px; box-shadow: none; background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.bhm .sb-act .ib::before { content: ""; position: absolute; inset: -4px; }
+.bhm .sb-act .ib .ico { width: 16px; height: 16px; }
 
-/* dolný riadok: zostáva / práve vložené */
-.bhm .sb-l2 { grid-column: 2; grid-row: 2; position: relative; height: 26px; overflow: hidden; }
+/* stred: zostáva / práve vložené, pod tým čas */
+.bhm .sb-mid { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bhm .sb-l2 { position: relative; height: 26px; overflow: hidden; }
 .bhm .sb-l2 > div { position: absolute; inset: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; min-width: 0; transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
 .bhm .sb-l2 .s2 { transform: translateY(100%); opacity: 0; }
 .bhm .sb-l2.alt .s1 { transform: translateY(-100%); opacity: 0; }
 .bhm .sb-l2.alt .s2 { transform: none; opacity: 1; }
 .bhm .sb-l2 .ic { width: 16px; height: 16px; flex: none; color: var(--acc); display: grid; }
 .bhm .sb-l2 .ic .ico { width: 16px; height: 16px; }
-.bhm .sb-l2 .nm { font-size: 15.5px; font-weight: 750; letter-spacing: -.25px; overflow: hidden; text-overflow: ellipsis; min-width: 0; display: inline-flex; align-items: baseline; }
+.bhm .sb-l2 .nm { font-size: 17px; font-weight: 750; letter-spacing: -.25px; overflow: hidden; text-overflow: ellipsis; min-width: 0; display: inline-flex; align-items: baseline; }
 .bhm .sb-l2 .nm b { display: inline-flex; }
 .bhm .sb-l2 .okc { width: 20px; height: 20px; border-radius: 99px; display: grid; place-items: center; flex: none; background: var(--ok); color: #fff; }
 .bhm .sb-l2 .okc .ico { width: 12px; height: 12px; }
 .bhm .sb-l2 .s2 .nm { display: block; }
 .bhm .sb-l2 .add { flex: none; font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ok); }
-.bhm .sb-sum { grid-column: 3; grid-row: 2; justify-self: end; font-size: 19px; font-weight: 800; letter-spacing: -.5px; line-height: 1; display: inline-flex; }
+.bhm .sb-sum { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.bhm .sb-sum > b { display: inline-flex; font-size: 22px; font-weight: 800; letter-spacing: -.5px; line-height: 1; }
+.bhm .sb-sum > small { font-size: 12.5px; font-weight: 650; color: var(--sec); }
 
 /* súvislá lišta postupu */
-.bhm .sb-pgr { display: flex; align-items: center; gap: 12px; margin: 14px 2px 0; min-height: 22px; }
+.bhm .sb-pgr { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; min-height: 26px; }
 .bhm .sb-pg { position: relative; flex: 1; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
 .bhm .sb-pg .fl { position: absolute; inset: 0 auto 0 0; border-radius: 99px; overflow: hidden;
   background: linear-gradient(90deg, rgb(var(--pal-t, 128 128 128) / .55), var(--a1, var(--acc)) 70%, var(--acc)); box-shadow: 0 0 12px -2px rgb(var(--pal-t, 128 128 128) / .75);
@@ -99,7 +107,8 @@ html[data-pal="grafit"].t-d .bhm .sb-pg .hd { background: #131316; box-shadow: 0
 .bhm .sb-rcw { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
 .bhm .sbar.open .sb-rcw { grid-template-rows: 1fr; opacity: 1; }
 .bhm .sb-rci { min-height: 0; overflow: hidden; }
-.bhm .sb-rcb { overflow: hidden; margin: 0 0 0 -5px; padding: 12px 2px 0 7px; font-size: 13px; font-weight: 700; line-height: 20px; color: var(--fg); }
+/* tesne pod lištou postupu (pokyn majiteľa 15. 12.) – recepty sa posúvajú v jednom riadku hneď pod ňou */
+.bhm .sb-rcb { overflow: hidden; margin: 0 0 0 -5px; padding: 4px 2px 0 7px; font-size: 14px; font-weight: 700; line-height: 22px; color: var(--fg); }
 .bhm .sb-rcb.mv { -webkit-mask-image: linear-gradient(90deg, transparent 1px, #000 7px, #000 calc(100% - 22px), transparent);
   mask-image: linear-gradient(90deg, transparent 1px, #000 7px, #000 calc(100% - 22px), transparent); }
 .bhm .sb-rct { display: inline-flex; gap: 28px; white-space: nowrap; }
@@ -130,11 +139,12 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 .bhm .roll .rd i { display: block; font-style: normal; height: 1.15em; line-height: 1.15em; text-align: center; }
 
 @media (max-width: 349px) {
-  .bhm .sb-ring { width: 60px; height: 60px; }
+  .bhm .sb-ring { width: 58px; height: 58px; }
   .bhm .sb-ring .in b { font-size: 21px; }
   .bhm .sb-row { column-gap: 10px; }
-  .bhm .sb-l2 .nm { font-size: 14.5px; }
-  .bhm .sb-sum { font-size: 17px; }
+  .bhm .sb-store { font-size: 17px; }
+  .bhm .sb-l2 .nm { font-size: 15.5px; }
+  .bhm .sb-sum > b { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bhm .sbar *, .bhm .sbar *::before, .bhm .sbar *::after { animation: none !important; transition-duration: 1ms !important; }

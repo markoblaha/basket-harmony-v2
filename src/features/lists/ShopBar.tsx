@@ -3,7 +3,9 @@
  * koľko ešte zostáva a suma; pod tým súvislá lišta postupu vo farbe témy (bez oddelení – postup = vložené / všetky,
  * v akomkoľvek poradí, s míľnikmi 25/50/75 %). Pri vložení položky sa riadok so stavom na chvíľu vymení za
  * potvrdenie „✓ Chlieb +1,09 €“, kruh pruží a svetelná hlava lišty vyšle vlnu. Ťuknutím na lištu (alebo na štítok
- * s počtom receptov) sa pod lištou postupu vysunú recepty nákupu s ich značkami (recipeMarks.tsx); dlhé sa posúvajú.
+ * s počtom receptov) sa tesne pod lištou postupu vysunú recepty nákupu s ich značkami (recipeMarks.tsx); dlhé sa posúvajú.
+ * Rozloženie (15. 12., pokyn majiteľa „natlačené na seba“): hore celý názov nákupu a akcie, v strede kruh, zostáva + čas
+ * a suma v košíku, dole lišta postupu so štítkom receptov.
  * Štýly: src/styles/shopbar.css.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
@@ -194,6 +196,24 @@ export function ShopBar({
   const marks = [0.25, 0.5, 0.75];
   return (
     <div className={`sbar card${full ? " full" : ""}${canOpen ? " can" : ""}${open ? " open" : ""}`} onClick={onCard}>
+      {/* hore: celý názov nákupu (až 2 riadky) a akcie – názov už nesúperí s kruhom o miesto */}
+      <div className="sb-top">
+        <div className="sb-l1">
+          <span className="live" aria-hidden="true" />
+          {storeKey && <StoreTile k={storeKey} n={storeLabel} s={20} />}
+          <b className="sb-store">{storeLabel}</b>
+        </div>
+        <div className="sb-act">
+          {help}
+          <button type="button" className="ib sb-ed" onClick={onEdit} aria-label={t("sp.editList")} title={t("sp.editList")}>
+            <I n="pencil-simple" w="bold" />
+          </button>
+          <button type="button" className="ib sb-x" onClick={onClose} aria-label={t("sp.close")}>
+            <I n="x" w="bold" />
+          </button>
+        </div>
+      </div>
+      {/* stred: kruh s počtom, koľko zostáva (pod tým čas), vpravo suma v košíku */}
       <div className="sb-row">
         <div className={`sb-ring${pulse ? (pulse % 2 ? " bump-a" : " bump-b") : ""}`} role="img" aria-label={t("sp.progress", { done, n: total })}>
           <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -231,69 +251,54 @@ export function ShopBar({
             <I n="check" w="bold" />
           </span>
         </div>
-
-        <div className="sb-l1">
-          <span className="live" aria-hidden="true" />
-          {storeKey && <StoreTile k={storeKey} n={storeLabel} s={18} />}
-          <b className="sb-store">{storeLabel}</b>
-          <i className="sep" aria-hidden="true" />
+        <div className="sb-mid">
+          <div className={`sb-l2${alt ? " alt" : ""}`} aria-live="polite">
+            <div className="s1">
+              <span className="ic">
+                <I n={full ? "check-circle" : "basket"} />
+              </span>
+              {full ? (
+                <span className="nm">{t("sp.allIn")}</span>
+              ) : (
+                <span className="nm">
+                  <span aria-hidden="true">
+                    {t("sp.left")}&nbsp;
+                    <b>
+                      <Roll text={String(left)} />
+                    </b>
+                  </span>
+                  <span className="sr-only">{t("sp.leftAria", { n: left })}</span>
+                </span>
+              )}
+            </div>
+            <div className="s2" aria-hidden={!alt}>
+              <span className="okc">
+                <I n="check" w="bold" />
+              </span>
+              <span className="nm">{shown?.name}</span>
+              {shown?.price != null && <span className="add">+{eur(shown.price)}</span>}
+            </div>
+          </div>
           <span className="tm">
             <I n="timer" w="bold" />
             <span aria-hidden="true">{elapsed}</span>
             <span className="sr-only">{t("sp.elapsed", { time: elapsed })}</span>
-          </span>
-          {wake && (
-            <span className="wk" title={t("sp.wake")}>
-              <I n="sun" />
-              <span className="sr-only">{t("sp.wake")}</span>
-            </span>
-          )}
-        </div>
-        <div className="sb-act">
-          {help}
-          <button type="button" className="ib sb-ed" onClick={onEdit} aria-label={t("sp.editList")} title={t("sp.editList")}>
-            <I n="pencil-simple" w="bold" />
-          </button>
-          <button type="button" className="ib sb-x" onClick={onClose} aria-label={t("sp.close")}>
-            <I n="x" w="bold" />
-          </button>
-        </div>
-
-        <div className={`sb-l2${alt ? " alt" : ""}`} aria-live="polite">
-          <div className="s1">
-            <span className="ic">
-              <I n={full ? "check-circle" : "basket"} />
-            </span>
-            {full ? (
-              <span className="nm">{t("sp.allIn")}</span>
-            ) : (
-              <span className="nm">
-                <span aria-hidden="true">
-                  {t("sp.left")}&nbsp;
-                  <b>
-                    <Roll text={String(left)} />
-                  </b>
-                </span>
-                <span className="sr-only">{t("sp.leftAria", { n: left })}</span>
+            {wake && (
+              <span className="wk" title={t("sp.wake")}>
+                <I n="sun" />
+                <span className="sr-only">{t("sp.wake")}</span>
               </span>
             )}
-          </div>
-          <div className="s2" aria-hidden={!alt}>
-            <span className="okc">
-              <I n="check" w="bold" />
-            </span>
-            <span className="nm">{shown?.name}</span>
-            {shown?.price != null && <span className="add">+{eur(shown.price)}</span>}
-          </div>
+          </span>
         </div>
         <div className="sb-sum">
-          <span aria-hidden="true">
+          <b aria-hidden="true">
             <Roll text={eur(cart)} />
-          </span>
+          </b>
+          <small aria-hidden="true">{t("sp.cartLbl")}</small>
           <span className="sr-only">{t("sp.cartAria", { cart: eur(cart) })}</span>
         </div>
       </div>
-
       <div className="sb-pgr">
         <div className="sb-pg" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t("sp.progress", { done, n: total })}>
           <i className="fl" style={{ width: `${pct * 100}%` }} />

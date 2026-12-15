@@ -26,6 +26,8 @@ export type RecipeAmount = {
   unit: string | null;
   /** Potravina z databázy receptov (foods.ts) – na odhad ceny (hmotnosť kusu, prepočet lyžíc). */
   food: string | null;
+  /** Časti súčtu, ako ich ukazuje total: [{1, ks}, {0, podla_potreby}] – na sčítanie s vlastnou položkou v nákupe. */
+  parts: { qty: number; unit: string }[];
 };
 
 /** Text množstva z potrieb: „750 g“, „1 lyžica + 150 g“; bez čísla „bez množstva“ (nikdy prázdne). */
@@ -50,6 +52,7 @@ export function recipeAmount(it: AmountItem): RecipeAmount | null {
       qty: row.qty > 0 ? row.qty : null,
       unit: row.qty > 0 && row.unit ? row.unit : null,
       food: row.food,
+      parts: row.parts ?? (row.qty > 0 || row.unit ? [{ qty: row.qty, unit: row.unit }] : []),
     };
   }
   memo.set(it, out);

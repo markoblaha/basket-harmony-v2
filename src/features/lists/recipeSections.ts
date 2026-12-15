@@ -7,8 +7,9 @@
 import { normalizeName } from "@/lib/categories";
 import { t } from "@/i18n";
 import type { RecipePlan } from "@/features/recipes/api";
-import { isForRecipe, itemNeeds, needRecipes, recipeNeedText } from "@/features/recipes/logic";
+import { formatAmount, isForRecipe, isFreeAmount, itemNeeds, needRecipes, recipeNeedText } from "@/features/recipes/logic";
 import { recipeAmountOf, ownAmount, type RecipeAmount } from "./amounts";
+import { countOf, isCountable } from "./qty";
 import { recipesOfNote } from "./recipeMarks";
 import { noteExtras, recipeNeed } from "./recipeNote";
 
@@ -78,20 +79,21 @@ export function listSections<T extends ItemLike>(open: T[], plans: RecipePlan[])
 
 /* ------------------------------------------------------------------ aktívny nákup: jeden riadok na výrobok */
 /**
- * Riadok nákupu (návrh 2): rovnaký výrobok raz – suroviny z receptov presne („200 g“), vlastné položky tak, ako sú
- * napísané („1 ks“), spolu „200 g + 1 ks“. Pod tým značky receptov s množstvami a „1 ks pre teba“. V databáze ostávajú
- * položky oddelené; spájajú sa len na obrazovke a odškrtnutie odškrtne všetky naraz.
+ * Riadok nákupu (návrh 2, spresnené 15. 12.): rovnaký výrobok raz. Vpravo jedno množstvo na kúpu – rovnaké jednotky
+ * sčítané („1 ks“ z receptu + „2 ks“ pre teba = „3 ks“), rôzne vedľa seba („500 g + 1 ks“); „podľa potreby“ bez čísla
+ * len v rozpise. Pod názvom rozpis raz: koľko chce ktorý recept a koľko „pre teba“ (vlastné položky spolu, nie každá
+ * zvlášť). V databáze ostávajú položky oddelené; spájajú sa len na obrazovke a odškrtnutie odškrtne všetky naraz.
  */
 export type ShopGroup<T> = {
   key: string;
   name: string;
   cat: string;
   items: T[];
-  /** Spolu: „200 g + 1 ks“. */
+  /** Na kúpu spolu: „3 ks“, „500 g + 1 ks“; bez čísla text receptu („bez množstva“). */
   amount: string;
   /** Suroviny z receptov: spolu a po receptoch (null = žiadna). */
   recipe: RecipeAmount | null;
-  /** Vlastné položky, ako sú napísané („1 ks“). */
+  /** Vlastné položky spolu po jednotkách („2 ks“, „1 kg“) – každá jednotka raz. */
   own: string[];
   /** Staršie položky z receptov (bez needs): množstvo na kúpu, potreba a recepty z poznámky. */
   older: { text: string; need: string | null; recipes: string[] }[];
@@ -99,6 +101,23 @@ export type ShopGroup<T> = {
 
 /** Rovnaký výrobok v nákupe: oddelenie + názov (vlastné „Maslo“ aj „Maslo“ z receptov = jeden riadok). */
 export const shopKeyOf = (it: { name: string; category_id: string }) => `${it.category_id}|${normalizeName(it.name)}`;
+
+type Part = { qty: number; unit: string };
+/** Jednotka vlastnej položky v reči receptov: bez jednotky/kusy → ks, kg → g, l → ml (aby sa dali sčítať). */
+function ownPart(it: { quantity: number | null; unit: string | null }): Part {
+  if (isCountable(it.unit)) return { qty: countOf(it.quantity), unit: it.unit === "bal" ? "bal" : "ks" };
+  const q = Number(it.quantity) || 0;
+  if (it.unit === "kg") return { qty: q * 1000, unit: "g" };
+  if (it.unit === "l") return { qty: q * 1000, unit: "ml" };
+  return { qty: q, unit: it.unit ?? "ks" };
+}
+/** Sčíta rovnaké jednotky, poradie podľa prvého výskytu. */
+function sumParts(parts: Part[]): Part[] {
+  const m = new Map<string, number>();
+  for (const p of parts) if (p.qty > 0) m.set(p.unit, (m.get(p.unit) ?? 0) + p.qty);
+  return [...m].map(([unit, qty]) => ({ qty, unit }));
+}
+const fmtParts = (ps: Part[]) => ps.map((p) => formatAmount(p.qty, p.unit)).filter(Boolean).join(" + ");
 
 /** Položky nákupu po výrobkoch v poradí, v akom prišli. */
 export function shopGroups<T extends ItemLike>(items: T[]): ShopGroup<T>[] {
@@ -109,16 +128,20 @@ export function shopGroups<T extends ItemLike>(items: T[]): ShopGroup<T>[] {
   }
   return [...m].map(([key, its]) => {
     const recipe = recipeAmountOf(its);
-    const own: string[] = [];
+    const mine: Part[] = [];
+    const olderParts: Part[] = [];
     const older: ShopGroup<T>["older"] = [];
     for (const it of its) {
       if (itemNeeds(it)) continue;
       const recipes = recipesOfNote(it.note);
-      if (recipes.length || it.recipe_keys?.length) older.push({ text: ownAmount(it), need: bare(recipeNeed(it.note)) || null, recipes });
-      else own.push(ownAmount(it));
+      if (recipes.length || it.recipe_keys?.length) {
+        older.push({ text: ownAmount(it), need: bare(recipeNeed(it.note)) || null, recipes });
+        olderParts.push(ownPart(it));
+      } else mine.push(ownPart(it));
     }
-    const amount = [recipe?.total, ...older.map((x) => x.text), ...own].filter(Boolean).join(" + ");
-    return { key, name: its[0]!.name, cat: its[0]!.category_id, items: its, amount, recipe, own, older };
+    const rParts = (recipe?.parts ?? []).filter((p) => p.qty > 0 && !isFreeAmount(p.unit));
+    const amount = fmtParts(sumParts([...rParts, ...olderParts, ...mine])) || recipe?.total || ownAmount(its[0]!);
+    return { key, name: its[0]!.name, cat: its[0]!.category_id, items: its, amount, recipe, own: mine.length ? [fmtParts(sumParts(mine))] : [], older };
   });
 }
 

@@ -123,7 +123,8 @@ export type AddItemInput = {
   /** Položka sa v zozname ukáže hneď (dočasne), ešte pred odpoveďou servera – pridávanie ťukaním na bublinu. */
   optimistic?: boolean;
 };
-export type AddItemResult = { kind: "ITEM" | "REQUEST"; id: string; shopper_id?: string };
+/** merged = databáza pripočítala k rovnakej vlastnej položke (quantity = nový súčet), nevznikol nový riadok. */
+export type AddItemResult = { kind: "ITEM" | "REQUEST"; id: string; shopper_id?: string; merged?: boolean; quantity?: number };
 
 export function useAddItem() {
   const qc = useQueryClient();

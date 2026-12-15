@@ -381,9 +381,8 @@ export function ShopScreen({
                     {grs.map((grp) => {
                       const it = grp.items[0]!;
                       const many = grp.items.length > 1;
-                      // Návrh 2: vpravo presne, čo treba kúpiť – recepty spolu („750 g“), vlastné ako napísané („+ 1 ks“).
-                      // Pod názvom z ktorého receptu je koľko a „1 ks pre teba“; bez receptov poznámka a kto pridal.
-                      const amounts = [grp.recipe?.total, ...grp.older.map((x) => x.text), ...grp.own].filter((x): x is string => !!x);
+                      // Vpravo jedno množstvo na kúpu (rovnaké jednotky sčítané: „3 ks“, inak „500 g + 1 ks“). Pod názvom
+                      // rozpis raz: z ktorého receptu je koľko a „2 ks pre teba“; bez receptov poznámka a kto pridal.
                       const per = grp.recipe?.per ?? [];
                       const fromRecipes = per.length > 0 || grp.older.length > 0;
                       const e = rowPrices ? sumEst(grp.items.map((x) => estimator.est(x, storeKey))) : null;
@@ -439,8 +438,7 @@ export function ShopScreen({
                             )}
                           </div>
                           <span className="rp-amt shamt">
-                            <b>{amounts[0] ?? fmtQty(qtyOf(it), it.unit)}</b>
-                            {amounts.length > 1 ? <small className="rp-plus">+ {amounts.slice(1).join(" + ")}</small> : null}
+                            <b>{grp.amount || fmtQty(qtyOf(it), it.unit)}</b>
                             {e ? <small>~{eur(e)}</small> : null}
                             {asking(grp.key) ? (
                               <small className="pq-mark" role="img" aria-label={t("pk.markAria")} title={t("pk.markAria")}>

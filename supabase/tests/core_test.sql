@@ -15,7 +15,7 @@ declare
   h uuid; hb uuid; l uuid; lb uuid; acc uuid;
   res jsonb; res2 jsonb; inv jsonb; inv2 jsonb;
   s1 public.shopping_sessions; s2 public.shopping_sessions;
-  item_id uuid; req_id uuid; n int; n2 int; txt text; err text;
+  item_id uuid; req_id uuid; n int; n2 int; txt text; err text; num numeric;
   rc1 uuid; rc2 uuid; rg record; rrec public.receipts; lp uuid; ls uuid; t timestamptz;
   nl uuid; nl2 uuid; it2 uuid; pid uuid; rid uuid; rl uuid;
   m1 uuid; m2 uuid; m3 uuid; mres jsonb;
@@ -537,8 +537,27 @@ begin
   execute 'set local role authenticated';
   insert into public.shopping_lists (household_id, name) values (h, 'Test v3') returning id into lb;
   perform public.add_item(lb, 'Banány', 3);
-  perform public.add_item(lb, 'banány', 1);
+  perform public.add_item(lb, 'banány', 1, null, 'zrelé');  -- s poznámkou ostane samostatný riadok (inak by sa pripočítal)
   perform public.add_item(lb, 'Rožok', 6);
+  -- vlastná položka sa pripočíta k rovnakej vlastnej (migrácia 20261215120000): dvojité ťuknutie = jeden riadok
+  res := public.add_item(lb, 'rožok', 2);
+  select count(*), max(quantity) into n, num from public.shopping_list_items where list_id = lb and public.name_key(name) = 'rozok';
+  if res ->> 'merged' = 'true' and (res ->> 'quantity')::numeric = 8 and n = 1 and num = 8 then
+    report := report || E'ok: rovnaká vlastná položka sa pripočíta (6 + 2 = 8 ks, jeden riadok)\n';
+  else report := report || 'FAIL: spájanie vlastnej položky -> ' || res::text || ' riadkov=' || n || E'\n'; fails := fails + 1; end if;
+  perform public.add_item(lb, 'Rožok', 1, 'kg');
+  perform public.add_item(lb, 'Rožok', 1, null, 'celozrnné');
+  select count(*) into n from public.shopping_list_items where list_id = lb and public.name_key(name) = 'rozok';
+  if n = 3 then report := report || E'ok: iná jednotka (kg) alebo poznámka = samostatný riadok\n';
+  else report := report || 'FAIL: rožky riadkov = ' || n || E' (čakané 3)\n'; fails := fails + 1; end if;
+  res := public.add_item(lb, 'Vajcia', 2);
+  execute 'reset role';
+  update public.shopping_list_items set recipe_keys = array['palacinky'] where id = (res ->> 'id')::uuid;
+  execute 'set local role authenticated';
+  res := public.add_item(lb, 'vajcia', 1);
+  select count(*) into n from public.shopping_list_items where list_id = lb and public.name_key(name) = 'vajcia';
+  if res ->> 'merged' is null and n = 2 then report := report || E'ok: surovina z receptu sa s vlastnou položkou nespája (súčet ukáže nákup)\n';
+  else report := report || 'FAIL: recept + vlastná -> ' || res::text || ' riadkov=' || n || E'\n'; fails := fails + 1; end if;
   select times into n from public.frequent_items(h) where public.name_key(name) = 'banany';
   if n >= 2 then report := report || E'ok: najčastejšie položky zrátajú rovnaký produkt spolu\n';
   else report := report || 'FAIL: frequent_items banány = ' || coalesce(n::text, 'null') || E'\n'; fails := fails + 1; end if;

@@ -147,8 +147,12 @@
 .bhm .rp-sat b { font-size: 20px; font-weight: 800; }
 .bhm .rp-sa .meta { margin: 8px 0 0; font-size: 13px; color: var(--sec); }
 
-/* aktívny nákup: množstvo vpravo (recepty + vlastné) */
-.bhm .shamt > b { font-size: 18px; }
+/* aktívny nákup: množstvo vpravo (recepty + vlastné). Názov má vždy miesto aspoň na bežné slovo – inak sa pri dlhom
+   množstve lámal v strede slova („Lime/tka“, snímky 15. 12.); množstvo sa radšej zalomí pri „+“. */
+.bhm .shamt { max-width: 40%; }
+.bhm .shamt > b { font-size: 18px; overflow-wrap: normal; }
+.bhm .scr.shop .row .tx, .bhm .rp-row .tx { min-width: min(6.5em, 34%); flex: 1 1 auto; }
+.bhm .scr.shop .row .stk, .bhm .rp-row .tx > b { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
 
 /* spresňovanie balení v obchode (fáza 2): značka „g?“ a otázka nad tlačidlom konca nákupu */
 .bhm .pq-mark { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; margin-top: 3px; padding: 0 7px; border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); }

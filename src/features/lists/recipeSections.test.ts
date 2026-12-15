@@ -67,6 +67,26 @@ describe("aktívny nákup – jeden riadok na výrobok", () => {
     expect(g.own).toEqual([]);
     expect(g.older.map((x) => [nb(x.text), x.need, x.recipes])).toEqual([["1 ks", "200 ml", ["Palacinky"]]]);
   });
+  // Snímky majiteľa 15. 12.: „Pomaranč 1 ks + 1 ks + 1 ks“, „1 ks pre teba“ dvakrát, „Limetka 1 ks + podľa potreby + 1 ks“.
+  it("recept + dve vlastné rovnaké položky = jeden súčet a „pre teba“ raz", () => {
+    const r = item("r", "Pomaranč", "produce", [need("mex", "Mexické fajitas", "pomaranc", 1, "ks")]);
+    const g = shopGroups([r, item("a", "Pomaranč", "produce", null, { unit: null }), item("b", "Pomaranč", "produce", null, { unit: null })])[0]!;
+    expect([nb(g.amount), g.own.map(nb), g.recipe!.per.map((x) => nb(x.text))]).toEqual(["3 ks", ["2 ks"], ["1 ks"]]);
+  });
+  it("„podľa potreby“ nie je v súčte na kúpu, ostane v rozpise receptu", () => {
+    const r = item("r", "Limetka", "produce", [need("mex", "Mexické fajitas", "limetka", 1, "ks"), need("mex", "Mexické fajitas", "limetka", 0, "podla_potreby")]);
+    const g = shopGroups([r, item("a", "Limetka", "produce", null, { unit: null })])[0]!;
+    expect([nb(g.amount), nb(g.recipe!.total), g.own.map(nb)]).toEqual(["2 ks", "1 ks + podľa potreby", ["1 ks"]]);
+  });
+  it("gramy z receptu a kusy pre teba vedľa seba; kilá sa sčítajú s gramami", () => {
+    const r = item("r", "Zemiaky", "produce", [need("b", "Bryndzové halušky", "zemiaky", 500, "g")]);
+    expect(nb(shopGroups([r, item("a", "Zemiaky", "produce")])[0]!.amount)).toBe("500 g + 1 ks");
+    expect(nb(shopGroups([r, item("a", "Zemiaky", "produce", null, { quantity: 1, unit: "kg" })])[0]!.amount)).toBe("1,5 kg");
+  });
+  it("bez čísla v recepte a bez vlastnej položky ukáže text receptu", () => {
+    const r = item("r", "Petržlenová vňať", "produce", [need("mex", "Mexické fajitas", "petrzlen", 0, "")]);
+    expect(nb(shopGroups([r])[0]!.amount)).toBe("bez množstva");
+  });
   it("rovnaký názov v inom oddelení je iný výrobok", () => {
     expect(shopGroups([item("a", "Hrášok", "frozen"), item("b", "Hrášok", "pantry")])).toHaveLength(2);
   });
