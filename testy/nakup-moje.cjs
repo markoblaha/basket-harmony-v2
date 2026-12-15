@@ -128,8 +128,8 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
   const openForMe = async (name) => {
     const row = recipeRow(name);
     if ((await row.locator(".rp-row").getAttribute("aria-expanded").catch(() => null)) !== "true" && (await row.getAttribute("aria-expanded")) !== "true") await row.click();
-    await page.locator(".rp-x .rp-xb .chip", { hasText: /Aj pre mňa|Pre mňa:/ }).first().click();
-    const g = page.getByRole("group", { name: "Pre mňa navyše:" });
+    await page.locator(".rp-x .rp-xb .chip", { hasText: /Kúpiť navyše|Navyše:/ }).first().click();
+    const g = page.getByRole("group", { name: "Navyše k receptom:" });
     await g.waitFor({ timeout: 5000 });
     return g;
   };
@@ -185,7 +185,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     await page.screenshot({ path: path.join(OUT, "pre-mna-ks.png") });
     await g.getByRole("button", { name: "Uložiť" }).click();
     await until(async () => { const o = await mine(); return o.length === 1 && !o[0].unit && Number(o[0].quantity) === 1; }, "vlastné mlieko nie je 1 ks");
-    const h1 = await until(async () => { const t = nb(await recipeRow(milkName).locator(".rp-me").innerText().catch(() => "")); return t === "1 ks pre teba" ? t : null; }, "pri mlieku chýba „1 ks pre teba“");
+    const h1 = await until(async () => { const t = nb(await recipeRow(milkName).locator(".rp-me").innerText().catch(() => "")); return t === "1 ks navyše" ? t : null; }, "pri mlieku chýba „1 ks pre teba“");
     // 2) namiesto kusu 200 ml
     g = await openForMe(milkName);
     await g.getByRole("radio", { name: "ml" }).click();
@@ -196,7 +196,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     await page.screenshot({ path: path.join(OUT, "pre-mna-ml.png") });
     await g.getByRole("button", { name: "Uložiť" }).click();
     const o = await until(async () => { const x = await mine(); return x.length === 1 && x[0].unit === "ml" && Number(x[0].quantity) === 200 ? x : null; }, "200 ml nenahradilo kus (alebo vznikol druhý riadok)");
-    const h2 = await until(async () => { const t = nb(await recipeRow(milkName).locator(".rp-me").innerText().catch(() => "")); return t === "200 ml pre teba" ? t : null; }, "pri mlieku nie je „200 ml pre teba“");
+    const h2 = await until(async () => { const t = nb(await recipeRow(milkName).locator(".rp-me").innerText().catch(() => "")); return t === "200 ml navyše" ? t : null; }, "pri mlieku nie je „200 ml pre teba“");
     return `náhľady „${p1}“ → „${p2}“; DB 1 riadok ${Number(o[0].quantity)} ${o[0].unit}; v zozname „${h1}“ → „${h2}“`;
   });
 
@@ -210,7 +210,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     const amt = (await amtOf(rows.first())).join(" ");
     expect(amt === `${eggNeed + 4} ks`, `vajcia vpravo „${amt}“, čakané „${eggNeed + 4} ks“`);
     const sub = nb(await rows.first().locator(".rp-src").innerText());
-    expect((sub.match(/pre teba/g) ?? []).length === 1 && /4 ks pre teba/.test(sub), `rozpis vajec: „${sub}“`);
+    expect((sub.match(/navyše/g) ?? []).length === 1 && /4 ks navyše/.test(sub), `rozpis vajec: „${sub}“`);
     expect(!(await rows.first().locator(".rp-plus").count()), "pri vajciach je ešte „+ …“ navyše");
     return `vpravo „${amt}“, pod názvom „${sub}“`;
   });
@@ -226,7 +226,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     const amt = await amtOf(r);
     expect(amt.join(" | ") === `${milkNeed + 200} ml`, `mlieko vpravo „${amt.join(" | ")}“, čakané „${milkNeed + 200} ml“`);
     const sub = nb(await r.locator(".rp-src").innerText());
-    expect(sub.includes("200 ml pre teba") && !/ks pre teba/.test(sub), `rozpis mlieka „${sub}“`);
+    expect(sub.includes("200 ml navyše") && !/ks navyše/.test(sub), `rozpis mlieka „${sub}“`);
     return `${amt.join(" / ")}; „${sub}“`;
   });
 

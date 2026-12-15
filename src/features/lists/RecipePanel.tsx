@@ -9,6 +9,7 @@
  * Výpočet množstiev je v amounts.ts (rovnaký pre zoznam, nákup aj odhad ceny), štýly v list-recipes.css.
  */
 import { Fragment, useMemo, useState } from "react";
+import { splitDish } from "@/lib/dishName";
 import { category, storeRouteOrder } from "@/lib/categories";
 import { t, tn } from "@/i18n";
 import { E, I, SwipeRow } from "@/mockup/ui";
@@ -86,7 +87,7 @@ export function RecipePanel({
   /** „Aj pre mňa“ = nastaviť množstvo pre teba (jedno, v kusoch alebo v g/ml receptu); mine = doterajšie vlastné. */
   onForMe: (it: Item, mine: Item[], quantity: number, unit: string | null) => void;
   /** Vlastné položky toho istého výrobku (Moje položky) a ich množstvo spolu („1 ks“, „200 g“). */
-  ownOf: (it: Item) => { text: string | null; items: Item[] };
+  ownOf: (it: Item) => { text: string | null; items: Item[]; by?: string };
   onMore: (it: Item) => void;
 }) {
   const [sel, setSel] = useState<string | null>(null);
@@ -138,7 +139,7 @@ export function RecipePanel({
         </span>
       ) : null;
     const amount = mine ? mine.text || l.total : l.total;
-    const { text: own, items: ownItems } = ownOf(it);
+    const { text: own, items: ownItems, by: ownBy } = ownOf(it);
     const under = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : rowPrices && e ? `~${eur(e.v)}` : null;
     return (
       <Fragment key={it.id}>
@@ -154,7 +155,7 @@ export function RecipePanel({
                 <span className="sub rp-src">
                   <span className="rp-pt rp-me">
                     <I n="pencil-simple" w="bold" />
-                    {t("li.forYou", { qty: own })}
+                    {ownBy ? t("li.forYouBy", { qty: own, name: ownBy }) : t("li.forYou", { qty: own })}
                   </span>
                 </span>
               ) : null}
@@ -244,9 +245,9 @@ export function RecipePanel({
           const on = cur === s.key;
           const meta = [s.plan ? planLabel(r, s.plan.portions) : null, s.rows.length ? null : t("li.allHome")].filter(Boolean).join(" · ");
           return (
+            <div key={s.key} className={`rp-cw${many ? " has-m" : ""}`}>
             <button
               type="button"
-              key={s.key}
               className={`rp-card${on ? " on" : ""}${cur && !on ? " dim" : ""}`}
               // jeden recept nemá čo filtrovať – karta otvorí jeho možnosti
               onClick={() => (many ? setSel(on ? null : s.key) : onRecipeMenu(s.key))}
@@ -258,7 +259,8 @@ export function RecipePanel({
                 <span className="rp-thm">{mk(s.name)}</span>
               </span>
               <span className="rp-ct">
-                <b>{s.name}</b>
+                {/* na karte jedlo bez prílohy/spresnenia v zátvorke – celý názov je v recepte a v čítačke */}
+                <b>{splitDish(s.name, 0).main}</b>
                 {meta ? <small>{meta}</small> : null}
               </span>
               {!many && (
@@ -267,6 +269,13 @@ export function RecipePanel({
                 </span>
               )}
             </button>
+            {/* Menu receptu je vždy na karte (pri jednom aj viacerých receptoch) – predtým len cez filter. */}
+            {many && (
+              <button type="button" className="rp-cm" onClick={() => onRecipeMenu(s.key)} aria-label={t("li.recipeOptions", { name: s.name })}>
+                <I n="dots-three" w="bold" />
+              </button>
+            )}
+            </div>
           );
         })}
       </div>
