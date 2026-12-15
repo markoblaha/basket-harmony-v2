@@ -163,7 +163,7 @@
 .bhm .an-cov small { font-size: 13px; line-height: 1.35; color: var(--sec); }
 .bhm .an-cov .cbar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 8%, transparent); overflow: hidden; }
 .bhm .an-cov .cbar i { display: block; height: 100%; border-radius: 99px; background: var(--ok); transition: width var(--dur-4, .3s); }
-.bhm .an-st { margin-top: 20px; }
+.bhm .an-sec { margin-top: 20px; }
 .bhm .an-sd { margin: -2px 0 10px; font-size: 13px; color: var(--sec); }
 .bhm .an-lines { display: flex; flex-direction: column; gap: 6px; }
 .bhm .an-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--fg); font: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }

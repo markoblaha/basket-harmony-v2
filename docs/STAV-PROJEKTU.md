@@ -43,9 +43,11 @@ automatický prepočet na balenia, presný súčet z receptov a oddelene moje po
   priamo k výrobku, s ktorým odhad počíta (`set_product_size`, platí pre všetky jeho nákupy).
 - Nespravené (zámerne, malý prínos): riadok „spresnené z nákupu“ v detaile bločka; zdieľanie veľkostí medzi domácnosťami.
 
-**Stav nasadenia (15. 12.):** obe migrácie (`20261215090000_item_home`, `20261215100000_pack_sizes`) sú overené na
-lokálnej kópii schémy (všetky migrácie + `core_test.sql`: 226 kontrol, `fails=0`, z toho 29 nových). **Do testovacej DB
-čakajú na potvrdenie majiteľa** (nástroj sa pýta) – až potom push appky. Do ostrej pri zlúčení do `main`, **pred** appkou.
+**Stav nasadenia (15. 12.):** obe migrácie (`20261215090000_item_home`, `20261215100000_pack_sizes`) sú v **testovacej**
+DB (na lokálnej kópii schémy predtým `core_test.sql`: 226 kontrol, `fails=0`, z toho 29 nových). Overené na testovacej
+adrese: „Mám doma“ + Vrátiť (položka sa vráti s rovnakými potrebami), otázka v nákupe (Chorizo → 80 g → záznam
+`pending` v `pack_answers`), Spresniť výrobky (pokrytie 57 %, Z nákupu, Chýba veľkosť), Výdavky bez chýb, oba vzhľady.
+Do ostrej DB pri zlúčení do `main`, **pred** appkou.
 
 **Zoznam s receptami – panely „A+“ (14. 12. 2026, výber majiteľa z variantov https://claude.ai/artifact/Whegjkictaa1GJ88vYQUE3, testovacia; panely receptov 15. 12. nahradil panel „Na recepty“ – vyššie):**
 - Vlastné položky a každý recept sú panel ako skupiny na Domove (`.rgrp`, `list-recipes.css`): svetlo z rohu vo farbe

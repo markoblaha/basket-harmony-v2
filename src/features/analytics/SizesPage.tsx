@@ -74,7 +74,7 @@ export function SizesPage() {
           {pr.isError && <ErrorState error={readErrorMessage(pr.error)} onRetry={() => pr.refetch()} />}
           {conflicts.length > 0 && (
             <>
-              <div className="h2 an-st">{t("mn.packReview")}</div>
+              <div className="h2 an-sec">{t("mn.packReview")}</div>
               <p className="meta an-sd">{t("mn.packReviewD")}</p>
               {conflicts.map((a) => (
                 <ConflictCard key={a.id} a={a} gl={gl} />
@@ -83,7 +83,7 @@ export function SizesPage() {
           )}
           {unmatched.length > 0 && (
             <>
-              <div className="h2 an-st">{t("mn.packUnmatched")}</div>
+              <div className="h2 an-sec">{t("mn.packUnmatched")}</div>
               {unmatched.map((a) => (
                 <UnmatchedCard key={a.id} a={a} gl={gl} />
               ))}
@@ -91,7 +91,7 @@ export function SizesPage() {
           )}
           {trip.length > 0 && (
             <>
-              <div className="h2 an-st">{t("mn.packFromTrip")}</div>
+              <div className="h2 an-sec">{t("mn.packFromTrip")}</div>
               <div className={`lst${gl}`}>
                 {trip.map((a) => (
                   <TripRow key={a.id} a={a} />
@@ -99,7 +99,7 @@ export function SizesPage() {
               </div>
             </>
           )}
-          {(conflicts.length > 0 || unmatched.length > 0 || trip.length > 0) && <div className="h2 an-st">{t("mn.packMissing")}</div>}
+          {(conflicts.length > 0 || unmatched.length > 0 || trip.length > 0) && <div className="h2 an-sec">{t("mn.packMissing")}</div>}
           {q.isPending ? (
             <Skeleton rows={6} />
           ) : q.isError ? (
