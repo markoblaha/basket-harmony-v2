@@ -68,9 +68,10 @@ export function unitPriceLabel(e: Estimate, qty = 1): string | null {
   if (v && v > 0) {
     if (u === "g") return `${eur((e.price.up / v) * 1000)}/kg`;
     if (u === "ml") return `${eur((e.price.up / v) * 1000)}/l`;
-    if (u === "ks" && v > 1) return `${eur(e.price.up / v)}/ks`;
   }
-  return qty > 1 ? `${eur(e.price.up)}/ks` : null;
+  // pravidlo cien 16. 12. (bod 12/14): cena za jednotku len pri tovare na váhu alebo objem, nikdy €/ks
+  void qty;
+  return null;
 }
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
@@ -107,6 +108,45 @@ export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty, tai
       {tail}
     </span>
   );
+}
+
+/**
+ * Riadok položky podľa jedného pravidla cien (body 12/14, pokyn majiteľa 16. 12.):
+ *  1. suma za riadok je len jedna – v rámčeku pod množstvom (RowSum), tu nie je;
+ *  2. výrobok z bločku má malú značku bločku a pod ním obchod – vieš, odkiaľ je cena;
+ *  3. cena za jednotku len pri tovare na váhu alebo objem (€/kg, €/l), sivo; nikdy €/ks;
+ *  4. balené veci sa počítajú v baleniach (vajcia „1 bal.“ – výrobok „Vajcia M 10 ks“).
+ */
+export function RowInfo({ e, note, by, tail }: { e: Estimate | null; note?: string | null; by?: { id: string; name: string }; tail?: ReactNode }) {
+  const unit = e ? unitPriceLabel(e) : null;
+  const p = e?.price.product;
+  return (
+    <>
+      {p ? (
+        <span className="rcpt">
+          <I n="receipt" />
+          <span>{productTag(p)}</span>
+        </span>
+      ) : null}
+      <span className="sub">
+        {!e ? <span className="noprice">{t("li.noPrice")}</span> : null}
+        {unit ? <span className="upr">{unit}</span> : null}
+        {e?.price.store ? <StoreMark store={e.price.store} /> : null}
+        {note ? <span className="note">{note}</span> : null}
+        {by ? (
+          <span className="avs sm" role="img" aria-label={t("li.addedBy", { name: by.name })}>
+            <i style={{ background: memberColor(by.id) }}>{by.name.trim().charAt(0).toUpperCase() || "?"}</i>
+          </span>
+        ) : null}
+        {tail}
+      </span>
+    </>
+  );
+}
+
+/** Suma za riadok v jemnom rámčeku pod množstvom (14C): množstvo × cena výrobku z bločku. */
+export function RowSum({ e }: { e: Estimate | null }) {
+  return e ? <span className="psum">~{eur(e.v)}</span> : null;
 }
 
 /** Riadok v sekcii receptu: štítok potreby receptu („potrebné 250 ml“) a pod ním tichý riadok „aj na: …“. */
@@ -205,6 +245,8 @@ export function ItemRow({
   const u = unitOf(it.unit);
   const q = qtyOf(it);
   const atMin = q <= minQty(u);
+  // pravidlo 4: počet bez jednotky pri výrobku balenom po kusoch (vajcia 10 ks) = počet balení
+  const qLabel = !it.unit && e && !e.perKg && (e.size?.ks ?? 0) > 1 ? fmtQty(q, "bal") : fmtQty(q, u);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (flash) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -246,17 +288,21 @@ export function ItemRow({
         </span>
         <div className="tx">
           <b>{label}</b>
-          <PriceLine
-            e={e}
-            kinds={kinds}
-            listStore={listStore}
-            note={note}
-            by={by}
-            qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1}
-            tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null}
-            hidePrice={hidePrice}
-          />
+          {hidePrice ? (
+            <PriceLine
+              e={e}
+              kinds={kinds}
+              listStore={listStore}
+              note={note}
+              by={by}
+              tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null}
+              hidePrice
+            />
+          ) : (
+            <RowInfo e={e} note={note} by={by} tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null} />
+          )}
         </div>
+        <span className="qcol">
         {sel ? (
           <Stepper cls="qs" label={fmtQty(q, u)} minDisabled={atMin} onDelete={onDelete} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />
         ) : (
@@ -267,11 +313,13 @@ export function ItemRow({
               ev.stopPropagation();
               setSel(it.id);
             }}
-            aria-label={t("li.qtyAria", { qty: fmtQty(q, u) })}
+            aria-label={t("li.qtyAria", { qty: qLabel })}
           >
-            <span className="qv">{fmtQty(q, u)}</span>
+            <span className="qv">{qLabel}</span>
           </button>
         )}
+        {!hidePrice && !sel ? <RowSum e={e} /> : null}
+        </span>
       </div>
     </SwipeRow>
   );

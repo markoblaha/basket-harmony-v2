@@ -536,7 +536,11 @@ export const skLs = {
   "sc.pdf": "Dokument PDF",
   // recepty v zozname (14. 12.)
   "li.alsoFor": "aj na: {names}",
-  "li.ownItems": "Moje položky",
+  "li.gqTitle": "{name} – to z receptov?",
+  "li.gqText": "V receptoch je {name} ({qty}). Je to to isté?",
+  "li.gqSame": "Áno, to isté",
+  "li.gqOther": "Nie, iný výrobok",
+  "li.ownItems": "Položky navyše",
   "li.homeLabel": "Doma máte",
   "li.recipeAllSet": "Všetko je doma alebo v košíku",
   "li.recipeOptions": "Možnosti receptu {name}",

@@ -237,3 +237,25 @@
 .bhm .pqd-ok { min-height: 52px; font-size: 17px; }
 .bhm .pqd-n { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ter); margin-top: -4px; }
 @media (prefers-reduced-motion: reduce) { .bhm .pqd, .bhm .pqd-scrim { animation: none; } }
+
+/* Body 12/14 (16. 12.): riadok položky – suma v jemnom rámčeku pod množstvom (14C), značka bločku s výrobkom,
+   pod ňou €/kg (sivo, len váha/objem) a obchod */
+.bhm .row .qcol { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
+.bhm .psum { display: inline-flex; align-items: center; min-height: 22px; padding: 1px 7px; border-radius: 7px; font-size: 12.5px; font-weight: 650;
+  color: var(--sec); font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent); }
+.bhm .rp-amt > small.psum { font-size: 12.5px; }
+.bhm .rcpt { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; margin-top: 3px; padding: 2px 7px 2px 5px; border-radius: 7px; font-size: 12px; font-weight: 600;
+  color: var(--sec); background: color-mix(in srgb, var(--fg) 7%, transparent); line-height: 1.3; align-self: flex-start; }
+.bhm .rcpt .ico { width: 13px; height: 13px; flex: none; opacity: .8; }
+.bhm .rcpt > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bhm .row .tx .rcpt + .sub:empty { display: none; }
+.bhm .upr { color: var(--ter); font-variant-numeric: tabular-nums; }
+
+/* „Šunka – to z receptov?“ nad poľom na pridávanie */
+.bhm .gq { margin: 0 12px 10px; padding: 14px; border-radius: 20px; color: var(--fg); background: color-mix(in srgb, var(--bg, #111) 86%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 16px 40px -16px rgb(0 0 0 / .6); animation: rp-in .22s ease-out; }
+.bhm .gq b { display: block; font-size: 16px; font-weight: 800; }
+.bhm .gq p { margin: 4px 0 10px; font-size: 13.5px; line-height: 1.4; color: var(--sec); }
+.bhm .gq-b { display: flex; gap: 8px; }
+.bhm .gq-b .btn { flex: 1; height: 42px; font-size: 15px; padding: 0 12px; }

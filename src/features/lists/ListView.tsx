@@ -34,7 +34,8 @@ import { RecipeInListSheet } from "./RecipeInList";
 import { RecipePanel } from "./RecipePanel";
 import { listRecipeMarks } from "./recipeMarks";
 import { recipeAmount } from "./amounts";
-import { qtyLabel } from "./qty";
+import { itemKey, qtyLabel } from "./qty";
+import { generalMatch } from "./generalName";
 import type { AddOutcome, FailedAdd } from "./useSmartAdd";
 
 type SmartAdd = (input: {
@@ -375,6 +376,47 @@ export function ListView({
       {!open.length && !failed.length && <p className="aw-empty">{t("li.empty")}</p>}
     </>
   );
+  // Všeobecný názov k surovine z receptu („šunka“ → „Bravčová šunka 200 g“): appka sa raz opýta a voľbu si pamätá,
+  // kým je zoznam otvorený (body 12/14, 16. 12.). Pridanie čaká na odpoveď – bubliny a pole pokračujú ako pri bežnom pridaní.
+  type AddIn = Parameters<typeof smartAdd>[0];
+  const chosen = useRef(new Map<string, string | null>());
+  const [gq, setGq] = useState<{ x: AddIn; rec: Item; done: (name: string | null) => void } | null>(null);
+  const addAsking = (x: AddIn): Promise<AddOutcome> => {
+    const k = itemKey(x.name);
+    if (chosen.current.has(k)) {
+      const to = chosen.current.get(k);
+      return smartAdd(to ? { ...x, name: to } : x);
+    }
+    const rec = generalMatch(x.name, recipeLines);
+    if (!rec) return smartAdd(x);
+    return new Promise<AddOutcome>((resolve) => {
+      setGq({
+        x,
+        rec,
+        done: (to) => {
+          chosen.current.set(k, to);
+          setGq(null);
+          void smartAdd(to ? { ...x, name: to } : x).then(resolve);
+        },
+      });
+    });
+  };
+  const generalAsk = gq && (
+    <div className="gq" role="alertdialog" aria-labelledby="gq-t" data-keep>
+      <b id="gq-t">{t("li.gqTitle", { name: gq.x.name.charAt(0).toUpperCase() + gq.x.name.slice(1) })}</b>
+      <p>
+        {t("li.gqText", { name: gq.rec.name, qty: recipeAmount(gq.rec)?.total ?? qtyLabel(gq.rec.quantity, gq.rec.unit) })}
+      </p>
+      <div className="gq-b">
+        <button type="button" className="btn pri sm" onMouseDown={keepFocus} onClick={() => gq.done(gq.rec.name)}>
+          {t("li.gqSame")}
+        </button>
+        <button type="button" className="btn soft sm" onMouseDown={keepFocus} onClick={() => gq.done(null)}>
+          {t("li.gqOther")}
+        </button>
+      </div>
+    </div>
+  );
   const summary = tn("li.items", open.length) + (showEstimate && tot.priced ? ` · ${estLabel(tot)}` : "");
 
   const day = list.planned_for ? relDay(list.planned_for) : t("trip.noDay");
@@ -521,7 +563,7 @@ export function ListView({
                   <section className="rgrp own" aria-label={t("li.ownItems")}>
                     <div className="rsec-head">
                       <span className="rsec-th own-th">
-                        <I n="pencil-simple" w="bold" />
+                        <I n="basket" />
                       </span>
                       <span className="own-t">
                         <b>{t("li.ownItems")}</b>
@@ -583,6 +625,7 @@ export function ListView({
       </div>
 
       <div className="bhm bhm-dock" ref={dockRef}>
+        {generalAsk}
         <Composer
           key={list.id}
           listId={list.id}
@@ -594,7 +637,7 @@ export function ListView({
           requestMode={someoneElse}
           typing={typing}
           onTyping={setTyping}
-          onAdd={(x) => smartAdd(x)}
+          onAdd={addAsking}
           onVoice={() => openVoice(list.id)}
           title={title}
           summary={summary}

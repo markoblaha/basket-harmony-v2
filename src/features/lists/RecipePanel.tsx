@@ -139,7 +139,8 @@ export function RecipePanel({
       ) : null;
     const amount = mine ? mine.text || l.total : l.total;
     const { text: own, items: ownItems } = ownOf(it);
-    const under = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : rowPrices && e ? `~${eur(e.v)}` : null;
+    const together = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : null;
+    const under = together ?? (rowPrices && e ? `~${eur(e.v)}` : null);
     return (
       <Fragment key={it.id}>
         <SwipeRow atMin onDelete={() => onDelete(it, cur)} onTap={() => setOpened(isOpen ? null : it.id)} cls={`${flash === it.id ? "flash" : ""}${isOpen ? " rp-on" : ""}`} enter={isNew(it)} leaving={isLeaving(it)}>
@@ -161,7 +162,8 @@ export function RecipePanel({
             </div>
             <span className="rp-amt">
               <b>{amount}</b>
-              {under ? <small>{under}</small> : null}
+              {/* suma za riadok v rámčeku ako pri položkách navyše (pravidlo cien 16. 12.) */}
+              {under ? <small className={under === together ? undefined : "psum"}>{under}</small> : null}
             </span>
           </div>
         </SwipeRow>
