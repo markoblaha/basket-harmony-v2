@@ -609,3 +609,8 @@ body.kb-typing .bhm-tabs {
 /* Počítadlo pri chýbajúcich bločkoch: v tmavých témach je --danger svetlá červená a biely text na nej mal kontrast 2,8
    (axe, 9. 12.) – tmavší odtieň tej istej farby (≥ 4,5 vo všetkých témach). */
 .bhm .mtodo-i b { background: color-mix(in srgb, var(--danger) 72%, #000); }
+
+/* Otvorená klávesnica (fokus v textovom poli, len dotykové zariadenia): spodná lišta sa skryje. */
+@media (pointer: coarse) {
+  body.kb-field .bhm.bhm-tabs { display: none; }
+}

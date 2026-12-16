@@ -94,6 +94,21 @@ export function AppShell() {
     window.addEventListener(VOICE_EVENT, f);
     return () => window.removeEventListener(VOICE_EVENT, f);
   }, []);
+  // Kým sa píše do textového poľa (na telefóne je otvorená klávesnica), spodná lišta sa skryje – inak by
+  // ležala nad klávesnicou a zakrývala výsledky (bod 13). Na počítači ostáva (pravidlo len pre dotyk v adapt.css).
+  useEffect(() => {
+    const isText = (el: EventTarget | null) =>
+      el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && /^(text|search|email|url|tel|number|password)$/.test(el.type));
+    const on = (e: FocusEvent) => document.body.classList.toggle("kb-field", isText(e.target));
+    const off = (e: FocusEvent) => !isText(e.relatedTarget) && document.body.classList.remove("kb-field");
+    document.addEventListener("focusin", on);
+    document.addEventListener("focusout", off);
+    return () => {
+      document.removeEventListener("focusin", on);
+      document.removeEventListener("focusout", off);
+      document.body.classList.remove("kb-field");
+    };
+  }, []);
   const badges = useBadges(household.id);
   // Návrhy v poli zoznamu sa načítajú vopred, aby po otvorení zoznamu nepribudli neskôr (skok poľa).
   useFrequentItems(household.id);
