@@ -1,0 +1,42 @@
+/* Spoločný riadok položky (ItemLine.tsx) – zoznam, suroviny receptov, nákup. Len farby z rolí témy. */
+.bhm .il-sub { display: block; margin-top: 3px; min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 14px; line-height: 1.4; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .il-sub.q { margin-top: 1px; font-size: 13.5px; color: var(--ter); }
+.bhm .il-s { display: inline; }
+.bhm .il-s + .il-s::before { content: "·"; margin: 0 6px; color: var(--ter); font-weight: 700; }
+.bhm .il-s.acc { color: var(--acc); font-weight: 700; }
+.bhm .il-s.ter { color: var(--ter); }
+.bhm .il-s.note { color: var(--honey); font-weight: 600; }
+.bhm .il-s > b { font-weight: 650; color: var(--sec); }
+.bhm .il-s .rmk { margin-right: 4px; vertical-align: middle; position: relative; top: -1px; }
+.bhm .il-s .avs { vertical-align: middle; }
+
+.bhm .il-amt { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex: none; max-width: 44%;
+  margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+.bhm .il-q { font-size: 17px; font-weight: 750; line-height: 1.2; color: var(--fg); overflow-wrap: anywhere; }
+.bhm .il-x { font-size: 14px; font-weight: 750; line-height: 1.2; color: var(--acc); white-space: nowrap; }
+.bhm .il-p { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--sec); white-space: nowrap; }
+.bhm .il-amt .qty { margin-bottom: 1px; }
+
+/* odškrtnuté v nákupe (bod 16): fajka v ikone, preškrtnutý názov, tlmený zvyšok. Rovnaký koncový stav ako animácia
+   .row.ck (polish.css), aby prechod z „práve odškrtnuté“ na „odškrtnuté“ nebolo vidieť. */
+.bhm .row.il-ck .stk { color: var(--ter); }
+.bhm .row.il-ck .stk::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 2px; border-radius: 2px; background: currentColor; }
+.bhm .row.il-ck .ckth .em { transform: scale(.82) rotate(-8deg); filter: saturate(.6); }
+.bhm .row.il-ck .il-sub, .bhm .row.il-ck .il-amt, .bhm .row.ck .il-amt { opacity: .55; transition: opacity var(--dur-3, .2s); }
+.bhm .row.ck .il-sub { opacity: .55; }
+
+/* hotové oddelenia za sebou: jeden tichý riadok, ťuk rozbalí */
+.bhm .group.cat-done { width: 100%; min-height: 44px; margin-top: 8px; padding: 0 12px; border-radius: 14px; gap: 8px;
+  color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, transparent); }
+.bhm .group.cat-done .gl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--sec); font-weight: 650; }
+.bhm .group.cat-done .cnt { color: var(--sec); font-weight: 700; }
+.bhm .group.cat-done > .ico:last-child { width: 14px; height: 14px; color: var(--ter); }
+.bhm .group .cnt .ico { width: 15px; height: 15px; color: var(--ok); vertical-align: -2px; }
+
+/* ikona v riadku (napr. váha pri „Spýta sa na balenie“) */
+.bhm .il-s .ico { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; }
+
+/* naučená trasa (bod 2): appka priznáva, podľa čoho zoradila oddelenia */
+.bhm .route-note { display: flex; align-items: center; gap: 6px; margin: 2px 4px 0; font-size: 13px; font-weight: 600; color: var(--ter); }
+.bhm .route-note .ico { width: 14px; height: 14px; color: var(--acc); flex: none; }

@@ -8,7 +8,7 @@ import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useBack, useScreenTitle } from "@/components/navStack";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { t, tn, type Key } from "@/i18n";
-import { E, Back, MkHeader, Seg } from "@/mockup/ui";
+import { E, I, Back, MkHeader, Seg } from "@/mockup/ui";
 import { eur } from "@/mockup/kit";
 import { Skeleton } from "@/components/ui";
 import { useFavorites, useRecipes } from "./api";
@@ -83,6 +83,13 @@ export function CollectionPage() {
           {recipes.isPending ? "\u00a0" : tn("rk.recipes", list.length)}
           {sub && !recipes.isPending ? ` · ${sub}` : ""}
         </p>
+        {kind === "cat" && (
+          // Hľadať v kategórii (bod 13): vyhľadávanie s predvoleným filtrom kategórie, klávesnica hneď otvorená.
+          <button type="button" className="rc-search rc-search-btn" onClick={() => navigate(`/recipes/search?cat=${encodeURIComponent(id)}&focus=1`)}>
+            <I n="magnifying-glass" w="bold" />
+            <span>{t("rk.searchIn", { name: title })}</span>
+          </button>
+        )}
         <Seg<Sort>
           items={[
             ["rec", t("rk.sortHave")],

@@ -343,8 +343,6 @@ function ListCard({
   const todayIso = isoDay(new Date());
   const isToday = list.planned_for === todayIso;
   const lateDays = list.planned_for && list.planned_for < todayIso ? Math.round((new Date(`${todayIso}T00:00:00`).getTime() - new Date(`${list.planned_for}T00:00:00`).getTime()) / 86_400_000) : 0;
-  const preview = (stats?.preview ?? []).slice(0, 3);
-  const more = open - preview.length;
   const stop = { onPointerDown: (e: React.PointerEvent) => e.stopPropagation(), onPointerUp: (e: React.PointerEvent) => e.stopPropagation() };
 
   async function go() {
@@ -385,18 +383,9 @@ function ListCard({
           <div className="lca-t">
             <TripName trip={trip} />
           </div>
-          <div className="lca-p">
-            {open > 0 ? (
-              <>
-                {preview.join(", ")}
-                {more > 0 && <em> {t("hub.more", { n: more })}</em>}
-              </>
-            ) : stats?.bought ? (
-              t("ls.allBought")
-            ) : (
-              t("ls.stillEmpty")
-            )}
-          </div>
+          {open === 0 && (
+            <div className="lca-p">{stats?.bought ? t("ls.allBought") : t("ls.stillEmpty")}</div>
+          )}
           <div className="lca-m">
             {showStore && (
               <span className="lca-st">

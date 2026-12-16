@@ -51,20 +51,17 @@ function StoreMark({ store }: { store: string }) {
   );
 }
 
-/**
- * Orientačná cena za jednotku k cene položky (pokyn majiteľa 29. 11.): vážené €/kg, balené podľa veľkosti balenia
- * výrobku €/kg alebo €/l, kusové balenia (vajcia 10 ks) €/ks; pri viac kusoch bez veľkosti cena za kus.
- */
-export function unitPriceLabel(e: Estimate, qty = 1): string | null {
-  if (e.perKg) return `${eur(e.price.up)}/kg`;
-  const v = e.price.product.size_value, u = e.price.product.size_unit;
-  if (v && v > 0) {
-    if (u === "g") return `${eur((e.price.up / v) * 1000)}/kg`;
-    if (u === "ml") return `${eur((e.price.up / v) * 1000)}/l`;
-    if (u === "ks" && v > 1) return `${eur(e.price.up / v)}/ks`;
-  }
-  return qty > 1 ? `${eur(e.price.up)}/ks` : null;
+export { unitPriceLabel } from "./ItemLine";
+
+/** Krúžok člena, ktorý položku pridal (iný ako ja). */
+export function Avatar({ by }: { by: { id: string; name: string } }) {
+  return (
+    <span className="avs sm" role="img" aria-label={t("li.addedBy", { name: by.name })}>
+      <i style={{ background: memberColor(by.id) }}>{by.name.trim().charAt(0).toUpperCase() || "?"}</i>
+    </span>
+  );
 }
+import { ItemAmt, ItemSub, productParts, unitPriceLabel } from "./ItemLine";
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
 export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty, tail, hidePrice }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number; /** Na konci riadku (potreba receptu a „aj na“ v sekcii receptu). */ tail?: ReactNode; /** Bez ceny (cena je len v súčte a v detaile – Nastavenia → Ceny pri položkách). */ hidePrice?: boolean }) {
@@ -200,7 +197,9 @@ export function ItemRow({
   const atMin = q <= minQty(u);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (flash) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    // v okne pridávania stačí „nearest“; v zozname by riadok skončil pod dokom s poľom, preto do stredu
+    const el = ref.current;
+    if (flash && el) el.scrollIntoView({ block: el.closest(".aw-body") ? "nearest" : "center", behavior: "smooth" });
   }, [flash]);
   // Po zavretí − / + sa štítok množstva jemne vráti na miesto (len vtedy, nie pri každom vykreslení zoznamu).
   const [wasSel, setWasSel] = useState(false);
@@ -239,31 +238,34 @@ export function ItemRow({
         </span>
         <div className="tx">
           <b>{label}</b>
-          <PriceLine
-            e={e}
-            kinds={kinds}
-            listStore={listStore}
-            note={note}
-            by={by}
-            qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1}
-            tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null}
-            hidePrice={hidePrice}
+          <ItemSub
+            parts={[
+              recipe?.need ? { key: "need", node: recipe.need, tone: "ter" } : null,
+              note ? { key: "note", node: note, tone: "note" } : null,
+              by ? { key: "by", node: <Avatar by={by} /> } : null,
+            ]}
+            quiet={hidePrice ? [] : productParts(e, listStore, it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1, kinds)}
           />
         </div>
         {sel ? (
           <Stepper cls="qs" label={fmtQty(q, u)} minDisabled={atMin} onDelete={onDelete} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />
         ) : (
-          <button
-            type="button"
-            className={`qty${wasSel ? " qback" : ""}`}
-            onClick={(ev) => {
-              ev.stopPropagation();
-              setSel(it.id);
-            }}
-            aria-label={t("li.qtyAria", { qty: fmtQty(q, u) })}
-          >
-            <span className="qv">{fmtQty(q, u)}</span>
-          </button>
+          <ItemAmt
+            main={
+              <button
+                type="button"
+                className={`qty${wasSel ? " qback" : ""}`}
+                onClick={(ev) => {
+                  ev.stopPropagation();
+                  setSel(it.id);
+                }}
+                aria-label={t("li.qtyAria", { qty: fmtQty(q, u) })}
+              >
+                <span className="qv">{fmtQty(q, u)}</span>
+              </button>
+            }
+            price={hidePrice ? null : (e?.v ?? null)}
+          />
         )}
       </div>
     </SwipeRow>
@@ -462,7 +464,8 @@ export function Composer({
       // vrátené (zmazané) veci sú v tomto zozname až na konci radu, ostatné podľa toho, ako často sa kupujú
       const free = poolRef.current.filter((p) => !inList(p.name));
       const late = (p: { name: string }) => demoted.current.has(itemKey(p.name));
-      return [...free.filter((p) => !late(p)).slice(0, 8), ...free.filter(late)].map(freqChip);
+      // 10 bublín (pokyn majiteľa 15. 12., bod 15)
+      return [...free.filter((p) => !late(p)).slice(0, 10), ...free.filter(late)].map(freqChip);
     }
     const parts = chunks(t0);
     if (parts.length > 1) {

@@ -27,10 +27,13 @@ export function listTotals(items: { name: string; quantity: number | null; unit:
   return tot;
 }
 
-/** Celé eurá s „~“: „~31 €“; pri čiastočnom súčte „~31 € za 9 z 23“. Bez ceny prázdny text. */
+/**
+ * Celé eurá s „~“: „~31 €“; pri čiastočnom súčte „~31 € · 14 bez ceny“ (návrh 15. 12., bod 7 – „za 9 z 23“ samo
+ * nehovorilo, že zvyšok v sume chýba). Bez ceny prázdny text.
+ */
 export function estLabel(tot: Pick<Totals, "v" | "priced" | "n"> | null | undefined): string {
   if (!tot || !tot.priced) return "";
   const v = `~${eur0(tot.v)}`;
-  return tot.priced >= tot.n ? v : t("li.estPartial", { v, priced: tot.priced, n: tot.n });
+  return tot.priced >= tot.n ? v : t("li.estPartial", { v, miss: tot.n - tot.priced });
 }
 

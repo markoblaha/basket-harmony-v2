@@ -262,11 +262,13 @@ button.cell:active, .cell.tap:active { background: var(--pressed); }
 .addpill > div { pointer-events: auto; display: flex; align-items: center; gap: 8px; max-width: 100%; min-height: 40px; padding: 5px 5px 5px 6px; border-radius: 999px;
   background: var(--surface); color: var(--text);
   box-shadow: var(--sh-2); font-size: 14px; animation: addIn 280ms cubic-bezier(.2,.9,.3,1.2), addOut 450ms ease-in 2.9s forwards; }
+.addpill button::after { content: ""; position: absolute; inset: -7px -2px; }
 .addpill .ok { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; flex: none; background: var(--accent); color: #fff; }
-.addpill .tt { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.addpill .tt { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: none; max-width: 40%; }
 .addpill .qq { font-weight: 700; color: var(--accent-text); white-space: nowrap; }
-.addpill .nn { color: var(--text-2); font-size: 12.5px; white-space: nowrap; }
-.addpill button { height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 650; color: var(--text); background: var(--sunken); margin-left: 2px; flex: none; }
+/* dlhá poznámka („na recepty už je Mlieko polotučné 600 ml“) sa skráti – Vrátiť musí ostať na obrazovke */
+.addpill .nn { color: var(--text-2); font-size: 12.5px; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-width: 0; flex: 1 1 auto; }
+.addpill button { position: relative; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 650; color: var(--text); background: var(--sunken); margin-left: 2px; flex: none; }
 @keyframes addIn { from { opacity: 0; transform: translateY(-14px) scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes addOut { to { opacity: 0; transform: translateY(-10px) scale(0.96); } }
 @media (prefers-reduced-motion: reduce) { .addpill > div { animation: addOut 300ms ease-in 2.9s forwards; } }
@@ -660,3 +662,7 @@ button.cell:active, .cell.tap:active { background: var(--pressed); }
 
 }
 
+/* hľadať v kategórii receptov (návrh 15. 12., bod 13) – vyzerá ako pole, otvorí vyhľadávanie s filtrom kategórie */
+.rc-search-btn { width: 100%; gap: 10px; border: 0; font: inherit; font-size: 16px; color: var(--text-3, var(--sec)); text-align: left; cursor: pointer; }
+.rc-search-btn .ico { width: 20px; height: 20px; flex: none; }
+.rc-search-btn span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

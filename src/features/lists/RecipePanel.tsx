@@ -9,17 +9,17 @@
  * Výpočet množstiev je v amounts.ts (rovnaký pre zoznam, nákup aj odhad ceny), štýly v list-recipes.css.
  */
 import { Fragment, useMemo, useState } from "react";
+import { splitDish } from "@/lib/dishName";
 import { category, storeRouteOrder } from "@/lib/categories";
 import { t, tn } from "@/i18n";
 import { E, I, SwipeRow } from "@/mockup/ui";
-import { eur } from "@/mockup/kit";
 import { art as recipeArt } from "@/features/recipes/mk";
 import type { Recipe } from "@/features/recipes/types";
 import { recipeAmount, type RecipePart } from "./amounts";
-import { ForMe } from "./ForMe";
 import type { Item } from "./api";
 import type { Estimator } from "./estimate";
-import { EstWhy, fmtQty } from "./ListParts";
+import { fmtQty } from "./ListParts";
+import { ItemAmt, ItemSub, extraByPart, productParts } from "./ItemLine";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { recipeNeed } from "./recipeNote";
 import type { RecipeSection } from "./recipeSections";
@@ -57,9 +57,8 @@ export function RecipePanel({
   isNew,
   isLeaving,
   onRecipeMenu,
-  onDelete,
   onHome,
-  onForMe,
+  onBuyHome,
   ownOf,
   onMore,
 }: {
@@ -80,19 +79,14 @@ export function RecipePanel({
   isNew: (it: Item) => boolean;
   isLeaving: (it: Item) => boolean;
   onRecipeMenu: (key: string) => void;
-  /** Potiahnutie doľava: pri vybranom recepte odoberie len jeho potrebu, inak celú surovinu. */
-  onDelete: (it: Item, recipeKey: string | null) => void;
   onHome: (it: Item) => void;
-  /** „Aj pre mňa“ = nastaviť množstvo pre teba (jedno, v kusoch alebo v g/ml receptu); mine = doterajšie vlastné. */
-  onForMe: (it: Item, mine: Item[], quantity: number, unit: string | null) => void;
+  /** „Kúpiť“ v päte Máte doma: surovina sa vráti do nákupu. */
+  onBuyHome: (k: string, name: string) => void;
   /** Vlastné položky toho istého výrobku (Moje položky) a ich množstvo spolu („1 ks“, „200 g“). */
-  ownOf: (it: Item) => { text: string | null; items: Item[] };
+  ownOf: (it: Item) => { text: string | null; items: Item[]; by?: string };
   onMore: (it: Item) => void;
 }) {
   const [sel, setSel] = useState<string | null>(null);
-  const [opened, setOpened] = useState<string | null>(null);
-  /** Surovina, pri ktorej je otvorené „Aj pre mňa“ (ks | g, množstvo, Uložiť). */
-  const [pick, setPick] = useState<string | null>(null);
   const selSec = sel ? (sections.find((s) => s.key === sel) ?? null) : null;
   // vybraný recept medzitým zmizol (odstránený zo zoznamu) → späť na všetky
   const cur = selSec ? sel : null;
@@ -107,127 +101,66 @@ export function RecipePanel({
   const cats = [...new Set(shown.map((l) => l.it.category_id))].sort((a, b) => storeRouteOrder(a) - storeRouteOrder(b));
 
   const mk = (name: string) => {
+    if (marks.size < 2) return null;
     const r = marks.get(name);
     return r ? <RecipeMark r={r} /> : null;
   };
-  const planOf = (key: string) => sections.find((s) => s.key === key)?.plan ?? null;
-  const home = (cur ? sections.filter((s) => s.key === cur) : sections).filter((s) => s.home.length);
+  // máte doma: každá surovina raz (kľúč k), s receptmi, pre ktoré ju máte
+  const homeAll = useMemo(() => {
+    const m = new Map<string, { k: string; n: string; recipes: string[] }>();
+    for (const s of cur ? sections.filter((x) => x.key === cur) : sections)
+      for (const h of s.home) {
+        const x = m.get(h.k) ?? { k: h.k, n: h.n, recipes: [] };
+        x.recipes.push(s.name);
+        m.set(h.k, x);
+      }
+    return [...m.values()].sort((a, b) => a.n.localeCompare(b.n, "sk"));
+  }, [sections, cur]);
+  const [homeOpen, setHomeOpen] = useState(false);
 
   const row = (l: Line) => {
     const it = l.it;
     const mine = cur ? (l.per.find((p) => p.key === cur) ?? null) : null;
     const others = cur ? l.per.filter((p) => p.key !== cur) : l.per;
-    const e = showEstimate ? estimator.est(it, storeKey) : null;
-    const isOpen = opened === it.id;
-    // pod názvom: jeden recept = značka a názov; viac = značky s množstvami; pri vybranom recepte „ďalšie: …“
-    const src =
-      !cur && others.length === 1 ? (
-        <span className="rp-one">
-          {mk(others[0]!.name)}
-          <span className="ell">{others[0]!.name}</span>
-        </span>
-      ) : others.length ? (
-        <span className="rp-many">
-          {cur ? <span className="rp-oth">{t("li.others")}</span> : null}
-          {others.map((p) => (
-            <span key={p.key} className="rp-pt">
-              {mk(p.name)}
-              {p.text ? <b>{p.text}</b> : null}
-            </span>
-          ))}
-        </span>
-      ) : null;
+    const { text: own, items: ownItems, by: ownBy } = ownOf(it);
+    // Cena v riadku: surovina + navyše toho istého výrobku (len keď majú cenu obe, inak by súčet klamal).
+    const es = rowPrices && showEstimate ? [it, ...ownItems].map((x) => estimator.est(x, storeKey)) : [];
+    const price = es.length && es.every(Boolean) ? es.reduce((a, x) => a + x!.v, 0) : null;
+    const e0 = rowPrices && showEstimate ? estimator.est(it, storeKey) : null;
+    const multi = marks.size > 1;
+    // Druhý riadok: pri viacerých zdrojoch recepty s množstvami; pri jednom recepte v zozname výrobok z bločku.
+    const src = cur
+      ? others.map((p) => ({ key: p.key, node: <>{mk(p.name)}<b>{p.text || p.name}</b></> }))
+      : others.length > 1
+        ? others.map((p) => ({ key: p.key, node: <>{mk(p.name)}<b>{p.text || "—"}</b></> }))
+        : multi && others[0]
+          ? [{ key: others[0].key, node: <>{mk(others[0].name)}{splitDish(others[0].name, 0).main}</> }]
+          : [];
     const amount = mine ? mine.text || l.total : l.total;
-    const { text: own, items: ownItems } = ownOf(it);
-    const under = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : rowPrices && e ? `~${eur(e.v)}` : null;
     return (
-      <Fragment key={it.id}>
-        <SwipeRow atMin onDelete={() => onDelete(it, cur)} onTap={() => setOpened(isOpen ? null : it.id)} cls={`${flash === it.id ? "flash" : ""}${isOpen ? " rp-on" : ""}`} enter={isNew(it)} leaving={isLeaving(it)}>
-          <div className="row rp-row" aria-expanded={isOpen}>
-            <span className="th">
-              <E k={estimator.emoji(it.name, it.category_id)} />
-            </span>
-            <div className="tx">
-              <b>{it.name}</b>
-              {src ? <span className="sub rp-src">{src}</span> : null}
-              {own ? (
-                <span className="sub rp-src">
-                  <span className="rp-pt rp-me">
-                    <I n="pencil-simple" w="bold" />
-                    {t("li.forYou", { qty: own })}
-                  </span>
-                </span>
-              ) : null}
-            </div>
-            <span className="rp-amt">
-              <b>{amount}</b>
-              {under ? <small>{under}</small> : null}
-            </span>
+      <SwipeRow
+        key={it.id}
+        atMin
+        onDelete={() => onHome(it)}
+        delAs={{ icon: "house", label: t("li.swHome") }}
+        onTap={() => onMore(it)}
+        cls={flash === it.id ? "flash" : ""}
+        enter={isNew(it)}
+        leaving={isLeaving(it)}
+      >
+        <div className="row rp-row">
+          <span className="th">
+            <E k={estimator.emoji(it.name, it.category_id)} />
+          </span>
+          <div className="tx">
+            <b>{it.name}</b>
+            <ItemSub parts={[...(cur && others.length ? [{ key: "oth", node: t("li.others"), tone: "ter" as const }] : []), ...src, extraByPart(own, ownBy)]} quiet={productParts(e0, storeKey)} />
           </div>
-        </SwipeRow>
-        {isOpen && (
-          <div className="rp-x">
-            <ul className="rp-xl">
-              {l.per.map((p) => {
-                const plan = planOf(p.key);
-                return (
-                  <li key={p.key} className={cur && p.key !== cur ? "dim" : undefined}>
-                    {mk(p.name)}
-                    <span className="rp-xn">
-                      <b>{p.name}</b>
-                      {plan ? <small>{planLabel(findRecipe(p.key), plan.portions)}</small> : null}
-                    </span>
-                    <b className="rp-xa">{p.text || "—"}</b>
-                  </li>
-                );
-              })}
-              {l.per.length > 1 && (
-                <li className="rp-xt">
-                  <span>{t("li.forRecipesTotal")}</span>
-                  <b className="rp-xa">{l.total}</b>
-                </li>
-              )}
-            </ul>
-            {e && (
-              <div className="rp-xp">
-                <span className="k">{t("li.estK")}</span>
-                <b>~{eur(e.v)}</b>
-                <EstWhy e={e} />
-              </div>
-            )}
-            {pick === it.id ? (
-              <ForMe
-                recipe={recipeAmount(it)}
-                own={ownItems}
-                onClose={() => setPick(null)}
-                onSave={(q, u) => {
-                  setPick(null);
-                  onForMe(it, ownItems, q, u);
-                }}
-              />
-            ) : (
-            <div className="rp-xb">
-              {itemHasNeeds(it) && (
-                <button type="button" className="chip plain" onClick={() => onHome(it)}>
-                  <I n="house" w="fill" />
-                  {t("li.haveHome")}
-                </button>
-              )}
-              <button type="button" className="chip plain" onClick={() => setPick(it.id)}>
-                <I n={own ? "pencil-simple" : "plus"} w="bold" />
-                {own ? t("li.forMeEdit", { qty: own }) : t("li.forMeToo")}
-              </button>
-              <button type="button" className="chip plain rp-xm" onClick={() => onMore(it)} aria-label={t("li.moreAbout", { name: it.name })}>
-                <I n="dots-three" w="bold" />
-              </button>
-            </div>
-            )}
-          </div>
-        )}
-      </Fragment>
+          <ItemAmt main={amount} extra={own} price={price} />
+        </div>
+      </SwipeRow>
     );
   };
-
   const many = sections.length > 1;
   return (
     <section className="rgrp rp" aria-label={t("li.forRecipes")}>
@@ -244,9 +177,9 @@ export function RecipePanel({
           const on = cur === s.key;
           const meta = [s.plan ? planLabel(r, s.plan.portions) : null, s.rows.length ? null : t("li.allHome")].filter(Boolean).join(" · ");
           return (
+            <div key={s.key} className={`rp-cw${many ? " has-m" : ""}`}>
             <button
               type="button"
-              key={s.key}
               className={`rp-card${on ? " on" : ""}${cur && !on ? " dim" : ""}`}
               // jeden recept nemá čo filtrovať – karta otvorí jeho možnosti
               onClick={() => (many ? setSel(on ? null : s.key) : onRecipeMenu(s.key))}
@@ -258,7 +191,8 @@ export function RecipePanel({
                 <span className="rp-thm">{mk(s.name)}</span>
               </span>
               <span className="rp-ct">
-                <b>{s.name}</b>
+                {/* na karte jedlo bez prílohy/spresnenia v zátvorke – celý názov je v recepte a v čítačke */}
+                <b>{splitDish(s.name, 0).main}</b>
                 {meta ? <small>{meta}</small> : null}
               </span>
               {!many && (
@@ -267,6 +201,13 @@ export function RecipePanel({
                 </span>
               )}
             </button>
+            {/* Menu receptu je vždy na karte (pri jednom aj viacerých receptoch) – predtým len cez filter. */}
+            {many && (
+              <button type="button" className="rp-cm" onClick={() => onRecipeMenu(s.key)} aria-label={t("li.recipeOptions", { name: s.name })}>
+                <I n="dots-three" w="bold" />
+              </button>
+            )}
+            </div>
           );
         })}
       </div>
@@ -292,25 +233,38 @@ export function RecipePanel({
           ))}
         </div>
       )}
-      {showHome && home.length > 0 && (
-        <p className="rsec-home">
-          <I n="house" w="fill" />
-          <span>
-            <b>{t("li.homeLabel")}</b>{" "}
-            {home.map((s, i) => (
-              <Fragment key={s.key}>
-                {i > 0 ? " · " : null}
-                <span className="rp-hm">
-                  {many ? mk(s.name) : null}
-                  {s.home.join(", ")}
-                </span>
-              </Fragment>
-            ))}
-          </span>
-        </p>
+      {showHome && homeAll.length > 0 && (
+        // „Nekupuje sa – máte doma“ (bod 10): každá surovina raz, aj keď ju máte doma pre viac receptov. Zbalené ukáže
+        // len mená v jednom riadku; rozbalené pri každej „Kúpiť“ – surovina sa vráti do nákupu (opak potiahnutia).
+        <div className={`rp-home${homeOpen ? " open" : ""}`}>
+          <button type="button" className="rp-hb" aria-expanded={homeOpen} onClick={() => setHomeOpen((o) => !o)}>
+            <I n="house" w="fill" />
+            <span className="rp-ht">
+              <b>{t("li.homeHead", { n: homeAll.length })}</b>
+              {!homeOpen && <small>{homeAll.map((h) => h.n).join(", ")}</small>}
+            </span>
+            <I n={homeOpen ? "caret-up" : "caret-down"} w="bold" />
+          </button>
+          {homeOpen && (
+            <div className="rp-hl">
+              {homeAll.map((h) => (
+                <div key={h.k} className="rp-hr">
+                  <span className="rp-hn">
+                    {h.n}
+                    {many ? <span className="rp-hm">{h.recipes.map(mk)}</span> : null}
+                  </span>
+                  <button type="button" className="chip sm rp-buy" onClick={() => onBuyHome(h.k, h.n)}>
+                    <I n="plus" w="bold" />
+                    {t("li.homeBuy")}
+                  </button>
+                </div>
+              ))}
+              <p className="rp-hnote">{t("li.homeNote")}</p>
+            </div>
+          )}
+        </div>
       )}
     </section>
   );
 }
 
-const itemHasNeeds = (it: Item) => !!recipeAmount(it);

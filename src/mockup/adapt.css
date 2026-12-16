@@ -50,6 +50,12 @@ body.no-tabs {
 body.kb-typing .bhm-tabs {
   display: none;
 }
+/* zameraný vstup na dotykovom telefóne = otvorená klávesnica → lišta preč (bod 13, návrh 15. 12.) */
+@media (pointer: coarse) {
+  body.kb-field .bhm-tabs {
+    display: none;
+  }
+}
 
 /* Pozadie témy Fotky a sklo: rozmazaná fotka trhu so závojom pod celou appkou. */
 .bhm-bg {

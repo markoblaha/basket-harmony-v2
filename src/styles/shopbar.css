@@ -6,7 +6,7 @@
 /* hore: celý názov nákupu (až 2 riadky) a akcie vpravo */
 .bhm .sb-top { display: flex; align-items: flex-start; gap: 12px; }
 .bhm .sbar.can { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.bhm .sb-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; align-items: center; margin-top: 10px; }
+.bhm .sb-row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; margin-top: 8px; }
 
 /* kruh s počtom: oblúk v prechode témy so žiarou, gombík na konci oblúka (ako hlava lišty postupu), vnútorný disk */
 .bhm .sb-ring { position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
@@ -126,8 +126,10 @@ html[data-pal="grafit"].t-d .bhm .sb-pg .hd { background: #fff; box-shadow: 0 0 
 
 /* značka receptu – rovnaká v lište aj pri potrebe suroviny; 6 odlišných farieb */
 .bhm .rmk { --rh: #7c5cff; display: inline-grid; place-items: center; flex: none; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px;
-  font-size: 9.5px; font-weight: 800; line-height: 1; letter-spacing: -.2px; font-style: normal; color: #fff; background: var(--rh);
-  box-shadow: 0 1px 3px -1px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .22); }
+  font-size: 9.5px; font-weight: 800; line-height: 1; letter-spacing: -.2px; font-style: normal;
+  /* tlmená značka (návrh 15. 12.): obrys a písmeno vo farbe receptu, jemné pozadie – nesúperí s názvom položky */
+  color: color-mix(in srgb, var(--rh) 70%, var(--fg)); background: color-mix(in srgb, var(--rh) 13%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rh) 55%, transparent); }
 .bhm .rmk[data-h="1"] { --rh: #0d9488; }
 .bhm .rmk[data-h="2"] { --rh: #e5484d; }
 .bhm .rmk[data-h="3"] { --rh: #d97706; }
@@ -156,3 +158,34 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .bhm .sbar *, .bhm .sbar *::before, .bhm .sbar *::after { animation: none !important; transition-duration: 1ms !important; }
 }
+
+/* ---- návrh „jeden systém“ (15. 12.): kruh = položky, text = peniaze, čiara = trasa, čipy = recepty ---- */
+.bhm .sb-l1 .tm { margin-left: 4px; }
+.bhm .sb-l2 { height: 30px; }
+.bhm .sb-l2 .s1 .nm { gap: 6px; }
+.bhm .sb-l2 .s1 .nm > b { font-size: 24px; font-weight: 800; letter-spacing: -.6px; line-height: 1; }
+.bhm .sb-l2 .s1 .nm > small { font-size: 14px; font-weight: 650; color: var(--sec); letter-spacing: 0; }
+.bhm .sb-l2 .s1 .nm.np { font-size: 15px; font-weight: 650; color: var(--sec); }
+.bhm .sb-rest { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--sec); font-variant-numeric: tabular-nums;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* trasa: úseky = oddelenia (šírka podľa počtu položiek), hotové plné, aktuálne s obrysom; bez samovoľného pohybu */
+.bhm .sb-route { display: flex; gap: 4px; height: 8px; margin-top: 14px; }
+.bhm .sb-route .sg { position: relative; flex-basis: 0; min-width: 10px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.bhm .sb-route .sg > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--a1, var(--acc)); transition: width .6s cubic-bezier(.16, 1, .3, 1); }
+.bhm .sb-route .sg.fin > i { background: var(--ok); }
+.bhm .sb-route .sg.cur { box-shadow: 0 0 0 1.5px var(--a1, var(--acc)); }
+.bhm .sb-now { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 13px; font-weight: 650; color: var(--fg); }
+.bhm .sb-now .nx { color: var(--ter); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* čipy receptov: legenda a filter; posun prstom, nič nebeží samo. Viditeľne 36 px, dotyk 44 px (priehľadný okraj –
+   presah cez ::before by riadok s posunom orezal) */
+.bhm .sb-chips { display: flex; gap: 6px; margin: 8px -12px -4px -4px; padding: 0 12px 2px 4px; overflow-x: auto; scrollbar-width: none; }
+.bhm .sb-chips::-webkit-scrollbar { display: none; }
+.bhm .sb-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 70%; min-height: 44px; padding: 0 12px 0 6px; border: 0; border-block: 4px solid transparent; border-radius: 99px;
+  font: inherit; font-size: 14px; font-weight: 650; color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); cursor: pointer; }
+.bhm .sb-chip .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bhm .sb-chip .rmk { min-width: 22px; height: 22px; font-size: 11px; }
+.bhm .sb-chip.on { color: var(--fg); background: color-mix(in srgb, var(--acc) 16%, transparent); box-shadow: inset 0 0 0 1.5px var(--acc); }
+/* až za skratkou „background“ (tá by orezanie vrátila na border-box) */
+.bhm .sb-chip, .bhm .sb-chip.on { background-clip: padding-box; }
+/* filter receptu: ostatné riadky stíšené, ostávajú ťukateľné */
+.bhm .row.dim { opacity: .38; transition: opacity .25s; }
