@@ -17,13 +17,12 @@ import { eur } from "@/mockup/kit";
 import { art as recipeArt } from "@/features/recipes/mk";
 import type { Recipe } from "@/features/recipes/types";
 import { recipeAmount, type RecipePart } from "./amounts";
-import { ForMe } from "./ForMe";
 import type { Item } from "./api";
 import type { Estimator } from "./estimate";
 import { EstWhy, PriceBox, ProductLine, fmtQty } from "./ListParts";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { recipeNeed } from "./recipeNote";
-import type { RecipeSection } from "./recipeSections";
+import { shopGroups, type RecipeSection } from "./recipeSections";
 
 /** Koľko receptu sa varí: porcie, pri koláči výťažok zo stránky („1 cheesecake“), pri pečive kusy. */
 export function planLabel(r: Recipe | undefined, portions: number) {
@@ -60,9 +59,7 @@ export function RecipePanel({
   onRecipeMenu,
   onDelete,
   onHome,
-  onForMe,
   ownOf,
-  onMore,
   onBuyHome,
   busyHome,
 }: {
@@ -87,10 +84,8 @@ export function RecipePanel({
   onDelete: (it: Item, recipeKey: string | null) => void;
   onHome: (it: Item) => void;
   /** „Aj pre mňa“ = nastaviť množstvo pre teba (jedno, v kusoch alebo v g/ml receptu); mine = doterajšie vlastné. */
-  onForMe: (it: Item, mine: Item[], quantity: number, unit: string | null) => void;
   /** Vlastné položky toho istého výrobku (Moje položky) a ich množstvo spolu („1 ks“, „200 g“). */
   ownOf: (it: Item) => { text: string | null; items: Item[]; by?: string };
-  onMore: (it: Item) => void;
   /** „Kúpiť“ pri surovine z „Máte doma“: vráti ju do nákupu pre všetky jej recepty. */
   onBuyHome: (k: string, name: string) => void;
   /** Surovina, ktorá sa práve vracia do nákupu. */
@@ -99,7 +94,6 @@ export function RecipePanel({
   const [sel, setSel] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
   /** Surovina, pri ktorej je otvorené „Aj pre mňa“ (ks | g, množstvo, Uložiť). */
-  const [pick, setPick] = useState<string | null>(null);
   const selSec = sel ? (sections.find((s) => s.key === sel) ?? null) : null;
   // vybraný recept medzitým zmizol (odstránený zo zoznamu) → späť na všetky
   const cur = selSec ? sel : null;
@@ -156,6 +150,8 @@ export function RecipePanel({
       ) : null;
     const amount = mine ? mine.text || l.total : l.total;
     const { text: own, items: ownItems, by: ownBy } = ownOf(it);
+    // spolu = recept + navyše v jednej jednotke, ako v nákupe („450 ml“); pri rôznych jednotkách „250 ml + 1 ks“
+    const both = own ? (shopGroups([it, ...ownItems])[0]?.amount ?? null) : null;
     const under = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : null;
     const pe = rowPrices && e ? e : null;
     return (
@@ -201,10 +197,21 @@ export function RecipePanel({
                   </li>
                 );
               })}
-              {l.per.length > 1 && (
+              {own ? (
+                <li className="rp-xo">
+                  <span className="rp-xi" aria-hidden="true">
+                    <I n="pencil-simple" w="bold" />
+                  </span>
+                  <span className="rp-xn">
+                    <b>{ownBy ? t("li.extraBy", { name: ownBy }) : t("li.extraMine")}</b>
+                  </span>
+                  <b className="rp-xa">{own}</b>
+                </li>
+              ) : null}
+              {(l.per.length > 1 || own) && (
                 <li className="rp-xt">
-                  <span>{t("li.forRecipesTotal")}</span>
-                  <b className="rp-xa">{l.total}</b>
+                  <span>{own ? t("li.forMeTotal") : t("li.forRecipesTotal")}</span>
+                  <b className="rp-xa">{own ? (both ?? amount) : l.total}</b>
                 </li>
               )}
             </ul>
@@ -215,32 +222,15 @@ export function RecipePanel({
                 <EstWhy e={e} />
               </div>
             )}
-            {pick === it.id ? (
-              <ForMe
-                recipe={recipeAmount(it)}
-                own={ownItems}
-                onClose={() => setPick(null)}
-                onSave={(q, u) => {
-                  setPick(null);
-                  onForMe(it, ownItems, q, u);
-                }}
-              />
-            ) : (
-            <div className="rp-xb">
-              {itemHasNeeds(it) && (
-                <button type="button" className="chip plain" onClick={() => onHome(it)}>
+            {/* Bod 9 (odporúčanie 9B, majiteľ ho nekomentoval): jediná akcia. „Kúpiť navyše“ a ⋯ sú preč – položky
+                navyše sa píšu ručne do poľa; zmazanie je potiahnutím riadka. */}
+            {itemHasNeeds(it) && (
+              <div className="rp-xb">
+                <button type="button" className="chip plain rp-hm" onClick={() => onHome(it)}>
                   <I n="house" w="fill" />
-                  {t("li.haveHome")}
+                  {t("li.haveHomeSkip")}
                 </button>
-              )}
-              <button type="button" className="chip plain" onClick={() => setPick(it.id)}>
-                <I n={own ? "pencil-simple" : "plus"} w="bold" />
-                {own ? t("li.forMeEdit", { qty: own }) : t("li.forMeToo")}
-              </button>
-              <button type="button" className="chip plain rp-xm" onClick={() => onMore(it)} aria-label={t("li.moreAbout", { name: it.name })}>
-                <I n="dots-three" w="bold" />
-              </button>
-            </div>
+              </div>
             )}
           </div>
         )}

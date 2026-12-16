@@ -324,25 +324,6 @@ export function ListView({
     }
     return m;
   }, [loose, me, names]);
-  // „Aj pre mňa“ NASTAVÍ množstvo pre teba (jedno, v jednej jednotke) – nie pridá navrch. Bez vlastnej položky ju
-  // pridá (add_item), inak upraví prvú a prípadné staršie duplikáty odoberie; Vrátiť vráti pôvodný stav.
-  const forMe = (it: Item, mine: Item[], quantity: number, unit: string | null) => {
-    const [first, ...rest] = mine;
-    if (!first) {
-      void smartAdd({ name: it.name, quantity, unit, categoryId: it.category_id });
-      return;
-    }
-    const before = { quantity: first.quantity, unit: first.unit };
-    update.mutate({ id: first.id, patch: { quantity, unit } }, { onError: fail });
-    for (const r of rest) remove.mutate(r.id, { onError: fail });
-    toast.show(t("li.forMeSet", { name: it.name, qty: qtyLabel(quantity, unit) }), "success", {
-      undo: () => {
-        update.mutate({ id: first.id, patch: before }, { onError: fail });
-        for (const r of rest) void smartAdd({ name: r.name, quantity: r.quantity, unit: r.unit, quiet: true });
-      },
-    });
-  };
-
   const clearDone = () => {
     flushDel();
     const ids = done.map((i) => i.id);
@@ -617,9 +598,7 @@ export function ListView({
                   onRecipeMenu={setRecipeSheet}
                   onDelete={delIn}
                   onHome={setHome}
-                  onForMe={forMe}
                   ownOf={(it) => ownBy.get(shopKeyOf(it)) ?? { text: null, items: [] }}
-                  onMore={(it) => setSheet({ id: it.id, open: true })}
                   onBuyHome={buyHome}
                   busyHome={busyHome}
                 />

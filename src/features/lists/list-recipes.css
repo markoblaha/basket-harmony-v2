@@ -256,3 +256,7 @@
 .bhm .pcov-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--acc); }
 .bhm .pcov.full .pcov-bar { display: none; }
 .bhm .hpc .pcov, .bhm .hpc .pcov b { color: inherit; }
+/* rozpis suroviny (bod 9): riadok „Navyše“ s ikonou ceruzky na mieste značky receptu */
+.bhm .rp-xi { width: 22px; display: grid; place-items: center; color: var(--acc); }
+.bhm .rp-xi .ico { width: 15px; height: 15px; }
+.bhm .rp-xb .rp-hm { flex: 1; justify-content: center; }
