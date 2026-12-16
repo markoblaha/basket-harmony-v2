@@ -374,6 +374,7 @@ export const skRecipes = {
   "rc.selectionN.one": "Suroviny na recept",
   "rc.selectionN.few": "Suroviny na recepty",
   "rc.selectionN.other": "Suroviny na recepty",
+  "rk.ingPick": "Suroviny – zaškrtni, čo máš doma",
   "rk.book": "Kniha receptov",
   "rk.mine": "Moje",
   "rk.plan": "Plán týždňa",

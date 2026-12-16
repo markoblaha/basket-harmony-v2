@@ -364,6 +364,7 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "rc.selectionN.one": "Ingredients for a recipe",
   "rc.selectionN.few": "Ingredients for recipes",
   "rc.selectionN.other": "Ingredients for recipes",
+  "rk.ingPick": "Ingredients – tick what you have at home",
   "rk.book": "Recipe book",
   "rk.mine": "Mine",
   "rk.plan": "Week plan",

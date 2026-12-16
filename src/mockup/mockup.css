@@ -2397,6 +2397,8 @@
 .bhm .est .est-cov { flex-basis: 100%; font-weight: 650; color: var(--fg); }
 .bhm .est .est-cov ~ .est-miss { display: block; flex-basis: 100%; padding: 0; border-radius: 0; background: none; font-weight: 500; color: var(--sec); line-height: 1.4; }
 .bhm .est .est-cov ~ .est-miss b { font-weight: 650; color: var(--fg); }
+.bhm .ar-ing { display: flex; flex-direction: column; gap: 8px; flex: none; }
+.bhm .ar-ing .ings { margin: 0 -8px; }
 .g { --shade: 0 1px 2px rgb(40 25 10 / .05), 0 8px 18px -10px rgb(40 25 10 / .14), 0 24px 44px -24px rgb(40 25 10 / .42);
   --mat-spec: linear-gradient(162deg, rgb(255 255 255 / .62) 0%, rgb(255 255 255 / .16) 34%, rgb(255 255 255 / 0) 58%, rgb(255 255 255 / .1) 100%);
   --mat-edge: inset 0 0 0 .5px rgb(255 255 255 / .8), inset 0 1px 0 rgb(255 255 255 / 1), inset 0 -1px 0 rgb(255 255 255 / .35);

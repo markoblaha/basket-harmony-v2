@@ -20,8 +20,8 @@ import { E, I, Toggle } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur, relDay } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes, useSetPlanStatus } from "./api";
-import { recipeTime } from "./logic";
-import { art, clearOnce, fullCost, homeOf, recipeRows, useHave } from "./mk";
+import { formatAmount, recipeTime } from "./logic";
+import { HomeTag, OnceBar, art, clearOnce, fullCost, homeOf, recipeRows, useHave } from "./mk";
 import { useEstimator } from "@/features/lists/estimate";
 import type { Recipe } from "./types";
 
@@ -217,7 +217,11 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
 const plainDish = (n: string) => n.replace(/\s*\([^)]*\)/g, "").trim() || n;
 
 /** Pridanie surovín receptu do zoznamu (nový – predvolene s názvom receptu – alebo existujúci) a voliteľne deň v pláne. */
-export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; onClose: () => void; r: Recipe; portions: number }) {
+/**
+ * ings: celé suroviny so zaškrtnutím „mám doma“ ako v detaile receptu (bod 1, odporúčanie 1A – len z ochutnávača,
+ * kde detail receptu človek nevidel; z detailu receptu ostáva dnešné okno s bublinami, pokyn majiteľa k bodu 6).
+ */
+export function AddRecipeSheet({ open, onClose, r, portions, ings = false }: { open: boolean; onClose: () => void; r: Recipe; portions: number; ings?: boolean }) {
   const { household } = useHousehold();
   const toast = useToast();
   const navigate = useNavigate();
@@ -227,7 +231,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const plans = useRecipePlans(household.id).data ?? [];
   const plan = usePlanRecipes(household.id);
   const est = useEstimator(household.id);
-  const { isHome, toggle } = useHave();
+  const { isHome, toggle, reset } = useHave();
   const [lid, setLid] = useState<string | null>(null);
   const entriesFor = useListEntries(household.id, lid);
   // nový zoznam sa predvolene volá ako recept (dá sa prepísať)
@@ -391,7 +395,31 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
             })}
           </div>
         </div>
-        {homeRows.length > 0 ? (
+        {ings ? (
+          <div className="ar-ing">
+            <span className="k">{t("rk.ingPick")}</span>
+            <OnceBar rows={allRows} onReset={() => reset(r.id)} />
+            <div className="ings">
+              {allRows.map((x) => (
+                <div key={x.key} className={`ing${x.home ? " home" : ""}${x.pantry && !x.home ? " nohome" : ""}`} onClick={() => toggle(r.id, x)} role="button" tabIndex={0} aria-pressed={x.home}>
+                  <span className="th">
+                    <E k={est.emoji(x.name, x.cat)} />
+                  </span>
+                  <div className="tx">
+                    <b>{x.name}</b>
+                    <span className="sub">
+                      {formatAmount(x.qty, x.unit)}
+                      {x.home || x.pantry ? <HomeTag x={x} /> : x.cost ? ` · ~${eur(x.cost)}` : ""}
+                    </span>
+                  </div>
+                  <span className={`cbx${x.home ? " on" : ""}`} aria-hidden="true">
+                    <I n="check" w="bold" />
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : homeRows.length > 0 ? (
           <div className="homepick">
             <span className="k">{t("rk.homeQ")}</span>
             <div className="hrow">
