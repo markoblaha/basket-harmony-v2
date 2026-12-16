@@ -124,10 +124,11 @@ html[data-pal="grafit"].t-d .bhm .sb-pg .hd { background: #fff; box-shadow: 0 0 
 .bhm .sb-rct .ri { display: inline-flex; align-items: center; gap: 6px; }
 .bhm .sb-rcb .rmk { min-width: 19px; height: 19px; font-size: 10.5px; }
 
-/* značka receptu – rovnaká v lište aj pri potrebe suroviny; 6 odlišných farieb */
+/* značka receptu – rovnaká v lište aj pri potrebe suroviny; 6 odlišných farieb.
+   Návrh 4A (pokyn majiteľa 16. 12.): tlmený krúžok – tenký obrys v tlmenej farbe receptu, písmeno vo farbe textu. */
 .bhm .rmk { --rh: #7c5cff; display: inline-grid; place-items: center; flex: none; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px;
-  font-size: 9.5px; font-weight: 800; line-height: 1; letter-spacing: -.2px; font-style: normal; color: #fff; background: var(--rh);
-  box-shadow: 0 1px 3px -1px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .22); }
+  font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: -.2px; font-style: normal; color: var(--sec);
+  background: color-mix(in srgb, var(--rh) 12%, transparent); box-shadow: inset 0 0 0 1.25px color-mix(in srgb, var(--rh) 55%, transparent); }
 .bhm .rmk[data-h="1"] { --rh: #0d9488; }
 .bhm .rmk[data-h="2"] { --rh: #e5484d; }
 .bhm .rmk[data-h="3"] { --rh: #d97706; }
@@ -135,7 +136,7 @@ html[data-pal="grafit"].t-d .bhm .sb-pg .hd { background: #fff; box-shadow: 0 0 
 .bhm .rmk[data-h="5"] { --rh: #db2777; }
 html.g[data-pal] .bhm .sub .note:has(.rmks) { display: inline-flex; align-items: center; }
 .bhm .note .rmks { display: inline-flex; margin: 0 5px 0 -3px; }
-.bhm .note .rmks .rmk + .rmk { margin-left: -4px; box-shadow: 0 0 0 1.5px var(--card, #1c1c22); }
+.bhm .note .rmks .rmk + .rmk { margin-left: -4px; }
 html.g[data-pal] .bhm .sub .note.only { background: none; box-shadow: none; padding: 0; }
 html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 

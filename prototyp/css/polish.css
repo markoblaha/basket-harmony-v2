@@ -1243,7 +1243,11 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 
 /* Nákup – „V košíku“ (bod 16): kúpené bez preškrtnutia, stlmené, aby nerušili aktívny zoznam */
 .cart-hint { margin: -4px 4px 10px; font-size: 13px; color: var(--ter); }
-.cart-lst .row.done .tx > b { text-decoration: none; color: var(--sec); font-weight: 600; }
+/* jemné preškrtnutie cez stred názvu – pri ťuknutí (animované) aj v košíku (pokyn majiteľa 16. 12.) */
+.scr.shop .row.ck .stk { background-image: linear-gradient(color-mix(in srgb, currentColor 75%, transparent), color-mix(in srgb, currentColor 75%, transparent));
+  background-position: 0 58%; background-size: 0 1.5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: f-strike-soft var(--dur-3) .18s var(--ease-out) forwards; }
+@keyframes f-strike-soft { to { background-size: 100% 1.5px; } }
+.cart-lst .row.done .tx > b { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--sec) 70%, transparent); color: var(--sec); font-weight: 600; }
 .cart-lst .row.done .tx .sub { color: var(--ter); }
 .cart-lst .row.done { opacity: .72; }
 /* Hľadanie a filter receptov (bod 13): pole + tlačidlo filtra, zapnuté voľby, podkategórie; okno filtra. */

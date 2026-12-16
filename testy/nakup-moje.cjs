@@ -11,6 +11,8 @@
  *  „Aj pre mňa“ nastaví množstvo (ks | ml, krokovač, náhľad „Spolu na nákup“, Uložiť) – kus a potom 200 ml dá jeden
  *  riadok 200 ml, nie oboje; napísané „Pomaranč 1 kg“ nahradí 2 ks (hláška „namiesto 2 ks“). Počty: „Zostáva N“
  *  v lište = „ešte N“ na tlačidle; košík po výrobkoch; bodka na čiare postupu je malá.
+ *  Doplnené 16. 12. (bod 16): „V košíku“ na konci, otvorené, jemne preškrtnuté, stlmené, ťuknutím späť do zoznamu;
+ *  pri ťuknutí jemné preškrtnutie (1,5 px); krúžky receptov tlmené (návrh 4A).
  * Zapisuje do testovacej DB (zoznam v testovacej domácnosti, na konci sa nákup ukončí, zoznam archivuje, plán zruší).
  *
  * Spustenie: E2E_EMAIL=… E2E_PASSWORD=… node testy/nakup-moje.cjs [adresa] [priečinok na fotky]
@@ -337,6 +339,37 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     expect(dot && dot.width <= 11, `bodka na čiare postupu má ${dot && Math.round(dot.width)} px`);
     await page.locator(".sbar").screenshot({ path: path.join(OUT, "lista-bodka.png") });
     return `${cart}, „${btn}“, bodka ${Math.round(dot.width)} px`;
+  });
+
+  await step("Bod 16: „V košíku“ na konci, otvorené, jemne preškrtnuté, stlmené; ťuknutie vráti vajcia; pri ťuknutí jemné preškrtnutie; tlmené krúžky receptov", async () => {
+    const hint = page.locator(".cart-hint");
+    expect(nb(await hint.innerText()) === "Ťuknutím položku vrátiš do zoznamu", "chýba veta pod „V košíku“");
+    const row = page.locator(".cart-lst .row.done").first();
+    const st = await row.evaluate((el) => ({ deco: getComputedStyle(el.querySelector(".tx > b")).textDecorationLine, thick: getComputedStyle(el.querySelector(".tx > b")).textDecorationThickness, op: Number(getComputedStyle(el).opacity), name: el.querySelector(".tx > b").textContent }));
+    expect(/^Vajcia/.test(st.name), `v košíku „${st.name}“`);
+    expect(st.deco === "line-through" && st.thick === "1.5px", `názov v košíku nie je jemne preškrtnutý (${st.deco} ${st.thick})`);
+    expect(st.op < 1, `položka v košíku nie je stlmená (opacity ${st.op})`);
+    const lastOpen = await page.locator(".scr.shop .row.tap:not(.done)").last().boundingBox();
+    const head = await page.locator(".tgl-g").boundingBox();
+    expect(lastOpen && head && head.y > lastOpen.y, "„V košíku“ nie je pod aktívnym zoznamom");
+    await row.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(OUT, "kosik-bod16.png") });
+    await row.click();
+    await until(async () => (await rowsOf(listId)).some((r) => /^vajc/i.test(r.name)), "vajcia sa nevrátili do zoznamu", 15000);
+    await until(async () => (await shopRow(/^Vajcia/).count()) === 1 && !(await page.locator(".tgl-g").count()), "vajcia nie sú späť v aktívnom zozname");
+    // tlmený krúžok receptu (návrh 4A): písmeno nie je biele na plnej farbe, obrys v tlmenej farbe
+    const mk = await page.locator(".scr.shop .rp-src .rmk").first().evaluate((el) => { const c = getComputedStyle(el); return { color: c.color, bg: c.backgroundColor, sh: c.boxShadow }; });
+    expect(mk.color !== "rgb(255, 255, 255)" && /inset/.test(mk.sh), `krúžok receptu je stále plný: ${JSON.stringify(mk)}`);
+    // ťuknutie: fajka + jemné preškrtnutie cez stred názvu
+    await shopRow(/^Vajcia/).first().click();
+    await page.waitForTimeout(450);
+    const strike = await page.locator(".scr.shop .row.ck .stk").first().evaluate((el) => getComputedStyle(el).backgroundSize);
+    expect(/1\.5px/.test(strike) && !/^0px/.test(strike), `preškrtnutie pri ťuknutí: ${strike}`);
+    await page.locator(".scr.shop .row.ck").first().screenshot({ path: path.join(OUT, "tuk-preskrtnutie.png") });
+    await until(async () => !(await rowsOf(listId)).some((r) => /^vajc/i.test(r.name)), "vajcia sa znova nekúpili", 15000);
+    await page.locator(".tgl-g").scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(OUT, "kosik-bod16-b.png") });
+    return `opacity ${st.op}, preškrtnutie ${st.thick}, vrátené; ťuk: ${strike}; krúžok ${mk.color}`;
   });
 
   if (errs.length) await fail(`chyby počas behu: ${errs.join(" | ")}`);
