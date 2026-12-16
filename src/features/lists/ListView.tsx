@@ -224,13 +224,24 @@ export function ListView({
   const [recipeSheet, setRecipeSheet] = useState<string | null>(null);
   const recipeSec = recipeSheet ? (sections.find((x) => x.key === recipeSheet) ?? null) : null;
 
+  // Odhad po výrobkoch (bod 8, odporúčanie 8B – majiteľ ho nekomentoval): rovnaké počty ako v nákupe (vlastné
+  // „Vajcia“ + vajcia z receptov = jeden výrobok). Výrobok má cenu, len keď ju majú všetky jeho položky; inak je
+  // medzi „bez ceny“ menom. Žiadne rozpätie „od – do“: suma je len za to, čo appka naozaj pozná.
+  const estG = useMemo(() => {
+    const gs = shopGroups(open).map((g) => {
+      const es = g.items.map((i) => estimator.est(i, storeKey));
+      return { key: g.key, name: g.name, v: es.every(Boolean) ? es.reduce((a, e) => a + e!.v, 0) : null };
+    });
+    const priced = gs.filter((g) => g.v != null);
+    return { gs, n: gs.length, priced: priced.length, v: priced.reduce((a, g) => a + g.v!, 0), missing: gs.filter((g) => g.v == null).map((g) => g.name) };
+  }, [open, estimator, storeKey]);
   const tot = listTotals(open, estimator.est, storeKey);
   const cartTot = showEstimate && !open.length && done.length ? listTotals(done, estimator.est, storeKey) : null;
   // Veľké číslo len suma („~12 €“); koľko položiek má cenu, je v riadku pod ním („5 z 19 položiek s cenou“) –
   // „~12 € za 5 z 19“ sa na úzkom telefóne vedľa tlačidla Nakupovať nezmestilo.
   const mainTot = showEstimate && tot.priced ? tot : cartTot?.priced ? cartTot : null;
   const estMain: { text: string; zero?: boolean } | null = mainTot
-    ? { text: `~${eur0(mainTot.v)}` }
+    ? { text: `~${eur0(mainTot === tot ? estG.v : mainTot.v)}` }
     : !open.length && !done.length
       ? { text: eur0(0), zero: true }
       : null;
@@ -473,10 +484,9 @@ export function ListView({
     </Btn>
   ) : null;
   // Koľko položiek odhad nezahŕňa (appka ich cenu nepozná) – veľké číslo inak vyzerá ako cena celého nákupu.
-  const unpriced = mainTot ? mainTot.n - mainTot.priced : 0;
+  const unpriced = mainTot === tot ? estG.n - estG.priced : mainTot ? mainTot.n - mainTot.priced : 0;
   // Rozpätie len pri úplnom odhade: keď časť položiek nemá cenu, „7 – 11 €“ by pôsobilo presnejšie, než je.
   // Vtedy namiesto neho poctivo „za 5 z 9 položiek“ a pod tým, čo v sume chýba.
-  const range = mainTot && !unpriced && Math.floor(mainTot.lo) !== Math.ceil(mainTot.hi) ? `${Math.floor(mainTot.lo)} – ${Math.ceil(mainTot.hi)} €` : null;
   return (
     <>
       <div className="bhm bhm-top">
@@ -525,21 +535,38 @@ export function ListView({
           <div className={`card est${gl}`}>
             <div className="est-hd">
               <span className="k">{t("li.estimate")}</span>
-              {showEstimate && open.length > 0 && <span className="est-n">{tn("li.items", open.length)}</span>}
+              {showEstimate && open.length > 0 && <span className="est-n">{tn("li.items", estG.n)}</span>}
             </div>
             {/* Nikdy samotná pomlčka (pôsobí ako chyba): odhad, pri všetkom v košíku odhad celého nákupu, pri
                 prázdnom zozname 0 €, inak slovami, prečo číslo chýba. */}
             <div className="est-v">
               {estMain ? <span className={`price${estMain.zero ? " zero" : ""}`}>{estMain.text}</span> : <span className="estnone">{estWord}</span>}
-              {range && <span className="est-r">{t("li.range", { range })}</span>}
-              {mainTot && unpriced > 0 && <span className="est-r">{t("li.estOf", { priced: mainTot.priced, n: mainTot.n })}</span>}
+              {mainTot && unpriced > 0 && <span className="est-r">{t("li.estKnown")}</span>}
             </div>
+            {/* Pruh z dielikov: 1 dielik = 1 výrobok, plný = cenu poznáme (len pri otvorenom zozname do 40 výrobkov). */}
+            {mainTot === tot && unpriced > 0 && estG.n <= 40 && (
+              <div className="est-seg" aria-hidden="true">
+                {estG.gs.map((g) => (
+                  <i key={g.key} className={g.v != null ? "on" : undefined} />
+                ))}
+              </div>
+            )}
             {(mainTot || (!open.length && estMain)) && (
               <div className="est-m">
                 {!open.length && estMain && <span>{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
                 {mainTot &&
                   (unpriced > 0 ? (
-<span className="est-miss">{tn("li.unpricedOut", unpriced)}</span>
+                    mainTot === tot ? (
+                      <>
+                        <span className="est-cov">{t("li.priceKnownOf", { priced: estG.priced, n: estG.n })}</span>
+                        <span className="est-miss">
+                          <b>{t("li.noPriceFor")}</b> {estG.missing.slice(0, 6).join(", ")}
+                          {estG.missing.length > 6 ? ` ${t("hub.more", { n: estG.missing.length - 6 })}` : ""}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="est-miss">{tn("li.unpricedOut", unpriced)}</span>
+                    )
                   ) : (
                     <span>{t("li.allPriced")}</span>
                   ))}

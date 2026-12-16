@@ -14,6 +14,7 @@ import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
 import { t, tn, type Key } from "@/i18n";
 import { estLabel, useListEstimates, type Totals } from "./estimate";
+import { PriceCover } from "./ListParts";
 import { useRecipePlans, type RecipePlan } from "@/features/recipes/api";
 import {
   useHubSessions,
@@ -343,8 +344,6 @@ function ListCard({
   const todayIso = isoDay(new Date());
   const isToday = list.planned_for === todayIso;
   const lateDays = list.planned_for && list.planned_for < todayIso ? Math.round((new Date(`${todayIso}T00:00:00`).getTime() - new Date(`${list.planned_for}T00:00:00`).getTime()) / 86_400_000) : 0;
-  const preview = (stats?.preview ?? []).slice(0, 3);
-  const more = open - preview.length;
   const stop = { onPointerDown: (e: React.PointerEvent) => e.stopPropagation(), onPointerUp: (e: React.PointerEvent) => e.stopPropagation() };
 
   async function go() {
@@ -385,18 +384,16 @@ function ListCard({
           <div className="lca-t">
             <TripName trip={trip} />
           </div>
-          <div className="lca-p">
-            {open > 0 ? (
-              <>
-                {preview.join(", ")}
-                {more > 0 && <em> {t("hub.more", { n: more })}</em>}
-              </>
-            ) : stats?.bought ? (
-              t("ls.allBought")
-            ) : (
-              t("ls.stillEmpty")
-            )}
-          </div>
+          {/* Bez názvov potravín (bod 7, 7B): suma s pruhom pokrytia; prázdny či vybavený zoznam to povie slovom. */}
+          {open > 0 ? (
+            est?.priced ? (
+              <div className="lca-p">
+                <PriceCover est={est} />
+              </div>
+            ) : null
+          ) : (
+            <div className="lca-p">{stats?.bought ? t("ls.allBought") : t("ls.stillEmpty")}</div>
+          )}
           <div className="lca-m">
             {showStore && (
               <span className="lca-st">
@@ -416,7 +413,6 @@ function ListCard({
             <span className="lca-c">
               {list.planned_time ? `${list.planned_time.slice(0, 5)} · ` : ""}
               {tn("shop.itemCount", open)}
-              {est?.priced ? ` · ${estLabel(est)}` : ""}
             </span>
           </div>
         </div>

@@ -11,7 +11,7 @@ import { parseItemInput, unitLabel } from "@/lib/parseItem";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
 import { E, I, Seg, Stepper, SwipeRow } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
-import { Btn, STORES, StoreTile, eur, listStoreKey, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
+import { Btn, STORES, StoreTile, eur, eur0, listStoreKey, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
 import { splitDish } from "@/lib/dishName";
 import { useAddItem, useDeleteItem, useFrequentItems, useMoveItem, useStapleItems, useUpdateItem, type Item, type ShoppingList } from "./api";
@@ -1377,4 +1377,21 @@ export function useRestoreItem() {
     add
       .mutateAsync({ listId: item.list_id, name: item.name, quantity: item.quantity, unit: item.unit, note: item.note, categoryId: item.category_id })
       .catch((err) => toast.show(errorMessage(err), "error"));
+}
+
+/**
+ * Suma zoznamu na karte (bod 7, odporúčanie 7B – majiteľ ho nekomentoval): „~12 €“, tenký pruh pokrytia a
+ * „ceny 8 z 11“. Pruh ukazuje, akú časť položiek suma zahŕňa, aby čiastočná suma nevyzerala ako cena celého nákupu.
+ */
+export function PriceCover({ est }: { est: { v: number; priced: number; n: number } }) {
+  const full = est.priced >= est.n;
+  return (
+    <span className={`pcov${full ? " full" : ""}`} role="img" aria-label={t("hub.coverAria", { v: eur0(est.v), priced: est.priced, n: est.n })}>
+      <b>~{eur0(est.v)}</b>
+      <span className="pcov-bar" aria-hidden="true">
+        <i style={{ width: `${Math.round((100 * est.priced) / Math.max(1, est.n))}%` }} />
+      </span>
+      <span className="pcov-t" aria-hidden="true">{full ? t("hub.coverAll") : t("hub.cover", { priced: est.priced, n: est.n })}</span>
+    </span>
+  );
 }

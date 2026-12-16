@@ -1295,3 +1295,10 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
 .bhm .rfs .sh-body .k { display: block; font-weight: 600; margin-bottom: 8px; }
 .bhm .rfs .sh-body .meta { margin-top: 6px; }
 .bhm .rfs .sh-act { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+/* karta odhadu (bod 8, 8B): pruh z dielikov (1 = 1 výrobok), pokrytie a mená bez ceny obyčajným textom */
+.est-seg { display: flex; gap: 3px; margin-top: 10px; }
+.est-seg i { flex: 1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 13%, transparent); }
+.est-seg i.on { background: var(--acc); }
+.est .est-cov { flex-basis: 100%; font-weight: 650; color: var(--fg); }
+.est .est-cov ~ .est-miss { display: block; flex-basis: 100%; padding: 0; border-radius: 0; background: none; font-weight: 500; color: var(--sec); line-height: 1.4; }
+.est .est-cov ~ .est-miss b { font-weight: 650; color: var(--fg); }
