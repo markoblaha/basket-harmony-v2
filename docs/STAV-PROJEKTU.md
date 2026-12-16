@@ -17,6 +17,21 @@ Aktualizované 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 20
   „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
 - Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
 
+**Odškrtnutie v nákupe (bod 16) a tlmené krúžky receptov (návrh 4A) (16. 12., pokyn majiteľa, testovacia):**
+- *Košík* (`ShopScreen.tsx`, štýly `.cart-hint`/`.cart-lst` v `prototyp/css/polish.css`): kúpená položka ide do „V košíku“
+  na konci zoznamu; sekcia je predvolene otvorená, pod nadpisom veta „Ťuknutím položku vrátiš do zoznamu“, riadky
+  stlmené (opacity .72) s jemným preškrtnutím (1,5 px, tlmená farba). Ťuk vráti položku do aktívneho zoznamu.
+- *Ťuknutie na položku:* fajka + jemné preškrtnutie cez stred názvu (animované, 1,5 px).
+- *Krúžky receptov* (`.rmk` v `src/styles/shopbar.css`, všade): tenký obrys v tlmenej farbe receptu, písmeno vo farbe
+  textu (predtým plný sýty krúžok s bielym písmenom). Na fotke receptu (`.rp-thm`) nepriehľadné pozadie kvôli čitateľnosti.
+- **Nájdená chyba (neopravená celoplošne, čaká na majiteľa):** od 2. 11. (commit `1106257`) sú `--ease-out`, `--ease-in`,
+  `--ease-spring` definované samy na seba (`--ease-out: var(--ease-out)` v `src/styles.css` a `prototyp/css/polish.css`)
+  → neplatné → každá animácia/prechod s `var(--ease-*)` sa vôbec nespustí (napr. pôvodné preškrtnutie pri ťuknutí).
+  Pôvodné hodnoty: out `cubic-bezier(.2,.8,.2,1)`, in `cubic-bezier(.4,0,1,1)`, spring `cubic-bezier(.34,1.3,.64,1)`.
+  Nové preškrtnutie používa krivku priamo. Celoplošná oprava zapne veľa animácií naraz → treba preklikať appku.
+- *Test:* `testy/nakup-moje.cjs` krok 16 (košík na konci, veta, preškrtnutie 1,5 px, stlmenie, vrátenie, animácia pri
+  ťuknutí, tlmený krúžok) – 16/16 na nasadenej testovacej appke.
+
 **Vianočné recepty a zemiakový šalát s majonézou (15. 12., pokyn majiteľa, `davka34`, batch 62, len testovacia DB):**
 - *Kontrola, čo už kniha má:* šošovicová (5×), fazuľová (4×), kapustová (Apetit), vianočná kapustnica, vianočná rybacia
   polievka z kapra, vianočný kapor, bobáľky, vianočka, medovník, makovník, orechový závin, šúľance, cukrovie – áno.
