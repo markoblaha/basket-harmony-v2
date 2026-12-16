@@ -2,6 +2,23 @@
 
 Aktualizované 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Kópia testovacej appky so všetkými opravami zoznamov (16. 12., vetva `claude/zoznamy-system-setup-leo05q`, vlastná adresa
+`https://claude-zoznamy-system-setup-leo05q-basket-harmony-v2.markoblaha.workers.dev`, testovacia DB, do `design/v2-mobile-redesign`
+ani `main` nič):** podľa `docs/navrh-zoznamy/ZADANIE.md` (vetva `navrh/zoznamy-system`).
+- *Schválené body:* 16 (preškrtnutie na mieste → „V košíku“, ťuk vráti), 3 (karta nákupu: čas pri názve, recepty v karte,
+  zmenšenie pri posune), 12/14 (suma v rámčeku pod množstvom, výrobok z bločku, bez €/ks, košík pri „Položky navyše“),
+  11 (navyše hore pod lištou pri pridávaní), 6 (predvolený nový zoznam, karty zoznamov s receptami), 10 („Nekupuje sa –
+  máte doma“ vypísané s Kúpiť), 5 (otázka na balenie ako spodné okno 5C), 13 (hľadanie + filter v kategórii receptov,
+  lišta sa pri písaní na dotykovom zariadení skryje).
+- *Nekomentované – moje odporúčania, čakajú na schválenie:* 1A (ochutnávač: okno so surovinami), 2A (naučené poradie
+  oddelení, `route.ts`), 4A (tlmené krúžky receptov), 7B (karty zoznamov: suma + pruh „ceny 8 z 11“, bez potravín),
+  8B (karta odhadu po výrobkoch, dieliky, mená bez ceny, bez rozpätia), 9B (rozpis suroviny + jediné „Mám doma – nekúpiť“;
+  „Kúpiť navyše“ a ⋯ preč), 15A (10 bublín).
+- *Oprava naprieč appkou:* `--ease-out/-in/-spring` v `styles.css` a `polish.css` odkazovali samy na seba (od 9. 12.) →
+  animácie s nimi nebežali vôbec. Teraz bežia všade.
+- *Nedoriešené:* klávesnica pri pridávaní navyše a skrytie lišty treba skúsiť na skutočnom telefóne; karty na Nákupoch
+  rátajú položky, karta odhadu v zozname výrobky (15 vs 13 pri zlúčených) – zjednotiť pri schválení 7B/8B.
+
 **Vianočné recepty a zemiakový šalát s majonézou (15. 12., pokyn majiteľa, `davka34`, batch 62, len testovacia DB):**
 - *Kontrola, čo už kniha má:* šošovicová (5×), fazuľová (4×), kapustová (Apetit), vianočná kapustnica, vianočná rybacia
   polievka z kapra, vianočný kapor, bobáľky, vianočka, medovník, makovník, orechový závin, šúľance, cukrovie – áno.
