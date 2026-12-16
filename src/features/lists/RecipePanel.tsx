@@ -63,6 +63,8 @@ export function RecipePanel({
   onForMe,
   ownOf,
   onMore,
+  onBuyHome,
+  busyHome,
 }: {
   sections: RecipeSection<Item>[];
   /** Značky receptov podľa názvu (listRecipeMarks) – rovnaké ako v nákupe. */
@@ -89,6 +91,10 @@ export function RecipePanel({
   /** Vlastné položky toho istého výrobku (Moje položky) a ich množstvo spolu („1 ks“, „200 g“). */
   ownOf: (it: Item) => { text: string | null; items: Item[]; by?: string };
   onMore: (it: Item) => void;
+  /** „Kúpiť“ pri surovine z „Máte doma“: vráti ju do nákupu pre všetky jej recepty. */
+  onBuyHome: (k: string, name: string) => void;
+  /** Surovina, ktorá sa práve vracia do nákupu. */
+  busyHome: string | null;
 }) {
   const [sel, setSel] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
@@ -112,7 +118,17 @@ export function RecipePanel({
     return r ? <RecipeMark r={r} /> : null;
   };
   const planOf = (key: string) => sections.find((s) => s.key === key)?.plan ?? null;
-  const home = (cur ? sections.filter((s) => s.key === cur) : sections).filter((s) => s.home.length);
+  // doma: každá surovina raz (kľúč suroviny), s receptmi, pre ktoré je doma
+  const homeList = useMemo(() => {
+    const m = new Map<string, { k: string; n: string; recipes: string[] }>();
+    for (const sec of cur ? sections.filter((x) => x.key === cur) : sections)
+      for (const h of sec.plan?.home ?? []) {
+        const e = m.get(h.k) ?? { k: h.k, n: h.n, recipes: [] };
+        if (!e.recipes.includes(sec.name)) e.recipes.push(sec.name);
+        m.set(h.k, e);
+      }
+    return [...m.values()].sort((x, y) => x.n.localeCompare(y.n, "sk"));
+  }, [sections, cur]);
 
   const row = (l: Line) => {
     const it = l.it;
@@ -304,22 +320,29 @@ export function RecipePanel({
           ))}
         </div>
       )}
-      {showHome && home.length > 0 && (
-        <p className="rsec-home">
-          <I n="house" w="fill" />
-          <span>
-            <b>{t("li.homeLabel")}</b>{" "}
-            {home.map((s, i) => (
-              <Fragment key={s.key}>
-                {i > 0 ? " · " : null}
-                <span className="rp-hm">
-                  {many ? mk(s.name) : null}
-                  {s.home.join(", ")}
-                </span>
-              </Fragment>
+      {/* „Nekupuje sa – máte doma“ (bod 10, pokyn majiteľa 16. 12.): všetko vypísané, nič sa nerozbaľuje; každá
+          surovina raz (aj keď je doma pre viac receptov), s krúžkami jej receptov a tlačidlom Kúpiť (vráti ju do nákupu). */}
+      {showHome && homeList.length > 0 && (
+        <div className="rp-home">
+          <div className="rp-hh">
+            <span className="rp-hi">
+              <I n="house" w="fill" />
+            </span>
+            <b>{t("li.homeHead", { n: homeList.length })}</b>
+          </div>
+          <ul>
+            {homeList.map((h) => (
+              <li key={h.k}>
+                <span className="rp-hn">{h.n}</span>
+                <span className="rp-hm">{h.recipes.map(mk)}</span>
+                <button type="button" className="chip plain rp-hb" disabled={busyHome === h.k} onClick={() => onBuyHome(h.k, h.n)} aria-label={t("li.buyHomeAria", { name: h.n })}>
+                  <I n="basket" w="bold" />
+                  {t("li.buyHome")}
+                </button>
+              </li>
             ))}
-          </span>
-        </p>
+          </ul>
+        </div>
       )}
     </section>
   );

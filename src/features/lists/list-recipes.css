@@ -231,3 +231,17 @@
 .bhm .win-own { --t: 148 156 176; padding: 4px 4px 10px; }
 .bhm .win-own .own-th { width: 40px; height: 40px; border-radius: 13px; }
 .bhm .win-own .own-th .ico { width: 20px; height: 20px; }
+/* „Nekupuje sa – máte doma“: všetko vypísané, každá surovina raz, Kúpiť ju vráti do nákupu (bod 10) */
+.bhm .rp-home { margin-top: 10px; padding: 12px 12px 6px; border-radius: 20px; background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.bhm .rp-hh { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.bhm .rp-hh b { font-size: 15px; font-weight: 750; }
+.bhm .rp-hi { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; flex: none; color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, transparent); }
+.bhm .rp-hi .ico { width: 16px; height: 16px; }
+.bhm .rp-home ul { list-style: none; margin: 0; padding: 0; }
+.bhm .rp-home li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-left: 40px; }
+.bhm .rp-home li + li { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 7%, transparent); }
+.bhm .rp-hn { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; color: var(--sec); }
+.bhm .rp-home .rp-hm { display: inline-flex; gap: 3px; flex: none; }
+.bhm .rp-hb { flex: none; min-height: 36px; padding: 0 12px; gap: 5px; font-size: 14px; }
+.bhm .rp-hb .ico { width: 15px; height: 15px; }
+.bhm .rp-hb { background: color-mix(in srgb, var(--fg) 8%, transparent); box-shadow: none; }

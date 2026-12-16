@@ -19,8 +19,9 @@ import { HelpBtn } from "@/features/help/Help";
 import { Avatars, Btn, eur0, relDay, storeName } from "@/mockup/kit";
 import { openVoice } from "@/features/voice/open";
 import type { RecipePlan } from "@/features/recipes/api";
-import { itemNeeds, recipeRemoval, restoreEntry } from "@/features/recipes/logic";
-import { useItemHome, usePlanRecipes, useRecipes } from "@/features/recipes/api";
+import { itemNeeds, recipeRemoval, restoreEntry, toListEntry } from "@/features/recipes/logic";
+import { recipeRows, type HomeFn } from "@/features/recipes/mk";
+import { useItemHome, usePlanRecipes, useRecipes, type HomeItem } from "@/features/recipes/api";
 import { useListPlans } from "@/features/recipes/useListEntries";
 import { useDeleteItem, useUpdateItem, type Item, type ShoppingList } from "./api";
 import { estLabel, listTotals, useEstimator } from "./estimate";
@@ -267,6 +268,25 @@ export function ListView({
         onError: fail,
       },
     );
+  // „Kúpiť“ v „Máte doma“: surovina sa vráti do nákupu pre každý recept, pri ktorom je doma (unset_item_home – rovnako
+  // ako Vrátiť po „Mám doma“); riadok potrieb sa zostaví z receptu a jeho porcií.
+  const [busyHome, setBusyHome] = useState<string | null>(null);
+  const buyHome = async (k: string, name: string) => {
+    setBusyHome(k);
+    try {
+      const noHome: HomeFn = Object.assign(() => false, { pantry: [] as readonly string[] });
+      for (const sec of sections) {
+        const r = sec.plan?.home?.some((h) => h.k === k) ? recipeBook.find(sec.key) : undefined;
+        const row = r && sec.plan ? recipeRows(r, sec.plan.portions, recipeBook.find, estimator, noHome).find((x) => x.key === k) : undefined;
+        if (row) await itemHome.mutateAsync({ unset: { ...toListEntry(row), k } as HomeItem });
+      }
+      toast.show(t("li.homeBought", { name }), "success");
+    } catch (e) {
+      fail(e);
+    } finally {
+      setBusyHome(null);
+    }
+  };
   // „Aj pre mňa“: vlastná položka navyše (1 ks); množstvo z receptov sa nemení.
   // Položky navyše po výrobkoch (rovnaký kľúč ako nákup): pri surovine receptu „✎ 1 ks navyše“
   const ownBy = useMemo(() => {
@@ -559,6 +579,8 @@ export function ListView({
                   onForMe={forMe}
                   ownOf={(it) => ownBy.get(shopKeyOf(it)) ?? { text: null, items: [] }}
                   onMore={(it) => setSheet({ id: it.id, open: true })}
+                  onBuyHome={buyHome}
+                  busyHome={busyHome}
                 />
               )}
               {loose.length > 0 &&
