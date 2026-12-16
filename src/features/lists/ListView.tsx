@@ -252,15 +252,17 @@ export function ListView({
       },
     );
   // „Aj pre mňa“: vlastná položka navyše (1 ks); množstvo z receptov sa nemení.
-  // Moje položky po výrobkoch (rovnaký kľúč ako nákup): pri surovine receptu „✎ 1 ks pre teba“
+  // Položky navyše po výrobkoch (rovnaký kľúč ako nákup): pri surovine receptu „✎ 1 ks navyše“
   const ownBy = useMemo(() => {
-    const m = new Map<string, { text: string | null; items: Item[] }>();
+    const m = new Map<string, { text: string | null; items: Item[]; by?: string }>();
     for (const g of shopGroups(loose)) {
       const items = g.items.filter((x) => !x.note && !x.needs && !x.recipe_keys?.length);
-      m.set(g.key, { text: g.own[0] ?? null, items });
+      // Navyše pridal iný člen domácnosti → pri surovine aj jeho meno („1 ks navyše · Lucia“)
+      const other = items.length && items.every((x) => x.added_by && x.added_by !== me) ? items[0]!.added_by! : null;
+      m.set(g.key, { text: g.own[0] ?? null, items, by: other ? (names?.get(other) ?? t("household.fallbackName")) : undefined });
     }
     return m;
-  }, [loose]);
+  }, [loose, me, names]);
   // „Aj pre mňa“ NASTAVÍ množstvo pre teba (jedno, v jednej jednotke) – nie pridá navrch. Bez vlastnej položky ju
   // pridá (add_item), inak upraví prvú a prípadné staršie duplikáty odoberie; Vrátiť vráti pôvodný stav.
   const forMe = (it: Item, mine: Item[], quantity: number, unit: string | null) => {
@@ -398,7 +400,9 @@ export function ListView({
   ) : null;
   // Koľko položiek odhad nezahŕňa (appka ich cenu nepozná) – veľké číslo inak vyzerá ako cena celého nákupu.
   const unpriced = mainTot ? mainTot.n - mainTot.priced : 0;
-  const range = mainTot && Math.floor(mainTot.lo) !== Math.ceil(mainTot.hi) ? `${Math.floor(mainTot.lo)} – ${Math.ceil(mainTot.hi)} €` : null;
+  // Rozpätie len pri úplnom odhade: keď časť položiek nemá cenu, „7 – 11 €“ by pôsobilo presnejšie, než je.
+  // Vtedy namiesto neho poctivo „za 5 z 9 položiek“ a pod tým, čo v sume chýba.
+  const range = mainTot && !unpriced && Math.floor(mainTot.lo) !== Math.ceil(mainTot.hi) ? `${Math.floor(mainTot.lo)} – ${Math.ceil(mainTot.hi)} €` : null;
   return (
     <>
       <div className="bhm bhm-top">
@@ -454,13 +458,14 @@ export function ListView({
             <div className="est-v">
               {estMain ? <span className={`price${estMain.zero ? " zero" : ""}`}>{estMain.text}</span> : <span className="estnone">{estWord}</span>}
               {range && <span className="est-r">{t("li.range", { range })}</span>}
+              {mainTot && unpriced > 0 && <span className="est-r">{t("li.estOf", { priced: mainTot.priced, n: mainTot.n })}</span>}
             </div>
             {(mainTot || (!open.length && estMain)) && (
               <div className="est-m">
                 {!open.length && estMain && <span>{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
                 {mainTot &&
                   (unpriced > 0 ? (
-<span className="est-miss">{tn("li.unpriced", unpriced)}</span>
+<span className="est-miss">{tn("li.unpricedOut", unpriced)}</span>
                   ) : (
                     <span>{t("li.allPriced")}</span>
                   ))}

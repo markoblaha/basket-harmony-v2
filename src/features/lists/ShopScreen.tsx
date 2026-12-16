@@ -384,6 +384,9 @@ export function ShopScreen({
                       // Vpravo jedno množstvo na kúpu (rovnaké jednotky sčítané: „3 ks“, inak „500 g + 1 ks“). Pod názvom
                       // rozpis raz: z ktorého receptu je koľko a „2 ks pre teba“; bez receptov poznámka a kto pridal.
                       const per = grp.recipe?.per ?? [];
+                      // navyše od iného člena domácnosti → aj jeho meno
+                      const ownIts = grp.items.filter((x) => !x.note && !x.needs && !x.recipe_keys?.length);
+                      const ownBy = ownIts.length && ownIts.every((x) => x.added_by && x.added_by !== me) ? who(ownIts[0]!.added_by) : null;
                       const fromRecipes = per.length > 0 || grp.older.length > 0;
                       const e = rowPrices ? sumEst(grp.items.map((x) => estimator.est(x, storeKey))) : null;
                       const src = !fromRecipes ? null : per.length === 1 && !grp.own.length && !grp.older.length ? (
@@ -408,7 +411,7 @@ export function ShopScreen({
                           {grp.own.map((x, i) => (
                             <span key={`m${i}`} className="rp-pt rp-me">
                               <I n="pencil-simple" w="bold" />
-                              {t("li.forYou", { qty: x })}
+                              {ownBy ? t("li.forYouBy", { qty: x, name: ownBy }) : t("li.forYou", { qty: x })}
                             </span>
                           ))}
                         </span>
