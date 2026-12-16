@@ -609,3 +609,20 @@ body.kb-typing .bhm-tabs {
 /* Počítadlo pri chýbajúcich bločkoch: v tmavých témach je --danger svetlá červená a biely text na nej mal kontrast 2,8
    (axe, 9. 12.) – tmavší odtieň tej istej farby (≥ 4,5 vo všetkých témach). */
 .bhm .mtodo-i b { background: color-mix(in srgb, var(--danger) 72%, #000); }
+
+/* Pás hľadania a filtra receptov (bod 13): lepí sa pod hornú lištu (top podľa jej výšky), po prilepení dostane
+   rovnaké sklo ako lišta. Vnútro je v mockup.css (.rfb-*). */
+.bhm.rfb {
+  position: sticky;
+  z-index: 25;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.bhm.rfb.stuck {
+  background: var(--navbg);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow: 0 0.5px 0 var(--line2);
+}
+.rfb-mark {
+  height: 0;
+}
