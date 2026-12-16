@@ -495,7 +495,7 @@ export function Composer({
       // vrátené (zmazané) veci sú v tomto zozname až na konci radu, ostatné podľa toho, ako často sa kupujú
       const free = poolRef.current.filter((p) => !inList(p.name));
       const late = (p: { name: string }) => demoted.current.has(itemKey(p.name));
-      return [...free.filter((p) => !late(p)).slice(0, 8), ...free.filter(late)].map(freqChip);
+      return [...free.filter((p) => !late(p)).slice(0, 10), ...free.filter(late)].map(freqChip);
     }
     const parts = chunks(t0);
     if (parts.length > 1) {

@@ -379,6 +379,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "li.moved": "Moved to the list {name}",
   "li.delete": "Delete",
   "li.done": "Done",
+  "sp.routeLearned": "Aisle order learned from your {n} trips",
   "sp.youShop": "Shopping · {name}",
   "sp.sub": "since {time} · in cart {cart} · {n} left",
   "sp.wake": "The screen stays on",

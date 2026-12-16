@@ -150,12 +150,26 @@ export function ListView({
 
   // Riadok, do ktorého dopadlo pridanie, krátko zasvieti.
   const [flash, setFlash] = useState<string | null>(null);
+  const lastLanded = useRef<string | null>(null);
   useEffect(() => {
     if (!landed) return;
+    lastLanded.current = landed.id;
     setFlash(landed.id);
     const tm = setTimeout(() => setFlash(null), 1600);
     return () => clearTimeout(tm);
   }, [landed]);
+  // Po zatvorení okna písania naposledy pridaná položka v zozname ešte raz zasvieti (11A) – inak človek nevidí, kam dopadla.
+  const wasTyping = useRef(false);
+  useEffect(() => {
+    const was = wasTyping.current;
+    wasTyping.current = typing;
+    if (!was || typing || !lastLanded.current) return;
+    const id = lastLanded.current;
+    lastLanded.current = null;
+    setFlash(id);
+    const tm = setTimeout(() => setFlash(null), 1600);
+    return () => clearTimeout(tm);
+  }, [typing]);
 
   // Pridanie bublinou „Často kupuješ“ alebo písaním (bod 11, pokyn majiteľa 16. 12.): pri zozname s receptami sa
   // obrazovka posunie tak, že hlavička „Položky navyše“ je hore pod lištou (nové položky sú na jej začiatku). Keď už

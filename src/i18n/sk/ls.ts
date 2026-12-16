@@ -377,6 +377,7 @@ export const skLs = {
   "li.moved": "Presunuté do zoznamu {name}",
   "li.delete": "Zmazať",
   "li.done": "Hotovo",
+  "sp.routeLearned": "Poradie oddelení podľa tvojich {n} nákupov",
   "sp.youShop": "Nakupuješ · {name}",
   "sp.sub": "od {time} · v košíku {cart} · zostáva {n}",
   "sp.wake": "Obrazovka ostáva zapnutá",

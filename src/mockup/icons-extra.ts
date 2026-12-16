@@ -1,5 +1,7 @@
 // Ikony Phosphor (fill), ktoré appka potrebuje navyše oproti mockupu (icons.ts je generovaný).
 export const EXTRA_ICONS: Record<string, string> = {
+  // Phosphor path (bold) – naučené poradie oddelení v nákupe.
+  "path:bold": "<path d=\"M200,164a36.07,36.07,0,0,0-33.94,24H72a28,28,0,0,1,0-56h96a44,44,0,0,0,0-88H72a12,12,0,0,0,0,24h96a20,20,0,0,1,0,40H72a52,52,0,0,0,0,104h94.06A36,36,0,1,0,200,164Zm0,48a12,12,0,1,1,12-12A12,12,0,0,1,200,212Z\"/>",
   // Posuvníky (vlastné, v štýle Phosphor bold) – tlačidlo filtra receptov.
   "sliders-horizontal:bold": "<path d=\"M40,68H76a28,28,0,0,0,52,0h88a12,12,0,0,0,0-24H128a28,28,0,0,0-52,0H40a12,12,0,0,0,0,24Zm176,48H180a28,28,0,0,0-52,0H40a12,12,0,0,0,0,24h88a28,28,0,0,0,52,0h36a12,12,0,0,0,0-24Zm0,72H120a28,28,0,0,0-52,0H40a12,12,0,0,0,0,24H68a28,28,0,0,0,52,0h96a12,12,0,0,0,0-24Z\"/>",
   // Phosphor star (bold) – obrys hviezdy: obchod, ktorý nie je obľúbený (obľúbený má plnú hviezdu).

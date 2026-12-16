@@ -245,3 +245,6 @@
 .bhm .rp-hb { flex: none; min-height: 36px; padding: 0 12px; gap: 5px; font-size: 14px; }
 .bhm .rp-hb .ico { width: 15px; height: 15px; }
 .bhm .rp-hb { background: color-mix(in srgb, var(--fg) 8%, transparent); box-shadow: none; }
+/* naučená trasa (bod 2): appka priznáva, podľa čoho zoradila oddelenia */
+.bhm p.route-note { line-height: 1.3; display: flex; align-items: center; gap: 6px; margin: 2px 4px 0; font-size: 13px; font-weight: 600; color: var(--ter); }
+.bhm .route-note .ico { width: 14px; height: 14px; color: var(--acc); flex: none; }
