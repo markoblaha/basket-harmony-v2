@@ -6,6 +6,8 @@
 import { useEffect, useRef, useState } from "react";
 import { t } from "@/i18n";
 import { E, I } from "@/mockup/ui";
+import { Sheet } from "@/mockup/Sheet";
+import { Btn } from "@/mockup/kit";
 import { useToast } from "@/components/toast";
 import { parseAmount } from "@/features/receipts/format";
 import { useSetProductSize } from "@/features/analytics/api";
@@ -99,48 +101,166 @@ export function PackPicker({
   );
 }
 
-/** Otázka počas nákupu po odškrtnutí veci, ktorej balenie appka nepozná. Neblokuje – nákup ide ďalej. */
-export function PackQuestion({
+/**
+ * Otázka na veľkosť balenia ako spodné okno (návrh 5C, pokyn majiteľa 16. 12.): nadpis s výrobkom, „Preskočiť“ vpravo
+ * hore, pod nadpisom malý text „Pozri na obal…“ (z 5A), veľké číselné pole, jednotky g · kg · ml · l · ks, návrhy
+ * „Podľa bločkov“, „Predáva sa na kusy“ a Uložiť. kg a l sa uložia ako g a ml (databáza pozná g / ml / ks).
+ */
+const PACK_UNITS = ["g", "kg", "ml", "l", "ks"] as const;
+type ShowUnit = (typeof PACK_UNITS)[number];
+const toPack = (v: number, u: ShowUnit): [number, PackUnit] => (u === "kg" ? [v * 1000, "g"] : u === "l" ? [v * 1000, "ml"] : [v, u]);
+
+export function PackSheet({
   ask,
   emoji,
+  product,
   index,
   total,
   busy,
   onAnswer,
   onSkip,
-  gl = "",
+  onClose,
 }: {
-  ask: PackAsk;
+  ask: PackAsk | null;
   emoji: string;
+  /** Výrobok z bločku, s ktorým odhad počíta („Toastový chlieb“). */
+  product: string | null;
   index: number;
   total: number;
   busy: boolean;
   onAnswer: (value: number, unit: PackUnit) => void;
   onSkip: () => void;
-  /** Trieda skla v sklenenom vzhľade („ glass2“). */
-  gl?: string;
+  /** Zatvorenie potiahnutím – otázka ostane pri položke v košíku („g?“). */
+  onClose: () => void;
 }) {
+  const toast = useToast();
+  const [val, setVal] = useState("");
+  const [u, setU] = useState<ShowUnit>("g");
+  const [sure, setSure] = useState(false);
+  const key = ask?.key;
+  useEffect(() => {
+    setVal("");
+    setU(ask?.unit ?? "g");
+    setSure(false);
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  const n = parseAmount(val);
+  const ok = !!n && n > 0 && n <= 50000 && (u !== "ks" || Number.isInteger(n));
+  const [pv, pu] = ok ? toPack(Math.round(n! * 1000) / 1000, u) : [0, "g" as PackUnit];
+  const save = () => {
+    if (!ok) return toast.show(t("pk.invalid"), "error");
+    if (!sure && packOdd(pv, pu)) return setSure(true);
+    onAnswer(Math.round(pv * 10) / 10, pu);
+  };
   return (
-    <section className={`card pq${gl}`} aria-label={t("pk.title")}>
-      <div className="pq-h">
-        <span className="th">
-          <E k={emoji} />
-        </span>
-        <div className="grow">
-          <b>{t("pk.title")}</b>
-          <small>
-            <span className="pq-n">{ask.name}</span> · {ask.recipe ? t("pk.whyRecipe") : t("pk.why")}
-          </small>
-        </div>
-      </div>
-      <PackPicker key={ask.key} unit={ask.unit} options={ask.options} busy={busy} onPick={onAnswer} idKey={ask.key} />
-      <div className="pq-f">
-        <span>{t("pk.nOf", { i: index, n: total })}</span>
-        <button type="button" className="chip plain" onClick={onSkip}>
-          {t("pk.skip")}
-        </button>
-      </div>
-    </section>
+    <Sheet open={!!ask} onClose={onClose} label={t("pk.title")} cls="pks">
+      {ask && (
+        <>
+          <div className="sh-head pks-h">
+            <span className="th lg">
+              <E k={emoji} s={36} />
+            </span>
+            <div className="grow">
+              <h2>{t("pk.title")}</h2>
+              <div className="meta">{[ask.name, product && product !== ask.name ? product : null].filter(Boolean).join(" · ")}</div>
+            </div>
+            <button type="button" className="pks-skip" onClick={onSkip}>
+              {t("pk.skip")}
+            </button>
+          </div>
+          <div className="sh-body">
+            <p className="meta sm pks-why">{t("pk.why")}</p>
+            <form
+              className="pks-in"
+              onSubmit={(e) => {
+                e.preventDefault();
+                save();
+              }}
+            >
+              <input
+                inputMode="decimal"
+                value={val}
+                onChange={(e) => {
+                  setVal(e.target.value);
+                  setSure(false);
+                }}
+                placeholder={u === "ks" ? t("pk.phKs") : t("pk.ph")}
+                aria-label={t("pk.title")}
+                enterKeyHint="done"
+              />
+              <span className="pks-u" aria-hidden="true">
+                {u}
+              </span>
+            </form>
+            <div className="seg pks-seg" role="radiogroup" aria-label={t("pk.unitAria")}>
+              {PACK_UNITS.map((x) => (
+                <button
+                  type="button"
+                  key={x}
+                  role="radio"
+                  aria-checked={u === x}
+                  className={u === x ? "on" : undefined}
+                  onClick={() => {
+                    setU(x);
+                    setSure(false);
+                  }}
+                >
+                  {x}
+                </button>
+              ))}
+            </div>
+            {(
+              <div>
+                {ask.options.length > 0 && <span className="k">{t("pk.byReceipts")}</span>}
+                <div className="chips wrap pq-c">
+                  {ask.options.map((v) => {
+                    const lbl = packLabel(v, ask.unit);
+                    const [q, qu] = lbl.split(" ");
+                    const on = ok && pv === v && pu === ask.unit;
+                    return (
+                      <button
+                        type="button"
+                        key={v}
+                        className={`chip plain${on ? " on" : ""}`}
+                        onClick={() => {
+                          setVal(q ?? String(v));
+                          setU((qu as ShowUnit) ?? ask.unit);
+                          setSure(false);
+                        }}
+                      >
+                        {lbl}
+                      </button>
+                    );
+                  })}
+                  <button type="button" className="chip plain" disabled={busy} onClick={() => onAnswer(1, "ks")}>
+                    {t("pk.piece")}
+                  </button>
+                </div>
+              </div>
+            )}
+            <p className="meta sm">{t("pk.nOf", { i: index, n: total })}</p>
+          </div>
+          <div className="sh-foot">
+            {sure ? (
+              <div className="pq-sure" role="alert">
+                <b>{t("pk.sure", { size: packLabel(pv, pu) })}</b>
+                <div className="sh-act">
+                  <Btn cls="soft" onClick={() => setSure(false)}>
+                    {t("pk.fix")}
+                  </Btn>
+                  <Btn cls="pri" disabled={busy} onClick={save}>
+                    {t("pk.yes")}
+                  </Btn>
+                </div>
+              </div>
+            ) : (
+              <Btn cls="pri full" disabled={busy || !ok} onClick={save}>
+                {ok ? t("pk.saveSize", { size: packLabel(pv, pu) }) : t("pk.save")}
+              </Btn>
+            )}
+          </div>
+        </>
+      )}
+    </Sheet>
   );
 }
 

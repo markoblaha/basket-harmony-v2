@@ -597,6 +597,8 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "li.forMeSet": "{name}: {qty} extra",
   "li.allHome": "all set",
   "li.recipeAmountNote": "Recipe amounts change with the recipe's servings. Need more? Tap For me too.",
+  "pk.byReceipts": "From receipts",
+  "pk.saveSize": "Save {size}",
   "pk.title": "How much is in the pack?",
   "pk.whyRecipe": "Check the label – it makes recipe estimates more accurate.",
   "pk.why": "Check the label – after the receipt the app remembers it for the product.",

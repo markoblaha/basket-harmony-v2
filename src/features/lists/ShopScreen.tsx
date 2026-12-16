@@ -36,7 +36,7 @@ import { RecipeMark, listRecipeMarks } from "./recipeMarks";
 import { shopGroups, shopKeyOf, type ShopGroup } from "./recipeSections";
 import { FinishScreen } from "./FinishScreen";
 import { packCandidates, packLabel, type PackUnit } from "./packAsk";
-import { PackQuestion, usePackPlan } from "./PackQuestion";
+import { PackSheet, usePackPlan } from "./PackQuestion";
 
 export function ago(iso: string) {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -196,6 +196,9 @@ export function ShopScreen({
   const asking = (key: string) => !!askOf(key) && !answerOf(key) && !plan.skipped.has(key);
   const [q, setQ] = useState<string | null>(null);
   const qAsk = q ? askOf(q) : undefined;
+  const qItem = q ? allGroups.find((x) => x.key === q)?.items[0] : undefined;
+  const qEst = qItem ? estimator.est(qItem, storeKey) : null;
+  const qProduct = qEst ? qEst.price.product.brand || qEst.price.product.name : null;
   const answer = (key: string, value: number, unit: PackUnit) => {
     const grp = allGroups.find((x) => x.key === key);
     const it = grp?.items[0];
@@ -321,7 +324,7 @@ export function ShopScreen({
   const n = allKeys.size;
   return (
     <div className={`bhm bhm-full${enter ? " bhm-enter" : ""}`}>
-      <div className={`scr shop${finishing ? " sd-on" : ""}${qAsk ? " pq-on" : ""}`}>
+      <div className={`scr shop${finishing ? " sd-on" : ""}`}>
         {g && (
           <div className="bgl">
             <div className="bgb pic-trh_p" />
@@ -587,26 +590,27 @@ export function ShopScreen({
           </div>
         </div>
         <div className="dock solo">
-          {qAsk && q && asking(q) ? (
-            <PackQuestion
-              ask={qAsk}
-              emoji={estimator.emoji(qAsk.name, qAsk.key.split("|")[0])}
-              index={plan.asks.indexOf(qAsk) + 1}
-              total={plan.asks.length}
-              busy={answerPack.isPending}
-              onAnswer={(v, u) => answer(q, v, u)}
-              onSkip={() => {
-                plan.skip(q);
-                setQ(null);
-              }}
-            />
-          ) : null}
+
           <Btn cls={`${open.length ? "soft" : "pri"} full big${g ? (open.length ? " gl" : " a") : ""}`} onClick={openFinish} disabled={!done.length}>
             {/* výrobky, nie položky – rovnako ako „Zostáva“ v lište */}
             {open.length ? (done.length ? t("sp.finishLeft", { n: openKeys.size }) : t("sp.tickFirst")) : t("sp.finish")}
           </Btn>
         </div>
       </div>
+      <PackSheet
+        ask={qAsk && q && asking(q) ? qAsk : null}
+        emoji={qAsk ? estimator.emoji(qAsk.name, qAsk.key.split("|")[0]) : "basket"}
+        product={qProduct}
+        index={qAsk ? plan.asks.indexOf(qAsk) + 1 : 0}
+        total={plan.asks.length}
+        busy={answerPack.isPending}
+        onAnswer={(v, u) => q && answer(q, v, u)}
+        onSkip={() => {
+          if (q) plan.skip(q);
+          setQ(null);
+        }}
+        onClose={() => setQ(null)}
+      />
       {finishing && (
         <FinishScreen
           celebrate={finishing.celebrate}

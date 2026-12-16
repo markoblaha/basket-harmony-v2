@@ -595,6 +595,8 @@ export const skLs = {
   "li.forMeSet": "{name}: navyše {qty}",
   "li.allHome": "všetko máte",
   "li.recipeAmountNote": "Množstvo z receptov sa mení porciami receptu. Ak chceš viac, ťukni Aj pre mňa.",
+  "pk.byReceipts": "Podľa bločkov",
+  "pk.saveSize": "Uložiť {size}",
   "pk.title": "Koľko je v balení?",
   "pk.whyRecipe": "Pozri na obal – spresní to odhad receptov.",
   "pk.why": "Pozri na obal – po bločku si to appka zapamätá k výrobku.",
