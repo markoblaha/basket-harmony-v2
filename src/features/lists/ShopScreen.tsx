@@ -144,7 +144,19 @@ export function ShopScreen({
     return () => clearInterval(id);
   }, []);
   const [menu, setMenu] = useState<string | null>(null);
-  const [showDone, setShowDone] = useState(false);
+  // „V košíku“ je rozbalené: odškrtnutá položka sa tam po preškrtnutí presunie a ťukom sa vráti (návrh 16C, 16. 12.)
+  const [showDone, setShowDone] = useState(true);
+  // Zmenšená karta hore (pokyn majiteľa 16. 12.): po posune zoznamu nadol alebo po odškrtnutí; hore na začiatku
+  // zoznamu alebo ťuknutím na kartu sa roztiahne.
+  const [compact, setCompact] = useState(false);
+  const scRef = useRef<HTMLDivElement>(null);
+  const lastSt = useRef(0);
+  const onScroll = () => {
+    const st = scRef.current?.scrollTop ?? 0;
+    if (st < 4) setCompact(false);
+    else if (st > lastSt.current + 2 && st > 24) setCompact(true);
+    lastSt.current = st;
+  };
   // Koncová obrazovka: celebrate = všetko kúpené (taška), inak ručné ukončenie s nekúpenými.
   const [finishing, setFinishing] = useState<{ celebrate: boolean } | null>(null);
   const openFinish = () => setFinishing({ celebrate: open.length === 0 });
@@ -270,9 +282,12 @@ export function ShopScreen({
     // Omyl sa dá vrátiť cez „Späť k nákupu“ a odškrtnutie položky v zozname.
     const last = !openGroups.some((x) => x.key !== key && !pend[x.key]);
     setPend((x) => ({ ...x, [key]: "on" }));
+    setCompact(true);
+    // Preškrtnutá položka s fajkou ostane na mieste ~2 s (návrh 16C, pokyn majiteľa 16. 12.), potom sa zbalí a presunie
+    // do „V košíku“ na konci. Pri poslednej položke kratšie – hneď príde koniec nákupu.
     timers.current[key] = [
-      setTimeout(() => setPend((x) => (x[key] ? { ...x, [key]: "out" } : x)), reduce ? 250 : last ? 300 : 750),
-      setTimeout(() => commit(key), reduce ? 300 : last ? 420 : 1120),
+      setTimeout(() => setPend((x) => (x[key] ? { ...x, [key]: "out" } : x)), reduce ? 1200 : last ? 900 : 1850),
+      setTimeout(() => commit(key), reduce ? 1250 : last ? 1050 : 2220),
     ];
   };
 
@@ -313,7 +328,7 @@ export function ShopScreen({
             <div className="veil" />
           </div>
         )}
-        <div className="sc" onClick={() => menu && setMenu(null)}>
+        <div className="sc" ref={scRef} onScroll={onScroll} onClick={() => menu && setMenu(null)}>
           <header className="nb shopnb sbn">
             <ShopBar
               storeKey={storeKey}
@@ -328,6 +343,8 @@ export function ShopScreen({
               help={<HelpBtn screen="m-shop" />}
               onEdit={onEdit}
               onClose={close}
+              compact={compact}
+              onExpand={() => setCompact(false)}
             />
           </header>
           <div className="body">
