@@ -226,3 +226,8 @@
 .bhm .pline .rcpt { max-width: 100%; }
 /* „na recepty už 600 ml“ pri položke navyše – tichý text, nie štítok */
 :is(html, html.g[data-pal]) .bhm .sub .note:has(.rhave) { background: none; box-shadow: none; padding: 0; color: var(--sec); font-weight: 600; }
+/* pri pridávaní sa „Položky navyše“ posunú hore pod lištu (ListView, bod 11) */
+.bhm .rgrp.own { scroll-margin-top: calc(var(--sat, 0px) + 70px); }
+.bhm .win-own { --t: 148 156 176; padding: 4px 4px 10px; }
+.bhm .win-own .own-th { width: 40px; height: 40px; border-radius: 13px; }
+.bhm .win-own .own-th .ico { width: 20px; height: 20px; }

@@ -156,6 +156,22 @@ export function ListView({
     return () => clearTimeout(tm);
   }, [landed]);
 
+  // Pridanie bublinou „Často kupuješ“ alebo písaním (bod 11, pokyn majiteľa 16. 12.): pri zozname s receptami sa
+  // obrazovka posunie tak, že hlavička „Položky navyše“ je hore pod lištou (nové položky sú na jej začiatku). Keď už
+  // hore je, ďalšie pridania obrazovkou nehýbu – len zasvieti pridaný riadok. Pod sekciu sa pridá voľné miesto, aby
+  // sa dala posunúť až hore aj na konci zoznamu.
+  const ownRef = useRef<HTMLElement>(null);
+  const [ownPad, setOwnPad] = useState(false);
+  useEffect(() => {
+    const el = ownRef.current;
+    if (!landed || typing || !el) return;
+    const nav = document.querySelector(".bhm .nb")?.getBoundingClientRect().bottom ?? 0;
+    const top = el.getBoundingClientRect().top;
+    if (top >= nav - 6 && top < nav + 60) return;
+    setOwnPad(true);
+    requestAnimationFrame(() => el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  }, [landed]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Odškrtnuté položky sa odstránia až po chvíli – dovtedy sa dá Vrátiť.
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const pendingDel = useRef<{ ids: string[]; tm: ReturnType<typeof setTimeout> } | null>(null);
@@ -362,6 +378,19 @@ export function ListView({
   const winList = (
     <>
       {failLst}
+      {loose.length > 0 && recipeLines.length > 0 && (
+        <div className="rsec-head win-own">
+          <span className="rsec-th own-th">
+            <I n="basket" w="bold" />
+          </span>
+          <span className="own-t">
+            <b>{t("li.ownItems")}</b>
+            <small>
+              <span>{t("li.outsideRecipes", { items: tn("li.items", loose.length) })}</span>
+            </small>
+          </span>
+        </div>
+      )}
       {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, ownNote(it), true))}</div>}
       {recipeLines.length > 0 && (
         <>
@@ -534,7 +563,12 @@ export function ListView({
               )}
               {loose.length > 0 &&
                 (sections.length > 0 ? (
-                  <section className="rgrp own" aria-label={t("li.ownItems")}>
+                  <section
+                    ref={ownRef}
+                    className="rgrp own"
+                    aria-label={t("li.ownItems")}
+                    style={ownPad ? { minHeight: `calc(100dvh - ${dockH}px - var(--sat, 0px) - 84px)` } : undefined}
+                  >
                     <div className="rsec-head">
                       <span className="rsec-th own-th">
                         <I n="basket" w="bold" />
