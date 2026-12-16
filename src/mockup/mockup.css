@@ -2345,7 +2345,7 @@
 }
 .bhm .cart-hint { margin: -4px 4px 10px; font-size: 13px; color: var(--ter); }
 .bhm .scr.shop .row.ck .stk { background-image: linear-gradient(color-mix(in srgb, currentColor 75%, transparent), color-mix(in srgb, currentColor 75%, transparent));
-  background-position: 0 58%; background-size: 0 1.5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: mk-f-strike-soft var(--dur-3) .18s var(--ease-out) forwards; }
+  background-position: 0 58%; background-size: 0 1.5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: mk-f-strike-soft 280ms .18s cubic-bezier(.2, .8, .2, 1) forwards; }
 @keyframes mk-f-strike-soft { to { background-size: 100% 1.5px; } }
 .bhm .cart-lst .row.done .tx > b { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--sec) 70%, transparent); color: var(--sec); font-weight: 600; }
 .bhm .cart-lst .row.done .tx .sub { color: var(--ter); }

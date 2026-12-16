@@ -362,9 +362,14 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     expect(mk.color !== "rgb(255, 255, 255)" && /inset/.test(mk.sh), `krúžok receptu je stále plný: ${JSON.stringify(mk)}`);
     // ťuknutie: fajka + jemné preškrtnutie cez stred názvu
     await shopRow(/^Vajcia/).first().click();
-    await page.waitForTimeout(450);
-    const strike = await page.locator(".scr.shop .row.ck .stk").first().evaluate((el) => getComputedStyle(el).backgroundSize);
-    expect(/1\.5px/.test(strike) && !/^0px/.test(strike), `preškrtnutie pri ťuknutí: ${strike}`);
+    const stk = page.locator(".scr.shop .row.ck .stk").first();
+    await stk.waitFor({ timeout: 3000 });
+    const strike = await stk.evaluate((el) => new Promise((res) => {
+      const t0 = performance.now(), seen = [];
+      const tick = () => { const c = getComputedStyle(el); seen.push(`${Math.round(performance.now() - t0)}:${c.backgroundSize}:${c.animationName}`); if (/^\d*[1-9]\d*(\.\d+)?(px|%) 1\.5px/.test(c.backgroundSize) && !/^0px/.test(c.backgroundSize) || performance.now() - t0 > 600) res(seen.slice(-1)[0] + (seen.length > 1 ? "" : "")); else requestAnimationFrame(tick); };
+      tick();
+    }));
+    expect(/:\S+ 1\.5px:/.test(strike) && !/:0px /.test(strike), `preškrtnutie pri ťuknutí: ${strike}`);
     await page.locator(".scr.shop .row.ck").first().screenshot({ path: path.join(OUT, "tuk-preskrtnutie.png") });
     await until(async () => !(await rowsOf(listId)).some((r) => /^vajc/i.test(r.name)), "vajcia sa znova nekúpili", 15000);
     await page.locator(".tgl-g").scrollIntoViewIfNeeded();
