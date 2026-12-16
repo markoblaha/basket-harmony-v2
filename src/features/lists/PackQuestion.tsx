@@ -3,7 +3,8 @@
  * a kontrola nezvyčajnej veľkosti („Naozaj 1 kg?“). Rovnaký výber je v otázke počas nákupu (PackQuestion)
  * aj v detaile položky (Spresniť veľkosť balenia). Výber, na čo sa pýtať, je v packAsk.ts.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { t } from "@/i18n";
 import { E, I } from "@/mockup/ui";
 import { useToast } from "@/components/toast";
@@ -11,7 +12,7 @@ import { parseAmount } from "@/features/receipts/format";
 import { useSetProductSize } from "@/features/analytics/api";
 import { errorMessage } from "@/lib/errors";
 import type { Estimate } from "./itemCatalog";
-import { packLabel, packOdd, packOptions, type PackAsk, type PackUnit } from "./packAsk";
+import { packLabel, packOdd, packOptions, packStart, packWheel, type PackAsk, type PackUnit } from "./packAsk";
 
 export function PackPicker({
   unit,
@@ -99,7 +100,76 @@ export function PackPicker({
   );
 }
 
-/** Otázka počas nákupu po odškrtnutí veci, ktorej balenie appka nepozná. Neblokuje – nákup ide ďalej. */
+/**
+ * Koliesko ako na iPhone: posunom prsta sa vyberie hodnota v strede (scroll-snap), ťuk na hodnotu ju vyberie,
+ * šípky hore/dole na klávesnici tiež. Hodnoty sú len v rozumnom rozpätí pre daný výrobok (packWheel).
+ */
+const ROW = 40;
+function Wheel({ values, value, onChange, unit, label }: { values: number[]; value: number; onChange: (v: number) => void; unit: PackUnit; label: string }) {
+  const el = useRef<HTMLDivElement>(null);
+  const idx = Math.max(0, values.indexOf(value));
+  const settle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // na začiatku a po zmene jednotky: vybraná hodnota v strede bez animácie
+  useLayoutEffect(() => {
+    if (el.current) el.current.scrollTop = idx * ROW;
+  }, [values]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => void (settle.current && clearTimeout(settle.current)), []);
+  const go = (i: number) => {
+    const j = Math.min(values.length - 1, Math.max(0, i));
+    el.current?.scrollTo({ top: j * ROW, behavior: "smooth" });
+    onChange(values[j]!);
+  };
+  return (
+    <div className="pw">
+      <div className="pw-sel" aria-hidden="true" />
+      <div
+        ref={el}
+        className="pw-s"
+        role="listbox"
+        tabIndex={0}
+        aria-label={label}
+        aria-activedescendant={`pw-${unit}-${values[idx]}`}
+        onScroll={(e) => {
+          const top = e.currentTarget.scrollTop;
+          const i = Math.min(values.length - 1, Math.max(0, Math.round(top / ROW)));
+          if (values[i] !== value) {
+            onChange(values[i]!);
+            try {
+              navigator.vibrate?.(4);
+            } catch {
+              /* bez vibrácie */
+            }
+          }
+          if (settle.current) clearTimeout(settle.current);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") (e.preventDefault(), go(idx + 1));
+          if (e.key === "ArrowUp") (e.preventDefault(), go(idx - 1));
+        }}
+      >
+        {values.map((v, i) => (
+          <div
+            key={v}
+            id={`pw-${unit}-${v}`}
+            role="option"
+            aria-selected={i === idx}
+            className={`pw-o${i === idx ? " on" : Math.abs(i - idx) === 1 ? " n1" : ""}`}
+            onClick={() => go(i)}
+          >
+            {packLabel(v, unit)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Otázka počas nákupu po odškrtnutí veci, ktorej balenie appka nepozná (bod 5, pokyn majiteľa 16. 12.): okno v strede
+ * obrazovky ako na iPhone, pozadie jemne rozmazané. „Koľko je v balení?“ + Preskočiť, veta „Pozri na obal…“, jednotky,
+ * koliesko s najpravdepodobnejšou veľkosťou už nastavenou (stačí ťuknúť Potvrdiť), balenia z bločkov ako bubliny
+ * a „Predáva sa na kusy“. Pri tovare na kusy (plienky 30 / 60 ks) sa pýta na počet kusov – pre férové porovnanie cien.
+ */
 export function PackQuestion({
   ask,
   emoji,
@@ -108,7 +178,6 @@ export function PackQuestion({
   busy,
   onAnswer,
   onSkip,
-  gl = "",
 }: {
   ask: PackAsk;
   emoji: string;
@@ -117,30 +186,66 @@ export function PackQuestion({
   busy: boolean;
   onAnswer: (value: number, unit: PackUnit) => void;
   onSkip: () => void;
-  /** Trieda skla v sklenenom vzhľade („ glass2“). */
   gl?: string;
 }) {
-  return (
-    <section className={`card pq${gl}`} aria-label={t("pk.title")}>
-      <div className="pq-h">
-        <span className="th">
-          <E k={emoji} />
-        </span>
-        <div className="grow">
-          <b>{t("pk.title")}</b>
-          <small>
-            <span className="pq-n">{ask.name}</span> · {ask.recipe ? t("pk.whyRecipe") : t("pk.why")}
-          </small>
+  const units: PackUnit[] = ask.unit === "ks" ? ["ks", "g", "ml"] : ask.unit === "ml" ? ["ml", "g", "ks"] : ["g", "ml", "ks"];
+  const [u, setU] = useState<PackUnit>(ask.unit);
+  const opts = u === ask.unit ? ask.options : packOptions(u, [], null);
+  const values = useMemo(() => packWheel(u, opts), [u, opts.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [v, setV] = useState(() => packStart(ask.options));
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.querySelector<HTMLElement>(".pw-s")?.focus({ preventScroll: true });
+  }, [ask.key]);
+  const pickUnit = (x: PackUnit) => {
+    setU(x);
+    setV(packStart(x === ask.unit ? ask.options : packOptions(x, [], null)));
+  };
+  return createPortal(
+    <div className="bhm bhm-ovl pqd-ovl">
+      <div className="pqd-scrim" aria-hidden="true" />
+      <div ref={box} className="pqd" role="alertdialog" aria-modal="true" aria-labelledby="pqd-t" aria-describedby="pqd-d">
+        <div className="pqd-h">
+          <span className="th">
+            <E k={emoji} />
+          </span>
+          <div className="grow">
+            <b id="pqd-t">{t(u === "ks" ? "pk.titleKs" : "pk.title")}</b>
+            <small>{[ask.name, ask.product && ask.product !== ask.name ? ask.product : null].filter(Boolean).join(" · ")}</small>
+          </div>
+          <button type="button" className="pqd-skip" onClick={onSkip}>
+            {t("pk.skip")}
+          </button>
         </div>
-      </div>
-      <PackPicker key={ask.key} unit={ask.unit} options={ask.options} busy={busy} onPick={onAnswer} idKey={ask.key} />
-      <div className="pq-f">
-        <span>{t("pk.nOf", { i: index, n: total })}</span>
-        <button type="button" className="chip plain" onClick={onSkip}>
-          {t("pk.skip")}
+        <p id="pqd-d" className="pqd-d">
+          {t("pk.lookPack")}
+        </p>
+        <div className="seg pqd-u" role="radiogroup" aria-label={t("pk.unitAria")}>
+          {units.map((x) => (
+            <button type="button" key={x} role="radio" aria-checked={u === x} className={u === x ? "on" : ""} onClick={() => pickUnit(x)}>
+              {x}
+            </button>
+          ))}
+        </div>
+        <Wheel key={u} values={values} value={v} onChange={setV} unit={u} label={t("pk.title")} />
+        <div className="chips wrap pqd-c">
+          {u === ask.unit &&
+            ask.options.map((o) => (
+              <button type="button" key={o} className={`chip plain${o === v ? " on" : ""}`} disabled={busy} onClick={() => onAnswer(o, u)}>
+                {packLabel(o, u)}
+              </button>
+            ))}
+          <button type="button" className="chip plain" disabled={busy} onClick={() => onAnswer(1, "ks")}>
+            {t("pk.piece")}
+          </button>
+        </div>
+        <button type="button" className="btn pri full pqd-ok" disabled={busy || !v} onClick={() => onAnswer(v, u)}>
+          {t("pk.confirm", { size: packLabel(v, u) })}
         </button>
+        {total > 1 && <span className="pqd-n">{t("pk.nOf", { i: index, n: total })}</span>}
       </div>
-    </section>
+    </div>,
+    document.body,
   );
 }
 

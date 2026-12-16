@@ -464,6 +464,24 @@
 .lp-d { font-size: 13px; font-weight: 600; color: var(--sec); white-space: nowrap; flex: none; }
 .lp-ck { width: 22px; height: 22px; flex: none; color: var(--pri); opacity: 0; transition: opacity var(--dur-2); }
 .lp-o.on .lp-ck { opacity: 1; }
+/* Bod 6 (16. 12.): vybraný zoznam má oranžový rámik; predvolený nový zoznam má štítok „Predvolené“ a „Názov zmeníš nižšie“;
+   karta existujúceho zoznamu (6B): recepty pod sebou s krúžkami, po výbere „+ tento recept“, počet položiek */
+.lpick { overflow: visible; gap: 2px; }
+.lp-o { border-radius: 14px; align-items: flex-start; }
+.lp-o .lp-th, .lp-o .lp-ph { margin-top: 2px; }
+.lp-o .lp-d, .lp-o .lp-ck { align-self: center; }
+.lp-o.on { box-shadow: inset 0 0 0 1.5px var(--acc) !important; background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.lp-bt { display: flex; align-items: center; gap: 8px; }
+.lp-badge { font-style: normal; font-size: 10px; font-weight: 750; letter-spacing: .5px; text-transform: uppercase; color: var(--acc);
+  padding: 2px 7px; border-radius: 99px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 55%, transparent); flex: none; }
+.lp-t small.lp-edit { display: inline-flex; align-items: center; gap: 5px; color: var(--acc); font-weight: 650; margin-top: 2px; white-space: normal; }
+.lp-edit .ico { width: 13px; height: 13px; }
+.lp-r { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.3; color: var(--sec); min-width: 0; margin-top: 2px; }
+.lp-r > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-r .rmk { min-width: 17px; height: 17px; font-size: 9.5px; }
+.lp-plus { color: var(--acc); font-weight: 650; }
+.lp-plus .ico { width: 13px; height: 13px; margin: 0 2px; }
+.lp-t small:last-child { margin-top: 3px; }
 .homepick { display: flex; flex-direction: column; gap: 8px; }
 .homepick .hrow { display: flex; flex-wrap: wrap; gap: 8px; }
 .hchip { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px 6px 11px; border-radius: 99px; font-size: 15px; font-weight: 650; line-height: 1.2; text-align: left; color: var(--fg); transition: background-color var(--dur-2), box-shadow var(--dur-2); }

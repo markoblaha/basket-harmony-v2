@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Estimate, FoodHint, Resolved } from "./itemCatalog";
-import { PACK_MAX, packCandidates, packLabel, packOdd, packOptions } from "./packAsk";
+import { PACK_MAX, countPacked, estPack, packCandidates, packStart, packWheel, packLabel, packOdd, packOptions } from "./packAsk";
 
 type It = { id: string; name: string; quantity: number | null; unit: string | null; category_id: string; needs?: unknown };
 const item = (id: string, name: string, extra: Partial<It> = {}): It => ({ id, name, quantity: 1, unit: null, category_id: "deli_chilled", ...extra });
@@ -100,5 +100,32 @@ describe("packOptions, packLabel, packOdd", () => {
     expect(packOdd(5, "g")).toBe(true);
     expect(packOdd(150, "g")).toBe(false);
     expect(packOdd(6, "ks")).toBe(false);
+  });
+});
+
+describe("estPack – balenie v bubline", () => {
+  it("balenie z bločkov, vážené v kg, bežné balenie nie", () => {
+    expect(estPack({ perKg: false, approx: false, size: { ml: 1000 } })).toBe("1 l");
+    expect(estPack({ perKg: false, approx: false, size: { ks: 10 } })).toBe("10 ks");
+    expect(estPack({ perKg: false, approx: true, size: { g: 500 } })).toBeNull();
+    expect(estPack({ perKg: true, approx: false, kg: 1 })).toBe("1 kg");
+    expect(estPack({ perKg: false, approx: false })).toBeNull();
+  });
+});
+
+describe("koliesko balení (bod 5)", () => {
+  it("rozpätie okolo návrhov, návrhy sú v ňom, predvolený stredný návrh", () => {
+    const w = packWheel("g", [400, 500, 750]);
+    expect(w[0]).toBeGreaterThanOrEqual(100);
+    expect(w.at(-1)).toBeLessThanOrEqual(3000);
+    expect(w).toEqual(expect.arrayContaining([400, 500, 750]));
+    expect(packStart([400, 500, 750])).toBe(500);
+  });
+  it("plienky sa pýtajú na kusy, 30 aj 60 sú na koliesku", () => {
+    expect(countPacked("Plienky Pampers 4", "baby")).toBe(true);
+    expect(countPacked("Dojčenské mlieko", "baby")).toBe(false);
+    expect(countPacked("Toaletný papier", "household_cleaning")).toBe(true);
+    expect(countPacked("Maslo", "dairy_eggs")).toBe(false);
+    expect(packWheel("ks", [30, 44, 60])).toEqual(expect.arrayContaining([30, 44, 60]));
   });
 });

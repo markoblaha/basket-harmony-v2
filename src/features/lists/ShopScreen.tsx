@@ -306,7 +306,7 @@ export function ShopScreen({
   const n = allKeys.size;
   return (
     <div className={`bhm bhm-full${enter ? " bhm-enter" : ""}`}>
-      <div className={`scr shop${finishing ? " sd-on" : ""}${qAsk ? " pq-on" : ""}`}>
+      <div className={`scr shop${finishing ? " sd-on" : ""}`}>
         {g && (
           <div className="bgl">
             <div className="bgb pic-trh_p" />

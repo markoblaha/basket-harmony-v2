@@ -557,6 +557,8 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "rk.toBuy": "{items} to buy · ~{price}",
   "rk.toBuyNoPrice": "{items} to buy",
   "rk.whereAdd": "Where to add",
+  "rk.defaultBadge": "Default",
+  "rk.renameBelow": "You can rename it below",
   "rk.newList": "New list",
   "rk.listName": "List name",
   "rk.whichDay": "For which day",

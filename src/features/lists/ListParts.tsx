@@ -23,6 +23,13 @@ import type { AddOutcome } from "./useSmartAdd";
 import { recipeAmount } from "./amounts";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { PackRefine, packUnknown } from "./PackQuestion";
+import { estPack } from "./packAsk";
+
+/** Bublina: balenie a jeho cena („1 l · ~0,99 €“), bez balenia len cena. */
+const bubblePrice = (e: Estimate) => {
+  const p = estPack(e);
+  return p ? `${p} · ~${eur(e.v)}` : `~${eur(e.v)}`;
+};
 
 /* ------------------------------------------------------------------ množstvo (mockup logic.js) */
 export const unitOf = (u: string | null | undefined) => (u === "bal" ? "bal" : u || "ks");
@@ -439,7 +446,7 @@ export function Composer({
       return ctx.measureText(text).width + (parseFloat(cs.letterSpacing) || 0) * text.length;
     };
     const e = estimator.est({ name: p.name, quantity: null, unit: null }, listStore);
-    const sub = e ? `~${eur(e.v)}` : t("li.noPrice");
+    const sub = e ? bubblePrice(e) : t("li.noPrice");
     // ikona 30 + medzera 9 + okraje 9 a 14 (.bb-m) + 2 px rezerva na zaokrúhlenie
     return 64 + Math.max(textW(nameEl, p.name), textW(subEl, sub));
   };
@@ -462,7 +469,8 @@ export function Composer({
       // vrátené (zmazané) veci sú v tomto zozname až na konci radu, ostatné podľa toho, ako často sa kupujú
       const free = poolRef.current.filter((p) => !inList(p.name));
       const late = (p: { name: string }) => demoted.current.has(itemKey(p.name));
-      return [...free.filter((p) => !late(p)).slice(0, 8), ...free.filter(late)].map(freqChip);
+      // bod 15A (pokyn majiteľa 16. 12.): desať bublín v jednom posuvnom rade
+      return [...free.filter((p) => !late(p)).slice(0, 10), ...free.filter(late)].map(freqChip);
     }
     const parts = chunks(t0);
     if (parts.length > 1) {
@@ -920,7 +928,7 @@ export function Composer({
       if (it) sub.push(t("li.inList"));
       if (q0) sub.push(`${it ? "+" : ""}${fmtQty(q0, c.u)}`);
       if (c.tag) sub.push(c.tag);
-      sub.push(e ? `~${eur(e.v)}` : t("li.noPrice"));
+      sub.push(e ? bubblePrice(e) : t("li.noPrice"));
     }
     const showIcon = c.kind !== "typed" || c.rec;
     const bu = b?.u ? unitOf(b.u) : "ks";

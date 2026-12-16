@@ -21,7 +21,8 @@ import { Btn, eur, relDay } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes, useSetPlanStatus } from "./api";
 import { recipeTime } from "./logic";
 import { art, clearOnce, fullCost, homeOf, recipeRows, useHave } from "./mk";
-import { useEstimator } from "@/features/lists/estimate";
+import { useEstimator, useListEstimates } from "@/features/lists/estimate";
+import { RecipeMark, tripRecipes } from "@/features/lists/recipeMarks";
 import type { Recipe } from "./types";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -236,6 +237,8 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   }, [open, r.name]);
   const [day, setDay] = useState<string | null>(null);
   const L = lists.find((l) => l.id === lid);
+  // počet položiek v kartách zoznamov (bod 6B) – z tej istej pamäte položiek ako detail zoznamu
+  const counts = useListEstimates(household.id, lists, open);
   const allRows = recipeRows(r, portions, recipes.find, est, isHome);
   const cand = allRows.filter((x) => !x.home);
   // Čo sa nekúpi, lebo to máte doma – tu sa to dá ešte prepnúť (napr. múku máte v Čo mám doma, ale práve došla).
@@ -298,18 +301,32 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
           {/* Zoznamy po riadkoch s fotkami a názvami receptov, ktoré už v nich sú (pokyn majiteľa 15. 12.: dva
               „Nákupy na recepty“ sa inak nedali rozlíšiť). Jeden riadok na zoznam, aby sa okno zmestilo na obrazovku. */}
           <div className="lpick" role="radiogroup" aria-label={t("rk.whereAdd")}>
-            <button type="button" role="radio" aria-checked={lid === null} className={`lp-o${lid === null ? " on" : ""}`} onClick={() => setLid(null)}>
+            {/* Bod 6 (pokyn majiteľa 16. 12.): predvolený je nový zoznam s názvom receptu – zvýraznený, aby bolo jasné,
+                čo sa stane bez ďalšieho ťuknutia; názov sa dá zmeniť v poli nižšie. */}
+            <button type="button" role="radio" aria-checked={lid === null} className={`lp-o lp-def${lid === null ? " on" : ""}`} onClick={() => setLid(null)}>
               <span className="lp-th lp-new">
                 <I n="plus" w="bold" />
               </span>
               <span className="lp-t">
-                <b>{t("rk.newList")}</b>
+                <b className="lp-bt">
+                  {t("rk.newList")}
+                  <em className="lp-badge">{t("rk.defaultBadge")}</em>
+                </b>
+                <small>„{title}“</small>
+                {lid === null && (
+                  <small className="lp-edit">
+                    <I n="pencil-simple" w="bold" />
+                    {t("rk.renameBelow")}
+                  </small>
+                )}
               </span>
               <I n="check-circle" cls="lp-ck" />
             </button>
             {lists.map((l) => {
               const names = listRecipeNames(l.id, plans);
               const trip = recipeTrip(l.name, names);
+              const marks = tripRecipes([], trip.recipes);
+              const n = counts.get(l.id)?.n;
               const pics = names.slice(0, 3).map((n) => {
                 const p = plans.find((x) => x.list_id === l.id && x.recipe_name === n);
                 const rr = p ? recipes.find(p.recipe_key) : undefined;
@@ -337,9 +354,22 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
                     </span>
                   )}
                   <span className="lp-t">
-                    {/* názov ako všade v appke („Nákup na 2 recepty“, „Lidl“) a pod ním recepty, ktoré už v ňom sú */}
+                    {/* názov ako všade v appke („Nákup na 2 recepty“, „Lidl“), pod ním recepty, ktoré už v ňom sú, so svojimi
+                        krúžkami (karta 6B); po výbere aj „+ tento recept“ – vidno, ako bude zoznam vyzerať */}
                     <b>{listName(l)}</b>
-                    {trip.recipes.length > 0 && <small>{trip.recipes.map(plainDish).join(", ")}</small>}
+                    {marks.map((m) => (
+                      <span className="lp-r" key={m.name}>
+                        <RecipeMark r={m} />
+                        <span>{plainDish(m.name)}</span>
+                      </span>
+                    ))}
+                    {lid === l.id && !names.includes(r.name) && (
+                      <span className="lp-r lp-plus">
+                        <I n="plus" w="bold" />
+                        <span>{plainDish(r.name)}</span>
+                      </span>
+                    )}
+                    {n != null && <small>{tn("li.items", n)}</small>}
                   </span>
                   {l.planned_for && <span className="lp-d">{relDay(l.planned_for)}</span>}
                   <I n="check-circle" cls="lp-ck" />
