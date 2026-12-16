@@ -14,6 +14,7 @@ import type { Json } from "@/lib/database.types";
 import { injectBookPics } from "./kniha";
 import { FOODS } from "./foods";
 import { pageTimeText, type Need } from "./logic";
+import { pageBounds } from "./filter";
 import { CATEGORY_IDS, TAXONOMY } from "./catalog";
 import type { BookCheck, Ingredient, Meat, QA, Recipe, RecipeCategory, Step } from "./types";
 import { bigGet, bigSet } from "@/lib/bigCache";
@@ -198,6 +199,8 @@ export function useBookRecipes(enabled = true) {
             active: r.active_minutes ?? undefined,
             // Čas a náročnosť presne tak, ako ich ukazuje stránka zdroja (verification.page); bez nich sa neukážu.
             pageTime: pageTimeText(pageOf({ page: r.page }).time),
+            pageMax: pageBounds(pageOf({ page: r.page }).time).max,
+            pageMin: pageBounds(pageOf({ page: r.page }).time).min,
             pageDiff: pageOf({ page: r.page }).difficulty,
             wait: r.wait ?? undefined,
             scale: (r.scale ?? undefined) as "free" | "piece" | "whole" | undefined,

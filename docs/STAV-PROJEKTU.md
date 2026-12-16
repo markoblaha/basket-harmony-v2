@@ -1,6 +1,21 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Hľadanie a filter receptov (16. 12., bod 13, pokyn majiteľa z komentára v návrhovom dokumente, testovacia):**
+- *Kde:* hlavná stránka Receptov (Kniha receptov) aj každá kategória / rýchly výber / zdroj (`CollectionPage`). Pod veľkým
+  nadpisom pole „Hľadať v kategórii Polievky“ (hľadá len v nej) a vedľa tlačidlo filtra s odznakom počtu zapnutých volieb;
+  pole s podkategóriami sa pri posúvaní prilepí pod hornú lištu (`RecipeSearchBar` v `recipes/RecipeFilter.tsx`, `.bhm.rfb`
+  v `mockup/adapt.css`). Zapnuté voľby sú bubliny s × nad výsledkami (neprilepujú sa – lišta by mala 3 riadky).
+- *Filter* (okno, `filter.ts`): zoradenie **Z toho, čo mám / Najrýchlejšie / Najlacnejšie** (tlačidlá sa presunuli sem
+  z kategórie), čas do 30 min / 1 h / 2 h, náročnosť, mäso, bez alergénu (6 hlavných + „Ďalšie“). Tlačidlo ukáže počet
+  („Ukázať 97 receptov“). Jeden filter pre celú knihu, platí do zatvorenia appky (sessionStorage `bh.recipeFilter`).
+  Na hlavnej stránke zapnutý filter ukáže výsledky namiesto knihy; „Späť na knihu“ filter zruší.
+- *Len skutočné údaje:* čas a náročnosť receptu z knihy len zo stránky zdroja (`book.pageMax/pageMin` z `verification.page.time`;
+  „< 45 min“ = najviac 45, „> 60 min“ = horná hranica neznáma); recept bez nich filtrom času/náročnosti neprejde
+  (náročnosť uvádza len ~500 z 1 430 receptov – okno to hovorí). „Bez alergénu“ vyradí aj recept so surovinou bez údaja.
+  „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
+- Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
 
 **Vianočné recepty a zemiakový šalát s majonézou (15. 12., pokyn majiteľa, `davka34`, batch 62, len testovacia DB):**
 - *Kontrola, čo už kniha má:* šošovicová (5×), fazuľová (4×), kapustová (Apetit), vianočná kapustnica, vianočná rybacia

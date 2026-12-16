@@ -2343,6 +2343,29 @@
 .bhm .dock .field input::placeholder, .bhm .search input::placeholder { font-size: 15px; letter-spacing: -.2px; }
 .bhm .seg > button { padding-left: 2px; padding-right: 2px; font-size: 12.5px; letter-spacing: -.3px; }
 }
+.bhm .rfb-in { display: flex; flex-direction: column; gap: 10px; padding: 2px 18px 10px; }
+.bhm .rfb-row { display: flex; gap: 8px; align-items: stretch; }
+.bhm .rfb-row > .search { flex: 1; min-width: 0; }
+.bhm .rfb-btn { position: relative; width: 54px; flex: none; border-radius: 22px; display: grid; place-items: center; background: var(--card); box-shadow: var(--sh); color: var(--fg); }
+.g .bhm .rfb-btn { border-radius: 99px; }
+.bhm .rfb-btn .ico { width: 22px; height: 22px; }
+.bhm .rfb-btn.on { color: var(--acc); }
+.bhm .rfb-btn i { position: absolute; top: 3px; right: 3px; min-width: 18px; height: 18px; border-radius: 99px; background: var(--acc); color: var(--onacc); font: 800 11px/18px system-ui, sans-serif; font-style: normal; text-align: center; padding: 0 4px; }
+.bhm .rfb-in .chips { margin: 0 -18px; padding: 2px 18px; }
+.bhm .rfb-on .chip { gap: 6px; }
+.bhm .rfb-on .chip .ico { width: 12px; height: 12px; opacity: .7; }
+.bhm .rfb-on .chip.rfb-clear { color: var(--acc); }
+.bhm .rfs-b .k { display: block; margin: 20px 0 10px; }
+.bhm .rfs-b .k:first-child { margin-top: 2px; }
+.bhm .rfs-o { display: flex; flex-wrap: wrap; gap: 8px; }
+.bhm .rfs-o .chip.rfs-more { color: var(--acc); }
+.bhm .rfs-note { font-size: 13px; line-height: 1.4; color: var(--ter); margin: 16px 0 4px; }
+.bhm .rfs-f { display: flex; gap: 10px; }
+.bhm .rfs-f .btn { flex: 1; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+.bhm .rfs-f .btn.pri { flex: 1.9; }
+.bhm .rfs-b { gap: 0; }
+.bhm .rfs-b .seg { margin: 0; }
+.bhm .rfb-act .rfb-in { padding-top: 0; padding-bottom: 4px; }
 .g { --shade: 0 1px 2px rgb(40 25 10 / .05), 0 8px 18px -10px rgb(40 25 10 / .14), 0 24px 44px -24px rgb(40 25 10 / .42);
   --mat-spec: linear-gradient(162deg, rgb(255 255 255 / .62) 0%, rgb(255 255 255 / .16) 34%, rgb(255 255 255 / 0) 58%, rgb(255 255 255 / .1) 100%);
   --mat-edge: inset 0 0 0 .5px rgb(255 255 255 / .8), inset 0 1px 0 rgb(255 255 255 / 1), inset 0 -1px 0 rgb(255 255 255 / .35);

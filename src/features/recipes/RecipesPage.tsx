@@ -23,6 +23,8 @@ import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api"
 import { VoiceSearch } from "./common";
 import { ImportSheet } from "./ImportSheet";
 import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, mergeIngredients } from "./logic";
+import { EMPTY, activeCount, passes, sortRecipes, useRecipeFilter, type RFilter } from "./filter";
+import { RecipeSearchBar } from "./RecipeFilter";
 import { MIN_SHOW } from "./catalog";
 import { RCATS, RCOLS, RCard, art, clearOnce, homeOf, isCheap, recipeRows, useRecipeFacts } from "./mk";
 import { PlanSheet } from "./sheets";
@@ -116,15 +118,28 @@ export function RecipesPage() {
   const card = (r: Recipe, list: Recipe[], wide?: boolean) => <RCard key={r.id} r={r} wide={wide} fav={favs.has(r.id)} fact={facts.get(r.id)} onOpen={() => open(r, list)} />;
 
   // Hľadanie v knihe: „niečo rýchle s kuracím“ → filtre + slová. Appka si recepty nevymýšľa.
-  const results = useMemo(() => {
-    if (!query.trim()) return null;
+  // Filter receptov (bod 13) platí aj tu: so zapnutým filtrom sa namiesto knihy ukážu recepty, ktoré mu vyhovujú.
+  const [rf, setRf] = useRecipeFilter();
+  const filtering = activeCount(rf) > 0;
+  const q0 = useMemo(() => {
     const { terms, filters } = interpretQuery(query);
-    const strong = recipes.all.filter((r) => matchesFilters(r, filters) && matchesTerms(r, terms));
-    strong.sort((a, b) => titleHits(b, terms) - titleHits(a, terms));
-    if (strong.length) return { miss: false, list: strong.slice(0, PAGE + more * PAGE), total: strong.length };
+    const pool = query.trim() ? recipes.all.filter((r) => matchesFilters(r, filters) && matchesTerms(r, terms)) : recipes.all;
+    return { terms, filters, pool };
+  }, [query, recipes.all]);
+  const results = useMemo(() => {
+    if (!query.trim() && !filtering) return null;
+    const { terms, filters, pool } = q0;
+    const strong = sortRecipes(pool.filter((r) => passes(r, rf)), rf.sort, (r) => facts.peek(r.id), query.trim() ? (r) => titleHits(r, terms) : undefined);
+    if (strong.length || !query.trim()) return { miss: false, list: strong.slice(0, PAGE + more * PAGE), total: strong.length };
     const loose = recipes.all.filter((r) => matchesFilters(r, filters) || terms.some((w) => matchesTerms(r, [w])));
     return { miss: true, list: loose.slice(0, 4), total: loose.length };
-  }, [query, more, recipes.all]);
+  }, [q0, query, filtering, rf, more, recipes.all, facts]);
+  const filterCount = (f: RFilter) => q0.pool.filter((r) => passes(r, f)).length;
+  const backToBook = () => {
+    setQ("");
+    run("");
+    setRf(EMPTY);
+  };
   const run = (v: string) => {
     setQuery(v.trim());
     setMore(0);
@@ -230,50 +245,19 @@ export function RecipesPage() {
           onChange={setSec}
         />
       </MkHeader>
+      {sec === "discover" && <RecipeSearchBar q={q} onQ={(v) => {
+            setQ(v);
+            if (!v) run("");
+          }} onSubmit={() => run(q)} onVoice={() => setVoice(true)} placeholder={t("rf.searchPh")} count={filterCount} />}
       <div className="bhm bhm-list">
         <div className="body">
           {sec === "discover" && (
             <>
-              <form
-                className={`search${g ? " glass2" : ""}`}
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  run(q);
-                  e.currentTarget.querySelector("input")?.blur();
-                }}
-              >
-                <I n="magnifying-glass" w="bold" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("rk.searchPh")} enterKeyHint="search" autoComplete="off" aria-label={t("rk.searchAria")} />
-                {q ? (
-                  <button
-                    type="button"
-                    className="m soft"
-                    onClick={() => {
-                      setQ("");
-                      run("");
-                    }}
-                    aria-label={t("rk.clear")}
-                  >
-                    <I n="x" w="bold" />
-                  </button>
-                ) : (
-                  <button type="button" className="m" onClick={() => setVoice(true)} aria-label={t("rc.voiceSearch")}>
-                    <I n="microphone" />
-                  </button>
-                )}
-              </form>
               {results ? (
                 <>
                   <div className="h2">
                     {results.miss ? t("rk.similar") : t("rk.resultsN", { n: formatNumber(results.total) })}
-                    <button
-                      type="button"
-                      className="a"
-                      onClick={() => {
-                        setQ("");
-                        run("");
-                      }}
-                    >
+                    <button type="button" className="a" onClick={backToBook}>
                       {t("rk.backToBook")}
                     </button>
                   </div>
