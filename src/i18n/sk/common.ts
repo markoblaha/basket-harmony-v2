@@ -90,7 +90,7 @@ export const skCommon = {
 
   "status.offline": "Bez signálu – zoznam funguje ďalej, zmeny sa odošlú samy po pripojení.",
   "status.reconnecting": "Obnovujem živé spojenie…",
-  "status.testEnv": "Testovacie prostredie",
+  "status.testEnv": "Kópia – nové zoznamy",
   "unit.ks": "ks",
   "unit.bal": "bal",
   "nav.request": "čaká žiadosť",

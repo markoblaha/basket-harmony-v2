@@ -78,6 +78,13 @@
   background: color-mix(in srgb, var(--fg) 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 8%, transparent);
   transition: opacity var(--dur-2, .2s), box-shadow var(--dur-2, .2s), transform var(--dur-1, .12s); }
 .bhm .rp-cards.one .rp-card { grid-template-columns: auto minmax(0, 1fr) auto; }
+/* karta + jej menu (⋯) – menu je samostatné tlačidlo, nie vnorené v karte */
+.bhm .rp-cw { position: relative; min-width: 0; display: grid; }
+/* ⋯ v riadku s porciami vpravo dole – názov receptu má celú šírku karty */
+.bhm .rp-cw.has-m .rp-ct small { padding-right: 26px; }
+.bhm .rp-cm { position: absolute; right: 2px; bottom: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 14px; color: var(--sec); }
+.bhm .rp-cm .ico { width: 20px; height: 20px; }
+.bhm .rp-cm:active { background: color-mix(in srgb, var(--fg) 10%, transparent); }
 .bhm .rp-card:active { transform: scale(.98); }
 .bhm .rp-card.on { box-shadow: inset 0 0 0 2px var(--acc); background: color-mix(in srgb, var(--acc) 12%, transparent); }
 .bhm .rp-card.dim { opacity: .55; }
@@ -201,3 +208,55 @@
 .bhm .pk-ref { display: flex; flex-direction: column; gap: 10px; }
 .bhm .pk-ref .meta { margin: 0; font-size: 13px; color: var(--sec); }
 .bhm .pk-open { align-self: flex-start; gap: 6px; margin-top: 4px; }
+
+/* Riadok položky s cenou (pokyn majiteľa 16. 12.): vpravo množstvo a pod ním suma za riadok v jemnom hranatom
+   rámčeku (14C) – rovnako pri surovinách receptov, položkách navyše aj v nákupe; vľavo pod názvom výrobok z bločku
+   so značkou bločku, pri tovare na váhu/objem €/kg či €/l, obchod. */
+.bhm .qcol { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.bhm .pbox { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 1;
+  color: var(--sec); background: color-mix(in srgb, var(--fg) 4%, transparent); box-shadow: inset 0 0 0 1px var(--line2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bhm .rp-amt > .pbox, .bhm .shamt > .pbox { margin-top: 4px; }
+.bhm .sub.pline { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: nowrap; }
+.bhm .pline .rcpt { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: var(--sec); }
+.bhm .pline .rcpt .ico { width: 13px; height: 13px; flex: none; color: var(--ter); }
+.bhm .pline .rcpt .ell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bhm .pline .pk { flex: none; font-size: 12.5px; color: var(--ter); font-weight: 600; white-space: nowrap; }
+.bhm .pline .mk { flex: none; }
+.bhm .sub.pline { flex-wrap: wrap; row-gap: 3px; }
+.bhm .pline .rcpt { max-width: 100%; }
+/* „na recepty už 600 ml“ pri položke navyše – tichý text, nie štítok */
+:is(html, html.g[data-pal]) .bhm .sub .note:has(.rhave) { background: none; box-shadow: none; padding: 0; color: var(--sec); font-weight: 600; }
+/* pri pridávaní sa „Položky navyše“ posunú hore pod lištu (ListView, bod 11) */
+.bhm .rgrp.own { scroll-margin-top: calc(var(--sat, 0px) + 70px); }
+.bhm .win-own { --t: 148 156 176; padding: 4px 4px 10px; }
+.bhm .win-own .own-th { width: 40px; height: 40px; border-radius: 13px; }
+.bhm .win-own .own-th .ico { width: 20px; height: 20px; }
+/* „Nekupuje sa – máte doma“: všetko vypísané, každá surovina raz, Kúpiť ju vráti do nákupu (bod 10) */
+.bhm .rp-home { margin-top: 10px; padding: 12px 12px 6px; border-radius: 20px; background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.bhm .rp-hh { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.bhm .rp-hh b { font-size: 15px; font-weight: 750; }
+.bhm .rp-hi { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; flex: none; color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, transparent); }
+.bhm .rp-hi .ico { width: 16px; height: 16px; }
+.bhm .rp-home ul { list-style: none; margin: 0; padding: 0; }
+.bhm .rp-home li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding-left: 40px; }
+.bhm .rp-home li + li { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 7%, transparent); }
+.bhm .rp-hn { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; color: var(--sec); }
+.bhm .rp-home .rp-hm { display: inline-flex; gap: 3px; flex: none; }
+.bhm .rp-hb { flex: none; min-height: 36px; padding: 0 12px; gap: 5px; font-size: 14px; }
+.bhm .rp-hb .ico { width: 15px; height: 15px; }
+.bhm .rp-hb { background: color-mix(in srgb, var(--fg) 8%, transparent); box-shadow: none; }
+/* naučená trasa (bod 2): appka priznáva, podľa čoho zoradila oddelenia */
+.bhm p.route-note { line-height: 1.3; display: flex; align-items: center; gap: 6px; margin: 2px 4px 0; font-size: 13px; font-weight: 600; color: var(--ter); }
+.bhm .route-note .ico { width: 14px; height: 14px; color: var(--acc); flex: none; }
+
+/* suma na karte zoznamu s pruhom pokrytia cien (bod 7, 7B) */
+.bhm .pcov { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .pcov b { font-size: 15px; font-weight: 750; color: var(--fg); }
+.bhm .pcov-bar { position: relative; width: 44px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 14%, transparent); overflow: hidden; flex: none; }
+.bhm .pcov-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--acc); }
+.bhm .pcov.full .pcov-bar { display: none; }
+.bhm .hpc .pcov, .bhm .hpc .pcov b { color: inherit; }
+/* rozpis suroviny (bod 9): riadok „Navyše“ s ikonou ceruzky na mieste značky receptu */
+.bhm .rp-xi { width: 22px; display: grid; place-items: center; color: var(--acc); }
+.bhm .rp-xi .ico { width: 15px; height: 15px; }
+.bhm .rp-xb .rp-hm { flex: 1; justify-content: center; }

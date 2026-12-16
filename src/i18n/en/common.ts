@@ -91,7 +91,7 @@ export const enCommon: Record<keyof typeof skCommon, string> = {
 
   "status.offline": "No signal – the list keeps working, changes are sent automatically when you reconnect.",
   "status.reconnecting": "Restoring live connection…",
-  "status.testEnv": "Test environment",
+  "status.testEnv": "Copy – new lists",
   "unit.ks": "pcs",
   "unit.bal": "pack",
   "nav.request": "a request is waiting",

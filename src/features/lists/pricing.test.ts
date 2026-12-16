@@ -166,7 +166,7 @@ describe("ktorá cena sa použije", () => {
 
 describe("súčet zoznamu nikdy nezamlčí, čo nevie", () => {
   it("všetko s cenou: „~X €“", () => expect(estLabel({ v: 30.6, priced: 5, n: 5 })).toMatch(/^~31/));
-  it("čiastočný súčet: „~31 € za 9 z 23“", () => expect(estLabel({ v: 30.6, priced: 9, n: 23 })).toMatch(/9.*23/));
+  it("čiastočný súčet: „~31 € · ceny 9 z 23“", () => expect(estLabel({ v: 30.6, priced: 9, n: 23 })).toMatch(/9.*23/));
   it("bez cien: prázdne, nie 0 €", () => expect(estLabel({ v: 0, priced: 0, n: 4 })).toBe(""));
   it("listTotals počíta pokrytie a hrubé odhady", () => {
     const items = [

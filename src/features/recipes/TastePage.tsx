@@ -228,7 +228,8 @@ export function TastePage() {
   );
   const shop = useCallback((r: Recipe) => setSheet({ kind: "add", r }), []);
   const plan = useCallback((r: Recipe) => setSheet({ kind: "plan", r }), []);
-  const have = useCallback((r: Recipe) => setSheet({ kind: "have", r }), []);
+  // „Doma máš X z Y“ otvorí to isté okno ako „Nákup“ – suroviny sa v ňom dajú hneď odkliknúť (bod 1, 1A)
+  const have = useCallback((r: Recipe) => setSheet({ kind: "add", r }), []);
 
   // Klávesy (počítač): ↓ ↑ medzerník, L = Chcem, Esc = zavrieť. ← → listujú fotky (Photos.tsx).
   useEffect(() => {
@@ -366,7 +367,7 @@ export function TastePage() {
             );
           })()}
       </div>
-      {sheet?.kind === "add" && <AddRecipeSheet open onClose={() => setSheet(null)} r={sheet.r} portions={sheet.r.portions} />}
+      {sheet?.kind === "add" && <AddRecipeSheet open ings onClose={() => setSheet(null)} r={sheet.r} portions={sheet.r.portions} />}
       {sheet?.kind === "plan" && <PlanSheet open onClose={() => setSheet(null)} rid={sheet.r.id} />}
       {sheet?.kind === "have" && (
         <HaveSheet

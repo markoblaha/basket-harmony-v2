@@ -13,6 +13,7 @@ import { useUserId } from "@/features/auth/AuthProvider";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useProfiles } from "@/features/household/api";
 import { estLabel, useListEstimate } from "@/features/lists/estimate";
+import { PriceCover } from "@/features/lists/ListParts";
 import { useRecipePlans, useRecipes, type RecipePlan } from "@/features/recipes/api";
 import { recipeTime } from "@/features/recipes/logic";
 import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanActions";
@@ -454,7 +455,7 @@ function useGoShop(list: ShoppingList, going: boolean) {
 function useListMeta(list: ShoppingList, open: number) {
   const { household } = useHousehold();
   const est = useListEstimate(household.id, list, open > 0);
-  return { items: tn("shop.itemCount", open), price: estLabel(est) };
+  return { items: tn("shop.itemCount", open), price: estLabel(est), est: est?.priced ? est : null };
 }
 
 /**
@@ -489,7 +490,11 @@ function NextHero({ list, open, going, plans, fresh, onMenu }: { list: ShoppingL
       </div>
       <div className="hhero-m">
         {open > 0 && <span>{meta.items}</span>}
-        {meta.price && <span>{meta.price}</span>}
+        {meta.est && open > 0 && (
+          <span className="hpc">
+            <PriceCover est={meta.est} />
+          </span>
+        )}
         {trip.recipes.map((n) => (
           <span key={n} className="rc">
             <I n="cooking-pot" />

@@ -4,7 +4,7 @@ import { useToast } from "@/components/toast";
 import { errorMessage } from "@/lib/errors";
 import { t } from "@/i18n";
 import { listKeys, useAddItem, useDeleteItem, useUpdateItem, type Item } from "./api";
-import { addedIn, countOf, qtyLabel, sameProduct } from "./qty";
+import { addedIn, countOf, itemKey, qtyLabel, sameProduct } from "./qty";
 import { recipeAmount } from "./amounts";
 
 /** Potvrdenie pridania pre bublinu hore: „Banány +3 ks · na zozname“. */
@@ -129,6 +129,11 @@ export function useSmartAdd({
       // Surovina, ktorú už potrebujú recepty: vlastná položka sa pridá navyše a hláška to povie („na recepty už 200 g“),
       // aby sa nekúpila dvakrát omylom. Späť ju odoberie.
       const forRecipes = someoneElseShopping ? undefined : fresh.find((i) => i.status === "OPEN" && sameProduct(i.name, name) && recipeAmount(i));
+      // Všeobecnejší názov suroviny z receptu („mlieko“ a recept chce „Mlieko polotučné“): nespájať – môže to byť iný
+      // výrobok –, ale povedať to, aby sa mlieko nekúpilo dvakrát. Len keď je taká surovina jediná.
+      const nameKey = itemKey(name);
+      const similar = someoneElseShopping || forRecipes ? [] : fresh.filter((i) => i.status === "OPEN" && recipeAmount(i) && itemKey(i.name).startsWith(`${nameKey} `));
+      const nearRecipe = similar.length === 1 ? similar[0] : undefined;
       const opId = crypto.randomUUID();
       try {
         const result = await add.mutateAsync({
@@ -164,7 +169,9 @@ export function useSmartAdd({
           });
           return "MERGED";
         }
-        if (!input.quiet)
+        // Pri podobnej surovine z receptov („mlieko“ / „Mlieko polotučné“) hláška aj pri tichom pridaní (písanie v okne):
+        // inak by sa mlieko ľahko kúpilo dvakrát.
+        if (!input.quiet || (nearRecipe && result.kind === "ITEM" && !result.merged))
           onFeed({
             name,
             qty: label,
@@ -175,7 +182,9 @@ export function useSmartAdd({
                   ? t("feed.total", { qty: qtyLabel(Number(result.quantity), result.unit ?? unit) })
                   : forRecipes
                   ? t("feed.alsoRecipes", { amount: recipeAmount(forRecipes)!.total })
-                  : t("ls.added"),
+                  : nearRecipe
+                    ? t("feed.nearRecipe", { name: nearRecipe.name, amount: recipeAmount(nearRecipe)!.total })
+                    : t("ls.added"),
             // Žiadosť už odišla nakupujúcemu – tú vrátiť nejde; novú položku áno.
             // Pripočítané k existujúcemu riadku: vrátiť len pridané množstvo, riadok ostane.
             undo:

@@ -11,7 +11,8 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { listRecipeNames, useListTitle } from "@/features/lists/useListTitle";
 import { recipeTrip } from "@/features/lists/recipeTrip";
 import { useListEntries } from "./useListEntries";
-import { useLists } from "@/features/lists/api";
+import { useListStats, useLists } from "@/features/lists/api";
+import { RecipeMark, tripRecipes } from "@/features/lists/recipeMarks";
 import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, t, tn } from "@/i18n";
@@ -19,8 +20,8 @@ import { E, I, Toggle } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, eur, relDay } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes, useSetPlanStatus } from "./api";
-import { recipeTime } from "./logic";
-import { art, clearOnce, fullCost, homeOf, recipeRows, useHave } from "./mk";
+import { formatAmount, recipeTime } from "./logic";
+import { HomeTag, OnceBar, art, clearOnce, fullCost, homeOf, recipeRows, useHave } from "./mk";
 import { useEstimator } from "@/features/lists/estimate";
 import type { Recipe } from "./types";
 
@@ -216,7 +217,11 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
 const plainDish = (n: string) => n.replace(/\s*\([^)]*\)/g, "").trim() || n;
 
 /** Pridanie surovín receptu do zoznamu (nový – predvolene s názvom receptu – alebo existujúci) a voliteľne deň v pláne. */
-export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; onClose: () => void; r: Recipe; portions: number }) {
+/**
+ * ings: celé suroviny so zaškrtnutím „mám doma“ ako v detaile receptu (bod 1, odporúčanie 1A – len z ochutnávača,
+ * kde detail receptu človek nevidel; z detailu receptu ostáva dnešné okno s bublinami, pokyn majiteľa k bodu 6).
+ */
+export function AddRecipeSheet({ open, onClose, r, portions, ings = false }: { open: boolean; onClose: () => void; r: Recipe; portions: number; ings?: boolean }) {
   const { household } = useHousehold();
   const toast = useToast();
   const navigate = useNavigate();
@@ -226,7 +231,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   const plans = useRecipePlans(household.id).data ?? [];
   const plan = usePlanRecipes(household.id);
   const est = useEstimator(household.id);
-  const { isHome, toggle } = useHave();
+  const { isHome, toggle, reset } = useHave();
   const [lid, setLid] = useState<string | null>(null);
   const entriesFor = useListEntries(household.id, lid);
   // nový zoznam sa predvolene volá ako recept (dá sa prepísať)
@@ -236,6 +241,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   }, [open, r.name]);
   const [day, setDay] = useState<string | null>(null);
   const L = lists.find((l) => l.id === lid);
+  const stats = useListStats(household.id);
   const allRows = recipeRows(r, portions, recipes.find, est, isHome);
   const cand = allRows.filter((x) => !x.home);
   // Čo sa nekúpi, lebo to máte doma – tu sa to dá ešte prepnúť (napr. múku máte v Čo mám doma, ale práve došla).
@@ -298,32 +304,41 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
           {/* Zoznamy po riadkoch s fotkami a názvami receptov, ktoré už v nich sú (pokyn majiteľa 15. 12.: dva
               „Nákupy na recepty“ sa inak nedali rozlíšiť). Jeden riadok na zoznam, aby sa okno zmestilo na obrazovku. */}
           <div className="lpick" role="radiogroup" aria-label={t("rk.whereAdd")}>
-            <button type="button" role="radio" aria-checked={lid === null} className={`lp-o${lid === null ? " on" : ""}`} onClick={() => setLid(null)}>
+            {/* Predvolený je nový zoznam s názvom receptu – zvýraznený (pokyn majiteľa 16. 12.); názov sa dá zmeniť nižšie */}
+            <button type="button" role="radio" aria-checked={lid === null} className={`lp-o lp-def${lid === null ? " on" : ""}`} onClick={() => setLid(null)}>
               <span className="lp-th lp-new">
                 <I n="plus" w="bold" />
               </span>
               <span className="lp-t">
-                <b>{t("rk.newList")}</b>
+                <span className="lp-k">
+                  <b>{t("rk.newList")}</b>
+                  {lid === null && <em className="lp-badge">{t("rk.defaultBadge")}</em>}
+                </span>
+                <small className="lp-nm">{title}</small>
+                {lid === null && <small className="lp-hint">{t("rk.renameBelow")}</small>}
               </span>
               <I n="check-circle" cls="lp-ck" />
             </button>
             {lists.map((l) => {
               const names = listRecipeNames(l.id, plans);
               const trip = recipeTrip(l.name, names);
+              const marks = tripRecipes([], names);
               const pics = names.slice(0, 3).map((n) => {
                 const p = plans.find((x) => x.list_id === l.id && x.recipe_name === n);
                 const rr = p ? recipes.find(p.recipe_key) : undefined;
                 return { n, a: rr ? art(rr) : null };
               });
+              const nItems = stats.data?.get(l.id)?.open ?? null;
+              const meta = [nItems != null ? tn("li.items", nItems) : null, l.planned_for ? relDay(l.planned_for) : null].filter(Boolean).join(" · ");
               return (
                 <button
                   type="button"
                   role="radio"
                   aria-checked={lid === l.id}
                   key={l.id}
-                  className={`lp-o${lid === l.id ? " on" : ""}`}
+                  className={`lp-o lp-card${lid === l.id ? " on" : ""}`}
                   onClick={() => setLid(l.id)}
-                  aria-label={[listName(l), trip.recipes.join(", "), l.planned_for ? relDay(l.planned_for) : ""].filter(Boolean).join(" · ")}
+                  aria-label={[listName(l), trip.recipes.join(", "), meta].filter(Boolean).join(" · ")}
                 >
                   {pics.length ? (
                     <span className={`lp-ph n${pics.length}`} aria-hidden="true">
@@ -336,12 +351,18 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
                       <I n="basket" />
                     </span>
                   )}
+                  {/* karta zoznamu (návrh 6B): názov, pod ním jeho recepty s tlmenými krúžkami, počet položiek a deň */}
                   <span className="lp-t">
-                    {/* názov ako všade v appke („Nákup na 2 recepty“, „Lidl“) a pod ním recepty, ktoré už v ňom sú */}
                     <b>{listName(l)}</b>
-                    {trip.recipes.length > 0 && <small>{trip.recipes.map(plainDish).join(", ")}</small>}
+                    {marks.map((m) => (
+                      <span key={m.name} className="lp-r">
+                        <RecipeMark r={m} />
+                        <span>{plainDish(m.name)}</span>
+                      </span>
+                    ))}
+                    {lid === l.id && <span className="lp-r lp-plus">+ {plainDish(r.name)}</span>}
+                    {meta && <small>{meta}</small>}
                   </span>
-                  {l.planned_for && <span className="lp-d">{relDay(l.planned_for)}</span>}
                   <I n="check-circle" cls="lp-ck" />
                 </button>
               );
@@ -374,7 +395,31 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
             })}
           </div>
         </div>
-        {homeRows.length > 0 ? (
+        {ings ? (
+          <div className="ar-ing">
+            <span className="k">{t("rk.ingPick")}</span>
+            <OnceBar rows={allRows} onReset={() => reset(r.id)} />
+            <div className="ings">
+              {allRows.map((x) => (
+                <div key={x.key} className={`ing${x.home ? " home" : ""}${x.pantry && !x.home ? " nohome" : ""}`} onClick={() => toggle(r.id, x)} role="button" tabIndex={0} aria-pressed={x.home}>
+                  <span className="th">
+                    <E k={est.emoji(x.name, x.cat)} />
+                  </span>
+                  <div className="tx">
+                    <b>{x.name}</b>
+                    <span className="sub">
+                      {formatAmount(x.qty, x.unit)}
+                      {x.home || x.pantry ? <HomeTag x={x} /> : x.cost ? ` · ~${eur(x.cost)}` : ""}
+                    </span>
+                  </div>
+                  <span className={`cbx${x.home ? " on" : ""}`} aria-hidden="true">
+                    <I n="check" w="bold" />
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : homeRows.length > 0 ? (
           <div className="homepick">
             <span className="k">{t("rk.homeQ")}</span>
             <div className="hrow">
