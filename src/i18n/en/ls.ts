@@ -406,6 +406,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "sp.naKeep": "stays on the list for next time",
   "sp.undoNa": "Undo",
   "sp.inCart": "In the cart ({n})",
+  "sp.cartHint": "Tap an item to put it back on the list",
   "sp.backFromCart": "{name} – take out of the cart",
   "sp.finishLeft": "Finish shopping · {n} left",
   "sp.tickFirst": "Tick what you put in the cart",

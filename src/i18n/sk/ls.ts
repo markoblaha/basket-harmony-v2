@@ -404,6 +404,7 @@ export const skLs = {
   "sp.naKeep": "ostane v zozname na budúce",
   "sp.undoNa": "Vrátiť",
   "sp.inCart": "V košíku ({n})",
+  "sp.cartHint": "Ťuknutím položku vrátiš do zoznamu",
   "sp.backFromCart": "{name} – vrátiť z košíka",
   "sp.finishLeft": "Dokončiť nákup · ešte {n}",
   "sp.tickFirst": "Odškrtni, čo dáš do košíka",

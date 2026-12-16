@@ -144,7 +144,7 @@ export function ShopScreen({
     return () => clearInterval(id);
   }, []);
   const [menu, setMenu] = useState<string | null>(null);
-  const [showDone, setShowDone] = useState(false);
+  const [showDone, setShowDone] = useState(true);
   // Koncová obrazovka: celebrate = všetko kúpené (taška), inak ručné ukončenie s nekúpenými.
   const [finishing, setFinishing] = useState<{ celebrate: boolean } | null>(null);
   const openFinish = () => setFinishing({ celebrate: open.length === 0 });
@@ -533,8 +533,9 @@ export function ShopScreen({
                   <span className="gl">{t("sp.inCart", { n: doneGroups.length })}</span>
                   <I n={showDone ? "caret-up" : "caret-down"} w="bold" />
                 </button>
+                {showDone && <p className="cart-hint">{t("sp.cartHint")}</p>}
                 {showDone && (
-                  <div className={`lst${gl}`}>
+                  <div className={`lst cart-lst${gl}`}>
                     {doneGroups.map((grp) => {
                       // rovnaký výrobok raz (ako pri nákupe): súčet, vrátenie vráti všetky jeho položky
                       const it = grp.items[0]!;

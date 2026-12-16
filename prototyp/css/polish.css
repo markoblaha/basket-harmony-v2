@@ -1240,3 +1240,9 @@ button.hub-g { min-height: 44px; margin-top: 2px; }
   /* Prepínač s tromi časťami („Kniha receptov · Moje · Plán týždňa“): o 6 px užší text, aby sa nezrezal. */
   .seg > button { padding-left: 2px; padding-right: 2px; font-size: 12.5px; letter-spacing: -.3px; }
 }
+
+/* Nákup – „V košíku“ (bod 16): kúpené bez preškrtnutia, stlmené, aby nerušili aktívny zoznam */
+.cart-hint { margin: -4px 4px 10px; font-size: 13px; color: var(--ter); }
+.cart-lst .row.done .tx > b { text-decoration: none; color: var(--sec); font-weight: 600; }
+.cart-lst .row.done .tx .sub { color: var(--ter); }
+.cart-lst .row.done { opacity: .72; }
