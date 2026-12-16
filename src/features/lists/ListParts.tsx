@@ -52,23 +52,53 @@ function StoreMark({ store }: { store: string }) {
 }
 
 /**
- * Orientačná cena za jednotku k cene položky (pokyn majiteľa 29. 11.): vážené €/kg, balené podľa veľkosti balenia
- * výrobku €/kg alebo €/l, kusové balenia (vajcia 10 ks) €/ks; pri viac kusoch bez veľkosti cena za kus.
+ * Orientačná cena za jednotku k cene položky: len pri tovare na váhu alebo objem – vážené €/kg, balené podľa veľkosti
+ * balenia výrobku €/kg alebo €/l. Nikdy €/ks (pokyn majiteľa 16. 12.: „načo cena za jedno vajce, keď sa kupujú
+ * balenia“ – kusové balenie ukáže výrobok „Vajcia M 10 ks“ a sumu za riadok).
  */
-export function unitPriceLabel(e: Estimate, qty = 1): string | null {
+export function unitPriceLabel(e: Estimate): string | null {
   if (e.perKg) return `${eur(e.price.up)}/kg`;
   const v = e.price.product.size_value, u = e.price.product.size_unit;
   if (v && v > 0) {
     if (u === "g") return `${eur((e.price.up / v) * 1000)}/kg`;
     if (u === "ml") return `${eur((e.price.up / v) * 1000)}/l`;
-    if (u === "ks" && v > 1) return `${eur(e.price.up / v)}/ks`;
   }
-  return qty > 1 ? `${eur(e.price.up)}/ks` : null;
+  return null;
+}
+
+/**
+ * Suma za riadok v jemnom hranatom rámčeku pod množstvom (pokyn majiteľa 16. 12., rámček z návrhu 14C) – rovnaká pri
+ * surovinách receptov, položkách navyše aj v nákupe. Čítačka dostane „odhad ~2,49 €“.
+ */
+export function PriceBox({ v }: { v: number }) {
+  return (
+    <span className="pbox" aria-label={t("li.rowEstAria", { v: eur(v) })}>
+      ~{eur(v)}
+    </span>
+  );
+}
+
+/**
+ * Z akého výrobku je cena (pokyn majiteľa 16. 12.): malá značka bločku, výrobok z bločku, pri tovare na váhu/objem
+ * cena za kg/l a obchod, keď cena nie je z obchodu zoznamu. Samotná suma je v rámčeku pod množstvom (PriceBox).
+ */
+export function ProductLine({ e, listStore }: { e: Estimate; listStore: string | null }) {
+  const unit = unitPriceLabel(e);
+  return (
+    <span className="sub pline">
+      <span className="rcpt" title={t("li.fromReceipt")}>
+        <I n="receipt" w="bold" />
+        <span className="ell">{productTag(e.price.product)}</span>
+      </span>
+      {unit ? <small className="pk">{unit}</small> : null}
+      {e.price.store && !e.price.same && storeKeyOf(e.price.store) !== listStore ? <StoreMark store={e.price.store} /> : null}
+    </span>
+  );
 }
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
-export function PriceLine({ e, kinds, listStore, note, marks, by, bare, qty, tail, hidePrice }: { e: Estimate | null; kinds: number; listStore: string | null; note?: string | null; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Počet kusov položky – cena za kus pri výrobku bez veľkosti. */ qty?: number; /** Na konci riadku (potreba receptu a „aj na“ v sekcii receptu). */ tail?: ReactNode; /** Bez ceny (cena je len v súčte a v detaile – Nastavenia → Ceny pri položkách). */ hidePrice?: boolean }) {
-  const unit = e ? unitPriceLabel(e, qty) : null;
+export function PriceLine({ e, kinds, listStore, note, marks, by, bare, tail, hidePrice }: { e: Estimate | null; kinds: number; listStore: string | null; note?: ReactNode; /** Značky receptov pred potrebou (režim nákupu). */ marks?: ReactNode; by?: { id: string; name: string }; /** Bez obalu – časť iného riadku („1 ks · ~1,09 €“). */ bare?: boolean; /** Na konci riadku (potreba receptu a „aj na“ v sekcii receptu). */ tail?: ReactNode; /** Bez ceny (cena je len v súčte a v detaile – Nastavenia → Ceny pri položkách). */ hidePrice?: boolean }) {
+  const unit = e ? unitPriceLabel(e) : null;
   if (hidePrice && !note && !marks && !by && !tail) return null;
   return (
     <span className={bare ? "sub-in" : "sub"}>
@@ -178,7 +208,7 @@ export function ItemRow({
   e: Estimate | null;
   kinds: number;
   listStore: string | null;
-  note: string | null;
+  note: ReactNode;
   /** V sekcii receptu: potreba tohto receptu a ďalšie recepty položky (namiesto textu v poznámke). */
   recipe?: { need: string | null; also: string[] } | null;
   by?: { id: string; name: string };
@@ -198,6 +228,7 @@ export function ItemRow({
   const u = unitOf(it.unit);
   const q = qtyOf(it);
   const atMin = q <= minQty(u);
+  const boxed = !hidePrice && e ? e : null;
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (flash) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -239,17 +270,17 @@ export function ItemRow({
         </span>
         <div className="tx">
           <b>{label}</b>
-          <PriceLine
-            e={e}
-            kinds={kinds}
-            listStore={listStore}
-            note={note}
-            by={by}
-            qty={it.unit === "ks" || !it.unit ? (it.quantity ?? 1) : 1}
-            tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null}
-            hidePrice={hidePrice}
-          />
+          {/* s cenou: poznámka (napr. „na recepty už 600 ml“) a pod ňou výrobok z bločku; suma je v rámčeku vpravo */}
+          {boxed ? (
+            <>
+              <PriceLine e={null} kinds={kinds} listStore={listStore} note={note} by={by} tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null} hidePrice />
+              <ProductLine e={boxed} listStore={listStore} />
+            </>
+          ) : (
+            <PriceLine e={e} kinds={kinds} listStore={listStore} note={note} by={by} tail={recipe ? <RecipeNeed need={recipe.need} also={recipe.also} /> : null} hidePrice={hidePrice} />
+          )}
         </div>
+        <span className="qcol">
         {sel ? (
           <Stepper cls="qs" label={fmtQty(q, u)} minDisabled={atMin} onDelete={onDelete} onMinus={() => onQty(bump(q, u, -1))} onPlus={() => onQty(bump(q, u, 1))} />
         ) : (
@@ -265,6 +296,8 @@ export function ItemRow({
             <span className="qv">{fmtQty(q, u)}</span>
           </button>
         )}
+        {boxed && !sel ? <PriceBox v={boxed.v} /> : null}
+        </span>
       </div>
     </SwipeRow>
   );

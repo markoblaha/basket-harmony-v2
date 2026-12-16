@@ -208,3 +208,21 @@
 .bhm .pk-ref { display: flex; flex-direction: column; gap: 10px; }
 .bhm .pk-ref .meta { margin: 0; font-size: 13px; color: var(--sec); }
 .bhm .pk-open { align-self: flex-start; gap: 6px; margin-top: 4px; }
+
+/* Riadok položky s cenou (pokyn majiteľa 16. 12.): vpravo množstvo a pod ním suma za riadok v jemnom hranatom
+   rámčeku (14C) – rovnako pri surovinách receptov, položkách navyše aj v nákupe; vľavo pod názvom výrobok z bločku
+   so značkou bločku, pri tovare na váhu/objem €/kg či €/l, obchod. */
+.bhm .qcol { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.bhm .pbox { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; font-size: 13px; font-weight: 700; line-height: 1;
+  color: var(--sec); background: color-mix(in srgb, var(--fg) 4%, transparent); box-shadow: inset 0 0 0 1px var(--line2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bhm .rp-amt > .pbox, .bhm .shamt > .pbox { margin-top: 4px; }
+.bhm .sub.pline { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: nowrap; }
+.bhm .pline .rcpt { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: var(--sec); }
+.bhm .pline .rcpt .ico { width: 13px; height: 13px; flex: none; color: var(--ter); }
+.bhm .pline .rcpt .ell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bhm .pline .pk { flex: none; font-size: 12.5px; color: var(--ter); font-weight: 600; white-space: nowrap; }
+.bhm .pline .mk { flex: none; }
+.bhm .sub.pline { flex-wrap: wrap; row-gap: 3px; }
+.bhm .pline .rcpt { max-width: 100%; }
+/* „na recepty už 600 ml“ pri položke navyše – tichý text, nie štítok */
+:is(html, html.g[data-pal]) .bhm .sub .note:has(.rhave) { background: none; box-shadow: none; padding: 0; color: var(--sec); font-weight: 600; }

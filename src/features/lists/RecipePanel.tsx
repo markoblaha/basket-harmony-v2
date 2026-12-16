@@ -20,7 +20,7 @@ import { recipeAmount, type RecipePart } from "./amounts";
 import { ForMe } from "./ForMe";
 import type { Item } from "./api";
 import type { Estimator } from "./estimate";
-import { EstWhy, fmtQty } from "./ListParts";
+import { EstWhy, PriceBox, ProductLine, fmtQty } from "./ListParts";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { recipeNeed } from "./recipeNote";
 import type { RecipeSection } from "./recipeSections";
@@ -140,7 +140,8 @@ export function RecipePanel({
       ) : null;
     const amount = mine ? mine.text || l.total : l.total;
     const { text: own, items: ownItems, by: ownBy } = ownOf(it);
-    const under = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : rowPrices && e ? `~${eur(e.v)}` : null;
+    const under = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : null;
+    const pe = rowPrices && e ? e : null;
     return (
       <Fragment key={it.id}>
         <SwipeRow atMin onDelete={() => onDelete(it, cur)} onTap={() => setOpened(isOpen ? null : it.id)} cls={`${flash === it.id ? "flash" : ""}${isOpen ? " rp-on" : ""}`} enter={isNew(it)} leaving={isLeaving(it)}>
@@ -159,10 +160,12 @@ export function RecipePanel({
                   </span>
                 </span>
               ) : null}
+              {pe ? <ProductLine e={pe} listStore={storeKey} /> : null}
             </div>
             <span className="rp-amt">
               <b>{amount}</b>
               {under ? <small>{under}</small> : null}
+              {pe ? <PriceBox v={pe.v} /> : null}
             </span>
           </div>
         </SwipeRow>

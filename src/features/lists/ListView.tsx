@@ -33,7 +33,7 @@ import { recipeTrip } from "./recipeTrip";
 import { RecipeInListSheet } from "./RecipeInList";
 import { RecipePanel } from "./RecipePanel";
 import { listRecipeMarks } from "./recipeMarks";
-import { recipeAmount } from "./amounts";
+import { recipeAmount, recipeAmountOf } from "./amounts";
 import { qtyLabel } from "./qty";
 import type { AddOutcome, FailedAdd } from "./useSmartAdd";
 
@@ -296,8 +296,19 @@ export function ListView({
     });
   };
 
+  // Položka navyše výrobku, ktorý chcú aj recepty: „na recepty už 600 ml“ (návrh 14C, pokyn majiteľa 16. 12.)
+  const recipeAmtByKey = useMemo(() => {
+    const own = new Set(loose.map((x) => x.id));
+    const by = new Map<string, Item[]>();
+    for (const it of open) if (!own.has(it.id) && recipeAmount(it)) by.set(shopKeyOf(it), [...(by.get(shopKeyOf(it)) ?? []), it]);
+    return new Map([...by].map(([k, its]) => [k, recipeAmountOf(its)?.total ?? null]));
+  }, [open, loose]);
+  const ownNote = (it: Item) => {
+    const a = recipeAmtByKey.get(shopKeyOf(it));
+    return a ? <span className="rhave">{t("li.recipesAlready", { amount: a })}</span> : recipeNeed(it.note) || null;
+  };
   // win = kópia riadku v okne pridávania (pri písaní); zasvieti a dôjde sa k nej len tam, kde ju práve vidno
-  const row = (it: Item, note: string | null, win = false) => (
+  const row = (it: Item, note: ReactNode, win = false) => (
     <ItemRow
       key={rowKey(it)}
       it={it}
@@ -351,7 +362,7 @@ export function ListView({
   const winList = (
     <>
       {failLst}
-      {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null, true))}</div>}
+      {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, ownNote(it), true))}</div>}
       {recipeLines.length > 0 && (
         <>
           <div className="group plain">
@@ -526,7 +537,7 @@ export function ListView({
                   <section className="rgrp own" aria-label={t("li.ownItems")}>
                     <div className="rsec-head">
                       <span className="rsec-th own-th">
-                        <I n="pencil-simple" w="bold" />
+                        <I n="basket" w="bold" />
                       </span>
                       <span className="own-t">
                         <b>{t("li.ownItems")}</b>
@@ -535,7 +546,7 @@ export function ListView({
                         </small>
                       </span>
                     </div>
-                    <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>
+                    <div className={`lst${gl}`}>{loose.map((it) => row(it, ownNote(it)))}</div>
                   </section>
                 ) : (
                   <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>

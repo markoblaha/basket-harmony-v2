@@ -540,6 +540,9 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "sc.pdf": "PDF document",
   // recepty v zozname (14. 12.)
   "li.alsoFor": "also for: {names}",
+  "li.rowEstAria": "estimate {v}",
+  "li.fromReceipt": "Product and price from a receipt",
+  "li.recipesAlready": "recipes already need {amount}",
   "li.ownItems": "Extra items",
   "li.homeLabel": "At home",
   "li.recipeAllSet": "Everything is at home or in the cart",

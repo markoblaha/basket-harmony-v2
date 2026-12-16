@@ -26,7 +26,7 @@ import {
   type ShoppingList,
 } from "./api";
 import { itemHint, type Estimator } from "./estimate";
-import { PriceLine, fmtQty } from "./ListParts";
+import { PriceBox, PriceLine, ProductLine, fmtQty } from "./ListParts";
 import type { AddOutcome } from "./useSmartAdd";
 import { noteExtras } from "./recipeNote";
 import { ShopBar, type JustAdded } from "./ShopBar";
@@ -405,7 +405,10 @@ export function ShopScreen({
                       const ownIts = grp.items.filter((x) => !x.note && !x.needs && !x.recipe_keys?.length);
                       const ownBy = ownIts.length && ownIts.every((x) => x.added_by && x.added_by !== me) ? who(ownIts[0]!.added_by) : null;
                       const fromRecipes = per.length > 0 || grp.older.length > 0;
-                      const e = rowPrices ? sumEst(grp.items.map((x) => estimator.est(x, storeKey))) : null;
+                      const ests = rowPrices ? grp.items.map((x) => estimator.est(x, storeKey)) : [];
+                      const e = rowPrices ? sumEst(ests) : null;
+                      // výrobok z bločku pod názvom (rovnako ako v zozname)
+                      const pe = e != null ? ests[0] : null;
                       const src = !fromRecipes ? null : per.length === 1 && !grp.own.length && !grp.older.length ? (
                         <span className="rp-one">
                           {mk(per[0]!.name)}
@@ -456,6 +459,7 @@ export function ShopScreen({
                             ) : (
                               <PriceLine e={null} kinds={1} listStore={storeKey} note={many ? null : noteExtras(it.note) || null} by={many ? undefined : byOf(it)} hidePrice />
                             )}
+                            {pe ? <ProductLine e={pe} listStore={storeKey} /> : null}
                           </div>
                           <span className="rp-amt shamt">
                             {grp.amountParts.map((a, i) => (
@@ -463,24 +467,14 @@ export function ShopScreen({
                                 {i ? `+\u00a0${a}` : a}
                               </b>
                             ))}
-                            {e ? <small>~{eur(e)}</small> : null}
+                            {e ? <PriceBox v={e} /> : null}
                             {asking(grp.key) ? (
                               <small className="pq-mark" role="img" aria-label={t("pk.markAria")} title={t("pk.markAria")}>
                                 {askOf(grp.key)!.unit}?
                               </small>
                             ) : null}
                           </span>
-                          <button
-                            type="button"
-                            className="more"
-                            aria-label={t("sp.more")}
-                            onClick={(ev) => {
-                              ev.stopPropagation();
-                              setMenu(menu === grp.key ? null : grp.key);
-                            }}
-                          >
-                            <I n="dots-three-vertical" w="bold" />
-                          </button>
+                          {/* bez ⋮ (pokyn majiteľa – nekúpené rieši koniec nákupu); „Nemali“ ostáva na dlhé podržanie */}
                           {menu === grp.key && (
                             <div className="rmenu" onClick={(ev) => ev.stopPropagation()}>
                               <button
