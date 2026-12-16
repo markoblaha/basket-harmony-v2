@@ -11,7 +11,8 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { listRecipeNames, useListTitle } from "@/features/lists/useListTitle";
 import { recipeTrip } from "@/features/lists/recipeTrip";
 import { useListEntries } from "./useListEntries";
-import { useLists } from "@/features/lists/api";
+import { useListStats, useLists } from "@/features/lists/api";
+import { RecipeMark, tripRecipes } from "@/features/lists/recipeMarks";
 import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, t, tn } from "@/i18n";
@@ -236,6 +237,7 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
   }, [open, r.name]);
   const [day, setDay] = useState<string | null>(null);
   const L = lists.find((l) => l.id === lid);
+  const stats = useListStats(household.id);
   const allRows = recipeRows(r, portions, recipes.find, est, isHome);
   const cand = allRows.filter((x) => !x.home);
   // Čo sa nekúpi, lebo to máte doma – tu sa to dá ešte prepnúť (napr. múku máte v Čo mám doma, ale práve došla).
@@ -298,32 +300,41 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
           {/* Zoznamy po riadkoch s fotkami a názvami receptov, ktoré už v nich sú (pokyn majiteľa 15. 12.: dva
               „Nákupy na recepty“ sa inak nedali rozlíšiť). Jeden riadok na zoznam, aby sa okno zmestilo na obrazovku. */}
           <div className="lpick" role="radiogroup" aria-label={t("rk.whereAdd")}>
-            <button type="button" role="radio" aria-checked={lid === null} className={`lp-o${lid === null ? " on" : ""}`} onClick={() => setLid(null)}>
+            {/* Predvolený je nový zoznam s názvom receptu – zvýraznený (pokyn majiteľa 16. 12.); názov sa dá zmeniť nižšie */}
+            <button type="button" role="radio" aria-checked={lid === null} className={`lp-o lp-def${lid === null ? " on" : ""}`} onClick={() => setLid(null)}>
               <span className="lp-th lp-new">
                 <I n="plus" w="bold" />
               </span>
               <span className="lp-t">
-                <b>{t("rk.newList")}</b>
+                <span className="lp-k">
+                  <b>{t("rk.newList")}</b>
+                  {lid === null && <em className="lp-badge">{t("rk.defaultBadge")}</em>}
+                </span>
+                <small className="lp-nm">{title}</small>
+                {lid === null && <small className="lp-hint">{t("rk.renameBelow")}</small>}
               </span>
               <I n="check-circle" cls="lp-ck" />
             </button>
             {lists.map((l) => {
               const names = listRecipeNames(l.id, plans);
               const trip = recipeTrip(l.name, names);
+              const marks = tripRecipes([], names);
               const pics = names.slice(0, 3).map((n) => {
                 const p = plans.find((x) => x.list_id === l.id && x.recipe_name === n);
                 const rr = p ? recipes.find(p.recipe_key) : undefined;
                 return { n, a: rr ? art(rr) : null };
               });
+              const nItems = stats.data?.get(l.id)?.open ?? null;
+              const meta = [nItems != null ? tn("li.items", nItems) : null, l.planned_for ? relDay(l.planned_for) : null].filter(Boolean).join(" · ");
               return (
                 <button
                   type="button"
                   role="radio"
                   aria-checked={lid === l.id}
                   key={l.id}
-                  className={`lp-o${lid === l.id ? " on" : ""}`}
+                  className={`lp-o lp-card${lid === l.id ? " on" : ""}`}
                   onClick={() => setLid(l.id)}
-                  aria-label={[listName(l), trip.recipes.join(", "), l.planned_for ? relDay(l.planned_for) : ""].filter(Boolean).join(" · ")}
+                  aria-label={[listName(l), trip.recipes.join(", "), meta].filter(Boolean).join(" · ")}
                 >
                   {pics.length ? (
                     <span className={`lp-ph n${pics.length}`} aria-hidden="true">
@@ -336,22 +347,18 @@ export function AddRecipeSheet({ open, onClose, r, portions }: { open: boolean; 
                       <I n="basket" />
                     </span>
                   )}
+                  {/* karta zoznamu (návrh 6B): názov, pod ním jeho recepty s tlmenými krúžkami, počet položiek a deň */}
                   <span className="lp-t">
-                    {/* Zoznam z receptov: v okne výberu rozhodujú recepty – dva „Nákup na jeden recept“ by sa nedali rozlíšiť.
-                        Hore recepty, pod nimi názov ako všade v appke. Vlastný názov („Lidl“) ostáva hore. */}
-                    {trip.generic ? (
-                      <>
-                        <b>{trip.recipes.map(plainDish).join(", ")}</b>
-                        <small>{listName(l)}</small>
-                      </>
-                    ) : (
-                      <>
-                        <b>{listName(l)}</b>
-                        {trip.recipes.length > 0 && <small>{trip.recipes.map(plainDish).join(", ")}</small>}
-                      </>
-                    )}
+                    <b>{listName(l)}</b>
+                    {marks.map((m) => (
+                      <span key={m.name} className="lp-r">
+                        <RecipeMark r={m} />
+                        <span>{plainDish(m.name)}</span>
+                      </span>
+                    ))}
+                    {lid === l.id && <span className="lp-r lp-plus">+ {plainDish(r.name)}</span>}
+                    {meta && <small>{meta}</small>}
                   </span>
-                  {l.planned_for && <span className="lp-d">{relDay(l.planned_for)}</span>}
                   <I n="check-circle" cls="lp-ck" />
                 </button>
               );

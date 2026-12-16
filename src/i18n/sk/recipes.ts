@@ -567,6 +567,8 @@ export const skRecipes = {
   "rk.toBuy": "{items} na kúpu · ~{price}",
   "rk.toBuyNoPrice": "{items} na kúpu",
   "rk.whereAdd": "Kam pridať",
+  "rk.defaultBadge": "Predvolené",
+  "rk.renameBelow": "Názov zmeníš nižšie",
   "rk.newList": "Nový zoznam",
   "rk.listName": "Názov zoznamu",
   "rk.whichDay": "Na ktorý deň",
