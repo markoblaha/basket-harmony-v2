@@ -407,6 +407,36 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     return `opacity ${st.op}, preškrtnutie ${st.thick}, vrátené; ťuk: ${strike}; krúžok ${mk.color}`;
   });
 
+  await step("Bod 11: ťuk na bublinu „Často kupuješ“ → „Položky navyše“ plynulo hore pod lištou, pridaná položka zasvieti; s klávesnicou je hlavička navrchu okna", async () => {
+    await ensureBig();
+    await page.getByRole("button", { name: "Zavrieť nákup" }).click();
+    await page.getByRole("button", { name: "Upraviť zoznam" }).last().click();
+    await page.locator(".rgrp.own").waitFor({ timeout: 10000 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(600);
+    const chip = page.locator(".bb-dock .bb-row .bb").first();
+    const name = nb((await chip.innerText()).split("\n")[0]);
+    await chip.click();
+    // „Mlieko – to z receptov?“ (otázka je teraz nad bublinami, nie hore cez hlavičku)
+    if (await page.locator(".gq").isVisible().catch(() => false)) await page.getByRole("button", { name: "Nie, iný výrobok" }).click();
+    const st = await until(async () => {
+      const x = await page.evaluate(() => {
+        const bar = document.querySelector(".bhm-top").getBoundingClientRect().bottom;
+        const sec = document.querySelector(".rgrp.own");
+        return { d: Math.round(sec.getBoundingClientRect().top - bar), y: Math.round(scrollY), flash: sec.querySelector(".flash .tx > b")?.textContent ?? null };
+      });
+      return x.d >= 0 && x.d <= 16 && x.flash ? x : null;
+    }, "hlavička „Položky navyše“ nie je hore pod lištou alebo pridaná položka nezasvietila", 6000);
+    expect(nb(st.flash).toLowerCase().startsWith(name.toLowerCase().slice(0, 4)), `zasvietila „${st.flash}“, ťuknuté „${name}“`);
+    await page.screenshot({ path: path.join(OUT, "bod11-bublina.png") });
+    await page.locator(".bb-dock form.field input").click();
+    await page.waitForTimeout(700);
+    const win = await page.evaluate(() => { const b = document.querySelector(".aw-body"); const h = b?.querySelector(".aw-own"); return { top: b?.scrollTop, head: h ? Math.round(h.getBoundingClientRect().top - b.getBoundingClientRect().top) : null }; });
+    expect(win.head !== null && win.head <= 24, `v okne písania nie je „Položky navyše“ navrchu: ${JSON.stringify(win)}`);
+    await page.screenshot({ path: path.join(OUT, "bod11-klavesnica.png") });
+    return `„${name}“: hlavička ${st.d} px pod lištou (posun na ${st.y}), zasvietila „${nb(st.flash)}“; okno písania: hlavička ${win.head} px od vrchu`;
+  });
+
   if (errs.length) await fail(`chyby počas behu: ${errs.join(" | ")}`);
   await cleanup();
   await browser.close();

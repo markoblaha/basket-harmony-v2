@@ -226,6 +226,7 @@ export function ItemRow({
   enter,
   leaving,
   hidePrice,
+  noScroll,
 }: {
   it: Item;
   label: string;
@@ -250,6 +251,8 @@ export function ItemRow({
   leaving?: boolean;
   /** Bez ceny v riadku (cena je v súčte a v detaile). */
   hidePrice?: boolean;
+  /** Pri zasvietení sa k riadku neposúva sám – posun riadi zoznam (bod 11: „Položky navyše“ hore). */
+  noScroll?: boolean;
 }) {
   const u = unitOf(it.unit);
   const q = qtyOf(it);
@@ -257,8 +260,8 @@ export function ItemRow({
   const qLabel = fmtQty(q, u);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (flash) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [flash]);
+    if (flash && !noScroll) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [flash, noScroll]);
   // Po zavretí − / + sa štítok množstva jemne vráti na miesto (len vtedy, nie pri každom vykreslení zoznamu).
   const [wasSel, setWasSel] = useState(false);
   const [lastSel, setLastSel] = useState(sel);
@@ -413,6 +416,7 @@ export function Composer({
   title,
   summary,
   list,
+  ask,
 }: {
   listId: string;
   householdId: string;
@@ -431,6 +435,8 @@ export function Composer({
   summary: string;
   /** Zoznam v okne pridávania (rovnaké riadky ako na obrazovke). */
   list: ReactNode;
+  /** Otázka nad radom bubliniek (napr. „Mlieko – to z receptov?“). */
+  ask?: ReactNode;
 }) {
   const [txt, setTxt] = useState("");
   // Nápoveda k bublinám pre VoiceOver: názov bubliny = viditeľný text („Chlieb ~1,09 €“), nápoveda zvlášť (WCAG 2.5.3).
@@ -1079,6 +1085,7 @@ export function Composer({
         </div>
       )}
       <div className="bb-dock" onPointerDown={dragDown} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={dragEnd}>
+        {ask}
         {strip}
         <form className={`field${glass ? " glass2" : ""}`} onSubmit={submit}>
           <input

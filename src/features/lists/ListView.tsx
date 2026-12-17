@@ -6,7 +6,6 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router";
-import { createPortal } from "react-dom";
 import { useBack, useScreenTitle } from "@/components/navStack";
 import { useToast } from "@/components/toast";
 import { errorMessage } from "@/lib/errors";
@@ -35,7 +34,7 @@ import { RecipeInListSheet } from "./RecipeInList";
 import { RecipePanel } from "./RecipePanel";
 import { listRecipeMarks } from "./recipeMarks";
 import { recipeAmount } from "./amounts";
-import { itemKey, qtyLabel } from "./qty";
+import { itemKey, qtyLabel, sameProduct } from "./qty";
 import { generalMatch } from "./generalName";
 import type { AddOutcome, FailedAdd } from "./useSmartAdd";
 
@@ -149,6 +148,47 @@ export function ListView({
     return () => ro.disconnect();
   }, []);
 
+  // Bod 11 (pokyn majiteľa 17. 12.): pridanie vlastnej položky (bublina, písanie) pri zozname s receptami plynulo
+  // posunie obrazovku tak, že hlavička „Položky navyše“ je hore pod lištou a nová položka (navrchu sekcie) zasvieti.
+  // Keď je už hlavička hore, obrazovka sa nehýbe. Sekcia je na konci zoznamu – aby sa dala posunúť hore, pridá sa pod
+  // zoznam voľné miesto (len toľko, koľko chýba). Pri písaní je zoznam v okne a hlavička je v ňom navrchu.
+  const ownRef = useRef<HTMLElement>(null);
+  const [spacer, setSpacer] = useState(0);
+  const looseIds = useRef<Set<string>>(new Set());
+  const ownRaf = useRef(0);
+  /** Posunie hlavičku „Položky navyše“ pod lištu, keď je splnené `ready` (sekcia/položka sa môže objaviť o pár snímok). */
+  const toOwn = (ready: () => boolean) => {
+    cancelAnimationFrame(ownRaf.current);
+    let tries = 0;
+    const find = () => {
+      const sec = ownRef.current;
+      if (!sec || !ready()) {
+        if (++tries < 120) ownRaf.current = requestAnimationFrame(find);
+        return;
+      }
+      const bar = document.querySelector(".bhm-top")?.getBoundingClientRect().bottom ?? 0;
+      const want = Math.round(window.scrollY + sec.getBoundingClientRect().top - bar - 10);
+      if (Math.abs(want - window.scrollY) < 6) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const go = () => window.scrollTo({ top: want, behavior: calm() ? "auto" : "smooth" });
+      if (want > max) {
+        setSpacer((x) => x + want - max);
+        ownRaf.current = requestAnimationFrame(go);
+      } else go();
+    };
+    ownRaf.current = requestAnimationFrame(find);
+  };
+  useEffect(() => () => cancelAnimationFrame(ownRaf.current), []);
+  // Pridanie dopadlo (výsledok zo servera): ak je to vlastná položka, hlavička ide hore (ak tam už nie je).
+  useEffect(() => {
+    if (!landed) return;
+    if (typing) {
+      document.querySelector<HTMLElement>(".aw-body")?.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" });
+      return;
+    }
+    toOwn(() => looseIds.current.has(landed.id));
+  }, [landed]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Riadok, do ktorého dopadlo pridanie, krátko zasvieti.
   const [flash, setFlash] = useState<string | null>(null);
   useEffect(() => {
@@ -186,10 +226,18 @@ export function ListView({
     const r = listSections(shownOpen, recipePlans);
     return { own: [...r.own].sort((a, b) => b.created_at.localeCompare(a.created_at)), sections: r.sections };
   }, [shownOpen, recipePlans]);
+  looseIds.current = new Set(loose.map((i) => i.id));
+  useEffect(() => {
+    if (!loose.length || !sections.length) setSpacer(0);
+  }, [loose.length, sections.length]);
   // každá surovina z receptov raz (aj keď je pre viac receptov)
   // Nadpis: „Nákup na 2 recepty“ a pod ním „+ položky navyše“, keď sú v zozname aj vlastné položky (pokyn 15. 12.).
   const trip = recipeTrip(list.name, recipePlans.map((p) => p.recipe_name), loose.length > 0);
   const recipeLines = useMemo(() => [...new Map(sections.flatMap((x) => x.rows.map((r) => [r.it.id, r.it] as const))).values()], [sections]);
+  const sectionsRef = useRef(false);
+  sectionsRef.current = sections.length > 0;
+  const recipeLinesRef = useRef(recipeLines);
+  recipeLinesRef.current = recipeLines;
   // Značky receptov (písmeno a farba) – rovnaké v zozname aj v nákupe, zo všetkých položiek aj plánov.
   const marks = useMemo(() => new Map(listRecipeMarks(items, recipePlans.map((p) => p.recipe_name)).map((r) => [r.name, r])), [items, recipePlans]);
   const [recipeSheet, setRecipeSheet] = useState<string | null>(null);
@@ -297,7 +345,7 @@ export function ListView({
   };
 
   // win = kópia riadku v okne pridávania (pri písaní); zasvieti a dôjde sa k nej len tam, kde ju práve vidno
-  const row = (it: Item, note: string | null, win = false) => (
+  const row = (it: Item, note: string | null, win = false, noScroll = false) => (
     <ItemRow
       key={rowKey(it)}
       it={it}
@@ -317,6 +365,7 @@ export function ListView({
       enter={!!seen.current && !seen.current.has(rowKey(it))}
       leaving={leaving.has(rowKey(it))}
       hidePrice={!rowPrices}
+      noScroll={noScroll}
     />
   );
 
@@ -347,10 +396,26 @@ export function ListView({
   );
   const failLst = failed.length > 0 && <div className={`lst fail-lst${gl}`}>{failed.map(failRow)}</div>;
 
+  // Hlavička „Položky navyše“ (ikona košíka, 14A) – v zozname aj v okne písania.
+  const ownHead = (
+    <div className="rsec-head">
+      <span className="rsec-th own-th">
+        <I n="basket" />
+      </span>
+      <span className="own-t">
+        <b>{t("li.ownItems")}</b>
+        <small>
+          <span>{t("li.outsideRecipes", { items: tn("li.items", loose.length) })}</span>
+        </small>
+      </span>
+    </div>
+  );
+
   // Zoznam v okne pridávania: rovnaké riadky (najnovšie hore) a skupiny receptov, bez „V košíku“.
   const winList = (
     <>
       {failLst}
+      {loose.length > 0 && recipeLines.length > 0 && <div className="aw-own">{ownHead}</div>}
       {loose.length > 0 && <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null, true))}</div>}
       {recipeLines.length > 0 && (
         <>
@@ -382,14 +447,19 @@ export function ListView({
   type AddIn = Parameters<typeof smartAdd>[0];
   const chosen = useRef(new Map<string, string | null>());
   const [gq, setGq] = useState<{ x: AddIn; rec: Item; done: (name: string | null) => void } | null>(null);
+  // Vlastná položka (nie surovina z receptov): obrazovka sa začne posúvať hneď pri ťuku, nečaká na server.
+  const addOwn = (x: AddIn): Promise<AddOutcome> => {
+    if (!typing && sectionsRef.current && !recipeLinesRef.current.some((r) => sameProduct(r.name, x.name))) toOwn(() => true);
+    return smartAdd(x);
+  };
   const addAsking = (x: AddIn): Promise<AddOutcome> => {
     const k = itemKey(x.name);
     if (chosen.current.has(k)) {
       const to = chosen.current.get(k);
-      return smartAdd(to ? { ...x, name: to } : x);
+      return addOwn(to ? { ...x, name: to } : x);
     }
     const rec = generalMatch(x.name, recipeLines);
-    if (!rec) return smartAdd(x);
+    if (!rec) return addOwn(x);
     return new Promise<AddOutcome>((resolve) => {
       setGq({
         x,
@@ -397,14 +467,14 @@ export function ListView({
         done: (to) => {
           chosen.current.set(k, to);
           setGq(null);
-          void smartAdd(to ? { ...x, name: to } : x).then(resolve);
+          void addOwn(to ? { ...x, name: to } : x).then(resolve);
         },
       });
     });
   };
-  // navrchu obrazovky (mimo okna písania, ktoré prekrýva zoznam), aby ju klávesnica nezakryla
-  const generalAsk = gq && createPortal(
-    <div className="bhm gq-ovl">
+  // nad radom bubliniek (v doku): nezakryje hlavičku „Položky navyše“, ku ktorej sa obrazovka posúva (bod 11),
+  // a s klávesnicou sa posúva spolu s poľom na písanie
+  const generalAsk = gq && (
     <div className="gq" role="alertdialog" aria-labelledby="gq-t" data-keep>
       <b id="gq-t">{t("li.gqTitle", { name: gq.x.name.charAt(0).toUpperCase() + gq.x.name.slice(1) })}</b>
       <p>
@@ -419,8 +489,6 @@ export function ListView({
         </button>
       </div>
     </div>
-    </div>,
-    document.body,
   );
   const summary = tn("li.items", open.length) + (showEstimate && tot.priced ? ` · ${estLabel(tot)}` : "");
 
@@ -565,19 +633,9 @@ export function ListView({
               )}
               {loose.length > 0 &&
                 (sections.length > 0 ? (
-                  <section className="rgrp own" aria-label={t("li.ownItems")}>
-                    <div className="rsec-head">
-                      <span className="rsec-th own-th">
-                        <I n="basket" />
-                      </span>
-                      <span className="own-t">
-                        <b>{t("li.ownItems")}</b>
-                        <small>
-                          <span>{t("li.outsideRecipes", { items: tn("li.items", loose.length) })}</span>
-                        </small>
-                      </span>
-                    </div>
-                    <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>
+                  <section className="rgrp own" aria-label={t("li.ownItems")} ref={ownRef}>
+                    {ownHead}
+                    <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null, false, true))}</div>
                   </section>
                 ) : (
                   <div className={`lst${gl}`}>{loose.map((it) => row(it, recipeNeed(it.note) || null))}</div>
@@ -626,11 +684,11 @@ export function ListView({
               )}
             </>
           )}
+          {spacer > 0 && <div className="own-spacer" style={{ height: spacer }} aria-hidden="true" />}
         </div>
       </div>
 
       <div className="bhm bhm-dock" ref={dockRef}>
-        {generalAsk}
         <Composer
           key={list.id}
           listId={list.id}
@@ -647,6 +705,7 @@ export function ListView({
           title={title}
           summary={summary}
           list={winList}
+          ask={generalAsk || null}
         />
       </div>
 
@@ -680,6 +739,8 @@ function sheetNote(it: Item, inRecipe: boolean) {
   if (itemNeeds(it)) return noteExtras(it.note) || null;
   return inRecipe ? recipeNeed(it.note) || null : it.note;
 }
+
+const calm = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
 /** Stály kľúč riadku: dočasná položka (bez signálu) a tá istá zo servera majú rovnaké ID požiadavky – riadok sa neprekreslí. */
 const rowKey = (it: Item) => it.client_op_id ?? it.id;
