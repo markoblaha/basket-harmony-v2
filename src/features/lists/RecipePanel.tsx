@@ -19,7 +19,7 @@ import { recipeAmount, type RecipePart } from "./amounts";
 import { ForMe } from "./ForMe";
 import type { Item } from "./api";
 import type { Estimator } from "./estimate";
-import { EstWhy, fmtQty } from "./ListParts";
+import { EstWhy, fmtQty, sumLabel } from "./ListParts";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { recipeNeed } from "./recipeNote";
 import type { RecipeSection } from "./recipeSections";
@@ -140,7 +140,7 @@ export function RecipePanel({
     const amount = mine ? mine.text || l.total : l.total;
     const { text: own, items: ownItems } = ownOf(it);
     const together = mine && l.per.length > 1 ? t("li.together", { amount: l.total }) : null;
-    const under = together ?? (rowPrices && e ? `~${eur(e.v)}` : null);
+    const under = together ?? (rowPrices && e ? sumLabel(e) : null);
     return (
       <Fragment key={it.id}>
         <SwipeRow atMin onDelete={() => onDelete(it, cur)} onTap={() => setOpened(isOpen ? null : it.id)} cls={`${flash === it.id ? "flash" : ""}${isOpen ? " rp-on" : ""}`} enter={isNew(it)} leaving={isLeaving(it)}>

@@ -7,7 +7,7 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type R
 import { useToast } from "@/components/toast";
 import { category, normalizeName } from "@/lib/categories";
 import { errorMessage } from "@/lib/errors";
-import { parseItemInput, unitLabel } from "@/lib/parseItem";
+import { parseItemInput } from "@/lib/parseItem";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
 import { E, I, Seg, Stepper, SwipeRow } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
@@ -23,7 +23,7 @@ import type { AddOutcome } from "./useSmartAdd";
 import { recipeAmount } from "./amounts";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { PackRefine, packUnknown } from "./PackQuestion";
-import { estPack } from "./packAsk";
+import { estPack, packLabel } from "./packAsk";
 
 /** Bublina: balenie a jeho cena („1 l · ~0,99 €“), bez balenia len cena. */
 const bubblePrice = (e: Estimate) => {
@@ -148,14 +148,15 @@ export function RowInfo({ e, note, by, tail }: { e: Estimate | null; note?: stri
  * Suma za riadok v jemnom rámčeku pod množstvom (14C): množstvo × cena výrobku z bločku. Pri tovare balenom po kusoch
  * (vajcia 10 ks) aj koľko balení sa platí – „4 ks“ vajec = „1 bal. · ~2,39 €“ (pravidlo 4), nie cena za kus.
  */
+/** Text v rámčeku: suma za riadok; balený tovar s počtom balení („1 bal. · ~2,39 €“) – rovnako pri receptoch aj navyše. */
+export function sumLabel(e: Estimate): string {
+  const packs = !e.perKg && (e.size?.ks ?? 0) > 1 && e.packs ? `${fmtQty(e.packs, "bal")} · ` : "";
+  return `${packs}~${eur(e.v)}`;
+}
+
 export function RowSum({ e }: { e: Estimate | null }) {
   if (!e) return null;
-  const packs = !e.perKg && (e.size?.ks ?? 0) > 1 && e.packs ? `${fmtQty(e.packs, "bal")} · ` : "";
-  return (
-    <span className="psum">
-      {packs}~{eur(e.v)}
-    </span>
-  );
+  return <span className="psum">{sumLabel(e)}</span>;
 }
 
 /** Riadok v sekcii receptu: štítok potreby receptu („potrebné 250 ml“) a pod ním tichý riadok „aj na: …“. */
@@ -1201,7 +1202,9 @@ export function ItemSheet({
     toast.show(t("li.deleted", { name: label }), "info", { undo: () => void restore(it) });
     onClose();
   };
-  const unitWord = e?.perKg ? "kg" : u === "l" ? "l" : unitLabel("ks");
+  const sv = up?.product.size_value ?? null, su = up?.product.size_unit ?? null;
+  const perWhat = e?.perKg ? "/ kg" : sv && sv > 0 && (su === "g" || su === "ml" || su === "ks") ? t("li.perPack", { size: packLabel(sv, su) }) : null;
+  const perUnit = e && !e.perKg ? unitPriceLabel(e) : null;
   // Surovina z receptov: množstvo je presne to, čo chcú recepty – mení sa porciami receptu, nie tu (návrh 2).
   const fromRecipes = it.qty_manual ? null : recipeAmount(it);
   const store = listStore ? (storeName(listStore) ?? "") : "";
@@ -1280,9 +1283,12 @@ export function ItemSheet({
             {up && (
               <div className="ra">
                 <div className="k">{t("li.usual")}</div>
+                {/* pravidlá cien (body 12/14): cena za balenie výrobku z bločku („0,99 € za 1 l“), pri tovare na váhu
+                    za kg; cena za kg/l len sivo pod ňou – nikdy €/ks */}
                 <div className="pv">
-                  {eur(up.up)} / {unitWord}
+                  {eur(up.up)} {perWhat ? <small className="pv-u">{perWhat}</small> : null}
                 </div>
+                {perUnit ? <div className="pv-k">{perUnit}</div> : null}
               </div>
             )}
           </div>

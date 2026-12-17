@@ -272,3 +272,6 @@
   0%, 35% { background-color: var(--accs); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc) 55%, transparent); }
   100% { background-color: transparent; box-shadow: inset 0 0 0 1.5px transparent; }
 }
+/* detail položky: „0,99 € za 1 l“, pod tým sivo „0,99 €/l“ */
+.bhm .pi-top .pv-u { font-size: 13px; font-weight: 600; color: var(--sec); }
+.bhm .pi-top .pv-k { margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--ter); text-align: right; font-variant-numeric: tabular-nums; }

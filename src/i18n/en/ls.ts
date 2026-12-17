@@ -343,6 +343,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "li.notHereYet": "You haven't bought it at {store} yet.",
   "li.refineProduct": "Pick a different product below under Refine.",
   "li.usual": "Usual price",
+  "li.perPack": "per {size}",
   "li.avgNoteKinds": "Average of {k} purchases of {n} kinds",
   "li.avgNote": "Average of {k} purchases",
   "li.inStore": " at {store}",

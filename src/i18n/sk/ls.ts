@@ -341,6 +341,7 @@ export const skLs = {
   "li.notHereYet": "V obchode {store} si to ešte nekupoval.",
   "li.refineProduct": "Iný výrobok vyberieš nižšie v Spresniť.",
   "li.usual": "Bežná cena",
+  "li.perPack": "za {size}",
   "li.avgNoteKinds": "Priemer z {k} nákupov {n} druhov",
   "li.avgNote": "Priemer z {k} nákupov",
   "li.inStore": " v obchode {store}",
