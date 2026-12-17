@@ -316,7 +316,8 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     expect(segs === total, `úsekov na lište ${segs}, výrobkov ${total}`);
     await page.locator(".sbar").screenshot({ path: path.join(OUT, "karta-velka.png") });
     const hBig = b.bar.h;
-    await page.locator(".scr.shop .sc").evaluate((el) => el.scrollBy(0, 200));
+    // krátky nákup sa zmestí na obrazovku – v teste sa obsah dočasne predĺži, aby sa dalo posunúť
+    await page.locator(".scr.shop .sc").evaluate((el) => { const b = el.querySelector(".body"); if (b) b.style.paddingBottom = "900px"; el.scrollBy(0, 200); });
     await until(async () => (await page.locator(".sbar.mini").count()) > 0, "karta sa po posune nezmenšila");
     await page.waitForTimeout(600);
     const m = await page.evaluate(() => {
@@ -332,6 +333,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     await page.locator(".sbar.mini").click();
     await until(async () => !(await page.locator(".sbar.mini").count()), "ťuk nezväčšil kartu");
     await until(async () => (await page.locator(".sbar.mini").count()) > 0, "karta sa po 5 s sama nezmenšila", 8000);
+    await page.locator(".scr.shop .sc").evaluate((el) => { el.scrollTo(0, 0); const b = el.querySelector(".body"); if (b) b.style.paddingBottom = ""; });
     await ensureBig();
     return `veľká ${Math.round(hBig)} px → malá ${Math.round(m.bar.h)} px, kruh „${nb(m.sum)}“, ${segs} úsekov`;
   });
