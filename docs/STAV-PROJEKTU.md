@@ -1,6 +1,6 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 17. 12. 2026 (bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
 **Hľadanie a filter receptov (16. 12., bod 13, pokyn majiteľa z komentára v návrhovom dokumente, testovacia):**
 - *Kde:* hlavná stránka Receptov (Kniha receptov) aj každá kategória / rýchly výber / zdroj (`CollectionPage`). Pod veľkým
@@ -16,6 +16,16 @@ Aktualizované 17. 12. 2026 (bod 11 – posun na „Položky navyše“; body 3,
   (náročnosť uvádza len ~500 z 1 430 receptov – okno to hovorí). „Bez alergénu“ vyradí aj recept so surovinou bez údaja.
   „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
 - Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
+
+**Plynulé zmiznutie odškrtnutej položky v nákupe (17. 12., pokyn majiteľa, testovacia):** (`ShopScreen.tsx` `foldOut`)
+- Príčina skoku: zbalenie riadku (`.row.ckout` → `ckcollapse`) používalo neplatnú `var(--ease-out)`, takže sa nespustilo
+  a riadok zmizol naraz – všetko pod ním poskočilo o jeho výšku. Navyše zbaľovalo od pevných 110 px a nadpis oddelenia
+  pri poslednej položke zmizol bez animácie.
+- Teraz: riadok sa zbalí zo svojej skutočnej výšky (aj min-height, okraje) za 360 ms; posledná položka oddelenia zbalí
+  aj nadpis a kartu oddelenia. Riadok ostane zbalený („gone“), kým ho údaje neodstránia (inak by na snímku vyskočil);
+  pri chybe zápisu sa vráti. Riadok vrátený z košíka (aj celé oddelenie) sa plynulo rozbalí.
+- Zoznamy to už mali (WAAPI v `SwipeRow`: `collapseRow` / `enter`, bez `var(--ease-*)`), tam sa nič nemenilo.
+- Test: krok 15 meria posun prvku pod riadkom po snímkach (predtým 1 skok o 72 px, teraz ~30 krokov).
 
 **Bod 11 – pridávanie položiek navyše (17. 12., pokyn majiteľa, testovacia):** (`ListView.tsx`)
 - Ťuk na bublinu „Často kupuješ“ alebo pridanie vlastnej položky v zozname s receptami: obrazovka sa hneď plynulo

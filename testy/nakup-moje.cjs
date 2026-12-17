@@ -357,7 +357,17 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
 
   await step("Odškrtnutie vajec kúpi recept aj moje položky naraz; košík a tlačidlo počítajú výrobky", async () => {
     await page.setViewportSize({ width: 393, height: 852 });
-    await shopRow(/^Vajcia/).first().click();
+    // plynulé zmiznutie (17. 12.): sleduje sa prvok pod vajciami – posúva sa po malých krokoch, nie naraz o výšku riadku
+    await shopRow(/^Vajcia/).first().evaluate((row) => { const nx = row.nextElementSibling ?? row.parentElement.nextElementSibling; if (nx) nx.setAttribute("data-watch", "1"); });
+    const glide = await shopRow(/^Vajcia/).first().evaluate((row) => new Promise((res) => {
+      const w = document.querySelector("[data-watch]");
+      if (!w) return res(null);
+      const ys = []; const t0 = performance.now();
+      row.click();
+      const f = () => { ys.push(w.getBoundingClientRect().top); if (performance.now() - t0 < 1900 && w.isConnected) requestAnimationFrame(f); else { const d = ys.slice(1).map((y, i) => Math.abs(y - ys[i])).filter((x) => x > 0.5); res({ steps: d.length, max: Math.round(Math.max(0, ...d)), total: Math.round(Math.abs(ys.at(-1) - ys[0])) }); } };
+      requestAnimationFrame(f);
+    }));
+    expect(!glide || glide.total < 20 || (glide.steps >= 4 && glide.max <= 30), `po odškrtnutí zoznam poskočil: ${JSON.stringify(glide)}`);
     await until(async () => !(await rowsOf(listId)).some((r) => /^vajc/i.test(r.name)), "nie všetky vajcia sú kúpené", 15000);
     const cart = await until(async () => { const t = nb(await page.locator(".tgl-g .gl").innerText().catch(() => "")); return /V košíku/.test(t) ? t : null; }, "chýba „V košíku“");
     expect(cart === "V košíku (1)", `košík: „${cart}“ (vajcia sú jeden výrobok)`);
@@ -368,7 +378,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     const on = await page.locator(".sbar .sb-small .sb-pg .sg.on").count();
     expect(on === 1, `vyplnených úsekov ${on}, vložený 1 výrobok`);
     await page.locator(".sbar").screenshot({ path: path.join(OUT, "lista-usek.png") });
-    return `${cart}, „${btn}“, úsekov vyplnených ${on}`;
+    return `${cart}, „${btn}“, úsekov vyplnených ${on}; posun pod riadkom ${glide ? `${glide.total} px v ${glide.steps} krokoch, najväčší ${glide.max} px` : "–"}`;
   });
 
   await step("Bod 16: „V košíku“ na konci, otvorené, jemne preškrtnuté, stlmené; ťuknutie vráti vajcia; pri ťuknutí jemné preškrtnutie; tlmené krúžky receptov", async () => {

@@ -3,7 +3,7 @@
  * Koniec nákupu je samostatná obrazovka FinishScreen (návrh D „Taška“). Pravidlá (kto smie nakupovať, žiadosti, koniec
  * nákupu) sú v databáze; tu sa len volajú (features/lists/api.ts).
  */
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
 import { category, storeRouteOrder } from "@/lib/categories";
@@ -256,27 +256,105 @@ export function ShopScreen({
 
   // Odškrtnutie s animáciou: fajka → prečiarknutie → riadok sa zbalí → položka ide do košíka.
   // Druhé ťuknutie počas animácie ju zruší; pri odchode sa rozbehnuté odškrtnutia dokončia.
-  const [pend, setPend] = useState<Record<string, "on" | "out">>({});
+  const [pend, setPend] = useState<Record<string, "on" | "out" | "gone">>({});
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>[]>>({});
   const pendRef = useRef(pend);
   pendRef.current = pend;
   // kľúč výrobku → jeho položky v čase ťuknutia (odškrtnú sa všetky naraz)
   const pendIds = useRef<Record<string, string[]>>({});
   const buy = (key: string) => {
-    for (const id of pendIds.current[key] ?? []) update.mutate({ id, patch: { status: "PURCHASED" } }, { onError: fail });
+    const onError = (err: unknown) => {
+      fail(err);
+      // nákup sa nezapísal – riadok sa vráti na miesto
+      unfold(key);
+      setPend((x) => {
+        const y = { ...x };
+        delete y[key];
+        return y;
+      });
+    };
+    for (const id of pendIds.current[key] ?? []) update.mutate({ id, patch: { status: "PURCHASED" } }, { onError });
     delete pendIds.current[key];
   };
+
+  // Plynulé zmiznutie odškrtnutej položky (pokyn majiteľa 17. 12.): riadok sa zbalí zo svojej skutočnej výšky na nulu
+  // a riadky pod ním sa posunú plynulo nahor – obrazovka neposkočí. Ak to bola posledná položka oddelenia, zbalí sa
+  // spolu s ňou aj nadpis oddelenia a jeho karta. Krivka je priamo (var(--ease-out) je neplatná – pozri STAV-PROJEKTU).
+  const q$ = (sel: string) => scEl.current?.querySelector<HTMLElement>(sel) ?? null;
+  const calmMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  const fold = (el: HTMLElement | null, ms: number) => {
+    if (!el) return;
+    const cs = getComputedStyle(el);
+    const h = el.offsetHeight;
+    if (!h) return;
+    el.style.overflow = "hidden";
+    el.style.pointerEvents = "none";
+    el.animate(
+      [
+        { height: `${h}px`, minHeight: "0px", marginTop: cs.marginTop, marginBottom: cs.marginBottom, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 },
+        { height: "0px", minHeight: "0px", marginTop: "0px", marginBottom: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0 },
+      ],
+      { duration: ms, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" },
+    );
+  };
+  const unfold = (key: string) => {
+    const row = q$(`[data-gk="${CSS.escape(key)}"]`);
+    const cat = key.split("|")[0] ?? "";
+    for (const el of [row, q$(`[data-cat-h="${CSS.escape(cat)}"]`), q$(`[data-cat-l="${CSS.escape(cat)}"]`)]) {
+      if (!el) continue;
+      for (const a of el.getAnimations()) a.cancel();
+      el.style.overflow = "";
+      el.style.pointerEvents = "";
+    }
+  };
+  const foldOut = (key: string) => {
+    const ms = calmMotion() ? 120 : 360;
+    const cat = openGroups.find((x) => x.key === key)?.cat;
+    const rest = openGroups.filter((x) => x.cat === cat && x.key !== key && !pendRef.current[x.key]);
+    // posledná položka oddelenia: zbalí sa celé oddelenie (nadpis aj karta), inak len riadok
+    if (cat && !rest.length && !openGroups.some((x) => x.cat === cat && x.key !== key && pendRef.current[x.key] === "on")) {
+      fold(q$(`[data-cat-h="${CSS.escape(cat)}"]`), ms);
+      fold(q$(`[data-cat-l="${CSS.escape(cat)}"]`), ms);
+    } else fold(q$(`[data-gk="${CSS.escape(key)}"]`), ms);
+  };
+  // Riadok, ktorý sa do zoznamu vráti (z košíka alebo ho pridal niekto iný), sa plynulo rozbalí.
+  const seenRows = useRef<Set<string> | null>(null);
+  useLayoutEffect(() => {
+    const root = scEl.current;
+    if (!root) return;
+    // riadky aj nadpisy oddelení (oddelenie, ktoré znova pribudne, sa rozbalí celé)
+    const rows = [...root.querySelectorAll<HTMLElement>("[data-gk], [data-cat-h]")];
+    const id = (r: HTMLElement) => r.dataset.gk ?? `h:${r.dataset.catH}`;
+    if (seenRows.current === null) {
+      seenRows.current = new Set(rows.map(id));
+      return;
+    }
+    for (const r of rows) {
+      const k = id(r);
+      if (seenRows.current.has(k)) continue;
+      seenRows.current.add(k);
+      if (calmMotion()) continue;
+      const h = r.offsetHeight;
+      r.animate([{ height: "0px", minHeight: "0px", opacity: 0 }, { height: `${h}px`, minHeight: "0px", opacity: 1 }], { duration: 340, easing: "cubic-bezier(.2, .8, .2, 1)" });
+    }
+    // kľúče riadkov, ktoré odišli, sa zabudnú – pri návrate sa rozbalia znova
+    const now = new Set(rows.map(id));
+    for (const k of seenRows.current) if (!now.has(k)) seenRows.current.delete(k);
+  });
   const commit = (key: string) => {
     (timers.current[key] ?? []).forEach(clearTimeout);
     delete timers.current[key];
     buy(key);
     if (asking(key)) setQ(key);
-    setPend((x) => {
-      const y = { ...x };
-      delete y[key];
-      return y;
-    });
+    // riadok ostáva zbalený, kým ho údaje neodstránia (inak by na snímku znova vyskočil)
+    setPend((x) => (x[key] ? { ...x, [key]: "gone" } : x));
   };
+  // zbalené („gone“) riadky, ktoré už v zozname nie sú, sa zo stavu odstránia
+  useEffect(() => {
+    const keys = new Set(openGroups.map((x) => x.key));
+    if (Object.entries(pend).some(([k, v]) => v === "gone" && !keys.has(k)))
+      setPend((x) => Object.fromEntries(Object.entries(x).filter(([k, v]) => v !== "gone" || keys.has(k))));
+  }, [openGroups, pend]);
   useEffect(
     () => () => {
       for (const key of Object.keys(pendRef.current)) {
@@ -289,6 +367,7 @@ export function ShopScreen({
   const unbuy = (it: Item) => update.mutate({ id: it.id, patch: { status: "OPEN" } }, { onError: fail });
   const toggle = (grp: ShopGroup<Item>) => {
     const key = grp.key;
+    if (pend[key] === "out" || pend[key] === "gone") return; // už sa zbaľuje
     if (pend[key]) {
       (timers.current[key] ?? []).forEach(clearTimeout);
       delete timers.current[key];
@@ -313,7 +392,10 @@ export function ShopScreen({
     const last = !openGroups.some((x) => x.key !== key && !pend[x.key]);
     setPend((x) => ({ ...x, [key]: "on" }));
     timers.current[key] = [
-      setTimeout(() => setPend((x) => (x[key] ? { ...x, [key]: "out" } : x)), reduce ? 250 : last ? 300 : 750),
+      setTimeout(() => {
+        foldOut(key);
+        setPend((x) => (x[key] ? { ...x, [key]: "out" } : x));
+      }, reduce ? 250 : last ? 300 : 750),
       setTimeout(() => commit(key), reduce ? 300 : last ? 420 : 1120),
     ];
   };
@@ -416,14 +498,14 @@ export function ShopScreen({
               const cname = category(c).name;
               return (
                 <Fragment key={c}>
-                  <div className={`group${c === curCat ? " cur" : ""}`}>
+                  <div className={`group${c === curCat ? " cur" : ""}`} data-cat-h={c}>
                     <E k={CATS[c]?.e ?? "basket"} />
                     <span className="gl">{c === curCat ? t("sp.now", { name: cname }) : cname}</span>
                     <span className="cnt">
                       {total - grs.length} / {total}
                     </span>
                   </div>
-                  <div className={`lst big${gl}`}>
+                  <div className={`lst big${gl}`} data-cat-l={c}>
                     {grs.map((grp) => {
                       const it = grp.items[0]!;
                       const many = grp.items.length > 1;
@@ -462,7 +544,8 @@ export function ShopScreen({
                       return (
                         <div
                           key={grp.key}
-                          className={`row tap${pend[grp.key] ? " ck" : ""}${pend[grp.key] === "out" ? " ckout" : ""}`}
+                          data-gk={grp.key}
+                          className={`row tap${pend[grp.key] ? " ck" : ""}${pend[grp.key] === "out" || pend[grp.key] === "gone" ? " ckout" : ""}`}
                           onClick={() => toggle(grp)}
                           onContextMenu={(ev) => {
                             ev.preventDefault();

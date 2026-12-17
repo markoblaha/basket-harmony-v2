@@ -1381,8 +1381,7 @@
 .bhm .ckf { position: absolute; right: 54px; top: 50%; z-index: 3; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 11px 0 8px; border-radius: 99px; background: var(--ok); color: #fff; font-size: 13px; font-weight: 750; pointer-events: none; box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--ok) 80%, transparent); animation: mk-ckfloat .9s var(--ease-out) forwards; }
 .bhm .ckf .ico { width: 14px; height: 14px; }
 @keyframes mk-ckfloat { 0% { opacity: 0; transform: translateY(-50%) scale(.7); } 25% { opacity: 1; transform: translateY(-80%) scale(1); } 70% { opacity: 1; transform: translateY(-110%); } 100% { opacity: 0; transform: translateY(-150%); } }
-.bhm .row.ckout { animation: mk-ckcollapse var(--dur-4) var(--ease-out) forwards; overflow: hidden; }
-@keyframes mk-ckcollapse { from { max-height: 110px; } to { max-height: 0; min-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; } }
+.bhm .row.ckout { overflow: hidden; pointer-events: none; }
 .bhm .ring, .bhm .shopc .prog i { transition: background var(--dur-4), width var(--dur-4); }
 @property --ra { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .bhm .req.new { animation: mk-reqin var(--dur-5) var(--ease-spring), mk-reqglow 5s var(--ease-out); }
