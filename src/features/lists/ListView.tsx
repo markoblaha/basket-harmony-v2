@@ -173,7 +173,13 @@ export function ListView({
       const go = () => window.scrollTo({ top: want, behavior: calm() ? "auto" : "smooth" });
       if (want > max) {
         setSpacer((x) => x + want - max);
-        ownRaf.current = requestAnimationFrame(go);
+        // posunúť až keď je voľné miesto naozaj vykreslené – inak prehliadač posun zastaví na starom konci stránky
+        let wait = 0;
+        const ready = () => {
+          if (document.documentElement.scrollHeight - window.innerHeight >= want - 1 || ++wait > 30) go();
+          else ownRaf.current = requestAnimationFrame(ready);
+        };
+        ownRaf.current = requestAnimationFrame(ready);
       } else go();
     };
     ownRaf.current = requestAnimationFrame(find);
