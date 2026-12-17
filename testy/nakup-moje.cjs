@@ -283,9 +283,17 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
         rc: box(".sbar .sb-rcb"),
       };
     });
+  // veľká karta nákupu (bod 3): po posune/odškrtnutí sa zmenší, ťuk ju zväčší
+  const ensureBig = async () => {
+    if (await page.locator(".sbar.mini").count()) {
+      await page.locator(".sbar.mini").click();
+      await page.waitForTimeout(600);
+    }
+  };
   const overlap = (a, b) => a && b && a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
 
   await step("Lišta nákupu: celý názov zoznamu, nič sa neprekrýva", async () => {
+    await ensureBig();
     const b = await bar();
     expect(!b.cut, `názov v lište je orezaný: „${b.title}“`);
     const hits = [];
@@ -295,20 +303,37 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     return `„${b.title}“, výška lišty ${Math.round(b.bar.h)} px`;
   });
 
-  await step("Recepty: ťuk na štítok → vysunú sa tesne pod lištou postupu, ťuk znova → zasunú", async () => {
-    await page.locator(".sbar .sb-rcn").click();
-    await page.waitForTimeout(700);
+  await step("Bod 3: recepty pod lištou postupu bez ťukania; posun → malá karta (suma v kruhu, lišta, čas, recepty); ťuk → veľká; po 5 s malá", async () => {
+    await ensureBig();
     const b = await bar();
-    expect(b.rc && b.rc.h > 10, "recepty sa nevysunuli");
+    expect(b.rc && b.rc.h > 10, "pod lištou postupu nie sú recepty");
     const gap = b.rc.t - b.pg.b;
     expect(gap >= 0 && gap <= 16, `medzera medzi lištou postupu a receptami ${Math.round(gap)} px`);
-    expect(b.rc.b <= b.bar.b + 1, "recepty presahujú lištu");
-    await page.locator(".sbar").screenshot({ path: path.join(OUT, "lista-recepty.png") });
-    await page.locator(".sbar .sb-rcn").click();
-    await page.waitForTimeout(700);
-    const c = await bar();
-    expect(Math.round(c.bar.h) < Math.round(b.bar.h), "recepty sa nezasunuli");
-    return `medzera ${Math.round(gap)} px`;
+    expect(b.rc.b <= b.bar.b + 1, "recepty presahujú kartu");
+    expect(!(await page.locator(".sbar .sb-rcn").count()), "ostal štítok na vysúvanie receptov");
+    const segs = await page.locator(".sbar .sb-big .sb-pg.seg .sg").count();
+    const total = Number((nb(await page.locator(".sbar .sb-ring").first().innerText()).match(/z (\d+)/) ?? [])[1]);
+    expect(segs === total, `úsekov na lište ${segs}, výrobkov ${total}`);
+    await page.locator(".sbar").screenshot({ path: path.join(OUT, "karta-velka.png") });
+    const hBig = b.bar.h;
+    await page.locator(".scr.shop .sc").evaluate((el) => el.scrollBy(0, 200));
+    await until(async () => (await page.locator(".sbar.mini").count()) > 0, "karta sa po posune nezmenšila");
+    await page.waitForTimeout(600);
+    const m = await page.evaluate(() => {
+      const box = (s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, h: r.height }; };
+      return { bar: box(".sbar"), ring: box(".sbar .sb-small .sb-ring"), pg: box(".sbar .sb-small .sb-pg"), tm: box(".sbar .sb-small .tm"), rc: box(".sbar .sb-small .sb-rcb"),
+        sum: document.querySelector(".sbar .sb-small .sb-ring .in")?.textContent ?? "" };
+    });
+    expect(m.bar.h < hBig - 40, `malá karta ${Math.round(m.bar.h)} px, veľká ${Math.round(hBig)} px`);
+    expect(/€/.test(m.sum), `v malom kruhu nie je suma: „${m.sum}“`);
+    expect(m.pg.l > m.ring.r && m.tm.l > m.pg.r - 1 && Math.abs((m.tm.t + m.tm.b) / 2 - (m.pg.t + m.pg.b) / 2) < 8, "lišta a čas nie sú vedľa kruhu v jednom riadku");
+    expect(m.rc && m.rc.t >= m.pg.b - 1, "recepty nie sú pod lištou v malej karte");
+    await page.locator(".sbar").screenshot({ path: path.join(OUT, "karta-mala.png") });
+    await page.locator(".sbar.mini").click();
+    await until(async () => !(await page.locator(".sbar.mini").count()), "ťuk nezväčšil kartu");
+    await until(async () => (await page.locator(".sbar.mini").count()) > 0, "karta sa po 5 s sama nezmenšila", 8000);
+    await ensureBig();
+    return `veľká ${Math.round(hBig)} px → malá ${Math.round(m.bar.h)} px, kruh „${nb(m.sum)}“, ${segs} úsekov`;
   });
 
   await step("Svetlý vzhľad a úzky telefón (360 px): názov celý, nič sa neprekrýva", async () => {
@@ -332,13 +357,14 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     await until(async () => !(await rowsOf(listId)).some((r) => /^vajc/i.test(r.name)), "nie všetky vajcia sú kúpené", 15000);
     const cart = await until(async () => { const t = nb(await page.locator(".tgl-g .gl").innerText().catch(() => "")); return /V košíku/.test(t) ? t : null; }, "chýba „V košíku“");
     expect(cart === "V košíku (1)", `košík: „${cart}“ (vajcia sú jeden výrobok)`);
+    await ensureBig();
     const left = Number((nb(await page.locator(".sbar .sb-l2").innerText()).match(/Zostáva (\d+)/) ?? [])[1]);
     const btn = nb(await page.locator(".dock .btn").last().innerText());
     expect(btn === `Dokončiť nákup · ešte ${left}`, `tlačidlo „${btn}“, lišta zostáva ${left}`);
-    const dot = await page.locator(".sbar .sb-pg .hd").boundingBox();
-    expect(dot && dot.width <= 11, `bodka na čiare postupu má ${dot && Math.round(dot.width)} px`);
-    await page.locator(".sbar").screenshot({ path: path.join(OUT, "lista-bodka.png") });
-    return `${cart}, „${btn}“, bodka ${Math.round(dot.width)} px`;
+    const on = await page.locator(".sbar .sb-small .sb-pg .sg.on").count();
+    expect(on === 1, `vyplnených úsekov ${on}, vložený 1 výrobok`);
+    await page.locator(".sbar").screenshot({ path: path.join(OUT, "lista-usek.png") });
+    return `${cart}, „${btn}“, úsekov vyplnených ${on}`;
   });
 
   await step("Bod 16: „V košíku“ na konci, otvorené, jemne preškrtnuté, stlmené; ťuknutie vráti vajcia; pri ťuknutí jemné preškrtnutie; tlmené krúžky receptov", async () => {

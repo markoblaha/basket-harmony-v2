@@ -110,12 +110,9 @@ html[data-pal="grafit"].t-d .bhm .sb-pg .hd { background: #fff; box-shadow: 0 0 
 .bhm .sbar.full .sb-pg .fl { box-shadow: 0 0 16px 0 rgb(var(--pal-t, 128 128 128) / .9); }
 .bhm .sbar.full .sb-pg .fl::after { animation: sb-shine 1.2s ease-out 1; }
 
-/* recepty nákupu – vysunú sa pod lištou postupu; dlhý riadok sa pokojne posúva (Web Animations v ShopBar.tsx) */
-.bhm .sb-rcw { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
-.bhm .sbar.open .sb-rcw { grid-template-rows: 1fr; opacity: 1; }
-.bhm .sb-rci { min-height: 0; overflow: hidden; }
+/* recepty nákupu – riadok pod lištou postupu; dlhý riadok plynulo prechádza sprava doľava (Web Animations v ShopBar.tsx) */
 /* tesne pod lištou postupu (pokyn majiteľa 15. 12.) – recepty sa posúvajú v jednom riadku hneď pod ňou */
-.bhm .sb-rcb { overflow: hidden; margin: 0 0 0 -5px; padding: 4px 2px 0 7px; font-size: 14px; font-weight: 700; line-height: 22px; color: var(--fg); }
+.bhm .sb-rcb { overflow: hidden; margin: 8px 0 0 -5px; padding: 0 2px 0 7px; font-size: 14px; font-weight: 700; line-height: 22px; color: var(--fg); }
 .bhm .sb-rcb.mv { -webkit-mask-image: linear-gradient(90deg, transparent 1px, #000 7px, #000 calc(100% - 22px), transparent);
   mask-image: linear-gradient(90deg, transparent 1px, #000 7px, #000 calc(100% - 22px), transparent); }
 .bhm .sb-rct { display: inline-flex; gap: 28px; white-space: nowrap; }
@@ -157,3 +154,34 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .bhm .sbar *, .bhm .sbar *::before, .bhm .sbar *::after { animation: none !important; transition-duration: 1ms !important; }
 }
+
+/* Bod 3 (16. 12.): veľká a malá karta. Obe podoby sú na sebe, výška karty plynulo nasleduje tú, ktorá je vidieť. */
+.bhm .sb-stk { display: grid; position: relative; transition: height .42s cubic-bezier(.16, 1, .3, 1); overflow: hidden; margin: -4px; padding: 4px; box-sizing: content-box; }
+.bhm .sb-big, .bhm .sb-small { grid-area: 1 / 1; align-self: start; min-width: 0; transition: opacity .3s ease, transform .42s cubic-bezier(.16, 1, .3, 1); }
+.bhm .sb-small { opacity: 0; transform: translateY(8px) scale(.98); pointer-events: none; }
+.bhm .sbar.mini .sb-big { opacity: 0; transform: translateY(-10px) scale(.98); pointer-events: none; }
+.bhm .sbar.mini .sb-small { opacity: 1; transform: none; pointer-events: auto; }
+.bhm .sbar.mini { cursor: pointer; padding: 10px 14px 10px 10px; -webkit-tap-highlight-color: transparent; transition: padding .42s cubic-bezier(.16, 1, .3, 1); }
+.bhm .sbar { transition: padding .42s cubic-bezier(.16, 1, .3, 1); }
+.bhm .sb-l1 .tm { margin-left: 4px; }
+.bhm .sb-info { font-size: 12.5px; font-weight: 600; color: var(--sec); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bhm .sb-small { display: flex; align-items: center; gap: 12px; }
+.bhm .sb-ring.sm { width: 50px; height: 50px; flex: none; }
+.bhm .sb-ring.sm .disc { inset: 8px; }
+.bhm .sb-ring.sm .in b { font-size: 13px; letter-spacing: -.3px; }
+.bhm .sb-ring.sm .in small { font-size: 9px; margin-top: 1px; }
+.bhm .sb-ring.sm .ok { inset: 8px; }
+.bhm .sm-c { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bhm .sm-r1 { display: flex; align-items: center; gap: 12px; min-height: 22px; }
+.bhm .sm-r1 .sb-pg { flex: 1; }
+.bhm .sm-r1 .tm { flex: none; }
+.bhm .sm-c .sb-rcb { margin-top: 6px; font-size: 13px; line-height: 20px; }
+.bhm .sm-c .sb-rcb .rmk { min-width: 17px; height: 17px; font-size: 9.5px; }
+
+/* lišta postupu po úsekoch – jeden úsek = jeden výrobok */
+.bhm .sb-pg.seg { display: flex; gap: 3px; background: none; height: 6px; }
+.bhm .sb-pg.seg .sg { flex: 1; min-width: 0; border-radius: 99px; background: color-mix(in srgb, var(--fg) 11%, transparent); transition: background .4s, box-shadow .4s; }
+.bhm .sb-pg.seg .sg.on { background: linear-gradient(90deg, var(--a1, var(--acc)), var(--acc)); box-shadow: 0 0 8px -2px rgb(var(--pal-t, 128 128 128) / .8); }
+.bhm .sb-pg.seg .sg.last { animation: sb-seg .6s cubic-bezier(.34, 1.4, .64, 1); }
+@keyframes sb-seg { 40% { transform: scaleY(2); } }
+@media (prefers-reduced-motion: reduce) { .bhm .sb-stk, .bhm .sb-big, .bhm .sb-small { transition: none; } }

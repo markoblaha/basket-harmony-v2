@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router";
+import { createPortal } from "react-dom";
 import { useBack, useScreenTitle } from "@/components/navStack";
 import { useToast } from "@/components/toast";
 import { errorMessage } from "@/lib/errors";
@@ -401,7 +402,9 @@ export function ListView({
       });
     });
   };
-  const generalAsk = gq && (
+  // navrchu obrazovky (mimo okna písania, ktoré prekrýva zoznam), aby ju klávesnica nezakryla
+  const generalAsk = gq && createPortal(
+    <div className="bhm gq-ovl">
     <div className="gq" role="alertdialog" aria-labelledby="gq-t" data-keep>
       <b id="gq-t">{t("li.gqTitle", { name: gq.x.name.charAt(0).toUpperCase() + gq.x.name.slice(1) })}</b>
       <p>
@@ -416,6 +419,8 @@ export function ListView({
         </button>
       </div>
     </div>
+    </div>,
+    document.body,
   );
   const summary = tn("li.items", open.length) + (showEstimate && tot.priced ? ` · ${estLabel(tot)}` : "");
 

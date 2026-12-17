@@ -1,5 +1,12 @@
 /**
- * Lišta aktívneho nákupu (návrh 1B, schválený 1. 12.): kruh s počtom v košíku, obchod so živým časom nákupu,
+ * Lišta aktívneho nákupu – dve podoby (bod 3, pokyn majiteľa 16. 12.):
+ *  - veľká karta: „● Nákup ⏱ 0:12“ hore s akciami, kruh s počtom, „Zostáva 8“, pod tým „ešte ~33 € · 3 bez ceny“,
+ *    vpravo suma v košíku, lišta postupu po úsekoch (jeden úsek = jeden výrobok) a pod ňou recepty v jednom riadku
+ *    (keď sa nezmestia, plynulo prechádzajú sprava doľava);
+ *  - malá karta: kruh so sumou v košíku (plní sa podľa počtu vložených), vedľa lišta postupu a čas vpravo, pod nimi
+ *    recepty. Zmenší sa po posune zoznamu alebo odškrtnutí; ťuk na malú kartu ju zväčší a po chvíli (alebo ďalšom
+ *    posune či odškrtnutí) sa sama zmenší – riadi ShopScreen.
+ * Pôvodný opis (návrh 1B, schválený 1. 12.): kruh s počtom v košíku, obchod so živým časom nákupu,
  * koľko ešte zostáva a suma; pod tým súvislá lišta postupu vo farbe témy (bez oddelení – postup = vložené / všetky,
  * v akomkoľvek poradí, s míľnikmi 25/50/75 %). Pri vložení položky sa riadok so stavom na chvíľu vymení za
  * potvrdenie „✓ Chlieb +1,09 €“, kruh pruží a svetelná hlava lišty vyšle vlnu. Ťuknutím na lištu (alebo na štítok
@@ -9,7 +16,7 @@
  * Štýly: src/styles/shopbar.css.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { t } from "@/i18n";
+import { formatNumber, t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { StoreTile, eur } from "@/mockup/kit";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
@@ -106,7 +113,7 @@ function RecipeLine({ recipes, active }: { recipes: TripRecipe[]; active: boolea
   }, [sig, active]);
   const toggle = (e: MouseEvent) => {
     const a = anim.current;
-    if (!a) return;
+    if (!a || !active) return;
     e.stopPropagation();
     if (a.playState === "paused") a.play();
     else a.pause();
@@ -133,6 +140,68 @@ const GAP = 28;
 
 export type JustAdded = { key: string; name: string; price: number | null };
 
+function Ring({ pct, pulse, done, full, small, label, children }: { pct: number; pulse: number; done: number; full: boolean; small?: boolean; label: string; children: ReactNode }) {
+  const gid = small ? "sb-rg-s" : "sb-rg";
+  return (
+    <div className={`sb-ring${small ? " sm" : ""}${pulse ? (pulse % 2 ? " bump-a" : " bump-b") : ""}`} role="img" aria-label={label}>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" className="s1" />
+            <stop offset="1" className="s2" />
+          </linearGradient>
+        </defs>
+        <circle className="rt" cx="32" cy="32" r={R} fill="none" strokeWidth="6" />
+        <circle className="rf" cx="32" cy="32" r={R} fill="none" strokeWidth="6" strokeLinecap="round" stroke={`url(#${gid})`} strokeDasharray={C} strokeDashoffset={C * (1 - pct)} />
+        <g className={`kb${done === 0 || full ? " off" : ""}`} style={{ transform: `rotate(${pct * 360}deg)` }}>
+          <circle cx={32 + R} cy="32" r="4.6" />
+        </g>
+      </svg>
+      <span className="disc" aria-hidden="true" />
+      <span className="in" aria-hidden="true">
+        {children}
+      </span>
+      <span className="ok" aria-hidden="true">
+        <I n="check" w="bold" />
+      </span>
+    </div>
+  );
+}
+
+/** Lišta postupu: pri menšom nákupe po úsekoch – jeden úsek = jeden výrobok, vypĺňajú sa, ako sa odklikáva. */
+const SEG_MAX = 24;
+function Progress({ done, total, pct, pulse, full, hidden }: { done: number; total: number; pct: number; pulse: number; full: boolean; hidden?: boolean }) {
+  const seg = total > 0 && total <= SEG_MAX;
+  const marks = [0.25, 0.5, 0.75];
+  return (
+    <div
+      className={`sb-pg${seg ? " seg" : ""}`}
+      role={hidden ? undefined : "progressbar"}
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={done}
+      aria-label={hidden ? undefined : t("sp.progress", { done, n: total })}
+    >
+      {seg ? (
+        Array.from({ length: total }, (_, i) => <i key={i} className={`sg${i < done ? " on" : ""}${i === done - 1 && pulse ? " last" : ""}`} />)
+      ) : (
+        <>
+          <i className="fl" style={{ width: `${pct * 100}%` }} />
+          {marks.map((m) => (
+            <span key={m} className={`sb-mk${pct >= m ? " on" : ""}`} style={{ left: `${m * 100}%` }} />
+          ))}
+          <span className={`hd${done === 0 || full ? " off" : ""}`} style={{ left: `${pct * 100}%` }}>
+            {pulse > 0 && <i key={pulse} className="rp" />}
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Suma v malom kruhu: do 100 € s centami, potom celé eurá (musí sa zmestiť do kruhu). */
+const ringSum = (v: number) => formatNumber(v, v >= 100 ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 export function ShopBar({
   storeKey,
   storeLabel,
@@ -141,26 +210,38 @@ export function ShopBar({
   done,
   total,
   cart,
+  rest,
+  noPrice,
   added,
   wake,
   help,
+  mini = false,
+  onExpand,
   onEdit,
   onClose,
 }: {
   storeKey: string | null;
   /** Obchod, inak názov zoznamu. */
   storeLabel: string;
-  /** Recepty nákupu so značkami (vysúvací riadok pod lištou postupu). */
+  /** Recepty nákupu so značkami (riadok pod lištou postupu). */
   recipes: TripRecipe[];
   startedAt: string;
   done: number;
   total: number;
   /** Suma v košíku (odhad). */
   cart: number;
+  /** Odhad za to, čo ešte zostáva kúpiť (len položky so známou cenou). */
+  rest: number;
+  /** Koľko výrobkov, ktoré ešte zostávajú, nemá cenu. */
+  noPrice: number;
   /** Práve vložená položka – na chvíľu ju ukáže namiesto stavu. */
   added: JustAdded | null;
   wake: boolean;
   help: ReactNode;
+  /** Malá karta (po posune alebo odškrtnutí). */
+  mini?: boolean;
+  /** Ťuk na malú kartu – zväčšiť. */
+  onExpand?: () => void;
   /** Upraviť zoznam počas nákupu (doplniť položku, zmeniť množstvo). */
   onEdit: () => void;
   onClose: () => void;
@@ -185,155 +266,131 @@ export function ShopBar({
     return () => clearTimeout(id);
   }, [added]);
 
-  // recepty sa vysunú ťuknutím na lištu (tlačidlá v nej si ťuknutie nechajú)
-  const [open, setOpen] = useState(false);
-  const canOpen = recipes.length > 0;
-  const onCard = (e: MouseEvent) => {
-    if (!canOpen || (e.target as HTMLElement).closest("button, a")) return;
-    setOpen((o) => !o);
-  };
+  // výška karty plynulo nasleduje podobu, ktorá je práve vidieť (obe sú v DOM-e na sebe)
+  const big = useRef<HTMLDivElement>(null);
+  const small = useRef<HTMLDivElement>(null);
+  const [h, setH] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const el = mini ? small.current : big.current;
+    if (!el) return;
+    const measure = () => setH(el.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [mini]);
 
-  const marks = [0.25, 0.5, 0.75];
-  return (
-    <div className={`sbar card${full ? " full" : ""}${canOpen ? " can" : ""}${open ? " open" : ""}`} onClick={onCard}>
-      {/* hore: celý názov nákupu (až 2 riadky) a akcie – názov už nesúperí s kruhom o miesto */}
-      <div className="sb-top">
-        <div className="sb-l1">
-          <span className="live" aria-hidden="true" />
-          {storeKey && <StoreTile k={storeKey} n={storeLabel} s={20} />}
-          <b className="sb-store">{storeLabel}</b>
-        </div>
-        <div className="sb-act">
-          {help}
-          <button type="button" className="ib sb-ed" onClick={onEdit} aria-label={t("sp.editList")} title={t("sp.editList")}>
-            <I n="pencil-simple" w="bold" />
-          </button>
-          <button type="button" className="ib sb-x" onClick={onClose} aria-label={t("sp.close")}>
-            <I n="x" w="bold" />
-          </button>
-        </div>
-      </div>
-      {/* stred: kruh s počtom, koľko zostáva (pod tým čas), vpravo suma v košíku */}
-      <div className="sb-row">
-        <div className={`sb-ring${pulse ? (pulse % 2 ? " bump-a" : " bump-b") : ""}`} role="img" aria-label={t("sp.progress", { done, n: total })}>
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <defs>
-              <linearGradient id="sb-rg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" className="s1" />
-                <stop offset="1" className="s2" />
-              </linearGradient>
-            </defs>
-            <circle className="rt" cx="32" cy="32" r={R} fill="none" strokeWidth="6" />
-            <circle
-              className="rf"
-              cx="32"
-              cy="32"
-              r={R}
-              fill="none"
-              strokeWidth="6"
-              strokeLinecap="round"
-              stroke="url(#sb-rg)"
-              strokeDasharray={C}
-              strokeDashoffset={C * (1 - pct)}
-            />
-            <g className={`kb${done === 0 || full ? " off" : ""}`} style={{ transform: `rotate(${pct * 360}deg)` }}>
-              <circle cx={32 + R} cy="32" r="4.6" />
-            </g>
-          </svg>
-          <span className="disc" aria-hidden="true" />
-          <span className="in" aria-hidden="true">
-            <b>
-              <Roll text={String(done)} />
-            </b>
-            <small>{t("sp.of", { n: total })}</small>
-          </span>
-          <span className="ok" aria-hidden="true">
-            <I n="check" w="bold" />
-          </span>
-        </div>
-        <div className="sb-mid">
-          <div className={`sb-l2${alt ? " alt" : ""}`} aria-live="polite">
-            <div className="s1">
-              <span className="ic">
-                <I n={full ? "check-circle" : "basket"} />
-              </span>
-              {full ? (
-                <span className="nm">{t("sp.allIn")}</span>
-              ) : (
-                <span className="nm">
-                  <span aria-hidden="true">
-                    {t("sp.left")}&nbsp;
-                    <b>
-                      <Roll text={String(left)} />
-                    </b>
-                  </span>
-                  <span className="sr-only">{t("sp.leftAria", { n: left })}</span>
-                </span>
-              )}
-            </div>
-            <div className="s2" aria-hidden={!alt}>
-              <span className="okc">
-                <I n="check" w="bold" />
-              </span>
-              <span className="nm">{shown?.name}</span>
-              {shown?.price != null && <span className="add">+{eur(shown.price)}</span>}
-            </div>
-          </div>
-          <span className="tm">
-            <I n="timer" w="bold" />
-            <span aria-hidden="true">{elapsed}</span>
-            <span className="sr-only">{t("sp.elapsed", { time: elapsed })}</span>
-            {wake && (
-              <span className="wk" title={t("sp.wake")}>
-                <I n="sun" />
-                <span className="sr-only">{t("sp.wake")}</span>
-              </span>
-            )}
-          </span>
-        </div>
-        <div className="sb-sum">
-          <b aria-hidden="true">
-            <Roll text={eur(cart)} />
-          </b>
-          <small aria-hidden="true">{t("sp.cartLbl")}</small>
-          <span className="sr-only">{t("sp.cartAria", { cart: eur(cart) })}</span>
-        </div>
-      </div>
-      <div className="sb-pgr">
-        <div className="sb-pg" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t("sp.progress", { done, n: total })}>
-          <i className="fl" style={{ width: `${pct * 100}%` }} />
-          {marks.map((m) => (
-            <span key={m} className={`sb-mk${pct >= m ? " on" : ""}`} style={{ left: `${m * 100}%` }} />
-          ))}
-          <span className={`hd${done === 0 || full ? " off" : ""}`} style={{ left: `${pct * 100}%` }}>
-            {pulse > 0 && <i key={pulse} className="rp" />}
-          </span>
-        </div>
-        {canOpen && (
-          <button
-            type="button"
-            className="sb-rcn"
-            aria-expanded={open}
-            aria-controls="sb-rcw"
-            aria-label={t(open ? "sp.recipesHide" : "sp.recipesShow", {
-              n: recipes.length,
-            })}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <I n="cooking-pot" w="bold" />
-            {recipes.length}
-            <I n="caret-down" w="bold" />
-          </button>
-        )}
-      </div>
-
-      {canOpen && (
-        <div id="sb-rcw" className="sb-rcw" aria-hidden={!open}>
-          <div className="sb-rci">
-            <RecipeLine recipes={recipes} active={open} />
-          </div>
-        </div>
+  const time = (
+    <span className="tm">
+      <I n="timer" w="bold" />
+      <span aria-hidden="true">{elapsed}</span>
+      <span className="sr-only">{t("sp.elapsed", { time: elapsed })}</span>
+      {wake && (
+        <span className="wk" title={t("sp.wake")}>
+          <I n="sun" />
+          <span className="sr-only">{t("sp.wake")}</span>
+        </span>
       )}
+    </span>
+  );
+  const info = [rest > 0 && !full ? t("sp.rest", { v: eur(rest) }) : null, noPrice > 0 && !full ? tn("sp.noPriceN", noPrice) : null].filter(Boolean).join(" · ");
+
+  return (
+    <div
+      className={`sbar card${full ? " full" : ""}${mini ? " mini" : ""}`}
+      onClick={mini ? onExpand : undefined}
+      onKeyDown={mini ? (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onExpand?.()) : undefined}
+      role={mini ? "button" : undefined}
+      tabIndex={mini ? 0 : undefined}
+      aria-label={mini ? t("sp.expandBar", { cart: eur(cart), done, n: total }) : undefined}
+    >
+      <div className="sb-stk" style={h != null ? { height: h } : undefined}>
+        <div ref={big} className="sb-big" aria-hidden={mini} inert={mini}>
+          {/* hore: názov nákupu, vedľa čas nákupu, vpravo akcie */}
+          <div className="sb-top">
+            <div className="sb-l1">
+              <span className="live" aria-hidden="true" />
+              {storeKey && <StoreTile k={storeKey} n={storeLabel} s={20} />}
+              <b className="sb-store">{storeLabel}</b>
+              {time}
+            </div>
+            <div className="sb-act">
+              {help}
+              <button type="button" className="ib sb-ed" onClick={onEdit} aria-label={t("sp.editList")} title={t("sp.editList")}>
+                <I n="pencil-simple" w="bold" />
+              </button>
+              <button type="button" className="ib sb-x" onClick={onClose} aria-label={t("sp.close")}>
+                <I n="x" w="bold" />
+              </button>
+            </div>
+          </div>
+          {/* stred: kruh s počtom, koľko zostáva a čo ešte (suma, bez ceny), vpravo suma v košíku */}
+          <div className="sb-row">
+            <Ring pct={pct} pulse={pulse} done={done} full={full} label={t("sp.progress", { done, n: total })}>
+              <b>
+                <Roll text={String(done)} />
+              </b>
+              <small>{t("sp.of", { n: total })}</small>
+            </Ring>
+            <div className="sb-mid">
+              <div className={`sb-l2${alt ? " alt" : ""}`} aria-live="polite">
+                <div className="s1">
+                  <span className="ic">
+                    <I n={full ? "check-circle" : "basket"} />
+                  </span>
+                  {full ? (
+                    <span className="nm">{t("sp.allIn")}</span>
+                  ) : (
+                    <span className="nm">
+                      <span aria-hidden="true">
+                        {t("sp.left")}&nbsp;
+                        <b>
+                          <Roll text={String(left)} />
+                        </b>
+                      </span>
+                      <span className="sr-only">{t("sp.leftAria", { n: left })}</span>
+                    </span>
+                  )}
+                </div>
+                <div className="s2" aria-hidden={!alt}>
+                  <span className="okc">
+                    <I n="check" w="bold" />
+                  </span>
+                  <span className="nm">{shown?.name}</span>
+                  {shown?.price != null && <span className="add">+{eur(shown.price)}</span>}
+                </div>
+              </div>
+              {info && <span className="sb-info">{info}</span>}
+            </div>
+            <div className="sb-sum">
+              <b aria-hidden="true">
+                <Roll text={eur(cart)} />
+              </b>
+              <small aria-hidden="true">{t("sp.cartLbl")}</small>
+              <span className="sr-only">{t("sp.cartAria", { cart: eur(cart) })}</span>
+            </div>
+          </div>
+          <div className="sb-pgr">
+            <Progress done={done} total={total} pct={pct} pulse={pulse} full={full} />
+          </div>
+          {recipes.length > 0 && <RecipeLine recipes={recipes} active={!mini} />}
+        </div>
+
+        {/* malá karta: kruh so sumou v košíku, vedľa lišta postupu a čas, pod nimi recepty */}
+        <div ref={small} className="sb-small" aria-hidden={!mini} inert={!mini}>
+          <Ring pct={pct} pulse={pulse} done={done} full={full} small label={t("sp.cartAria", { cart: eur(cart) })}>
+            <b>{ringSum(cart)}</b>
+            <small>€</small>
+          </Ring>
+          <div className="sm-c">
+            <div className="sm-r1">
+              <Progress done={done} total={total} pct={pct} pulse={pulse} full={full} hidden />
+              {time}
+            </div>
+            {recipes.length > 0 && <RecipeLine recipes={recipes} active={mini} />}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

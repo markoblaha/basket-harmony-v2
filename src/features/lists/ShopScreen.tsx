@@ -3,7 +3,7 @@
  * Koniec nákupu je samostatná obrazovka FinishScreen (návrh D „Taška“). Pravidlá (kto smie nakupovať, žiadosti, koniec
  * nákupu) sú v databáze; tu sa len volajú (features/lists/api.ts).
  */
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@/components/toast";
 import { useUserId } from "@/features/auth/AuthProvider";
 import { category, storeRouteOrder } from "@/lib/categories";
@@ -157,6 +157,8 @@ export function ShopScreen({
   const open = all.filter((i) => i.status === "OPEN");
   const done = all.filter((i) => i.status === "PURCHASED").sort((a, b) => (b.purchased_at ?? "").localeCompare(a.purchased_at ?? ""));
   const doneV = done.reduce((a, i) => a + (estimator.est(i, storeKey)?.v ?? 0), 0);
+  // veľká karta nákupu: koľko ešte (odhad toho, čo zostáva) a koľko výrobkov nemá cenu
+  const restV = open.reduce((a, i) => a + (estimator.est(i, storeKey)?.v ?? 0), 0);
   const cats = useMemo(() => [...new Set(all.map((i) => i.category_id))].sort((a, b) => storeRouteOrder(a) - storeRouteOrder(b)), [all]);
   const curCat = cats.find((c) => open.some((i) => i.category_id === c));
   // Rovnaký výrobok je v nákupe jeden riadok (vlastné „Maslo“ aj „Maslo“ z receptov): súčet na kúpu, pod ním rozpis po
@@ -165,6 +167,38 @@ export function ShopScreen({
   const doneGroups = useMemo(() => shopGroups(done), [done]);
   const allKeys = useMemo(() => new Set(all.map(shopKeyOf)), [all]);
   const openKeys = useMemo(() => new Set(open.map(shopKeyOf)), [open]);
+  const noPriceN = openGroups.filter((g) => g.items.every((i) => !estimator.est(i, storeKey))).length;
+
+  // Bod 3 (16. 12.): veľká karta sa po posune zoznamu alebo odškrtnutí zmenší; ťuk na malú ju zväčší a po 5 s
+  // (alebo ďalšom posune či odškrtnutí) sa sama zmenší.
+  const [mini, setMini] = useState(false);
+  const miniTm = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const shrink = useCallback(() => {
+    if (miniTm.current) clearTimeout(miniTm.current);
+    miniTm.current = null;
+    setMini(true);
+  }, []);
+  const expand = () => {
+    setMini(false);
+    if (miniTm.current) clearTimeout(miniTm.current);
+    miniTm.current = setTimeout(shrink, 5000);
+  };
+  useEffect(() => () => void (miniTm.current && clearTimeout(miniTm.current)), []);
+  const scEl = useRef<HTMLDivElement>(null);
+  const lastY = useRef(0);
+  useEffect(() => {
+    const el = scEl.current;
+    if (!el) return;
+    lastY.current = el.scrollTop;
+    const on = () => {
+      if (Math.abs(el.scrollTop - lastY.current) > 16) {
+        lastY.current = el.scrollTop;
+        shrink();
+      }
+    };
+    el.addEventListener("scroll", on, { passive: true });
+    return () => el.removeEventListener("scroll", on);
+  }, [shrink]);
 
   // Spresňovanie balení (nastavenie, fáza 2): pri pár veciach bez známej veľkosti balenia sa po odškrtnutí opýta,
   // koľko je v balení. Výber otázok je na celý nákup (usePackPlan), odpovede sú v databáze pri položke.
@@ -260,6 +294,7 @@ export function ShopScreen({
       return;
     }
     pendIds.current[key] = grp.items.map((x) => x.id);
+    shrink();
     try {
       navigator.vibrate?.(12);
     } catch {
@@ -313,7 +348,7 @@ export function ShopScreen({
             <div className="veil" />
           </div>
         )}
-        <div className="sc" onClick={() => menu && setMenu(null)}>
+        <div className="sc" ref={scEl} onClick={() => menu && setMenu(null)}>
           <header className="nb shopnb sbn">
             <ShopBar
               storeKey={storeKey}
@@ -323,6 +358,10 @@ export function ShopScreen({
               done={n - openKeys.size}
               total={n}
               cart={doneV}
+              rest={restV}
+              noPrice={noPriceN}
+              mini={mini}
+              onExpand={expand}
               added={justAdded}
               wake={wake}
               help={<HelpBtn screen="m-shop" />}

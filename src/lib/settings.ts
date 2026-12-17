@@ -45,7 +45,7 @@ export type Settings = {
 };
 
 export const DEFAULT_SETTINGS: Settings = {
-  rowPrices: false,
+  rowPrices: true, // body 12/14 (16. 12.): ceny v riadkoch sú to, čo sa majiteľovi páči najviac
   estimate: true,
   packAsk: false,
   homeSection: true,
