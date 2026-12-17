@@ -1,6 +1,6 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 17. 12. 2026 (body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
 **Hľadanie a filter receptov (16. 12., bod 13, pokyn majiteľa z komentára v návrhovom dokumente, testovacia):**
 - *Kde:* hlavná stránka Receptov (Kniha receptov) aj každá kategória / rýchly výber / zdroj (`CollectionPage`). Pod veľkým
@@ -16,6 +16,28 @@ Aktualizované 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 20
   (náročnosť uvádza len ~500 z 1 430 receptov – okno to hovorí). „Bez alergénu“ vyradí aj recept so surovinou bez údaja.
   „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
 - Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
+
+**Body 3, 5, 6, 12/14, 15 z návrhového dokumentu (17. 12., pokyn majiteľa, testovacia):**
+- *Bod 3 – karta aktívneho nákupu* (`ShopBar.tsx`, `src/styles/shopbar.css`, stav v `ShopScreen.tsx`): veľká karta (kruh
+  N z M, „Zostáva“, riadok „ešte ~X € · N položiek bez ceny“, suma v košíku, lišta po úsekoch – 1 úsek = 1 výrobok, nad
+  24 výrobkov súvislá lišta) a pod lištou recepty, ktoré sa pri nedostatku miesta plynulo posúvajú sprava doľava.
+  Malá karta: kruh so sumou v košíku, vedľa lišta + čas v jednom riadku, pod tým recepty. Správanie: začína veľká;
+  ťuk na položku alebo scroll → malá; ťuk na malú → veľká, späť malá po ďalšom ťuku/scrolle alebo po 5 s. Posun obsahu
+  spôsobený samotným zväčšením (prehliadač drží pozíciu) sa 0,7 s neberie ako scroll.
+- *Bod 15:* „Často kupuješ“ = 10 bublín v jednom posuvnom rade, v bubline balenie a cena („1 l · ~0,99 €“).
+- *Body 12/14* (`ListParts.tsx` `RowInfo`/`RowSum`, `generalName.ts`): riadok ostáva, cena v jemnom rámčeku pod
+  množstvom, jeden súčet na riadok; štítok bločku + obchod; €/kg či €/l len pri tovare na váhu/objem (nikdy €/ks);
+  balený tovar (`countPacked`) v baleniach („1 bal. · ~2,39 €“). Hlavička „Položky navyše“ s ikonou košíka.
+  Otázka pri všeobecnom názve („Šunka – to z receptov?“ → „Áno, to isté“ / „Nie, iný výrobok“; rodovo neutrálne).
+  **Predvoľba `rowPrices` je teraz zapnutá** (14. 12. bola vypnutá podľa návrhu 2; majiteľ 17. 12.: ceny v riadkoch sú to, čo sa mu páči najviac).
+- *Bod 5 – otázka na balenie* (`PackQuestion.tsx`, `packAsk.ts`): okno v strede s rozmazaným pozadím, koliesko
+  s rozsahom podľa výrobku (štvrtina až 4× bežných balení), rýchle voľby z bločkov, „Predáva sa na kusy“,
+  „Potvrdiť 500 g“, „Preskočiť“. Plienky, obrúsky, tablety a pod. sa pýtajú v ks (30 vs. 60 ks mení cenu za kus).
+  Otázky sú stále za nastavením „Spresňovať balenia“ (predvolene vypnuté).
+- *Bod 6 – pridanie receptu do zoznamu* (`AddRecipeSheet` v `features/recipes/sheets.tsx`): „Nový zoznam“ zvýraznený
+  s „Predvolené“; existujúce zoznamy ako karty 6B (krúžky receptov, počet položiek, deň); po výbere zoznamu „+ recept“,
+  pole názvu zmizne, tlačidlo „Pridať do „…““.
+- *Test:* `testy/nakup-moje.cjs` krok 13 (malá/veľká karta, úseky musia mať výšku) – 16/16 na nasadenej testovacej appke.
 
 **Odškrtnutie v nákupe (bod 16) a tlmené krúžky receptov (návrh 4A) (16. 12., pokyn majiteľa, testovacia):**
 - *Košík* (`ShopScreen.tsx`, štýly `.cart-hint`/`.cart-lst` v `prototyp/css/polish.css`): kúpená položka ide do „V košíku“
