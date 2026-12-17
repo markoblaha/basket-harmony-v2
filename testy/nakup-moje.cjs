@@ -235,7 +235,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
   await step("Počty sedia: „Zostáva N“ v lište = „ešte N“ na tlačidle = riadky v nákupe", async () => {
     const left = Number((nb(await page.locator(".sbar .sb-l2").innerText()).match(/Zostáva (\d+)/) ?? [])[1]);
     const rows = await page.locator(".scr.shop .lst .row.tap").count();
-    const ring = nb(await page.locator(".sbar .sb-ring").innerText());
+    const ring = nb(await page.locator(".sbar .sb-big .sb-ring").innerText());
     expect(left === rows, `lišta hovorí ${left}, riadkov je ${rows}`);
     return `zostáva ${left}, riadkov ${rows}, kruh „${ring}“`;
   });

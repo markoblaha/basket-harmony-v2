@@ -185,3 +185,5 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 .bhm .sb-pg.seg .sg.last { animation: sb-seg .6s cubic-bezier(.34, 1.4, .64, 1); }
 @keyframes sb-seg { 40% { transform: scaleY(2); } }
 @media (prefers-reduced-motion: reduce) { .bhm .sb-stk, .bhm .sb-big, .bhm .sb-small { transition: none; } }
+/* bez štítka receptov už lišta postupu nepotrebuje výšku tlačidla – recepty sú tesne pod ňou */
+.bhm .sb-big .sb-pgr { min-height: 6px; margin-top: 14px; }
