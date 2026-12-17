@@ -104,6 +104,11 @@ def scope(sel):
     return '.bhm ' + sel
 
 
+def dead_theme(sel):
+    first, _ = first_compound(re.sub(r'\.app(?![\w-])', '.bhm', sel))
+    return 'w' in re.findall(r'\.([\w-]+)', theme_classes(first)[0])
+
+
 def transform(css, keyframes):
     out = []
     for head, body in blocks(css):
@@ -117,7 +122,8 @@ def transform(css, keyframes):
             if inner.strip():
                 out.append('%s {\n%s\n}' % (head, inner))
         else:
-            sels = [s for s in split_selectors(head) if not SKIP.match(s)]
+            # Téma „w“ (stará biela) sa v appke už nepoužíva – <html> má vždy „g“ (index.html), jej pravidlá by nikdy neplatili.
+            sels = [s for s in split_selectors(head) if not SKIP.match(s) and not dead_theme(s)]
             if not sels:
                 continue
             out.append('%s {%s}' % (', '.join(scope(s) for s in sels), rename_anims(body, keyframes)))

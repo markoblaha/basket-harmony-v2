@@ -3,7 +3,7 @@
  * Sú to len predvoľby zobrazovania; spoločné pravidlá domácnosti patria do databázy.
  *
  * Použitie v ľubovoľnej časti appky:
- *   const [prices] = useSetting("prices");        // v komponente (prekreslí sa pri zmene)
+ *   const [rowPrices] = useSetting("rowPrices");  // v komponente (prekreslí sa pri zmene)
  *   if (getSetting("haptics")) …                    // mimo komponentu
  */
 import { useCallback, useSyncExternalStore } from "react";
@@ -13,10 +13,12 @@ const STORAGE_KEY = "bh.settings";
 export type NotifKind = "start" | "request" | "reply" | "unavailable" | "end" | "receiptMissing" | "receiptRead" | "receiptMatch";
 
 export type Settings = {
-  /** Posledná cena a obchod pri položkách zoznamu. */
-  prices: boolean;
+  /** Odhad ceny aj pri každej položke zoznamu (inak len v súčte a v detaile položky, návrh 2 zo 14. 12.). */
+  rowPrices: boolean;
   /** Odhad sumy zoznamu pod zoznamom. */
   estimate: boolean;
+  /** V nákupe sa opýtať na veľkosť balenia pri pár veciach, ktorých balenie appka nepozná (fáza 2, 14. 12.). */
+  packAsk: boolean;
   /** Sekcia „Máš doma“ (suroviny z receptov, ktoré sú doma) v zozname. */
   homeSection: boolean;
   /** Výživové hodnoty v receptoch. */
@@ -43,8 +45,9 @@ export type Settings = {
 };
 
 export const DEFAULT_SETTINGS: Settings = {
-  prices: true,
+  rowPrices: true, // body 12/14 (16. 12.): ceny v riadkoch sú to, čo sa majiteľovi páči najviac
   estimate: true,
+  packAsk: false,
   homeSection: true,
   nutrition: true,
   basketMix: true,

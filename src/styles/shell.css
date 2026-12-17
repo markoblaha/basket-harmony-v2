@@ -12,12 +12,6 @@
   /* Návrat potiahnutím z ľavého okraja: obrazovka ide za prstom, pod ňou stmavnutie. */
   .edge-dim { position: fixed; inset: 0; z-index: 38; pointer-events: none; background: rgb(0 0 0 / var(--dim, 0)); }
 
-  /* ------------------------------------------------------------- spodný panel: zatvorenie */
-  .sheet-out { animation: sh-sheet-down 200ms var(--ease-in) forwards; }
-  .sheet-scrim-out { animation: sh-fade-out 200ms ease-in forwards; }
-  .sheet .grab, .sheet .sheet-hdr { touch-action: none; }
-  .sheet .grab { cursor: grab; }
-
   /* ------------------------------------------------------------- hlášky, bublina, banner: na širokom displeji v stĺpci appky */
   .toast.fixed, .addpill.fixed, .banner.fixed { max-width: calc(42rem - 24px); margin: 0 auto; }
   .banner.fixed { max-width: calc(42rem - 16px); }
@@ -66,7 +60,5 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
-@keyframes sh-sheet-down { to { transform: translateY(100%); } }
-@keyframes sh-fade-out { to { opacity: 0; } }
 @keyframes sh-toast-out { to { opacity: 0; transform: translateY(10px) scale(0.97); } }
 @keyframes sh-toast-out-up { to { opacity: 0; transform: translateY(-12px) scale(0.97); } }

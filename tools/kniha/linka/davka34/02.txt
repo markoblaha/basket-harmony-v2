@@ -1,0 +1,36 @@
+=== vyprazany_kapor_so_zemiakovym_salatom
+nazov: Vyprážaný kapor so zemiakovým šalátom
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 20 min
+zdroj: https://kuchynalidla.sk/recepty/vyprazany-kapor-so-zemiakovym-salatom | Kuchyňa Lidla | Marcel Ihnačák |  | 
+jazyk: sk
+[suroviny]
+150 g mrkvy | mrkva | mrkva | 150 | g
+4 stopky stopkového zeleru | stopkový zeler | zeler_stopkovy | 4 | ks
+morská soľ v mlynčeku | soľ | sol | 0 | 
+1 zelené jablko | jablko | jablko | 1 | ks
+1 citrón | citrón | citron | 1 | ks
+600 g menších zemiakov uvarených v šupke | zemiaky | zemiaky | 600 | g
+4 vajíčka uvarené natvrdo | vajcia | vajce | 4 | ks
+100 g mrazeného hrášku | mrazený hrášok | hrasok_mrazeny | 100 | g
+čierne korenie v mlynčeku | mleté čierne korenie | korenie | 0 | 
+250 ml majonézy | majonéza | majoneza | 250 | ml
+250 ml kyslej smotany (18%) | kyslá smotana | kysla_smotana | 250 | ml
+4 podkovičky z kapra | kapor | kapor | 4 | ks
+strúhanka (na obalenie) | strúhanka | struhanka | 0 | 
+1 hrsť čerstvej pažítky | pažítka | pazitka | 1 | hrst
+50 g syra grana padano | parmezán | parmezan | 50 | g
+hladká múka (na obalenie) | hladká múka | muka | 0 | 
+2 vajíčka | vajcia | vajce | 2 | ks
+slnečnicový olej | olej | olej | 0 | 
+2 lahôdkové cibuľky | lahôdková cibuľka | cibulka_jarna | 2 | ks
+[postup]
+### Zemiakový šalát
+Mrkvu a stopkový zeler nakrájame nadrobno a varíme vo vriacej osolenej vode približne 2 minúty. Potom scedíme a prepláchneme studenou vodou. Jablko nakrájame na podobne veľké kocky ako mrkvu, pokvapkáme ich citrónovou šťavou a preložíme do väčšej misy. Postupne k nim pridáme na menšie kocky nakrájané uvarené a ošúpané zemiaky i vajíčka, rozmrazený hrášok, mrkvu a stopkový zeler. Ochutíme soľou a korením. Potom pridáme majonézu, kyslú smotanu a citrónovú šťavu.
+Šalát dôkladne premiešame a necháme chvíľu odpočívať.
+### Vyprážaný kapor
+Umyté a osušené podkovičky osolíme a okoreníme po oboch stranách. Strúhanku zmiešame s nadrobno nasekanou pažítkou a nastrúhaným syrom grana padano.
+Podkovičky obalíme v trojobale – najskôr v múke, v rozšľahaných vajíčkach a na koniec v strúhanke. Vyprážame ich rozpálenej v hlbšej panvici s rastlinným olejom do zlatohneda. Vypražené podkovičky preložíme na kuchynské utierky, aby sme ich zbavili prebytočného oleja.
+### Servírovanie
+Vyprážaného kapra servírujeme so zemiakovým šalátom. Jedlo môžeme posypať nasekanou lahôdkovou cibuľkou alebo pažítkou.

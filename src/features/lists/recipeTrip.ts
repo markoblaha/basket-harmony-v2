@@ -1,15 +1,19 @@
-import { t } from "@/i18n";
+import { tn } from "@/i18n";
+import { shortDish } from "@/lib/dishName";
+
+export type Trip = { title: string; recipes: string[]; generic: boolean; extra: boolean };
 
 /**
- * Názov karty nákupu a recepty pod ním (Domov, Nákupy; pokyn majiteľa 29. 11.).
- * - Zoznam z receptu nesie názov receptu. Keď sú v ňom 2 a viac receptov, karta sa volá „Nákup na recepty“
- *   a pod ňou sú všetky recepty (inak by jeden recept vyzeral ako celý nákup).
- * - Jeden recept s rovnakým názvom ako zoznam sa neopakuje.
- * - Vlastný názov zoznamu (napr. „Víkend“, „Lidl“) ostáva vždy; recepty sú pod ním.
+ * Názov karty nákupu a recepty pod ním (Domov, Nákupy, zoznam; pokyn majiteľa 29. 11. a 15. 12.).
+ * - Zoznam z receptu sa v databáze volá ako prvý recept. Appka ho ukazuje s počtom receptov – „Nákup na jeden
+ *   recept“, „Nákup na 2 recepty“, „Nákup na 5 receptov“ – a recepty sú pod ním (aj jediný).
+ * - extra = v zozname sú aj vlastné položky mimo receptov → za nadpisom „+ položky navyše“.
+ * - Vlastný názov zoznamu (napr. „Víkend“, „Lidl“) ostáva vždy; recepty sú pod ním, bez „+ položky navyše“.
  */
-export function recipeTrip(listName: string, recipeNames: string[]): { title: string; recipes: string[]; generic: boolean } {
+export function recipeTrip(listName: string, recipeNames: string[], extra = false): Trip {
   const name = listName.trim();
   const recipes = [...new Set(recipeNames.map((r) => r.trim()).filter(Boolean))];
-  if (recipes.length >= 2 && recipes.includes(name)) return { title: t("shop.recipesTrip"), recipes, generic: true };
-  return { title: listName, recipes: recipes.filter((r) => r !== name), generic: false };
+  // Na karte len jedlo bez prílohy („Vyprážané kuracie krídelká“) – celý názov je v recepte.
+  if (recipes.includes(name)) return { title: tn("shop.recipesTripN", recipes.length), recipes: recipes.map(shortDish), generic: true, extra };
+  return { title: shortDish(listName), recipes: recipes.map(shortDish), generic: false, extra: false };
 }

@@ -7,6 +7,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "@/features/lists/useListTitle";
+import { useListEntries } from "./useListEntries";
 import { useProducts } from "@/features/analytics/api";
 import { useLists } from "@/features/lists/api";
 import { addDays, isoDay } from "@/features/lists/dates";
@@ -16,13 +18,15 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader, Seg } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
-import { Spinner } from "@/components/ui";
+import { Skeleton } from "@/components/ui";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
 import { ImportSheet } from "./ImportSheet";
-import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, toListEntry } from "./logic";
+import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, mergeIngredients } from "./logic";
+import { EMPTY, activeCount, passes, sortRecipes, useRecipeFilter, type RFilter } from "./filter";
+import { RecipeSearchBar } from "./RecipeFilter";
 import { MIN_SHOW } from "./catalog";
-import { RCATS, RCOLS, RCard, art, isCheap, recipeRows, useRecipeFacts } from "./mk";
+import { RCATS, RCOLS, RCard, art, clearOnce, homeOf, isCheap, recipeRows, useRecipeFacts } from "./mk";
 import { PlanSheet } from "./sheets";
 import { PlanActions, planDayText, planSortKey } from "./PlanActions";
 import type { Recipe } from "./types";
@@ -97,6 +101,7 @@ export function RecipesPage() {
   const favs = useFavorites(household.id).data ?? new Set<string>();
   const plans = useRecipePlans(household.id).data ?? [];
   const lists = useLists(household.id).data ?? [];
+  const listName = useListTitle(household.id);
   const products = useProducts(household.id).data;
   const planRecipes = usePlanRecipes(household.id);
   const { facts, est, isHome } = useRecipeFacts(household.id, recipes.all, recipes.find);
@@ -113,15 +118,28 @@ export function RecipesPage() {
   const card = (r: Recipe, list: Recipe[], wide?: boolean) => <RCard key={r.id} r={r} wide={wide} fav={favs.has(r.id)} fact={facts.get(r.id)} onOpen={() => open(r, list)} />;
 
   // Hľadanie v knihe: „niečo rýchle s kuracím“ → filtre + slová. Appka si recepty nevymýšľa.
-  const results = useMemo(() => {
-    if (!query.trim()) return null;
+  // Filter receptov (bod 13) platí aj tu: so zapnutým filtrom sa namiesto knihy ukážu recepty, ktoré mu vyhovujú.
+  const [rf, setRf] = useRecipeFilter();
+  const filtering = activeCount(rf) > 0;
+  const q0 = useMemo(() => {
     const { terms, filters } = interpretQuery(query);
-    const strong = recipes.all.filter((r) => matchesFilters(r, filters) && matchesTerms(r, terms));
-    strong.sort((a, b) => titleHits(b, terms) - titleHits(a, terms));
-    if (strong.length) return { miss: false, list: strong.slice(0, PAGE + more * PAGE), total: strong.length };
+    const pool = query.trim() ? recipes.all.filter((r) => matchesFilters(r, filters) && matchesTerms(r, terms)) : recipes.all;
+    return { terms, filters, pool };
+  }, [query, recipes.all]);
+  const results = useMemo(() => {
+    if (!query.trim() && !filtering) return null;
+    const { terms, filters, pool } = q0;
+    const strong = sortRecipes(pool.filter((r) => passes(r, rf)), rf.sort, (r) => facts.peek(r.id), query.trim() ? (r) => titleHits(r, terms) : undefined);
+    if (strong.length || !query.trim()) return { miss: false, list: strong.slice(0, PAGE + more * PAGE), total: strong.length };
     const loose = recipes.all.filter((r) => matchesFilters(r, filters) || terms.some((w) => matchesTerms(r, [w])));
     return { miss: true, list: loose.slice(0, 4), total: loose.length };
-  }, [query, more, recipes.all]);
+  }, [q0, query, filtering, rf, more, recipes.all, facts]);
+  const filterCount = (f: RFilter) => q0.pool.filter((r) => passes(r, f)).length;
+  const backToBook = () => {
+    setQ("");
+    run("");
+    setRf(EMPTY);
+  };
   const run = (v: string) => {
     setQuery(v.trim());
     setMore(0);
@@ -155,19 +173,29 @@ export function RecipesPage() {
   const pending = plans
     .filter((p) => p.status === "PENDING")
     .sort((a, b) => planSortKey(a, listDay(a.list_id)).localeCompare(planSortKey(b, listDay(b.list_id))));
-  const missingRows = planned.flatMap((x) => recipeRows(x.r!, x.p!.portions, recipes.find, est, isHome).filter((row) => !row.home));
-  const addPlanned = () => {
+  // Suroviny naplánovaných receptov spolu (rovnaká surovina viacerých receptov = jeden riadok), bez toho, čo mám doma.
+  const plannedCart = planned.map((x) => ({ recipeId: x.r!.id, portions: x.p!.portions }));
+  const missingRows = mergeIngredients(plannedCart, recipes.find).filter((row) => !row.sources.every((s) => isHome(s.recipeId, row)));
+  const planEntries = useListEntries(household.id, target?.id);
+  const addPlanned = async () => {
     if (!target) return;
+    let items: Awaited<ReturnType<typeof planEntries>>;
+    try {
+      items = await planEntries(missingRows, plannedCart);
+    } catch (e) {
+      return toast.show(errorMessage(e), "error");
+    }
     planRecipes.mutate(
       {
         listId: target.id,
         newList: null,
-        items: missingRows.map(toListEntry),
-        recipes: planned.map((x) => ({ key: x.r!.id, name: x.r!.name, portions: x.p!.portions, day: x.k })),
+        items,
+        recipes: planned.map((x) => ({ key: x.r!.id, name: x.r!.name, portions: x.p!.portions, day: x.k, home: homeOf(recipeRows(x.r!, x.p!.portions, recipes.find, est, isHome)) })),
       },
       {
         onSuccess: () => {
-          toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: target.name }), "success");
+          clearOnce(planned.map((x) => x.r!.id));
+          toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: listName(target) }), "success");
           navigate("/", { state: { fresh: { list: target.id, recipe: planned[0]?.r?.id ?? null } } });
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
@@ -217,50 +245,19 @@ export function RecipesPage() {
           onChange={setSec}
         />
       </MkHeader>
+      {sec === "discover" && <RecipeSearchBar q={q} onQ={(v) => {
+            setQ(v);
+            if (!v) run("");
+          }} onSubmit={() => run(q)} onVoice={() => setVoice(true)} placeholder={t("rf.searchPh")} count={filterCount} />}
       <div className="bhm bhm-list">
         <div className="body">
           {sec === "discover" && (
             <>
-              <form
-                className={`search${g ? " glass2" : ""}`}
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  run(q);
-                  e.currentTarget.querySelector("input")?.blur();
-                }}
-              >
-                <I n="magnifying-glass" w="bold" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("rk.searchPh")} enterKeyHint="search" autoComplete="off" aria-label={t("rk.searchAria")} />
-                {q ? (
-                  <button
-                    type="button"
-                    className="m soft"
-                    onClick={() => {
-                      setQ("");
-                      run("");
-                    }}
-                    aria-label={t("rk.clear")}
-                  >
-                    <I n="x" w="bold" />
-                  </button>
-                ) : (
-                  <button type="button" className="m" onClick={() => setVoice(true)} aria-label={t("rc.voiceSearch")}>
-                    <I n="microphone" />
-                  </button>
-                )}
-              </form>
               {results ? (
                 <>
                   <div className="h2">
                     {results.miss ? t("rk.similar") : t("rk.resultsN", { n: formatNumber(results.total) })}
-                    <button
-                      type="button"
-                      className="a"
-                      onClick={() => {
-                        setQ("");
-                        run("");
-                      }}
-                    >
+                    <button type="button" className="a" onClick={backToBook}>
                       {t("rk.backToBook")}
                     </button>
                   </div>
@@ -345,7 +342,7 @@ export function RecipesPage() {
                                 {list && (
                                   <small>
                                     <I n="basket" />
-                                    {list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : list.name}
+                                    {list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : listName(list)}
                                   </small>
                                 )}
                               </span>
@@ -358,7 +355,7 @@ export function RecipesPage() {
                   {/* Kým sa kniha načítava (prvé spustenie ~3 s), len „Načítavam…“ – inak prázdne nadpisy a „0 receptov“,
                       potom by sa nad ne vložil Ochutnávač a kategórie a všetko by skočilo (CLS 0,29, audit PERFORMANCE-007). */}
                   {recipes.isPending ? (
-                    <Spinner />
+                    <Skeleton kind="cards" />
                   ) : (
                   <>
                   <div className="h2">{t("rk.cats")}</div>
@@ -535,13 +532,13 @@ export function RecipesPage() {
                         const miss = r ? recipeRows(r, p.portions, recipes.find, est, isHome).filter((x) => !x.home).length : 0;
                         const sub = [
                           p.planned_on ? t("rk.wasOn", { day: formatDateTime(`${p.planned_on}T12:00:00`, { weekday: "short", day: "numeric", month: "numeric" }) }) : null,
-                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: list.name })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
+                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: listName(list) })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
                         ]
                           .filter(Boolean)
                           .join(" · ");
                         return (
                           <div key={p.id} className="row">
-                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-label={t("rk.paAria", { name: p.recipe_name })}>
+                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-haspopup="dialog">
                               <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
                               <div className="tx">
                                 <b>{p.recipe_name}</b>
@@ -562,7 +559,7 @@ export function RecipesPage() {
                 <div className={`card dockc${g ? " glass2" : ""}`}>
                   <div className="grow">
                     <div className="t1">{t("rk.planMissing", { items: tn("rk.ingredients", missingRows.length) })}</div>
-                    <div className="meta">{t("rk.planTo", { name: target.name })}</div>
+                    <div className="meta">{t("rk.planTo", { name: listName(target) })}</div>
                   </div>
                   <Btn cls="pri sm" onClick={addPlanned} disabled={planRecipes.isPending}>
                     {t("rk.add")}

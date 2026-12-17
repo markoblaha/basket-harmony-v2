@@ -1,0 +1,701 @@
+<title>Koniec nákupu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400..750&family=Inter:wght@400..750&display=swap">
+<style>
+/* Rozloženie: textový stĺpec + dva klikateľné telefóny vedľa seba (na mobile pod sebou), lepiaci ovládací pás. */
+:root {
+  --bg: #f5f4f1; --surface: #ffffff; --sunk: #ebe9e5; --fg: #18171a; --mut: #5d5a56; --line: #dedad4;
+  --acc: #b54a19; --acc-soft: #f8e3d7; --ok: #1d7f4e; --bad: #a3242a;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --app: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121113; --surface: #1b1a1d; --sunk: #252327; --fg: #eeedf0; --mut: #a7a3a9; --line: #333036;
+  --acc: #ff9e6a; --acc-soft: #3a2418; --ok: #55d394; --bad: #ff8a8a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121113; --surface: #1b1a1d; --sunk: #252327; --fg: #eeedf0; --mut: #a7a3a9; --line: #333036;
+  --acc: #ff9e6a; --acc-soft: #3a2418; --ok: #55d394; --bad: #ff8a8a; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 16.5px/1.55 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 22px; }
+.col { max-width: 700px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+h1 { font: 800 clamp(34px, 6vw, 54px)/1.02 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font: 750 clamp(24px, 3.6vw, 31px)/1.12 var(--display); letter-spacing: -.01em; margin: 26px 0 0; text-wrap: balance; }
+h3 { font: 700 19px/1.25 var(--display); margin: 0; }
+p, ul, ol { margin: 0; } ul, ol { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+.eyebrow { font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.lede { font-size: 18.5px; color: var(--mut); }
+.mut { color: var(--mut); }
+b, strong { font-weight: 650; }
+
+.changes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.chg { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.chg b { font: 700 16px/1.3 var(--display); }
+.chg span { color: var(--mut); font-size: 15px; }
+
+.ctl { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-block: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.cg { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cg > .lb { font: 700 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
+.seg { display: inline-flex; background: var(--sunk); border-radius: 11px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { border: 0; background: none; color: var(--fg); font: 600 13.5px/1 var(--body); padding: 8px 11px; border-radius: 8px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+.sw { width: 28px; height: 28px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); position: relative; }
+.sw[aria-pressed="true"]::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--fg); }
+button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+@media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+.proto { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ptop { display: flex; gap: 12px; align-items: baseline; }
+.ltr { font: 800 30px/1 var(--display); color: var(--acc); }
+.ptop h3 { font-size: 22px; }
+.idea { color: var(--mut); font-size: 15.5px; }
+.stage { display: flex; justify-content: center; padding: 6px 0; }
+.pbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.pbtn { border: 1px solid var(--line); background: var(--sunk); color: var(--fg); font: 650 14px/1 var(--body); padding: 11px 15px; border-radius: 12px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+.pbtn.main { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pbtn svg { width: 16px; height: 16px; }
+.hint { text-align: center; font-size: 13.5px; color: var(--mut); }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font: 650 15px/1.4 var(--body); }
+.tl { list-style: none; padding: 0; margin-top: 8px; gap: 4px; font-size: 14.5px; }
+.tl li { display: grid; grid-template-columns: 54px 1fr; gap: 8px; }
+.tl time { font-variant-numeric: tabular-nums; color: var(--acc); font-weight: 650; }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14.5px; }
+@media (max-width: 520px) { .pc { grid-template-columns: 1fr; } }
+.pc > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.pc h4 { margin: 0; font: 700 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.pc .plus h4 { color: var(--ok); } .pc .minus h4 { color: var(--bad); }
+.pc ul { gap: 4px; }
+.verdict { background: var(--acc-soft); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.verdict h3 { font-size: 22px; }
+
+/* ===================== Telefón (appka) ===================== */
+.ph { --k: 1; width: min(340px, 100%); height: 720px; border-radius: 50px; padding: 10px; background: #111113; box-shadow: 0 0 0 1px #2a2a2e, 0 30px 60px -30px rgb(0 0 0 / .55); position: relative; flex: none; }
+.scr { position: absolute; inset: 10px; border-radius: 40px; overflow: hidden; background: var(--pbg); color: var(--pfg); font: 400 15px/1.3 var(--app); letter-spacing: -.01em; isolation: isolate; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-font-smoothing: antialiased;
+  --E: cubic-bezier(.2, 0, 0, 1); --X: cubic-bezier(.4, 0, 1, 1); --S: cubic-bezier(.22, 1.2, .36, 1); }
+.scr button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.sbar { position: absolute; top: 0; left: 0; right: 0; height: 46px; display: flex; justify-content: space-between; align-items: center; padding: 4px 26px 0 30px; font-weight: 650; font-size: 14px; z-index: 30; pointer-events: none; }
+.sbar svg { height: 12px; }
+.island { position: absolute; top: 10px; left: 50%; width: 92px; height: 27px; border-radius: 20px; background: #000; transform: translateX(-50%); z-index: 31; }
+.homebar { position: absolute; bottom: 7px; left: 50%; width: 118px; height: 5px; border-radius: 3px; background: currentColor; opacity: .32; transform: translateX(-50%); z-index: 40; pointer-events: none; }
+
+/* Hlavička nákupu: krúžok | stav | súčet | zavrieť – každý vo vlastnom stĺpci, nič sa nezalamuje */
+.hdr { position: absolute; top: 50px; left: 12px; right: 12px; padding: 10px; border-radius: 24px; background: var(--pcard); box-shadow: var(--psh); display: grid; grid-template-columns: 50px minmax(0, 1fr) auto 36px; gap: 12px; align-items: center; z-index: 3;
+  transition: opacity calc(320ms * var(--k)) var(--X), transform calc(420ms * var(--k)) var(--E), filter calc(320ms * var(--k)); }
+.ring { width: 50px; height: 50px; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.trk { fill: none; stroke: var(--pline2); }
+.ring .prg { fill: none; stroke: var(--a1); stroke-linecap: round; stroke-dasharray: 125.66; transition: stroke-dashoffset calc(480ms * var(--k)) var(--E); }
+.rn { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+.hinfo { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hinfo b { font-weight: 650; font-size: 16.5px; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hinfo small { font-size: 12.5px; color: var(--pmut); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+.hinfo small i { width: 6px; height: 6px; border-radius: 50%; background: var(--pok); flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--pok) 22%, transparent); }
+.hsum { text-align: right; display: flex; flex-direction: column; gap: 2px; }
+.hsum b { font-weight: 650; font-size: 15.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hsum small { font-size: 11.5px; color: var(--pmut); }
+.hx { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--psoft); display: grid; place-items: center; cursor: pointer; }
+.hx svg { width: 13px; height: 13px; opacity: .8; }
+
+/* Zoznam */
+.body { position: absolute; top: 132px; left: 0; right: 0; bottom: 0; padding: 6px 12px 120px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: none;
+  transition: opacity calc(360ms * var(--k)) var(--X), transform calc(460ms * var(--k)) var(--E), filter calc(360ms * var(--k)); }
+.body::-webkit-scrollbar { display: none; }
+.lst { background: var(--pcard); border-radius: 22px; box-shadow: var(--psh); overflow: hidden; flex: none; }
+.row { display: grid; grid-template-columns: 28px 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 64px; padding: 10px 14px; border: 0; background: none; text-align: left; cursor: pointer; max-height: 96px; overflow: hidden; position: relative;
+  transition: max-height calc(340ms * var(--k)) var(--E), min-height calc(340ms * var(--k)) var(--E), padding calc(340ms * var(--k)) var(--E), opacity calc(240ms * var(--k)), background .15s; }
+.row:active { background: var(--psoft); }
+.row + .row::before { content: ""; position: absolute; top: 0; left: 94px; right: 0; height: 1px; background: var(--pline); }
+.ck { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.75px var(--pline3); display: grid; place-items: center; transition: background .2s, box-shadow .2s; }
+.ck svg { width: 14px; height: 14px; opacity: 0; transform: scale(.5); transition: opacity .15s, transform .3s var(--S); color: var(--on); }
+.row.on .ck, .ck.full { background: linear-gradient(180deg, var(--a1), var(--a2)); box-shadow: 0 3px 8px -3px rgb(var(--g) / .8); }
+.row.on .ck { animation: ckp .36s var(--S); }
+@keyframes ckp { 40% { transform: scale(1.15); } }
+.row.on .ck svg, .ck.full svg { opacity: 1; transform: none; }
+.em { width: 40px; height: 40px; border-radius: 12px; background: var(--pqty); display: grid; place-items: center; font-size: 22px; }
+.tx { min-width: 0; transition: opacity .25s; }
+.tx b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 550; font-size: 15.5px; line-height: 1.25; letter-spacing: -.012em; text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: transparent; transition: text-decoration-color calc(260ms * var(--k)) var(--E) calc(100ms * var(--k)); }
+.tx small { display: block; font-size: 13px; color: var(--pmut); margin-top: 2px; }
+.pr { font-size: 13.5px; color: var(--pmut); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row.on .tx, .row.on .pr { opacity: .5; } .row.on .tx b, .row.bt .tx b { text-decoration-color: currentColor; }
+.row.bt .tx, .row.bt .pr { opacity: .5; }
+.row.out { max-height: 0; min-height: 0; padding-block: 0; opacity: 0; }
+.grp { display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px; font-size: 13px; color: var(--pmut); background: none; border: 0; font-weight: 600; cursor: pointer; width: 100%; text-align: left; }
+.grp svg { width: 13px; height: 13px; transition: transform .25s var(--E); } .grp .sp { flex: 1; }
+.grp[aria-expanded="true"] svg { transform: rotate(180deg); }
+.grp .bdg { font-variant-numeric: tabular-nums; background: var(--psoft); border-radius: 10px; padding: 2px 8px; font-size: 12px; color: var(--pfg); }
+.alld { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: var(--pcard); border-radius: 22px; box-shadow: var(--psh); }
+.alld .ck { width: 34px; height: 34px; flex: none; } .alld .ck svg { width: 17px; height: 17px; }
+.alld b { display: block; font-size: 16px; font-weight: 650; } .alld small { color: var(--pmut); font-size: 13px; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 28px; background: linear-gradient(to bottom, transparent, var(--pbgs) 42%); z-index: 4;
+  transition: opacity calc(360ms * var(--k)) var(--X), transform calc(460ms * var(--k)) var(--E), filter calc(360ms * var(--k)); }
+
+/* Tlačidlá a ovládacie prvky */
+.btn { position: relative; height: 54px; border-radius: 17px; width: 100%; border: 0; font-weight: 650 !important; font-size: 16.5px !important; letter-spacing: -.015em; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: transform .18s var(--E), filter .18s, box-shadow .3s, background .3s; }
+.btn:active { transform: scale(.975); filter: brightness(.94); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn.pri { background: linear-gradient(180deg, var(--a1), var(--a2)); color: var(--on); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -1px 0 rgb(0 0 0 / .12), 0 1px 2px rgb(0 0 0 / .18), 0 12px 24px -12px rgb(var(--g) / .9); }
+.btn.sec { height: 50px; background: var(--psoft); box-shadow: inset 0 0 0 1px var(--pline); }
+.btn .cnt { font-weight: 550; font-size: 14px; opacity: .62; font-variant-numeric: tabular-nums; }
+.lnk { height: 40px; border: 0; background: none; color: var(--acc); font-weight: 600 !important; font-size: 15px !important; display: flex; gap: 7px; align-items: center; justify-content: center; cursor: pointer; border-radius: 12px; }
+.lnk:active { background: var(--psoft); }
+.lnk svg { width: 16px; height: 16px; }
+.tg { width: 51px; height: 31px; border-radius: 16px; background: var(--pline3); border: 0; position: relative; flex: none; cursor: pointer; transition: background .25s; }
+.tg::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgb(0 0 0 / .22), 0 0 0 .5px rgb(0 0 0 / .04); transition: transform .3s var(--S); }
+.tg[aria-checked="true"] { background: var(--pok); } .tg[aria-checked="true"]::after { transform: translateX(20px); }
+
+.ptoast { position: absolute; left: 14px; right: 14px; bottom: 30px; z-index: 35; background: var(--ptoast); color: var(--ptoastfg); border-radius: 16px; padding: 14px 16px; font-size: 14px; font-weight: 550; display: flex; gap: 10px; align-items: center; box-shadow: 0 14px 30px -12px rgb(0 0 0 / .5); transform: translateY(24px); opacity: 0; transition: opacity .25s, transform .4s var(--E); pointer-events: none; }
+.ptoast svg { width: 18px; height: 18px; flex: none; color: var(--pok); }
+.ptoast.show { opacity: 1; transform: none; }
+
+/* ===== Koncová obrazovka: obsah hore sa môže posúvať, tlačidlá stoja vždy dole ===== */
+.fin { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; padding-top: 46px; }
+.fsc { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 8px 16px 18px; display: flex; flex-direction: column; -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+.fsc::-webkit-scrollbar { display: none; }
+.fsc > :first-child { margin-top: auto; } .fsc > :last-child { margin-bottom: auto; }
+.facts { flex: none; padding: 4px 16px 28px; display: flex; flex-direction: column; gap: 8px; }
+.rv { opacity: 0; transform: translateY(10px); transition: opacity calc(420ms * var(--k)) var(--E), transform calc(620ms * var(--k)) var(--E); transition-delay: calc(var(--d, 0) * 60ms * var(--k)); }
+.fin.txt .rv.t, .fin.act .rv.a { opacity: 1; transform: none; }
+.ttl { font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.028em; text-align: center; margin: 0; text-wrap: balance; }
+.meta { color: var(--pmut); font-size: 14px; text-align: center; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+
+/* Súhrnná karta: tri čísla oddelené jemnými čiarami + riadok receptu */
+.sumc { margin-top: 20px; background: var(--pcard); box-shadow: var(--psh); border-radius: 22px; overflow: hidden; flex: none; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kpi { padding: 14px 6px 12px; text-align: center; min-width: 0; }
+.kpi + .kpi { box-shadow: inset 1px 0 0 var(--pline); }
+.kpi b { display: block; font-size: 21px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.15; }
+.kpi b .u { font-size: 14px; font-weight: 600; letter-spacing: -.01em; margin-left: 1px; color: var(--pmut); }
+.kpi b .tl2 { font-size: 15px; font-weight: 600; color: var(--pmut); margin-right: 1px; }
+.kpi b.na { font-size: 15px; font-weight: 600; color: var(--pmut); padding-block: 3px 2px; }
+.kpi small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--pmut); margin-top: 4px; }
+.rrow { display: grid; grid-template-columns: 36px minmax(0, 1fr) 22px; gap: 12px; align-items: center; padding: 12px 14px; box-shadow: inset 0 1px 0 var(--pline); }
+.rrow .em { width: 36px; height: 36px; border-radius: 11px; font-size: 19px; }
+.rrow b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rrow small { display: block; font-size: 13px; color: var(--pmut); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rrow .st { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.rrow .st.ok { background: color-mix(in srgb, var(--pok) 18%, transparent); color: var(--pok); }
+.rrow .st.wn { background: color-mix(in srgb, var(--pwarn) 20%, transparent); color: var(--pwarn); }
+.rrow .st svg { width: 13px; height: 13px; }
+.opt { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--pcard); box-shadow: var(--psh); border-radius: 18px; padding: 11px 12px 11px 14px; flex: none; }
+.opt b { display: block; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opt small { display: block; font-size: 12.5px; color: var(--pmut); margin-top: 1px; }
+.fhint { text-align: center; font-size: 12.5px; color: var(--pmut); display: flex; gap: 6px; align-items: center; justify-content: center; margin: 0 0 2px; }
+.fhint svg { width: 13px; height: 13px; color: var(--acc); }
+
+/* Preskočenie / obmedzený pohyb */
+.ph.fast .scr *, .ph.fast .scr *::before, .ph.fast .scr *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+
+/* ---- A: Prstenec ---- */
+.scr.a-out .body, .scr.a-out .dock { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+.scr.a-out .hdr { opacity: 0; transform: translateY(-6px) scale(.97); filter: blur(4px); transition-delay: calc(60ms * var(--k)); }
+.scr.a-out .hdr .ring { visibility: hidden; }
+.hero { display: flex; flex-direction: column; align-items: center; padding-top: 14px; position: relative; flex: none; }
+.halo { position: absolute; top: -50px; left: 50%; width: 300px; height: 260px; margin-left: -150px; background: radial-gradient(closest-side, rgb(var(--t) / var(--haloA)), transparent); opacity: 0; transform: scale(.7); transition: opacity calc(900ms * var(--k)) var(--E), transform calc(1100ms * var(--k)) var(--E); pointer-events: none; }
+.fin.s-chk .halo { opacity: 1; transform: none; }
+.bigring { width: 112px; height: 112px; position: relative; margin-bottom: 18px; }
+.bigring > svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.bigring .prg { fill: none; stroke-linecap: round; stroke-dasharray: 314.2; stroke-dashoffset: 0; }
+.bigring .disc { position: absolute; inset: 15px; border-radius: 50%; background: linear-gradient(180deg, var(--a1), var(--a2)); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .22), 0 10px 26px -10px rgb(var(--g) / .9); transform: scale(.55); opacity: 0; transition: transform calc(620ms * var(--k)) var(--S), opacity calc(200ms * var(--k)); }
+.bigring .chk { position: absolute; inset: 15px; width: calc(100% - 30px); height: calc(100% - 30px); transform: none; }
+.chk path { fill: none; stroke: var(--on); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(420ms * var(--k)) cubic-bezier(.65,0,.35,1) calc(200ms * var(--k)); }
+.fin.s-chk .bigring .disc { transform: none; opacity: 1; }
+.fin.s-chk .chk path { stroke-dashoffset: 0; }
+.rip { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px rgb(var(--t) / .55); opacity: 0; pointer-events: none; }
+.fin.s-chk .rip { animation: rip calc(1400ms * var(--k)) var(--E) calc(120ms * var(--k)) forwards; }
+@keyframes rip { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }
+
+/* ---- D: Taška ---- */
+.scr.d-out .body, .scr.d-out .dock { opacity: 0; transform: scale(.97); filter: blur(8px); }
+.scr.d-out .hdr { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+.dhero { position: relative; height: 196px; flex: none; }
+.fin-d .ttl { margin-top: 8px; }
+.toks { position: absolute; left: 0; right: 0; top: 4px; height: 40px; }
+.tok { position: absolute; top: 0; width: 38px; height: 38px; margin-left: -19px; border-radius: 50%; background: var(--pcard2); box-shadow: var(--psh), inset 0 0 0 1px var(--pline); display: grid; place-items: center; font-size: 19px; opacity: 0; transform: translateY(10px) scale(.9); transition: opacity calc(300ms * var(--k)) var(--E), transform calc(460ms * var(--k)) var(--E); will-change: transform; }
+.fin.s-toks .tok { opacity: 1; transform: none; transition-delay: calc(var(--i) * 40ms * var(--k)); }
+.tok.more { font-size: 12.5px; font-weight: 650; color: var(--pmut); }
+.bagw { position: absolute; left: 50%; top: 52px; width: 112px; height: 120px; margin-left: -56px; }
+.bagw svg { width: 100%; height: 100%; overflow: visible; }
+.bagw .ol { fill: none; stroke: var(--pfg); stroke-opacity: .88; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(700ms * var(--k)) cubic-bezier(.65,0,.35,1); }
+.fin.s-bag .ol { stroke-dashoffset: 0; }
+.bagw .base { fill: var(--pqty); opacity: 0; transition: opacity calc(400ms * var(--k)); }
+.fin.s-bag .base { opacity: 1; }
+.bagw .lvl { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform calc(420ms * var(--k)) var(--E); }
+.bagw .shn { transform: translateX(-150px); }
+.fin.s-done .shn { transition: transform calc(900ms * var(--k)) cubic-bezier(.45,0,.2,1) calc(120ms * var(--k)); transform: translateX(150px); }
+.bagw.settle { animation: settle calc(260ms * var(--k)) var(--E); }
+@keyframes settle { 40% { transform: translateY(2px); } }
+.badge { position: absolute; right: -8px; bottom: 0; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(180deg, var(--a1), var(--a2)); box-shadow: 0 0 0 4px var(--pbgs), 0 8px 18px -8px rgb(var(--g) / .9); display: grid; place-items: center; transform: scale(0); transition: transform calc(520ms * var(--k)) var(--S); }
+.badge .chk { width: 22px; height: 22px; }
+.badge .chk path { stroke-width: 3.2; }
+.fin.s-done .badge { transform: none; }
+.fin.s-done .badge .chk path { stroke-dashoffset: 0; }
+.dcnt { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 13px; color: var(--pmut); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity calc(300ms * var(--k)); }
+.fin.s-bag .dcnt { opacity: 1; }
+.dcnt b { color: var(--pfg); font-weight: 650; }
+.fin-d .fsc { padding-top: 4px; }
+.fin-d .sumc { margin-top: 14px; }
+
+/* ---- Ručné ukončenie s nekúpenými: bez oslavy ---- */
+.fin-g { background: var(--pbgs); transform: translateY(100%); transition: transform calc(460ms * var(--k)) var(--E); }
+.fin-g.show { transform: none; }
+.fin-g .bigring { width: 96px; height: 96px; }
+.fin-g .bigring .prg { stroke: var(--a1); transition: stroke-dashoffset calc(700ms * var(--k)) var(--E) calc(200ms * var(--k)); }
+.fin-g .gn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.fin-g .gn span { font-size: 14px; color: var(--pmut); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .ph .scr *, .ph .scr *::before, .ph .scr *::after { transition-duration: 0s !important; animation-duration: 0s !important; transition-delay: 0s !important; animation-delay: 0s !important; } }
+</style>
+
+<div class="wrap">
+  <header class="col">
+    <span class="eyebrow">Návrh · nákup v obchode · 2. verzia</span>
+    <h1>Koniec nákupu</h1>
+    <p class="lede">Dva varianty, ktoré sa vám páčili, prepracované do dospelej podoby: pokojný pohyb, jedna súhrnná karta, čitateľné čísla a nové tlačidlá. Telefóny sú klikateľné – odškrtnite tri zvyšné položky alebo ťuknite Prehrať.</p>
+  </header>
+
+  <section class="col" style="max-width:none">
+    <h2>Čo je nové oproti 1. verzii</h2>
+    <div class="changes">
+      <div class="chg"><b>Bez emoji šou a konfiet</b><span>D má namiesto lietajúcich emoji a konfiet kreslenú tašku, ktorá sa položkami plní farbou ako krúžok. Na konci len odlesk a fajka.</span></div>
+      <div class="chg"><b>Jedna súhrnná karta</b><span>Tri samostatné dlaždice a bublina receptu sú teraz jedna karta: tri čísla oddelené jemnou čiarou a pod nimi riadok receptu so stavom.</span></div>
+      <div class="chg"><b>Nič nepreteká</b><span>Ceny majú vlastný stĺpec, dlhé názvy sa skracajú „…“, euro a minúty sú menším písmom pri čísle. Tlačidlá stoja vždy dole a obsah nad nimi sa posúva.</span></div>
+      <div class="chg"><b>Nové tlačidlá a prepínače</b><span>Hlavné tlačidlo s jemným svetlom a stlačením, druhé tónované s tenkým okrajom, prepínač v štýle iPhonu, väčšie plochy na ťuknutie.</span></div>
+      <div class="chg"><b>Hlavička a zoznam</b><span>Hlavička nákupu má súčet v košíku vo vlastnom stĺpci (predtým sa text lámal), riadky majú cenu vpravo a oddeľovače zarovnané s textom.</span></div>
+      <div class="chg"><b>Pokojnejší pohyb</b><span>Jednotné plynulé krivky, kratšie dráhy, jedna vlna namiesto dvoch, žiara len jemne za krúžkom.</span></div>
+    </div>
+  </section>
+
+  <div class="ctl" role="toolbar" aria-label="Nastavenie ukážky">
+    <div class="cg"><span class="lb">Téma</span><span id="pals" class="cg"></span></div>
+    <div class="cg"><span class="lb">Appka</span><span class="seg" id="mode"><button type="button" data-v="dark" aria-pressed="true">Tmavá</button><button type="button" data-v="light" aria-pressed="false">Svetlá</button></span></div>
+    <div class="cg"><span class="lb">Situácia</span><span class="seg" id="sit"><button type="button" data-v="prices" aria-pressed="true">S cenami</button><button type="button" data-v="noprice" aria-pressed="false">Bez cien</button><button type="button" data-v="na" aria-pressed="false">Niečo nemali</button><button type="button" data-v="big" aria-pressed="false">Veľký nákup</button></span></div>
+    <div class="cg"><span class="lb">Tempo</span><span class="seg" id="speed"><button type="button" data-v="1" aria-pressed="true">Normálne</button><button type="button" data-v="3" aria-pressed="false">Spomalené ×3</button></span></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="col">
+    <h2>Odporúčanie</h2>
+    <div class="verdict">
+      <h3>A pre každý deň, D ak chcete viac pohybu</h3>
+      <p><b>A – Prstenec</b> je najčistejší: krúžok, ktorý celý nákup sledujete, sa uzavrie a stane sa z neho fajka. Za 1,6 s je hotovo, nič nenavyše. Hodí sa do appky, ktorú otvárate každý týždeň.</p>
+      <p><b>D – Taška</b> je o krok bohatšia: vidno, ako sa práve kúpené veci „pobalia“ a taška sa naplní. Pôsobí remeselne, ale trvá dlhšie (asi 2 s) a pri veľkom nákupe ukáže len 6 položiek a „+ ďalšie“.</p>
+      <p class="mut">Ak sa neviete rozhodnúť: A môže dostať z D plnenie po položkách (krúžok sa nevyplní naraz, ale po kúskoch, ako sa plní taška). Povedzte a pripravím aj túto kombináciu.</p>
+    </div>
+    <h2>Po výbere</h2>
+    <ul>
+      <li>Panel „Nákup dokončený?“ a kartu „Všetko v košíku“ nahradí jedna koncová obrazovka priamo v nákupe. Databáza sa nemení: ukončenie nákupu a „bloček neskôr“ volajú tie isté funkcie ako dnes.</li>
+      <li>Nové tlačidlá, prepínač a súhrnná karta pôjdu do spoločných štýlov, aby ich mohli používať aj iné obrazovky.</li>
+      <li>Texty v slovníku (slovenčina aj angličtina), farby cez témy, pri „Obmedziť pohyb“ bez animácie.</li>
+      <li>Overím na testovacej appke vo všetkých témach a pošlem na vyskúšanie.</li>
+    </ul>
+  </section>
+</div>
+
+<template id="tpl-card">
+  <article class="proto">
+    <div class="ptop"><span class="ltr"></span><h3></h3></div>
+    <p class="idea"></p>
+    <div class="stage"><div class="ph"><div class="scr"></div></div></div>
+    <div class="pbtns">
+      <button type="button" class="pbtn main" data-c="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.86l12-7.5a1 1 0 000-1.72l-12-7.5A1 1 0 007 4.5z"/></svg>Prehrať</button>
+      <button type="button" class="pbtn" data-c="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.8L3 8"/><path d="M3 3v5h5"/></svg>Od začiatku</button>
+    </div>
+    <p class="hint">Ťuknite na položky v telefóne. Počas animácie ťuk preskočí na koniec. Dokončiť pred poslednou položkou ukáže ukončenie s nekúpenými.</p>
+    <details><summary>Ako to prebieha</summary><ol class="tl"></ol></details>
+    <div class="pc"><div class="plus"><h4>Plusy</h4><ul></ul></div><div class="minus"><h4>Mínusy</h4><ul></ul></div></div>
+  </article>
+</template>
+
+<script>
+(() => {
+const IC = {
+  chk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 8.5A1.5 1.5 0 015 7h2.6l1.6-2.2h5.6L16.4 7H19a1.5 1.5 0 011.5 1.5v9A1.5 1.5 0 0119 19H5a1.5 1.5 0 01-1.5-1.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>',
+  dn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ex: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 6v7M12 17.5v.5"/></svg>',
+  sig: '<svg viewBox="0 0 64 12" fill="currentColor"><rect x="0" y="8" width="3.5" height="4" rx="1"/><rect x="5.5" y="5.5" width="3.5" height="6.5" rx="1"/><rect x="11" y="3" width="3.5" height="9" rx="1"/><rect x="16.5" y="0" width="3.5" height="12" rx="1"/><path d="M33 3.2a9 9 0 0111.8 0l-1.3 1.4a7 7 0 00-9.2 0zM35.6 6a5.3 5.3 0 016.6 0L38.9 9.6z"/><rect x="48" y="1" width="13" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="49.8" y="2.8" width="9.4" height="6.4" rx="1.6"/><rect x="62" y="4" width="1.6" height="4" rx=".8"/></svg>',
+};
+const CHK = '<svg class="chk" viewBox="0 0 52 52"><path pathLength="1" d="M15.5 27l7 7L37 19.5"/></svg>';
+
+// Farby tém – zo src/styles/palettes.css (a1, a2, text na tlačidle, odkazy, odtieň, žiara)
+const PAL = {
+  jantar:  { n: "Jantár",  dark: ["#e8763d","#c2501c","#fff","#ff9e6a","232 118 61","194 80 28"], light: ["#dd6b33","#b54a19","#fff","#923a12","200 90 40","181 74 25"] },
+  ocean:   { n: "Oceán",   dark: ["#5b8cf0","#3463d2","#fff","#8fb4ff","91 140 240","52 99 210"], light: ["#4c80e6","#2c59c4","#fff","#244db0","60 110 220","44 89 196"] },
+  smaragd: { n: "Smaragd", dark: ["#26a877","#147f59","#fff","#6eddb2","38 168 119","20 127 89"], light: ["#219e70","#127a55","#fff","#0c5f41","30 150 105","18 122 85"] },
+  indigo:  { n: "Indigo",  dark: ["#8676ef","#5e4ad6","#fff","#b3a7ff","134 118 239","94 74 214"], light: ["#7464e6","#5241c8","#fff","#5040c6","110 95 225","82 65 200"] },
+  grafit:  { n: "Grafit",  dark: ["#ffffff","#d9dae0","#131316","#f4f4f6","255 255 255","0 0 0"], light: ["#3b3b41","#17171a","#fff","#17171a","20 20 24","20 20 24"] },
+};
+const S = { pal: "jantar", mode: "dark", sit: "prices", k: 1 };
+try { Object.assign(S, JSON.parse(localStorage.getItem("bh-koniec2") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("bh-koniec2", JSON.stringify(S)); } catch (e) {} };
+
+function applyTheme(ph) {
+  const p = PAL[S.pal], c = p[S.mode], d = S.mode === "dark", gr = S.pal === "grafit";
+  const glowA = gr ? (d ? .06 : .1) : (d ? .24 : .18);
+  const v = {
+    "--a1": c[0], "--a2": c[1], "--on": c[2], "--acc": c[3], "--t": c[4], "--g": c[5],
+    "--haloA": gr ? (d ? .12 : .1) : (d ? .3 : .22),
+    "--pbgs": d ? "#111216" : "#f2f0ec",
+    "--pbg": `radial-gradient(120% 55% at 15% 0%, rgb(${c[4]} / ${glowA}), transparent 62%), radial-gradient(90% 45% at 100% 100%, rgb(${c[4]} / ${glowA * .6}), transparent 60%), ${d ? "#111216" : "#f2f0ec"}`,
+    "--pfg": d ? "#f4f4f6" : "#141416",
+    "--pmut": d ? "rgb(255 255 255 / .58)" : "rgb(17 17 19 / .6)",
+    "--pcard": d ? "rgb(30 32 38 / .84)" : "rgb(255 255 255 / .88)",
+    "--pcard2": d ? "#23252c" : "#ffffff",
+    "--psh": d ? "inset 0 1px 0 rgb(255 255 255 / .06), inset 0 0 0 1px rgb(255 255 255 / .045), 0 18px 36px -22px rgb(0 0 0 / .8)" : "inset 0 0 0 1px rgb(255 255 255 / .7), 0 1px 2px rgb(16 24 40 / .05), 0 14px 30px -20px rgb(" + c[5] + " / .28)",
+    "--pline": d ? "rgb(255 255 255 / .075)" : "rgb(17 17 19 / .075)",
+    "--pline2": d ? "rgb(255 255 255 / .1)" : "rgb(17 17 19 / .08)",
+    "--pline3": d ? "rgb(255 255 255 / .26)" : "rgb(17 17 19 / .2)",
+    "--psoft": d ? "rgb(255 255 255 / .08)" : "rgb(17 17 19 / .055)",
+    "--pqty": d ? "rgb(255 255 255 / .065)" : "rgb(17 17 19 / .045)",
+    "--pok": d ? "#3cc985" : "#0b8a4d", "--pwarn": d ? "#f0b44c" : "#a35f00",
+    "--ptoast": d ? "#f4f4f6" : "#1c1c1f", "--ptoastfg": d ? "#141416" : "#f4f4f6",
+  };
+  for (const k in v) ph.style.setProperty(k, v[k]);
+  ph.style.setProperty("--k", S.k);
+}
+
+// Ukážkové dáta: nákup na kapustnicu v Lidli (pri „Veľký nákup“ 24 položiek)
+const BASE = [
+  { id: 5, n: "Smotana na varenie", q: "200 ml", p: 1.15, e: "🥛", st: "open" },
+  { id: 6, n: "Cibuľa", q: "1 ks", p: 0.19, e: "🧅", st: "open" },
+  { id: 7, n: "Majorán sušený", q: "1 bal.", p: 0.69, e: "🌿", st: "open" },
+  { id: 1, n: "Kyslá kapusta", q: "500 g", p: 1.29, e: "🥬", st: "bought" },
+  { id: 2, n: "Údená klobása", q: "250 g", p: 2.49, e: "🌭", st: "bought" },
+  { id: 3, n: "Údené bravčové pliecko", q: "300 g", p: 3.59, e: "🥓", st: "bought" },
+  { id: 4, n: "Sušené hríby", q: "20 g", p: 1.99, e: "🍄", st: "bought" },
+];
+const EXTRA = [["Mlieko polotučné","1 l",0.89,"🥛"],["Chlieb kváskový","500 g",2.29,"🍞"],["Maslo","250 g",2.19,"🧈"],["Vajcia M","10 ks",2.49,"🥚"],["Jablká","1 kg",1.49,"🍎"],["Banány","1 kg",1.29,"🍌"],["Paradajky","500 g",1.79,"🍅"],["Syr eidam","200 g",1.99,"🧀"],["Jogurt biely","150 g",0.45,"🥣"],["Cestoviny penne","500 g",0.99,"🍝"],["Ryža basmati","1 kg",2.39,"🍚"],["Káva zrnková","500 g",6.99,"☕"],["Pomaranče","1 kg",1.69,"🍊"],["Mrkva","1 kg",0.79,"🥕"],["Kuracie prsia","500 g",4.49,"🍗"],["Toaletný papier","8 ks",3.29,"🧻"],["Minerálka","1,5 l",0.59,"💧"]];
+const eur = (v) => v.toFixed(2).replace(".", ",");
+const ks = (n) => n === 1 ? "1 položka" : n >= 2 && n <= 4 ? n + " položky" : n + " položiek";
+const RC = 125.66;
+
+const VARS = {
+  a: { name: "Prstenec", idea: "Krúžok postupu z hlavičky sa dotiahne do 100 %, plynulo sa presunie do stredu a vyplní sa farbou s fajkou. Zoznam sa medzitým rozostrí a zmizne, za krúžkom sa jemne rozsvieti žiara a pod ním sa poskladá súhrn.",
+    tl: [["0,0 s", "fajka a prečiarknutie poslednej položky, riadok sa zbalí"], ["0,45 s", "krúžok v hlavičke dobehne do 100 %"], ["0,6 s", "zoznam sa rozostrí, krúžok letí do stredu (0,7 s)"], ["1,15 s", "vyplní sa farbou, nakreslí sa fajka, jedna vlna a žiara"], ["1,35 s", "nadpis, čísla dobehnú od nuly"], ["1,6 s", "tlačidlá"]],
+    plus: ["nadväzuje na krúžok, ktorý vidíte celý nákup", "najkratšie (1,6 s) a najpokojnejšie", "rovnaké pri malom aj veľkom nákupe", "najľahšie pre telefón"],
+    minus: ["neukazuje, čo ste kúpili, len čísla", "pri častom nakupovaní sa môže okukať"] },
+  d: { name: "Taška", idea: "Kúpené položky sa zoradia do radu a jedna po druhej padnú do kreslenej tašky, ktorá sa nimi plní farbou ako krúžok. Keď je plná, prebehne po nej odlesk a v rohu sa objaví fajka. Bez emoji tašky a bez konfiet.",
+    tl: [["0,0 s", "zoznam sa rozostrí, objaví sa rad kúpených položiek"], ["0,3 s", "nakreslí sa obrys tašky"], ["0,65 s", "položky padajú do tašky (po 90 ms), taška sa plní"], ["1,9 s", "plná taška, odlesk, fajka v rohu"], ["2,1 s", "nadpis a čísla"], ["2,35 s", "tlačidlá"]],
+    plus: ["vidno, čo ste práve kúpili", "pocit „pobalené, hotovo“", "plnenie farbou nadväzuje na krúžok z nákupu"],
+    minus: ["dlhšie (vyše 2 s, ťukom sa dá preskočiť)", "pri veľkom nákupe len 6 položiek a „+18“", "viac pohybu na obrazovke"] },
+};
+
+class Proto {
+  constructor(card, v) {
+    this.v = v; this.card = card; this.ph = card.querySelector(".ph"); this.scr = card.querySelector(".scr");
+    this.timers = []; this.steps = []; this.anims = []; this.raf = 0; this.fill = null;
+    this.scr.addEventListener("click", (e) => this.onClick(e));
+    card.querySelector('[data-c="play"]').onclick = () => this.play();
+    card.querySelector('[data-c="reset"]').onclick = () => this.reset();
+    this.reset();
+  }
+  clear() { this.timers.forEach(clearTimeout); this.timers = []; this.steps = []; this.anims.forEach((a) => a.cancel()); this.anims = []; cancelAnimationFrame(this.raf); this.fill = null; }
+  reset() {
+    this.clear();
+    this.items = BASE.map((i) => ({ ...i }));
+    if (S.sit === "na") this.items.find((i) => i.id === 4).st = "na";
+    if (S.sit === "big") EXTRA.forEach(([n, q, p, e], x) => this.items.push({ id: 100 + x, n, q, p, e, st: "bought" }));
+    this.phase = "list"; this.cartOpen = false;
+    applyTheme(this.ph); this.ph.classList.remove("fast");
+    this.render();
+  }
+  get prices() { return S.sit !== "noprice"; }
+  get open() { return this.items.filter((i) => i.st === "open"); }
+  get bought() { return this.items.filter((i) => i.st === "bought"); }
+  get na() { return this.items.filter((i) => i.st === "na"); }
+  get total() { return this.items.filter((i) => i.st !== "na").length; }
+  sum(list) { return list.reduce((a, i) => a + i.p, 0); }
+
+  render() {
+    const o = this.open, b = this.bought, na = this.na, n = this.total;
+    const cart = b.map((i) => `<button type="button" class="row bt" data-id="${i.id}" aria-label="Vrátiť ${i.n} z košíka"><span class="ck full">${IC.chk}</span><span class="em">${i.e}</span><span class="tx"><b>${i.n}</b><small>${i.q}</small></span><span class="pr">${this.prices ? eur(i.p) + " €" : ""}</span></button>`).join("");
+    this.scr.className = "scr";
+    this.scr.innerHTML = `
+      <div class="island"></div>
+      <div class="sbar"><span>17:43</span>${IC.sig}</div>
+      <div class="hdr">
+        <div class="ring"><svg viewBox="0 0 48 48"><circle class="trk" cx="24" cy="24" r="20" stroke-width="4.5"/><circle class="prg" cx="24" cy="24" r="20" stroke-width="4.5" style="stroke-dashoffset:${RC * (1 - b.length / n)}"/></svg><span class="rn">${b.length}</span></div>
+        <div class="hinfo"><b class="hrem">${this.remText()}</b><small><i></i>Lidl · 14 min</small></div>
+        <div class="hsum"><b>${this.hsumText()}</b><small>v košíku</small></div>
+        <button type="button" class="hx" aria-label="Zavrieť nákup">${IC.x}</button>
+      </div>
+      <div class="body">
+        ${o.length ? `<div class="lst">${o.map((i) => this.rowHTML(i)).join("")}</div>` : `<div class="alld"><span class="ck full">${IC.chk}</span><div><b>Všetko v košíku</b><small>${ks(b.length)}${this.prices ? " · ~" + eur(this.sum(b)) + " €" : ""}</small></div></div>`}
+        ${na.length ? `<div class="grp"><span class="sp">Nemali</span><span class="bdg">${na.length}</span></div><div class="lst">${na.map((i) => `<div class="row bt"><span></span><span class="em">${i.e}</span><span class="tx"><b>${i.n}</b><small>ostane v zozname</small></span><span></span></div>`).join("")}</div>` : ""}
+        <button type="button" class="grp cartg" aria-expanded="${this.cartOpen}"><span class="sp">V košíku</span><span class="bdg cartn">${b.length}</span>${IC.dn}</button>
+        ${this.cartOpen ? `<div class="lst">${cart}</div>` : ""}
+      </div>
+      <div class="dock"><button type="button" class="btn ${o.length ? "sec" : "pri"} dockbtn">${this.dockHTML()}</button></div>
+      <div class="homebar"></div>
+      <div class="ptoast" role="status"></div>`;
+  }
+  rowHTML(i) { return `<button type="button" class="row" data-id="${i.id}"><span class="ck">${IC.chk}</span><span class="em">${i.e}</span><span class="tx"><b>${i.n}</b><small>${i.q}</small></span><span class="pr">${this.prices ? "~" + eur(i.p) + " €" : ""}</span></button>`; }
+  remText() { const l = this.open.length; return l ? (l === 1 ? "Ostáva 1 položka" : `Ostávajú ${l}`) : "Hotovo"; }
+  hsumText() { const b = this.bought; return this.prices ? "~" + eur(this.sum(b)) + " €" : `${b.length} z ${this.total}`; }
+  dockHTML() { const l = this.open.length; return l ? `Dokončiť nákup <span class="cnt">· ostáva ${l}</span>` : "Dokončiť nákup"; }
+  refresh() {
+    const b = this.bought, n = this.total, q = (s) => this.scr.querySelector(s);
+    q(".ring .prg").style.strokeDashoffset = RC * (1 - b.length / n);
+    q(".rn").textContent = b.length; q(".hrem").textContent = this.remText();
+    q(".hsum b").textContent = this.hsumText();
+    q(".cartn").textContent = b.length;
+    const db = q(".dockbtn"); db.innerHTML = this.dockHTML();
+    if (!this.open.length) db.classList.replace("sec", "pri");
+  }
+
+  onClick(e) {
+    const t = e.target;
+    if (this.phase === "anim") { if (t.closest(".fin, .body, .hdr")) this.skip(); return; }
+    const act = t.closest("[data-act]");
+    if (act) return this.act(act.dataset.act, act);
+    if (this.phase !== "list") return;
+    const row = t.closest(".row[data-id]");
+    if (row) return this.tick(+row.dataset.id, row);
+    if (t.closest(".cartg")) { this.cartOpen = !this.cartOpen; return this.render(); }
+    if (t.closest(".dockbtn, .hx")) return this.finish();
+  }
+  tick(id, row) {
+    const it = this.items.find((i) => i.id === id);
+    if (it.st === "bought") { it.st = "open"; return this.render(); }
+    if (row.classList.contains("on")) return;
+    try { navigator.vibrate?.(10); } catch (e) {}
+    row.classList.add("on");
+    this.timers.push(setTimeout(() => row.classList.add("out"), 560 * S.k));
+    this.timers.push(setTimeout(() => {
+      it.st = "bought"; row.remove(); this.refresh();
+      if (!this.open.length && this.phase === "list") this.finish();
+    }, 900 * S.k));
+  }
+  play() {
+    if (this.phase !== "list" || !this.open.length) this.reset();
+    const rows = [...this.scr.querySelectorAll(".body .lst .row[data-id]")].filter((r) => this.items.find((i) => i.id === +r.dataset.id).st === "open");
+    rows.forEach((r, i) => this.timers.push(setTimeout(() => this.tick(+r.dataset.id, r), (250 + i * 700) * S.k)));
+  }
+  seq(list) {
+    this.phase = "anim";
+    this.steps = list.map(([, fn]) => ({ fn, done: false }));
+    list.forEach(([t], i) => this.timers.push(setTimeout(() => this.runStep(i), t * S.k)));
+    this.timers.push(setTimeout(() => (this.phase = "done"), (list[list.length - 1][0] + 50) * S.k));
+  }
+  runStep(i) { const s = this.steps[i]; if (s && !s.done) { s.done = true; s.fn(); } }
+  skip() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.ph.classList.add("fast");
+    this.steps.forEach((s, i) => this.runStep(i));
+    this.anims.forEach((a) => { try { a.finish(); } catch (e) {} }); this.anims = [];
+    if (this.fill) this.fill(1);
+    cancelAnimationFrame(this.raf);
+    this.fin?.querySelectorAll("[data-count]").forEach((el) => (el.innerHTML = this.fmtCount(el, 1)));
+    this.phase = "done";
+    requestAnimationFrame(() => requestAnimationFrame(() => this.ph.classList.remove("fast")));
+  }
+  finish() {
+    if (this.phase !== "list") return;
+    if (this.open.length) return this.finLeft();
+    this["fin_" + this.v]();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) this.skip();
+  }
+
+  // ---- spoločný obsah ----
+  sumCard(d = 2) {
+    const b = this.bought, na = this.na, left = this.open, n = this.total, pr = this.prices;
+    const miss = [...na, ...left];
+    const kpi = `<div class="kpis">
+      <div class="kpi"><b data-count="${b.length}" data-f="of" data-n="${n}">0<span class="u">/${n}</span></b><small>položiek</small></div>
+      <div class="kpi"><b data-count="14" data-f="min">0<span class="u"> min</span></b><small>v obchode</small></div>
+      <div class="kpi">${pr ? `<b data-count="${this.sum(b)}" data-f="eur"><span class="tl2">~</span>0,00<span class="u"> €</span></b><small>odhad</small>` : `<b class="na">z bločku</b><small>ceny</small>`}</div></div>`;
+    const rec = `<div class="rrow"><span class="em">🍲</span><span style="min-width:0"><b>Kapustnica</b><small>${miss.length ? "Chýba: " + miss.map((i) => i.n.toLowerCase()).join(", ") : "Máte všetky suroviny"}</small></span><span class="st ${miss.length ? "wn" : "ok"}">${miss.length ? IC.ex : IC.ok}</span></div>`;
+    return `<div class="sumc rv t" style="--d:${d}">${kpi}${rec}</div>`;
+  }
+  keepRow(d = 3) {
+    const na = this.na, left = this.open, miss = [...na, ...left];
+    if (!miss.length) return "";
+    const head = na.length && !left.length ? `Nemali: ${na.map((i) => i.n.toLowerCase()).join(", ")}` : `Nekúpené: ${ks(miss.length)}`;
+    return `<div class="opt rv t" style="--d:${d}"><span style="min-width:0"><b>${head}</b><small>Nechať v zozname na budúce</small></span><button type="button" class="tg" role="switch" aria-checked="true" aria-label="Nechať v zozname na budúce" data-act="tg"></button></div>`;
+  }
+  acts() {
+    const hint = this.na.length || this.open.length ? "" : `<p class="fhint rv a" style="--d:0">${IC.spark}<span>Bloček spresní ceny pre ďalší nákup</span></p>`;
+    return `<div class="facts">${hint}
+      <button type="button" class="btn pri rv a" style="--d:1" data-act="photo">${IC.cam}Odfotiť bloček</button>
+      <button type="button" class="btn sec rv a" style="--d:2" data-act="later">Bloček neskôr</button>
+      <button type="button" class="lnk rv a" style="--d:3" data-act="back">${IC.undo}Späť k nákupu</button></div>`;
+  }
+  mkFin(cls, scroll) {
+    const f = document.createElement("div");
+    f.className = "fin " + cls; f.setAttribute("role", "region"); f.setAttribute("aria-label", "Koniec nákupu");
+    f.innerHTML = `<div class="fsc">${scroll}</div>${this.acts()}`;
+    this.scr.insertBefore(f, this.scr.querySelector(".homebar"));
+    this.fin = f; return f;
+  }
+  meta() { return "Lidl · streda 2. 12. · 17:43"; }
+  fmtCount(el, p) {
+    const v = +el.dataset.count * p;
+    if (el.dataset.f === "eur") return `<span class="tl2">~</span>${eur(v)}<span class="u"> €</span>`;
+    if (el.dataset.f === "of") return `${Math.round(v)}<span class="u">/${el.dataset.n}</span>`;
+    return `${Math.round(v)}<span class="u"> min</span>`;
+  }
+  countUp() {
+    const els = [...this.fin.querySelectorAll("[data-count]")], dur = 700 * S.k, t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      els.forEach((el) => (el.innerHTML = this.fmtCount(el, e)));
+      if (p < 1) this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  toast(msg) {
+    const t = this.scr.querySelector(".ptoast"); t.innerHTML = IC.ok + `<span>${msg}</span>`;
+    this.scr.appendChild(t); requestAnimationFrame(() => t.classList.add("show"));
+  }
+  act(a, el) {
+    if (a === "tg") { el.setAttribute("aria-checked", el.getAttribute("aria-checked") === "true" ? "false" : "true"); return; }
+    if (this.phase === "out") return;
+    if (a === "back") { this.clear(); this.phase = "list"; this.cartOpen = true; return this.render(); }
+    this.phase = "out";
+    this.toast(a === "photo" ? "Otvára sa fotoaparát na bloček" : "Nákup je v histórii · bloček pridáte neskôr");
+    this.timers.push(setTimeout(() => this.reset(), 2200));
+  }
+  buzz() { try { navigator.vibrate?.([8, 50, 16]); } catch (e) {} }
+  col(v) { return getComputedStyle(this.ph).getPropertyValue(v).trim(); }
+
+  // ---- A: prstenec ----
+  fin_a() {
+    const ring = this.scr.querySelector(".hdr .ring");
+    const f = this.mkFin("fin-a", `
+      <div class="hero">
+        <span class="halo"></span>
+        <div class="bigring">
+          <svg viewBox="0 0 112 112"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${this.col("--a1")}"/><stop offset="1" stop-color="${this.col("--a2")}"/></linearGradient></defs>
+            <circle class="trk" cx="56" cy="56" r="50" stroke-width="6"/><circle class="prg" cx="56" cy="56" r="50" stroke-width="6" stroke="url(#gA)"/></svg>
+          <span class="disc"></span>${CHK}<i class="rip"></i>
+        </div>
+        <h3 class="ttl rv t" style="--d:0">Nákup je hotový</h3>
+        <p class="meta rv t" style="--d:1">${this.meta()}</p>
+      </div>
+      ${this.sumCard(2)}${this.keepRow(3)}`);
+    const big = f.querySelector(".bigring"); big.style.opacity = "0";
+    this.seq([
+      [0, () => {}],
+      [450, () => this.scr.classList.add("a-out")],
+      [560, () => {
+        const a = ring.getBoundingClientRect(), z = big.getBoundingClientRect();
+        const dx = a.left + a.width / 2 - (z.left + z.width / 2), dy = a.top + a.height / 2 - (z.top + z.height / 2), sc = a.width / z.width;
+        big.style.transition = "none"; big.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`; big.style.opacity = "1";
+        big.getBoundingClientRect();
+        big.style.transition = `transform ${720 * S.k}ms cubic-bezier(.2,0,0,1)`; big.style.transform = "none";
+      }],
+      [1150, () => { f.classList.add("s-chk"); this.buzz(); }],
+      [1350, () => { f.classList.add("txt"); this.countUp(); }],
+      [1600, () => f.classList.add("act")],
+    ]);
+  }
+
+  // ---- D: taška ----
+  fin_d() {
+    const b = this.bought, show = b.slice(0, b.length > 7 ? 6 : 7), more = b.length - show.length, slots = show.length + (more ? 1 : 0);
+    const W = 288, gap = 42, x0 = W / 2 - ((slots - 1) * gap) / 2;
+    const toks = show.map((it, i) => `<span class="tok" style="left:${x0 + i * gap}px;--i:${i}">${it.e}</span>`).join("") + (more ? `<span class="tok more" style="left:${x0 + show.length * gap}px;--i:${show.length}">+${more}</span>` : "");
+    const body = "M20 46 H112 L106 128 Q105 134 98 134 H34 Q27 134 26 128 Z";
+    const f = this.mkFin("fin-d", `
+      <div class="dhero">
+        <div class="toks">${toks}</div>
+        <div class="bagw">
+          <svg viewBox="0 0 132 142">
+            <defs><clipPath id="cbD"><path d="${body}"/></clipPath>
+              <linearGradient id="lgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${this.col("--a1")}"/><stop offset="1" stop-color="${this.col("--a2")}"/></linearGradient>
+              <linearGradient id="shD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+            <g clip-path="url(#cbD)"><rect class="base" x="0" y="0" width="132" height="142"/><rect class="lvl" x="0" y="46" width="132" height="90" fill="url(#lgD)"/><g class="shn"><rect x="10" y="30" width="34" height="120" transform="skewX(-18)" fill="url(#shD)"/></g></g>
+            <path class="ol" pathLength="1" d="${body}"/>
+            <path class="ol" pathLength="1" d="M46 46 V36 a20 20 0 0 1 40 0 V46"/>
+          </svg>
+          <span class="badge">${CHK}</span>
+        </div>
+        <div class="dcnt"><b class="dn">0</b> z ${b.length} v taške</div>
+      </div>
+      <h3 class="ttl rv t" style="--d:0">Všetko je v taške</h3>
+      <p class="meta rv t" style="--d:1">${this.meta()}</p>
+      ${this.sumCard(2)}${this.keepRow(3)}`);
+    const lvl = f.querySelector(".lvl"), bagw = f.querySelector(".bagw"), dn = f.querySelector(".dn");
+    this.fill = (p) => { lvl.style.transform = `scaleY(${p})`; };
+    const drop = () => {
+      const fr = f.querySelector(".dhero").getBoundingClientRect(), br = bagw.getBoundingClientRect();
+      const tx = br.left - fr.left + br.width / 2, ty = br.top - fr.top + 46 * (br.height / 142) - 6;
+      const els = [...f.querySelectorAll(".tok")]; let got = 0;
+      els.forEach((el, i) => {
+        const r = el.getBoundingClientRect(), sx = r.left - fr.left + r.width / 2, sy = r.top - fr.top + r.height / 2;
+        const dx = tx - sx, dy = ty - sy;
+        const an = el.animate([
+          { transform: "translate(0,0) scale(1)", opacity: 1 },
+          { transform: `translate(${dx * .12}px,-6px) scale(1.04)`, opacity: 1, offset: .22 },
+          { transform: `translate(${dx}px,${dy}px) scale(.62)`, opacity: 1, offset: .86 },
+          { transform: `translate(${dx}px,${dy + 14}px) scale(.5)`, opacity: 0 },
+        ], { duration: 540 * S.k, delay: i * 90 * S.k, easing: "cubic-bezier(.5,0,.75,.35)", fill: "both" });
+        this.anims.push(an);
+        an.onfinish = () => {
+          got++; const share = Math.min(1, got / els.length);
+          this.fill(share); dn.textContent = Math.round(share * b.length);
+          bagw.classList.remove("settle"); void bagw.offsetWidth; bagw.classList.add("settle");
+        };
+      });
+    };
+    const tEnd = 650 + (slots - 1) * 90 + 560;
+    this.seq([
+      [0, () => this.scr.classList.add("d-out")],
+      [120, () => f.classList.add("s-toks")],
+      [300, () => f.classList.add("s-bag")],
+      [650, drop],
+      [tEnd, () => { this.fill(1); dn.textContent = b.length; f.classList.add("s-done"); this.buzz(); }],
+      [tEnd + 200, () => { f.classList.add("txt"); this.countUp(); }],
+      [tEnd + 460, () => f.classList.add("act")],
+    ]);
+  }
+
+  // ---- ručné ukončenie s nekúpenými ----
+  finLeft() {
+    const b = this.bought, n = this.total;
+    const f = this.mkFin("fin-g", `
+      <div class="hero">
+        <div class="bigring"><svg viewBox="0 0 112 112"><circle class="trk" cx="56" cy="56" r="50" stroke-width="7"/><circle class="prg" cx="56" cy="56" r="50" stroke-width="7" style="stroke-dashoffset:314.2"/></svg><span class="gn">${b.length}<span>/${n}</span></span></div>
+        <h3 class="ttl rv t" style="--d:0">Ukončiť nákup?</h3>
+        <p class="meta rv t" style="--d:1">${this.remText()} · Lidl</p>
+      </div>
+      ${this.sumCard(2)}${this.keepRow(3)}`);
+    const prg = f.querySelector(".prg");
+    this.seq([[0, () => f.getBoundingClientRect()], [20, () => { f.classList.add("show", "txt"); prg.style.strokeDashoffset = 314.2 * (1 - b.length / n); }], [220, () => { f.classList.add("act"); this.countUp(); }]]);
+  }
+}
+
+// ---- stránka ----
+const grid = document.getElementById("grid"), tpl = document.getElementById("tpl-card");
+const protos = Object.keys(VARS).map((v) => {
+  const d = VARS[v], card = tpl.content.firstElementChild.cloneNode(true);
+  card.querySelector(".ltr").textContent = v.toUpperCase();
+  card.querySelector("h3").textContent = d.name;
+  card.querySelector(".idea").textContent = d.idea;
+  card.querySelector(".tl").innerHTML = d.tl.map(([t, x]) => `<li><time>${t}</time><span>${x}</span></li>`).join("");
+  card.querySelector(".plus ul").innerHTML = d.plus.map((x) => `<li>${x}</li>`).join("");
+  card.querySelector(".minus ul").innerHTML = d.minus.map((x) => `<li>${x}</li>`).join("");
+  grid.appendChild(card);
+  return new Proto(card, v);
+});
+const pals = document.getElementById("pals");
+pals.innerHTML = Object.entries(PAL).map(([k, p]) => `<button type="button" class="sw" data-v="${k}" title="${p.n}" aria-label="${p.n}" style="background:linear-gradient(135deg,${p.dark[0]},${p.light[1]})"></button>`).join("");
+function seg(el, key, cast = (x) => x) {
+  const sync = () => el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(String(S[key]) === b.dataset.v)));
+  el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S[key] = cast(b.dataset.v); save(); sync(); protos.forEach((p) => p.reset()); });
+  sync();
+}
+seg(pals, "pal"); seg(document.getElementById("mode"), "mode"); seg(document.getElementById("sit"), "sit"); seg(document.getElementById("speed"), "k", Number);
+})();
+</script>

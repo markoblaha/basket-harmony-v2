@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router";
-import { Spinner } from "@/components/ui";
+import { useParams, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
+import { Skeleton } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useEstimator } from "@/features/lists/estimate";
@@ -8,7 +9,7 @@ import { errorMessage } from "@/lib/errors";
 import { t } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useStatusBarPhoto } from "@/theme/statusBar";
-import { Back, E, I, IB } from "@/mockup/ui";
+import { E, I, IB } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
@@ -19,7 +20,7 @@ import { formatAmount, ingName, metric, renderStep, scaleIngredients, stepIngred
 import { bookAmount, duration } from "./book";
 import { stepFoods } from "./kniha";
 import { FOODS } from "./foods";
-import { art } from "./mk";
+import { RecipeNotFound, art } from "./mk";
 
 const COOK_HINT = "bh.cookHint";
 const reduced = () => {
@@ -57,10 +58,10 @@ function useWakeLock() {
  * Obrazovka počas varenia nezhasne. Hotovo zapíše uvarenie (cook_recipe).
  */
 export function CookPage() {
+  const back = useBack();
   const { id = "" } = useParams();
   const [params] = useSearchParams();
   const { household } = useHousehold();
-  const navigate = useNavigate();
   const toast = useToast();
   const g = useTheme().style === "glass";
   const recipes = useRecipes(household.id);
@@ -147,21 +148,9 @@ export function CookPage() {
   useStatusBarPhoto(g && !!r && !!art(r).pic);
 
   if (!r) {
-    if (recipes.isPending) return <Spinner />;
+    if (recipes.isPending) return <Skeleton kind="recipe" />;
     // Neznámy recept (starý odkaz, zmazaný recept): rovnaká obrazovka ako na detaile receptu, nie prázdna stránka bez cesty späť.
-    return (
-      <div className="bhm bhm-list">
-        <div className="sc">
-          <header className="nb">
-            <Back label={t("recipes.title")} onClick={() => navigate("/recipes")} />
-          </header>
-        </div>
-        <div className="empty">
-          <E k="cooking" s={64} />
-          <b>{t("rc.notFoundOne")}</b>
-        </div>
-      </div>
-    );
+    return <RecipeNotFound />;
   }
   const a = art(r);
   const steps = r.steps.length ? r.steps : [{ text: t("ck.noSteps") }];
@@ -173,7 +162,7 @@ export function CookPage() {
   const det: Pick<Step, "done" | "tip" | "more" | "warn"> = st;
   const times = stepTimers(st.text, st.timerMin);
   // Suroviny tohto kroku s množstvom (kniha: podľa slov v texte, inak podľa {odkazov}).
-  const stepIngs = r.book ? stepFoods(st, scaled) : stepIngredients(st.text, scaled);
+  const stepIngs = r.book ? stepFoods(st, scaled, r.steps, i) : stepIngredients(st.text, scaled);
   // Koľko času ešte zostáva: bežiace časovače podľa skutočnosti, ostatné kroky podľa receptu.
   const remain = steps.slice(i).reduce(
     (sum, s2, k) =>
@@ -193,7 +182,7 @@ export function CookPage() {
       {
         onSuccess: () => {
           toast.show(t("ck.enjoy"), "success");
-          navigate(-1);
+          back.go();
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
       },
@@ -209,7 +198,7 @@ export function CookPage() {
           </div>
         )}
         <header className="nb">
-          <IB n="x" label={t("ck.close")} cls={g ? "glass2" : ""} onClick={() => navigate(-1)} />
+          <IB n="x" label={t("ck.close")} cls={g ? "glass2" : ""} onClick={back.go} />
           <span className="nbt sh">{t("rc.stepOf", { i: i + 1, n: steps.length })}</span>
           <div className="nbr">
             <HelpBtn screen="m-cook" cls={g ? "glass2" : ""} />
@@ -336,11 +325,12 @@ export function CookPage() {
                 <div className="ck-ing" aria-label={t("ck.forStep")}>
                   {stepIngs.map((x, k) => {
                     const name = metric(x.label || ingName(x));
+                    const amount = r.book ? bookAmount(x) : formatAmount(x.qty, x.unit);
                     return (
                       <span key={`${x.ref ?? x.food}${k}`}>
                         <E k={FOODS[x.food]?.free ? "water" : est.emoji(FOODS[x.food]?.name ?? name, FOODS[x.food]?.cat)} />
                         <b>{name}</b>
-                        <small>{r.book ? bookAmount(x) : formatAmount(x.qty, x.unit)}</small>
+                        {amount && <small>{amount}</small>}
                       </span>
                     );
                   })}
