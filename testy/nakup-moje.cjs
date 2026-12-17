@@ -429,14 +429,15 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     await chip.click();
     // „Mlieko – to z receptov?“ (otázka je teraz nad bublinami, nie hore cez hlavičku)
     if (await page.locator(".gq").isVisible().catch(() => false)) await page.getByRole("button", { name: "Nie, iný výrobok" }).click();
+    let lastSt = null;
     const st = await until(async () => {
-      const x = await page.evaluate(() => {
+      const x = lastSt = await page.evaluate(() => {
         const bar = document.querySelector(".bhm-top").getBoundingClientRect().bottom;
         const sec = document.querySelector(".rgrp.own");
         return { d: Math.round(sec.getBoundingClientRect().top - bar), y: Math.round(scrollY), flash: sec.querySelector(".flash .tx > b")?.textContent ?? null };
       });
       return x.d >= 0 && x.d <= 16 && x.flash ? x : null;
-    }, "hlavička „Položky navyše“ nie je hore pod lištou alebo pridaná položka nezasvietila", 6000);
+    }, "hlavička „Položky navyše“ nie je hore pod lištou alebo pridaná položka nezasvietila", 6000).catch((e) => fail(`${e.message ?? e} – naposledy ${JSON.stringify(lastSt)}`));
     expect(nb(st.flash).toLowerCase().startsWith(name.toLowerCase().slice(0, 4)), `zasvietila „${st.flash}“, ťuknuté „${name}“`);
     await page.screenshot({ path: path.join(OUT, "bod11-bublina.png") });
     await page.locator(".bb-dock form.field input").click();

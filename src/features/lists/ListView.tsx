@@ -156,9 +156,12 @@ export function ListView({
   const [spacer, setSpacer] = useState(0);
   const looseIds = useRef<Set<string>>(new Set());
   const ownRaf = useRef(0);
+  const ownTm = useRef<ReturnType<typeof setTimeout>[]>([]);
   /** Posunie hlavičku „Položky navyše“ pod lištu, keď je splnené `ready` (sekcia/položka sa môže objaviť o pár snímok). */
   const toOwn = (ready: () => boolean) => {
     cancelAnimationFrame(ownRaf.current);
+    ownTm.current.forEach(clearTimeout);
+    ownTm.current = [];
     let tries = 0;
     const find = () => {
       const sec = ownRef.current;
@@ -170,7 +173,22 @@ export function ListView({
       const want = Math.round(window.scrollY + sec.getBoundingClientRect().top - bar - 10);
       if (Math.abs(want - window.scrollY) < 6) return;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const go = () => window.scrollTo({ top: want, behavior: calm() ? "auto" : "smooth" });
+      const go = () => {
+        window.scrollTo({ top: want, behavior: calm() ? "auto" : "smooth" });
+        // obsah nad sekciou sa ešte môže zmeniť (prepočet odhadu, nová položka sa rozbaľuje) – po dobehnutí posunu sa
+        // poloha dvakrát skontroluje a prípadná odchýlka sa jemne dorovná
+        for (const ms of [650, 1300]) ownTm.current.push(setTimeout(() => {
+          const sec2 = ownRef.current;
+          if (!sec2 || Math.abs(window.scrollY - want) > 40) return; // medzitým posúval človek – nechať tak
+          const bar2 = document.querySelector(".bhm-top")?.getBoundingClientRect().bottom ?? 0;
+          const d = Math.round(sec2.getBoundingClientRect().top - bar2 - 10);
+          if (Math.abs(d) >= 6) {
+            const max2 = document.documentElement.scrollHeight - window.innerHeight;
+            if (window.scrollY + d > max2) setSpacer((x) => x + window.scrollY + d - max2);
+            requestAnimationFrame(() => window.scrollBy({ top: d, behavior: calm() ? "auto" : "smooth" }));
+          }
+        }, ms));
+      };
       if (want > max) {
         setSpacer((x) => x + want - max);
         // posunúť až keď je voľné miesto naozaj vykreslené – inak prehliadač posun zastaví na starom konci stránky
@@ -184,7 +202,10 @@ export function ListView({
     };
     ownRaf.current = requestAnimationFrame(find);
   };
-  useEffect(() => () => cancelAnimationFrame(ownRaf.current), []);
+  useEffect(() => () => {
+    cancelAnimationFrame(ownRaf.current);
+    ownTm.current.forEach(clearTimeout);
+  }, []);
   // Pridanie dopadlo (výsledok zo servera): ak je to vlastná položka, hlavička ide hore (ak tam už nie je).
   useEffect(() => {
     if (!landed) return;
