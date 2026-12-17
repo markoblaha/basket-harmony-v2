@@ -1,6 +1,6 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 17. 12. 2026 (body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 17. 12. 2026 (bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
 **Hľadanie a filter receptov (16. 12., bod 13, pokyn majiteľa z komentára v návrhovom dokumente, testovacia):**
 - *Kde:* hlavná stránka Receptov (Kniha receptov) aj každá kategória / rýchly výber / zdroj (`CollectionPage`). Pod veľkým
@@ -16,6 +16,20 @@ Aktualizované 17. 12. 2026 (body 3, 5, 6, 12/14, 15 – karta nákupu, okno bal
   (náročnosť uvádza len ~500 z 1 430 receptov – okno to hovorí). „Bez alergénu“ vyradí aj recept so surovinou bez údaja.
   „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
 - Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
+
+**Bod 11 – pridávanie položiek navyše (17. 12., pokyn majiteľa, testovacia):** (`ListView.tsx`)
+- Ťuk na bublinu „Často kupuješ“ alebo pridanie vlastnej položky v zozname s receptami: obrazovka sa hneď plynulo
+  posunie, hlavička „Položky navyše“ je 10 px pod lištou (ak tam už je, nehýbe sa), nová položka navrchu sekcie zasvieti.
+  Sekcia je na konci zoznamu – pod zoznam sa doplní len chýbajúce voľné miesto. Surovina, ktorá patrí receptu, posun nespustí.
+- S klávesnicou (okno písania) je „Položky navyše“ navrchu okna; po pridaní sa okno vráti hore.
+- Zasvietenie (`.row.flash`) predtým nebežalo kvôli neplatnej `var(--ease-out)` – nové `bh-added` má krivku priamo.
+- Otázka „Mlieko – to z receptov?“ je teraz nad bublinami (prop `ask` v `Composer`), hore by zakryla hlavičku.
+- Test: `testy/nakup-moje.cjs` krok 17.
+
+**ČAKÁ NA MAJITEĽA – body 12/14 finálny návrh na schválenie (17. 12.):** https://claude.ai/artifact/8h5t7oA7RkkT1FxCi314HH
+(snímky z testovacej appky, 4 pravidlá cien, 3 rozhodnutia A–C). Majiteľ chcel finálny návrh pred schválením a požiadal
+o pripomenutie, ak zabudne. Pri tom opravené: rámček pri surovine receptu s počtom balení („1 bal · ~2,39 €“, `sumLabel`),
+detail položky „Bežná cena 0,99 € za 1 l“ + sivo €/l (predtým „/ ks“). Po schválení: bodka „1 bal.“, ikonky čedar/droždie/majonéza.
 
 **Body 3, 5, 6, 12/14, 15 z návrhového dokumentu (17. 12., pokyn majiteľa, testovacia):**
 - *Bod 3 – karta aktívneho nákupu* (`ShopBar.tsx`, `src/styles/shopbar.css`, stav v `ShopScreen.tsx`): veľká karta (kruh
