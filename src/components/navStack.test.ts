@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextStack, sectionOf, stackOf, tabState } from "./navStack";
+import { nextStack, restoreChain, sectionOf, stackOf, tabState } from "./navStack";
 
 const at = (pathname: string, bh?: object) => ({ pathname, state: bh ? { bh } : null, key: "k" });
 
@@ -31,5 +31,25 @@ describe("rad obrazoviek záložky", () => {
     expect(sectionOf("/history/1")).toBe("lists");
     expect(sectionOf("/receipts")).toBe("money");
     expect(sectionOf("/more")).toBe("home");
+  });
+});
+
+describe("návrat na záložku lištou", () => {
+  const paths = (l: { pathname: string }[]) => l.map((x) => x.pathname);
+  const loc = (...p: string[]) => p.map((pathname) => ({ pathname }));
+  it("nastavenia otvorené z Receptov sa pod Receptami nevracajú", () => {
+    expect(paths(restoreChain("recipes", loc("/recipes", "/more"), []))).toEqual(["/recipes"]);
+    expect(paths(restoreChain("recipes", loc("/recipes", "/recipes/c/cat/x", "/more", "/more/household"), []))).toEqual(["/recipes", "/recipes/c/cat/x"]);
+    expect(paths(restoreChain("home", loc("/", "/more/"), []))).toEqual(["/"]);
+  });
+  it("obrazovka inej časti appky sa nevracia (bloček z Domova, výdavky z Nákupov)", () => {
+    expect(paths(restoreChain("home", loc("/", "/receipts/1"), []))).toEqual(["/"]);
+    expect(paths(restoreChain("lists", loc("/lists", "/history", "/analytics/category/1"), []))).toEqual(["/lists", "/history"]);
+  });
+  it("vlastné obrazovky záložky sa vracajú (Výdavky → Kategória)", () => {
+    expect(paths(restoreChain("money", loc("/analytics", "/analytics/category/1"), []))).toEqual(["/analytics", "/analytics/category/1"]);
+  });
+  it("obrazovka bez lišty sa nevracia", () => {
+    expect(paths(restoreChain("recipes", loc("/recipes", "/recipes/r/x"), [/^\/recipes\/r\/[^/]+\/?$/]))).toEqual(["/recipes"]);
   });
 });

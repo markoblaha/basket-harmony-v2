@@ -2,6 +2,12 @@
 
 Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Záložka otvárala nastavenia (17. 12., hlásenie majiteľa, testovacia):** Recepty → ikona profilu (nastavenia, `/more`)
+→ iná záložka → Recepty otvorilo znova nastavenia. Príčina: lišta vracia záložku „tam, kde si ju opustil“ a nastavenia
+otvorené z Receptov sa zapísali do radu Receptov (nesúviselo s tmavou témou – tú majiteľ prepínal práve v nastaveniach).
+Oprava (`restoreChain` v `navStack.ts`): po návrate lištou sa obnovia len obrazovky vlastnej časti záložky; nastavenia
+(`/more…`) a obrazovky inej časti (bloček z Domova, výdavky z Nákupov) nie. Platí pre všetky 4 záložky; testy v `navStack.test.ts`.
+
 **Hľadanie a filter receptov (16. 12., bod 13, pokyn majiteľa z komentára v návrhovom dokumente, testovacia):**
 - *Kde:* hlavná stránka Receptov (Kniha receptov) aj každá kategória / rýchly výber / zdroj (`CollectionPage`). Pod veľkým
   nadpisom pole „Hľadať v kategórii Polievky“ (hľadá len v nej) a vedľa tlačidlo filtra s odznakom počtu zapnutých volieb;

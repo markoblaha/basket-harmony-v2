@@ -4,8 +4,9 @@
  * - Obrazovka otvorená z inej obrazovky patrí do záložky, v ktorej si bol (zoznam otvorený z Domova je v Domove:
  *   Späť vedie na Domov, v lište svieti Domov). Späť je vždy krok na predchádzajúcu obrazovku toho istého radu
  *   a nesie jej názov („‹ Domov“, „‹ Týždenný nákup“).
- * - Ťuk na inú záložku ju otvorí tam, kde si ju opustil (napr. Výdavky → Kategória); ťuk na aktívnu záložku
- *   vráti na jej začiatok, ďalší ťuk posunie navrch.
+ * - Ťuk na inú záložku ju otvorí tam, kde si ju opustil (napr. Výdavky → Kategória), ale len na obrazovke jej
+ *   vlastnej časti – nastavenia či obrazovka inej záložky otvorená odtiaľ sa nevracia (`restoreChain`); ťuk na
+ *   aktívnu záložku vráti na jej začiatok, ďalší ťuk posunie navrch.
  * - Domov (/) je začiatok appky: prechod naň vždy začína nový rad.
  *
  * Poloha v rade sa ukladá do stavu histórie (`bh`), takže funguje aj krok späť prehliadača, gesto z okraja
@@ -149,8 +150,25 @@ export function rememberScreen(loc: Loc) {
 }
 
 /**
- * Ťuk na záložku v lište. Iná záložka → tam, kde si ju opustil (celý rad, aby Späť fungovalo); aktívna záložka
- * hlbšie v rade → na jej začiatok; na začiatku → navrch.
+ * Časť radu záložky, ktorá sa po návrate na ňu obnoví: len obrazovky jej vlastnej časti appky, bez obrazoviek bez lišty.
+ * Rad sa končí pred prvou cudzou obrazovkou – nastavenia (/more) otvorené z Receptov, bloček otvorený z Domova
+ * či kategória výdavkov z Nákupov sa po odchode lištou nevracajú pod inou záložkou (ťuk na Recepty = recepty).
+ */
+export function restoreChain<L extends { pathname: string }>(tab: TabKey, saved: L[], blocked: RegExp[] = noTabbar): L[] {
+  const cut = saved.findIndex((l) => !ownScreen(tab, l.pathname) || blocked.some((re) => re.test(l.pathname)));
+  return cut < 0 ? saved : saved.slice(0, cut);
+}
+
+/** Obrazovka patrí záložke: jej časť appky. Nastavenia a profil (/more…) nepatria žiadnej. */
+function ownScreen(tab: TabKey, pathname: string) {
+  const p = clean(pathname);
+  if (p === "/more" || p.startsWith("/more/")) return false;
+  return sectionOf(p) === tab;
+}
+
+/**
+ * Ťuk na záložku v lište. Iná záložka → tam, kde si ju opustil (rad jej vlastných obrazoviek, aby Späť fungovalo);
+ * aktívna záložka hlbšie v rade → na jej začiatok; na začiatku → navrch.
  */
 export function goTab(tab: TabKey, navigate: NavigateFunction, here: { pathname: string; state: unknown }, restoreScroll: (key: string) => void) {
   const cur = stackOf(here.state, here.pathname);
@@ -160,9 +178,7 @@ export function goTab(tab: TabKey, navigate: NavigateFunction, here: { pathname:
     else window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
-  const saved = stacks[tab] ?? [];
-  const cut = saved.findIndex((l) => noTabbar.some((re) => re.test(l.pathname)));
-  const chain = cut < 0 ? saved : saved.slice(0, cut);
+  const chain = restoreChain(tab, stacks[tab] ?? []);
   if (chain.length <= 1) {
     if (chain[0]) restoreScroll(chain[0].key);
     navigate(chain[0] ? chain[0].pathname + chain[0].search : TAB_ROOT[tab], { state: tabState() });
