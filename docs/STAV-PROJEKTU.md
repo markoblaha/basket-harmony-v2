@@ -29,7 +29,13 @@ Dáta: `how.items` doplnené len v TESTOVACEJ DB pri `hovadzi_gulas` (Toprecepty
 '[{"food":"mast","qty":250,"unit":"g","label":"masť","orig":"250 g masti (alebo masla)","alt":["maslo"]},{"food":"muka","qty":250,
 "unit":"g","label":"hladká múka","orig":"250-300 g hladkej múky (podľa potreby)"}]'::jsonb) else e end order by o)
 from jsonb_array_elements(r.ingredients) with ordinality t(e,o)), updated_at = now() where id='hovadzi_gulas';`
-Zajac na šípkovej omáčke má zápražku bez návodu (zdroj ho neuvádza) → nekupuje sa, suroviny nemá. Tekvicové a rebarborové
+Prechod všetkých receptov (17. 12.): zápražka je v 31 receptoch, samostatnou surovinou len v 2 (guláš, zajac); v ostatných
+je len v postupe a múka aj tuk sú v surovinách (preto sa nič nepridáva). Zajac (Apetit zápražku nepopisuje) dostal ten istý
+`how` aj s `items` (TESTOVACIA DB). **Pred zlúčením aj v ostrej DB:** po príkaze vyššie
+`update book_recipes z set ingredients = (select jsonb_agg(case when e->>'food'='zaprazka' then e || jsonb_build_object('how',
+(select g->'how' from book_recipes h, jsonb_array_elements(h.ingredients) g where h.id='hovadzi_gulas' and g->>'food'='zaprazka'))
+else e end order by o) from jsonb_array_elements(z.ingredients) with ordinality t(e,o)), updated_at = now()
+where id='zajac_na_sipkovej_omacke';` Pravidlo pre nové recepty je v `tools/kniha/POSTUP.md`. Tekvicové a rebarborové
 pyré sa prenášajú ďalej. Už vytvorené zoznamy sa nemenia.
 
 **Plynulé zmiznutie odškrtnutej položky v nákupe (17. 12., pokyn majiteľa, testovacia):** (`ShopScreen.tsx` `foldOut`)
