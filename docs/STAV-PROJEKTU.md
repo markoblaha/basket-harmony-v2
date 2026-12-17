@@ -17,6 +17,13 @@ Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe;
   „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
 - Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
 
+**Zápražka sa nekupuje (17. 12., pokyn majiteľa, testovacia):** potravina s `made` (`foods.ts`, zatiaľ len `zaprazka: made: ["muka"]`)
+sa do nákupu neprenesie; namiesto nej ide hladká múka „podľa potreby“ (`madeOf` v `mergeIngredients`, jediné miesto prenosu),
+ktorá sa spojí s inou múkou a ako bežná zásoba je predvolene „máte doma“. Tuk recepty uvádzajú zvlášť (guláš masť, zajac olej).
+Pri surovine v recepte je „pripravíš doma“ (`kb.made`). Recepty: Hovädzí guláš v tlakovom hrnci, Zajac na šípkovej omáčke.
+Tekvicové a rebarborové pyré (tiež s návodom „Ako pripraviť“) sa zatiaľ prenášajú ako výrobok – dajú sa aj kúpiť.
+Už vytvorené zoznamy sa nemenia.
+
 **Plynulé zmiznutie odškrtnutej položky v nákupe (17. 12., pokyn majiteľa, testovacia):** (`ShopScreen.tsx` `foldOut`)
 - Príčina skoku: zbalenie riadku (`.row.ckout` → `ckcollapse`) používalo neplatnú `var(--ease-out)`, takže sa nespustilo
   a riadok zmizol naraz – všetko pod ním poskočilo o jeho výšku. Navyše zbaľovalo od pevných 110 px a nadpis oddelenia

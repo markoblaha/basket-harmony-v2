@@ -670,6 +670,7 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "kb.h": "{h} h",
   "kb.hm": "{h} h {m} min",
   "kb.free": "no need to buy",
+  "kb.made": "made at home",
   "kb.ofAmount": "of {a}",
   "kb.pinch": "a pinch",
   "kb.spoonGrams": "≈ {g} g",

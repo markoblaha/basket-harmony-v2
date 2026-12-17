@@ -115,7 +115,7 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                         <I n="check" w="bold" />
                       </span>
                     ) : (
-                      <span className="bfree">{t("kb.free")}</span>
+                      <span className="bfree">{t(food?.made ? "kb.made" : "kb.free")}</span>
                     )}
                   </div>
                 );
