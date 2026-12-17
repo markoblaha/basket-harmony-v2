@@ -46,18 +46,31 @@ export function PrepBox({ how, first }: { how: PrepHow; first?: boolean }) {
       <summary>
         <I n="cooking-pot" />
         <span>{first ? t("kb.prepFirst", { name: how.title }) : t("kb.howTo")}</span>
+        <I n="caret-down" cls="chev" />
       </summary>
-      {how.ingredients?.length ? <p className="bprep-ing">{how.ingredients.map(metric).join(" · ")}</p> : null}
-      <ol>
-        {how.steps.map((x) => (
-          <li key={x}>{metric(x)}</li>
-        ))}
-      </ol>
-      {how.url && (
-        <a href={how.url} target="_blank" rel="noopener noreferrer">
-          {t("kb.prepSource")}
-        </a>
-      )}
+      <div className="bprep-b">
+        {how.ingredients?.length ? (
+          <>
+            <h4>{t("kb.prepIng")}</h4>
+            <ul>
+              {how.ingredients.map((x) => (
+                <li key={x}>{metric(x)}</li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        <h4>{t("kb.prepSteps")}</h4>
+        <ol>
+          {how.steps.map((x) => (
+            <li key={x}>{metric(x)}</li>
+          ))}
+        </ol>
+        {how.url && (
+          <a href={how.url} target="_blank" rel="noopener noreferrer">
+            {t("kb.prepSource")}
+          </a>
+        )}
+      </div>
     </details>
   );
 }
@@ -88,8 +101,8 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                 // Riadok zo zdroja sa ukáže presne (množstvo je jeho súčasťou), inak názov + množstvo zvlášť.
                 const name = ing.orig ? scaleOrig(ing.orig, portions / r.portions) : metric(ing.label || ingName(ing));
                 return (
+                  <Fragment key={`${ing.food}${k}`}>
                   <div
-                    key={`${ing.food}${k}`}
                     className={`ing${home ? " home" : ""}${row?.pantry && !home ? " nohome" : ""}`}
                     onClick={() => row && onToggle(row)}
                     role={row ? "button" : undefined}
@@ -108,7 +121,6 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                         {ing.note ? `${ing.orig && !spoonGrams(ing) ? "" : " · "}${metric(ing.note)}` : ""}
                         {row && <HomeTag x={row} />}
                       </span>
-                      {ing.how && <PrepBox how={ing.how} />}
                     </div>
                     {row ? (
                       <span className={`cbx${home ? " on" : ""}`} aria-hidden="true">
@@ -118,6 +130,9 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                       <span className="bfree">{t(food?.made ? "kb.made" : "kb.free")}</span>
                     )}
                   </div>
+                  {/* návod na prípravu na celú šírku pod surovinou, nie stiesnený v stĺpci názvu */}
+                  {ing.how && <PrepBox how={ing.how} />}
+                  </Fragment>
                 );
               })}
           </div>

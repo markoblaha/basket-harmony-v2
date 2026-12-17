@@ -163,16 +163,28 @@
 .g .bhm .cook p.stx.xl { font-size: 21px; line-height: 1.45; letter-spacing: -0.2px; }
 .bhm .bscale { margin: -2px 4px 12px; }
 
-/* Postup prípravy suroviny (podrecept, napr. tekvicové pyré): rozbaľovací blok pri surovine a „Vopred priprav“ v postupe. */
-.bhm .bprep { margin-top: 8px; border-radius: 12px; background: var(--card2); font-size: 15px; line-height: 1.42; }
-.bhm .bprep summary { display: flex; gap: 8px; align-items: center; padding: 9px 11px; cursor: pointer; font-weight: 600; color: var(--acc); list-style: none; }
+/* Postup prípravy suroviny (podrecept, napr. zápražka, tekvicové pyré): rozbaľovací blok na celú šírku pod surovinou
+   a „Vopred priprav“ v postupe. Suroviny ako zoznam, kroky číslované krúžkami (17. 12., pokyn majiteľa: čisto, profesionálne). */
+.bhm .bprep { margin: 0 0 6px; border-radius: 18px; background: var(--card2); font-size: 16px; line-height: 1.5; }
+.bhm .bprep summary { display: flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 16px; cursor: pointer; font-weight: 650; color: var(--acc); list-style: none; -webkit-tap-highlight-color: transparent; }
 .bhm .bprep summary::-webkit-details-marker { display: none; }
-.bhm .bprep summary .ico { width: 17px; height: 17px; flex: none; }
-.bhm .bprep ol { margin: 0; padding: 0 12px 4px 30px; }
-.bhm .bprep li { margin: 0 0 6px; }
-.bhm .bprep a { display: block; padding: 0 12px 10px; font-size: 13px; color: var(--sec); }
+.bhm .bprep summary .ico { width: 18px; height: 18px; flex: none; }
+.bhm .bprep summary > span:not(.ico) { flex: 1; min-width: 0; }
+.bhm .bprep summary .chev { width: 14px; height: 14px; color: var(--ter); transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
+.bhm .bprep[open] summary .chev { transform: rotate(180deg); }
+.bhm .bprep-b { padding: 0 16px 14px; }
+.bhm .bprep h4 { margin: 6px 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--ter); }
+.bhm .bprep ol + a, .bhm .bprep ul + h4 { margin-top: 14px; }
+.bhm .bprep ul { list-style: none; margin: 0; padding: 0; }
+.bhm .bprep ul li { position: relative; padding: 0 0 6px 18px; font-weight: 600; }
+.bhm .bprep ul li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 6px; height: 6px; border-radius: 99px; background: var(--acc); }
+.bhm .bprep ol { list-style: none; margin: 0; padding: 0; counter-reset: bprep; }
+.bhm .bprep ol li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; margin: 0 0 12px; counter-increment: bprep; }
+.bhm .bprep ol li:last-child { margin-bottom: 0; }
+.bhm .bprep ol li::before { content: counter(bprep); width: 26px; height: 26px; margin-top: -1px; border-radius: 99px; display: grid; place-items: center;
+  font-size: 13px; font-weight: 800; color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); }
+.bhm .bprep a { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--sec); text-decoration: underline; text-underline-offset: 3px; }
 .bhm .bsteps + .bprep, .bhm .bprep + .bsteps { margin-top: 12px; }
-.bhm .bprep .bprep-ing { margin: 0; padding: 0 12px 6px; font-weight: 600; }
 
 /* Množstvo suroviny priamo v postupe („múku (500 g)“). */
 /* Postup: surovina zo zoznamu jemne podfarbená spolu s množstvom; množstvá s jednotkou farebne, nie tučne. */

@@ -27,11 +27,8 @@ export type Food = {
   edible?: number;
   /** Nekupuje sa (voda). */
   free?: boolean;
-  /**
-   * Pripravuje sa doma (zápražka) – sama sa nekupuje; do nákupu idú namiesto nej tieto suroviny („podľa potreby“).
-   * Tuk recepty uvádzajú zvlášť (masť, olej), preto tu býva len to, čo v recepte chýba.
-   */
-  made?: string[];
+  /** Pripravuje sa doma podľa návodu pri surovine (zápražka) – do nákupu sa neprenáša. */
+  made?: boolean;
 };
 
 /** 14 alergénov EÚ (nariadenie 1169/2011, príloha II). */
@@ -45,7 +42,7 @@ function f(name: string, cat: string, n: number[] | null, o: Opts = {}): Food {
   if (o.check) food.check = true;
   if (o.edible) food.edible = o.edible;
   if (o.free) food.free = true;
-  if (o.made) food.made = o.made;
+  if (o.made) food.made = true;
   return food;
 }
 
@@ -301,7 +298,7 @@ Object.assign(FOODS, {
   bazalka_susena: f("Bazalka sušená", "pantry", [233, 23, 47.8, 1.7, 4, 2.2, 37.7, 0.19], { lyzk: 1, al: [] }),
   kecup: f("Kečup", "pantry", [101, 1, 27, 22, 0.1, 0, 0.3, 2.3], { lyz: 17, pack: { g: 500 }, al: [], check: true }),
   kacica: f("Kačica celá", "meat_fish", [337, 19, 0, 0, 28.4, 9.7, 0, 0.15], { g: 2500, edible: 0.6, al: [] }),
-  zaprazka: f("Tmavá zápražka", "pantry", [480, 6, 50, 1, 28, 18, 2, 0.1], { al: ["lepok"], check: true, made: ["muka"] }), // pokyn majiteľa 17. 12.: nekupuje sa, robí sa z múky a tuku
+  zaprazka: f("Tmavá zápražka", "pantry", [480, 6, 50, 1, 28, 18, 2, 0.1], { al: ["lepok"], made: true }), // pokyn majiteľa 17. 12.: robí sa doma, do nákupu nejde (ani múka namiesto nej)
   sojove_tycinky: f("Sójové tyčinky", "pantry", [400, 10, 60, 20, 12, 6, 3, 1], { g: 10, al: ["soja", "lepok"], check: true }),
   /* Polievky – dávka 1 (USDA FoodData Central, SR Legacy; kód fdc v poznámke). */
   hovadzie_kosti: f("Hovädzia polievková zmes s kosťou", "meat_fish", [180, 19, 0, 0, 11.4, 4.5, 0, 0.17], { loose: true, edible: 0.5, al: [] }), // fdc 169597 (predné), jedlý podiel odhad

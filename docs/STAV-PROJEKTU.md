@@ -17,11 +17,10 @@ Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe;
   „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
 - Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
 
-**Zápražka sa nekupuje (17. 12., pokyn majiteľa, testovacia):** potravina s `made` (`foods.ts`, zatiaľ len `zaprazka: made: ["muka"]`)
-sa do nákupu neprenesie; namiesto nej ide hladká múka „podľa potreby“ (`madeOf` v `mergeIngredients`, jediné miesto prenosu),
-ktorá sa spojí s inou múkou a ako bežná zásoba je predvolene „máte doma“. Tuk recepty uvádzajú zvlášť (guláš masť, zajac olej).
-Pri surovine v recepte je „pripravíš doma“ (`kb.made`). Recepty: Hovädzí guláš v tlakovom hrnci, Zajac na šípkovej omáčke.
-Tekvicové a rebarborové pyré (tiež s návodom „Ako pripraviť“) sa zatiaľ prenášajú ako výrobok – dajú sa aj kúpiť.
+**Zápražka sa nekupuje (17. 12., pokyn majiteľa, testovacia):** potravina s `made: true` (`foods.ts`, zatiaľ len `zaprazka`)
+sa do nákupu neprenáša a nič sa nepridáva namiesto nej (majiteľ výslovne nechce múku navyše). Pri surovine v recepte je
+„pripravíš doma“ (`kb.made`); zápražka už nemá „skontroluj obal“. Návod „Ako pripraviť“ (`PrepBox`) je na celú šírku pod
+surovinou: Suroviny (zoznam s bodkami), Postup (kroky v krúžkoch), odkaz na zdroj. Tekvicové a rebarborové pyré sa prenášajú ďalej.
 Už vytvorené zoznamy sa nemenia.
 
 **Plynulé zmiznutie odškrtnutej položky v nákupe (17. 12., pokyn majiteľa, testovacia):** (`ShopScreen.tsx` `foldOut`)

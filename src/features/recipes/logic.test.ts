@@ -62,20 +62,11 @@ describe("recepty", () => {
     expect(rows.find((r) => r.food === "sol")?.staple).toBe(true);
   });
 
-  it("zápražka sa nekupuje – do nákupu ide múka podľa potreby, pri inej múke sa spojí (pokyn majiteľa 17. 12.)", () => {
+  it("zápražka sa robí doma – do nákupu nejde ona ani múka namiesto nej (pokyn majiteľa 17. 12.)", () => {
     const base = find("segedin")!;
     const gulas = { ...base, id: "gulas_z", ingredients: [{ food: "zaprazka", qty: 0, unit: "podla_potreby", label: "tmavá zápražka" }, { food: "mast", qty: 3, unit: "lyzica", label: "masť" }] } as typeof base;
-    const testo = { ...base, id: "testo_z", ingredients: [{ food: "muka", qty: 200, unit: "g", label: "hladká múka" }] } as typeof base;
-    const f2 = (id: string) => (id === gulas.id ? gulas : id === testo.id ? testo : find(id));
-    const rows = mergeIngredients([{ recipeId: gulas.id, portions: gulas.portions }], f2);
-    expect(rows.some((r) => r.food === "zaprazka")).toBe(false);
-    const muka = rows.find((r) => r.food === "muka")!;
-    expect(muka.unit).toBe("podla_potreby");
-    expect(muka.staple).toBe(true);
-    expect(rows.find((r) => r.food === "mast")?.qty).toBe(3);
-    const both = mergeIngredients([{ recipeId: gulas.id, portions: gulas.portions }, { recipeId: testo.id, portions: testo.portions }], f2);
-    expect(both.filter((r) => r.food === "muka")).toHaveLength(1);
-    expect(both.find((r) => r.food === "muka")!.sources).toHaveLength(2);
+    const rows = mergeIngredients([{ recipeId: gulas.id, portions: gulas.portions }], (id) => (id === gulas.id ? gulas : find(id)));
+    expect(rows.map((r) => r.food)).toEqual(["mast"]);
   });
 
   it("surovina bez množstva nemá v poznámke „potrebné 0 undefined“ (audit 29. 11.)", () => {
