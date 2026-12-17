@@ -17,11 +17,20 @@ Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe;
   „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
 - Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
 
-**Zápražka sa nekupuje (17. 12., pokyn majiteľa, testovacia):** potravina s `made: true` (`foods.ts`, zatiaľ len `zaprazka`)
-sa do nákupu neprenáša a nič sa nepridáva namiesto nej (majiteľ výslovne nechce múku navyše). Pri surovine v recepte je
-„pripravíš doma“ (`kb.made`); zápražka už nemá „skontroluj obal“. Návod „Ako pripraviť“ (`PrepBox`) je na celú šírku pod
-surovinou: Suroviny (zoznam s bodkami), Postup (kroky v krúžkoch), odkaz na zdroj. Tekvicové a rebarborové pyré sa prenášajú ďalej.
-Už vytvorené zoznamy sa nemenia.
+**Zápražka sa nekupuje, jej suroviny áno (17. 12., pokyn majiteľa, testovacia):** potravina s `made: true` (`foods.ts`,
+zatiaľ len `zaprazka`) sa do nákupu neprenáša. Jej suroviny sú v dátach receptu `ingredients[].how.items` (riadky ako surovina,
+množstvo zo zdroja, neprepočítava sa) – recept ich ukáže ako skupinu „Zápražka“ na „mám doma“ a čo doma nie je, ide do nákupu
+(`prepItems` v `logic.ts`, použité v `mergeIngredients` a `BookIngredients`). Masť sa spojí s masťou gulášu, múka je zásoba
+(predvolene „mám doma“). Pri zápražke „pripravíš doma“ (`kb.made`), bez „skontroluj obal“. Návod „Ako pripraviť“ (`PrepBox`)
+na celú šírku pod surovinou: Suroviny (zoznam), Postup (kroky v krúžkoch), odkaz na zdroj.
+Dáta: `how.items` doplnené len v TESTOVACEJ DB pri `hovadzi_gulas` (Toprecepty „Jíška do zásoby“: 250 g masti (alebo masla),
+250-300 g hladkej múky → qty 250). **Pred zlúčením do `main` spustiť v ostrej DB to isté:**
+`update book_recipes r set ingredients = (select jsonb_agg(case when e->>'food'='zaprazka' and e ? 'how' then jsonb_set(e,'{how,items}',
+'[{"food":"mast","qty":250,"unit":"g","label":"masť","orig":"250 g masti (alebo masla)","alt":["maslo"]},{"food":"muka","qty":250,
+"unit":"g","label":"hladká múka","orig":"250-300 g hladkej múky (podľa potreby)"}]'::jsonb) else e end order by o)
+from jsonb_array_elements(r.ingredients) with ordinality t(e,o)), updated_at = now() where id='hovadzi_gulas';`
+Zajac na šípkovej omáčke má zápražku bez návodu (zdroj ho neuvádza) → nekupuje sa, suroviny nemá. Tekvicové a rebarborové
+pyré sa prenášajú ďalej. Už vytvorené zoznamy sa nemenia.
 
 **Plynulé zmiznutie odškrtnutej položky v nákupe (17. 12., pokyn majiteľa, testovacia):** (`ShopScreen.tsx` `foldOut`)
 - Príčina skoku: zbalenie riadku (`.row.ckout` → `ckcollapse`) používalo neplatnú `var(--ease-out)`, takže sa nespustilo

@@ -9,7 +9,7 @@ import { E, I } from "@/mockup/ui";
 import type { Estimator } from "@/features/lists/estimate";
 import { FOOD_EMOJI, FOODS } from "./foods";
 import { bookCheck, recipeAllergens, stepAmounts, type CheckRow, type StepSeg } from "./kniha";
-import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, shopKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
+import { formatAmount, ingName, leadAmount, metric, prepItems, renderStep, roundQty, shopKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
 import { HomeTag, type IngRow } from "./mk";
 import type { Ingredient, PrepHow, Recipe, Step } from "./types";
 
@@ -80,7 +80,8 @@ export const prepsOf = (r: Recipe) => r.ingredients.filter((x): x is Ingredient 
 
 /** Suroviny v skupinách; ťuk prepne „mám doma“ (rovnako ako pri ostatných receptoch). */
 export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recipe; portions: number; rows: IngRow[]; est: Estimator; onToggle: (row: IngRow) => void }) {
-  const scaled = scaleIngredients(r, portions);
+  // suroviny zápražky a pod. (robí sa doma) ako vlastná skupina – dajú sa odkliknúť „mám doma“, inak idú do nákupu
+  const scaled = [...scaleIngredients(r, portions), ...prepItems(r.ingredients)];
   const groups = [...new Set(scaled.map((x) => x.group ?? ""))];
   return (
     <div className="bgroups">

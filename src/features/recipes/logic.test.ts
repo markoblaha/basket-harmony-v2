@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit, listEntries, recipeRemoval, shopKey, toListEntry, isForRecipe, itemNeeds, needsEntry, needsRow, recipeNeedText, restoreEntry } from "./logic";
+import { buyPlan, formatAmount, prepItems, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit, listEntries, recipeRemoval, shopKey, toListEntry, isForRecipe, itemNeeds, needsEntry, needsRow, recipeNeedText, restoreEntry } from "./logic";
 import { recipeArt } from "@/mockup/kit";
 import type { Ingredient, Recipe } from "./types";
 
@@ -67,6 +67,18 @@ describe("recepty", () => {
     const gulas = { ...base, id: "gulas_z", ingredients: [{ food: "zaprazka", qty: 0, unit: "podla_potreby", label: "tmavá zápražka" }, { food: "mast", qty: 3, unit: "lyzica", label: "masť" }] } as typeof base;
     const rows = mergeIngredients([{ recipeId: gulas.id, portions: gulas.portions }], (id) => (id === gulas.id ? gulas : find(id)));
     expect(rows.map((r) => r.food)).toEqual(["mast"]);
+  });
+
+  it("suroviny zápražky zo zdroja idú do nákupu ako jej skupina (masť sa spojí, múka je zásoba – „mám doma“)", () => {
+    const base = find("segedin")!;
+    const items = [{ food: "mast", qty: 250, unit: "g", label: "masť" }, { food: "muka", qty: 250, unit: "g", label: "hladká múka" }];
+    const zap = { food: "zaprazka", qty: 0, unit: "podla_potreby", label: "tmavá zápražka", how: { title: "Zápražka", steps: ["x"], items } };
+    const gulas = { ...base, id: "gulas_z", ingredients: [zap, { food: "mast", qty: 3, unit: "lyzica", label: "masť" }] } as typeof base;
+    expect(prepItems(gulas.ingredients).map((x) => x.group)).toEqual(["Zápražka", "Zápražka"]);
+    const rows = mergeIngredients([{ recipeId: gulas.id, portions: gulas.portions * 2 }], (id) => (id === gulas.id ? gulas : find(id)));
+    expect(rows.some((r) => r.food === "zaprazka")).toBe(false);
+    expect(rows.find((r) => r.food === "mast")!.sources).toHaveLength(2);
+    expect(rows.find((r) => r.food === "muka")).toMatchObject({ qty: 250, unit: "g", staple: true });
   });
 
   it("surovina bez množstva nemá v poznámke „potrebné 0 undefined“ (audit 29. 11.)", () => {

@@ -437,12 +437,17 @@ function groupRow(key: string, food: string | null, name: string, cat: string, s
   return { ...base, ...combine(food, sources) };
 }
 
+/** Suroviny polotovarov, ktoré sa robia doma (zápražka), ako skupina pomenovaná podľa polotovaru – na nákup a „mám doma“. */
+export function prepItems(ings: Ingredient[]): Ingredient[] {
+  return ings.flatMap((ing) => (FOODS[ing.food]?.made && ing.how?.items?.length ? ing.how.items.map((x) => ({ ...x, group: ing.how!.title })) : []));
+}
+
 export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe | undefined): Row[] {
   const groups = new Map<string, { food: string | null; name: string; cat: string; sources: Source[]; variant?: boolean }>();
   for (const entry of cart) {
     const r = find(entry.recipeId);
     if (!r) continue;
-    for (const ing of scaleIngredients(r, entry.portions)) {
+    for (const ing of [...scaleIngredients(r, entry.portions), ...prepItems(r.ingredients)]) {
       const food = FOODS[ing.food];
       if (food?.free || food?.made) continue; // voda sa nekupuje, zápražka sa robí doma
       const v = shopVariant(ing);

@@ -29,7 +29,18 @@ export type Ingredient = {
 };
 
 /** Malý postup prípravy suroviny (podrecept). */
-export type PrepHow = { title: string; ingredients?: string[]; steps: string[]; url?: string; /** pôvodný text zdroja */ orig?: string };
+export type PrepHow = {
+  title: string;
+  ingredients?: string[];
+  /**
+   * Suroviny polotovaru ako riadky receptu (zápražka: masť, múka) – pri surovine, ktorá sa robí doma (`made` vo foods.ts),
+   * ich recept ukáže ako vlastnú skupinu na „mám doma“ a čo doma nie je, ide do nákupu. Množstvo zo zdroja, neprepočítava sa.
+   */
+  items?: Ingredient[];
+  steps: string[];
+  url?: string;
+  /** pôvodný text zdroja */ orig?: string;
+};
 
 export type Step = {
   text: string;
