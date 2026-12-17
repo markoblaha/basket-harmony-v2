@@ -164,7 +164,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     await until(async () => /namiesto 2 ks/.test(nb(await page.locator("body").innerText())), "hláška nehovorí „namiesto 2 ks“", 8000);
     await page.screenshot({ path: path.join(OUT, "nahradenie-hlaska.png") });
     const o = await until(async () => { const x = await ownOf(listId, /^pomaran/i); return x.length === 1 && x[0].unit === "kg" && Number(x[0].quantity) === 1 ? x : null; }, "„Pomaranč 1 kg“ nenahradil 2 ks");
-    await until(async () => /Pomaranč\s*1 kg/.test(nb(await page.locator("body").innerText())), "zoznam na obrazovke neukazuje „Pomaranč 1 kg“", 8000);
+    await until(async () => /Pomaranč(\s*bez ceny)?\s*1 kg/.test(nb(await page.locator("body").innerText())), "zoznam na obrazovke neukazuje „Pomaranč 1 kg“", 8000);
     await page.keyboard.press("Escape").catch(() => {});
     return `DB: ${Number(o[0].quantity)} ${o[0].unit}, 1 riadok; hláška „… namiesto 2 ks“`;
   });

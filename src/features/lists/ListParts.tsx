@@ -144,9 +144,18 @@ export function RowInfo({ e, note, by, tail }: { e: Estimate | null; note?: stri
   );
 }
 
-/** Suma za riadok v jemnom rámčeku pod množstvom (14C): množstvo × cena výrobku z bločku. */
+/**
+ * Suma za riadok v jemnom rámčeku pod množstvom (14C): množstvo × cena výrobku z bločku. Pri tovare balenom po kusoch
+ * (vajcia 10 ks) aj koľko balení sa platí – „4 ks“ vajec = „1 bal. · ~2,39 €“ (pravidlo 4), nie cena za kus.
+ */
 export function RowSum({ e }: { e: Estimate | null }) {
-  return e ? <span className="psum">~{eur(e.v)}</span> : null;
+  if (!e) return null;
+  const packs = !e.perKg && (e.size?.ks ?? 0) > 1 && e.packs ? `${fmtQty(e.packs, "bal")} · ` : "";
+  return (
+    <span className="psum">
+      {packs}~{eur(e.v)}
+    </span>
+  );
 }
 
 /** Riadok v sekcii receptu: štítok potreby receptu („potrebné 250 ml“) a pod ním tichý riadok „aj na: …“. */
@@ -245,8 +254,7 @@ export function ItemRow({
   const u = unitOf(it.unit);
   const q = qtyOf(it);
   const atMin = q <= minQty(u);
-  // pravidlo 4: počet bez jednotky pri výrobku balenom po kusoch (vajcia 10 ks) = počet balení
-  const qLabel = !it.unit && e && !e.perKg && (e.size?.ks ?? 0) > 1 ? fmtQty(q, "bal") : fmtQty(q, u);
+  const qLabel = fmtQty(q, u);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (flash) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
