@@ -314,6 +314,8 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
     const segs = await page.locator(".sbar .sb-big .sb-pg.seg .sg").count();
     const total = Number((nb(await page.locator(".sbar .sb-ring").first().innerText()).match(/z (\d+)/) ?? [])[1]);
     expect(segs === total, `úsekov na lište ${segs}, výrobkov ${total}`);
+    const segH = await page.locator(".sbar .sb-big .sb-pg.seg .sg").first().evaluate((e) => e.getBoundingClientRect().height);
+    expect(segH >= 4, `úseky lišty nevidno (výška ${segH} px)`);
     await page.locator(".sbar").screenshot({ path: path.join(OUT, "karta-velka.png") });
     const hBig = b.bar.h;
     // krátky nákup sa zmestí na obrazovku – v teste sa obsah dočasne predĺži, aby sa dalo posunúť

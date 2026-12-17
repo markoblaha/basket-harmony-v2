@@ -164,7 +164,7 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 .bhm .sbar.mini { cursor: pointer; padding: 10px 14px 10px 10px; -webkit-tap-highlight-color: transparent; transition: padding .42s cubic-bezier(.16, 1, .3, 1); }
 .bhm .sbar { transition: padding .42s cubic-bezier(.16, 1, .3, 1); }
 .bhm .sb-l1 .tm { margin-left: 4px; }
-.bhm .sb-info { font-size: 12.5px; font-weight: 600; color: var(--sec); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bhm .sb-info { font-size: 12.5px; font-weight: 600; color: var(--sec); line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .bhm .sb-small { display: flex; align-items: center; gap: 12px; }
 .bhm .sb-ring.sm { width: 50px; height: 50px; flex: none; }
 .bhm .sb-ring.sm .disc { inset: 8px; }
@@ -179,8 +179,8 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 .bhm .sm-c .sb-rcb .rmk { min-width: 17px; height: 17px; font-size: 9.5px; }
 
 /* lišta postupu po úsekoch – jeden úsek = jeden výrobok */
-.bhm .sb-pg.seg { display: flex; gap: 3px; background: none; height: 6px; }
-.bhm .sb-pg.seg .sg { flex: 1; min-width: 0; border-radius: 99px; background: color-mix(in srgb, var(--fg) 11%, transparent); transition: background .4s, box-shadow .4s; }
+.bhm .sb-pg.seg, .t-d .bhm .sb-pg.seg { display: flex; gap: 3px; background: none; box-shadow: none; height: 6px; }
+.bhm .sb-pg.seg .sg { display: block; flex: 1; height: 6px; min-width: 0; border-radius: 99px; background: color-mix(in srgb, var(--fg) 20%, transparent); transition: background .4s, box-shadow .4s; }
 .bhm .sb-pg.seg .sg.on { background: linear-gradient(90deg, var(--a1, var(--acc)), var(--acc)); box-shadow: 0 0 8px -2px rgb(var(--pal-t, 128 128 128) / .8); }
 .bhm .sb-pg.seg .sg.last { animation: sb-seg .6s cubic-bezier(.34, 1.4, .64, 1); }
 @keyframes sb-seg { 40% { transform: scaleY(2); } }

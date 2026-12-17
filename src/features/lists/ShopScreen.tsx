@@ -178,7 +178,10 @@ export function ShopScreen({
     miniTm.current = null;
     setMini(true);
   }, []);
+  // zväčšenie karty posunie obsah (prehliadač drží pozíciu) – tento posun nie je scroll používateľa
+  const quiet = useRef(0);
   const expand = () => {
+    quiet.current = Date.now() + 700;
     setMini(false);
     if (miniTm.current) clearTimeout(miniTm.current);
     miniTm.current = setTimeout(shrink, 5000);
@@ -191,6 +194,10 @@ export function ShopScreen({
     if (!el) return;
     lastY.current = el.scrollTop;
     const on = () => {
+      if (Date.now() < quiet.current) {
+        lastY.current = el.scrollTop;
+        return;
+      }
       if (Math.abs(el.scrollTop - lastY.current) > 16) {
         lastY.current = el.scrollTop;
         shrink();
