@@ -287,12 +287,17 @@ export function ShopScreen({
     const cs = getComputedStyle(el);
     const h = el.offsetHeight;
     if (!h) return;
+    // Medzera rodiča (flex/grid „gap“) ostáva aj okolo prvku s nulovou výškou a zmizla by naraz až s ním (oddelenie
+    // = nadpis + karta = 2 × 16 px skok). Záporný okraj ju počas zbalenia plynulo „zje“.
+    const gap = el.parentElement ? parseFloat(getComputedStyle(el.parentElement).rowGap) || 0 : 0;
+    const endTop = gap && !el.nextElementSibling && el.previousElementSibling ? `${-gap}px` : "0px";
+    const endBottom = gap && el.nextElementSibling ? `${-gap}px` : "0px";
     el.style.overflow = "hidden";
     el.style.pointerEvents = "none";
     el.animate(
       [
         { height: `${h}px`, minHeight: "0px", marginTop: cs.marginTop, marginBottom: cs.marginBottom, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 },
-        { height: "0px", minHeight: "0px", marginTop: "0px", marginBottom: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0 },
+        { height: "0px", minHeight: "0px", marginTop: endTop, marginBottom: endBottom, paddingTop: "0px", paddingBottom: "0px", opacity: 0 },
       ],
       { duration: ms, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" },
     );

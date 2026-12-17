@@ -21,6 +21,11 @@ Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe;
 - Príčina skoku: zbalenie riadku (`.row.ckout` → `ckcollapse`) používalo neplatnú `var(--ease-out)`, takže sa nespustilo
   a riadok zmizol naraz – všetko pod ním poskočilo o jeho výšku. Navyše zbaľovalo od pevných 110 px a nadpis oddelenia
   pri poslednej položke zmizol bez animácie.
+- Doladenie (17. 12., druhé hlásenie majiteľa – „skáče pri prvej položke pod kartou“), merané po snímkach:
+  medzera 16 px medzi oddeleniami ostávala okolo zbaleného nadpisu aj karty a zmizla naraz (skok 32 px) → `fold` ju
+  „zje“ záporným okrajom; zmenšenie karty malo krivku „rýchlo na začiatku“ (29 px za snímku) → rovnomerná
+  `cubic-bezier(.4,0,.2,1)` 0,5 s; na konci zoznamu prehliadačové ukotvenie posunu skočilo o 66 px → `overflow-anchor: none`
+  na `.scr.shop > .sc`. Teraz najväčší posun 12 px za snímku vo všetkých prípadoch; test krok 15 stráži max 16 px.
 - Teraz: riadok sa zbalí zo svojej skutočnej výšky (aj min-height, okraje) za 360 ms; posledná položka oddelenia zbalí
   aj nadpis a kartu oddelenia. Riadok ostane zbalený („gone“), kým ho údaje neodstránia (inak by na snímku vyskočil);
   pri chybe zápisu sa vráti. Riadok vrátený z košíka (aj celé oddelenie) sa plynulo rozbalí.

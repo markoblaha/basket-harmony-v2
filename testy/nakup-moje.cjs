@@ -367,7 +367,7 @@ const nb = (s) => String(s ?? "").replace(/[  ]/g, " ").replace(/\s+/g, " ").
       const f = () => { ys.push(w.getBoundingClientRect().top); if (performance.now() - t0 < 1900 && w.isConnected) requestAnimationFrame(f); else { const d = ys.slice(1).map((y, i) => Math.abs(y - ys[i])).filter((x) => x > 0.5); res({ steps: d.length, max: Math.round(Math.max(0, ...d)), total: Math.round(Math.abs(ys.at(-1) - ys[0])) }); } };
       requestAnimationFrame(f);
     }));
-    expect(!glide || glide.total < 20 || (glide.steps >= 4 && glide.max <= 30), `po odškrtnutí zoznam poskočil: ${JSON.stringify(glide)}`);
+    expect(!glide || glide.total < 20 || (glide.steps >= 4 && glide.max <= 16), `po odškrtnutí zoznam poskočil: ${JSON.stringify(glide)}`);
     await until(async () => !(await rowsOf(listId)).some((r) => /^vajc/i.test(r.name)), "nie všetky vajcia sú kúpené", 15000);
     const cart = await until(async () => { const t = nb(await page.locator(".tgl-g .gl").innerText().catch(() => "")); return /V košíku/.test(t) ? t : null; }, "chýba „V košíku“");
     expect(cart === "V košíku (1)", `košík: „${cart}“ (vajcia sú jeden výrobok)`);

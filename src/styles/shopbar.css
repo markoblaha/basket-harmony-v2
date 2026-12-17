@@ -156,13 +156,14 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 }
 
 /* Bod 3 (16. 12.): veľká a malá karta. Obe podoby sú na sebe, výška karty plynulo nasleduje tú, ktorá je vidieť. */
-.bhm .sb-stk { display: grid; position: relative; transition: height .42s cubic-bezier(.16, 1, .3, 1); overflow: hidden; margin: -4px; padding: 4px; box-sizing: content-box; }
+.bhm .sb-stk { display: grid; position: relative; transition: height .5s cubic-bezier(.4, 0, .2, 1); overflow: hidden; margin: -4px; padding: 4px; box-sizing: content-box; }
 .bhm .sb-big, .bhm .sb-small { grid-area: 1 / 1; align-self: start; min-width: 0; transition: opacity .3s ease, transform .42s cubic-bezier(.16, 1, .3, 1); }
 .bhm .sb-small { opacity: 0; transform: translateY(8px) scale(.98); pointer-events: none; }
 .bhm .sbar.mini .sb-big { opacity: 0; transform: translateY(-10px) scale(.98); pointer-events: none; }
 .bhm .sbar.mini .sb-small { opacity: 1; transform: none; pointer-events: auto; }
-.bhm .sbar.mini { cursor: pointer; padding: 10px 14px 10px 10px; -webkit-tap-highlight-color: transparent; transition: padding .42s cubic-bezier(.16, 1, .3, 1); }
-.bhm .sbar { transition: padding .42s cubic-bezier(.16, 1, .3, 1); }
+/* výška karty sa mení rovnomernou krivkou (nie „rýchlo na začiatku“) – zoznam pod ňou sa posúva plynulo, bez trhnutia */
+.bhm .sbar.mini { cursor: pointer; padding: 10px 14px 10px 10px; -webkit-tap-highlight-color: transparent; transition: padding .5s cubic-bezier(.4, 0, .2, 1); }
+.bhm .sbar { transition: padding .5s cubic-bezier(.4, 0, .2, 1); }
 .bhm .sb-l1 .tm { margin-left: 4px; }
 .bhm .sb-info { font-size: 12.5px; font-weight: 600; color: var(--sec); line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .bhm .sb-small { display: flex; align-items: center; gap: 12px; }
@@ -187,3 +188,6 @@ html.g[data-pal] .bhm .sub .note.only .rmks { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .bhm .sb-stk, .bhm .sb-big, .bhm .sb-small { transition: none; } }
 /* bez štítka receptov už lišta postupu nepotrebuje výšku tlačidla – recepty sú tesne pod ňou */
 .bhm .sb-big .sb-pgr { min-height: 6px; margin-top: 14px; }
+/* Zoznam nákupu si polohu riadi sám (riadky sa zbaľujú plynulo). Prehliadačové „ukotvenie“ posunu by pri zmene obsahu
+   (odškrtnutý riadok odíde, v košíku pribudne) skokom dorovnalo posun – na konci zoznamu to bol skok o celý riadok. */
+.bhm .scr.shop > .sc { overflow-anchor: none; }
