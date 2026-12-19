@@ -65,11 +65,13 @@ export function PrepBox({ how, first }: { how: PrepHow; first?: boolean }) {
             <li key={x}>{metric(x)}</li>
           ))}
         </ol>
-        {how.url && (
+        {how.url ? (
           <a href={how.url} target="_blank" rel="noopener noreferrer">
             {t("kb.prepSource")}
           </a>
-        )}
+        ) : how.src ? (
+          <p className="bprep-src">{t("kb.prepFrom", { src: how.src })}</p>
+        ) : null}
       </div>
     </details>
   );

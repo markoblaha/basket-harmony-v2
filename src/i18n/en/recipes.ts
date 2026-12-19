@@ -684,6 +684,7 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "kb.prepSource": "Method from the source",
   "kb.prepIng": "Ingredients",
   "kb.prepSteps": "Method",
+  "kb.prepFrom": "Source: {src}",
   "kb.algUnknown": "Allergens unknown for: {names} – check the label.",
   "kb.algChip": "Allergens: {names}",
   "kb.algChipMore": "Allergens: {names} and maybe more",

@@ -39,6 +39,8 @@ export type PrepHow = {
   items?: Ingredient[];
   steps: string[];
   url?: string;
+  /** Zdroj postupu, keď nemá adresu (recept z knihy: „Kuchyňa Lidla – Roman Paulus (Držková polievka)“). */
+  src?: string;
   /** pôvodný text zdroja */ orig?: string;
 };
 

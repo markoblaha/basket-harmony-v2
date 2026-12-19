@@ -184,6 +184,7 @@
 .bhm .bprep ol li::before { content: counter(bprep); width: 26px; height: 26px; margin-top: -1px; border-radius: 99px; display: grid; place-items: center;
   font-size: 13px; font-weight: 800; color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); }
 .bhm .bprep a { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--sec); text-decoration: underline; text-underline-offset: 3px; }
+.bhm .bprep .bprep-src { margin: 14px 0 0; font-size: 13px; color: var(--ter); }
 .bhm .bsteps + .bprep, .bhm .bprep + .bsteps { margin-top: 12px; }
 
 /* Množstvo suroviny priamo v postupe („múku (500 g)“). */

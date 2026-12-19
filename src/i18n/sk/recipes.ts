@@ -694,6 +694,7 @@ export const skRecipes = {
   "kb.prepSource": "Postup zo zdroja",
   "kb.prepIng": "Suroviny",
   "kb.prepSteps": "Postup",
+  "kb.prepFrom": "Zdroj: {src}",
   "kb.algUnknown": "Alergény nevieme určiť pri: {names} – skontroluj obal.",
   "kb.algChip": "Alergény: {names}",
   "kb.algChipMore": "Alergény: {names} a možno ďalšie",

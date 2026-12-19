@@ -17,26 +17,29 @@ Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe;
   „Najrýchlejšie“ triedi podľa času zo stránky (recepty bez času na koniec).
 - Počas písania do hľadania sa skryje spodná lišta (`kb-typing`) – časť pôvodnej sťažnosti bodu 13.
 
-**Zápražka sa nekupuje, jej suroviny áno (17. 12., pokyn majiteľa, testovacia):** potravina s `made: true` (`foods.ts`,
+**Zápražka sa nekupuje, jej suroviny áno (17.–19. 12., pokyn majiteľa, testovacia):** potravina s `made: true` (`foods.ts`,
 zatiaľ len `zaprazka`) sa do nákupu neprenáša. Jej suroviny sú v dátach receptu `ingredients[].how.items` (riadky ako surovina,
 množstvo zo zdroja, neprepočítava sa) – recept ich ukáže ako skupinu „Zápražka“ na „mám doma“ a čo doma nie je, ide do nákupu
-(`prepItems` v `logic.ts`, použité v `mergeIngredients` a `BookIngredients`). Masť sa spojí s masťou gulášu, múka je zásoba
+(`prepItems` v `logic.ts`, použité v `mergeIngredients` a `BookIngredients`). Masť sa spojí s masťou receptu, múka je zásoba
 (predvolene „mám doma“). Pri zápražke „pripravíš doma“ (`kb.made`), bez „skontroluj obal“. Návod „Ako pripraviť“ (`PrepBox`)
-na celú šírku pod surovinou: Suroviny (zoznam), Postup (kroky v krúžkoch), odkaz na zdroj.
-Dáta: `how.items` doplnené len v TESTOVACEJ DB pri `hovadzi_gulas` (Toprecepty „Jíška do zásoby“: 250 g masti (alebo masla),
-250-300 g hladkej múky → qty 250). **Pred zlúčením do `main` spustiť v ostrej DB to isté:**
-`update book_recipes r set ingredients = (select jsonb_agg(case when e->>'food'='zaprazka' and e ? 'how' then jsonb_set(e,'{how,items}',
-'[{"food":"mast","qty":250,"unit":"g","label":"masť","orig":"250 g masti (alebo masla)","alt":["maslo"]},{"food":"muka","qty":250,
-"unit":"g","label":"hladká múka","orig":"250-300 g hladkej múky (podľa potreby)"}]'::jsonb) else e end order by o)
-from jsonb_array_elements(r.ingredients) with ordinality t(e,o)), updated_at = now() where id='hovadzi_gulas';`
-Prechod všetkých receptov (17. 12.): zápražka je v 31 receptoch, samostatnou surovinou len v 2 (guláš, zajac); v ostatných
-je len v postupe a múka aj tuk sú v surovinách (preto sa nič nepridáva). Zajac (Apetit zápražku nepopisuje) dostal ten istý
-`how` aj s `items` (TESTOVACIA DB). **Pred zlúčením aj v ostrej DB:** po príkaze vyššie
-`update book_recipes z set ingredients = (select jsonb_agg(case when e->>'food'='zaprazka' then e || jsonb_build_object('how',
-(select g->'how' from book_recipes h, jsonb_array_elements(h.ingredients) g where h.id='hovadzi_gulas' and g->>'food'='zaprazka'))
+na celú šírku pod surovinou: Suroviny, Postup (kroky v krúžkoch), odkaz na zdroj alebo „Zdroj: …“ (`how.src`, keď adresa nie je).
+Prechod receptov: zápražka je v 31 receptoch, samostatnou surovinou len v 2 (`hovadzi_gulas`, `zajac_na_sipkovej_omacke`);
+v ostatných je len v postupe a múka aj tuk sú v surovinách (nič sa nepridáva).
+Množstvo (19. 12., majiteľ: „hľadať menšie množstvo“): pôvodný Toprecepty „Jíška do zásoby“ (250 g + 250–300 g) nahradený
+zápražkou na jedno jedlo z receptu knihy **Držková polievka (Kuchyňa Lidla, Roman Paulus, 4 porcie)**: 2 lyžice bravčovej masti
++ 2 lyžice hladkej múky, kroky doslovne (2. veta skrátená na „Necháme vychladnúť.“ – pokračovanie hovorí o polievke). Na webe
+sa samostatný hodnotený recept v lyžiciach nenašiel. Zdroj neuvádza maslo ako náhradu, preto ho tam nie je.
+**Pred zlúčením do `main` spustiť v ostrej DB** (TESTOVACIA už má):
+`with h as (select '{"title":"Zápražka","src":"Kuchyňa Lidla – Roman Paulus (Držková polievka)","orig":"Držková polievka (Kuchyňa Lidla,
+Roman Paulus): 2 lyžice bravčovej masti, 2 lyžice hladkej múky. V malom hrnci zohrejeme 2 lyžice bravčovej masti, prisypeme múku a
+pripravíme tmavšiu zápražku. Necháme vychladnúť a za stáleho miešania prelejeme do vriacej polievky.","ingredients":["2 lyžice bravčovej
+masti","2 lyžice hladkej múky"],"steps":["V malom hrnci zohrejeme 2 lyžice bravčovej masti, prisypeme múku a pripravíme tmavšiu zápražku.",
+"Necháme vychladnúť."],"items":[{"food":"mast","qty":2,"unit":"lyzica","label":"bravčová masť","orig":"2 lyžice bravčovej masti"},
+{"food":"muka","qty":2,"unit":"lyzica","label":"hladká múka","orig":"2 lyžice hladkej múky"}]}'::jsonb as how)
+update book_recipes z set ingredients = (select jsonb_agg(case when e->>'food'='zaprazka' then jsonb_set(e,'{how}',(select how from h))
 else e end order by o) from jsonb_array_elements(z.ingredients) with ordinality t(e,o)), updated_at = now()
-where id='zajac_na_sipkovej_omacke';` Pravidlo pre nové recepty je v `tools/kniha/POSTUP.md`. Tekvicové a rebarborové
-pyré sa prenášajú ďalej. Už vytvorené zoznamy sa nemenia.
+where id in ('hovadzi_gulas','zajac_na_sipkovej_omacke');` (zalomenia riadkov v texte JSON pri kopírovaní spojiť).
+Tekvicové a rebarborové pyré sa prenášajú ďalej. Už vytvorené zoznamy sa nemenia.
 
 **Plynulé zmiznutie odškrtnutej položky v nákupe (17. 12., pokyn majiteľa, testovacia):** (`ShopScreen.tsx` `foldOut`)
 - Príčina skoku: zbalenie riadku (`.row.ckout` → `ckcollapse`) používalo neplatnú `var(--ease-out)`, takže sa nespustilo
