@@ -12,7 +12,6 @@ import { useProfiles } from "@/features/household/api";
 import { t } from "@/i18n";
 import { ICONS } from "./icons";
 import { EXTRA_ICONS } from "./icons-extra";
-import { memberColor } from "./kit";
 import { haptic } from "@/components/kit";
 import { useUnread } from "@/features/more/notif";
 
@@ -55,9 +54,7 @@ export function Seg<V extends string>({ items, value, onChange }: { items: [V, s
 }
 
 /**
- * Nastavenia a profil – rovnaké miesto na každej hlavnej záložke: okrúhle tlačidlo s ozubeným kolieskom (je jasné,
- * že tu sú nastavenia) a šikmo hore malý kruh so začiatočným písmenom (vidno, kto je prihlásený). Nové upozornenia
- * = červená bodka na písmene.
+ * Vpravo je iniciála s ozubeným kolieskom. Nové upozornenia označí bodka na avatare.
  */
 /** Vstup do Viac z hlavnej záložky; Späť vo Viac ukáže, kam vedie („‹ Nákupy“) – pozri navStack.ts. */
 export function MeBtn() {
@@ -70,7 +67,7 @@ export function MeBtn() {
   return (
     <button type="button" className="mebtn" onClick={() => navigate("/more")} aria-label={unread ? t("nt.meUnread") : t("nav.me")}>
       <I n="gear-six" />
-      <span className="me-av" style={me ? { background: memberColor(me) } : undefined} aria-hidden="true">
+      <span className="me-av" aria-hidden="true">
         {name.trim().charAt(0).toUpperCase()}
         {unread && <i className="mdot" />}
       </span>
@@ -143,7 +140,7 @@ export function DishTitle({ name, cls = "" }: { name: string; cls?: string }) {
   );
 }
 
-export function MkHeader({ title, back: own, right, children, style, bodyClass = "" }: { title: string; back?: ReactNode; right?: ReactNode; children?: ReactNode; style?: CSSProperties; bodyClass?: string }) {
+export function MkHeader({ title, subtitle, back: own, right, children, style, bodyClass = "" }: { title: string; subtitle?: string; back?: ReactNode; right?: ReactNode; children?: ReactNode; style?: CSSProperties; bodyClass?: string }) {
   const scrolled = useScrolled();
   // Hlavná záložka otvorená z inej (Domov → „Všetky“ → Nákupy) je v rade Domova: dostane Späť „‹ Domov“.
   const nav = useBack();
@@ -159,13 +156,12 @@ export function MkHeader({ title, back: own, right, children, style, bodyClass =
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
             </header>
           ) : (
-            // Hlavná záložka: vľavo nastavenia, vpravo akcie. Názov obrazovky je v spodnej lište – navrchu len pre čítačku.
             <header className="nb nb-main">
               <div className="nbm">
-                <MeBtn />
-                <h1 className="sr-only">{title}</h1>
+                <h1>{title}</h1>
+                {subtitle && <span>{subtitle}</span>}
               </div>
-              {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
+              <div className="nbr">{right}<MeBtn /></div>
             </header>
           )}
         </div>

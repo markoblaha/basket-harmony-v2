@@ -7,7 +7,7 @@
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { ErrorState, Skeleton } from "@/components/ui";
-import { useToast } from "@/components/toast";
+import { ShopAction } from "@/features/lists/ShopAction";
 import { useHold } from "@/components/kit";
 import { useUserId } from "@/features/auth/AuthProvider";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -17,13 +17,13 @@ import { useRecipePlans, useRecipes, type RecipePlan } from "@/features/recipes/
 import { recipeTime } from "@/features/recipes/logic";
 import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanActions";
 import { art } from "@/features/recipes/mk";
-import { isoDay } from "@/features/lists/dates";
+import { isoDay, listDay } from "@/features/lists/dates";
 import { TripName, tripText, useTrip } from "@/features/lists/TripTitle";
 import { compareTrips } from "@/features/lists/tripOrder";
-import { useHubSessions, useListStats, useLists, useStartShopping, type ShoppingList } from "@/features/lists/api";
+import { useHubSessions, useListStats, useLists, type ShoppingList } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
 import { shortName } from "@/lib/shortName";
-import { t, tn } from "@/i18n";
+import { formatDateTime, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader } from "@/mockup/ui";
 import { FirstSteps, HelpBtn } from "@/features/help/Help";
@@ -42,10 +42,10 @@ const MONTH_MS = 30 * 86_400_000;
  * v ňom hlavička (ikona, názov, počet, odkaz) a obsah – hlavná karta a riadky zoskupené v jednej karte (HList).
  * Oddelenie skupín robí panel, nie len nadpis – na prvý pohľad je jasné, čo k čomu patrí.
  */
-function HGroup({ icon, title, sub, link, onLink, children }: { icon: string; title: string; sub?: string; link?: string; onLink?: () => void; children: ReactNode }) {
+function HGroup({ icon, title, sub, link, onLink, children, compact }: { compact?: boolean; icon: string; title: string; sub?: string; link?: string; onLink?: () => void; children: ReactNode }) {
   return (
     <section className="hgrp" aria-label={title}>
-      <div className="hgrp-h">
+      {!compact && <div className="hgrp-h">
         <span className="hgrp-i">
           <I n={icon} />
         </span>
@@ -58,7 +58,7 @@ function HGroup({ icon, title, sub, link, onLink, children }: { icon: string; ti
             {link}
           </button>
         )}
-      </div>
+      </div>}
       {children}
     </section>
   );
@@ -232,7 +232,10 @@ export function HomePage() {
   const first = nextLists[0];
   const heroList = first && !liveList && (stats.isPending || hasItems(first)) ? first : undefined;
   const restLists = heroList ? nextLists.slice(1) : nextLists;
-  const myListSession = (id: string) => (sessions.data ?? []).some((s) => s.shopper_id === me && s.list_id === id);
+  // Zmeškané zoznamy sú pod jedným rozbaľovacím riadkom. Hlavná karta sa tam už neopakuje.
+  const today = isoDay(new Date());
+  const overdue = heroList ? waiting.filter((l) => l !== heroList && l.planned_for && l.planned_for < today) : [];
+  const visible = restLists.filter((l) => !overdue.includes(l));
   const listById = new Map((lists.data ?? []).map((l) => [l.id, l]));
   // neuvarené recepty (podľa dňa v pláne alebo dňa nákupu, bez dňa na konci) – v páse fotiek najviac 10
   const pendingPlans = (plans.data ?? [])
@@ -241,7 +244,6 @@ export function HomePage() {
   // práve naplánovaný recept je v páse fotiek prvý
   const freshPlan = fresh?.recipe ? pendingPlans.find((p) => p.recipe_key === fresh.recipe) : undefined;
   const planned = (freshPlan ? [freshPlan, ...pendingPlans.filter((p) => p !== freshPlan)] : pendingPlans).slice(0, 10);
-  const today = isoDay(new Date());
   // karta Treba vybaviť sa rozsvieti, až keď v nej práve ukončený nákup naozaj je (zoznamy sa po ukončení načítajú znova)
   const freshMissing = !!fresh?.missing && missing.some((l) => l.id === fresh.missing);
 
@@ -253,7 +255,7 @@ export function HomePage() {
 
   return (
     <div className="stack">
-      <MkHeader title={t("nav.home")} bodyClass={`home-a${fromSkel ? " hin" : ""}`} right={<HelpBtn screen="home" />}>
+      <MkHeader title={t("nav.home")} subtitle={cap(formatDateTime(new Date(), { weekday: "long", day: "numeric", month: "long" }))} bodyClass={`home-a${fromSkel ? " hin" : ""}`} right={<HelpBtn screen="home" />}>
           <FirstSteps g={g} />
           {/* Chýbajúce bločky: pásik s upozornením bez nadpisu – podrobnosti a akcie sú v paneli po ťuknutí
               (pokyn majiteľa 8. 12.). Celý pásik je jedno tlačidlo (žiadne vnorené). */}
@@ -290,21 +292,38 @@ export function HomePage() {
           {/* Zoznam, v ktorom sa práve nakupuje, je len v „Aktívne nákupy“ – nepočíta sa ani neopakuje v skupine
               Nákupy (pokyn majiteľa 14. 12.). Keď iný otvorený zoznam nie je, skupina Nákupy sa počas nákupu neukáže. */}
           {(waiting.length > 0 || !liveList) && (
-          <HGroup icon="basket" title={t("home.shopping")} sub={waiting.length ? tn("home.openCount", waiting.length) : undefined} link={t("home.all")} onLink={() => navigate("/lists")}>
+          <HGroup compact={!!heroList} icon="basket" title={t("home.shopping")} sub={waiting.length ? tn("home.openCount", waiting.length) : undefined} link={t("home.allCount", { n: waiting.length })} onLink={() => navigate("/lists")}>
             {heroList && (
               <NextHero
                 list={heroList}
                 open={stats.data?.get(heroList.id)?.open ?? 0}
-                going={myListSession(heroList.id)}
+                count={waiting.length}
+                preview={stats.data?.get(heroList.id)?.preview ?? []}
                 plans={pendingPlans.filter((p) => p.list_id === heroList.id)}
                 fresh={freshList === heroList ? 1 : undefined}
                 onMenu={setMenuFor}
                 key={freshList === heroList && fresh ? `${heroList.id}-${fresh.at}` : heroList.id}
               />
             )}
-            {restLists.length > 0 ? (
+            {overdue.length > 0 && (
+              <details className="late-trips">
+                <summary>
+                  <I n="calendar-blank" w="regular" />
+                  <span>
+                    <b>{t("hub.g.past")} · {overdue.length}</b>
+                    <small>{overdue.map((l) => l.name).join(", ")} · {tn("shop.itemCount", overdue.reduce((n, l) => n + (stats.data?.get(l.id)?.open ?? 0), 0))}</small>
+                  </span>
+                  <I n="caret-down" w="bold" />
+                </summary>
+                {overdue.map((l) => (
+                  <NextRow key={l.id} list={l} g={g} open={stats.data?.get(l.id)?.open ?? 0}
+                    plans={pendingPlans.filter((p) => p.list_id === l.id)} onMenu={setMenuFor} />
+                ))}
+              </details>
+            )}
+            {visible.length > 0 ? (
               <HList sep>
-                {restLists.map((l) => (
+                {visible.map((l) => (
                   <NextRow
                     list={l}
                     g={g}
@@ -342,7 +361,7 @@ export function HomePage() {
           <HGroup icon="cooking-pot" title={t("nav.recipes")} sub={pendingPlans.length ? tn("home.plannedCount", pendingPlans.length) : undefined} link={t("home.weekPlan")} onLink={() => navigate("/recipes?t=plan")}>
             {planned.length ? (
               // Fotky receptov vedľa seba, posúvanie do strany (návrh 3, pokyn majiteľa 8. 12.); na konci karta „Naplánovať jedlo“.
-              <div className="hrc-strip" role="list" aria-label={t("home.plannedAria")}>
+              <div className="hrc-strip" role="group" aria-label={t("home.plannedAria")}>
                 {planned.map((p) => {
                   const r = recipes.find(p.recipe_key);
                   const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
@@ -359,7 +378,6 @@ export function HomePage() {
                   return (
                     <div
                       key={fr ? `${p.id}-${fresh!.at}` : p.id}
-                      role="listitem"
                       className={`hrc-card has-hit${wait ? " hrc-wait" : pic ? "" : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
                       style={fr ? ({ "--hd": `${(fr - 1) * 420}ms` } as React.CSSProperties) : undefined}
                       ref={freshRef(fr)}
@@ -383,7 +401,7 @@ export function HomePage() {
                     </div>
                   );
                 })}
-                <button type="button" role="listitem" className="hrc-card hrc-add" onClick={() => navigate("/recipes")}>
+                <button type="button" className="hrc-card hrc-add" onClick={() => navigate("/recipes")}>
                   <span className="hrc-plus">
                     <I n="plus" w="bold" />
                   </span>
@@ -417,6 +435,7 @@ export function HomePage() {
             </div>
           </HGroup>
       </MkHeader>
+      {heroList && sessions.isSuccess && <ShopAction key={heroList.id} list={heroList} />}
       <div className="tab-space" />
       <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
       {/* Podržanie prsta na nákupe = rovnaké možnosti ako na karte Nákupy (premenovať, obchod, zmazať s Vrátiť). */}
@@ -433,23 +452,6 @@ export function HomePage() {
   );
 }
 
-/** Spustí nákup zoznamu (alebo otvorí už prebiehajúci) – hlavná akcia karty najbližšieho nákupu. */
-function useGoShop(list: ShoppingList, going: boolean) {
-  const navigate = useNavigate();
-  const toast = useToast();
-  const start = useStartShopping(list.id);
-  async function go() {
-    if (going) return navigate(`/lists/${list.id}`);
-    try {
-      await start.mutateAsync();
-      navigate(`/lists/${list.id}`);
-    } catch (err) {
-      toast.show(errorMessage(err), "error");
-    }
-  }
-  return { go, pending: start.isPending };
-}
-
 /** Počet položiek a odhad ceny zoznamu (~4 €, ak sú ceny známe). */
 function useListMeta(list: ShoppingList, open: number) {
   const { household } = useHousehold();
@@ -458,13 +460,19 @@ function useListMeta(list: ShoppingList, open: number) {
 }
 
 /**
- * Najbližší nákup – veľká hlavná karta vo farbe témy (pokyn majiteľa 8. 12., návrh 3): štítok „Najbližší nákup · deň“,
- * veľký názov, údaje ako štítky a jediná hlavná akcia obrazovky Nakupovať. Ťuk na kartu otvorí zoznam.
+ * Ťuk na kartu otvorí zoznam, podržanie ponuku. Samostatná spodná akcia spustí nákup.
  */
-function NextHero({ list, open, going, plans, fresh, onMenu }: { list: ShoppingList; open: number; going: boolean; plans: RecipePlan[]; fresh?: number; onMenu: (l: ShoppingList) => void }) {
+function NextHero({ list, open, count, preview, plans, fresh, onMenu }: {
+  list: ShoppingList;
+  open: number;
+  count: number;
+  preview: string[];
+  plans: RecipePlan[];
+  fresh?: number;
+  onMenu: (l: ShoppingList) => void;
+}) {
   const navigate = useNavigate();
   const hold = useHold(() => onMenu(list));
-  const { go, pending } = useGoShop(list, going);
   const meta = useListMeta(list, open);
   const trip = useTrip(list, plans, { enabled: open > 0 });
   return (
@@ -478,31 +486,25 @@ function NextHero({ list, open, going, plans, fresh, onMenu }: { list: ShoppingL
       <div className="hhero-top">
         <div className="grow">
           <span className="hhero-k">
-            {list.planned_for && list.planned_for < isoDay(new Date()) ? t("home.lateShop") : t("home.nextShop")} · {list.planned_for ? relDay(list.planned_for) : t("trip.noDay")}
+            <I n="clock" w="bold" />
+            {list.planned_for && list.planned_for < isoDay(new Date()) ? t("home.lateShop") + " · " : ""}
+            {cap(listDay(list))}
           </span>
-          <b className="hhero-t">
+          <b className={trip.title.length > 8 ? "hhero-t long" : "hhero-t"}>
             {fresh ? <span className="hnew">{t("home.freshTag")}</span> : null}
             <TripName trip={trip} />
           </b>
+          <strong>{meta.items}</strong>
+          {meta.price && <small>{meta.price}</small>}
         </div>
-        <DayTile day={list.planned_for} />
+        {trip.title.length <= 12 && <span className="glass-basket" aria-hidden="true" />}
       </div>
-      <div className="hhero-m">
-        {open > 0 && <span>{meta.items}</span>}
-        {meta.price && <span>{meta.price}</span>}
-        {trip.recipes.map((n) => (
-          <span key={n} className="rc">
-            <I n="cooking-pot" />
-            {n}
-          </span>
-        ))}
+      <div className="trip-preview">
+        <span>{trip.recipes.length ? trip.recipes.join(" · ") : preview.slice(0, 3).join(", ") || t("home.nextShop")}</span>
+        <button type="button" onClick={() => navigate("/lists")} aria-label={t("nav.shopping") + " · " + t("home.allCount", { n: count })}>
+          {t("home.allCount", { n: count })}<Chev />
+        </button>
       </div>
-      {open > 0 && (
-        <Btn cls="hcta" onClick={stopThen(go)} disabled={pending}>
-          <I n={going ? "play" : "basket"} />
-          {going ? t("home.continue") : t("home.goShop")}
-        </Btn>
-      )}
     </div>
   );
 }

@@ -38,6 +38,9 @@ import "./styles/live.css";
 import "./styles/home.css";
 import "./styles/swipe.css";
 import "./styles/hub.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/fraunces";
+import "./styles/glass.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -92,12 +92,13 @@ export function RecipesPage() {
   // Karta Ochutnávača: ručne vybrané najkrajšie fotky z knihy (TASTE_PICKS). Pri každom otvorení stránky sa zamiešajú –
   // na kartách je zakaždým iný výber a stredová karta sa neopakuje (len vzhľad, ťuk otvorí Ochutnávač).
   const [seed] = useState(() => tasteSeed());
+  const { catalog, find } = recipes;
   const shots = useMemo(() => {
-    const picked = TASTE_PICKS.map((id) => recipes.find(id)).filter((r): r is NonNullable<typeof r> => !!r?.book?.photos);
-    const rest = recipes.catalog.filter((r) => r.book?.photos && !picked.includes(r));
+    const picked = TASTE_PICKS.map((id) => find(id)).filter((r): r is NonNullable<typeof r> => !!r?.book?.photos);
+    const rest = catalog.filter((r) => r.book?.photos && !picked.includes(r));
     const pool = [...picked, ...rest].slice(0, TASTE_PICKS.length);
-    return shuffleFrom(pool, seed).slice(0, 5).map((r) => ({ id: r.id, big: art(r).big! }));
-  }, [recipes.catalog, recipes.find, seed]);
+    return shuffleFrom(pool, seed).slice(0, 3).map((r) => ({ id: r.id, big: art(r).big! }));
+  }, [catalog, find, seed]);
   const favs = useFavorites(household.id).data ?? new Set<string>();
   const plans = useRecipePlans(household.id).data ?? [];
   const lists = useLists(household.id).data ?? [];
@@ -170,6 +171,7 @@ export function RecipesPage() {
   const [moving, setMoving] = useState<{ id: string; key: string } | null>(null);
   // Naplánované (deň v pláne alebo suroviny v nákupe) – hore v Knihe, najbližšie prvé
   const listDay = (id: string | null) => (id ? lists.find((l) => l.id === id)?.planned_for : null);
+  const [allPlans, setAllPlans] = useState(false);
   const pending = plans
     .filter((p) => p.status === "PENDING")
     .sort((a, b) => planSortKey(a, listDay(a.list_id)).localeCompare(planSortKey(b, listDay(b.list_id))));
@@ -299,7 +301,7 @@ export function RecipesPage() {
                         <span className="th-amb" aria-hidden="true">
                           <i className={`pic-${shots[0]!.big}`} />
                         </span>
-                        {/* balíček kariet: 1 = stred, 2–3 vedľa, 4–5 vzadu */}
+                        {/* balíček kariet: 1 = stred, 2–3 vedľa */}
                         <span className="th-ph" aria-hidden="true">
                           {shots.map((p) => (
                             <i key={p.id} className={`pic-${p.big}`} />
@@ -323,15 +325,15 @@ export function RecipesPage() {
                           {t("rk.plan")}
                         </button>
                       </div>
-                      <div className="rpl" role="list">
-                        {pending.map((p) => {
+                      <div className="rpl">
+                        {(allPlans ? pending : pending.slice(0, 2)).map((p) => {
                           const r = recipes.find(p.recipe_key);
                           const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
                           const list = p.list_id ? lists.find((l) => l.id === p.list_id) : undefined;
                           const d = p.planned_on || list?.planned_for;
                           const late = !!d && d < todayK;
                           return (
-                            <button type="button" role="listitem" key={p.id} className={`rpl-c${g ? " glass2" : ""}`} onClick={() => setPlanOpen(p.id)} aria-label={t("rk.paAria", { name: p.recipe_name })}>
+                            <button type="button" key={p.id} className={`rpl-c${g ? " glass2" : ""}`} onClick={() => setPlanOpen(p.id)} aria-label={t("rk.paAria", { name: p.recipe_name })}>
                               <span className={`rpl-ph${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} s={44} />}</span>
                               <span className="rpl-tx">
                                 <b>{p.recipe_name}</b>
@@ -350,6 +352,11 @@ export function RecipesPage() {
                           );
                         })}
                       </div>
+                      {!allPlans && pending.length > 2 && (
+                        <button type="button" className="btn soft" onClick={() => setAllPlans(true)}>
+                          {t("rk.more")} · {pending.length - 2}
+                        </button>
+                      )}
                     </>
                   )}
                   {/* Kým sa kniha načítava (prvé spustenie ~3 s), len „Načítavam…“ – inak prázdne nadpisy a „0 receptov“,

@@ -5,6 +5,7 @@
  */
 import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import { ActionBar } from "@/components/ActionBar";
 import { ErrorState } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { ManualExpenseSheet } from "@/features/receipts/AddFlow";
@@ -113,6 +114,7 @@ export function MoneyPage() {
     };
   }, [per, period.month, period.from, period.to, tl.days, tl.first]);
 
+  const currentPeriod = period.current;
   const weekDays = useMemo(() => {
     if (per !== "week") return null;
     const byDay = new Map(tl.days.map((x) => [x.d, x.a]));
@@ -121,9 +123,9 @@ export function MoneyPage() {
       const dd = new Date(`${period.from}T12:00:00`);
       dd.setDate(dd.getDate() + i);
       const iso = `${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, "0")}-${String(dd.getDate()).padStart(2, "0")}`;
-      return { label, v: iso <= period.to ? (byDay.get(iso) ?? 0) : 0, cur: iso === period.to && period.current };
+      return { label, v: iso <= period.to ? (byDay.get(iso) ?? 0) : 0, cur: iso === period.to && currentPeriod };
     });
-  }, [per, period.from, period.to, period.current, tl.days]);
+  }, [per, period.from, period.to, currentPeriod, tl.days]);
 
   // potiahnutie po súhrne = predchádzajúce / novšie obdobie
   const sw = useRef<{ x: number; y: number } | null>(null);
@@ -179,15 +181,26 @@ export function MoneyPage() {
       </button>
     ) : null;
 
+  const pct = per === "month" && budget && budget > 0 ? Math.max(0, Math.round(total / budget * 100)) : null;
   const hero = g ? (
     <div className="wx an-hero" {...swipe}>
       {perNav}
-      <span className="temp">
-        {sumText}
-        <small>€</small>
-      </span>
+      <div className="spend-value">
+        <span className="temp">{sumText}<small>€</small></span>
+        {pct != null && left != null && (
+          <span className="remaining">
+            {left < 0 ? t("mn.paceOver") : period.current ? t("mn.paceLeft") : t("mn.paceKept")}
+            <b>{eur0(Math.abs(left))}</b>
+          </span>
+        )}
+      </div>
+      {pct != null && budget ? (
+        <button type="button" className="budget-track" onClick={() => setBudgetOpen(true)}>
+          <span aria-hidden="true"><i style={{ width: Math.min(pct, 100) + "%" }} /></span>
+          {t("mn.budgetShort", { budget: eur0(budget) })}<b>{formatNumber(pct)} %</b>
+        </button>
+      ) : budgetLine}
       {cond}
-      {budgetLine}
     </div>
   ) : (
     <div {...swipe} className="an-z">
@@ -231,9 +244,7 @@ export function MoneyPage() {
         title={t("mn.title")}
         right={
           <>
-            <IB n="plus" label={t("mn.addManual")} onClick={() => setManualOpen(true)} />
             <IB n="magnifying-glass" label={t("mn.search")} onClick={() => navigate("/analytics/products")} />
-            <IB n="camera" label={t("sp.photo")} onClick={() => navigate("/scan")} />
             <HelpBtn screen="money" />
           </>
         }
@@ -241,9 +252,8 @@ export function MoneyPage() {
         {null}
       </MkHeader>
       <div className="bhm bhm-list">
-        <div className="body">
+        <div className="body spending">
           {ov.isError && <ErrorState error={errorMessage(ov.error)} onRetry={() => ov.refetch()} />}
-          {hero}
           <Seg<Per>
             items={[
               ["week", t("mn.week")],
@@ -256,13 +266,12 @@ export function MoneyPage() {
               set(p);
             }}
           />
+          {hero}
           {/* Prvé načítanie: obsah pod súhrnom sa ukáže naraz, až keď prídu údaje (graf, pásik bločkov a karty by inak
               pribúdali postupne a posúvali, čo už je na obrazovke – CLS, audit PERFORMANCE-005). Pri zmene obdobia ostávajú
               predchádzajúce údaje (placeholderData), takže sa nič neschová. */}
           {ready ? (
             <>
-            {tl.items.length > 0 && <Timeline title={per === "week" ? t("mn.tlWeeks") : t("mn.tlMonths")} items={tl.items} budget={per === "month" ? budget : null} legendTap={per === "year" ? t("mn.tlTap") : undefined} />}
-            <MissingReceipts g={g} />
             {pace && total > 0 && (
               <PaceCard
                 from={period.from}
@@ -279,6 +288,22 @@ export function MoneyPage() {
               />
             )}
             {weekDays && total > 0 && <DaysCard items={weekDays} />}
+            <div className={`lst${g ? " glass2" : ""}`}>
+              <button type="button" className="row tap" onClick={() => navigate("/receipts")}>
+                <span className="th">
+                  <E k="receipt" />
+                </span>
+                <div className="tx">
+                  <b>{t("mn.receipts")}</b>
+                  <span className="sub">
+                    {tn("mn.receiptsN", o?.receipts ?? 0)} · {perTitle(per, off).toLowerCase()}
+                  </span>
+                </div>
+                <I n="caret-right" w="bold" cls="chev" />
+              </button>
+            </div>
+            {tl.items.length > 0 && <Timeline title={per === "week" ? t("mn.tlWeeks") : t("mn.tlMonths")} items={tl.items} budget={per === "month" ? budget : null} legendTap={per === "year" ? t("mn.tlTap") : undefined} />}
+            <MissingReceipts g={g} />
             {empty || (
               <>
                 <div className="h2">{t("mn.whereMoney")}</div>
@@ -333,20 +358,6 @@ export function MoneyPage() {
               </>
             )}
             {off === 0 && <AccuracyCard trips={acc} g={g} />}
-            <div className={`lst${g ? " glass2" : ""}`}>
-              <button type="button" className="row tap" onClick={() => navigate("/receipts")}>
-                <span className="th">
-                  <E k="receipt" />
-                </span>
-                <div className="tx">
-                  <b>{t("mn.receipts")}</b>
-                  <span className="sub">
-                    {tn("mn.receiptsN", o?.receipts ?? 0)} · {perTitle(per, off).toLowerCase()}
-                  </span>
-                </div>
-                <I n="caret-right" w="bold" cls="chev" />
-              </button>
-            </div>
             <p className="src-note">{t("mn.srcNote")}</p>
             </>
           ) : (
@@ -354,6 +365,8 @@ export function MoneyPage() {
           )}
         </div>
       </div>
+      <ActionBar icon="camera" label={t("sp.photo")} onClick={() => navigate("/scan")}
+        secondary={<IB n="plus" label={t("mn.addManual")} onClick={() => setManualOpen(true)} />} />
       <BudgetSheet key={String(budget)} open={budgetOpen} onClose={() => setBudgetOpen(false)} budget={budget} spent={per === "month" ? total : 0} />
       <ManualExpenseSheet open={manualOpen} onClose={() => setManualOpen(false)} householdId={household.id} />
     </div>

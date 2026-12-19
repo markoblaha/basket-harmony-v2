@@ -18,7 +18,7 @@ export const enHelp: Record<keyof typeof skHelp, string> = {
   "co.lcard.t": "Your shopping list",
   "co.lcard.x": "Tap to open it: you'll see the items and a price estimate based on receipts.",
   "co.lgo.t": "Straight to the store",
-  "co.lgo.x": "The basket on the card starts shopping without opening the list.",
+  "co.lgo.x": "Use the basket button to start shopping. Check the list name before you tap.",
   "co.newlist.t": "New list",
   "co.newlist.x": "Name it, choose a store and a day, and whether the whole household sees it.",
   "co.hist.t": "Shopping history",

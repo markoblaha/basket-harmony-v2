@@ -27,25 +27,25 @@
 
 /* ------------------------------------------------------------- prechody obrazoviek (View Transitions, src/components/navMotion.tsx)
  * Prehliadač nasníma starú a novú obrazovku a animuje snímky mimo hlavného vlákna.
- * Krivka a dĺžky ako pri iPhone: dopredu 420 ms, späť 360 ms, okná zdola 440/340 ms, záložky 200 ms. */
+ * Detaily 260/215 ms, okná zdola 300/220 ms, záložky 180 ms. */
 :root { --vt-ease: cubic-bezier(0.32, 0.72, 0, 1); --vt-shadow: 0 0 36px rgb(0 0 0 / 0.16); }
 ::view-transition-group(root) { animation-duration: 0s; }
 :root[data-nav]::view-transition-image-pair(root) { isolation: auto; }
 :root[data-nav]::view-transition-old(root),
 :root[data-nav]::view-transition-new(root) { mix-blend-mode: normal; animation-fill-mode: both; }
 
-:root[data-nav="push"]::view-transition-old(root) { animation: vt-under-out 420ms var(--vt-ease) both; }
-:root[data-nav="push"]::view-transition-new(root) { animation: vt-from-right 420ms var(--vt-ease) both; box-shadow: var(--vt-shadow); }
-:root[data-nav="pop"]::view-transition-old(root) { animation: vt-to-right 360ms var(--vt-ease) both; z-index: 2; box-shadow: var(--vt-shadow); }
-:root[data-nav="pop"]::view-transition-new(root) { animation: vt-under-in 360ms var(--vt-ease) both; }
-:root[data-nav="up"]::view-transition-old(root) { animation: vt-dim-out 440ms var(--vt-ease) both; }
-:root[data-nav="up"]::view-transition-new(root) { animation: vt-from-bottom 440ms var(--vt-ease) both; box-shadow: var(--vt-shadow); }
-:root[data-nav="down"]::view-transition-old(root) { animation: vt-to-bottom 340ms var(--vt-ease) both; z-index: 2; box-shadow: var(--vt-shadow); }
-:root[data-nav="down"]::view-transition-new(root) { animation: vt-dim-in 340ms var(--vt-ease) both; }
+:root[data-nav="push"]::view-transition-old(root) { animation: vt-under-out 260ms var(--vt-ease) both; }
+:root[data-nav="push"]::view-transition-new(root) { animation: vt-from-right 260ms var(--vt-ease) both; box-shadow: var(--vt-shadow); }
+:root[data-nav="pop"]::view-transition-old(root) { animation: vt-to-right 215ms var(--vt-ease) both; z-index: 2; box-shadow: var(--vt-shadow); }
+:root[data-nav="pop"]::view-transition-new(root) { animation: vt-under-in 215ms var(--vt-ease) both; }
+:root[data-nav="up"]::view-transition-old(root) { animation: vt-dim-out 300ms var(--vt-ease) both; }
+:root[data-nav="up"]::view-transition-new(root) { animation: vt-from-bottom 300ms var(--vt-ease) both; box-shadow: var(--vt-shadow); }
+:root[data-nav="down"]::view-transition-old(root) { animation: vt-to-bottom 220ms var(--vt-ease) both; z-index: 2; box-shadow: var(--vt-shadow); }
+:root[data-nav="down"]::view-transition-new(root) { animation: vt-dim-in 220ms var(--vt-ease) both; }
 /* prelínanie: stará ostáva pod novou (bez presvitania pozadia), nová sa vynorí navrch */
 :root[data-nav="tab"]::view-transition-old(root),
 :root[data-nav="fade"]::view-transition-old(root) { animation: none; }
-:root[data-nav="tab"]::view-transition-new(root) { animation: vt-fade-in 200ms ease-out both; }
+:root[data-nav="tab"]::view-transition-new(root) { animation: vt-fade-in 180ms ease-out both; }
 :root[data-nav="fade"]::view-transition-new(root) { animation: vt-fade-in 220ms ease-out both; }
 
 @keyframes vt-from-right { from { transform: translateX(100%); } }

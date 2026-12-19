@@ -25,7 +25,7 @@ import { useHelp, useHelpUi } from "@/features/help/state";
 const VoiceSession = lazy(() => import("@/features/voice/VoiceSession").then((m) => ({ default: m.VoiceSession })));
 
 type Badge = "analytics" | "lists";
-/** Spodná lišta ako v mockupe: Domov · Nákupy · (mikrofón) · Recepty · Výdavky. Viac je pod avatarom vľavo hore. */
+/** Spodná lišta ako v mockupe: Domov · Nákupy · (mikrofón) · Recepty · Výdavky. Viac je pod avatarom vpravo hore. */
 // Svieti záložka, v ktorej rade obrazovka je (zoznam otvorený z Domova = Domov), pozri navStack.ts.
 // Doklady sú časťou Výdavkov (záložka Doklady).
 const TABS: { key: TabKey; label: Key; icon: string; badge?: Badge }[] = [
@@ -322,7 +322,7 @@ function TabBar({ location, badges, voiceOn, onVoice }: { location: { pathname: 
         onClick={() => goTab(tab.key, navigate, location, restoreScroll)}
       >
         <span className="tic">
-          <I n={tab.icon} />
+          <I n={tab.icon} w={on ? "fill" : "regular"} />
           {n > 0 && (
             // Odznak je len vizuálny („9+“); čítačka prečíta presný počet zo skrytého textu za názvom karty.
             <span className="tbadge" key={n} aria-hidden="true">

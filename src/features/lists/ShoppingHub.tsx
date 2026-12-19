@@ -1,3 +1,5 @@
+import { ShopAction } from "./ShopAction";
+import { ActionBar } from "@/components/ActionBar";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { ErrorState, Skeleton } from "@/components/ui";
@@ -114,6 +116,7 @@ export function ShoppingHub() {
 
   // Odhady všetkých kariet naraz – karta aj súčet skupiny počítajú z tých istých položiek.
   const priced = open.filter((l) => !liveIds.has(l.id) && openOf(l) > 0);
+  const featured = sessions.isSuccess && !lives.length ? priced[0] : undefined;
   const ests = useListEstimates(household.id, priced, showEstimate);
   // súčet skupiny nesie aj pokrytie (koľko položiek má cenu) – čiastočný súčet sa netvári ako celý
   const sumOf = (ls: ShoppingList[]) => {
@@ -182,6 +185,7 @@ export function ShoppingHub() {
     <ListCard
       key={fresh?.id === l.id ? `${l.id}-${fresh.at}` : l.id}
       list={l}
+      featured={featured === l}
       g={g}
       stats={stats.data?.get(l.id)}
       est={showEstimate ? ests.get(l.id) : undefined}
@@ -199,13 +203,7 @@ export function ShoppingHub() {
 
   return (
     <div className="stack">
-      <MkHeader title={t("nav.shopping")} right={
-          <>
-            <IB n="plus" cls="addb" label={t("ls.newList")} onClick={() => setCreating(true)} />
-            <HelpBtn screen="lists" />
-          </>
-        }
-      >
+      <MkHeader title={t("nav.shopping")} subtitle={tn("home.openCount", open.length)} right={<HelpBtn screen="lists" />}>
         {lives.length > 0 && (
           <>
             <div className="hub-h">
@@ -246,12 +244,6 @@ export function ShoppingHub() {
             </Fragment>
           );
         })}
-        <button type="button" className={`card addcard tapc${g ? " glass2" : ""}`} onClick={() => setCreating(true)}>
-          <span className="pl">
-            <I n="plus" w="bold" />
-          </span>
-          {t("ls.newList")}
-        </button>
         {history.length > 0 && (
           <button type="button" className={`card row-card tapc histrow${g ? " glass2" : ""}`} onClick={() => navigate("/history")}>
             <span className="th ic">
@@ -268,6 +260,11 @@ export function ShoppingHub() {
           </button>
         )}
       </MkHeader>
+      {featured ? (
+        <ShopAction key={featured.id} list={featured} secondary={<IB n="plus" label={t("ls.newList")} onClick={() => setCreating(true)} />} />
+      ) : (
+        <ActionBar icon="plus" label={t("ls.newList")} onClick={() => setCreating(true)} />
+      )}
       <div className="tab-space" />
 
       <NewListSheet
@@ -308,6 +305,7 @@ function withoutStore(name: string, store: string | null): string {
 /** Karta zoznamu (variant A): deň, názov, náhľad položiek, obchod s ľuďmi, počet a odhad, recepty; zmeškaný = presun na dnes. */
 function ListCard({
   list,
+  featured,
   g,
   stats,
   est,
@@ -319,6 +317,7 @@ function ListCard({
   onToday,
 }: {
   list: ShoppingList;
+  featured: boolean;
   g: boolean;
   stats?: ListStats;
   est?: Totals;
@@ -365,7 +364,7 @@ function ListCard({
 
   return (
     <div
-      className={`card lcard lca tapc has-hit${g ? " glass2" : ""}${fresh ? " lhl" : ""}${session ? " lv-card" : ""}${lateDays ? " late" : ""}`}
+      className={`card lcard lca tapc has-hit${featured ? " featured" : ""}${g ? " glass2" : ""}${fresh ? " lhl" : ""}${session ? " lv-card" : ""}${lateDays ? " late" : ""}`}
       {...lp}
       ref={fresh ? (n) => void (n && setTimeout(() => n.scrollIntoView({ block: "center", behavior: "smooth" }), 450)) : undefined}
     >
@@ -420,7 +419,7 @@ function ListCard({
             </span>
           </div>
         </div>
-        {(isToday && open > 0) || session ? (
+        {(isToday && open > 0 && !featured) || session ? (
           <button
             type="button"
             className={`lgo${going || session ? " going" : ""}`}

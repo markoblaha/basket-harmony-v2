@@ -1,5 +1,10 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
+**Samostatný návrh Vyladené sklo** vo vetve `design/v2-vyladene-sklo` vychádza z `design/v2-mobile-redesign` na revízii `92f342e`.
+Štyri hlavné záložky, hlavička, spodná lišta a pohyb sú upravené v aplikácii. Štýly sú v `src/styles/glass.css`.
+Na tejto vetve posielať ďalšie úpravy iba do nej. Zlúčenie do V2 počká na pokyn majiteľa. Bez migrácií.
+Náhľad vetvy v režime staging zdieľa testovaciu databázu s V2.
+
 Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
 **Záložka otvárala nastavenia (17. 12., hlásenie majiteľa, testovacia):** Recepty → ikona profilu (nastavenia, `/more`)

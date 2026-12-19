@@ -373,6 +373,7 @@ export const skAnalytics = {
   "mn.dow6": "Ne",
   "mn.pace": "Priebeh mesiaca",
   "mn.paceEnd": "Odhad na koniec",
+  "mn.paceKept": "Ostalo",
   "mn.paceLeft": "Zostáva",
   "mn.pacePerDay": "Na deň ti ostáva",
   "mn.paceAvgDay": "Priemerne na deň",

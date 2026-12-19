@@ -374,6 +374,7 @@ export const enAnalytics: Record<keyof typeof skAnalytics, string> = {
   "mn.dow6": "Su",
   "mn.pace": "Month so far",
   "mn.paceEnd": "End-of-month estimate",
+  "mn.paceKept": "Left over",
   "mn.paceLeft": "Left",
   "mn.pacePerDay": "Left per day",
   "mn.paceAvgDay": "Average per day",

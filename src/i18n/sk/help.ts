@@ -16,7 +16,7 @@ export const skHelp = {
   "co.lcard.t": "Tvoj nákupný zoznam",
   "co.lcard.x": "Ťuknutím ho otvoríš: uvidíš položky a odhad ceny podľa bločkov.",
   "co.lgo.t": "Rovno do obchodu",
-  "co.lgo.x": "Košíkom na karte spustíš nákup bez otvárania zoznamu.",
+  "co.lgo.x": "Tlačidlom s košíkom spustíš nákup. Pred ťuknutím skontroluj názov zoznamu.",
   "co.newlist.t": "Nový zoznam",
   "co.newlist.x": "Pomenuj ho, vyber obchod a deň a či ho uvidí celá domácnosť.",
   "co.hist.t": "História nákupov",
