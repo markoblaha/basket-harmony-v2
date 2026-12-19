@@ -1,5 +1,5 @@
 import { useRef, type ChangeEvent } from "react";
-import { Ban, Camera, FileText, Image } from "lucide-react";
+import { Ban, Camera, FileText, Image } from "../../components/icons";
 import { BottomSheet, SheetHeader } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -68,7 +68,6 @@ export function AddReceiptSheet({ list, onClose }: { list: ShoppingList | null; 
             <SheetHeader
               title={t("ls.receiptForTrip")}
               sub={[list.name, dayLabel(list.completed_at ?? list.created_at), bought != null ? tn("shop.itemCount", bought) : ""].filter(Boolean).join(" · ")}
-              onClose={onClose}
             />
             <div className="sheet-body stack g-12">
               <span className="t-sm t-2">{t("ls.receiptWhy")}</span>

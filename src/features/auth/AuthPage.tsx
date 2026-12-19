@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "../../components/icons";
 import { supabase } from "@/lib/supabase";
 import { errorMessage } from "@/lib/errors";
 import { Seg } from "@/mockup/ui";

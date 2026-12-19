@@ -5,7 +5,7 @@
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
-import type { Row } from "@/lib/database.types";
+import type { Json, Row } from "@/lib/database.types";
 import { guessCategory } from "@/lib/categories";
 import { uploadReceipt } from "@/features/receipts/api";
 import { buildCatalog, type CatProduct, type ItemCatalog } from "./itemCatalog";
@@ -50,7 +50,12 @@ export function useLists(householdId: string) {
 }
 
 export function useItems(listId: string | undefined) {
-  return useQuery({
+  return useQuery(itemsQuery(listId));
+}
+
+/** Dotaz na položky zoznamu – aj pre viac zoznamov naraz (useQueries, súčty skupín v Nákupoch). */
+export function itemsQuery(listId: string | undefined) {
+  return {
     queryKey: listKeys.items(listId ?? "none"),
     enabled: !!listId,
     queryFn: async (): Promise<Item[]> => {
@@ -64,7 +69,7 @@ export function useItems(listId: string | undefined) {
       if (error) throw error;
       return data;
     },
-  });
+  };
 }
 
 /** Aktívny nákup zoznamu (ak nejaký je). Vypršaný sa berie ako neaktívny. */
@@ -118,7 +123,21 @@ export type AddItemInput = {
   /** Položka sa v zozname ukáže hneď (dočasne), ešte pred odpoveďou servera – pridávanie ťukaním na bublinu. */
   optimistic?: boolean;
 };
-export type AddItemResult = { kind: "ITEM" | "REQUEST"; id: string; shopper_id?: string };
+/** merged = databáza pripočítala k rovnakej vlastnej položke (quantity = nový súčet), nevznikol nový riadok. */
+export type AddItemResult = {
+  kind: "ITEM" | "REQUEST";
+  id: string;
+  shopper_id?: string;
+  /** Databáza pripočítala k existujúcej vlastnej položke: nové množstvo, jednotka riadku a koľko pribudlo v nej. */
+  merged?: boolean;
+  quantity?: number;
+  unit?: string | null;
+  added?: number;
+  /** Iný druh jednotky („pre mňa“ bolo 1 ks, teraz 200 g): množstvo sa nahradilo; pôvodné na Vrátiť. */
+  replaced?: boolean;
+  prev_quantity?: number;
+  prev_unit?: string | null;
+};
 
 export function useAddItem() {
   const qc = useQueryClient();
@@ -151,6 +170,7 @@ export function useAddItem() {
         id: `tmp-${input.opId}`, list_id: input.listId, household_id: items[0]?.household_id ?? "", name: input.name.trim(),
         quantity: input.quantity ?? null, unit: input.unit ?? null, note: input.note ?? null, category_id: input.categoryId ?? guessCategory(input.name) ?? "other",
         status: "OPEN", added_by: null, purchased_at: null, purchased_by: null, client_op_id: input.opId, created_at: now, updated_at: now,
+        recipe_keys: null, qty_manual: false, needs: null,
       };
       qc.setQueryData<Item[]>(key, [temp, ...items]);
     },
@@ -164,6 +184,12 @@ export function useAddItem() {
 
 /** Spoločný kľúč úprav položiek jedného zoznamu (rýchle +1, +1, +1 sa navzájom nevidia ako zmena zvonka). */
 const itemMutationKey = (listId: string) => ["item-mutation", listId];
+/**
+ * Úpravy položiek jedného zoznamu idú na server po jednej, v poradí ťukov (v appke sa prejavia hneď). Súbežne odoslané
+ * „množstvo 2“ a „množstvo 3“ mohli doraziť v opačnom poradí a v databáze ostalo 2, hoci appka ukazovala 3
+ * (testy/pridavanie.cjs, 3 rýchle ťuky na bublinu); rovnako rýchle odškrtnutie a vrátenie položky.
+ */
+const itemScope = (listId: string) => ({ id: `items-${listId}` });
 
 /**
  * Po úprave položky načítame zoznam zo servera, ale až po POSLEDNEJ z rýchlo za sebou idúcich úprav.
@@ -181,6 +207,7 @@ export function useUpdateItem(listId: string) {
   const key = listKeys.items(listId);
   return useMutation({
     mutationKey: itemMutationKey(listId),
+    scope: itemScope(listId),
     mutationFn: async ({ id, patch }: { id: string; patch: ItemPatch }) => {
       const { error } = await supabase.from("shopping_list_items").update(patch).eq("id", id);
       if (error) throw error;
@@ -214,6 +241,7 @@ export function useDeleteItem(listId: string) {
   const key = listKeys.items(listId);
   return useMutation({
     mutationKey: itemMutationKey(listId),
+    scope: itemScope(listId),
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("shopping_list_items").delete().eq("id", id);
       if (error) throw error;
@@ -231,7 +259,7 @@ export function useDeleteItem(listId: string) {
   });
 }
 
-export type ListInput = { name: string; isPrivate: boolean; plannedFor: string | null; plannedTime?: string | null; note: string | null };
+export type ListInput = { name: string; isPrivate: boolean; plannedFor: string | null; plannedTime?: string | null; note: string | null; storeKey?: string | null };
 
 export function useCreateList(householdId: string) {
   const qc = useQueryClient();
@@ -239,7 +267,7 @@ export function useCreateList(householdId: string) {
     mutationFn: async (input: ListInput) => {
       const { data, error } = await supabase
         .from("shopping_lists")
-        .insert({ household_id: householdId, name: input.name, is_private: input.isPrivate, planned_for: input.plannedFor, planned_time: input.plannedTime ?? null, note: input.note })
+        .insert({ household_id: householdId, name: input.name, is_private: input.isPrivate, planned_for: input.plannedFor, planned_time: input.plannedTime ?? null, note: input.note, store_key: input.storeKey ?? null })
         .select("id")
         .single();
       if (error) throw error;
@@ -257,13 +285,47 @@ export function useUpdateList(householdId: string) {
       patch,
     }: {
       id: string;
-      patch: { name?: string; is_archived?: boolean; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null };
+      patch: { name?: string; is_archived?: boolean; is_private?: boolean; planned_for?: string | null; planned_time?: string | null; note?: string | null; store_key?: string | null };
     }) => {
       const { error } = await supabase.from("shopping_lists").update(patch).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: listKeys.lists(householdId) }),
   });
+}
+
+/**
+ * Spojenie zoznamov (merge_lists): otvorené položky a recepty zdrojov prejdú do cieľa, zdroje sa archivujú.
+ * Vráti záznam presunov pre Vrátiť (useUnmergeLists). Pravidlá sú v databáze.
+ */
+export function useMergeLists(householdId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ target, sources }: { target: string; sources: string[] }) => {
+      const { data, error } = await supabase.rpc("merge_lists", { p_target: target, p_sources: sources });
+      if (error) throw error;
+      return data;
+    },
+    onSettled: () => invalidateMerge(qc, householdId),
+  });
+}
+
+export function useUnmergeLists(householdId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ target, undo }: { target: string; undo: Json }) => {
+      const { error } = await supabase.rpc("unmerge_lists", { p_target: target, p_undo: undo });
+      if (error) throw error;
+    },
+    onSettled: () => invalidateMerge(qc, householdId),
+  });
+}
+
+function invalidateMerge(qc: ReturnType<typeof useQueryClient>, householdId: string) {
+  void qc.invalidateQueries({ queryKey: listKeys.lists(householdId) });
+  void qc.invalidateQueries({ queryKey: listKeys.stats(householdId) });
+  void qc.invalidateQueries({ queryKey: ["items"] });
+  void qc.invalidateQueries({ queryKey: ["recipe-plans"] });
 }
 
 // ------------------------------------------------------------------ nákup
@@ -275,6 +337,10 @@ export function useStartShopping(listId: string) {
       const { data, error } = await supabase.rpc("start_shopping", { p_list_id: listId });
       if (error) throw error;
       return data;
+    },
+    // Odhad v čase začatia nákupu sa uloží na meranie presnosti (porovnanie s bločkom). Načíta sa až tu, nič nezdrží.
+    onSuccess: (session) => {
+      void import("./estimateSnapshot").then((m) => m.saveEstimate(qc, listId, session as Session | null)).catch(() => undefined);
     },
     onSettled: () => qc.invalidateQueries({ queryKey: listKeys.session(listId) }),
   });
@@ -568,7 +634,12 @@ export function useUploadTripReceipt(householdId: string) {
  * (všeobecná / druh / značka) a odhadne cenu. Bez katalógu zoznam funguje ďalej, len bez cien.
  */
 export function useItemCatalog(householdId: string) {
-  return useQuery({
+  return useQuery(catalogQuery(householdId));
+}
+
+/** Dotaz na katalóg – aj mimo komponentu (uloženie odhadu pri začatí nákupu berie katalóg z tej istej pamäte). */
+export function catalogQuery(householdId: string) {
+  return {
     queryKey: listKeys.catalog(householdId),
     staleTime: 10 * 60_000,
     retry: false,
@@ -576,7 +647,48 @@ export function useItemCatalog(householdId: string) {
       const { data, error } = await supabase.rpc("item_catalog", { p_household_id: householdId });
       if (error) throw error;
       const rows = (data ?? []) as unknown as CatProduct[];
-      return buildCatalog(rows.map((p) => ({ ...p, buys: p.buys.map((b) => ({ ...b, t: Number(b.t), q: b.q == null ? null : Number(b.q) })) })));
+      return buildCatalog(rows.map((p) => ({ ...p, buys: p.buys.map((b) => ({ ...b, t: Number(b.t), q: b.q == null ? null : Number(b.q), z: b.z == null ? null : Number(b.z) })) })));
+    },
+  };
+}
+
+// ------------------------------------------------------------------ balenia z obchodu (fáza 2, 14. 12.)
+
+export type PackUnit = "g" | "ml" | "ks";
+export type PackAnswer = Pick<Row<"pack_answers">, "id" | "item_id" | "size_value" | "size_unit" | "state">;
+export const packKeys = {
+  list: (listId: string) => ["pack-answers", listId] as const,
+  review: (hid: string) => ["pack-review", hid] as const,
+};
+
+/** Odpovede „koľko je v balení“ v tomto nákupe (zrušené nie). */
+export function usePackAnswers(listId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: packKeys.list(listId),
+    enabled,
+    queryFn: async (): Promise<PackAnswer[]> => {
+      const { data, error } = await supabase
+        .from("pack_answers")
+        .select("id, item_id, size_value, size_unit, state")
+        .eq("list_id", listId)
+        .neq("state", "dismissed");
+      if (error) throw error;
+      return (data ?? []).map((a) => ({ ...a, size_value: Number(a.size_value) }));
+    },
+  });
+}
+
+/** Odpoveď pri položke (databáza ju po bločku zapíše k výrobku); value null = zrušiť („Vrátiť“). */
+export function useAnswerPack(listId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ itemId, value, unit }: { itemId: string; value: number | null; unit: PackUnit | null }) => {
+      const { error } = await supabase.rpc("answer_pack", { p_item_id: itemId, p_size_value: value, p_size_unit: unit });
+      if (error) throw error;
+    },
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: packKeys.list(listId) });
+      void qc.invalidateQueries({ queryKey: ["pack-review"] });
     },
   });
 }

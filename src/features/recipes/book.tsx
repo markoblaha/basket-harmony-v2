@@ -9,8 +9,8 @@ import { E, I } from "@/mockup/ui";
 import type { Estimator } from "@/features/lists/estimate";
 import { FOOD_EMOJI, FOODS } from "./foods";
 import { bookCheck, recipeAllergens, stepAmounts, type CheckRow, type StepSeg } from "./kniha";
-import { formatAmount, ingName, leadAmount, metric, renderStep, roundQty, rowKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
-import type { IngRow } from "./mk";
+import { formatAmount, ingName, leadAmount, metric, prepItems, renderStep, roundQty, shopKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
+import { HomeTag, type IngRow } from "./mk";
 import type { Ingredient, PrepHow, Recipe, Step } from "./types";
 
 /** „2 h 30 min“ / „45 min“. */
@@ -46,18 +46,33 @@ export function PrepBox({ how, first }: { how: PrepHow; first?: boolean }) {
       <summary>
         <I n="cooking-pot" />
         <span>{first ? t("kb.prepFirst", { name: how.title }) : t("kb.howTo")}</span>
+        <I n="caret-down" cls="chev" />
       </summary>
-      {how.ingredients?.length ? <p className="bprep-ing">{how.ingredients.map(metric).join(" · ")}</p> : null}
-      <ol>
-        {how.steps.map((x) => (
-          <li key={x}>{metric(x)}</li>
-        ))}
-      </ol>
-      {how.url && (
-        <a href={how.url} target="_blank" rel="noopener noreferrer">
-          {t("kb.prepSource")}
-        </a>
-      )}
+      <div className="bprep-b">
+        {how.ingredients?.length ? (
+          <>
+            <h4>{t("kb.prepIng")}</h4>
+            <ul>
+              {how.ingredients.map((x) => (
+                <li key={x}>{metric(x)}</li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        <h4>{t("kb.prepSteps")}</h4>
+        <ol>
+          {how.steps.map((x) => (
+            <li key={x}>{metric(x)}</li>
+          ))}
+        </ol>
+        {how.url ? (
+          <a href={how.url} target="_blank" rel="noopener noreferrer">
+            {t("kb.prepSource")}
+          </a>
+        ) : how.src ? (
+          <p className="bprep-src">{t("kb.prepFrom", { src: how.src })}</p>
+        ) : null}
+      </div>
     </details>
   );
 }
@@ -67,7 +82,8 @@ export const prepsOf = (r: Recipe) => r.ingredients.filter((x): x is Ingredient 
 
 /** Suroviny v skupinách; ťuk prepne „mám doma“ (rovnako ako pri ostatných receptoch). */
 export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recipe; portions: number; rows: IngRow[]; est: Estimator; onToggle: (row: IngRow) => void }) {
-  const scaled = scaleIngredients(r, portions);
+  // suroviny zápražky a pod. (robí sa doma) ako vlastná skupina – dajú sa odkliknúť „mám doma“, inak idú do nákupu
+  const scaled = [...scaleIngredients(r, portions), ...prepItems(r.ingredients)];
   const groups = [...new Set(scaled.map((x) => x.group ?? ""))];
   return (
     <div className="bgroups">
@@ -80,17 +96,17 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
               .map((ing, k) => {
                 const food = FOODS[ing.food];
                 const free = !!food?.free;
-                // Riadok nákupu podľa rovnakého kľúča ako v nákupe (aj surovina mimo databázy potravín, napr. mangové pyré).
-                const key = rowKey(ing);
-                const row = free ? undefined : rows.find((x) => x.key === key || x.key.startsWith(`${key}|`));
+                // Riadok nákupu podľa rovnakého kľúča ako v nákupe (aj surovina mimo databázy potravín, napr. mangové pyré,
+                // a samostatný výrobok ako cherry paradajky). Surovina z viacerých častí receptu má jeden riadok.
+                const key = shopKey(ing);
+                const row = free ? undefined : rows.find((x) => x.key === key);
                 const home = !!row?.home;
                 // Riadok zo zdroja sa ukáže presne (množstvo je jeho súčasťou), inak názov + množstvo zvlášť.
                 const name = ing.orig ? scaleOrig(ing.orig, portions / r.portions) : metric(ing.label || ingName(ing));
-                const state = free ? "" : home ? ` · ${t("rk.haveHome")}` : row?.staple ? ` · ${t("rk.noHome")}` : "";
                 return (
+                  <Fragment key={`${ing.food}${k}`}>
                   <div
-                    key={`${ing.food}${k}`}
-                    className={`ing${home ? " home" : ""}${row?.staple && !home ? " nohome" : ""}`}
+                    className={`ing${home ? " home" : ""}${row?.pantry && !home ? " nohome" : ""}`}
                     onClick={() => row && onToggle(row)}
                     role={row ? "button" : undefined}
                     aria-pressed={row ? home : undefined}
@@ -106,18 +122,20 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                       <span className="sub">
                         {ing.orig ? spoonGrams(ing) : bookAmount(ing)}
                         {ing.note ? `${ing.orig && !spoonGrams(ing) ? "" : " · "}${metric(ing.note)}` : ""}
-                        {state}
+                        {row && <HomeTag x={row} />}
                       </span>
-                      {ing.how && <PrepBox how={ing.how} />}
                     </div>
                     {row ? (
                       <span className={`cbx${home ? " on" : ""}`} aria-hidden="true">
                         <I n="check" w="bold" />
                       </span>
                     ) : (
-                      <span className="bfree">{t("kb.free")}</span>
+                      <span className="bfree">{t(food?.made ? "kb.made" : "kb.free")}</span>
                     )}
                   </div>
+                  {/* návod na prípravu na celú šírku pod surovinou, nie stiesnený v stĺpci názvu */}
+                  {ing.how && <PrepBox how={ing.how} />}
+                  </Fragment>
                 );
               })}
           </div>

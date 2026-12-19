@@ -1,5 +1,6 @@
 /**
  * Bloček od fotky po výsledok, ako ho robí človek: Odfotiť bloček → Z galérie → „Čítam bloček“ →
+ * (nové fotenie: kontrola fotiek pred odoslaním; LIVE=1 = živý fotoaparát v appke s falošnou kamerou) →
  * obrazovka sa hneď zavrie („Bloček sa číta na pozadí“) → server ho prečíta → detail bločku so sumou. MULTI=1 = 2 časti fotoaparátom. Overí aj databázu (stav, obchod, dátum, suma, položky, cena AI).
  * Fotka bločku sa vyrobí v prehliadači (Lidl, 15. 1. 2020, 4 položky, spolu 5,85 €; BIG=1 → 26 nových produktov)
  * a má jedinečné číslo dokladu, aby to nebola duplicita. Bloček ostane v testovacej domácnosti (dátum 2020 – nekazí aktuálne Výdavky).
@@ -25,6 +26,8 @@ const RUN = new Date().toISOString().replace(/\D/g, "").slice(2, 14);
 const MULTI = process.env.MULTI === "1";
 // BIG=1: dlhý bloček s 26 zvláštnymi položkami (nové produkty) – overí, že sa zjednotia všetky, nie len prvá dávka (20).
 const BIG = process.env.BIG === "1";
+// LIVE=1: živý fotoaparát v appke – prehliadač dostane falošnú kameru, ktorá ukazuje fotku bločku (ffmpeg → .y4m).
+const LIVE = process.env.LIVE === "1";
 const LINES = BIG
   ? [
       ["Tahini sezamová pasta 250g", "3,49"], ["Kokosové mlieko 400ml", "1,79"], ["Chia semienka 200g", "2,29"],
@@ -78,8 +81,15 @@ ${LINES.map(([n, q, s]) => `<div style="display:flex;justify-content:space-betwe
     }
   }
   await p0.close();
+  let cam = browser;
+  if (LIVE) {
+    const y4m = path.join(OUT, `blocek-${RUN}.y4m`);
+    // bloček na tmavom pozadí v pomere telefónu (1080 × 1920), ako ho vidí zadný fotoaparát
+    require("child_process").execSync(`ffmpeg -y -loglevel error -loop 1 -i ${img} -vf "scale=900:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:0x3a3027" -r 5 -t 2 -pix_fmt yuv420p ${y4m}`);
+    cam = await chromium.launch({ args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", `--use-file-for-fake-video-capture=${y4m}`] });
+  }
 
-  const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: "sk-SK" });
+  const ctx = await cam.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: "sk-SK" });
   await ctx.addInitScript(() => {
     localStorage.setItem("bh.locale", "sk");
     localStorage.setItem("bh.help", JSON.stringify({ started: true, off: true, firstHidden: true }));
@@ -101,6 +111,7 @@ ${LINES.map(([n, q, s]) => `<div style="display:flex;justify-content:space-betwe
       console.log(`✗ ${n}. ${title}\n  ${String(e.message).split("\n")[0]}`);
       if (errs.length) console.log("  chyby:", errs.join(" | "));
       await browser.close();
+      if (cam !== browser) await cam.close();
       process.exit(1);
     }
   };
@@ -121,20 +132,31 @@ ${LINES.map(([n, q, s]) => `<div style="display:flex;justify-content:space-betwe
     await page.locator('form button[type="submit"]').click();
     await page.waitForURL((u) => !u.pathname.startsWith("/auth"), { timeout: 20000 });
   });
-  if (MULTI)
-    await step("Odfotiť bloček → 2 časti fotoaparátom → „Prečítať bloček (2 fotky)“", async () => {
+  if (LIVE)
+    await step("Odfotiť bloček → živý fotoaparát v appke → spúšť → Hotovo → „Prečítať bloček (1 fotka)“", async () => {
       await page.goto(`${BASE}/scan`, { waitUntil: "networkidle" });
-      await page.getByRole("button", { name: "Odfotiť bloček" }).waitFor({ timeout: 15000 });
+      await page.locator("video.rc-video.on").waitFor({ timeout: 15000 });
+      await page.waitForTimeout(600);
+      await page.getByRole("button", { name: "Odfotiť", exact: true }).click();
+      await page.getByRole("button", { name: "Skontrolovať 1 fotku" }).click();
+      await page.getByRole("button", { name: "Prečítať bloček (1 fotka)" }).click();
+    });
+  else if (MULTI)
+    await step("Odfotiť bloček → fotoaparát telefónu po 2 častiach → kontrola → „Prečítať bloček (2 fotky)“", async () => {
+      await page.goto(`${BASE}/scan`, { waitUntil: "networkidle" });
+      // headless prehliadač nemá kameru → appka ponúkne fotoaparát telefónu (input capture)
+      await page.getByRole("button", { name: "Odfotiť fotoaparátom telefónu" }).waitFor({ timeout: 15000 });
       await page.locator('input[type="file"][capture]').setInputFiles(parts[0]);
-      await page.getByRole("button", { name: "Odfotiť ďalšiu časť" }).waitFor({ timeout: 5000 });
+      await page.getByRole("button", { name: "Ďalšia časť" }).click();
       await page.locator('input[type="file"][capture]').setInputFiles(parts[1]);
       await page.getByRole("button", { name: "Prečítať bloček (2 fotky)" }).click();
     });
   else
-    await step("Odfotiť bloček → Z galérie → fotka bločku", async () => {
+    await step("Odfotiť bloček → Galéria → kontrola → „Prečítať bloček (1 fotka)“", async () => {
       await page.goto(`${BASE}/scan`, { waitUntil: "networkidle" });
-      await page.getByRole("button", { name: "Z galérie" }).waitFor({ timeout: 15000 });
+      await page.getByRole("button", { name: "Galéria" }).waitFor({ timeout: 15000 });
       await page.locator('input[type="file"][multiple]').setInputFiles(img);
+      await page.getByRole("button", { name: "Prečítať bloček (1 fotka)" }).click();
     });
   const t0 = Date.now();
   await step("po nahratí sa obrazovka hneď zavrie – „Bloček sa číta na pozadí“ (na AI sa nečaká)", async () => {
@@ -202,5 +224,6 @@ ${LINES.map(([n, q, s]) => `<div style="display:flex;justify-content:space-betwe
   });
   if (errs.length) console.log("Chyby počas behu:", errs.join(" | "));
   await browser.close();
+  if (cam !== browser) await cam.close();
   console.log(`Výsledok: ${n}/${n} krokov · fotky v ${OUT}`);
 })();

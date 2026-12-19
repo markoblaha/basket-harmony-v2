@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buyPlan, formatAmount, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig } from "./logic";
+import { buyPlan, formatAmount, prepItems, pageTimeText, interpretQuery, matchesFilters, mergeIngredients, metric, recipeNutrition, renderStep, rowKey, scaleIngredients, scaleOrig, shopUnit, listEntries, recipeRemoval, shopKey, toListEntry, isForRecipe, itemNeeds, needsEntry, needsRow, recipeNeedText, restoreEntry } from "./logic";
 import { recipeArt } from "@/mockup/kit";
 import type { Ingredient, Recipe } from "./types";
 
@@ -41,6 +41,13 @@ describe("recepty", () => {
     expect(formatAmount(2, "strucik")).toBe("2 strúčiky");
   });
 
+  it("riadok bez množstva nechá prázdny (nie „0 undefined“)", () => {
+    expect(formatAmount(0, undefined as unknown as string)).toBe("");
+    expect(formatAmount(0, "g")).toBe("");
+    expect(formatAmount(0, "podla_chuti")).toBe("podľa chuti");
+    expect(formatAmount(2, undefined as unknown as string)).toBe("2");
+  });
+
   it("spojí rovnaké suroviny z viacerých receptov", () => {
     const rows = mergeIngredients(
       [
@@ -53,6 +60,25 @@ describe("recepty", () => {
     expect(cibula.qty).toBe(3);
     expect(cibula.sources).toHaveLength(2);
     expect(rows.find((r) => r.food === "sol")?.staple).toBe(true);
+  });
+
+  it("zápražka sa robí doma – do nákupu nejde ona ani múka namiesto nej (pokyn majiteľa 17. 12.)", () => {
+    const base = find("segedin")!;
+    const gulas = { ...base, id: "gulas_z", ingredients: [{ food: "zaprazka", qty: 0, unit: "podla_potreby", label: "tmavá zápražka" }, { food: "mast", qty: 3, unit: "lyzica", label: "masť" }] } as typeof base;
+    const rows = mergeIngredients([{ recipeId: gulas.id, portions: gulas.portions }], (id) => (id === gulas.id ? gulas : find(id)));
+    expect(rows.map((r) => r.food)).toEqual(["mast"]);
+  });
+
+  it("suroviny zápražky zo zdroja idú do nákupu ako jej skupina (masť sa spojí, múka je zásoba – „mám doma“)", () => {
+    const base = find("segedin")!;
+    const items = [{ food: "mast", qty: 250, unit: "g", label: "masť" }, { food: "muka", qty: 250, unit: "g", label: "hladká múka" }];
+    const zap = { food: "zaprazka", qty: 0, unit: "podla_potreby", label: "tmavá zápražka", how: { title: "Zápražka", steps: ["x"], items } };
+    const gulas = { ...base, id: "gulas_z", ingredients: [zap, { food: "mast", qty: 3, unit: "lyzica", label: "masť" }] } as typeof base;
+    expect(prepItems(gulas.ingredients).map((x) => x.group)).toEqual(["Zápražka", "Zápražka"]);
+    const rows = mergeIngredients([{ recipeId: gulas.id, portions: gulas.portions * 2 }], (id) => (id === gulas.id ? gulas : find(id)));
+    expect(rows.some((r) => r.food === "zaprazka")).toBe(false);
+    expect(rows.find((r) => r.food === "mast")!.sources).toHaveLength(2);
+    expect(rows.find((r) => r.food === "muka")).toMatchObject({ qty: 250, unit: "g", staple: true });
   });
 
   it("surovina bez množstva nemá v poznámke „potrebné 0 undefined“ (audit 29. 11.)", () => {
@@ -206,5 +232,256 @@ describe("časy úkonov v kroku (každý zvlášť)", () => {
   it("zverina vo vyhľadávaní", async () => {
     const { interpretQuery } = await import("./logic");
     expect(interpretQuery("guláš zo zveriny").filters.meat).toBe("zverina");
+  });
+});
+
+describe("shopUnit – kusy, ktoré nie sú kusom na kúpu", () => {
+  // Kniha ukladá „8 – 10 guľôčok zmrzliny“ ako 8 ks – nákup z toho robil 8 balení zmrzliny.
+  const line = (food: string, qty: number, orig: string) => ({ food, qty, unit: "ks", orig });
+  const buy = (food: string, qty: number, orig: string) => {
+    const i = line(food, qty, orig);
+    return buyPlan({ key: food, food, name: food, cat: "x", qty, unit: shopUnit(i), sources: [], staple: false });
+  };
+  it("podľa slova za číslom zvolí jednotku", () => {
+    expect(shopUnit(line("tymian", 4, "4 vetvičky čerstvého tymianu"))).toBe("vetvicka");
+    expect(shopUnit(line("bazalka", 20, "asi 20 lístkov čerstvej bazalky"))).toBe("list");
+    expect(shopUnit(line("zmrzlina", 8, "8 – 10 guľôčok vanilkovej zmrzliny"))).toBe("gulocka");
+    expect(shopUnit(line("zeler_stopkovy", 3, "3 stonky stonkového zeleru"))).toBe("stonka");
+    expect(shopUnit(line("zazvor", 5, "5 cm kúsok zázvoru"))).toBe("cm");
+    expect(shopUnit(line("paradajky", 20, "20 kusov cherry paradajok"))).toBe("cherry");
+    expect(shopUnit(line("cesnak", 3, "3 strúčiky cesnaku"))).toBe("strucik");
+    expect(shopUnit(line("cesnak", 1, "1 hlávka cesnaku"))).toBe("ks");
+    // list je samotná potravina; kus je kus; „na plátky“ / „1 cm hrubé“ až za názvom sa nepočíta
+    expect(shopUnit(line("bobkovy_list", 2, "2 bobkové listy"))).toBe("ks");
+    expect(shopUnit(line("kari_listy", 6, "6 listov kari korenia"))).toBe("ks");
+    expect(shopUnit(line("cibula", 2, "2 cibule nakrájané na plátky"))).toBe("ks");
+    expect(shopUnit(line("por", 4, "4 ks stredne veľkého póru, plátky cca 1 cm hrubé"))).toBe("ks");
+    expect(shopUnit({ food: "muka", unit: "g", orig: "200 g múky" })).toBe("g");
+  });
+  it("nákup: 1 zväzok/balenie, cherry na váhu, v poznámke koľko chce recept", () => {
+    expect(buy("tymian", 4, "4 vetvičky tymianu")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 4 vetvičky" });
+    expect(buy("zmrzlina", 8, "8 – 10 guľôčok vanilkovej zmrzliny")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 8 guľôčok" });
+    expect(buy("salvia", 20, "20 lístkov čerstvej šalvie")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 20 listov" });
+    expect(buy("kapusta_biela", 8, "8 listov z bielej kapusty")).toMatchObject({ qty: 1, unit: "ks" });
+    expect(buy("por", 10, "10 cm póru")).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 10 cm" });
+    expect(buy("paradajky", 16, "16 cherry paradajok")).toMatchObject({ qty: 0.25, unit: "kg", detail: "potrebné 16 ks" });
+    expect(buy("paradajky", 2, "2 paradajky")).toMatchObject({ qty: 2, unit: "ks" });
+  });
+});
+
+describe("listEntries – recept do zoznamu, v ktorom už sú iné recepty", () => {
+  const segRows = mergeIngredients([{ recipeId: "segedin", portions: 4 }], find);
+  const papRows = mergeIngredients([{ recipeId: "paprikas", portions: 4 }], find);
+  const both = mergeIngredients([{ recipeId: "segedin", portions: 4 }, { recipeId: "paprikas", portions: 4 }], find);
+  const entry = (rows: typeof segRows, food: string) => toListEntry(rows.find((r) => r.food === food)!);
+  // zoznam po pridaní Segedína: jeho cibuľa
+  const seg = entry(segRows, "cibula");
+  const items = [{ id: "i1", name: seg.name, status: "OPEN", note: seg.note, quantity: seg.quantity, unit: seg.unit }];
+  const listPlans = [{ recipeId: "segedin", name: "Segedínsky guláš", portions: 4 }];
+
+  it("rovnaká surovina sa zlúči: riadok sa prepíše na množstvo pre oba recepty", () => {
+    const out = listEntries(papRows, [{ recipeId: "paprikas", portions: 4 }], listPlans, items, find);
+    const cib = out.find((e) => e.name === seg.name)!;
+    const sum = entry(both, "cibula");
+    expect(cib.merge_id).toBe("i1");
+    expect(cib).toMatchObject({ merge_quantity: sum.quantity, merge_unit: sum.unit, merge_note: sum.note });
+    expect(sum.note).toContain("Segedínsky guláš, Kurací paprikáš");
+    // ostatné suroviny paprikáša sú nové riadky
+    expect(out.filter((e) => !e.merge_id).length).toBe(out.length - 1);
+  });
+  it("kúpený riadok, iný názov alebo položka bez receptu sa nezlučuje", () => {
+    const adds = [{ recipeId: "paprikas", portions: 4 }];
+    expect(listEntries(papRows, adds, listPlans, [{ ...items[0]!, status: "PURCHASED" }], find).some((e) => e.merge_id)).toBe(false);
+    expect(listEntries(papRows, adds, listPlans, [{ ...items[0]!, note: "od babky" }], find).some((e) => e.merge_id)).toBe(false);
+  });
+  it("ten istý recept znova: riadok už je taký istý (same), iné porcie ho prepočítajú", () => {
+    const again = listEntries(segRows, [{ recipeId: "segedin", portions: 4 }], listPlans, items, find).find((e) => e.name === seg.name)!;
+    expect(again.same).toBe(true);
+    const six = mergeIngredients([{ recipeId: "segedin", portions: 8 }], find);
+    const more = listEntries(six, [{ recipeId: "segedin", portions: 8 }], listPlans, items, find).find((e) => e.name === seg.name)!;
+    expect(more.same).toBeUndefined();
+    expect(more.merge_quantity).toBe(entry(six, "cibula").quantity);
+  });
+  it("odobratie receptu: spoločný riadok sa prepočíta pre zvyšné recepty, Vrátiť dá späť pôvodný", () => {
+    const sum = entry(both, "cibula");
+    const merged = [{ id: "i1", name: sum.name, status: "OPEN", note: sum.note, quantity: sum.quantity, unit: sum.unit }];
+    const plans2 = [...listPlans, { recipeId: "paprikas", name: "Kurací paprikáš", portions: 4 }];
+    const { updates, undo } = recipeRemoval(merged, { key: "paprikas", name: "Kurací paprikáš" }, plans2, find);
+    expect(updates).toHaveLength(1);
+    expect(updates[0]).toMatchObject({ name: "", merge_id: "i1", merge_quantity: seg.quantity, merge_note: seg.note });
+    expect(undo[0]).toMatchObject({ merge_id: "i1", merge_quantity: sum.quantity, merge_note: sum.note });
+    // staršia položka (bez kľúčov): prepočet ju prepojí so zvyšným receptom, Vrátiť vráti pôvodný stav
+    expect(updates[0]).toMatchObject({ merge_keys: ["segedin"], merge_expect: null });
+    expect(undo[0]).toMatchObject({ merge_keys: null, merge_expect: ["segedin"] });
+  });
+  it("odobratie receptu podľa uložených kľúčov – poznámka nerozhoduje", () => {
+    const sum = entry(both, "cibula");
+    const merged = [{ id: "i1", name: sum.name, status: "OPEN", note: "moja poznámka", quantity: sum.quantity, unit: sum.unit, recipe_keys: ["paprikas", "segedin"] }];
+    const plans2 = [...listPlans, { recipeId: "paprikas", name: "Kurací paprikáš", portions: 4 }];
+    const { updates, undo } = recipeRemoval(merged, { key: "paprikas", name: "Kurací paprikáš" }, plans2, find);
+    expect(updates[0]).toMatchObject({ merge_id: "i1", merge_quantity: seg.quantity, merge_keys: ["segedin"], merge_expect: ["paprikas", "segedin"] });
+    expect(undo[0]).toMatchObject({ merge_keys: ["paprikas", "segedin"], merge_expect: ["segedin"] });
+  });
+  it("nová položka nesie kľúče receptov, zlúčenie pošle nové aj videné kľúče", () => {
+    expect(seg.recipes).toEqual(["segedin"]);
+    expect(entry(both, "cibula").recipes).toEqual(["paprikas", "segedin"]);
+    const keyed = [{ ...items[0]!, note: "bez poznámky receptu", recipe_keys: ["segedin"] }];
+    const cib = listEntries(papRows, [{ recipeId: "paprikas", portions: 4 }], listPlans, keyed, find).find((e) => e.name === seg.name)!;
+    expect(cib).toMatchObject({ merge_id: "i1", merge_keys: ["paprikas", "segedin"], merge_expect: ["segedin"] });
+  });
+});
+
+describe("potreby receptov v položke (needs) – zoznam po receptoch, nákup spolu", () => {
+  const segRows = mergeIngredients([{ recipeId: "segedin", portions: 4 }], find);
+  const papRows = mergeIngredients([{ recipeId: "paprikas", portions: 4 }], find);
+  const both = mergeIngredients([{ recipeId: "segedin", portions: 4 }, { recipeId: "paprikas", portions: 4 }], find);
+  const of = (rows: typeof segRows, food: string) => rows.find((r) => r.food === food)!;
+  // zoznam po pridaní Segedína (nová položka s potrebami)
+  const seg = toListEntry(of(segRows, "cibula"));
+  const item = { id: "i1", name: seg.name, status: "OPEN", note: seg.note, quantity: seg.quantity, unit: seg.unit, recipe_keys: seg.recipes, needs: seg.needs, category_id: seg.category_id };
+  const listPlans = [{ recipeId: "segedin", name: "Segedínsky guláš", portions: 4 }];
+  const plans2 = [...listPlans, { recipeId: "paprikas", name: "Kurací paprikáš", portions: 4 }];
+
+  it("nová položka si pamätá každý riadok receptu: recept, výrobok, potravinu, množstvo", () => {
+    expect(seg.needs).toEqual([{ r: "segedin", n: "Segedínsky guláš", k: "cibula", f: "cibula", q: 2, u: "ks" }]);
+    expect(itemNeeds(item)).toEqual(seg.needs);
+    expect(itemNeeds({ needs: null })).toBeNull();
+    expect(itemNeeds({ needs: [{ r: "" }, "x"] })).toBeNull();
+  });
+  it("ďalší recept s rovnakým výrobkom: jeden riadok, potreby oboch, súčet ako z knihy", () => {
+    const cib = listEntries(papRows, [{ recipeId: "paprikas", portions: 4 }], listPlans, [item], find).find((e) => e.name === seg.name)!;
+    const sum = toListEntry(of(both, "cibula"));
+    expect(cib).toMatchObject({ merge_id: "i1", merge_quantity: sum.quantity, merge_unit: sum.unit, merge_note: sum.note, merge_keys: ["paprikas", "segedin"], merge_expect: ["segedin"] });
+    expect(cib.merge_needs?.map((x) => x.r)).toEqual(["segedin", "paprikas"]);
+  });
+  it("ten istý recept znova nahradí svoje potreby (iné porcie), nezdvojí ich", () => {
+    expect(listEntries(segRows, [{ recipeId: "segedin", portions: 4 }], listPlans, [item], find).find((x) => x.name === seg.name)!.same).toBe(true);
+    const eight = mergeIngredients([{ recipeId: "segedin", portions: 8 }], find);
+    const e = listEntries(eight, [{ recipeId: "segedin", portions: 8 }], listPlans, [item], find).find((x) => x.name === seg.name)!;
+    expect(e.merge_needs).toEqual([{ r: "segedin", n: "Segedínsky guláš", k: "cibula", f: "cibula", q: 4, u: "ks" }]);
+    expect(e.merge_quantity).toBe(4);
+  });
+  it("koľko chce ktorý recept – po receptoch, aj rôzne jednotky jednej suroviny", () => {
+    const needs = [
+      { r: "pizza", n: "Pizza", k: "maslo", f: "maslo", q: 1, u: "lyzica" },
+      { r: "pal", n: "Palacinky", k: "maslo", f: "maslo", q: 150, u: "g" },
+      { r: "pal", n: "Palacinky", k: "maslo", f: "maslo", q: 20, u: "g" },
+    ];
+    expect(recipeNeedText("Maslo", "dairy", needs, "pizza")).toBe("potrebné 1 lyžica");
+    expect(recipeNeedText("Maslo", "dairy", needs, "pal")).toBe("potrebné 170 g");
+    expect(recipeNeedText("Maslo", "dairy", needs, "iny")).toBe("");
+    // na nákup spolu: 1 lyžica (~15 g) + 170 g → 1 balenie, v poznámke časti tak, ako ich píšu recepty
+    const e = needsEntry("Maslo", "dairy", needs);
+    expect(e).toMatchObject({ quantity: 1, unit: "ks", recipes: ["pal", "pizza"] });
+    expect(e.note).toBe("potrebné 1 lyžica + 170 g · na Pizza, Palacinky");
+    expect(needsRow("Maslo", "dairy", needs).parts).toEqual([{ qty: 1, unit: "lyzica" }, { qty: 170, unit: "g" }]);
+  });
+  it("odobratie receptu: spoločný riadok len pre zvyšné, vlastný sa zmaže, kúpený ostane", () => {
+    const sum = toListEntry(of(both, "cibula"));
+    const shared = { id: "i1", name: sum.name, status: "OPEN", note: sum.note, quantity: sum.quantity, unit: sum.unit, recipe_keys: sum.recipes, needs: sum.needs, category_id: sum.category_id };
+    const smot = toListEntry(of(papRows, "smotana"));
+    const own = { id: "i2", name: smot.name, status: "OPEN", note: smot.note, quantity: smot.quantity, unit: smot.unit, recipe_keys: smot.recipes, needs: smot.needs, category_id: smot.category_id };
+    const bought = { ...own, id: "i3", status: "PURCHASED" };
+    const manual = { id: "i4", name: "Cibuľa", status: "OPEN", note: null, quantity: 1, unit: "ks" };
+    const r = recipeRemoval([shared, own, bought, manual], { key: "paprikas", name: "Kurací paprikáš" }, plans2, find);
+    expect(r.del).toEqual(["i2"]);
+    expect(r.updates).toHaveLength(1);
+    expect(r.updates[0]).toMatchObject({ merge_id: "i1", merge_quantity: seg.quantity, merge_note: seg.note, merge_keys: ["segedin"], merge_needs: seg.needs, merge_expect: ["paprikas", "segedin"] });
+    expect(r.undo[0]).toMatchObject({ merge_id: "i1", merge_quantity: sum.quantity, merge_note: sum.note, merge_keys: ["paprikas", "segedin"], merge_needs: sum.needs, merge_expect: ["segedin"] });
+    expect(r.kept).toEqual([{ id: "i1", name: sum.name, others: ["Segedínsky guláš"] }]);
+    // len jedna surovina (odobratie z receptu v zozname)
+    expect(recipeRemoval([shared, own], { key: "paprikas", name: "Kurací paprikáš" }, plans2, find, new Set(["i2"])).updates).toHaveLength(0);
+  });
+  it("zmazaná položka sa pri Vrátiť pridá späť aj s potrebami", () => {
+    expect(restoreEntry({ name: "Smotana", quantity: 1, unit: "ks", note: "potrebné 200 ml · na Kurací paprikáš", category_id: "dairy", recipe_keys: ["paprikas"], needs: [{ r: "paprikas", n: "Kurací paprikáš", k: "smotana", f: "smotana", q: 200, u: "ml" }] }))
+      .toMatchObject({ name: "Smotana", quantity: 1, unit: "ks", recipes: ["paprikas"], needs: [{ r: "paprikas", q: 200, u: "ml" }] });
+  });
+});
+
+describe("shopVariant – iný výrobok na nákup ako potravina z databázy", () => {
+  const rowsOf = (...ings: { food: string; qty: number; unit: string; orig: string }[]) =>
+    mergeIngredients([{ recipeId: "v", portions: 4 }], () => ({ id: "v", name: "V", portions: 4, ingredients: ings.map((i) => ({ ...i, note: "" })), steps: [] }) as never);
+  it("cherry paradajky sú samostatný riadok s vlastným názvom, množstvo v gramoch ostáva", () => {
+    const rows = rowsOf({ food: "paradajky", qty: 16, unit: "ks", orig: "16 cherry paradajok" }, { food: "paradajky", qty: 2, unit: "ks", orig: "2 paradajky" });
+    expect(rows.map((r) => r.name).sort()).toEqual(["Cherry paradajky", "Paradajky"]);
+    expect(buyPlan(rows.find((r) => r.name === "Cherry paradajky")!)).toMatchObject({ name: "Cherry paradajky", qty: 0.25, unit: "kg" });
+  });
+  it("vetvičky tymianu sú čerstvý tymian v zelenine, lyžička sušeného ostáva sušený", () => {
+    const fresh = rowsOf({ food: "tymian", qty: 4, unit: "ks", orig: "4 vetvičky tymianu" })[0]!;
+    expect(fresh).toMatchObject({ name: "Tymian čerstvý", cat: "produce", staple: false });
+    expect(buyPlan(fresh)).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 4 vetvičky" });
+    expect(rowsOf({ food: "tymian", qty: 1, unit: "lyzicka", orig: "1 lyžička sušeného tymianu" })[0]!.name).toBe("Tymian sušený");
+  });
+});
+
+describe("isForRecipe – položka zoznamu a recept", () => {
+  it("uložené kľúče majú prednosť pred poznámkou", () => {
+    expect(isForRecipe({ note: "na Guláš", recipe_keys: ["rizoto"] }, "gulas", "Guláš")).toBe(false);
+    expect(isForRecipe({ note: null, recipe_keys: ["gulas"] }, "gulas", "Guláš")).toBe(true);
+  });
+  it("staršia položka: celý názov receptu v poznámke, nie jeho časť", () => {
+    expect(isForRecipe({ note: "potrebné 2 ks · na Palacinky s džemom" }, "p", "Palacinky")).toBe(false);
+    expect(isForRecipe({ note: "potrebné 2 ks · na Palacinky s džemom" }, "p", "Palacinky s džemom")).toBe(true);
+    expect(isForRecipe({ note: "na Guláš, Palacinky" }, "p", "Palacinky")).toBe(true);
+    expect(isForRecipe({ note: "na Guláš, Palacinky" }, "g", "Guláš")).toBe(true);
+    expect(isForRecipe({ note: "na Bravčový guláš" }, "g", "guláš")).toBe(false);
+    expect(isForRecipe({ note: "na Guláš · bez laktózy" }, "g", "Guláš")).toBe(true);
+    expect(isForRecipe({ note: "needed 2 pcs · for Goulash" }, "g", "Goulash")).toBe(true);
+    expect(isForRecipe({ note: "od babky" }, "g", "Guláš")).toBe(false);
+  });
+});
+
+describe("jedna surovina z viacerých častí receptu = jeden riadok nákupu", () => {
+  const part = (food: string, qty: number, unit: string | undefined, orig: string, group: string, label?: string): Ingredient =>
+    ({ food, qty, unit: unit as string, orig, group, ...(label ? { label } : {}) });
+  const pizza: Recipe = {
+    ...base, id: "pizza", name: "Domáca pizza", category: "pecivo" as Recipe["category"], meat: null as unknown as Recipe["meat"],
+    ingredients: [
+      part("olivovy_olej", 1, "lyzica", "1 lyžica olivového oleja", "OMÁČKA"),
+      part("olivovy_olej", 1, "lyzica", "1 lyžica olivového oleja", "CESTO"),
+      part("olivovy_olej", 0, undefined, "olivový olej", "PIZZA"),
+      part("maslo", 1, "lyzica", "1 lyžica masla", "CESTO"),
+      part("maslo", 150, "g", "150 g masla", "PIZZA"),
+      part("pyre_x", 200, "g", "200 g mangového pyré", "OMÁČKA", "mangové pyré"),
+      part("pyre_x", 1, "hrst", "1 hrsť mangového pyré", "PIZZA", "mangové pyré"),
+      part("paradajky", 250, "g", "250 g cherry paradajok", "PIZZA"),
+      part("paradajky", 2, "ks", "2 paradajky", "OMÁČKA"),
+    ],
+  };
+  const rows = mergeIngredients([{ recipeId: "pizza", portions: 4 }], () => pizza);
+  const byName = (n: string) => rows.filter((r) => buyPlan(r).name === n);
+
+  it("olej z omáčky, cesta a na potretie: jeden riadok, jedna fľaša, v poznámke obe časti", () => {
+    const oil = byName("Olivový olej");
+    expect(oil).toHaveLength(1);
+    const p = buyPlan(oil[0]!);
+    expect(p.qty).toBe(1);
+    expect(p.detail).toBe("potrebné 2 lyžice + podľa potreby");
+    expect(toListEntry(oil[0]!).note).toBe("potrebné 2 lyžice + podľa potreby · na Domáca pizza");
+  });
+
+  it("lyžica + gramy: jeden riadok, nákup zo súčtu, v poznámke ako v recepte", () => {
+    const butter = byName("Maslo");
+    expect(butter).toHaveLength(1);
+    expect(butter[0]!.qty).toBe(165); // 150 g + lyžica (15 g) na nákup
+    expect(butter[0]!.unit).toBe("g");
+    expect(buyPlan(butter[0]!).detail).toBe("potrebné 1 lyžica + 150 g");
+  });
+
+  it("surovina mimo databázy v gramoch a hrsti: jeden riadok", () => {
+    const pyre = rows.filter((r) => r.key === "x:mangove pyre");
+    expect(pyre).toHaveLength(1);
+    expect(buyPlan(pyre[0]!).detail).toBe("potrebné 200 g + 1 hrsť");
+  });
+
+  it("žiadna surovina nie je v nákupe dvakrát a cherry ostanú samostatným výrobkom", () => {
+    const names = rows.map((r) => buyPlan(r).name);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toContain("Cherry paradajky");
+    expect(names).toContain("Paradajky");
+  });
+
+  it("riadok receptu nájde svoj riadok nákupu (mám doma, cena) – aj cherry paradajky", () => {
+    for (const ing of pizza.ingredients) expect(rows.some((r) => r.key === shopKey(ing))).toBe(true);
   });
 });
