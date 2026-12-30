@@ -113,6 +113,14 @@ detail položky „Bežná cena 0,99 € za 1 l“ + sivo €/l (predtým „/ k
 - *Test:* `testy/nakup-moje.cjs` krok 16 (košík na konci, veta, preškrtnutie 1,5 px, stlmenie, vrátenie, animácia pri
   ťuknutí, tlmený krúžok) – 16/16 na nasadenej testovacej appke.
 
+**Výmena zemiakového šalátu (20. 12., pokyn majiteľa, `davka35`, batch 63, len testovacia DB):** šalát z fajnrecepty.sk
+bol nezrozumiteľný (majonéza v krokoch 7–9 bez nadpisu, majonéza chýbala v surovinách) → nahradený receptom
+**Zemiakový šalát** (Apetit, redakcia, Apetit 2014/12, „Sezona: Vánoce“, 5 porcií, < 90 min, veľmi ľahké) so skupinou
+surovín **Na majonézu** (žĺtok, horčica, soľ, vínny ocot, 150 ml oleja) a vlastnými krokmi na domácu majonézu. Recept
+nemá vajcia ani hrášok (tak je na stránke); alternatíva s kupovanou majonézou 250 ml a vajcami = Apetit „Tradiční
+bramborový salát“. Starý recept `zemiakovy_salat_s_majonezou` je v DB `quarantine` (nezmazaný), jeho súbor a fotky
+z repozitára odstránené. Fotka je zo stránky receptu (šalát v pozadí pri kaprovi). linka/overit/presne = 0 chýb.
+
 **Vianočné recepty a zemiakový šalát s majonézou (15. 12., pokyn majiteľa, `davka34`, batch 62, len testovacia DB):**
 - *Kontrola, čo už kniha má:* šošovicová (5×), fazuľová (4×), kapustová (Apetit), vianočná kapustnica, vianočná rybacia
   polievka z kapra, vianočný kapor, bobáľky, vianočka, medovník, makovník, orechový závin, šúľance, cukrovie – áno.
