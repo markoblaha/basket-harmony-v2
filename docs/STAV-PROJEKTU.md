@@ -4,8 +4,13 @@ Aktualizované 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačid
 
 **Oblúk vejára (30. 12., pokyn majiteľa „viditeľná grafika oblúka, ktorý prepojí bubliny“, testovacia; bez zmeny DB):**
 - Bubliny všetkých úrovní ležia na jednej polkružnici, v `menu.ts` majú len uhol `a` (krajné vždy −90 a 90 – stoja na koncoch oblúka, stráži to test).
-  Graficky je to sklenený pás s bodkovaním a svetlom, ktoré sa kĺže k odporúčanej bubline, pri ťahu k tej, na ktorú mieri prst (`FanArc.tsx`).
-- *Pohyb:* `.plus-wheel` vyrastie z tlačidla a bubliny aj obe polovice pásu sa roztvoria otáčaním okolo jedného stredu rovnakou krivkou `--plus-open`;
+  Graficky je to jeden čistý pás s tenkým okrajom (`FanArc.tsx`), bez bodiek a žiary.
+- **Všetky bubliny aj karty „Kam to nadiktuješ?“ sú v pokoji rovnaké** (majiteľ 30. 12.: trvalo zafarbená „odporúčaná“ bublina rušila vyskočenie).
+  Farba znamená jediné: toto si práve vybral, alebo sa to vykoná pri pustení prsta. Na páse je farba len v pohybe: stopa za letiacimi
+  bublinami, záblesk z ťuknutej bubliny, svetlo pod prstom pri ťahu.
+- Závoj je za ponukou úplne krytý (obsah stránky presvital medzi názvami) a pri hornom okraji sa stráca, aby pod stavovou lištou nebola hrana.
+- *Pohyb:* `.plus-wheel` vyrastie z tlačidla a bubliny aj obe polovice pásu sa roztvoria otáčaním okolo jedného stredu rovnakou krivkou `--plus-open`,
+  bubliny pri tom postupne od stredu vyskočia (`--plus-pop`);
   druhý výber sa rozbehne po dráhe z bubliny, na ktorú človek ťukol. Kto mení krivku alebo dĺžku, mení ju len v `--plus-open`, inak sa pás od bublín odpojí.
 - Farby pásu sú kryté (zmiešané s podkladom), aby v strede nebolo vidieť švík. **Neoverené:** skutočný iPhone.
 

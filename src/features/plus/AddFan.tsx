@@ -352,10 +352,10 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
         : { k: "plus", l: t("plus.add") };
 
   const angle = (l: Level, id: Act | null) => (l === "voice" ? undefined : LEVELS[l].items.find((b) => b.id === id)?.a);
-  // Svetlo na dráhe: pri ťahu pri bubline, na ktorú mieri prst (inak ostane, kde bolo), inak pri odporúčanej.
+  // Svetlo na dráhe: pri ťahu je pod bublinou, na ktorú mieri prst; po ťuknutí raz preblikne z bubliny, ktorá otvorila druhý výber.
   const beam = useRef(0);
-  const lit = !!level && level !== "voice" && (!fan.drag || !!fan.hot);
-  if (lit) beam.current = angle(level, fan.drag ? fan.hot : (LEVELS[level].items.find((b) => b.top)?.id ?? null)) ?? beam.current;
+  const mode = !level || level === "voice" ? "" : fan.drag ? (fan.hot ? "aim" : "") : level !== "main" ? "flash" : "";
+  if (mode && level) beam.current = (mode === "aim" ? angle(level, fan.hot) : angle("main", level as Act)) ?? beam.current;
 
   const speak = face.k === "microphone";
   const layerCls = (l: Level) => `plus-lay${level === l ? " on" : ""}${fan.gone?.level === l ? " bye" : ""}${l === "main" && level && level !== "main" ? " deep" : ""}`;
@@ -368,7 +368,7 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
   const onArc = (l: Exclude<Level, "voice">, b: Bubble) => {
     const s = geo[l].spots.find((x) => x.id === b.id)!;
     const rad = (b.a * Math.PI) / 180;
-    return { "--a": `${b.a}deg`, "--dx": `${(s.x - r * Math.sin(rad)).toFixed(3)}px`, "--dy": `${(s.y - ARC_Y + r * Math.cos(rad)).toFixed(3)}px` } as CSSProperties;
+    return { "--a": `${b.a}deg`, "--wait": `${Math.round(70 + Math.abs(b.a) * 0.6)}ms`, "--dx": `${(s.x - r * Math.sin(rad)).toFixed(3)}px`, "--dy": `${(s.y - ARC_Y + r * Math.cos(rad)).toFixed(3)}px` } as CSSProperties;
   };
   const at = (l: Level, id: Act, i: number) => {
     const s = geo[l].spots.find((x) => x.id === id)!;
@@ -383,7 +383,7 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
       <div className="plus-scrim" onClick={onScrim} aria-hidden="true" />
       <div className="plus-fan" style={{ "--r": `${r}px` } as CSSProperties}>
         <div className="plus-wheel">
-        <FanArc r={r} light={beam.current} lit={lit} />
+        <FanArc r={r} light={beam.current} mode={mode} />
         {LAYERS.map((l) => (
           <div key={l} className={layerCls(l)} data-l={l} role="group" aria-labelledby={`plus-h-${l}`} tabIndex={-1} inert={level !== l} style={l === "main" ? undefined : from(l)} onKeyDown={onKey}>
             <h2 id={`plus-h-${l}`} style={{ "--y": `${geo[l].top}px` } as CSSProperties}>
@@ -402,7 +402,7 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
               </p>
             )}
             {LEVELS[l].items.map((b) => (
-              <span key={b.id} className={`plus-b plus-a${b.top ? " top" : ""}${l === "main" && level === b.id ? " src" : ""}${hot(l, b.id)}`} style={onArc(l, b)}>
+              <span key={b.id} className={`plus-b plus-a${l === "main" && level === b.id ? " src" : ""}${hot(l, b.id)}`} style={onArc(l, b)}>
                 <button type="button" data-act={b.id} onClick={(e) => onItem(e, b.id)}>
                   <span className="c">
                     <I n={b.icon} />
@@ -419,7 +419,7 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
             {t("plus.voiceWhere")}
           </h2>
           {rows.map((x, i) => (
-            <span key={x.id} className={`plus-b plus-t${i ? "" : " top"}${hot("voice", `to:${x.id}`)}`} style={at("voice", `to:${x.id}`, i)}>
+            <span key={x.id} className={`plus-b plus-t${hot("voice", `to:${x.id}`)}`} style={at("voice", `to:${x.id}`, i)}>
               <button type="button" data-act={`to:${x.id}`} onClick={(e) => onItem(e, `to:${x.id}`)}>
                 <DayTile day={x.day} />
                 <span className="tx">

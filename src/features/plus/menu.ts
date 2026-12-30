@@ -9,13 +9,13 @@ import type { Key } from "@/i18n";
 export type Level = "main" | "voice" | "receipt" | "recipe";
 /** Čo sa pri pustení prsta alebo ťuknutí vykoná. `to:<id>` = diktovať do zoznamu, to:new = nový, to:more = ďalšie zoznamy. */
 export type Act = "voice" | "list" | "receipt" | "recipe" | "sum" | "scan" | "upload" | "rphoto" | "rshot" | "rlink" | "rtext" | `to:${string}`;
-export type Bubble = { id: Act; icon: string; label: Key; a: number; /** hlavná možnosť úrovne (plná farba) */ top?: boolean };
+export type Bubble = { id: Act; icon: string; label: Key; a: number };
 
 export const LEVELS: Record<Exclude<Level, "voice">, { title: Key; items: Bubble[] }> = {
   main: {
     title: "plus.main",
     items: [
-      { id: "voice", icon: "microphone", label: "plus.voice", a: -90, top: true },
+      { id: "voice", icon: "microphone", label: "plus.voice", a: -90 },
       { id: "list", icon: "list-bullets", label: "plus.list", a: -23 },
       { id: "receipt", icon: "receipt", label: "plus.receipt", a: 23 },
       { id: "recipe", icon: "cooking-pot", label: "plus.recipe", a: 90 },
@@ -25,7 +25,7 @@ export const LEVELS: Record<Exclude<Level, "voice">, { title: Key; items: Bubble
     title: "plus.receiptHow",
     items: [
       { id: "sum", icon: "currency-eur", label: "plus.sum", a: -90 },
-      { id: "scan", icon: "camera", label: "plus.scan", a: 0, top: true },
+      { id: "scan", icon: "camera", label: "plus.scan", a: 0 },
       { id: "upload", icon: "upload-simple", label: "plus.upload", a: 90 },
     ],
   },
@@ -35,7 +35,7 @@ export const LEVELS: Record<Exclude<Level, "voice">, { title: Key; items: Bubble
       { id: "rtext", icon: "file-text", label: "plus.rtext", a: -90 },
       { id: "rlink", icon: "link", label: "plus.rlink", a: -23 },
       { id: "rshot", icon: "images", label: "plus.rshot", a: 23 },
-      { id: "rphoto", icon: "camera", label: "plus.rphoto", a: 90, top: true },
+      { id: "rphoto", icon: "camera", label: "plus.rphoto", a: 90 },
     ],
   },
 };
