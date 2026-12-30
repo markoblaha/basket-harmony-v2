@@ -2,6 +2,14 @@
 
 Aktualizované 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Výmena zemiakového šalátu (20. 12., pokyn majiteľa, `davka35`, batch 63, len testovacia DB):** šalát z fajnrecepty.sk
+bol nezrozumiteľný (majonéza v krokoch 7–9 bez nadpisu, majonéza chýbala v surovinách) → nahradený receptom
+**Zemiakový šalát** (Apetit, redakcia, Apetit 2014/12, „Sezona: Vánoce“, 5 porcií, < 90 min, veľmi ľahké) so skupinou
+surovín **Na majonézu** (žĺtok, horčica, soľ, vínny ocot, 150 ml oleja) a vlastnými krokmi na domácu majonézu. Recept
+nemá vajcia ani hrášok (tak je na stránke); alternatíva s kupovanou majonézou 250 ml a vajcami = Apetit „Tradiční
+bramborový salát“. Starý recept `zemiakovy_salat_s_majonezou` je v DB `quarantine` (nezmazaný), jeho súbor a fotky
+z repozitára odstránené. Fotka je zo stránky receptu (šalát v pozadí pri kaprovi). linka/overit/presne = 0 chýb.
+
 **Vianočné recepty a zemiakový šalát s majonézou (15. 12., pokyn majiteľa, `davka34`, batch 62, len testovacia DB):**
 - *Kontrola, čo už kniha má:* šošovicová (5×), fazuľová (4×), kapustová (Apetit), vianočná kapustnica, vianočná rybacia
   polievka z kapra, vianočný kapor, bobáľky, vianočka, medovník, makovník, orechový závin, šúľance, cukrovie – áno.
