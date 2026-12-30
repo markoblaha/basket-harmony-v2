@@ -13,10 +13,10 @@ import { formatNumber } from "@/i18n";
 
 /**
  * Nákup z bločku (item_catalog): d deň, s obchod, k kľúč obchodu, t zaplatené za riadok, q množstvo
- * (počet balení, pri váženom kg/l), u jednotka (ks | kg | l), p cena za balenie (pri váženom za kg/l), a akcia.
- * Zálohy v nákupoch nie sú (DB _price_facts).
+ * (počet balení, pri váženom kg/l), u jednotka (ks | kg | l), p cena za balenie (pri váženom za kg/l), a akcia,
+ * z záloha za 1 balenie (riadok zálohy hneď za výrobkom na bločku). Samotné zálohy medzi nákupmi nie sú (DB _price_facts).
  */
-export type Buy = { d: string; s: string; k?: string | null; t: number; q: number | null; u: string; p?: number | null; a?: boolean };
+export type Buy = { d: string; s: string; k?: string | null; t: number; q: number | null; u: string; p?: number | null; a?: boolean; z?: number | null };
 export type CatProduct = {
   id: string;
   name: string;
@@ -71,7 +71,8 @@ export const typedWords = (text: string) =>
   words(text)
     .filter((w) => w.length > 2 && !FILL.has(w) && !isNum(w))
     .map((w) => SYN[w] ?? w);
-const qual = (toks: string[]) => toks.filter((t) => t.length > 1 && !FILL.has(t) && !isNum(t) && t !== "%");
+// rovnaké pravidlo ako typedWords (slová do 2 písmen sa nepíšu ani nerozlišujú – „Smotana na varenie“ = smotana varenie)
+const qual = (toks: string[]) => toks.filter((t) => t.length > 2 && !FILL.has(t) && !isNum(t) && t !== "%");
 
 /**
  * Zhoda slov: rovnaké slovo = 2, iný pád toho istého slova („mlieka“/„mlieko“, „banán“/„banány“) = 1.
@@ -201,8 +202,12 @@ export function resolveName(c: ItemCatalog, text: string): Resolved | null {
       return { level: "kind", label: n.label, category: n.category, members: n.members, kinds: 1 };
     }
   }
-  if (!g) return null;
-  const members = g.members.flatMap((k) => k.members);
+  // Všeobecná položka len pri druhu, ktorý sa presne tak volá („mlieko“ = druh Mlieko). Druh s ďalšími slovami
+  // („Jahody sušené mrazom“, „Kokosové mlieko“, „Kyslá smotana“) je iný výrobok – appka ho sama nepriradí (ani cenu),
+  // ponúkne ho len ako návrh na výber (pokyn majiteľa 2. 12. 2026: jahody ≠ jahody sušené mrazom).
+  if (!g || !exactKind) return null;
+  const same = (k: Group) => qual(k.toks).length === ws.length && ws.every((w) => k.toks.some((t) => wordScore(w, t) > 0));
+  const members = g.members.filter(same).flatMap((k) => k.members);
   if (exactKind && new Set(members.map((p) => norm(p.name))).size === 1) {
     // jediný druh (napr. „kyslá smotana“ = Kyslá smotana 16 %) – cena ako pri druhu
     return { level: "kind", label: g.prim.label, category: g.prim.category, members, kinds: 1 };
@@ -344,6 +349,8 @@ const isWeighed = (b: Buy) => /^(kg|g|l|ml)$/i.test(b.u);
 /** Cena za balenie (pri váženom za kg/l) – z DB, pri starších dátach dopočítaná. */
 const packPrice = (b: Buy) => (b.p != null && b.p > 0 ? b.p : b.t / Math.max(isWeighed(b) ? 0.001 : 1, b.q ?? 1));
 const RECENT = 120 * DAY;
+/** Staršie nákupy (do roka) – len keď za 120 dní žiadny nie je; cena sa označí ako stará. */
+const OLD = 365 * DAY;
 
 export type Price = {
   /** Cena za balenie (alebo za kg pri váženom tovare). */
@@ -365,6 +372,12 @@ export type Price = {
   date: string;
   /** Cenu poznáme len z akcie. */
   promo: boolean;
+  /** Cena je staršia ako 120 dní (za ten čas výrobok nikto nekúpil). */
+  stale: boolean;
+  /** Vážený tovar – cena je za kg (l). */
+  weighed: boolean;
+  /** Nákupy vybraného výrobku (zoradené od najstaršieho), z ktorých sa ráta bežný nákup a záloha. */
+  buys: Buy[];
   history: { d: string; s: string; p: number }[];
 };
 
@@ -388,19 +401,34 @@ export function productTag(p: CatProduct): string {
  */
 export function unitPrice(r: Resolved, storeKey: string | null, keyOf: (s: string) => string | null, perKg = false, now = Date.now()): Price | null {
   const key = (b: Buy) => b.k ?? keyOf(b.s);
-  const recent = (p: CatProduct) => p.buys.filter((b) => now - new Date(b.d).getTime() <= RECENT && (!perKg || isWeighed(b))).sort((x, y) => x.d.localeCompare(y.d));
-  const cands = r.members.map((p) => ({ p, buys: recent(p) })).filter((x) => x.buys.length);
+  const within = (win: number) => (p: CatProduct) => p.buys.filter((b) => now - new Date(b.d).getTime() <= win && (!perKg || isWeighed(b))).sort((x, y) => x.d.localeCompare(y.d));
+  let stale = false;
+  let cands = r.members.map((p) => ({ p, buys: within(RECENT)(p) })).filter((x) => x.buys.length);
+  if (!cands.length) {
+    // za 120 dní nič – posledný nákup do roka, s označením „stará cena“
+    cands = r.members.map((p) => ({ p, buys: within(OLD)(p) })).filter((x) => x.buys.length);
+    stale = true;
+  }
   if (!cands.length) return null;
   const here = storeKey ? cands.map((x) => ({ ...x, buys: x.buys.filter((b) => key(b) === storeKey) })).filter((x) => x.buys.length) : [];
   const pool = here.length ? here : cands;
   const byUse = (a: (typeof pool)[number], b: (typeof pool)[number]) => b.buys.length - a.buys.length || b.buys[b.buys.length - 1]!.d.localeCompare(a.buys[a.buys.length - 1]!.d);
-  const chosen = [...pool].sort(byUse)[0]!;
   const lastOf = (buys: Buy[]) => {
-    const reg = buys.filter((b) => !b.a);
+    const reg = clean(buys.filter((b) => !b.a));
     return (reg.length ? reg : buys)[(reg.length ? reg : buys).length - 1]!;
   };
+  // Výrobok: ten, ktorý domácnosť kupuje najčastejšie. Keď taký nie je (3 a viac výrobkov rovnako často, typicky
+  // po 1 nákupe), ten s prostrednou cenou – naposledy kúpený môže byť výnimka (teľacie párky za 12 € namiesto
+  // bežných za 2 €). Test na ostrých bločkoch 13. 12.: 84 % chyby odhadu „Párky/Pivo/Klobása“ bol iný výrobok druhu.
+  const sorted = [...pool].sort(byUse);
+  const tied = sorted.filter((x) => x.buys.length === sorted[0]!.buys.length);
+  const chosen = tied.length < 3 ? sorted[0]! : [...tied].sort((a, b) => packPrice(lastOf(a.buys)) - packPrice(lastOf(b.buys)))[Math.floor((tied.length - 1) / 2)]!;
+  // nákupy výrobku v jednej jednotke (väčšina rozhodne, či je vážený) – „banány“ raz na kusy, raz na váhu sa nemiešajú
+  const raw = cands.find((x) => x.p.id === chosen.p.id)!.buys;
+  const weighed = raw.filter(isWeighed).length * 2 >= raw.length;
+  const typed = raw.filter((b) => isWeighed(b) === weighed);
+  const all = typed.length ? typed : raw;
   // cena: obchod zoznamu → iný obchod (bez akcie) → akcia
-  const all = cands.find((x) => x.p.id === chosen.p.id)!.buys;
   const inStore = storeKey ? all.filter((b) => key(b) === storeKey) : [];
   const src = inStore.length ? lastOf(inStore) : lastOf(all);
   const prices = pool.map((x) => packPrice(lastOf(x.buys)));
@@ -416,61 +444,184 @@ export function unitPrice(r: Resolved, storeKey: string | null, keyOf: (s: strin
     product: chosen.p,
     date: src.d,
     promo: !!src.a,
+    stale,
+    weighed,
+    buys: all,
     history,
   };
 }
 
-export type Estimate = { v: number; lo: number; hi: number; price: Price; perKg: boolean; /** Odhadnutá váha pri váženom tovare v kusoch. */ kg?: number };
+/**
+ * Strážca nezmyselných cien (audit 13. 12.: 41 z 206 riadkov s históriou sa líšilo viac ako 2×, väčšinou zle zapísaná
+ * jednotka – vajcia raz 1 balenie, inokedy 10 ks, utierky 400 ks). Pri 3+ nákupoch sa cena mimo 0,5–2× mediánu nepoužije.
+ */
+export function clean(buys: Buy[]): Buy[] {
+  if (buys.length < 3) return buys;
+  const m = median(buys.map(packPrice));
+  const ok = buys.filter((b) => {
+    const x = packPrice(b) / m;
+    return x >= 0.5 && x <= 2;
+  });
+  return ok.length ? ok : buys;
+}
 
-/** Približná váha jedného kusu (pri 3 a viac kusoch: „6 banánov“), inak bežný nákup domácnosti. */
-const PIECE: [string, number][] = [
-  ["banan", 0.18], ["jablk", 0.2], ["jablc", 0.2], ["hrusk", 0.2], ["paprik", 0.15], ["citron", 0.12], ["limet", 0.08], ["mrkv", 0.1],
-  ["cuket", 0.3], ["zemiak", 0.15], ["cibul", 0.15], ["uhork", 0.35], ["avokad", 0.2], ["pomaranc", 0.25], ["mandarin", 0.1],
-  ["kiwi", 0.08], ["rajcin", 0.12], ["paradajk", 0.12], ["cesnak", 0.05],
-];
-const pieceKg = (label: string) => {
-  for (const w of words(label)) for (const [k, kg] of PIECE) if (w.startsWith(k)) return kg;
-  return null;
+/**
+ * Potravina z databázy receptov (foods.ts) – len to, čo odhad potrebuje (dodá ju estimate.ts, aby tento súbor ostal
+ * bez závislosti na receptoch). Jeden zdroj pravdy pre hmotnosť kusu, bežné balenie a prepočet lyžíc na gramy.
+ */
+export type FoodHint = {
+  /** Hmotnosť jedného kusu v g (cibuľa 120 g, vajce 50 g). */
+  pieceG: number | null;
+  /** Bežné balenie potraviny – použije sa, len keď veľkosť balenia výrobku z bločkov nepoznáme (odhad „~“). */
+  pack: { g?: number; ml?: number; ks?: number } | null;
+  /** Hustota g/ml (prepočet g ↔ ml). */
+  dens: number;
+  /** Množstvo receptu v gramoch („3 lyžice“ → 45 g); null, keď sa jednotka nedá prepočítať (vetvička, list). */
+  grams: (qty: number, unit: string) => number | null;
 };
 
 /**
- * Odhad za položku:
- *  - kusy („maslo 2“) = 2 balenia vybraného výrobku, neprepočítava sa;
- *  - vážený tovar v kusoch („banány“) = bežná váha z bločkov (pri 3+ kusoch váha kusa) × cena za kg;
- *  - presné množstvo („pol kila mletého“) = kg × cena za kg (pri balenom výrobku cena balenia ÷ jeho veľkosť).
+ * Ako vzniklo množstvo, ktoré odhad počíta (zobrazí sa pri cene, aby bolo jasné, z čoho číslo je):
+ *  typical – položka bez množstva: 1 balenie, pri váženom tovare tvoj bežný nákup (medián posledných 3),
+ *  count   – počet balení („maslo 2“), pri váženom tovare bez hmotnosti kusu počet bežných nákupov,
+ *  pieces  – kusy → váha (cibuľa 2 × 120 g) alebo kusy → celé balenia (10 vajec = 1 balenie po 10),
+ *  need    – potreba v g/ml (aj z lyžíc) → celé balenia, ktoré ju pokryjú (50 g masla = 1 balenie),
+ *  weight  – presná váha pri váženom tovare (0,5 kg × cena za kg).
  */
-export function estimate(r: Resolved | null, quantity: number | null, unit: string | null, storeKey: string | null, keyOf: (s: string) => string | null, now = Date.now()): Estimate | null {
+export type How = "typical" | "count" | "pieces" | "need" | "weight";
+
+export type Estimate = {
+  /** Odhad za položku (s cenou zálohy) a rozpätie podľa najlacnejšieho/najdrahšieho výrobku položky. */
+  v: number;
+  lo: number;
+  hi: number;
+  price: Price;
+  /** Cena je za kg/l (vážený tovar). */
+  perKg: boolean;
+  /** Pri váženom tovare počítaná váha v kg (l). */
+  kg?: number;
+  /** Pri balenom tovare počet celých balení. */
+  packs?: number;
+  /** Veľkosť balenia, s ktorou odhad počítal (z bločkov, alebo bežná z databázy potravín pri approx). */
+  size?: { g?: number; ml?: number; ks?: number };
+  how: How;
+  /** Veľkosť balenia je len bežná (foods.ts) alebo neznáma, prípadne sa jednotka nedala prepočítať – odhad je hrubší. */
+  approx: boolean;
+  /** Záloha za obaly zahrnutá vo v (€), 0 ak nie je. */
+  deposit: number;
+};
+
+const MASS: Record<string, number> = { g: 1, dkg: 10, kg: 1000 };
+const VOL: Record<string, number> = { ml: 1, cl: 10, dl: 100, l: 1000 };
+const kgOf = (b: Buy) => (/^(g|ml)$/i.test(b.u) ? (b.q ?? 0) / 1000 : (b.q ?? 0));
+const ceilPacks = (need: number, size: number) => Math.max(1, Math.ceil(need / size - 1e-9));
+const round3 = (x: number) => Math.round(x * 1000) / 1000;
+
+/** Záloha za 1 balenie: ak ju má väčšina posledných nákupov výrobku (riadok zálohy hneď za ním na bločku). */
+export function depositPer(buys: Buy[]): number {
+  const last = buys.slice(-5);
+  const z = last.map((b) => b.z ?? 0).filter((x) => x > 0);
+  return last.length && z.length * 2 > last.length ? Math.round(median(z) * 100) / 100 : 0;
+}
+
+/**
+ * Odhad za položku zoznamu – čo zaplatíš pri pokladni (pravidlá 13. 12. 2026, docs/ODHAD-CIEN.md):
+ *  - platí sa za celé balenia: potreba v g/ml (aj lyžice z receptu) → toľko balení, koľko ju pokryje
+ *    (veľkosť z bločkov, inak bežné balenie potraviny s označením approx);
+ *  - bez množstva (alebo 1 ťuknutím na bublinu) = 1 balenie, pri váženom tovare tvoj bežný nákup;
+ *  - počet = počet balení; kusy potraviny, ktorá sa predáva po viac kusoch (vajcia po 10) → celé balenia;
+ *    vážená zelenina/ovocie s hmotnosťou kusu → kusy × hmotnosť × cena za kg;
+ *  - presná váha váženého tovaru × cena za kg; záloha za obal sa pripočíta.
+ */
+export function estimate(
+  r: Resolved | null,
+  quantity: number | null,
+  unit: string | null,
+  storeKey: string | null,
+  keyOf: (s: string) => string | null,
+  now = Date.now(),
+  food: FoodHint | null = null,
+): Estimate | null {
   if (!r) return null;
-  const u = (unit ?? "").toLowerCase();
-  const exact = u === "kg" || u === "g" || u === "dkg" || u === "l" || u === "ml" || u === "dl";
-  const qty = quantity ?? 1;
   const price = unitPrice(r, storeKey, keyOf, false, now);
   if (!price) return null;
-  const buys = price.product.buys.filter((b) => now - new Date(b.d).getTime() <= RECENT).sort((x, y) => x.d.localeCompare(y.d));
-  const weighed = buys.length > 0 && buys.filter(isWeighed).length * 2 >= buys.length;
+  const u = (unit ?? "").trim().toLowerCase();
+  const q = quantity != null && Number(quantity) > 0 ? Number(quantity) : null;
+  const p = price.product;
+  const buys = price.buys;
   const scale = (n: number) => ({ v: price.up * n, lo: price.min * n, hi: price.max * n });
-  if (weighed) {
-    // cena je za kg (l); množstvo: presné, alebo bežný nákup domácnosti
-    const kgOf = (b: Buy) => (b.u.toLowerCase() === "g" || b.u.toLowerCase() === "ml" ? (b.q ?? 0) / 1000 : (b.q ?? 0));
-    const kg = exact
-      ? u === "g" || u === "ml" ? qty / 1000 : u === "dkg" || u === "dl" ? qty / 10 / (u === "dkg" ? 10 : 1) : qty
-      : Math.round(qty * ((qty >= 3 ? pieceKg(r.label) : null) ?? median(buys.filter(isWeighed).slice(-3).map(kgOf))) * 1000) / 1000;
-    return { ...scale(kg), price, perKg: true, kg };
-  }
-  if (exact && (u === "kg" || u === "g" || u === "dkg")) {
-    // presná váha pri balenom výrobku: cena za kg z veľkosti balenia
-    const p = price.product;
-    const kg = u === "g" ? qty / 1000 : u === "dkg" ? qty / 100 : qty;
-    if (p.size_unit === "g" && p.size_value) {
-      const f = kg / (p.size_value / 1000);
-      return { ...scale(f), price, perKg: false, kg };
+
+  // potreba v gramoch / ml (aj z jednotiek receptu cez potravinu)
+  let g: number | null = null;
+  let ml: number | null = null;
+  if (q != null && MASS[u]) g = q * MASS[u]!;
+  else if (q != null && VOL[u]) ml = q * VOL[u]!;
+  else if (q != null && u && u !== "ks" && food) g = food.grams(q, u);
+  // „1“ bez jednotky = ťuknutie na bublinu alebo napísaný názov → bežný nákup, nie 1 fyzický kus
+  const pieces = q != null && (u === "ks" || (u === "" && q !== 1)) ? q : null;
+  // jednotka receptu, ktorá sa nedá prepočítať (vetvička, list) → 1 balenie, odhad hrubší
+  const odd = q != null && u !== "" && u !== "ks" && g == null && ml == null;
+
+  if (price.weighed) {
+    const typ = (() => {
+      const w = buys.filter(isWeighed).slice(-3).map(kgOf).filter((x) => x > 0);
+      return w.length ? median(w) : null;
+    })();
+    let kg: number;
+    let how: How;
+    if (g != null || ml != null) {
+      kg = (g ?? ml!) / 1000;
+      how = "weight";
+    } else if (pieces != null && food?.pieceG) {
+      kg = (pieces * food.pieceG) / 1000;
+      how = "pieces";
+    } else if (pieces != null) {
+      kg = pieces * (typ ?? 1);
+      how = "count";
+    } else {
+      kg = typ ?? (food?.pieceG ? food.pieceG / 1000 : 1);
+      how = "typical";
     }
-    return { ...scale(1), price, perKg: false };
+    kg = round3(kg);
+    return { ...scale(kg), price, perKg: true, kg, how, approx: odd || (typ == null && (how === "typical" || how === "count")), deposit: 0 };
   }
-  // ml a dl = jedno balenie (napr. 500 ml smotany), litre pri balenom výrobku podľa veľkosti, inak počet kusov
-  if (u === "l" && price.product.size_unit === "ml" && price.product.size_value) return { ...scale(qty / (price.product.size_value / 1000)), price, perKg: false };
-  const n = u === "ml" || u === "dl" ? 1 : Math.max(1, Math.round(qty));
-  return { ...scale(n), price, perKg: false };
+
+  // balený tovar: veľkosť balenia z bločkov, inak bežné balenie potraviny
+  const known = p.size_value && p.size_value > 0 && (p.size_unit === "g" || p.size_unit === "ml");
+  const size: { g?: number; ml?: number } | null = known
+    ? p.size_unit === "g" ? { g: p.size_value! } : { ml: p.size_value! }
+    : food?.pack?.g ? { g: food.pack.g } : food?.pack?.ml ? { ml: food.pack.ml } : null;
+  let packs: number;
+  let how: How;
+  let approx = odd;
+  if (g != null || ml != null) {
+    how = "need";
+    const dens = food?.dens ?? 1;
+    if (size?.g) packs = ceilPacks(g ?? ml! * dens, size.g);
+    else if (size?.ml) packs = ceilPacks(ml ?? g! / dens, size.ml);
+    else packs = 1;
+    // bez veľkosti, len bežné balenie, alebo prepočet g ↔ ml bez potraviny
+    if (!known || ((g != null) !== !!size?.g && !food)) approx = true;
+  } else if (pieces != null) {
+    // kusy potraviny, ktorá sa predáva po viac kusoch (vajcia) → celé balenia; inak počet = počet balení
+    const per = food ? (p.size_unit === "ks" && (p.size_value ?? 0) > 1 ? p.size_value! : (food.pack?.ks ?? 0) > 1 ? food.pack!.ks! : null) : null;
+    if (per) {
+      packs = ceilPacks(pieces, per);
+      how = "pieces";
+      const deposit0 = Math.round(depositPer(buys) * packs * 100) / 100;
+      const s0 = scale(packs);
+      return { v: s0.v + deposit0, lo: s0.lo + deposit0, hi: s0.hi + deposit0, price, perKg: false, packs, size: { ks: per }, how, approx, deposit: deposit0 };
+    } else {
+      packs = Math.max(1, Math.round(pieces));
+      how = "count";
+    }
+  } else {
+    packs = 1;
+    how = "typical";
+  }
+  const deposit = Math.round(depositPer(buys) * packs * 100) / 100;
+  const s = scale(packs);
+  return { v: s.v + deposit, lo: s.lo + deposit, hi: s.hi + deposit, price, perKg: false, packs, size: size ?? undefined, how, approx, deposit };
 }
 
 const FRESH = 42 * DAY;

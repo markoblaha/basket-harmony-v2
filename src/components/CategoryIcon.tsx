@@ -1,15 +1,15 @@
 /**
- * Ikony kategórií a oblastí rozpočtu (Lucide, jednotná čiara). Nahrádzajú emoji –
+ * Ikony kategórií a oblastí rozpočtu (Phosphor, src/components/icons.tsx). Nahrádzajú emoji –
  * vyzerajú rovnako na každom telefóne a ladia s ostatnými ikonami aplikácie.
  */
 import {
   Baby, Bath, Beef, Candy, Car, Coffee, Croissant, CupSoda, Fuel, Ham, House, Landmark, Milk, Package, PawPrint, Pill,
   Plug, Receipt, Recycle, Shirt, ShieldCheck, ShoppingBasket, ShoppingCart, Smartphone, Snowflake, Sofa, SprayCan, Tag,
-  Ticket, ToyBrick, UtensilsCrossed, Carrot, Wine, type LucideIcon,
-} from "lucide-react";
+  Ticket, ToyBrick, UtensilsCrossed, Carrot, Wine, type IconType,
+} from "./icons";
 import { cx } from "./ui";
 
-const ICONS: Record<string, LucideIcon> = {
+const ICONS: Record<string, IconType> = {
   // kategórie (src/lib/categories.ts)
   groceries: ShoppingBasket,
   produce: Carrot,

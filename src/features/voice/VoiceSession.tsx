@@ -3,6 +3,7 @@ import { haptic } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { useFlip } from "@/components/motion";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "@/features/lists/useListTitle";
 import { useFrequentItems, useLists, useListStats, type ShoppingList } from "@/features/lists/api";
 import { useEstimator } from "@/features/lists/estimate";
 import { fmtQty } from "@/features/lists/ListParts";
@@ -10,9 +11,10 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { useKeyboardHeight } from "@/mockup/Sheet";
-import { Btn, StoreTile, eur, storeKeyOf } from "@/mockup/kit";
+import { Btn, StoreTile, eur, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
 import { usePlanRecipes, useRecipePlans, useSaveRecipe } from "@/features/recipes/api";
+import { usePantry } from "@/features/recipes/mk";
 import { guessCategory, normalizeName } from "@/lib/categories";
 import { t, tn } from "@/i18n";
 import { errorMessage } from "@/lib/errors";
@@ -79,6 +81,7 @@ const SKIP_LIMIT = 4;
 export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void; onSaved: (store: string, r: SaveResult) => void; /** Otvorené zo zoznamu – položky pôjdu doň. */ listId?: string }) {
   const { household } = useHousehold();
   const stores = useKnownStores(household.id).data ?? [];
+  const shownName = useListTitle(household.id);
   // Čo domácnosť často kupuje – AI podľa toho rozhodne nejasne vyslovené slovo.
   const frequent = useFrequentItems(household.id).data;
   const vocabRef = useRef<string[]>([]);
@@ -87,6 +90,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   const save = useSaveVoiceList(household.id);
   const saveRecipe = useSaveRecipe(household.id);
   const planRecipes = usePlanRecipes(household.id);
+  const { keys: pantry } = usePantry();
   const cards = useRecipeCards(household.id);
   const toast = useToast();
   const today = isoDay(new Date());
@@ -261,7 +265,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   /** Suroviny vybraného receptu → položky (hore), recept čaká na uloženie. */
   const addRecipe = useCallback(
     (card: Card) => {
-      const add = cardItems(card);
+      const add = cardItems(card, pantry);
       const plan = cardPlan(card);
       if (!add.length || !plan) return;
       present([...add, ...itemsRef.current.filter((i) => i.recipeCard !== card.id)]);
@@ -276,7 +280,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
         },
       });
     },
-    [present, cards, toast],
+    [present, cards, toast, pantry],
   );
 
   /** Zmeniť výber: suroviny z receptu sa vrátia späť a karta sa znova otvorí. */
@@ -317,7 +321,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       else if (cmd.kind === "portions") cards.update(card.id, (c) => ({ ...c, portions: cmd.n }));
       else if (cmd.kind === "without" || cmd.kind === "with") {
         const key = rows[cmd.index]!.key;
-        cards.update(card.id, (c) => ({ ...c, off: toggled(c, key, cmd.kind === "without") }));
+        cards.update(card.id, (c) => ({ ...c, off: toggled(c, pantry, key, cmd.kind === "without") }));
       } else if (cmd.kind === "add") {
         if (card.sel == null) toast.show(t("voice.rc.pickFirst"));
         else addRecipe(card);
@@ -325,7 +329,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       return true;
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cards, addRecipe, dropRecipe, toast],
+    [cards, addRecipe, dropRecipe, toast, pantry],
   );
 
   // ---------------------------------------------------------------- uloženie
@@ -795,8 +799,8 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   const stalled = engine === "rec" && listening && rec.stalled;
   const kb = useKeyboardHeight(true);
   const shown = (c: DraftItem) => estimator.resolve(c.name)?.label ?? c.name;
-  const tStore = storeKeyOf(target ? target.name : store);
-  const tLabel = target ? target.name : decided || listName.trim() || store ? `${listTitle(choice())} · ${dayLabel(date)}` : null;
+  const tStore = target ? listStoreKey(target) : storeKeyOf(store);
+  const tLabel = target ? shownName(target) : decided || listName.trim() || store ? `${listTitle(choice())} · ${dayLabel(date)}` : null;
   const selItem = selected ? items.find((c) => c.id === selected) : undefined;
   const now = Date.now();
   const [txt, setTxt] = useState("");
@@ -923,7 +927,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
                   active={c.id === active?.id}
                   onPick={(i) => cards.pick(c.id, i)}
                   onPortions={(p) => cards.update(c.id, (x) => ({ ...x, portions: p }))}
-                  onToggle={(key) => cards.update(c.id, (x) => ({ ...x, off: toggled(x, key) }))}
+                  onToggle={(key) => cards.update(c.id, (x) => ({ ...x, off: toggled(x, pantry, key) }))}
                   onAdd={() => addRecipe(c)}
                   onClose={() => dropRecipe(c.id)}
                   onRetry={() => cards.retry(c.id)}
@@ -1245,6 +1249,7 @@ function WherePanel({
   onCommit: (c: Choice) => void;
 }) {
   const stats = useListStats(lists[0]?.household_id ?? "").data;
+  const shownName = useListTitle(lists[0]?.household_id ?? "");
   const days = [0, 1, 2].map((d) => isoDay(addDays(new Date(), d)));
   const init = initial.listId === null ? initial : null;
   const [tab, setTab] = useState<"new" | "list">(initial.listId ? "list" : "new");
@@ -1262,7 +1267,7 @@ function WherePanel({
     : isNew
       ? t("vx.createAdd", { name: listTitle(c) })
       : L
-        ? t("vx.addTo", { name: L.name })
+        ? t("vx.addTo", { name: shownName(L) })
         : t("vx.pickList");
   const dayNames = [t("date.today"), t("date.tomorrow"), t("nl.dayAfter")].map((x) => x.charAt(0).toUpperCase() + x.slice(1));
   return (
@@ -1349,7 +1354,7 @@ function WherePanel({
                     </span>
                   )}
                   <span className="grow">
-                    <b>{l.name}</b>
+                    <b>{shownName(l)}</b>
                     <small>
                       {l.planned_for ? dayLabel(l.planned_for) : t("trip.noDay")} · {tn("li.items", stats?.get(l.id)?.open ?? 0)}
                     </small>

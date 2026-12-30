@@ -1,0 +1,48 @@
+=== stedrak
+nazov: Štedrák
+pod: kysnute
+vytazok: 16 porcií | porcie: 16 | scale: piece
+stranka: cas=1 h 30 min
+zdroj: https://kuchynalidla.sk/recepty/stedrak | Kuchyňa Lidla | Adriana Poláková |  | 
+jazyk: sk
+[suroviny]
+## Cesto
+300 ml vlažného mlieka | mlieko | mlieko | 300 | ml | Cesto
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Cesto
+1 kocka droždia | droždie | drozdie | 1 | ks | Cesto
+550 g polohrubej múky | polohrubá múka | muka_polohruba | 550 | g | Cesto
+80 g kryštálového cukru | cukor | cukor | 80 | g | Cesto
+150 g zmäknutého masla | maslo | maslo | 150 | g | Cesto
+štipka soli | soľ | sol | 1 | stipka | Cesto
+polohrubá múka na vaľkanie cesta | polohrubá múka | muka_polohruba | 0 |  | Cesto
+rozpustené maslo na potretie koláča | maslo | maslo | 0 |  | Cesto
+sušené hrozienka na ozdobenie | hrozienka | hrozienka | 0 |  | Cesto
+## Maková plnka
+300 g mletého maku | mak | mak | 300 | g | Maková plnka
+120 g kryštálového cukru | cukor | cukor | 120 | g | Maková plnka
+200 ml horúceho mlieka | mlieko | mlieko | 200 | ml | Maková plnka
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Maková plnka
+sneh z 1 bielka | vaječný bielok | bielok | 1 | ks | Maková plnka
+## Tvarohová plnka
+200 g jemného tvarohu | tvaroh | tvaroh | 200 | g | Tvarohová plnka
+80 g práškového cukru | práškový cukor | cukor_mly | 80 | g | Tvarohová plnka
+1 vanilkový pudingový prášok | vanilkový pudingový prášok | puding | 1 | pack | Tvarohová plnka
+2 žĺtky | vaječný žĺtok | zltok | 2 | ks | Tvarohová plnka
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Tvarohová plnka
+## Lekvárová plnka
+5 lyžíc slivkového lekváru | slivkový lekvár | dzem | 5 | lyzica | Lekvárová plnka
+1 lyžička mletej škorice | škorica mletá | skorica | 1 | lyzicka | Lekvárová plnka
+## Orechová plnka
+300 g vlašských orechov | vlašské orechy | orechy | 300 | g | Orechová plnka
+80 g práškového cukru | práškový cukor | cukor_mly | 80 | g | Orechová plnka
+150 ml horúceho mlieka | mlieko | mlieko | 150 | ml | Orechová plnka
+1 vanilínový cukor | vanilkový cukor | cukor_vanil | 1 | pack | Orechová plnka
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Orechová plnka
+sneh z 1 bielka | vaječný bielok | bielok | 1 | ks | Orechová plnka
+[postup]
+### Cesto
+[Cesto] Z vlažného mlieka, vanilínového cukru a droždia si pripravíme kvások. Medzitým v miske zmiešame múku, kryštálový cukor, zmäknuté maslo a štipku soli. Prilejeme pripravený kvások a mixérom vypracujeme vláčne cesto (musí sa odliepať od stien nádoby). Cesto necháme kysnúť na teplom mieste približne 30 minút.
+### Plnky
+Každú plnku pripravíme zmiešaním všetkých ingrediencií v miske (sneh pridávame do plnky vždy až na záver do vychladnutej zmesi a iba zľahka ho vmiešame).
+### Štedrák
+Vykysnuté cesto premiesime na doske a rozdelíme ho na 5 častí (4 väčšie a 1 menšiu časť na mriežku). Každú časť cesta vyvaľkáme na pomúčenej doske na veľkosť plechu. Na dno plechu vystlaného papierom na pečenie položíme prvé cesto a potrieme ho makovou plnkou. Na ňu položíme druhé cesto, na ktoré rozotrieme lekvárovú plnku. Prikryjeme tretím cestom a rovnomerne naň rozotrieme orechovú plnku. Na orechovú plnku dáme štvrté cesto, ktoré potrieme tvarohom. Posledné cesto nakrájame na tenké pásiky, ktoré poukladáme na vrch koláča do tvaru mriežky. Do každého vzniknutého kosoštvorca vložíme 1 sušené hrozienko. Štedrák dáme piecť do rúry rozohriatej na 170 °C na 50 – 60 minút. Po upečení mriežku potrieme rozpusteným maslom.

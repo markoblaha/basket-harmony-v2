@@ -55,7 +55,7 @@ body { margin: 0; background: var(--page); color: var(--page-fg); font-family: v
 /* výber témy (panel aj appka) */
 .tpick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tp { display: flex; flex-direction: column; gap: 10px; text-align: left; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; font-family: inherit; }
-.tprev { position: relative; height: 128px; border-radius: 22px; overflow: hidden; display: block; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .06); transition: box-shadow .2s, transform .2s; }
+.tprev { position: relative; height: 128px; border-radius: 22px; overflow: hidden; display: block; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .06); transition: box-shadow var(--dur-2), transform var(--dur-2); }
 .tp.on .tprev { box-shadow: 0 0 0 3px var(--page-acc, var(--acc)); }
 .tp:active .tprev { transform: scale(.97); }
 .tp-w { background: #f7f3ec; }

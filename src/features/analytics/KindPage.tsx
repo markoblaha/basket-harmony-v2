@@ -4,12 +4,12 @@
  * a konkrétny výrobok), koľko ušetríš, vývoj ceny po obchodoch, obchody a ceny, značky a balenia, nákupy.
  */
 import { useNavigate, useParams } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { readErrorMessage } from "@/features/receipts/format";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, Back, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, useScrolled } from "@/mockup/ui";
 import { StoreTile, emojiFor, eur, storeKeyOf } from "@/mockup/kit";
 import { usePriceKind, type Basis, type PriceKind } from "./api";
 import { perUnit, sizeLabel } from "./bits";
@@ -53,7 +53,7 @@ export function KindPage() {
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
-            <Back label={c.name} onClick={() => navigate(-1)} />
+            <BackBtn fallback={c.name} />
             <span className={`nbt${scrolled ? " sh" : ""}`}>{name}</span>
             <span className="ibs" />
           </header>
@@ -78,7 +78,7 @@ export function KindPage() {
               </div>
             </div>
           </div>
-          {q.isPending ? <Spinner /> : q.isError || !d ? <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} /> : <Body d={d} gl={gl} />}
+          {q.isPending ? <Skeleton kind="detail" rows={4} /> : q.isError || !d ? <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} /> : <Body d={d} gl={gl} />}
         </div>
       </div>
     </>

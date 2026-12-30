@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { Navigate, useLocation } from "react-router";
 import { errorMessage, isAuthError } from "@/lib/errors";
 import { signOutHere } from "@/features/auth/api";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton } from "@/components/ui";
 import { useHouseholds, type Household } from "./api";
 import { setCurrentHouseholdId } from "./current";
 
@@ -51,7 +51,8 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
     if (household) rememberHousehold(household.id);
   }, [household]);
 
-  if (households.isPending) return <Spinner />;
+  // Studený štart: rovnaká kostra ako na obrazovkách (nie bodky a potom kostra).
+  if (households.isPending) return <Skeleton kind="page" />;
   if (households.isError) {
     // Zrušená/vypršaná relácia: odhlásiť v zariadení → AuthProvider otvorí prihlásenie (inak slepá ulička so „Skúsiť znova“).
     const signIn = isAuthError(households.error) ? () => void signOutHere() : undefined;

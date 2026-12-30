@@ -2,7 +2,6 @@
  * Podstránky Viac: Upozornenia a Moje obchody (voľby tohto telefónu, src/lib/settings.ts).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router";
 import { setSetting, useSettings, type NotifKind } from "@/lib/settings";
 import { normalizeName } from "@/lib/categories";
 import { haptic } from "@/components/kit";
@@ -10,7 +9,7 @@ import { useFlip } from "@/components/motion";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useReceipts } from "@/features/receipts/api";
 import { t, tn, type Key } from "@/i18n";
-import { Back, I, MkHeader, Toggle } from "@/mockup/ui";
+import { BackBtn, I, MkHeader, Toggle } from "@/mockup/ui";
 import { Btn, StoreTile, storeKeyOf } from "@/mockup/kit";
 import { useToast } from "@/components/toast";
 import { errorMessage } from "@/lib/errors";
@@ -28,7 +27,6 @@ const NOTIF: [NotifKind, Key, Key][] = [
 ];
 
 export function NotificationsPage() {
-  const navigate = useNavigate();
   const { notif } = useSettings();
   const toast = useToast();
   const [push, setPush] = useState<PushState>("unsupported");
@@ -56,7 +54,7 @@ export function NotificationsPage() {
   const gl = useTheme().style === "glass" ? " glass2" : "";
   return (
     <div className="stack">
-      <MkHeader title={t("more.notif.title")} back={<Back label={t("more.title")} onClick={() => navigate("/more")} />}>
+      <MkHeader title={t("more.notif.title")} back={<BackBtn fallback={t("more.title")} to="/more" />}>
         <div className={`card row-card callout${gl}`}>
           <span className="th ic">
             <I n="bell" />
@@ -91,7 +89,8 @@ export function NotificationsPage() {
             </div>
           ))}
         </div>
-        <p className="hint">{t("push.footer")}</p>
+        {/* Voľby riadia aj banery v otvorenej appke – preto prepínače nestlmujeme, keď telefón upozornenia nepovolil; len povieme, na čo platia. */}
+        <p className="hint">{t(push === "on" ? "push.footer" : "push.footerAppOnly")}</p>
       </MkHeader>
       <div className="tab-space" />
     </div>
@@ -102,7 +101,6 @@ export function NotificationsPage() {
 const DEFAULT_STORES = ["Lidl", "Kaufland", "Tesco", "Billa", "DM", "Teta"];
 
 export function StoresPage() {
-  const navigate = useNavigate();
   const { household } = useHousehold();
   const receipts = useReceipts(household.id);
   const { storeOrder, favStores } = useSettings();
@@ -180,7 +178,7 @@ export function StoresPage() {
   const gl = useTheme().style === "glass" ? " glass2" : "";
   return (
     <div className="stack">
-      <MkHeader title={t("more.stores")} back={<Back label={t("more.title")} onClick={() => navigate("/more")} />}>
+      <MkHeader title={t("more.stores")} back={<BackBtn fallback={t("more.title")} to="/more" />}>
         <p className="meta">{t("more.stores.help")}</p>
         <div className={`lst${gl}`} ref={box}>
           {shown.map((n, i) => {
@@ -203,8 +201,9 @@ export function StoresPage() {
                   <b>{n}</b>
                   <span className="sub">{tn("more.stores.count", counts.get(normalizeName(n)) ?? 0)}</span>
                 </div>
-                <button type="button" className={`ib flat sm${on ? " faved" : ""}`} onClick={() => toggleFav(n)} aria-label={on ? t("more.stores.unfav") : t("more.stores.fav")} aria-pressed={on}>
-                  <I n="star" />
+                <button type="button" className={`ib flat sm stfav${on ? " on" : ""}`} onClick={() => toggleFav(n)} aria-label={on ? t("more.stores.unfav") : t("more.stores.fav")} aria-pressed={on}>
+                  {/* Obľúbený sa líši tvarom (plná hviezda vs. obrys), nie len farbou – WCAG 1.4.1. */}
+                  <I n="star" w={on ? "fill" : "bold"} />
                 </button>
                 <button
                   type="button"

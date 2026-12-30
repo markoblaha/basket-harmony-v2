@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Copy, Link2, Share2, UserPlus } from "lucide-react";
+import { Copy, Link2, Share2, UserPlus } from "../../components/icons";
 import { errorMessage } from "@/lib/errors";
 import { Spinner } from "@/components/ui";
 import { BottomSheet, ConfirmDialog, SheetHeader } from "@/components/kit";
@@ -11,7 +11,7 @@ import {
   useCreateInvitation, useInvitations, useLeaveHousehold, useMembers, useRemoveMember, useRenameHousehold, useRevokeInvitation, type Member,
 } from "@/features/household/api";
 import { formatDateTime, t } from "@/i18n";
-import { Back, I, IB, MkHeader } from "@/mockup/ui";
+import { BackBtn, I, IB, MkHeader } from "@/mockup/ui";
 import { Av, Btn } from "@/mockup/kit";
 import { useTheme } from "@/theme/ThemeProvider";
 
@@ -92,7 +92,7 @@ export function HouseholdPage() {
   const gl = useTheme().style === "glass" ? " glass2" : "";
   return (
     <div className="stack">
-      <MkHeader title={t("household.title")} back={<Back label={t("more.title")} onClick={() => navigate("/more")} />}>
+      <MkHeader title={t("household.title")} back={<BackBtn fallback={t("more.title")} to="/more" />}>
         <div className="h2 sm">{t("household.nameSection")}</div>
         <div className={`lst${gl}`}>
           <div className="row">
@@ -217,7 +217,7 @@ export function HouseholdPage() {
       <div className="tab-space" />
 
       <BottomSheet open={!!invite} onClose={() => setInvite(null)} label={t("household.inviteReady")}>
-        {invite && <InviteSheet url={invite.url} expires={invite.expires} householdName={household.name} onClose={() => setInvite(null)} />}
+        {invite && <InviteSheet url={invite.url} expires={invite.expires} householdName={household.name} />}
       </BottomSheet>
 
       <ConfirmDialog
@@ -245,7 +245,7 @@ export function HouseholdPage() {
 }
 
 /** V2I – pozvánka člena: odkaz platný 7 dní, kopírovanie a zdieľanie (WhatsApp, Messenger, SMS…). */
-function InviteSheet({ url, expires, householdName, onClose }: { url: string; expires: string; householdName: string; onClose: () => void }) {
+function InviteSheet({ url, expires, householdName }: { url: string; expires: string; householdName: string }) {
   const toast = useToast();
   async function copy() {
     try {
@@ -265,7 +265,7 @@ function InviteSheet({ url, expires, householdName, onClose }: { url: string; ex
   }
   return (
     <>
-      <SheetHeader title={t("household.inviteReady")} sub={t("household.inviteTo", { name: householdName })} onClose={onClose} />
+      <SheetHeader title={t("household.inviteReady")} sub={t("household.inviteTo", { name: householdName })} />
       <div className="sheet-body stack" style={{ alignItems: "center", gap: 16 }}>
         <span className="mr-invite-ic" aria-hidden>
           <UserPlus size={30} strokeWidth={1.8} />

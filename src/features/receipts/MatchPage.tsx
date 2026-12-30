@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Check, ChevronDown, ChevronRight, Link2 } from "lucide-react";
+import { useBack } from "@/components/navStack";
+import { Check, ChevronDown, ChevronRight, Link2 } from "../../components/icons";
 import { Empty, ScreenHeader, StoreBadge } from "@/components/kit";
-import { ErrorState, Spinner, cx } from "@/components/ui";
+import { ErrorState, Skeleton, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { dayLabel } from "@/features/lists/dates";
 import { formatEuro, t, tn } from "@/i18n";
@@ -17,6 +18,7 @@ import { readErrorMessage } from "./format";
 export function MatchPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const back = useBack();
   const toast = useToast();
   const receipt = useReceipt(id);
   const candidates = useMatchCandidates(id);
@@ -26,7 +28,7 @@ export function MatchPage() {
   const [other, setOther] = useState(false);
   const [showHit, setShowHit] = useState(false);
 
-  if (receipt.isPending || candidates.isPending) return <Spinner />;
+  if (receipt.isPending || candidates.isPending) return <Skeleton kind="page" rows={3} />;
   if (receipt.isError) return <ErrorState error={readErrorMessage(receipt.error)} onRetry={() => receipt.refetch()} />;
   if (candidates.isError) return <ErrorState error={readErrorMessage(candidates.error)} onRetry={() => candidates.refetch()} />;
   const found = receipt.data?.receipt;
@@ -38,7 +40,7 @@ export function MatchPage() {
   if (!c) {
     return (
       <div className="stack">
-        <ScreenHeader title={t("match.title")} onBack={() => navigate(-1)} />
+        <ScreenHeader title={t("match.title")} onBack={back.go} />
         <Empty
           icon={Link2}
           title={t("match.none")}
@@ -77,7 +79,7 @@ export function MatchPage() {
 
   return (
     <div className="stack">
-      <ScreenHeader title={t("match.title")} sub={t("match.sub")} onBack={() => navigate(-1)} />
+      <ScreenHeader title={t("match.title")} sub={t("match.sub")} onBack={back.go} />
       <div className="stack g-16" style={{ padding: "0 16px" }}>
         <section className="card stack g-12" style={{ padding: 18 }}>
           <div className="row g-12">

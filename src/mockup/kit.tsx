@@ -36,6 +36,7 @@ const EXTRA: Entry[] = [
   { words: ["ceresne", "ceresna", "visne", "visna"], e: "cherries" },
   { words: ["mandarinky", "mandarinka", "pomarance", "pomaranc", "klementinky"], e: "tangerine" },
   { words: ["cucoriedky", "cucoriedka", "brusnice"], e: "blueberries" },
+  { words: ["jahody", "jahoda", "jahod", "jahodove"], e: "strawberry" },
 ];
 const INDEX: Entry[] = [
   ...PRODUCTS.map((p) => ({ words: [...new Set(norm(`${p.n} ${p.syn}`).split(" ").filter((w) => w.length >= 3))], e: p.e })),
@@ -72,6 +73,14 @@ export function storeKeyOf(name: string | null | undefined): string | null {
   const n = norm(name ?? "");
   if (!n) return null;
   return Object.keys(STORES).find((k) => n.split(" ").includes(norm(STORES[k]!.n)) || n.startsWith(norm(STORES[k]!.n))) ?? null;
+}
+/**
+ * Obchod zoznamu: uložený údaj (store_key, od 10. 12. 2026), pri starších zoznamoch rozpoznaný z názvu („Lidl · sobota“).
+ * Všade, kde appka potrebuje obchod nákupu (odhad cien, dlaždica, karta), ide cez túto funkciu.
+ */
+export function listStoreKey(l: { name: string; store_key?: string | null } | null | undefined): string | null {
+  if (!l) return null;
+  return l.store_key || storeKeyOf(l.name);
 }
 export const storeName = (k: string | null) => (k && STORES[k] ? STORES[k].n : null);
 

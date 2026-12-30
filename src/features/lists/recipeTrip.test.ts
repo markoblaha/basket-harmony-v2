@@ -2,19 +2,22 @@ import { describe, expect, it } from "vitest";
 import { recipeTrip } from "./recipeTrip";
 
 describe("recipeTrip", () => {
-  it("jeden recept s názvom zoznamu: bez bubliny", () => {
-    expect(recipeTrip("Guláš", ["Guláš"])).toEqual({ title: "Guláš", recipes: [], generic: false });
+  it("jeden recept s názvom zoznamu: „Nákup na jeden recept“ a recept pod ním", () => {
+    expect(recipeTrip("Guláš", ["Guláš"])).toEqual({ title: "Nákup na jeden recept", recipes: ["Guláš"], generic: true, extra: false });
   });
-  it("viac receptov v zozname z receptu: všeobecný názov a všetky recepty", () => {
+  it("počet receptov v nadpise (1 · 2–4 · 5+), recepty bez opakovania", () => {
     const r = recipeTrip("Guláš", ["Guláš", "Tiramisu", "Guláš"]);
-    expect(r.generic).toBe(true);
-    expect(r.title).not.toBe("Guláš");
-    expect(r.recipes).toEqual(["Guláš", "Tiramisu"]);
+    expect(r).toEqual({ title: "Nákup na 2 recepty", recipes: ["Guláš", "Tiramisu"], generic: true, extra: false });
+    expect(recipeTrip("A", ["A", "B", "C", "D"]).title).toBe("Nákup na 4 recepty");
+    expect(recipeTrip("A", ["A", "B", "C", "D", "E"]).title).toBe("Nákup na 5 receptov");
   });
-  it("vlastný názov zoznamu ostáva, recepty pod ním", () => {
-    expect(recipeTrip("Víkend", ["Guláš", "Tiramisu"])).toEqual({ title: "Víkend", recipes: ["Guláš", "Tiramisu"], generic: false });
+  it("vlastné položky navyše: príznak extra (nadpis „… + položky navyše“)", () => {
+    expect(recipeTrip("Guláš", ["Guláš", "Tiramisu"], true)).toMatchObject({ title: "Nákup na 2 recepty", extra: true });
+  });
+  it("vlastný názov zoznamu ostáva, recepty pod ním, bez „+ položky navyše“", () => {
+    expect(recipeTrip("Víkend", ["Guláš", "Tiramisu"], true)).toEqual({ title: "Víkend", recipes: ["Guláš", "Tiramisu"], generic: false, extra: false });
   });
   it("bez receptov", () => {
-    expect(recipeTrip("Lidl", [])).toEqual({ title: "Lidl", recipes: [], generic: false });
+    expect(recipeTrip("Lidl", [], true)).toEqual({ title: "Lidl", recipes: [], generic: false, extra: false });
   });
 });

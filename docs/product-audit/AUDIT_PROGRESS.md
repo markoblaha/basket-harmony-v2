@@ -1,5 +1,53 @@
 # Priebeh auditu a checkpoint
 
+## Checkpoint – 2. 12. 2026, neskoré popoludnie (schválené návrhy v testovacej appke)
+
+Rozhodnutie majiteľa: „Vykonaj všetky opravy okrem čísla 3 – nadpisy nebudeme riešiť.“
+- **V testovacej appke** (`design/v2-mobile-redesign`): `d3b42e9` UI-018/UX-007/UX-006, `762840f` UX-008, `568138c` UX-012,
+  `5957945` UI-028, `3ba09ea` UI-026 → Verified. **UI-021** späť na Confirmed – veľké nadpisy zamietnuté (náhľad vrátený
+  `3b682cc`), zostáva etapa 3 (hlavičky Párovania a Hľadania, jednotné „Späť“).
+- Overené na nasadenej adrese: nahlad.cjs 14/14 kontrol schválených návrhov, témy (Jantár/Smaragd/Indigo tmavá, Grafit svetlá),
+  preklikanie 10 × 36 obrazoviek 0, audit-ui 11 × 36 obrazoviek 0 (aj axe; jednorazová 404 pri 360 px sa nezopakovala),
+  panely svetlé/tmavé 0, nákup 10/10, pridávanie 14/14.
+- Pozor: paralelná relácia v ten istý deň upravila bubliny „Často kupuješ“ (`0f54b1d`, `5d58b75`, `39da19f`) aj test
+  `testy/pridavanie.cjs` – starý test proti novej appke hlási „bublina neukazuje 3“, nová verzia prejde. Náhľadová vetva
+  je s testovacou zlúčená.
+
+### Ďalší konkrétny krok
+1. Rozhodnutie k FUNCTIONAL-004 a k času receptu slovami.
+2. Etapa 3: jeden panel + zameranie VoiceOver (A11Y-007), jednotné hlavičky detailov (UI-021).
+3. Overiť na skutočnom iPhone (Safari: písmo, sklo hlášky, plynulosť konca nákupu).
+
+## Checkpoint – 2. 12. 2026, popoludní (etapa 1 a náhľad návrhov)
+
+Pokyn majiteľa: „sprav to profesionálne a všetko skontroluj“ – zvolený postup: neviditeľné opravy rovno do testovacej appky,
+viditeľné návrhy len v náhľadovej vetve s porovnaním Pred/Po (stav a tabuľky v `UI_UX_AUDIT.md`, kap. 4).
+- **Etapa 1** (`97833af`, testovacia): UX-010, UX-011, UX-013, A11Y-008, A11Y-009 → Verified; UX-009 Verified s inou opravou
+  (dôvod v registri); UI-021 len časť (320 px, „Späť“). Overené na nasadenej adrese: overenie1.cjs 24/24, preklikanie
+  10 vzhľadov × 36 obrazoviek 0, audit-ui 11 veľkostí × 36 obrazoviek 0 (aj axe), panely svetlé/tmavé 0, nákup 10/10, pridávanie 13/13.
+- **FUNCTIONAL-003** (`c7f1d80`, testovacia, Verified): varenie – „0 undefined“ a čipy z inej skupiny surovín.
+  **FUNCTIONAL-004** (nové, Requires Approval): čipy pri kroku bez skupiny / pri ďalšej zmienke.
+- **Náhľad** (vetva `claude/quirky-ride-fzrike`, commity `f0c9a5c`–`37998a5`): UI-018, UX-006, UX-007, UI-021, UX-008, UX-012,
+  UI-028, UI-026 → Requires Approval. `npm run check` 510 testov; každý commit samostatne prejde `tsc`.
+
+### Ďalší konkrétny krok
+1. Majiteľ prejde porovnanie Pred/Po a povie, ktoré návrhy prevziať → `git cherry-pick` do `design/v2-mobile-redesign`.
+2. Rozhodnutie k FUNCTIONAL-004 a k času receptu slovami; potom etapa 3 (jeden panel + zameranie VoiceOver, A11Y-007).
+
+## Checkpoint – 2. 12. 2026 (audit dizajnu celého frontendu)
+
+Podnet majiteľa: skontrolovať dizajn všetkých kariet, notifikácie, animácie a celkový vzhľad – či je na úrovni veľkého štúdia
+– a spísať, čo vylepšiť. Výsledok: **`UI_UX_AUDIT.md`** (verdikt, silné stránky, 23 zistení v 8 oblastiach, postup v 5 etapách,
+5 rozhodnutí pre majiteľa). V registri UI-018–UI-028, UX-006–UX-013, A11Y-007–A11Y-009, FRONTEND-003 (stav realizácie v checkpointe vyššie).
+- Overené na testovacej appke: `audit-ui.cjs` 36 obrazoviek × 320/390/1440 px (0 nálezov rozloženia, axe len
+  label-content-name-mismatch 37×), `panely.cjs` svetlé aj tmavé 0 nálezov, `nakup.cjs` 10/10, `pridavanie.cjs` 13/13,
+  vlastný skript stavov a prechodov (snímky po 60–150 ms), Smaragd tmavá / Grafit svetlá / Indigo tmavá bez nálezov.
+- Neoverené: Safari na iPhone, VoiceOver naživo, plynulosť na telefóne.
+
+### Ďalší konkrétny krok
+1. Odpovede majiteľa na 5 rozhodnutí v `UI_UX_AUDIT.md` (kap. 4).
+2. Etapa 1 (rýchle opravy bez zmeny vzhľadu) – dá sa začať hneď po súhlase.
+
 ## Checkpoint – 1. 12. 2026 (kontrola backendu pred zlúčením do `main`)
 
 Podnet majiteľa: skontrolovať celý backend testovacej appky, napojenie na frontend, AI, nahrávanie bločkov – podklad

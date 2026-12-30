@@ -162,6 +162,7 @@ Object.assign(FOODS, {
   salama: f("Šunková saláma", "meat_fish", [164, 16.6, 3.6, 1, 8.8, 0.5, 1.3, 2.04], { pack: { g: 100 }, al: [], check: true }), // fdc 173864 (šunka)
   veka: f("Veka", "bakery", [266, 8.9, 49, 5.7, 3.3, 0.7, 2.7, 1.2], { g: 400, pack: { ks: 1 }, al: ["lepok"], check: true }), // fdc 172686 (biely chlieb)
   pernik: f("Perník (na strúhanie)", "bakery", [356, 5.5, 72, 38, 5.5, 1.5, 2, 0.6], { lyz: 7, pack: { g: 200 }, al: ["lepok", "vajcia", "mlieko"], check: true }), // fdc 174971 (gingerbread)
+  praclik: f("Praclík", "bakery", [380, 10.3, 79.8, 2.8, 2.6, 0.4, 3, 3.4], { g: 30, pack: { ks: 1 }, al: ["lepok"], check: true }), // približné hodnoty tvrdých praclíkov (check)
   rozok: f("Rožok", "bakery", [310, 10.9, 52, 5.5, 6.5, 1.4, 2, 1.17], { g: 40, pack: { ks: 1 }, al: ["lepok"], check: true }), // fdc 172793
   korenie_mlete_maso: f("Korenie na mleté mäso", "pantry", [282, 14.1, 54, 10.3, 12.9, 2.1, 34.9, 0.17], { lyz: 7, lyzk: 2.5, pack: { g: 30 }, al: [], check: true }), // zmes, hodnoty ako paprika (fdc 171329)
   listkove_cesto: f("Lístkové cesto", "dairy_eggs", [551, 7.3, 45.1, 0.7, 38.1, 9.6, 1.5, 0.62], { g: 275, pack: { g: 500 }, al: ["lepok"], check: true }), // fdc 172790
@@ -347,6 +348,7 @@ Object.assign(FOODS, {
   fazula_biela_konz: f("Biela fazuľa (konzerva)", "pantry", [114, 7.3, 21, 0.3, 0.3, 0.1, 4.8, 0.01], { pack: { g: 400 }, al: [] }), // fdc 175202
   bulgur: f("Bulgur", "pantry", [342, 12.3, 75.9, 0.4, 1.3, 0.2, 12.5, 0.04], { pack: { g: 500 }, al: ["lepok"] }), // fdc 170285
   zavarka: f("Smažená závarka do polievky", "pantry", [480, 9, 60, 1, 23, 3, 3, 1.5], { pack: { g: 200 }, al: ["lepok", "vajcia"], check: true }), // podľa obalu
+  vegeta: f("Vegeta (zeleninové korenie)", "pantry", [150, 10, 21, 13, 0.6, 0.2, 1, 56], { lyz: 15, lyzk: 5, pack: { g: 250 }, al: ["zeler"], check: true }), // približne podľa obalu (soľ, zelenina, glutaman; check)
   bujon: f("Bujón (kocka)", "pantry", [250, 10, 20, 5, 15, 7, 0, 55], { g: 10, pack: { ks: 6 }, al: ["zeler"], check: true }), // podľa obalu
   sojova_omacka: f("Sójová omáčka", "pantry", [53, 8.1, 4.9, 0.4, 0.6, 0.1, 0.8, 14.5], { lyz: 16, lyzk: 5, dens: 1.1, pack: { ml: 150 }, al: ["soja", "lepok"], check: true }), // fdc 174277
   kari_pasta: f("Kari pasta červená", "pantry", [130, 3, 15, 5, 7, 1, 4, 6], { lyz: 15, lyzk: 5, pack: { g: 100 }, al: ["korysovce"], check: true }), // podľa obalu (krevetová pasta)

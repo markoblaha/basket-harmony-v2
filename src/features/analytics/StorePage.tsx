@@ -4,12 +4,12 @@
  */
 import { useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton, Spinner } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { readErrorMessage } from "@/features/receipts/format";
 import { formatDateTime, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, Back, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, useScrolled } from "@/mockup/ui";
 import { StoreTile, eur, storeKeyOf } from "@/mockup/kit";
 import { usePriceStore, useStoreDetail } from "./api";
 import { cat, usePer } from "./money";
@@ -48,7 +48,7 @@ export function StorePage() {
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
-            <Back label={t("mn.title")} onClick={() => navigate(-1)} />
+            <BackBtn fallback={t("mn.title")} />
             <span className="nbt">{name}</span>
             <span className="ibs" />
           </header>
@@ -64,7 +64,7 @@ export function StorePage() {
             </div>
           </div>
           {q.isPending ? (
-            <Spinner />
+            <Skeleton kind="detail" rows={4} />
           ) : q.isError || !d ? (
             <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} />
           ) : (

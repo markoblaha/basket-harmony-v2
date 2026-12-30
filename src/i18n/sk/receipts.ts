@@ -323,6 +323,7 @@ export const skReceipts = {
   "rl.receipts.few": "{n} bločky",
   "rl.receipts.other": "{n} bločkov",
   "rl.total": "spolu {sum}",
+  "rl.monthOf": "{month}:",
   "rl.attention": "Na kontrolu",
   "rl.empty": "V tomto mesiaci zatiaľ žiadny bloček",
   "rl.manual2": "Výdavok bez bločku",

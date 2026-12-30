@@ -593,7 +593,29 @@ export type MissingSize = {
   price: number;
   stores: string[];
   sizes: number[] | null;
+  /** Surovina z receptov (v „Chýba veľkosť“ ide prvá). */
+  recipe?: boolean;
 };
+
+/** Odpoveď z obchodu „koľko je v balení“ v Spresniť výrobky (pack_review). */
+export type PackReviewAnswer = {
+  id: string;
+  name: string;
+  value: number;
+  unit: "g" | "ml" | "ks";
+  state: "pending" | "applied" | "conflict" | "unmatched";
+  prev_value: number | null;
+  prev_unit: "g" | "ml" | "ks" | null;
+  at: string;
+  list_id: string;
+  list_name: string;
+  product: { id: string; name: string; brand: string | null; kind: string | null; category_id: string; size_value: number | null; size_unit: "g" | "ml" | "ks" | null } | null;
+  /** Riadok bločka, ku ktorému sa odpoveď priradila. */
+  raw: string | null;
+  /** Pri nenájdenom riadku riadky bločka na výber. */
+  lines: { id: string; raw: string; price: number }[] | null;
+};
+export type PackReview = { answers: PackReviewAnswer[]; coverage: { known: number; total: number } };
 export type Daily = { first: string | null; days: { d: string; a: number }[] };
 
 export const priceKeys = {
@@ -651,6 +673,39 @@ export function useMissingSizes(householdId: string) {
   });
 }
 
+/** Jeden nákup v prehľade presnosti odhadu (estimate_accuracy, sumy v €, err = (odhad − skutočnosť) / skutočnosť). */
+export type AccuracyTrip = {
+  list_id: string;
+  name: string;
+  date: string | null;
+  store: string | null;
+  total: number;
+  lo: number | null;
+  hi: number | null;
+  priced: number;
+  items: number;
+  matched: number;
+  est: number;
+  act: number;
+  missing: number;
+  receipt: number | null;
+  off_list: number;
+  err: number | null;
+};
+
+/** Presnosť odhadu: posledných 20 nákupov s uloženým odhadom a bločkom. Kľúč invaliduje aj uloženie odhadu. */
+export function useEstimateAccuracy(householdId: string) {
+  return useQuery({
+    queryKey: ["estimate-accuracy", householdId] as const,
+    staleTime: 10 * 60_000,
+    queryFn: async (): Promise<AccuracyTrip[]> => {
+      const { data, error } = await supabase.rpc("estimate_accuracy", { p_household_id: householdId });
+      if (error) throw error;
+      return (data ?? []) as unknown as AccuracyTrip[];
+    },
+  });
+}
+
 /** Denné súčty pre časovú os a priebeh mesiaca (bez filtra = ako veľká suma prehľadu). */
 export function useDaily(householdId: string, from: string, to: string, categoryId: string | null = null, storeKey: string | null = null) {
   return useQuery({
@@ -679,6 +734,49 @@ export function useSetProductSize() {
     },
     onSettled: () => {
       invalidateAll(qc);
+      qc.invalidateQueries({ queryKey: ["pack-review"] });
+      qc.invalidateQueries({ queryKey: priceKeys.all });
+      qc.invalidateQueries({ queryKey: ["item-catalog"] });
+    },
+  });
+}
+
+/**
+ * Spresniť výrobky: odpovede z obchodu (na kontrolu, nenájdené, čakajúce, zapísané) a koľko nákupov má známe balenie.
+ * Databáza pri načítaní zapíše odpovede, ku ktorým medzitým prišiel bloček.
+ */
+export function usePackReview(householdId: string) {
+  return useQuery({
+    queryKey: ["pack-review", householdId] as const,
+    queryFn: async (): Promise<PackReview> => {
+      const { data, error } = await supabase.rpc("pack_review", { p_household_id: householdId });
+      if (error) throw error;
+      const r = (data ?? { answers: [], coverage: { known: 0, total: 0 } }) as unknown as PackReview;
+      return {
+        coverage: { known: Number(r.coverage?.known ?? 0), total: Number(r.coverage?.total ?? 0) },
+        answers: (r.answers ?? []).map((a) => ({
+          ...a,
+          value: Number(a.value),
+          prev_value: a.prev_value == null ? null : Number(a.prev_value),
+          product: a.product ? { ...a.product, size_value: a.product.size_value == null ? null : Number(a.product.size_value) } : null,
+          lines: a.lines ? a.lines.map((l) => ({ ...l, price: Number(l.price) })) : null,
+        })),
+      };
+    },
+  });
+}
+
+/** Rozhodnutie o odpovedi z obchodu: apply (platí veľkosť z obchodu / vybraný riadok bločka) alebo dismiss. */
+export function useResolvePack() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, action, lineId }: { id: string; action: "apply" | "dismiss"; lineId?: string }) => {
+      const { error } = await supabase.rpc("resolve_pack_answer", { p_answer_id: id, p_action: action, ...(lineId ? { p_line_id: lineId } : {}) });
+      if (error) throw error;
+    },
+    onSettled: () => {
+      invalidateAll(qc);
+      qc.invalidateQueries({ queryKey: ["pack-review"] });
       qc.invalidateQueries({ queryKey: priceKeys.all });
       qc.invalidateQueries({ queryKey: ["item-catalog"] });
     },

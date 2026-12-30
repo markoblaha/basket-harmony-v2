@@ -1,0 +1,50 @@
+=== kapor_na_cierno_so_slivkovou_omackou
+nazov: Kapor na čierno so slivkovou omáčkou
+pod: ryby
+vytazok: 4 porcie | porcie: 4 | scale: free
+stranka: cas=1 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/kapor-na-cierno-so-slivkovou-omackou | Kuchyňa Lidla | Roman Paulus |  | 
+jazyk: sk
+[suroviny]
+## Omáčka
+1 lyžica masla | maslo | maslo | 1 | lyzica | Omáčka
+1 šalotka | šalotka | salotka | 1 | ks | Omáčka
+100 g mrkvy | mrkva | mrkva | 100 | g | Omáčka
+100 ml červeného suchého vína | červené víno | vino_cervene | 100 | ml | Omáčka
+300 g sušených sliviek | sušené slivky | susene_slivky | 300 | g | Omáčka
+50 g hrozienok | hrozienka | hrozienka | 50 | g | Omáčka
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks | Omáčka
+500 ml vody | voda | voda | 500 | ml | Omáčka
+100 g mandlí | mandle | mandle | 100 | g | Omáčka
+50 g pražených lieskových orechov | lieskové oriešky | lieskove_oriesky | 50 | g | Omáčka
+100 g perníku na strúhanie | perník | pernik | 100 | g | Omáčka
+## Kapor
+600 g polovičiek z kapra | kapor | kapor | 600 | g | Kapor
+keramický mlynček s morskou soľou | soľ | sol | 0 |  | Kapor
+keramický mlynček s korením (4 druhy) | mleté korenie | korenie | 0 |  | Kapor
+1 lyžička rasce | rasca | rasca | 1 | lyzicka | Kapor
+keramický mlynček s čili | chilli | chilli | 0 |  | Kapor
+50 g hladkej múky | hladká múka | muka | 50 | g | Kapor
+50 g prepusteného masla | maslo | maslo | 50 | g | Kapor
+5 strúčikov cesnaku | cesnak | cesnak | 5 | ks | Kapor
+1 vetvička čerstvého tymianu | tymian | tymian | 1 | ks | Kapor
+## Praclíková knedľa
+4 praclíky | praclíky | praclik | 4 | ks | Praclíková knedľa
+300 ml plnotučného mlieka | mlieko | mlieko | 300 | ml | Praclíková knedľa
+50 g masla | maslo | maslo | 50 | g | Praclíková knedľa
+100 g šalotky | šalotka | salotka | 100 | g | Praclíková knedľa
+soľ | soľ | sol | 0 |  | Praclíková knedľa
+čierne mleté korenie | mleté čierne korenie | korenie | 0 |  | Praclíková knedľa
+štipka muškátového orechu | muškátový orech | muskat | 1 | stipka | Praclíková knedľa
+10 g petržlenovej vňate | petržlenová vňať | petrzlenova_vnat | 10 | g | Praclíková knedľa
+3 vajcia | vajcia | vajce | 3 | ks | Praclíková knedľa
+[postup]
+### Omáčka
+[Omáčka] Sušené slivky deň vopred zalejeme vodou a necháme cez noc napučať. V rozohriatej panvici rozpustíme maslo, na ktorom speníme nakrájanú šalotku a stredne veľké kocky mrkvy. Do základu nalejeme červené víno, krátko povaríme a pridáme sušené slivky.
+[Omáčka] Ochutíme hrozienkami, citrónovou kôrou, podlejeme vodou a pridáme orechy. Varíme pod pokrievkou na miernom plameni približne 30 minút. Uvarenú omáčku zahustíme nastrúhaným perníkom.
+### Kapor
+[Kapor] Kapra očistíme, nakrájame na menšie filety s kožou a niekoľkokrát prerežeme, aby sme v jedle necítili kosti. Mäso ochutíme soľou, korením a rascou a každý filet zľahka obalíme v múke. Vyprážame na rozpálenej panvici s prepusteným maslom kožou nadol. Pred koncom pečenia pridáme do panvice jemne roztlačené celé strúčiky cesnaku a vetvičku tymianu. Následne rybu otočíme a vypneme plameň.
+### Praclíková knedľa
+[Praclíková knedľa] Praclíky nakrájame na kocky, prelejeme vlažným mliekom a necháme asi 20 minút odstáť. Šalotku nakrájame najemno a zľahka orestujeme v panvici s rozohriatym maslom. Namočené pečivo osolíme, okoreníme, pridáme muškátový orech, vajcia, orestovanú šalotku s maslom, dôkladne premiešame a necháme asi 20 minút odležať. Následne cesto zabalíme do fólie, zakrútime konce a poprepichujeme prípadné bublinky. Následne zabalíme do alobalu. Takto pripravené knedle varíme na miernom plameni vo vode pod pokrievkou asi 25 minút.
+### Servírovanie
+Vyprážaného kapra servírujeme s porciou slivkovej omáčky a knedľou. Prelejeme výpekom a ozdobíme bylinkami.

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, MessageSquare, X } from "lucide-react";
+import { Check, MessageSquare, X } from "../../components/icons";
 import { BottomSheet, CatIcon, PersonAvatar, SheetHeader } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { cx } from "@/components/ui";
@@ -107,7 +107,7 @@ function RequestBody({ group, listId, onClose }: { group: Group; listId: string;
 
   return (
     <>
-      <SheetHeader title={t("ls.wantsToAdd", { name: shortName(group.name) })} sub={`${t("ls.at", { time: at })} · ${tn("shop.itemCount", group.requests.length)}`} onClose={onClose} />
+      <SheetHeader title={t("ls.wantsToAdd", { name: shortName(group.name) })} sub={`${t("ls.at", { time: at })} · ${tn("shop.itemCount", group.requests.length)}`} />
       <div className="sheet-body stack g-16">
         <div className="cells">
           {group.requests.map((r) => (

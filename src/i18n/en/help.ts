@@ -68,7 +68,7 @@ export const enHelp: Record<keyof typeof skHelp, string> = {
   "co.minsight.t": "Good to know",
   "co.minsight.x": "The app compares prices from your receipts and shows where things are cheaper.",
   "co.mrc.t": "Missing receipt",
-  "co.mrc.x": "Shopping trips without a receipt are here. Take a photo and prices are assigned automatically.",
+  "co.mrc.x": "Shopping trips without a receipt are here. Take a photo and prices are assigned automatically; no receipt? Tap None.",
   "co.scan.t": "Photograph a receipt",
   "co.scan.x": "Prices are written to the items and spending adds up by itself.",
   "co.mnotif.t": "To do",
