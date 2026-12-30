@@ -38,13 +38,49 @@ body.kb-typing .bhm-plus { display: none; }
 /* hláška pod ponukou by zakryla bubliny: kým je otvorená, je hore */
 body.plus-open .toast:not(.high).fixed { bottom: auto; top: calc(env(safe-area-inset-top) + .75rem); }
 
-/* ---------- vejár ---------- */
-.plus-fan { position: fixed; z-index: 55; left: 50%; bottom: var(--plus-cy); width: 0; height: 0; touch-action: none; }
-.plus-ring { position: absolute; width: 120px; height: 120px; margin: -60px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--pal-t) / .8); opacity: 0; pointer-events: none; }
-.open .plus-ring { animation: plus-ring .62s var(--plus-out); }
-@keyframes plus-ring { 0% { opacity: .9; transform: scale(.42); } 100% { opacity: 0; transform: scale(3.9); } }
+/* ---------- vejár ----------
+ * .plus-wheel vyrastie z tlačidla; bubliny aj sklenený oblúk (FanArc.tsx) sa v ňom roztvoria okolo jedného stredu a rovnakou
+ * krivkou --plus-open, preto oblúk drží s krajnými bublinami v každom snímku. */
+.plus-fan { --ry: -90px; --plus-open: .62s var(--plus-spring) .07s; position: fixed; z-index: 55; left: 50%; bottom: var(--plus-cy); width: 0; height: 0; touch-action: none; }
+.plus-wheel { position: absolute; width: 0; height: 0; transform: scale(.2); opacity: 0; transition: transform .2s var(--plus-in), opacity .14s .04s; }
+.open .plus-wheel { transform: none; opacity: 1; transition: transform .44s cubic-bezier(.2, .9, .25, 1), opacity .1s; }
+.gone:not(.cards) .plus-wheel { transform: none; transition: opacity .26s; }
+
+.plus-arc { position: absolute; left: 0; top: var(--ry); width: 0; height: 0; pointer-events: none; transition: transform .3s var(--plus-out), opacity .2s; }
+.cards .plus-arc { opacity: 0; transform: scale(1.14); }
+.plus-arc svg { position: absolute; width: 360px; height: 360px; left: -180px; top: -180px; overflow: visible; fill: none; }
+/* výrez = ľavá polovica; pravá je jej zrkadlo. O bod sa prekrývajú, aby hore nebolo vidieť švík. */
+.plus-half { position: absolute; left: -180px; top: -180px; width: 181px; height: 226px; overflow: hidden; }
+.plus-half.r { left: -1px; transform: scaleX(-1); }
+.plus-half > svg { left: 0; top: 0; transform: rotate(90deg); transition: transform .2s var(--plus-in); }
+.open .plus-half > svg { transform: none; transition: transform var(--plus-open); }
+.gone .plus-half > svg { transform: none; transition: none; }
+/* Farby sú kryté (zmiešané s podkladom): priehľadné by sa v mieste prekrytia polovíc sčítali do čiary. */
+.plus-arc :is(.glow, .band) { stroke-linecap: round; }
+.plus-arc .glow { stroke: color-mix(in srgb, rgb(var(--pal-t)) 6%, var(--gl-ground)); stroke-width: 60; }
+.plus-arc .band { stroke: color-mix(in srgb, rgb(var(--pal-t)) 15%, var(--gl-ground)); stroke-width: 44; }
+.plus-arc .rim { stroke: color-mix(in srgb, #fff 40%, var(--gl-ground)); stroke-width: 1.25; }
+.plus-arc .rim.in { stroke: color-mix(in srgb, rgb(var(--pal-t)) 45%, var(--gl-ground)); stroke-width: 1; }
+.plus-arc .dots { stroke: color-mix(in srgb, rgb(var(--pal-t)) 82%, var(--gl-ground)); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 1; stroke-dashoffset: -.5; }
+html.t-l .plus-arc .rim { stroke: rgb(255 255 255); stroke-width: 1.75; }
+html.t-l .plus-arc .rim.in { stroke: color-mix(in srgb, rgb(var(--pal-t)) 36%, var(--gl-ground)); stroke-width: 1; }
+/* svetlo: kĺže sa po dráhe; za koncami oblúka ho skryje výrez */
+.plus-light { position: absolute; left: -180px; top: -180px; width: 360px; height: 182px; overflow: hidden; opacity: 0; transition: opacity .16s; }
+.plus-light > svg { left: 0; top: 0; transform: rotate(0deg); }
+.open .plus-light > svg { transform: rotate(var(--la)); transition: transform .62s cubic-bezier(.3, .8, .3, 1) .12s; }
+.open .plus-light.on { opacity: 1; transition: opacity .3s .14s; }
+.drag .plus-light > svg { transition: transform .26s var(--plus-out); }
+.drag .plus-light.on { transition: opacity .12s; }
+.gone .plus-light { opacity: 1; }
+.gone .plus-light > svg { transform: rotate(var(--la)); }
+.plus-light stop { stop-color: var(--acc); }
+.plus-light path { stroke: url(#plus-lg); }
+.plus-light .beam { stroke-width: 44; opacity: .42; }
+.plus-light .edge { stroke-width: 2.5; }
+.plus-light .core { stroke-width: 3; }
+
 .plus-lay { --ox: var(--px, 0px); --oy: var(--py, 0px); visibility: hidden; outline: 0; transition: visibility 0s .2s; }
-.bhm-plus:not(.open) .plus-lay { --ox: 0px; --oy: 0px; }
+.bhm-plus:not(.open) .plus-lay { --ox: 0px; --oy: 0px; --pa: 0deg; }
 .plus-lay.on { visibility: visible; transition-delay: 0s; }
 .bhm .plus-lay > h2 { position: absolute; left: -170px; width: 340px; top: var(--y); margin: 0; text-align: center; font-size: 23px; line-height: 28px; font-weight: 720; letter-spacing: -.6px; color: var(--fg); opacity: 0; transform: translateY(10px); transition: opacity .12s, transform .12s; pointer-events: none; }
 .bhm .plus-lay.on > h2 { opacity: 1; transform: none; transition: opacity .24s .1s, transform .42s var(--plus-out) .1s; }
@@ -55,28 +91,44 @@ body.plus-open .toast:not(.high).fixed { bottom: auto; top: calc(env(safe-area-i
 .drag .plus-lay .plus-tip:not(.say) { opacity: 0; }
 .plus-lay.on .plus-tip.say { bottom: 62px; transition: opacity .16s; }
 
-/* Vonkajší prvok ide vodorovne plynulo, vnútorný zvisle s pružinou: dráha bubliny je preto oblúk, nie priamka. */
-.bhm .plus-b { position: absolute; left: -48px; top: -34px; width: 96px; pointer-events: none; transform: translateX(var(--ox)); transition: transform .18s var(--plus-in); }
-.plus-b > button { width: 100%; outline: 0; display: grid; justify-items: center; gap: 8px; opacity: 0; transform: translateY(var(--oy)) scale(.22); transition: transform .18s var(--plus-in), opacity .12s; }
-.bhm .plus-lay.on .plus-b { transform: translateX(var(--x)); transition: transform .46s var(--plus-out) calc(var(--i) * 26ms); }
-.plus-lay.on .plus-b > button { pointer-events: auto; opacity: 1; transform: translateY(var(--y)); transition: transform .56s var(--plus-spring) calc(var(--i) * 26ms), opacity .14s calc(var(--i) * 26ms); }
-/* bublina, z ktorej sa otvoril ďalší výber, ostane na mieste a rozplynie sa; jej možnosti vyletia práve z nej */
-.bhm .plus-lay.deep .plus-b.src { transform: translateX(var(--x)); }
+/* Bublina na dráhe: vonkajší prvok sa otáča okolo stredu oblúka, vnútorný rovnako späť – bublina ide po oblúku a stojí rovno. */
+.bhm .plus-b { position: absolute; pointer-events: none; }
+.plus-b > button { outline: 0; }
+.bhm .plus-a { left: 0; top: var(--ry); width: 0; height: 0; transform: rotate(var(--pa, 0deg)); transition: transform .2s var(--plus-in); }
+.plus-a > button { position: absolute; left: calc(-48px + var(--dx)); top: calc(-34px - var(--r) + var(--dy)); width: 96px; display: grid; justify-items: center; gap: 8px; transform-origin: 48px 34px;
+  opacity: 0; transform: rotate(calc(-1 * var(--pa, 0deg))); scale: .5; transition: transform .2s var(--plus-in), scale .2s var(--plus-in), opacity .14s; }
+.bhm .plus-lay.on .plus-a { transform: rotate(var(--a)); transition: transform var(--plus-open); }
+.plus-lay.on .plus-a > button { pointer-events: auto; opacity: 1; transform: rotate(calc(-1 * var(--a))); scale: 1; transition: transform var(--plus-open), scale .42s var(--plus-out), opacity .14s; }
+/* názvy až keď sú bubliny od seba – v zväzku by sa prekrývali */
+.plus-a .l { opacity: 0; transition: opacity .1s; }
+.plus-lay.on .plus-a .l { opacity: 1; transition: opacity .2s .15s; }
+.plus-lay:is(.deep, .bye) .plus-a .l { opacity: 1; }
+/* druhý výber sa rozbehne po dráhe z bubliny, na ktorú človek ťukol; prvý zatiaľ zmizne na mieste */
+.bhm .plus-lay:is(.deep, .bye) .plus-a { transform: rotate(var(--a)); transition: none; }
+.plus-lay:is(.deep, .bye) .plus-a > button { transform: rotate(calc(-1 * var(--a))); scale: .8; transition: scale .22s var(--plus-out), opacity .14s; }
+.plus-lay:is(.deep, .bye) .plus-a.src > button { scale: 1.16; transition: scale .28s var(--plus-out), opacity .22s; }
 /* vybraná akcia: ponuka sa rozplynie tam, kde je (nevracia sa do tlačidla), a pod prstom už nabieha okno */
 .plus-lay.bye { visibility: visible; transition: none; }
-.bhm .plus-lay.bye .plus-b { transform: translateX(var(--x)); transition: none; }
-.plus-lay.bye .plus-b > button { opacity: 0; transform: translateY(var(--y)) scale(.94); transition: transform .22s var(--plus-out), opacity .14s; }
-.plus-lay.bye .plus-b.src > button { transform: translateY(var(--y)) scale(1.14); transition: transform .28s var(--plus-out), opacity .24s; }
-.plus-lay.deep .plus-b.src > button { opacity: 0; transform: translateY(var(--y)) scale(1.18); transition: transform .24s var(--plus-out), opacity .18s; }
+
+/* karty diktovania vyletia z bubliny „Nadiktovať nákup“ na svoje miesto */
+.bhm .plus-t { transform: translateX(var(--ox)); transition: transform .18s var(--plus-in); }
+.plus-t > button { width: 100%; opacity: 0; transform: translateY(var(--oy)) scale(.22); transition: transform .18s var(--plus-in), opacity .12s; }
+.bhm .plus-lay.on .plus-t { transform: translateX(var(--x)); transition: transform .46s var(--plus-out) calc(var(--i) * 26ms); }
+.plus-lay.on .plus-t > button { pointer-events: auto; opacity: 1; transform: translateY(var(--y)); transition: transform .56s var(--plus-spring) calc(var(--i) * 26ms), opacity .14s calc(var(--i) * 26ms); }
+.bhm .plus-lay.bye .plus-t { transform: translateX(var(--x)); transition: none; }
+.plus-lay.bye .plus-t > button { transform: translateY(var(--y)) scale(.94); transition: transform .22s var(--plus-out), opacity .14s; }
+.plus-lay.bye .plus-t.src > button { transform: translateY(var(--y)) scale(1.05); transition: transform .28s var(--plus-out), opacity .24s; }
 .plus-b .c { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; color: var(--acc); background: var(--g-panel); box-shadow: var(--g-glint); transition: transform .26s var(--plus-spring), background-color .15s, color .15s, opacity .15s; }
 .bhm .plus-b .c .ico { width: 30px; height: 30px; }
 /* dvojslovný názov vždy na dva riadky (šírka najdlhšieho slova) */
 .plus-b .l { width: min-content; min-width: 68px; font-size: 15px; line-height: 18px; font-weight: 640; letter-spacing: -.2px; text-align: center; color: var(--fg); }
-.plus-b.top .c { background: linear-gradient(170deg, rgb(255 255 255 / .22), transparent 55%), var(--g-action); color: var(--g-on); box-shadow: inset 0 1px 1px rgb(255 255 255 / .5), 0 12px 24px -12px rgb(var(--pal-t) / .75); }
+/* krytá bublina: dráha pod ňou nepresvitá */
+.bhm .plus-a .c { background: linear-gradient(155deg, #ffffff16, transparent 70%), linear-gradient(var(--glass2), var(--glass2)), var(--gl-ground); }
+.bhm .plus-b.top .c { background: linear-gradient(170deg, rgb(255 255 255 / .22), transparent 55%), var(--g-action); color: var(--g-on); box-shadow: inset 0 1px 1px rgb(255 255 255 / .5), 0 12px 24px -12px rgb(var(--pal-t) / .75); }
 .plus-b:active .c { transform: scale(.93); }
 .bhm .plus-b > button:focus-visible .c, .bhm .plus-t > button:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
-.plus-b.hot .c { transform: scale(1.2); background: var(--fg); color: var(--gl-ground); }
-.drag .plus-lay.on .plus-b:not(.hot) .c { transform: scale(.93); opacity: .85; }
+.bhm .plus-b.hot .c { transform: scale(1.2); background: var(--fg); color: var(--gl-ground); }
+.drag .plus-lay.on .plus-b:not(.hot) .c { transform: scale(.93); }
 
 /* karty „Kam to nadiktuješ?“: najbližší nákup je najnižšie, hneď pri prste */
 .bhm .plus-b.plus-t { left: calc(var(--cw) / -2); width: var(--cw); top: -32px; }
@@ -144,10 +196,10 @@ html:root.g .bhm .vx-target { height: 52px; justify-content: space-between; gap:
 .bhm .rc-trip .ico { width: 13px; height: 13px; flex: none; opacity: .8; }
 
 @media (prefers-reduced-motion: reduce) {
-  .open .plus-ring { animation: none; }
-  .bhm .plus-b, .plus-b > button, .bhm .plus-lay.on .plus-b, .plus-lay.on .plus-b > button, .bhm .plus-lay > h2, .bhm .plus-lay.on > h2, .plus-tip, .plus-btn, .plus-btn :is(.fi, .w) { transition: opacity .15s; }
+  .plus-wheel, .open .plus-wheel, .gone .plus-wheel { transform: none; transition: opacity .15s; }
+  .plus-arc, .plus-half > svg, .open .plus-half > svg, .plus-light > svg, .open .plus-light > svg { transition: none; }
+  .bhm .plus-b, .plus-b > button, .bhm .plus-lay.on .plus-b, .plus-lay.on .plus-b > button, .plus-lay:is(.deep, .bye) .plus-b > button, .bhm .plus-lay > h2, .bhm .plus-lay.on > h2, .plus-tip, .plus-btn, .plus-btn :is(.fi, .w) { transition: opacity .15s; }
   .plus-lay, .plus-lay.on { transition: none; }
-  .plus-lay.bye .plus-b > button, .plus-lay.bye .plus-b.src > button { transform: translateY(var(--y)); }
   .bhm .vx.from { animation: plus-fade .2s; }
   .bhm .vx-target > span { animation: none; }
 }

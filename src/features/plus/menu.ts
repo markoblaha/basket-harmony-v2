@@ -1,41 +1,41 @@
 /**
  * Mapa stredného tlačidla „Pridať“ (vejár) a výpočet, ktorú bublinu človek prstom mieni.
  * Prvý ťuk hovorí ČO pridať, druhý AKO (bloček, recept) alebo KAM (diktovanie). Nová možnosť = nový riadok v LEVELS.
- * Súradnice sú od stredu tlačidla (x doprava, y hore záporné), v bodoch pre displej široký aspoň 376 px;
- * na užšom sa vejár vodorovne stiahne (fanScale).
+ * Bubliny všetkých úrovní ležia na jednej polkružnici (FanArc.tsx), preto majú len uhol od zvislice (doprava kladný).
+ * Vypočítané súradnice sú od stredu tlačidla (x doprava, y hore záporné); na užšom displeji má kružnica menší polomer.
  */
 import type { Key } from "@/i18n";
 
 export type Level = "main" | "voice" | "receipt" | "recipe";
 /** Čo sa pri pustení prsta alebo ťuknutí vykoná. `to:<id>` = diktovať do zoznamu, to:new = nový, to:more = ďalšie zoznamy. */
 export type Act = "voice" | "list" | "receipt" | "recipe" | "sum" | "scan" | "upload" | "rphoto" | "rshot" | "rlink" | "rtext" | `to:${string}`;
-export type Bubble = { id: Act; icon: string; label: Key; x: number; y: number; /** hlavná možnosť úrovne (plná farba) */ top?: boolean };
+export type Bubble = { id: Act; icon: string; label: Key; a: number; /** hlavná možnosť úrovne (plná farba) */ top?: boolean };
 
 export const LEVELS: Record<Exclude<Level, "voice">, { title: Key; items: Bubble[] }> = {
   main: {
     title: "plus.main",
     items: [
-      { id: "voice", icon: "microphone", label: "plus.voice", x: -138, y: -92, top: true },
-      { id: "list", icon: "list-bullets", label: "plus.list", x: -54, y: -216 },
-      { id: "receipt", icon: "receipt", label: "plus.receipt", x: 54, y: -216 },
-      { id: "recipe", icon: "cooking-pot", label: "plus.recipe", x: 138, y: -92 },
+      { id: "voice", icon: "microphone", label: "plus.voice", a: -90, top: true },
+      { id: "list", icon: "list-bullets", label: "plus.list", a: -23 },
+      { id: "receipt", icon: "receipt", label: "plus.receipt", a: 23 },
+      { id: "recipe", icon: "cooking-pot", label: "plus.recipe", a: 90 },
     ],
   },
   receipt: {
     title: "plus.receiptHow",
     items: [
-      { id: "sum", icon: "currency-eur", label: "plus.sum", x: -122, y: -118 },
-      { id: "scan", icon: "camera", label: "plus.scan", x: 0, y: -206, top: true },
-      { id: "upload", icon: "upload-simple", label: "plus.upload", x: 122, y: -118 },
+      { id: "sum", icon: "currency-eur", label: "plus.sum", a: -90 },
+      { id: "scan", icon: "camera", label: "plus.scan", a: 0, top: true },
+      { id: "upload", icon: "upload-simple", label: "plus.upload", a: 90 },
     ],
   },
   recipe: {
     title: "plus.recipeHow",
     items: [
-      { id: "rtext", icon: "file-text", label: "plus.rtext", x: -138, y: -92 },
-      { id: "rlink", icon: "link", label: "plus.rlink", x: -54, y: -216 },
-      { id: "rshot", icon: "images", label: "plus.rshot", x: 54, y: -216 },
-      { id: "rphoto", icon: "camera", label: "plus.rphoto", x: 138, y: -92, top: true },
+      { id: "rtext", icon: "file-text", label: "plus.rtext", a: -90 },
+      { id: "rlink", icon: "link", label: "plus.rlink", a: -23 },
+      { id: "rshot", icon: "images", label: "plus.rshot", a: 23 },
+      { id: "rphoto", icon: "camera", label: "plus.rphoto", a: 90, top: true },
     ],
   },
 };
@@ -46,16 +46,20 @@ export function subLevel(id: Act, lists: number): Level | null {
   return id === "voice" && lists > 0 ? "voice" : null;
 }
 
-export const fanScale = (width: number) => Math.min(1, (width / 2 - 50) / 138);
+/** Polomer dráhy a výška jej stredu nad stredom tlačidla. */
+const RADIUS = 138;
+export const ARC_Y = -90;
+export const fanRadius = (width: number) => Math.round(Math.min(RADIUS, width / 2 - 50));
 
 /** Miesto bubliny pre trafenie: stred a polovičné rozmery. */
 export type Spot = { id: Act; x: number; y: number; w: number; h: number };
 export type FanLevel = { spots: Spot[]; top: number };
 
 export function levelGeo(level: Exclude<Level, "voice">, width: number): FanLevel {
-  const k = fanScale(width);
+  const r = fanRadius(width);
   const items = LEVELS[level].items;
-  return { spots: items.map((b) => ({ id: b.id, x: Math.round(b.x * k), y: b.y, w: 33, h: 33 })), top: Math.min(...items.map((b) => b.y)) - 84 };
+  const rad = (b: Bubble) => (b.a * Math.PI) / 180;
+  return { spots: items.map((b) => ({ id: b.id, x: Math.round(r * Math.sin(rad(b))), y: Math.round(ARC_Y - r * Math.cos(rad(b))), w: 33, h: 33 })), top: ARC_Y - r - 74 };
 }
 
 /** Karty „Kam to nadiktuješ?“: najbližší zoznam je najnižšie (pri prste), nad ním ďalšie, navrchu Nový zoznam. */

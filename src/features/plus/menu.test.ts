@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ICONS } from "@/mockup/icons";
 import { EXTRA_ICONS } from "@/mockup/icons-extra";
-import { LEVELS, aimByAngle, cardWidth, distTo, fanScale, levelGeo, nearest, subLevel, voiceGeo } from "./menu";
+import { LEVELS, aimByAngle, cardWidth, distTo, fanRadius, levelGeo, nearest, subLevel, voiceGeo } from "./menu";
 
 const WIDTHS = [320, 360, 375, 390, 430];
 
@@ -31,10 +31,10 @@ describe("vejár tlačidla Pridať", () => {
 
   it("ťuk tesne vedľa bubliny ju ešte trafí, ďalej nie", () => {
     const { spots } = levelGeo("receipt", 390);
-    expect(nearest(spots, 0, -206, 34)).toBe("scan");
-    expect(nearest(spots, 0, -206 - 33 - 30, 34)).toBe("scan");
-    expect(nearest(spots, 0, -206 - 33 - 40, 34)).toBeNull();
-    expect(distTo(spots[1]!, 10, -200)).toBe(0);
+    expect(nearest(spots, 0, -228, 34)).toBe("scan");
+    expect(nearest(spots, 0, -228 - 33 - 30, 34)).toBe("scan");
+    expect(nearest(spots, 0, -228 - 33 - 40, 34)).toBeNull();
+    expect(distTo(spots[1]!, 10, -222)).toBe(0);
   });
 
   it("diktovanie: najbližší zoznam je najnižšie, najviac tri a nad nimi Nový (a Ďalšie)", () => {
@@ -56,7 +56,15 @@ describe("vejár tlačidla Pridať", () => {
   });
 
   it("na bežnom iPhone sa vejár nezmenšuje", () => {
-    expect(fanScale(390)).toBe(1);
-    expect(fanScale(320)).toBeLessThan(0.8);
+    expect(fanRadius(390)).toBe(138);
+    expect(fanRadius(320)).toBe(110);
+  });
+
+  it("krajné bubliny každej úrovne stoja na koncoch oblúka, ktorý ich spája", () => {
+    for (const lv of Object.values(LEVELS)) {
+      const a = lv.items.map((b) => b.a);
+      expect([a[0], a.at(-1)]).toEqual([-90, 90]);
+      expect([...a].sort((x, y) => x - y)).toEqual(a);
+    }
   });
 });
