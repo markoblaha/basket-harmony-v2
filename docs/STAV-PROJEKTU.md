@@ -1,11 +1,28 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 30. 12. 2026 (nový vzhľad celej appky „dotiahnuté sklo“); 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 30. 12. 2026 (tlačidlo Pridať namiesto mikrofónu; nový vzhľad celej appky „dotiahnuté sklo“); 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Tlačidlo Pridať – vejár namiesto mikrofónu (30. 12., schválené majiteľom aj s 5 doladeniami, testovacia; bez zmeny DB):**
+- *Logika:* prvý ťuk = ČO (nadiktovať nákup, nový zoznam, bloček, recept), druhý = AKO alebo KAM. Podržanie a pustenie = hneď
+  diktovanie do najbližšieho nákupu; dá sa aj jedným ťahom cez bubliny. Tlačidlo len pridáva, obrazovku neprepína. Bubliny a poradie
+  sú rovnaké na každej záložke (rozhodnutie majiteľa – ďalšie nepridávať). Slovo „Pridať“ je v tlačidle, nie pod ním; celé je v lište.
+- *Kód:* `src/features/plus/` – `menu.ts` (mapa bublín a mierenie prstom), `AddFan.tsx` (vejár, gestá), `AddHub.tsx` (čo ktorá bublina
+  spustí), `SumSheet.tsx`; štýly `src/styles/plus.css`. Z iného miesta sa otvára `openAdd("receipt")` („+“ vo Výdavkoch).
+  iPhone pustí mikrofón a výber súboru len priamo z dotyku – akcia po ťahu preto beží v `touchend`, nie v časovači.
+- *Diktovanie:* `VoiceHost.tsx` (otvára `openVoice()`), hlavička = jeden riadok „Lidl · sobota 2. 1.“; deň sa berie z reči (`splitDay`),
+  nový zoznam má to isté okno ako v Nákupoch (`NewListSheet`), predvolený deň je všade zajtra. „Hotovo“ počká na poslednú vetu. Po uložení
+  človek ostane, kde bol, a hláška má Vrátiť + Otvoriť; po Vrátiť sa položky dajú poslať inam. Žiadosť nakupujúcemu sa vrátiť nedá.
+- *Bloček:* pri fotení aj kontrole fotiek je vidieť „Nákup: nájde sa sám ▾“ a dá sa vybrať; po prečítaní upozornenie povie, pri ktorom
+  nákupe skončil, s tlačidlom Zmeniť. *Suma:* ponúkne posledné nákupy bez bločku, inak za čo/kedy/kategória; Vrátiť ju zmaže.
+  Starý „Ručný výdavok“ (`AddFlow.tsx`) je zrušený, všade je `SumSheet`.
+- *Popri tom:* Recepty → Moje → „Nadiktovať“ otváralo vloženie odkazu; teraz je tam „Text“.
+- *Testy:* `testy/pridat.cjs` (nový) a `testy/hlas.cjs` (upravený na nový postup). **Neoverené:** skutočný iPhone (podržanie, ťah,
+  mikrofón, ponuka Nahrať bloček) a upozornenie po prečítaní bločku (stojí volanie AI). Ukážka v Pomoci má ešte starý vzhľad s mikrofónom.
 
 **Nový vzhľad celej appky (30. 12., návrh schválený majiteľom, testovacia; do `main` a ostrej DB nič):**
 - *Základ:* stavba a funkcie z V2, na ne vizuálna nadstavba `src/styles/glass.css` (načíta sa posledná v `main.tsx`; triedy `gl-*`,
   premenné `--gl-*`/`--g-*`, farby cez rolu témy). Ďalšie úpravy vzhľadu patria sem, nie do generovaného `mockup.css`.
-- *Lišta a hlavička:* spodná lišta je plný pás s čiarkou nad aktívnou záložkou, mikrofón ostal v strede (výmena za „Pridať“ nerozhodnutá).
+- *Lišta a hlavička:* spodná lišta je plný pás s čiarkou nad aktívnou záložkou, v strede tlačidlo Pridať (nižšie).
   Záložky majú veľký názov vľavo, akcie a avatar (otvorí Viac) vpravo (`MkHeader sub`); otáznik je len na vnútorných obrazovkách,
   nápovedy záložiek zapína `useHelpFor`. Skupiny kariet: `Tray` (`solo` = jedna karta).
 - *Domov:* najbližší nákup, najviac 2 ďalšie + „Všetky (n)“; nákup bez bločku do 3 dní má kartu navrchu (Odfotiť / Zadať sumu / Nemám).

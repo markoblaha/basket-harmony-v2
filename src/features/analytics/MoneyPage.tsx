@@ -7,12 +7,11 @@ import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { ErrorState } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
-import { ManualExpenseSheet } from "@/features/receipts/AddFlow";
+import { openAdd } from "@/features/plus/AddFan";
 import { errorMessage } from "@/lib/errors";
 import { formatCalendarDate, formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB, MkHeader, Seg, Tray } from "@/mockup/ui";
-import { Sheet } from "@/mockup/Sheet";
 import { useHelpFor } from "@/features/help/Help";
 import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
 import { useEstimateAccuracy, useMissingSizes, useOverview, usePackReview, type Overview } from "./api";
@@ -64,13 +63,11 @@ export function MoneyPage() {
   const acc = useEstimateAccuracy(household.id).data ?? [];
   const [budgetOpen, setBudgetOpen] = useState(false);
   // Ručný výdavok bez bločku (trh, hotovosť…) – priamo z Výdavkov, kam patrí.
-  const [manualOpen, setManualOpen] = useState(false);
   const [lens, setLens] = useState<"cat" | "store">("cat");
   const [dsel, setDsel] = useState<string | null>(null);
   const [allCats, setAllCats] = useState(false);
   const [food, setFood] = useState(false);
   const [allStores, setAllStores] = useState(false);
-  const [addOpen, setAddOpen] = useState(false);
   const o = ov.data;
   const cats = moneyRows(o?.categories ?? []);
   const total = o?.total ?? 0;
@@ -248,7 +245,7 @@ export function MoneyPage() {
         right={
           <>
             <IB n="magnifying-glass" label={t("mn.search")} onClick={() => navigate("/analytics/products")} />
-            <IB n="plus" label={t("mn.add")} onClick={() => setAddOpen(true)} />
+            <IB n="plus" label={t("mn.add")} onClick={() => openAdd("receipt")} />
           </>
         }
       >
@@ -388,31 +385,7 @@ export function MoneyPage() {
           )}
         </div>
       </div>
-      <Sheet open={addOpen} onClose={() => setAddOpen(false)} label={t("mn.add")}>
-        <div className="sh-head">
-          <h2>{t("mn.add")}</h2>
-        </div>
-        <div className="sh-body">
-          <div className="menu">
-            <button type="button" onClick={() => navigate("/scan")}>
-              <I n="camera" />
-              {t("sp.photo")}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setAddOpen(false);
-                setManualOpen(true);
-              }}
-            >
-              <I n="pencil-simple" />
-              {t("mn.addManual")}
-            </button>
-          </div>
-        </div>
-      </Sheet>
       <BudgetSheet key={String(budget)} open={budgetOpen} onClose={() => setBudgetOpen(false)} budget={budget} spent={per === "month" ? total : 0} />
-      <ManualExpenseSheet open={manualOpen} onClose={() => setManualOpen(false)} householdId={household.id} />
     </div>
   );
 }

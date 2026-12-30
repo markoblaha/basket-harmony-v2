@@ -97,14 +97,21 @@ function useLiveCamera(active: boolean) {
 
 export function ReceiptCapture({
   title,
-  sub,
+  trip,
+  onTrip,
+  files,
   busy,
   error,
   onClose,
   onSubmit,
 }: {
   title: string;
-  sub: string | null;
+  /** Ku ktorému nákupu bloček pôjde (názov, alebo že ho appka nájde sama); null = niet z čoho vyberať. */
+  trip: string | null;
+  /** Zmeniť nákup. */
+  onTrip: () => void;
+  /** Fotky vybraté ešte pred otvorením obrazovky (Nahrať bloček) – začne sa kontrolou. */
+  files?: File[];
   /** Fotky sa práve nahrávajú. */
   busy: boolean;
   error: string;
@@ -112,7 +119,7 @@ export function ReceiptCapture({
   onSubmit: (files: File[]) => void;
 }) {
   const [pages, setPages] = useState<Page[]>([]);
-  const [mode, setMode] = useState<"camera" | "review">("camera");
+  const [mode, setMode] = useState<"camera" | "review">(files?.length ? "review" : "camera");
   const [retake, setRetake] = useState<number | null>(null);
   const [cur, setCur] = useState(0);
   const [flash, setFlash] = useState(0);
@@ -122,7 +129,10 @@ export function ReceiptCapture({
   const gallery = useRef<HTMLInputElement>(null);
   const pager = useRef<HTMLDivElement>(null);
   const urls = useRef<string[]>([]);
-  useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
+  useEffect(() => {
+    if (files?.length) setPages(files.slice(0, MAX_PAGES).map(toPage));
+    return () => urls.current.forEach((u) => URL.revokeObjectURL(u));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Chyba nahrávania (napr. bez signálu) → späť na kontrolu fotiek, kde je Skúsiť znova.
   useEffect(() => {
     if (error && pages.length) setMode("review");
@@ -225,6 +235,14 @@ export function ReceiptCapture({
     </div>
   );
 
+  const tripPill = trip && (
+    <button type="button" className="rc-trip" onClick={onTrip} disabled={busy} aria-haspopup="dialog">
+      <span>{t("sc.tripTo")}</span>
+      <b>{trip}</b>
+      <I n="caret-down" w="bold" />
+    </button>
+  );
+
   if (mode === "review") {
     const n = pages.length;
     return (
@@ -237,7 +255,7 @@ export function ReceiptCapture({
             </button>
             <div className="rc-tt">
               <b>{t("sc.reviewT")}</b>
-              <span>{n > 1 ? t("sc.pageOf", { i: cur + 1, n }) : sub ?? title}</span>
+              {n > 1 && <span>{t("sc.pageOf", { i: cur + 1, n })}</span>}
             </div>
             <span className="rc-sp" />
           </header>
@@ -310,7 +328,8 @@ export function ReceiptCapture({
                 {error}
               </p>
             )}
-            <button type="button" className="rc-go" disabled={busy} onClick={() => onSubmit(pages.map((p) => p.file))}>
+            {tripPill}
+            <button type="button" className="rc-go" disabled={busy || !n} onClick={() => onSubmit(pages.map((p) => p.file))}>
               {busy ? <span className="rc-spin" aria-hidden="true" /> : <I n="check-circle" w="fill" />}
               {busy ? t("sc.uploading") : error ? t("sc.retry") : tn("sc.readPages", n)}
             </button>
@@ -328,7 +347,7 @@ export function ReceiptCapture({
     retake !== null ? t("sc.tipRetake", { n: retake + 1 }) : pages.length ? t("sc.tipNext", { n: pages.length + 1 }) : t("sc.tip");
   return (
     <div className="bhm bhm-full">
-      <div className="rcap rc-cam">
+      <div className={`rcap rc-cam${trip ? " trip" : ""}`}>
         {inputs}
         <video ref={cam.setVideo} className={`rc-video${live ? " on" : ""}`} playsInline muted autoPlay aria-hidden="true" />
         {cam.state === "starting" && (
@@ -371,7 +390,6 @@ export function ReceiptCapture({
           </button>
           <div className="rc-tt">
             <b>{title}</b>
-            {sub && <span>{sub}</span>}
           </div>
           {cam.torch !== null ? (
             <button type="button" className={`rc-round${cam.torch ? " lit" : ""}`} aria-pressed={cam.torch} aria-label={cam.torch ? t("sc.torchOff") : t("sc.torchOn")} onClick={cam.toggleTorch}>
@@ -383,6 +401,7 @@ export function ReceiptCapture({
         </header>
         {live && <div className="rc-tip">{tip}</div>}
         <footer className="rc-bar">
+          {tripPill}
           <button type="button" className="rc-side" onClick={() => gallery.current?.click()} disabled={full}>
             <span className="rc-sidei">
               <I n="images" w="fill" />

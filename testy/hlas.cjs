@@ -3,8 +3,8 @@
  * (Gemini Live) „povie“ pripravené vety a test kontroluje, čo sa objaví v rozdiktovanom zozname:
  *  rozhovor → nič, „Nepridané“ + „Pridať aj tak“ (ťuk pridá) · nákup → položky · „hm“ → nič a bez volania AI ·
  *  „bol som v Bille“ → obchod sa nezmení · 4 vety rozhovoru za sebou → mikrofón sa sám pozastaví ·
- *  zatvorenie a nové otvorenie = prázdny zoznam s ponukou „Obnoviť“ · Hotovo → „Kam uložiť“ (vlastný názov,
- *  „Zatiaľ neviem“) → Nákupy so zvýrazneným novým zoznamom (položky skontroluje aj v DB).
+ *  zatvorenie a nové otvorenie = prázdny zoznam s ponukou „Obnoviť“ · Ďalej → okno Nový zoznam (názov, predvolene
+ *  Zajtra) → položky v DB, obrazovka sa nezmení → „Vrátiť“ zoznam zruší a položky ostanú rozdiktované.
  * Rozbor viet (parse-voice) je predvolene podvrhnutý pripravenými odpoveďami; REAL=1 použije skutočnú funkciu
  * v testovacej DB (stojí ~8 volaní AI). Zapisuje do testovacej DB zoznam „Hlas test …“, na konci ho archivuje.
  *
@@ -140,6 +140,14 @@ const CANNED = {
   const expect = (ok, msg) => {
     if (!ok) throw new Error(msg);
   };
+  /** Pridať → Nadiktovať nákup → Nový zoznam. */
+  const openVoice = async () => {
+    await page.locator(".plus-btn").tap();
+    await page.waitForTimeout(600);
+    await page.locator('.plus-lay.on [data-act="voice"]').tap();
+    await page.waitForTimeout(600);
+    if (await page.locator('.plus-lay.on [data-act="to:new"]').count()) await page.locator('.plus-lay.on [data-act="to:new"]').tap();
+  };
   const names = () => page.locator(".vx-list .vxi b").allInnerTexts();
   const say = (text) => page.evaluate((x) => window.__say.push(x), text);
   const skippedShows = (text) => page.locator(".vx-skip", { hasText: text }).waitFor({ timeout: 15000 });
@@ -155,7 +163,7 @@ const CANNED = {
     await page.evaluate(() => {
       for (const k of Object.keys(localStorage)) if (k.startsWith("bh.voiceDraft.")) localStorage.removeItem(k);
     });
-    await page.locator("nav.tabbar").getByRole("button", { name: "Hlasový nákup" }).click();
+    await openVoice();
     await page.locator(".vx-heard.st-listen, .vx-heard.st-hear").waitFor({ timeout: 15000 });
     expect((await names()).length === 0, "zoznam nie je prázdny");
   });
@@ -224,34 +232,43 @@ const CANNED = {
   await step("zatvorenie a nové otvorenie → prázdny zoznam, „Obnoviť“ vráti 3 položky", async () => {
     await page.getByRole("button", { name: "Zavrieť (zoznam ostane rozdiktovaný)" }).click();
     await page.locator(".vx").waitFor({ state: "detached", timeout: 10000 });
-    await page.locator("nav.tabbar").getByRole("button", { name: "Hlasový nákup" }).click();
+    await openVoice();
     await page.locator(".vx-rest").waitFor({ timeout: 10000 });
     expect((await names()).length === 0, `zoznam nie je prázdny: ${await names()}`);
-    expect((await page.locator(".vx-target").innerText()).includes("nový zoznam"), "cieľ nie je nový zoznam");
+    expect((await page.locator(".vx-target").innerText()).includes("Nový zoznam"), "cieľ nie je nový zoznam");
     const banner = await page.locator(".vx-rest").innerText();
     await page.getByRole("button", { name: "Obnoviť" }).click();
     await page.waitForFunction(() => document.querySelectorAll(".vx-list .vxi b").length === 3, null, { timeout: 5000 });
     return banner.replace(/\s+/g, " ");
   });
   const name = `Hlas test ${new Date().toISOString().slice(5, 16).replace("T", " ")}`;
-  await step(`Hotovo → „Kam uložiť“ → „${name}“, Zatiaľ neviem → Nákupy so zvýraznením`, async () => {
-    await page.locator(".vx-orb").click(); // pauza, nech mikrofón nič nepridá
+  const find = () => fetch(`${API}/rest/v1/shopping_lists?select=id,name,planned_for,is_archived&name=eq.${encodeURIComponent(name)}`, { headers: H }).then((r) => r.json());
+  await step(`Ďalej → Nový zoznam → „${name}“, Zajtra → položky v DB, obrazovka ostane`, async () => {
+    await page.locator(".vx-orb").click({ force: true }); // pauza, nech mikrofón nič nepridá (tlačidlo dýcha, preto force)
+    const url = page.url();
     await page.locator(".vx-done").click();
-    await page.getByRole("heading", { name: "Kam uložiť 3 položky?" }).waitFor({ timeout: 5000 });
-    expect((await page.locator(".vx-later").getAttribute("aria-pressed")) === "true", "„Zatiaľ neviem“ nie je predvolené");
-    await page.getByPlaceholder("Napr. Víkend alebo Grilovačka").fill(name);
+    await page.locator("#nl-name").waitFor({ timeout: 5000 });
+    expect(/Zajtra/.test(await page.locator(".sheet.nl .days .on").innerText()), "predvolený deň nie je Zajtra");
+    await page.locator("#nl-name").fill(name);
     await page.screenshot({ path: path.join(OUT, `${String(n).padStart(2, "0")}-okno.png`) });
-    await page.getByRole("button", { name: `Vytvoriť „${name}“ a pridať` }).click();
-    await page.waitForURL((u) => u.pathname === "/lists", { timeout: 15000 });
-    const card = page.locator(".lcard.lhl", { hasText: name });
-    await card.waitFor({ timeout: 15000 });
-    await page.waitForTimeout(1600);
-    const rows = await fetch(`${API}/rest/v1/shopping_lists?select=id,name&name=eq.${encodeURIComponent(name)}`, { headers: H }).then((r) => r.json());
-    listId = rows[0]?.id ?? null;
+    await page.locator(".sheet.nl .sh-foot button").click();
+    await page.locator(".toast", { hasText: name }).waitFor({ timeout: 15000 });
+    expect(page.url() === url, "zmenila sa obrazovka");
+    listId = (await find())[0]?.id ?? null;
     expect(listId, "zoznam nie je v DB");
     const items = await fetch(`${API}/rest/v1/shopping_list_items?select=name,quantity&list_id=eq.${listId}`, { headers: H }).then((r) => r.json());
     expect(items.length === 3, `v DB: ${JSON.stringify(items)}`);
     return items.map((i) => `${i.name} ${i.quantity ?? ""}`.trim()).join(", ");
+  });
+  await step("Vrátiť → zoznam je zrušený, položky sa dajú poslať inam", async () => {
+    await page.getByRole("button", { name: "Vrátiť" }).click();
+    await page.getByRole("button", { name: "Iný zoznam" }).waitFor({ timeout: 8000 });
+    expect((await find())[0]?.is_archived, "zoznam ostal");
+    await page.getByRole("button", { name: "Iný zoznam" }).click();
+    await page.locator(".sheet.picks .sh-foot button").click();
+    await page.waitForFunction(() => document.querySelectorAll(".vx-list .vxi b").length === 3, null, { timeout: 8000 });
+    await page.getByRole("button", { name: "Zavrieť (zoznam ostane rozdiktovaný)" }).click();
+    await page.locator(".vx").waitFor({ state: "detached", timeout: 10000 });
   });
   await archive();
   listId = null;
@@ -263,7 +280,7 @@ const CANNED = {
     await page.evaluate(() => {
       for (const k of Object.keys(localStorage)) if (k.startsWith("bh.voiceDraft.")) localStorage.removeItem(k);
     });
-    await page.locator("nav.tabbar").getByRole("button", { name: "Hlasový nákup" }).click();
+    await openVoice();
     await page.getByText("zajtra hlas znova pôjde", { exact: false }).waitFor({ timeout: 15000 });
     expect(await page.locator(".vx-orb").isDisabled(), "mikrofón sa dá zapnúť");
     await page.locator(".vx-kbd input").fill("mlieko a chlieb");

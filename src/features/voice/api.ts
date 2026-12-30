@@ -168,7 +168,9 @@ export function interpretAudio(audio: { mime: string; data: string }, items: Dra
   return callParse({ audio, target, items: draftItems(items), vocab: vocab.slice(0, 120) }, 15000);
 }
 
-export type SaveResult = { listId: string; added: number; merged: number; requests: number; created: boolean };
+/** Čo uloženie spravilo s jedným riadkom – podľa toho ho Vrátiť zruší. */
+export type UndoStep = { id: string } & ({ kind: "new" } | { kind: "more"; by: number } | { kind: "was"; quantity: number | null; unit: string | null });
+export type SaveResult = { listId: string; added: number; merged: number; requests: number; created: boolean; steps: UndoStep[] };
 
 /**
  * Hotovo → zoznam v Nákupe, presne ako keby ho niekto vyklikal:
@@ -185,6 +187,7 @@ export function useSaveVoiceList(householdId: string) {
       date,
       items,
       isPrivate = false,
+      storeKey = null,
     }: {
       /** Názov nového zoznamu (pri existujúcom sa nepoužije). */
       name: string;
@@ -193,11 +196,13 @@ export function useSaveVoiceList(householdId: string) {
       items: DraftItem[];
       /** Nový zoznam len pre mňa („Iba ja“). */
       isPrivate?: boolean;
+      /** Obchod nového zoznamu (kľúč) – podľa neho sa odhadujú ceny aj pri vlastnom názve. */
+      storeKey?: string | null;
     }): Promise<SaveResult> => {
       let listId = target ?? undefined;
       const created = !listId;
       if (!listId) {
-        const ins = await supabase.from("shopping_lists").insert({ household_id: householdId, name, planned_for: date, is_private: isPrivate }).select("id").single();
+        const ins = await supabase.from("shopping_lists").insert({ household_id: householdId, name, planned_for: date, is_private: isPrivate, store_key: storeKey }).select("id").single();
         if (ins.error) throw ins.error;
         listId = ins.data.id;
       }
@@ -208,6 +213,7 @@ export function useSaveVoiceList(householdId: string) {
       let added = 0;
       let merged = 0;
       let requests = 0;
+      const steps: UndoStep[] = [];
       // Najstaršia nadiktovaná položka ide do zoznamu prvá (na obrazovke je navrchu najnovšia).
       for (const it of [...items].reverse()) {
         const existing = open.data.find((o) => sameProduct(o.name, it.name) && isCountable(o.unit) && isCountable(it.unit));
@@ -216,6 +222,7 @@ export function useSaveVoiceList(householdId: string) {
           const upd = await supabase.from("shopping_list_items").update({ quantity }).eq("id", existing.id);
           if (upd.error) throw upd.error;
           existing.quantity = quantity;
+          steps.push({ id: existing.id, kind: "more", by: countOf(it.quantity) });
           merged++;
           continue;
         }
@@ -230,10 +237,20 @@ export function useSaveVoiceList(householdId: string) {
           p_client_op_id: it.id,
         });
         if (error) throw error;
-        if ((data as { kind?: string })?.kind === "REQUEST") requests++;
-        else added++;
+        const r = data as { kind: "ITEM" | "REQUEST"; id: string; merged?: boolean; replaced?: boolean; added?: number; prev_quantity?: number | null; prev_unit?: string | null };
+        if (r.kind === "REQUEST") requests++;
+        else {
+          added++;
+          steps.push(
+            r.replaced
+              ? { id: r.id, kind: "was", quantity: r.prev_quantity ?? null, unit: r.prev_unit ?? null }
+              : r.merged
+                ? { id: r.id, kind: "more", by: Number(r.added ?? countOf(it.quantity)) }
+                : { id: r.id, kind: "new" },
+          );
+        }
       }
-      return { listId, added, merged, requests, created };
+      return { listId, added, merged, requests, created, steps };
     },
     onSuccess: (r) => {
       qc.invalidateQueries({ queryKey: listKeys.lists(householdId) });
@@ -244,18 +261,69 @@ export function useSaveVoiceList(householdId: string) {
   });
 }
 
+/**
+ * „Vrátiť“ po uložení: nový zoznam sa zruší (archivuje), v existujúcom zmiznú pridané položky a navýšené množstvá sa
+ * vrátia. Recepty vybrané pri diktovaní idú preč z plánu. Žiadosť poslaná nakupujúcemu sa vrátiť nedá (rozhodne on).
+ */
+export function useUndoVoiceSave(householdId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ r, recipeKeys }: { r: SaveResult; recipeKeys: string[] }) => {
+      if (recipeKeys.length) {
+        const plans = await supabase.from("recipe_plans").select("id").eq("household_id", householdId).eq("list_id", r.listId).eq("status", "PENDING").in("recipe_key", recipeKeys);
+        if (plans.error) throw plans.error;
+        for (const p of plans.data) {
+          const { error } = await supabase.rpc("remove_recipe_plan", { p_plan_id: p.id, p_item_ids: [] });
+          if (error) throw error;
+        }
+      }
+      if (r.created) {
+        const { error } = await supabase.from("shopping_lists").update({ is_archived: true }).eq("id", r.listId);
+        if (error) throw error;
+        return;
+      }
+      const gone = r.steps.filter((s) => s.kind === "new").map((s) => s.id);
+      if (gone.length) {
+        const { error } = await supabase.from("shopping_list_items").delete().in("id", gone).eq("status", "OPEN");
+        if (error) throw error;
+      }
+      // Od posledného po prvý: jeden riadok sa mohol pri ukladaní zmeniť viackrát.
+      for (const s of [...r.steps].reverse()) {
+        if (s.kind === "new") continue;
+        let patch: { quantity: number | null; unit?: string | null };
+        if (s.kind === "was") patch = { quantity: s.quantity, unit: s.unit };
+        else {
+          const now = await supabase.from("shopping_list_items").select("quantity").eq("id", s.id).maybeSingle();
+          if (now.error) throw now.error;
+          if (!now.data) continue;
+          patch = { quantity: Math.max(0, Number((countOf(now.data.quantity) - s.by).toFixed(3))) || null };
+        }
+        const { error } = await supabase.from("shopping_list_items").update(patch).eq("id", s.id);
+        if (error) throw error;
+      }
+    },
+    onSettled: (_d, _e, { r }) =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: listKeys.lists(householdId) }),
+        qc.invalidateQueries({ queryKey: listKeys.items(r.listId) }),
+        qc.invalidateQueries({ queryKey: listKeys.stats(householdId) }),
+        qc.invalidateQueries({ queryKey: ["recipe-plans"] }),
+      ]),
+  });
+}
+
 // ------------------------------------------------------------------ rozpracovaný zoznam
 
 /**
  * store "" = zatiaľ bez obchodu; name = vlastný názov nového zoznamu; targetListId = pridávanie do existujúceho
- * zoznamu; decided = kam uložiť už bolo vybrané; date = YYYY-MM-DD.
+ * zoznamu; date = YYYY-MM-DD, "" = deň ešte nezaznel.
  */
 export type Draft = {
   store: string;
   name?: string;
   date: string;
   targetListId: string | null;
-  decided?: boolean;
+  isPrivate?: boolean;
   items: DraftItem[];
   recipes?: VoicePlan[];
   savedAt: number;

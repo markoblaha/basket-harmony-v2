@@ -21,7 +21,7 @@ import { Btn } from "@/mockup/kit";
 import { Skeleton } from "@/components/ui";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
-import { ImportSheet } from "./ImportSheet";
+import { ImportSheet, type RecipeSource } from "./ImportSheet";
 import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, mergeIngredients } from "./logic";
 import { EMPTY, activeCount, passes, sortRecipes, useRecipeFilter, type RFilter } from "./filter";
 import { RecipeSearchBar } from "./RecipeFilter";
@@ -110,7 +110,7 @@ export function RecipesPage() {
   const [query, setQuery] = useState(() => params.get("q") ?? "");
   const [more, setMore] = useState(0);
   const [voice, setVoice] = useState(false);
-  const [importing, setImporting] = useState<"photo" | "link" | null>(null);
+  const [importing, setImporting] = useState<RecipeSource | null>(null);
   const [planDay, setPlanDay] = useState<string | null>(null);
   // panel akcií naplánovaného receptu
   const [planOpen, setPlanOpen] = useState<string | null>(null);
@@ -455,10 +455,10 @@ export function RecipesPage() {
                     {t("rk.addLink")}
                     <small>{t("rk.addLinkS")}</small>
                   </button>
-                  <button type="button" onClick={() => setImporting("link")}>
-                    <I n="microphone" />
-                    {t("rk.addVoice")}
-                    <small>{t("rk.addVoiceS")}</small>
+                  <button type="button" onClick={() => setImporting("text")}>
+                    <I n="file-text" />
+                    {t("rk.addText")}
+                    <small>{t("rk.addTextS")}</small>
                   </button>
                 </div>
               </div>

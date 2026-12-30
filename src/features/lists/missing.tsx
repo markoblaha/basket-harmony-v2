@@ -12,6 +12,7 @@ import { I } from "@/mockup/ui";
 import { shortDish } from "@/lib/dishName";
 import { Btn, StoreTile, eur0, listStoreKey, relDay, storeName } from "@/mockup/kit";
 import { Sheet } from "@/mockup/Sheet";
+import { useUndoExpense } from "@/features/receipts/api";
 import { parseAmount } from "@/features/receipts/format";
 import { useAddTripExpense, useListStats, useLists, useSetReceiptLater, useTripItems, type ShoppingList } from "./api";
 import { useEstimator } from "./estimate";
@@ -116,6 +117,7 @@ function useTripEstimate(householdId: string, list: ShoppingList): number | null
 /** Suma nákupu bez bločku: jedno pole, započíta sa do Výdavkov ako zadaná ručne. */
 export function TripSumSheet({ open, onClose, list, householdId }: { open: boolean; onClose: () => void; list: ShoppingList; householdId: string }) {
   const add = useAddTripExpense(householdId);
+  const undo = useUndoExpense();
   const toast = useToast();
   const [text, setText] = useState("");
   const value = parseAmount(text);
@@ -123,8 +125,10 @@ export function TripSumSheet({ open, onClose, list, householdId }: { open: boole
   const submit = async () => {
     if (!ok || add.isPending) return;
     try {
-      await add.mutateAsync({ listId: list.id, amount: value, store: storeName(listStoreKey(list)) });
-      toast.show(t("mn.sumAdded", { sum: formatEuro(value) }), "success");
+      const id = await add.mutateAsync({ listId: list.id, amount: value, store: storeName(listStoreKey(list)) });
+      toast.show(t("mn.sumAdded", { sum: formatEuro(value) }), "success", {
+        undo: () => undo.mutateAsync(id).then(() => toast.show(t("plus.sumUndone")), (e) => toast.show(errorMessage(e), "error")),
+      });
       onClose();
     } catch (e) {
       toast.show(errorMessage(e), "error");

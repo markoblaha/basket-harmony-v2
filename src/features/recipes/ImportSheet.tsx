@@ -10,8 +10,8 @@ import { imageToBase64, readRecipe, useRecipes, type ReadInput, type RecipeDraft
 import { saveDraft } from "./cart";
 import { Cover } from "./common";
 
-type Source = "photo" | "shot" | "link" | "text";
-const SOURCES: { id: Source; icon: typeof Camera }[] = [
+export type RecipeSource = "photo" | "shot" | "link" | "text";
+const SOURCES: { id: RecipeSource; icon: typeof Camera }[] = [
   { id: "photo", icon: Camera },
   { id: "shot", icon: Smartphone },
   { id: "link", icon: Link2 },
@@ -25,12 +25,15 @@ const PHOTO_KINDS = [
 
 export const uncertainCount = (r: RecipeDraft) => r.ingredients.filter((x) => x.uncertain).length + r.steps.filter((x) => x.uncertain).length;
 
-/** R3 – panel: pridať recept z fotky, snímky, odkazu alebo textu. Číta Gemini, človek len skontroluje. */
-export function ImportSheet({ open, source: initial, onClose }: { open: boolean; source: "photo" | "link"; onClose: () => void }) {
+/**
+ * R3 – panel: pridať recept z fotky, snímky, odkazu alebo textu. Číta Gemini, človek len skontroluje.
+ * `files` = fotky už vybraté inde (tlačidlo Pridať): rovno sa čítajú, bez ďalšieho výberu.
+ */
+export function ImportSheet({ open, source: initial, files, only, onClose }: { open: boolean; source: RecipeSource; files?: File[]; /** zdroj je už vybraný – ponuka ostatných sa ukáže, až keď sa čítanie nepodarí */ only?: boolean; onClose: () => void }) {
   const { household } = useHousehold();
   const navigate = useNavigate();
   const recipes = useRecipes(household.id);
-  const [source, setSource] = useState<Source>(initial);
+  const [source, setSource] = useState<RecipeSource>(initial);
   const [kind, setKind] = useState<(typeof PHOTO_KINDS)[number]["id"]>("book");
   const [link, setLink] = useState("");
   const [text, setText] = useState("");
@@ -50,6 +53,14 @@ export function ImportSheet({ open, source: initial, onClose }: { open: boolean;
     setDraft(null);
   }, [open, initial]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const given = useRef<File[] | null>(null);
+  useEffect(() => {
+    if (!open || !files?.length || given.current === files) return;
+    given.current = files;
+    setPages(files.length);
+    setPhase("reading");
+    void onFiles(files);
+  }, [open, files]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const parts = [
     ...Array.from({ length: pages > 1 ? pages : 0 }, (_, i) => t("rc.read.page", { i: i + 1, n: pages })),
@@ -82,13 +93,14 @@ export function ImportSheet({ open, source: initial, onClose }: { open: boolean;
     }
   }
 
-  async function onFiles(list: FileList | null) {
+  async function onFiles(list: Iterable<File> | null) {
     const files = [...(list ?? [])].slice(0, 6);
     if (!files.length) return;
     try {
       const images = await Promise.all(files.map(imageToBase64));
       void read({ kind: "photo", images }, files.length);
     } catch (e) {
+      setPhase("choose");
       setError(errorMessage(e));
     }
   }
@@ -165,7 +177,7 @@ export function ImportSheet({ open, source: initial, onClose }: { open: boolean;
               <AlertTriangle size={18} /> <span className="t-sm">{error}</span>
             </div>
           )}
-          <div className="cells">
+          {(!only || error) && <div className="cells">
             {SOURCES.map((x) => (
               <button key={x.id} type="button" className="cell" onClick={() => setSource(x.id)} aria-pressed={source === x.id}>
                 <span className="cat-ic" style={source === x.id ? { background: "var(--ink)", color: "var(--on-ink)" } : undefined}>
@@ -178,7 +190,7 @@ export function ImportSheet({ open, source: initial, onClose }: { open: boolean;
                 {source === x.id && <Check size={18} />}
               </button>
             ))}
-          </div>
+          </div>}
 
           {source === "photo" && (
             <div className="stack g-10 anim-rise">

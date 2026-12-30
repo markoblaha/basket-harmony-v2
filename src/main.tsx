@@ -41,6 +41,7 @@ import "./styles/hub.css";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/fraunces";
 import "./styles/glass.css";
+import "./styles/plus.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

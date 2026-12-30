@@ -11,10 +11,12 @@ import { useToast } from "./toast";
 import { useUserId } from "@/features/auth/AuthProvider";
 import { useProfiles } from "@/features/household/api";
 import { listKeys, type Session, type ShoppingList } from "@/features/lists/api";
+import { isMissing } from "@/features/lists/missing";
 import { onHouseholdChange } from "@/features/realtime/useHouseholdRealtime";
 import { getSetting, type NotifKind } from "@/lib/settings";
 import { shortName } from "@/lib/shortName";
 import { formatEuro, t } from "@/i18n";
+import { relDay } from "@/mockup/kit";
 
 type R = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === "string" ? v : "");
@@ -33,6 +35,8 @@ export function useInAppNotices(householdId: string) {
 
   // Posledný známy stav riadkov (živý kanál neposiela starý stav) – aby sa upozornenie neopakovalo.
   const seen = useRef(new Map<string, string>());
+  // Nákup, ku ktorému databáza bloček priradila (príde ako ďalšia zmena toho istého riadku hneď po prečítaní).
+  const tripOf = useRef(new Map<string, string>());
 
   useEffect(() => {
     /** Zmenil sa stav riadku na `to` práve teraz (nie už skôr)? */
@@ -98,6 +102,7 @@ export function useInAppNotices(householdId: string) {
       if (table === "receipts") {
         if (event === "INSERT") seen.current.set(str(row.id), str(row.status));
         if (event !== "UPDATE" || row.uploaded_by !== me) return;
+        if (row.list_id) tripOf.current.set(str(row.id), str(row.list_id));
         // Len prechod zo spracovania (PROCESSING) na hotový stav.
         const cached = qc.getQueryData<{ id: string; status: string }[]>(["receipts", householdId])?.find((r) => r.id === row.id)?.status;
         const before = seen.current.get(str(row.id)) ?? (str(old.status) || cached);
@@ -106,7 +111,20 @@ export function useInAppNotices(householdId: string) {
         const store = str(row.store_name);
         const total = typeof row.total === "number" ? formatEuro(row.total) : "";
         const open = () => navigate(`/receipts/${str(row.id)}`);
-        if (row.status === "OK") toast.notify({ title: t("notice.receiptRead", { store, total }), body: t("notice.receiptReadBody"), onOpen: open });
+        if (row.status === "OK")
+          setTimeout(() => {
+            const all = qc.getQueryData<ShoppingList[]>(listKeys.lists(householdId)) ?? [];
+            const trip = all.find((l) => l.id === tripOf.current.get(str(row.id)));
+            const match = (label: string) => ({ label, run: () => navigate(`/receipts/${str(row.id)}/match`) });
+            // Pri ktorom nákupe bloček skončil, má byť vidieť hneď – appka ho hľadá sama a môže sa pomýliť.
+            const now = Date.now();
+            toast.notify({
+              title: t("notice.receiptRead", { store, total }),
+              body: trip ? t("notice.receiptTrip", { name: trip.name, day: relDay(trip.completed_at ?? new Date()) }) : t("notice.receiptReadBody"),
+              onOpen: open,
+              action: trip ? match(t("notice.receiptChange")) : all.some((l) => isMissing(l, now)) ? match(t("notice.receiptPick")) : undefined,
+            });
+          }, 1200);
         else if (row.status === "NEEDS_REVIEW") toast.notify({ title: t("notice.receiptReview", { store }), body: t("notice.receiptReviewBody"), onOpen: open });
       }
     });

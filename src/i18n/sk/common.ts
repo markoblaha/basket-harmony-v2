@@ -84,6 +84,7 @@ export const skCommon = {
   "common.reload": "Obnoviť",
 
   "common.undo": "Vrátiť",
+  "common.open": "Otvoriť",
   "kit.remove": "Odstrániť",
   "kit.less": "Menej",
   "kit.more": "Viac",
@@ -109,6 +110,9 @@ export const skCommon = {
   "notice.unavailableBody": "Zoznam {list} · ťukni a pridaj to do ďalšieho nákupu",
   "notice.receiptRead": "Bloček prečítaný · {store} {total}",
   "notice.receiptReadBody": "Ťukni a pozri položky",
+  "notice.receiptTrip": "Je pri nákupe {name}, {day}",
+  "notice.receiptChange": "Zmeniť",
+  "notice.receiptPick": "Vybrať nákup",
   "notice.receiptReview": "Bloček treba skontrolovať · {store}",
   "notice.receiptReviewBody": "Niečo nesedí – ťukni a skontroluj",
   "home.nextTrips": "Ďalšie nákupy",

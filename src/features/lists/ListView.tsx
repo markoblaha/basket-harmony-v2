@@ -728,7 +728,7 @@ export function ListView({
           typing={typing}
           onTyping={setTyping}
           onAdd={addAsking}
-          onVoice={() => openVoice(list.id)}
+          onVoice={() => openVoice({ listId: list.id })}
           title={title}
           summary={summary}
           list={winList}

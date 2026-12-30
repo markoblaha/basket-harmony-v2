@@ -85,6 +85,7 @@ export const enCommon: Record<keyof typeof skCommon, string> = {
   "common.reload": "Reload",
 
   "common.undo": "Undo",
+  "common.open": "Open",
   "kit.remove": "Remove",
   "kit.less": "Less",
   "kit.more": "More",
@@ -110,6 +111,9 @@ export const enCommon: Record<keyof typeof skCommon, string> = {
   "notice.unavailableBody": "List {list} · tap to add it to the next shop",
   "notice.receiptRead": "Receipt read · {store} {total}",
   "notice.receiptReadBody": "Tap to see the items",
+  "notice.receiptTrip": "With the trip {name}, {day}",
+  "notice.receiptChange": "Change",
+  "notice.receiptPick": "Pick a trip",
   "notice.receiptReview": "Receipt needs a check · {store}",
   "notice.receiptReviewBody": "Something doesn't add up – tap to check",
   "home.nextTrips": "Next shopping trips",

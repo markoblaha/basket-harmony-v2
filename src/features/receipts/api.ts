@@ -542,6 +542,23 @@ export function useAddManualExpense(householdId: string) {
   });
 }
 
+/**
+ * „Vrátiť“ hneď po zadaní sumy: práve pridaný ručný výdavok sa zmaže. Ak patril k nákupu, databáza ho vráti medzi
+ * nákupy bez bločku (_trip_receipt_changed). Bločky s fotkou takto zmazať nejde (origin).
+ */
+export function useUndoExpense() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("receipts").delete().eq("id", id).eq("origin", "MANUAL");
+      if (error) throw error;
+    },
+    onSettled: () => {
+      for (const key of ["receipts", "receipt", "analytics", "lists"]) qc.invalidateQueries({ queryKey: [key] });
+    },
+  });
+}
+
 // ------------------------------------------------------------------ párovanie s nákupom
 
 export type MatchCandidate = {

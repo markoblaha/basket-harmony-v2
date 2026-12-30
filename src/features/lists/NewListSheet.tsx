@@ -2,8 +2,11 @@
  * Nový zoznam – prenesený z mockupu 1:1 (prototyp/src/lists.jsx NewListSheet): názov, obchod (6 najčastejších,
  * obchod sa rozpozná aj z napísaného názvu), kedy (Dnes / Zajtra / Pozajtra / dátum), kto ho uvidí.
  * Tlačidlo Vytvoriť je vždy viditeľné pod obsahom – netreba rolovať.
+ *
+ * Jediné okno na nový zoznam v appke: z Domova, z Nákupov, z tlačidla Pridať aj z diktovania. Diktovanie ho otvorí
+ * s tým, čo už zaznelo (`initial`), a hodnoty si prevezme cez `onDone` (zoznam založí až s položkami).
  */
-import { useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useToast } from "@/components/toast";
 import { useReceipts } from "@/features/receipts/api";
 import { errorMessage } from "@/lib/errors";
@@ -17,6 +20,8 @@ import { addDays, isoDay } from "./dates";
 /** Obchody na výber, keď domácnosť ešte nemá históriu. */
 const DEFAULT = ["lidl", "kaufland", "tesco", "billa", "dm", "drmax"];
 
+export type NewListValues = { name: string; storeKey: string | null; date: string; isPrivate: boolean };
+
 export function NewListSheet({
   open,
   onClose,
@@ -24,23 +29,55 @@ export function NewListSheet({
   householdName,
   lists,
   onCreated,
+  initial,
+  onDone,
+  doneLabel,
+  onExisting,
 }: {
   open: boolean;
   onClose: () => void;
   householdId: string;
   householdName: string;
   lists: ShoppingList[];
-  onCreated: (id: string) => void;
+  onCreated?: (id: string) => void;
+  /** Čo už je známe (z reči); prázdny deň = Zajtra. Údaj, ktorý zaznie až po otvorení okna, sa doplní. */
+  initial?: { name: string; storeKey: string | null; date: string | null; isPrivate: boolean };
+  /** Namiesto založenia zoznamu odovzdá hodnoty (názov môže byť prázdny). */
+  onDone?: (v: NewListValues) => void;
+  /** Text tlačidla pri `onDone`; dostane názov zoznamu ("" = bez názvu a obchodu). */
+  doneLabel?: (title: string) => string;
+  /** Odkaz „Do existujúceho“ v hlavičke. */
+  onExisting?: () => void;
 }) {
   const toast = useToast();
   const create = useCreateList(householdId);
   const receipts = useReceipts(householdId);
-  const [name, setName] = useState("");
-  const [store, setStore] = useState<string | null>(null);
+  const near = (d: string | null | undefined) => (d ? [0, 1, 2].findIndex((n) => isoDay(addDays(new Date(), n)) === d) : 1);
+  const nameOf = (v?: { name: string; storeKey: string | null }) => v?.name || (v?.storeKey ? STORES[v.storeKey]!.n : "");
+  const [name, setName] = useState(() => nameOf(initial));
+  const [store, setStore] = useState<string | null>(initial?.storeKey ?? null);
   const auto = useRef(false); // obchod vybraný podľa napísaného názvu, nie ťuknutím
-  const [day, setDay] = useState(1);
-  const [date, setDate] = useState(""); // vlastný dátum (RRRR-MM-DD), prednosť pred Dnes/Zajtra
-  const [mine, setMine] = useState(false); // predvolene spoločný zoznam domácnosti
+  const [day, setDay] = useState(() => Math.max(0, near(initial?.date)));
+  // vlastný dátum (RRRR-MM-DD), prednosť pred Dnes/Zajtra
+  const [date, setDate] = useState(() => (initial?.date && near(initial.date) < 0 ? initial.date : ""));
+  const [mine, setMine] = useState(initial?.isPrivate ?? false); // predvolene spoločný zoznam domácnosti
+
+  // Veta, ktorú appka dopočúvala až po otvorení okna: doplní len to, čo sa v nej zmenilo.
+  const seen = useRef(initial);
+  useEffect(() => {
+    const before = seen.current;
+    seen.current = initial;
+    if (!initial || !before) return;
+    if (initial.storeKey !== before.storeKey || initial.name !== before.name) {
+      setStore(initial.storeKey);
+      setName(nameOf(initial));
+    }
+    if (initial.date !== before.date) {
+      const n = near(initial.date);
+      setDay(Math.max(0, n));
+      setDate(n < 0 && initial.date ? initial.date : "");
+    }
+  }, [initial?.storeKey, initial?.name, initial?.date]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Najčastejšie obchody podľa bločkov a zoznamov domácnosti.
   const all = useMemo(() => {
@@ -80,16 +117,18 @@ export function NewListSheet({
   const title = name.trim() || (store ? STORES[store]!.n : "");
 
   async function submit() {
+    const planned = date || isoDay(addDays(new Date(), day));
+    // Názov rovnaký ako obchod nie je vlastný názov (v hlavičke diktovania by bol dvakrát).
+    if (onDone) return onDone({ name: store && name.trim() === STORES[store]!.n ? "" : name.trim(), storeKey: store, date: planned, isPrivate: mine });
     if (!title) {
       document.getElementById("nl-name")?.focus();
       return;
     }
-    const planned = date || isoDay(addDays(new Date(), day));
     try {
       const id = await create.mutateAsync({ name: title, isPrivate: mine, plannedFor: planned, note: null, storeKey: store });
       onClose();
       // Bez hlášky: nový zoznam sa hneď otvorí, človek ho vidí – hláška by len 4 s zakrývala „Často kupuješ“ (UX-006).
-      onCreated(id);
+      onCreated?.(id);
     } catch (err) {
       toast.show(errorMessage(err), "error");
     }
@@ -106,6 +145,11 @@ export function NewListSheet({
     <Sheet open={open} onClose={onClose} label={t("ls.newList")} cls="nl">
       <div className="sh-head">
         <h2>{t("ls.newList")}</h2>
+        {onExisting && (
+          <button type="button" className="sh-alt" onClick={onExisting}>
+            {t("nl.existing")}
+          </button>
+        )}
       </div>
       <div className="sh-body">
         <label className="fl">
@@ -189,8 +233,8 @@ export function NewListSheet({
         </div>
       </div>
       <div className="sh-foot">
-        <Btn cls="pri full" disabled={!title || create.isPending} onClick={() => void submit()}>
-          {title ? t("nl.create", { name: title }) : t("nl.needName")}
+        <Btn cls="pri full" disabled={(!onDone && !title) || create.isPending} onClick={() => void submit()}>
+          {onDone && doneLabel ? doneLabel(title) : title ? t("nl.create", { name: title }) : t("nl.needName")}
         </Btn>
       </div>
     </Sheet>

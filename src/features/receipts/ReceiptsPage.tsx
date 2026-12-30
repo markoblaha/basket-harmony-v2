@@ -11,7 +11,7 @@ import { BackBtn, I, IB, MkHeader, Seg } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { StoreTile, eur, relDay, storeKeyOf, storeName } from "@/mockup/kit";
 import { monthName, shiftMonth, thisMonth } from "@/features/analytics/period";
-import { ManualExpenseSheet } from "./AddFlow";
+import { SumSheet } from "@/features/plus/SumSheet";
 import { ErrorState } from "@/components/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { errorMessage } from "@/lib/errors";
@@ -125,8 +125,8 @@ export function ReceiptsPage() {
                 setManual(true);
               }}
             >
-              <I n="pencil-simple" />
-              {t("rl.manual2")}
+              <I n="currency-eur" />
+              {t("plus.sum")}
             </button>
             <button
               type="button"
@@ -141,7 +141,7 @@ export function ReceiptsPage() {
           </div>
         </div>
       </Sheet>
-      <ManualExpenseSheet open={manual} onClose={() => setManual(false)} householdId={household.id} />
+      <SumSheet open={manual} onClose={() => setManual(false)} householdId={household.id} />
     </div>
   );
 }

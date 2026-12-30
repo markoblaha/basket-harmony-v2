@@ -602,9 +602,11 @@ export function useSetReceiptLater(householdId: string) {
 export function useAddTripExpense(householdId: string) {
   const qc = useQueryClient();
   return useMutation({
+    /** Vráti id výdavku (dá sa ním vziať späť, pozri useUndoExpense). */
     mutationFn: async ({ listId, amount, store }: { listId: string; amount: number; store: string | null }) => {
-      const { error } = await supabase.rpc("add_trip_expense", { p_list_id: listId, p_amount: amount, p_store: store ?? undefined });
+      const { data, error } = await supabase.rpc("add_trip_expense", { p_list_id: listId, p_amount: amount, p_store: store ?? undefined });
       if (error) throw error;
+      return data;
     },
     onSettled: () => {
       qc.invalidateQueries({ queryKey: listKeys.lists(householdId) });

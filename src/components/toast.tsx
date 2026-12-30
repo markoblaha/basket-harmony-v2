@@ -1,6 +1,7 @@
 /**
  * Krátke hlášky ("Zoznam upravený", "Nepodarilo sa uložiť") ako v mockupe: tmavé sklo nad spodnou lištou
- * s ikonou podľa druhu (✓ hotovo, i informácia, ! chyba), voliteľne s tlačidlom Vrátiť. Vidno vždy jednu;
+ * s ikonou podľa druhu (✓ hotovo, i informácia, ! chyba), voliteľne s tlačidlom Vrátiť a ešte jedným (Otvoriť, Zmeniť).
+ * Vidno vždy jednu;
  * ďalšia počká v rade (chyba má prednosť a informácia ju neprepíše). Pridanie položky ukáže
  * nenápadná bublina hore („✓ Mlieko 2 ks · Lidl“), ktorá sa sama rozplynie.
  * Chyby nikdy nemiznú potichu – každá zlyhaná akcia ukáže hlášku.
@@ -21,29 +22,33 @@ type Tone = "info" | "error" | "success";
  * najmenej `min`, najviac `max` ms. Napr. „Zoznam upravený“ 3,5 s, dlhšia veta s menom a obchodom 5–6 s.
  */
 export const readMs = (text: string, min: number, max: number) => Math.round(Math.min(max, Math.max(min, 1400 + text.length * 65)));
-export type QItem = { text: string; tone: Tone; undo?: () => void };
+/** Tlačidlo v hláške alebo upozornení okrem Vrátiť („Otvoriť“, „Zmeniť“, „Iný zoznam“). */
+export type ToastAction = { label: string; run: () => void };
+export type QItem = { text: string; tone: Tone; undo?: () => void; action?: ToastAction };
 /**
  * Rad hlášok: vidno jednu, ďalšie čakajú (najviac 3). Chyba má prednosť – hneď nahradí informáciu
- * (hláška s „Vrátiť“ sa po chybe ešte ukáže); informácia chybu nikdy neprepíše. Rovnaká hláška sa nezopakuje.
+ * (hláška s tlačidlom sa po chybe ešte ukáže); informácia chybu nikdy neprepíše. Rovnaká hláška sa nezopakuje.
  * Vráti, čo ukázať hneď (null = nechať aktuálnu), a nový rad.
  */
 export function enqueue(cur: QItem | null, queue: QItem[], next: QItem): { show: QItem | null; queue: QItem[] } {
   if (!cur) return { show: next, queue };
   const same = (a?: QItem) => !!a && a.text === next.text && a.tone === next.tone;
   if (same(cur) || same(queue[queue.length - 1])) return { show: null, queue };
-  if (next.tone === "error" && cur.tone !== "error") return { show: next, queue: cur.undo ? [cur, ...queue].slice(0, 3) : queue };
+  if (next.tone === "error" && cur.tone !== "error") return { show: next, queue: cur.undo || cur.action ? [cur, ...queue].slice(0, 3) : queue };
   return { show: null, queue: [...queue, next].slice(-3) };
 }
 /** Kým čaká ďalšia hláška, aktuálna (nie chyba) ostane už len toľkoto – rad sa nezahltí. */
 const QUEUED_REST = 1500;
 /** Po pustení prsta / odchode myši ostane hláška ešte toľkoto. */
 const AFTER_HOLD = 2200;
-type Toast = { id: number; text: string; tone: Tone; undo?: () => void; high: boolean; out?: boolean };
+type Toast = QItem & { id: number; high: boolean; out?: boolean };
 /** Upozornenie v appke (banner hore): kto/čo sa stalo, ťuknutím otvorí cieľ. */
-export type Notice = { title: string; body?: string; onOpen?: () => void };
+export type Notice = { title: string; body?: string; onOpen?: () => void; action?: ToastAction };
 export type Added = { title: string; qty?: string; note?: string; undo?: () => void };
 type Api = {
-  show: (text: string, tone?: Tone, opts?: { undo?: () => void }) => void;
+  show: (text: string, tone?: Tone, opts?: { undo?: () => void; action?: ToastAction }) => void;
+  /** Stiahne hlášku s týmto textom, keď už neplatí (jej ponuka je medzitým na obrazovke). */
+  drop: (text: string) => void;
   /** Bublina hore po pridaní položky. */
   added: (a: Added) => void;
   /** Banner hore ako upozornenie z telefónu; sám zmizne po 5–9 s (podľa dĺžky textu). */
@@ -69,13 +74,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     // Bez spodnej lišty (nákup, hlas, varenie) je hláška hore, aby neprekryla tlačidlá dole.
     // Celoobrazovkový režim, ktorý lištu len prekrýva, sa označí atribútom data-notab na svojom obale.
     const high = typeof document !== "undefined" && (!document.querySelector("nav.tabbar") || !!document.querySelector("[data-notab]"));
-    const x: Toast = { id, text: q.text, tone: q.tone, undo: q.undo, high };
+    const x: Toast = { id, text: q.text, tone: q.tone, undo: q.undo, action: q.action, high };
     cur.current = x;
     setToast(x);
-    hideToast(id, q.tone === "error" ? readMs(q.text, 6000, 10000) : q.undo ? readMs(q.text, 5500, 9000) : readMs(q.text, 3500, 8000));
+    hideToast(id, q.tone === "error" ? readMs(q.text, 6000, 10000) : q.undo || q.action ? readMs(q.text, 5500, 9000) : readMs(q.text, 3500, 8000));
   };
   const show = useCallback<Api["show"]>((text, tone = "info", opts) => {
-    const r = enqueue(cur.current, queue.current, { text, tone, undo: opts?.undo });
+    const r = enqueue(cur.current, queue.current, { text, tone, undo: opts?.undo, action: opts?.action });
     queue.current = r.queue;
     if (r.show) put(r.show);
     // Niečo čaká: aktuálna informácia sa skráti, chyba ostane celý čas na prečítanie.
@@ -103,6 +108,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     const next = queue.current.shift();
     if (next) put(next);
   };
+  const drop = useCallback<Api["drop"]>((text) => {
+    queue.current = queue.current.filter((x) => x.text !== text);
+    if (cur.current?.text === text) dropToast();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const added = useCallback<Api["added"]>((a) => {
     const id = nextId.current++;
     setPill({ ...a, id });
@@ -135,7 +144,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     onFocus: hold,
     onBlur: release,
   });
-  const value = useMemo(() => ({ show, added, notify }), [show, added, notify]);
+  const value = useMemo(() => ({ show, drop, added, notify }), [show, drop, added, notify]);
 
   return (
     <ToastContext.Provider value={value}>
@@ -174,7 +183,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             >
               <div
                 key={toast.id}
-                className={`tst-${toast.tone}${toast.out ? " out" : ""}`}
+                className={`tst-${toast.tone}${toast.undo && toast.action ? " two" : ""}${toast.out ? " out" : ""}`}
                 {...holdable(
                   () => {
                     clearTimeout(timer.current);
@@ -197,6 +206,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     }}
                   >
                     {t("common.undo")}
+                  </button>
+                )}
+                {toast.action && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const run = toast.action!.run;
+                      dropToast();
+                      run();
+                    }}
+                  >
+                    {toast.action.label}
                   </button>
                 )}
               </div>
@@ -226,6 +247,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   {notice.body && <span className="t-sm t-2">{notice.body}</span>}
                 </span>
               </button>
+              {notice.action && (
+                <button
+                  type="button"
+                  className="bn-act"
+                  onClick={() => {
+                    setNotice(null);
+                    notice.action!.run();
+                  }}
+                >
+                  {notice.action.label}
+                </button>
+              )}
             </div>
           )}
         </>,

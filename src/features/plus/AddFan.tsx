@@ -1,0 +1,464 @@
+/**
+ * Stredné tlačidlo „Pridať“ v spodnej lište a vejár bublín, ktorý z neho vyletí.
+ *
+ * Ťuk otvorí ponuku (čo → ako/kam). Podržanie a pustenie na mieste = hneď diktovanie do najbližšieho zoznamu.
+ * Skúsená ruka to spraví jedným ťahom: podržať, prejsť po bublinách, pustiť. Zvýraznená bublina je vždy tá,
+ * ktorá sa pri pustení vykoná; návrat prsta na tlačidlo = o krok späť alebo zrušiť.
+ *
+ * iPhone pustí mikrofón a výber súboru len priamo z dotyku (nie z časovača). Pri ťahu sa preto akcia spustí v udalosti
+ * touchend, ktorá príde hneď po pointerup, a pri ťuknutí v onClick.
+ */
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type TouchEvent } from "react";
+import { useLocation } from "react-router";
+import { haptic } from "@/components/kit";
+import { t } from "@/i18n";
+import { I } from "@/mockup/ui";
+import { DayTile } from "@/features/lists/DayTile";
+import { LEVELS, MAX_CARDS, aimByAngle, cardWidth, distTo, levelGeo, nearest, subLevel, voiceGeo, type Act, type FanLevel, type Level } from "./menu";
+
+/** Otvorený zoznam v ponuke „Kam to nadiktuješ?“. */
+export type FanList = { id: string; name: string; day: string | null; sub: string };
+/** Odkiaľ sa akcia spustila (stred bubliny na obrazovke) – obrazovka z toho miesta vyrastie. */
+export type Origin = { x: number; y: number };
+
+const FAN_EVENT = "bh:add";
+/** Otvorí vejár na danej úrovni z iného miesta appky (napr. „+“ vo Výdavkoch = Ako pridáš bloček?). */
+export function openAdd(level: Exclude<Level, "voice">) {
+  window.dispatchEvent(new CustomEvent(FAN_EVENT, { detail: level }));
+}
+
+type Fan = { level: Level | null; drag: boolean; hot: Act | null; /** prst už odišiel od tlačidla (pustenie na ňom = zrušiť) */ left: boolean };
+const CLOSED: Fan = { level: null, drag: false, hot: null, left: false };
+type Press = { x: number; y: number; px: number; py: number; far: number; held: boolean; tm: ReturnType<typeof setTimeout> };
+
+const HOLD_MS = 320;
+const DWELL_MS = 170;
+const LAYERS = ["main", "receipt", "recipe"] as const;
+
+export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /** zoznamy sa ešte len načítavajú – „Kam to nadiktuješ?“ sa aj tak ukáže a karty doň pribudnú */ loading?: boolean; onRun: (act: Act, from: Origin) => void; /** ponuka sa otvára – vopred načítať, čo bude treba */ onOpen?: () => void }) {
+  const [fan, setFan] = useState<Fan>(CLOSED);
+  const cur = useRef(fan);
+  const [press, setPress] = useState<"" | "dn" | "hold">("");
+  const [width, setWidth] = useState(() => window.innerWidth);
+  const g = useRef<Press | null>(null);
+  const skipClick = useRef(false);
+  const dwell = useRef<{ id: Act; tm: ReturnType<typeof setTimeout> } | null>(null);
+  const pending = useRef<{ run: () => void; tm: ReturnType<typeof setTimeout> } | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const byKey = useRef(false);
+  const { key } = useLocation();
+
+  const ids = useMemo(() => lists.map((l) => l.id), [lists]);
+  const geo = useMemo<Record<Level, FanLevel>>(
+    () => ({ main: levelGeo("main", width), receipt: levelGeo("receipt", width), recipe: levelGeo("recipe", width), voice: voiceGeo(ids, width) }),
+    [ids, width],
+  );
+
+  const set = useCallback((next: Partial<Fan>) => {
+    cur.current = { ...cur.current, ...next };
+    setFan(cur.current);
+  }, []);
+  const stopDwell = () => {
+    if (dwell.current) clearTimeout(dwell.current.tm);
+    dwell.current = null;
+  };
+  const close = useCallback(() => {
+    stopDwell();
+    if (cur.current.level && byKey.current) btn.current?.focus({ preventScroll: true });
+    set(CLOSED);
+  }, [set]);
+  const open = useCallback(
+    (level: Level, drag = false) => {
+      if (!cur.current.level) onOpen?.();
+      set({ level, drag, hot: null });
+    },
+    [set, onOpen],
+  );
+
+  // Otočenie telefónu alebo zmena okna: ponuka sa zavrie a prepočíta.
+  useEffect(() => {
+    const f = () => {
+      setWidth(window.innerWidth);
+      close();
+    };
+    window.addEventListener("resize", f);
+    return () => window.removeEventListener("resize", f);
+  }, [close]);
+  // Obrazovka sa zmenila (Späť, odkaz z upozornenia) – ponuka k nej už nepatrí.
+  useEffect(() => close(), [key, close]);
+  useEffect(() => {
+    const f = (e: Event) => {
+      byKey.current = false;
+      open((e as CustomEvent<Level>).detail);
+    };
+    window.addEventListener(FAN_EVENT, f);
+    return () => window.removeEventListener(FAN_EVENT, f);
+  }, [open]);
+  useEffect(
+    () => () => {
+      stopDwell();
+      if (pending.current) clearTimeout(pending.current.tm);
+    },
+    [],
+  );
+
+  const level = fan.level;
+  const isOpen = !!level;
+  // Kým je ponuka otvorená, obrazovka a lišta pod ňou nereagujú (ani na čítačku) a stránka sa neposúva.
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const under = document.querySelectorAll<HTMLElement>("main, nav.tabbar");
+    under.forEach((el) => (el.inert = true));
+    document.body.classList.add("plus-open");
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      under.forEach((el) => (el.inert = false));
+      document.body.classList.remove("plus-open");
+      document.body.style.overflow = overflow;
+    };
+  }, [isOpen]);
+  // Klávesnica a čítačka: po otvorení a po zmene úrovne ide fokus do ponuky.
+  useEffect(() => {
+    if (!level || cur.current.drag) return;
+    const layer = root.current?.querySelector<HTMLElement>(`[data-l="${level}"]`);
+    if (byKey.current) layer?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+    else layer?.focus({ preventScroll: true });
+  }, [level]);
+  useEffect(() => {
+    if (!isOpen) return;
+    const f = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      byKey.current = true;
+      if (cur.current.level === "main") close();
+      else open("main");
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, [isOpen, close, open]);
+
+  /** Stred vejára na obrazovke (nula súradníc bublín). */
+  const centre = (): Origin => {
+    const r = root.current?.querySelector(".plus-fan")?.getBoundingClientRect();
+    return r ? { x: r.left, y: r.top } : { x: window.innerWidth / 2, y: window.innerHeight - 50 };
+  };
+  const run = (id: Act) => {
+    haptic(12);
+    const next = subLevel(id, loading ? 1 : lists.length);
+    if (next) return open(next);
+    const act: Act = id === "voice" ? "to:new" : id;
+    const c = centre();
+    const s = geo[cur.current.level ?? "main"].spots.find((x) => x.id === id);
+    close();
+    onRun(act, { x: c.x + (s?.x ?? 0), y: c.y + (s?.y ?? 0) });
+  };
+  /** Podržanie a pustenie na mieste: diktuje sa hneď do najbližšieho zoznamu (bez zoznamu do nového). */
+  const quickVoice = () => {
+    const c = centre();
+    close();
+    haptic(12);
+    onRun(ids[0] ? `to:${ids[0]}` : "to:new", c);
+  };
+  /** Akcia po zdvihnutí prsta: na dotykovom displeji až v touchend (iPhone inak nepustí mikrofón ani výber súboru). */
+  const release = (e: PointerEvent, fn: () => void) => {
+    if (e.pointerType === "mouse") return fn();
+    pending.current = {
+      run: fn,
+      tm: setTimeout(() => {
+        pending.current = null;
+        fn();
+      }, 90),
+    };
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const p = pending.current;
+    // Dotyk je vybavený: oneskorené „click“ by inak padlo na okno, ktoré sa práve otvorilo pod prstom.
+    if (p || skipClick.current) {
+      e.preventDefault();
+      skipClick.current = false;
+    }
+    if (!p) return;
+    clearTimeout(p.tm);
+    pending.current = null;
+    p.run();
+  };
+
+  /* ---- gestá na tlačidle ---- */
+  const startDrag = () => {
+    if (!g.current || cur.current.level) return;
+    set({ left: false });
+    open("main", true);
+    haptic(14);
+  };
+  const aim = (px: number, py: number) => {
+    const c = centre();
+    const x = px - c.x;
+    const y = py - c.y;
+    const d = Math.hypot(x, y);
+    const lv = cur.current.level;
+    if (!lv) return;
+    if (d > 46 && !cur.current.left) set({ left: true });
+    let hot: Act | null;
+    let on = false;
+    if (lv === "main") {
+      hot = aimByAngle(geo.main.spots, x, y);
+      const s = hot && geo.main.spots.find((q) => q.id === hot);
+      on = !!s && distTo(s, x, y) < 26;
+    } else {
+      if (d < 40) {
+        stopDwell();
+        return open("main", true);
+      }
+      hot = nearest(geo[lv].spots, x, y, 34);
+    }
+    if (hot !== cur.current.hot) {
+      stopDwell();
+      if (hot) haptic(6);
+      set({ hot });
+    }
+    // Prst na bubline s ďalším výberom chvíľu počká a rovno pod ním sa otvorí druhá úroveň.
+    const next = lv === "main" && on && hot ? subLevel(hot, loading ? 1 : lists.length) : null;
+    if (next && hot && dwell.current?.id !== hot) {
+      const id = hot;
+      stopDwell();
+      dwell.current = {
+        id,
+        tm: setTimeout(() => {
+          dwell.current = null;
+          if (!cur.current.drag || cur.current.hot !== id || cur.current.level !== "main") return;
+          open(next, true);
+          haptic(10);
+          if (g.current) aim(g.current.px, g.current.py);
+        }, DWELL_MS),
+      };
+    } else if (!on) stopDwell();
+  };
+  const down = (e: PointerEvent<HTMLButtonElement>) => {
+    if (e.button) return;
+    byKey.current = false;
+    skipClick.current = false;
+    setPress("dn");
+    g.current = {
+      x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, far: 0, held: false,
+      tm: setTimeout(() => {
+        if (!g.current || cur.current.level) return;
+        g.current.held = true;
+        setPress("hold");
+        startDrag();
+      }, HOLD_MS),
+    };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* bez zachytenia funguje aspoň ťuk */
+    }
+  };
+  const move = (e: PointerEvent<HTMLButtonElement>) => {
+    const p = g.current;
+    if (!p) return;
+    const d = Math.hypot(e.clientX - p.x, e.clientY - p.y);
+    p.far = Math.max(p.far, d);
+    p.px = e.clientX;
+    p.py = e.clientY;
+    if (!cur.current.drag && !cur.current.level && d > 14 && e.clientY < p.y) {
+      clearTimeout(p.tm);
+      startDrag();
+    }
+    if (cur.current.drag) aim(e.clientX, e.clientY);
+  };
+  const up = (e: PointerEvent<HTMLButtonElement>) => {
+    const p = g.current;
+    if (!p) return;
+    clearTimeout(p.tm);
+    stopDwell();
+    setPress("");
+    g.current = null;
+    const f = cur.current;
+    if (e.type === "pointercancel") {
+      if (f.drag) close();
+      return;
+    }
+    if (f.drag) {
+      skipClick.current = true;
+      if (f.hot) {
+        const id = f.hot;
+        return release(e, () => run(id));
+      }
+      if (f.level === "main" && p.held && !f.left) return release(e, quickVoice);
+      return f.level === "main" ? close() : set({ drag: false, hot: null });
+    }
+    if (p.far < 14) {
+      skipClick.current = true;
+      tap();
+    }
+  };
+  const tap = () => {
+    if (cur.current.level === "main") return close();
+    haptic(10);
+    set({ left: false });
+    open("main");
+  };
+  const onScrim = (e: React.MouseEvent) => {
+    const lv = cur.current.level;
+    if (!lv) return;
+    const c = centre();
+    const id = nearest(geo[lv].spots, e.clientX - c.x, e.clientY - c.y, 34);
+    if (id) run(id);
+    else close();
+  };
+  const onItem = (e: React.MouseEvent, id: Act) => {
+    byKey.current = e.detail === 0;
+    run(id);
+  };
+  /** Šípky v ponuke posúvajú fokus medzi bublinami (Tab funguje tiež). */
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!dir) return;
+    const all = [...e.currentTarget.querySelectorAll<HTMLElement>("button")];
+    const i = all.indexOf(document.activeElement as HTMLElement);
+    e.preventDefault();
+    byKey.current = true;
+    all[(i + dir + all.length) % all.length]?.focus();
+  };
+
+  /* ---- vzhľad tlačidla: + a slovo „Pridať“ zatvorené, × otvorené, ‹ o krok späť, mikrofón pri podržaní ---- */
+  const face = fan.drag
+    ? level === "main"
+      ? !fan.hot && !fan.left
+        ? { k: "microphone", l: t("plus.speak") }
+        : { k: "x", l: t(fan.hot ? "plus.let" : "plus.cancel") }
+      : { k: "caret-left", l: t(fan.hot ? "plus.let" : "plus.back") }
+    : level === "main"
+      ? { k: "x", l: t("plus.close") }
+      : level
+        ? { k: "caret-left", l: t("plus.back") }
+        : { k: "plus", l: t("plus.add") };
+
+  const speak = face.k === "microphone";
+  const layerCls = (l: Level) => `plus-lay${level === l ? " on" : ""}${l === "main" && level && level !== "main" ? " deep" : ""}`;
+  const from = (l: Level) => {
+    const s = geo.main.spots.find((x) => x.id === l);
+    return { "--px": `${s?.x ?? 0}px`, "--py": `${s?.y ?? 0}px` } as CSSProperties;
+  };
+  const at = (l: Level, id: Act, i: number) => {
+    const s = geo[l].spots.find((x) => x.id === id)!;
+    return { "--x": `${s.x}px`, "--y": `${s.y}px`, "--i": i } as CSSProperties;
+  };
+  const hot = (l: Level, id: Act) => (fan.drag && level === l && fan.hot === id ? " hot" : "");
+  const rows = lists.slice(0, MAX_CARDS);
+  const more = lists.length - rows.length;
+
+  return (
+    <div ref={root} className={`bhm bhm-plus${isOpen ? " open" : ""}${fan.drag ? " drag" : ""}`}>
+      <div className="plus-scrim" onClick={onScrim} aria-hidden="true" />
+      <div className="plus-fan">
+        <i className="plus-ring" aria-hidden="true" />
+        {LAYERS.map((l) => (
+          <div key={l} className={layerCls(l)} data-l={l} role="group" aria-labelledby={`plus-h-${l}`} tabIndex={-1} inert={level !== l} style={l === "main" ? undefined : from(l)} onKeyDown={onKey}>
+            <h2 id={`plus-h-${l}`} style={{ "--y": `${geo[l].top}px` } as CSSProperties}>
+              {t(LEVELS[l].title)}
+            </h2>
+            {l === "main" && (
+              // Pri podržaní tlačidlo zakrýva palec – čo sa stane po pustení, preto stojí nad ním.
+              <p className={`plus-tip${speak ? " say" : ""}`}>
+                {speak ? <b>{t("plus.speak")}</b> : (
+                  <>
+                    {t("plus.tip1")}
+                    <br />
+                    <b>{t("plus.tip2")}</b>
+                  </>
+                )}
+              </p>
+            )}
+            {LEVELS[l].items.map((b, i) => (
+              <span key={b.id} className={`plus-b${b.top ? " top" : ""}${l === "main" && level === b.id ? " src" : ""}${hot(l, b.id)}`} style={at(l, b.id, i)}>
+                <button type="button" data-act={b.id} onClick={(e) => onItem(e, b.id)}>
+                  <span className="c">
+                    <I n={b.icon} />
+                  </span>
+                  <span className="l">{t(b.label)}</span>
+                </button>
+              </span>
+            ))}
+          </div>
+        ))}
+        <div className={layerCls("voice")} data-l="voice" role="group" aria-labelledby="plus-h-voice" tabIndex={-1} inert={level !== "voice"} style={{ ...from("voice"), "--cw": `${cardWidth(width)}px` } as CSSProperties} onKeyDown={onKey}>
+          <h2 id="plus-h-voice" style={{ "--y": `${geo.voice.top}px` } as CSSProperties}>
+            {t("plus.voiceWhere")}
+          </h2>
+          {rows.map((x, i) => (
+            <span key={x.id} className={`plus-b plus-t${i ? "" : " top"}${hot("voice", `to:${x.id}`)}`} style={at("voice", `to:${x.id}`, i)}>
+              <button type="button" data-act={`to:${x.id}`} onClick={(e) => onItem(e, `to:${x.id}`)}>
+                <DayTile day={x.day} />
+                <span className="tx">
+                  <b>{x.name}</b>
+                  <small>{x.sub}</small>
+                </span>
+                <I n="microphone" />
+              </button>
+            </span>
+          ))}
+          <span className={`plus-b plus-t${more > 0 ? " half" : ""}${hot("voice", "to:new")}`} style={at("voice", "to:new", rows.length)}>
+            <button type="button" data-act="to:new" onClick={(e) => onItem(e, "to:new")}>
+              <span className="hday ic">
+                <I n="plus" w="bold" />
+              </span>
+              <span className="tx">
+                <b>{t(more > 0 ? "plus.newShort" : "ls.newList")}</b>
+                {more <= 0 && <small>{t("plus.newSub")}</small>}
+              </span>
+            </button>
+          </span>
+          {more > 0 && (
+            <span className={`plus-b plus-t half${hot("voice", "to:more")}`} style={at("voice", "to:more", rows.length)}>
+              <button type="button" data-act="to:more" onClick={(e) => onItem(e, "to:more")}>
+                <span className="hday ic">
+                  <I n="list-bullets" />
+                </span>
+                <span className="tx">
+                  <b>{t("plus.more", { n: more })}</b>
+                </span>
+              </button>
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="plus-dock">
+        <button
+          ref={btn}
+          type="button"
+          className={`plus-btn${press ? ` ${press}` : ""}`}
+          aria-label={face.l}
+          aria-expanded={isOpen}
+          onPointerDown={down}
+          onPointerMove={move}
+          onPointerUp={up}
+          onPointerCancel={up}
+          onTouchEnd={onTouchEnd}
+          onContextMenu={(e) => e.preventDefault()}
+          onClick={(e) => {
+            // Ťuk prstom vybavil pointerup; sem sa dostane len klávesnica, čítačka a nápoveda.
+            if (skipClick.current) {
+              skipClick.current = false;
+              return;
+            }
+            byKey.current = e.detail === 0;
+            tap();
+          }}
+        >
+          <span className={`w${face.k === "plus" ? " on" : ""}`}>{t("plus.add")}</span>
+          <span className={`fi${face.k === "plus" ? " up" : ""}${face.k === "plus" || face.k === "x" ? " on" : ""}${face.k === "x" ? " x" : ""}`}>
+            <I n="plus" w="bold" />
+          </span>
+          <span className={`fi${face.k === "microphone" ? " on" : ""}`}>
+            <I n="microphone" />
+          </span>
+          <span className={`fi${face.k === "caret-left" ? " on" : ""}`}>
+            <I n="caret-left" w="bold" />
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}

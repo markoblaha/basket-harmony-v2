@@ -240,7 +240,6 @@ export const enAnalytics: Record<keyof typeof skAnalytics, string> = {
   "pp.typePart": "Type part of a product name.",
   "period.prevSame": "the same length before",
   "mn.title": "Spending",
-  "mn.addManual": "Add an expense manually",
   "mn.titleG": "Spending · {per}",
   "mn.week": "Week",
   "mn.year": "Year",
