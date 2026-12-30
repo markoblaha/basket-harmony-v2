@@ -3,7 +3,7 @@
  * tam, kde bol; hláška ponúkne Vrátiť a Otvoriť. Vrátené položky sa nestratia – ostanú rozdiktované a dajú sa poslať
  * do iného zoznamu.
  */
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { animateChange } from "@/components/navMotion";
 import { useToast } from "@/components/toast";
@@ -12,15 +12,13 @@ import { dayLabel } from "@/features/lists/dates";
 import { useOpenLists } from "@/features/lists/openLists";
 import { t, tn } from "@/i18n";
 import { errorMessage } from "@/lib/errors";
+import { lazyPart } from "@/lib/lazyPage";
 import { PickSheet } from "@/mockup/PickSheet";
 import { saveDraft, useUndoVoiceSave } from "./api";
 import { VOICE_EVENT, openVoice, type VoiceOpen } from "./open";
 import type { VoiceSaved } from "./VoiceSession";
 
-const load = () => import("@/features/voice/VoiceSession");
-/** Načítať vopred (ponuka Pridať sa otvorila) – diktovanie potom začne bez čakania. */
-export const preloadVoice = () => void load();
-const VoiceSession = lazy(() => load().then((m) => ({ default: m.VoiceSession })));
+const VoiceSession = lazyPart(() => import("@/features/voice/VoiceSession"), "VoiceSession");
 
 export function VoiceHost() {
   const { household } = useHousehold();

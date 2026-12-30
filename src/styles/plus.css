@@ -1,10 +1,8 @@
 /* Stredné tlačidlo „Pridať“ a vejár (src/features/plus/AddFan.tsx). Návrh: Vejár, 3. verzia (30. 12. 2026).
  * Plochy, farby a odlesky sú premenné sklenej témy (glass.css), preto platí 5 farieb aj svetlý vzhľad bez ďalších pravidiel.
- * Hýbe sa len transform a opacity – animácia beží mimo hlavného vlákna. */
+ * Plynulosť na iPhone: hýbe sa len transform a opacity a krivky sú len cubic-bezier. Pružinu cez linear(…) ani clip-path
+ * Safari grafickému čipu neodovzdá – kreslí ich hlavné vlákno, ktoré v tej chvíli stavia okno, a animácia seká. */
 :root { --plus-out: cubic-bezier(.2, .8, .2, 1); --plus-in: cubic-bezier(.4, 0, 1, 1); --plus-spring: cubic-bezier(.34, 1.4, .5, 1); --plus-cy: 50px; }
-@supports (transition-timing-function: linear(0, 1)) {
-  :root { --plus-spring: linear(0, .087, .279, .497, .695, .85, .958, 1.023, 1.055, 1.063, 1.058, 1.046, 1.032, 1.019, 1.01, 1.003, .999, .997, .996, .996, .997, .998, .999, .999, 1, 1, 1, 1, 1); }
-}
 body.kb-typing .bhm-plus { display: none; }
 /* miesto pre tlačidlo v lište */
 .bhm .tabbar > .tplus { flex: none; width: 82px; }
@@ -36,6 +34,7 @@ body.kb-typing .bhm-plus { display: none; }
   background: linear-gradient(0deg, color-mix(in srgb, var(--gl-ground) 98%, transparent) 0 50%, color-mix(in srgb, var(--gl-ground) 93%, transparent) 64%, color-mix(in srgb, var(--gl-ground) 70%, transparent)); }
 .plus-scrim::after { content: ""; position: absolute; inset: auto 0 0; height: 60%; background: radial-gradient(60% 74% at 50% 100%, rgb(var(--pal-t) / .17), transparent); }
 .open > .plus-scrim { opacity: 1; pointer-events: auto; }
+.gone > .plus-scrim { transition: opacity .3s ease-out; }
 /* hláška pod ponukou by zakryla bubliny: kým je otvorená, je hore */
 body.plus-open .toast:not(.high).fixed { bottom: auto; top: calc(env(safe-area-inset-top) + .75rem); }
 
@@ -63,6 +62,11 @@ body.plus-open .toast:not(.high).fixed { bottom: auto; top: calc(env(safe-area-i
 .plus-lay.on .plus-b > button { pointer-events: auto; opacity: 1; transform: translateY(var(--y)); transition: transform .56s var(--plus-spring) calc(var(--i) * 26ms), opacity .14s calc(var(--i) * 26ms); }
 /* bublina, z ktorej sa otvoril ďalší výber, ostane na mieste a rozplynie sa; jej možnosti vyletia práve z nej */
 .bhm .plus-lay.deep .plus-b.src { transform: translateX(var(--x)); }
+/* vybraná akcia: ponuka sa rozplynie tam, kde je (nevracia sa do tlačidla), a pod prstom už nabieha okno */
+.plus-lay.bye { visibility: visible; transition: none; }
+.bhm .plus-lay.bye .plus-b { transform: translateX(var(--x)); transition: none; }
+.plus-lay.bye .plus-b > button { opacity: 0; transform: translateY(var(--y)) scale(.94); transition: transform .22s var(--plus-out), opacity .14s; }
+.plus-lay.bye .plus-b.src > button { transform: translateY(var(--y)) scale(1.14); transition: transform .28s var(--plus-out), opacity .24s; }
 .plus-lay.deep .plus-b.src > button { opacity: 0; transform: translateY(var(--y)) scale(1.18); transition: transform .24s var(--plus-out), opacity .18s; }
 .plus-b .c { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; color: var(--acc); background: var(--g-panel); box-shadow: var(--g-glint); transition: transform .26s var(--plus-spring), background-color .15s, color .15s, opacity .15s; }
 .bhm .plus-b .c .ico { width: 30px; height: 30px; }
@@ -106,8 +110,8 @@ html:root.g .bhm .vx-target { height: 52px; justify-content: space-between; gap:
 .bhm .vx-target .ico { width: 16px; height: 16px; }
 @keyframes plus-in { from { opacity: 0; transform: translateY(6px); } }
 /* režim vyrastie z bubliny, na ktorú človek ťukol */
-.bhm .vx.from { --cx: calc(var(--ox) - max(0px, (100vw - 40rem) / 2)); animation: plus-grow .42s cubic-bezier(.3, .7, .2, 1) backwards; }
-@keyframes plus-grow { from { clip-path: circle(34px at var(--cx) var(--oy)); opacity: .4; } 40% { opacity: 1; } to { clip-path: circle(150vmax at var(--cx) var(--oy)); } }
+.bhm .vx.from { transform-origin: calc(var(--ox) - max(0px, (100vw - 40rem) / 2)) var(--oy); animation: plus-grow .4s cubic-bezier(.32, .72, 0, 1) backwards; }
+@keyframes plus-grow { from { opacity: 0; transform: scale(.86); } }
 
 /* ---------- „vyber jedno“ (PickSheet): deň, názov, popis ---------- */
 .bhm .sheet.picks .sh-body { gap: 12px; }
@@ -143,6 +147,7 @@ html:root.g .bhm .vx-target { height: 52px; justify-content: space-between; gap:
   .open .plus-ring { animation: none; }
   .bhm .plus-b, .plus-b > button, .bhm .plus-lay.on .plus-b, .plus-lay.on .plus-b > button, .bhm .plus-lay > h2, .bhm .plus-lay.on > h2, .plus-tip, .plus-btn, .plus-btn :is(.fi, .w) { transition: opacity .15s; }
   .plus-lay, .plus-lay.on { transition: none; }
+  .plus-lay.bye .plus-b > button, .plus-lay.bye .plus-b.src > button { transform: translateY(var(--y)); }
   .bhm .vx.from { animation: plus-fade .2s; }
   .bhm .vx-target > span { animation: none; }
 }

@@ -4,7 +4,7 @@
  *
  * Mikrofón a výber súboru sa spúšťajú priamo tu, v obsluhe dotyku: iPhone ich z oneskoreného kódu nepustí.
  */
-import { lazy, Suspense, useRef, useState, type ChangeEvent } from "react";
+import { Suspense, useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useLists } from "@/features/lists/api";
@@ -14,25 +14,22 @@ import { MAX_PAGES } from "@/features/receipts/api";
 import type { RecipeSource } from "@/features/recipes/ImportSheet";
 import { openVoice } from "@/features/voice/open";
 import { primeAudio } from "@/features/voice/useRecorder";
-import { preloadVoice } from "@/features/voice/VoiceHost";
 import { t } from "@/i18n";
+import { lazyPart } from "@/lib/lazyPage";
 import { PickSheet } from "@/mockup/PickSheet";
 import { AddFan, type Origin } from "./AddFan";
 import type { Act } from "./menu";
 
-const imports = {
-  list: () => import("@/features/lists/NewListSheet"),
-  sum: () => import("./SumSheet"),
-  recipe: () => import("@/features/recipes/ImportSheet"),
-};
-const NewListSheet = lazy(() => imports.list().then((m) => ({ default: m.NewListSheet })));
-const SumSheet = lazy(() => imports.sum().then((m) => ({ default: m.SumSheet })));
-const ImportSheet = lazy(() => imports.recipe().then((m) => ({ default: m.ImportSheet })));
-/** Ponuka sa otvorila: okná sa pripravia, aby sa po ťuknutí ukázali hneď. */
-const preload = () => {
-  preloadVoice();
-  Object.values(imports).forEach((f) => void f());
-};
+// Stiahnu sa potichu po štarte appky (App.tsx) – pri ťuknutí sa už nič nenačítava.
+const NewListSheet = lazyPart(() => import("@/features/lists/NewListSheet"), "NewListSheet");
+const SumSheet = lazyPart(() => import("./SumSheet"), "SumSheet");
+const ImportSheet = lazyPart(() => import("@/features/recipes/ImportSheet"), "ImportSheet");
+
+/**
+ * Najprv sa pohne ponuka (hneď po ťuknutí), okno sa postaví až po tomto snímku. Animácia ponuky vtedy už beží mimo
+ * hlavného vlákna, takže ju stavanie okna nezastaví.
+ */
+const afterFrame = (fn: () => void) => requestAnimationFrame(() => setTimeout(fn));
 
 type Win = "list" | "sum" | "recipe" | "more";
 
@@ -51,10 +48,11 @@ export function AddHub({ button }: { /** obrazovka má spodnú lištu, teda aj t
   const recipePhoto = useRef<HTMLInputElement>(null);
   const recipeShot = useRef<HTMLInputElement>(null);
 
-  const show = (w: Win) => {
-    setUsed((u) => ({ ...u, [w]: (u[w] ?? 0) + 1 }));
-    setWin(w);
-  };
+  const show = (w: Win) =>
+    afterFrame(() => {
+      setUsed((u) => ({ ...u, [w]: (u[w] ?? 0) + 1 }));
+      setWin(w);
+    });
   const shut = () => setWin(null);
   const choose = (el: HTMLInputElement | null) => {
     if (!el) return;
@@ -63,7 +61,7 @@ export function AddHub({ button }: { /** obrazovka má spodnú lištu, teda aj t
   };
   const dictate = (id: string) => {
     primeAudio();
-    openVoice({ listId: id === "new" ? undefined : id, from: from.current });
+    afterFrame(() => openVoice({ listId: id === "new" ? undefined : id, from: from.current }));
   };
 
   const run = (act: Act, at: Origin) => {
@@ -90,7 +88,7 @@ export function AddHub({ button }: { /** obrazovka má spodnú lištu, teda aj t
 
   return (
     <>
-      {button && <AddFan lists={lists} loading={query.isPending} onRun={run} onOpen={preload} />}
+      {button && <AddFan lists={lists} loading={query.isPending} onRun={run} />}
       <input
         ref={receiptFiles}
         type="file"

@@ -10,6 +10,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type TouchEvent } from "react";
 import { useLocation } from "react-router";
+import { cover } from "@/components/cover";
 import { haptic } from "@/components/kit";
 import { t } from "@/i18n";
 import { I } from "@/mockup/ui";
@@ -27,15 +28,19 @@ export function openAdd(level: Exclude<Level, "voice">) {
   window.dispatchEvent(new CustomEvent(FAN_EVENT, { detail: level }));
 }
 
-type Fan = { level: Level | null; drag: boolean; hot: Act | null; /** prst už odišiel od tlačidla (pustenie na ňom = zrušiť) */ left: boolean };
-const CLOSED: Fan = { level: null, drag: false, hot: null, left: false };
+type Fan = { level: Level | null; drag: boolean; hot: Act | null; /** prst už odišiel od tlačidla (pustenie na ňom = zrušiť) */ left: boolean; /** práve vybraná akcia: bubliny sa rozplynú na mieste, kým nabieha jej okno */ gone: { level: Level; id: Act } | null };
+const CLOSED: Fan = { level: null, drag: false, hot: null, left: false, gone: null };
 type Press = { x: number; y: number; px: number; py: number; far: number; held: boolean; tm: ReturnType<typeof setTimeout> };
 
 const HOLD_MS = 320;
 const DWELL_MS = 170;
+/** Vyletenie bublín aj s postupným nábehom (plus.css). */
+const OPEN_MS = 680;
+/** Ako dlho sa vybraná ponuka rozplýva (plus.css .bye). */
+const BYE_MS = 300;
 const LAYERS = ["main", "receipt", "recipe"] as const;
 
-export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /** zoznamy sa ešte len načítavajú – „Kam to nadiktuješ?“ sa aj tak ukáže a karty doň pribudnú */ loading?: boolean; onRun: (act: Act, from: Origin) => void; /** ponuka sa otvára – vopred načítať, čo bude treba */ onOpen?: () => void }) {
+export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznamy sa ešte len načítavajú – „Kam to nadiktuješ?“ sa aj tak ukáže a karty doň pribudnú */ loading?: boolean; onRun: (act: Act, from: Origin) => void }) {
   const [fan, setFan] = useState<Fan>(CLOSED);
   const cur = useRef(fan);
   const [press, setPress] = useState<"" | "dn" | "hold">("");
@@ -44,6 +49,8 @@ export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /*
   const skipClick = useRef(false);
   const dwell = useRef<{ id: Act; tm: ReturnType<typeof setTimeout> } | null>(null);
   const pending = useRef<{ run: () => void; tm: ReturnType<typeof setTimeout> } | null>(null);
+  const byeTm = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const mid = useRef<Origin | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const byKey = useRef(false);
@@ -63,22 +70,27 @@ export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /*
     if (dwell.current) clearTimeout(dwell.current.tm);
     dwell.current = null;
   };
-  const close = useCallback(() => {
+  const close = useCallback((gone: Fan["gone"] = null) => {
+    // Zatvorená ponuka sa už nemení (inak by zmena obrazovky prerušila rozplynutie).
+    if (!cur.current.level) return;
     stopDwell();
-    if (cur.current.level && byKey.current) btn.current?.focus({ preventScroll: true });
-    set(CLOSED);
+    if (byKey.current) btn.current?.focus({ preventScroll: true });
+    set({ ...CLOSED, gone });
+    clearTimeout(byeTm.current);
+    if (gone) byeTm.current = setTimeout(() => set({ gone: null }), BYE_MS);
   }, [set]);
   const open = useCallback(
     (level: Level, drag = false) => {
-      if (!cur.current.level) onOpen?.();
-      set({ level, drag, hot: null });
+      clearTimeout(byeTm.current);
+      set({ level, drag, hot: null, gone: null });
     },
-    [set, onOpen],
+    [set],
   );
 
   // Otočenie telefónu alebo zmena okna: ponuka sa zavrie a prepočíta.
   useEffect(() => {
     const f = () => {
+      mid.current = null;
       setWidth(window.innerWidth);
       close();
     };
@@ -98,6 +110,7 @@ export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /*
   useEffect(
     () => () => {
       stopDwell();
+      clearTimeout(byeTm.current);
       if (pending.current) clearTimeout(pending.current.tm);
     },
     [],
@@ -105,18 +118,19 @@ export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /*
 
   const level = fan.level;
   const isOpen = !!level;
-  // Kým je ponuka otvorená, obrazovka a lišta pod ňou nereagujú (ani na čítačku) a stránka sa neposúva.
+  // Kým je ponuka otvorená, obrazovka a lišta pod ňou nereagujú (ani na čítačku) a stránka sa neposúva: prstom to rieši
+  // touch-action závoja, kolieskom myši toto. (overflow: hidden na <body> by prepočítal celú stránku uprostred animácie.)
   useLayoutEffect(() => {
     if (!isOpen) return;
-    const under = document.querySelectorAll<HTMLElement>("main, nav.tabbar");
-    under.forEach((el) => (el.inert = true));
+    const uncover = cover([...document.querySelectorAll<HTMLElement>("main, nav.tabbar")], OPEN_MS);
+    const el = root.current;
+    const still = (e: Event) => e.preventDefault();
+    el?.addEventListener("wheel", still, { passive: false });
     document.body.classList.add("plus-open");
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     return () => {
-      under.forEach((el) => (el.inert = false));
+      uncover();
+      el?.removeEventListener("wheel", still);
       document.body.classList.remove("plus-open");
-      document.body.style.overflow = overflow;
     };
   }, [isOpen]);
   // Klávesnica a čítačka: po otvorení a po zmene úrovne ide fokus do ponuky.
@@ -139,7 +153,8 @@ export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /*
   }, [isOpen, close, open]);
 
   /** Stred vejára na obrazovke (nula súradníc bublín). */
-  const centre = (): Origin => {
+  const centre = (): Origin => (mid.current ??= measure());
+  const measure = (): Origin => {
     const r = root.current?.querySelector(".plus-fan")?.getBoundingClientRect();
     return r ? { x: r.left, y: r.top } : { x: window.innerWidth / 2, y: window.innerHeight - 50 };
   };
@@ -150,7 +165,7 @@ export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /*
     const act: Act = id === "voice" ? "to:new" : id;
     const c = centre();
     const s = geo[cur.current.level ?? "main"].spots.find((x) => x.id === id);
-    close();
+    close({ level: cur.current.level ?? "main", id });
     onRun(act, { x: c.x + (s?.x ?? 0), y: c.y + (s?.y ?? 0) });
   };
   /** Podržanie a pustenie na mieste: diktuje sa hneď do najbližšieho zoznamu (bez zoznamu do nového). */
@@ -336,7 +351,7 @@ export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /*
         : { k: "plus", l: t("plus.add") };
 
   const speak = face.k === "microphone";
-  const layerCls = (l: Level) => `plus-lay${level === l ? " on" : ""}${l === "main" && level && level !== "main" ? " deep" : ""}`;
+  const layerCls = (l: Level) => `plus-lay${level === l ? " on" : ""}${fan.gone?.level === l ? " bye" : ""}${l === "main" && level && level !== "main" ? " deep" : ""}`;
   const from = (l: Level) => {
     const s = geo.main.spots.find((x) => x.id === l);
     return { "--px": `${s?.x ?? 0}px`, "--py": `${s?.y ?? 0}px` } as CSSProperties;
@@ -345,12 +360,12 @@ export function AddFan({ lists, loading, onRun, onOpen }: { lists: FanList[]; /*
     const s = geo[l].spots.find((x) => x.id === id)!;
     return { "--x": `${s.x}px`, "--y": `${s.y}px`, "--i": i } as CSSProperties;
   };
-  const hot = (l: Level, id: Act) => (fan.drag && level === l && fan.hot === id ? " hot" : "");
+  const hot = (l: Level, id: Act) => `${fan.drag && level === l && fan.hot === id ? " hot" : ""}${fan.gone?.level === l && fan.gone.id === id ? " src" : ""}`;
   const rows = lists.slice(0, MAX_CARDS);
   const more = lists.length - rows.length;
 
   return (
-    <div ref={root} className={`bhm bhm-plus${isOpen ? " open" : ""}${fan.drag ? " drag" : ""}`}>
+    <div ref={root} className={`bhm bhm-plus${isOpen ? " open" : ""}${fan.gone ? " gone" : ""}${fan.drag ? " drag" : ""}`}>
       <div className="plus-scrim" onClick={onScrim} aria-hidden="true" />
       <div className="plus-fan">
         <i className="plus-ring" aria-hidden="true" />

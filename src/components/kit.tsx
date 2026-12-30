@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, Minus, Plus, Trash2, type IconType } from ".
 import { CategoryGlyph } from "./CategoryIcon";
 import { cx } from "./ui";
 import { memberColor } from "@/mockup/kit";
-import { Sheet } from "@/mockup/Sheet";
+import { SHEET_OUT, Sheet } from "@/mockup/Sheet";
 import { formatNumber, t } from "@/i18n";
 
 type Hue = CSSProperties & { "--h": number };
@@ -91,7 +91,7 @@ export function BottomSheet({ open, onClose, label, children }: { open: boolean;
     timer.current = window.setTimeout(() => {
       timer.current = 0;
       onClose();
-    }, 280);
+    }, SHEET_OUT);
   }, [onClose]);
   return (
     <Sheet app open={open && !shut} onClose={close} label={label}>

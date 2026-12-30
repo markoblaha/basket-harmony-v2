@@ -250,7 +250,7 @@ html:root.g .bhm .match .price { font-size: 38px; font-weight: 700; letter-spaci
 html:root.g .bhm .match .price.mut { font-size: 20px; font-weight: 600; letter-spacing: -.4px; color: var(--fg); opacity: .84; }
 
 /* ---------- 10. spodná lišta na celú šírku ---------- */
-html:root.g .bhm .tabbar { left: 0 !important; right: 0 !important; bottom: 0 !important; height: 88px !important; border-radius: 0 !important; padding: 6px 10px 22px !important; background: var(--gl-ground) !important; box-shadow: 0 -.5px 0 var(--gl-line) !important; }
+html:root.g .bhm .tabbar { left: 0 !important; right: 0 !important; bottom: 0 !important; height: 88px !important; border-radius: 0 !important; padding: 6px 10px 22px !important; background: var(--gl-ground) !important; box-shadow: 0 -.5px 0 var(--gl-line) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 /* ---------- 11. doladenie ---------- */
 html:root.g .bhm .th[class*="pic-"] { background-color: transparent; }
@@ -293,6 +293,16 @@ html:root.g .bhm .hlive.gl-hero .grow > small { color: var(--fg); opacity: .86; 
 html:root.g .bhm .hlive.gl-hero .btn { background: #fff; color: #17110f; }
 
 /* ---------- 12. pohyb ---------- */
+/* Spodné okná: nepriehľadný podklad. Rozmazanie (backdrop-filter) hýbuceho sa okna by iPhone počítal v každom snímku nanovo
+ * a okno by sekalo; cez 80 % krytie ho aj tak nebolo takmer vidno. Krivka je rovnaká ako pri prechodoch obrazoviek. */
+html:root.g { --sheet-ease: cubic-bezier(.32, .72, 0, 1); --sheet-in: 420ms; --sheet-out: 280ms; --gl-sheet: color-mix(in srgb, var(--gl-ground) 94.5%, var(--fg)); }
+html:root.g.t-l { --gl-sheet: color-mix(in srgb, var(--gl-ground) 92%, #1a120c); }
+html:root.g :is(.bhm, .app-ovl) .sheetw > .sheet { background: var(--mat-spec), var(--gl-sheet); -webkit-backdrop-filter: none; backdrop-filter: none; will-change: transform; }
+html:root.g :is(.bhm, .app-ovl) .sheetw:not(.out) > .sheet { animation-duration: var(--sheet-in); animation-timing-function: var(--sheet-ease); }
+html:root.g :is(.bhm, .app-ovl) .sheetw:not(.out) > .scrim { animation-duration: 300ms; animation-timing-function: ease-out; }
+html:root.g :is(.bhm, .app-ovl) .sheetw.out > :is(.sheet, .scrim) { animation-duration: var(--sheet-out); animation-timing-function: cubic-bezier(.4, 0, .8, .4); }
+/* podklad pod oknom, kým sa po skrytí klávesnice dokĺzne na miesto */
+html:root.g :is(.bhm, .app-ovl) .sheetw > .sheet::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 60vh; background: var(--gl-sheet); pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   html:root.g .bhm .vx-heard .wave i { animation: gl-wave 1.1s ease-in-out calc(var(--n, 0) * -90ms) infinite alternate !important; }
   html:root.g .bhm .vx-orb.on { animation: gl-breath 2.4s ease-in-out infinite; }

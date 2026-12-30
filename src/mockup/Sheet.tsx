@@ -12,8 +12,10 @@
  * `app`: obsah v staršom dizajne appky (BottomSheet, Sheet v components/). Rám, ťah a hlavička sú rovnaké,
  * len obal nemá triedu .bhm – inak by sa obsah bil s rovnako pomenovanými triedami mockupu (btn, card, row, seg…).
  */
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { cover } from "@/components/cover";
+import { reduceMotion } from "@/components/motion";
 import { t } from "@/i18n";
 
 export function useKeyboardHeight(active: boolean) {
@@ -32,6 +34,9 @@ export function useKeyboardHeight(active: boolean) {
   }, [active]);
   return kb;
 }
+
+/** Odchod panela v ms – rovnako ako --sheet-out v glass.css. */
+export const SHEET_OUT = 280;
 
 /** Otvorené panely od spodného po vrchný – Escape a `inert` sa týkajú len vrchného. */
 const stack: HTMLElement[] = [];
@@ -56,6 +61,17 @@ export function Sheet({
   const shown = useRef(children);
   if (open) shown.current = children;
   const kb = useKeyboardHeight(mounted);
+  // Klávesnica iPhonu zmení výšku panela naraz. Panel sa preto na nové miesto dokĺže (vlastnosť translate – otvorenie
+  // a ťah používajú transform, takže sa navzájom nerušia).
+  const kbWas = useRef({ kb, h: 0 });
+  if (kbWas.current.kb !== kb) kbWas.current = { kb, h: sheetEl.current?.offsetHeight ?? 0 };
+  useLayoutEffect(() => {
+    const el = sheetEl.current;
+    const was = kbWas.current.h;
+    if (!el || !was || drag.current || reduceMotion()) return;
+    const d = el.offsetHeight - was;
+    if (Math.abs(d) > 2) el.animate([{ translate: `0 ${d}px` }, { translate: "0 0" }], { duration: 300, easing: "cubic-bezier(.32,.72,0,1)" });
+  }, [kb]);
   const close = useCallback(() => dismissible && onClose(), [dismissible, onClose]);
 
   useEffect(() => {
@@ -71,7 +87,7 @@ export function Sheet({
     const tm = setTimeout(() => {
       setMounted(false);
       setClosing(false);
-    }, 280);
+    }, SHEET_OUT);
     return () => clearTimeout(tm);
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -94,9 +110,9 @@ export function Sheet({
     const back = document.activeElement as HTMLElement | null;
     stack.push(ovl);
     const below = [document.getElementById("root"), ...document.querySelectorAll<HTMLElement>("body > .bhm-ovl")].filter(
-      (el): el is HTMLElement => !!el && el !== ovl && !el.inert,
+      (el): el is HTMLElement => !!el && el !== ovl,
     );
-    for (const el of below) el.inert = true;
+    const uncover = cover(below);
     const raf = requestAnimationFrame(() => {
       const el = sheetEl.current;
       if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
@@ -104,7 +120,7 @@ export function Sheet({
     return () => {
       cancelAnimationFrame(raf);
       stack.splice(stack.indexOf(ovl), 1);
-      for (const el of below) el.inert = false;
+      uncover();
       if (back?.isConnected && !back.closest("[inert]")) back.focus({ preventScroll: true });
     };
   }, [mounted]);
@@ -136,7 +152,7 @@ export function Sheet({
     // ďaleko alebo rýchly švih nadol = zavrieť (animácia pokračuje z miesta, kde je prst)
     if (d.dy > 90 || (d.v > 0.5 && d.dy > 20)) onClose();
     else {
-      el.style.transition = "transform var(--dur-3) var(--ease-out)";
+      el.style.transition = "transform var(--sheet-in) var(--sheet-ease)";
       el.style.transform = "";
       if (scrimEl.current) scrimEl.current.style.opacity = "";
     }
