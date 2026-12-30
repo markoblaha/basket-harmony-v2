@@ -1,9 +1,9 @@
 /**
  * Stredné tlačidlo „Pridať“ v spodnej lište a vejár bublín, ktorý z neho vyletí.
  *
- * Ťuk otvorí ponuku (čo → ako/kam). Podržanie a pustenie na mieste = hneď diktovanie do najbližšieho zoznamu.
- * Skúsená ruka to spraví jedným ťahom: podržať, prejsť po bublinách, pustiť. Zvýraznená bublina je vždy tá,
- * ktorá sa pri pustení vykoná; návrat prsta na tlačidlo = o krok späť alebo zrušiť.
+ * Ťuk otvorí ponuku (čo → ako/kam) a tá ostane otvorená. Podržanie ju otvorí len na čas, kým je prst na displeji:
+ * prejsť na bublinu a pustiť = vybrať, pustiť inde = ponuka zmizne (majiteľ 30. 12.: podržanie samo nič nespustí).
+ * Zvýraznená bublina je vždy tá, ktorá sa pri pustení vykoná; návrat prsta na tlačidlo = o krok späť.
  *
  * iPhone pustí mikrofón a výber súboru len priamo z dotyku (nie z časovača). Pri ťahu sa preto akcia spustí v udalosti
  * touchend, ktorá príde hneď po pointerup, a pri ťuknutí v onClick.
@@ -31,9 +31,13 @@ export function openAdd(level: Exclude<Level, "voice">) {
 
 type Fan = { level: Level | null; drag: boolean; hot: Act | null; /** prst už odišiel od tlačidla (pustenie na ňom = zrušiť) */ left: boolean; /** práve vybraná akcia: bubliny sa rozplynú na mieste, kým nabieha jej okno */ gone: { level: Level; id: Act } | null };
 const CLOSED: Fan = { level: null, drag: false, hot: null, left: false, gone: null };
-type Press = { x: number; y: number; px: number; py: number; far: number; held: boolean; tm: ReturnType<typeof setTimeout> };
+type Press = { x: number; y: number; px: number; py: number; far: number; t0: number; /** kde sa pod prstom otvoril druhý výber – kým sa prst nepohne, nič v ňom nie je vybrané */ at: Origin | null; tm: ReturnType<typeof setTimeout> };
 
 const HOLD_MS = 320;
+/** Pomalšie ťuknutie: kto pustí tlačidlo do tohto času a nepohol prstom, chcel len ťuknúť – ponuka ostane. */
+const SLOW_TAP_MS = 480;
+/** O koľko sa prst musí pohnúť, aby v práve otvorenom druhom výbere začal vyberať. */
+const STILL_PX = 18;
 const DWELL_MS = 170;
 /** Vyletenie bublín aj s postupným nábehom (plus.css). */
 const OPEN_MS = 680;
@@ -169,13 +173,6 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
     close({ level: cur.current.level ?? "main", id });
     onRun(act, { x: c.x + (s?.x ?? 0), y: c.y + (s?.y ?? 0) });
   };
-  /** Podržanie a pustenie na mieste: diktuje sa hneď do najbližšieho zoznamu (bez zoznamu do nového). */
-  const quickVoice = () => {
-    const c = centre();
-    close();
-    haptic(12);
-    onRun(ids[0] ? `to:${ids[0]}` : "to:new", c);
-  };
   /** Akcia po zdvihnutí prsta: na dotykovom displeji až v touchend (iPhone inak nepustí mikrofón ani výber súboru). */
   const release = (e: PointerEvent, fn: () => void) => {
     if (e.pointerType === "mouse") return fn();
@@ -224,8 +221,12 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
     } else {
       if (d < 40) {
         stopDwell();
+        if (g.current) g.current.at = null;
         return open("main", true);
       }
+      const at = g.current?.at;
+      if (at && Math.hypot(px - at.x, py - at.y) < STILL_PX) return;
+      if (at && g.current) g.current.at = null;
       hot = nearest(geo[lv].spots, x, y, 34);
     }
     if (hot !== cur.current.hot) {
@@ -245,7 +246,7 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
           if (!cur.current.drag || cur.current.hot !== id || cur.current.level !== "main") return;
           open(next, true);
           haptic(10);
-          if (g.current) aim(g.current.px, g.current.py);
+          if (g.current) g.current.at = { x: g.current.px, y: g.current.py };
         }, DWELL_MS),
       };
     } else if (!on) stopDwell();
@@ -256,10 +257,9 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
     skipClick.current = false;
     setPress("dn");
     g.current = {
-      x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, far: 0, held: false,
+      x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, far: 0, t0: performance.now(), at: null,
       tm: setTimeout(() => {
         if (!g.current || cur.current.level) return;
-        g.current.held = true;
         setPress("hold");
         startDrag();
       }, HOLD_MS),
@@ -301,8 +301,9 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
         const id = f.hot;
         return release(e, () => run(id));
       }
-      if (f.level === "main" && p.held && !f.left) return release(e, quickVoice);
-      return f.level === "main" ? close() : set({ drag: false, hot: null });
+      // Ponuka ostane otvorená len po pomalšom ťuknutí a po pustení na bubline, ktorá práve otvorila druhý výber.
+      const stay = p.at || (f.level === "main" && !f.left && performance.now() - p.t0 < SLOW_TAP_MS);
+      return stay ? set({ drag: false, hot: null }) : close();
     }
     if (p.far < 14) {
       skipClick.current = true;
@@ -338,12 +339,10 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
     all[(i + dir + all.length) % all.length]?.focus();
   };
 
-  /* ---- vzhľad tlačidla: + a slovo „Pridať“ zatvorené, × otvorené, ‹ o krok späť, mikrofón pri podržaní ---- */
+  /* ---- vzhľad tlačidla: + a slovo „Pridať“ zatvorené, × otvorené, ‹ o krok späť ---- */
   const face = fan.drag
     ? level === "main"
-      ? !fan.hot && !fan.left
-        ? { k: "microphone", l: t("plus.speak") }
-        : { k: "x", l: t(fan.hot ? "plus.let" : "plus.cancel") }
+      ? { k: "x", l: t(fan.hot ? "plus.let" : "plus.cancel") }
       : { k: "caret-left", l: t(fan.hot ? "plus.let" : "plus.back") }
     : level === "main"
       ? { k: "x", l: t("plus.close") }
@@ -357,7 +356,6 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
   const mode = !level || level === "voice" ? "" : fan.drag ? (fan.hot ? "aim" : "") : level !== "main" ? "flash" : "";
   if (mode && level) beam.current = (mode === "aim" ? angle(level, fan.hot) : angle("main", level as Act)) ?? beam.current;
 
-  const speak = face.k === "microphone";
   const layerCls = (l: Level) => `plus-lay${level === l ? " on" : ""}${fan.gone?.level === l ? " bye" : ""}${l === "main" && level && level !== "main" ? " deep" : ""}`;
   const from = (l: Level) => {
     const s = geo.main.spots.find((x) => x.id === l);
@@ -380,7 +378,12 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
 
   return (
     <div ref={root} className={`bhm bhm-plus${isOpen ? " open" : ""}${fan.gone ? " gone" : ""}${level === "voice" || fan.gone?.level === "voice" ? " cards" : ""}${fan.drag ? " drag" : ""}`}>
-      <div className="plus-scrim" onClick={onScrim} aria-hidden="true" />
+      <div className="plus-scrim" onClick={onScrim} aria-hidden="true">
+        <i className="fog a" />
+        <i className="fog b" />
+        <i className="fog tint" />
+        {rows.length > 2 && <i className="fog high" />}
+      </div>
       <div className="plus-fan" style={{ "--r": `${r}px` } as CSSProperties}>
         <div className="plus-wheel">
         <FanArc r={r} light={beam.current} mode={mode} />
@@ -390,16 +393,8 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
               {t(LEVELS[l].title)}
             </h2>
             {l === "main" && (
-              // Pri podržaní tlačidlo zakrýva palec – čo sa stane po pustení, preto stojí nad ním.
-              <p className={`plus-tip${speak ? " say" : ""}`}>
-                {speak ? <b>{t("plus.speak")}</b> : (
-                  <>
-                    {t("plus.tip1")}
-                    <br />
-                    <b>{t("plus.tip2")}</b>
-                  </>
-                )}
-              </p>
+              // Len pri podržaní, kým sa prst nepohne: čo ďalej. Pri ťuknutí je ponuka bez textu.
+              <p className={`plus-tip${fan.drag && !fan.left && !fan.hot ? " on" : ""}`}>{t("plus.drag")}</p>
             )}
             {LEVELS[l].items.map((b) => (
               <span key={b.id} className={`plus-b plus-a${l === "main" && level === b.id ? " src" : ""}${hot(l, b.id)}`} style={onArc(l, b)}>
@@ -481,9 +476,6 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
           <span className={`w${face.k === "plus" ? " on" : ""}`}>{t("plus.add")}</span>
           <span className={`fi${face.k === "plus" ? " up" : ""}${face.k === "plus" || face.k === "x" ? " on" : ""}${face.k === "x" ? " x" : ""}`}>
             <I n="plus" w="bold" />
-          </span>
-          <span className={`fi${face.k === "microphone" ? " on" : ""}`}>
-            <I n="microphone" />
           </span>
           <span className={`fi${face.k === "caret-left" ? " on" : ""}`}>
             <I n="caret-left" w="bold" />

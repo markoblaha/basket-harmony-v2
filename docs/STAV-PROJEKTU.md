@@ -8,11 +8,14 @@ Aktualizované 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačid
 - **Všetky bubliny aj karty „Kam to nadiktuješ?“ sú v pokoji rovnaké** (majiteľ 30. 12.: trvalo zafarbená „odporúčaná“ bublina rušila vyskočenie).
   Farba znamená jediné: toto si práve vybral, alebo sa to vykoná pri pustení prsta. Na páse je farba len v pohybe: stopa za letiacimi
   bublinami, záblesk z ťuknutej bubliny, svetlo pod prstom pri ťahu.
-- **Pozadie je matné sklo ako na iPhone** (majiteľ 30. 12.): `.plus-scrim` obrazovku rozmaže (`backdrop-filter`) a farby jemne presvitajú. Sklo sa
-  nehýbe, mení sa len krytie; zatvorené je `visibility: hidden`, aby nespomaľovalo posúvanie. Krytie (`--veil`) neznižovať pod 56 % (svetlý)
-  a 62 % (tmavý), inak názvy nad fotkou stratia kontrast. **Neoverené:** plynulosť rozmazania na skutočnom iPhone (v skúšobnom prehliadači bez
-  grafického čipu je pri otváraní asi o tretinu menej snímok); ak by sekalo, prvé znížiť polomer 24 px. Ostrý pás pri pravom okraji snímok
-  z Playwrightu pri dvojnásobnej hustote je chyba prehliadača, nie appky.
+- **Ponuka vyrastie na aktuálnej karte** (majiteľ 30. 12.): dole za oblúkom je husté matné sklo, smerom nahor sa rozmazanie aj farba plynule stratia
+  a vrch obrazovky ostane ostrý. Vrstvy `.fog` v `plus.css`: `a` (4 px, vysoká), `b` (20 px, nižšia), `tint` (farba), `high` (len pri troch nákupoch
+  v „Kam to nadiktuješ?“). Nehýbu sa, mení sa len krytie, a to každej zvlášť (krytie na spoločnom obale rozmazanie vypne); zatvorené sú skryté.
+  V skúšobnom prehliadači bez grafického čipu je pri otváraní asi 20 snímok, bez skla asi 31 (tretia vrstva: 16). **Neoverené:** skutočný iPhone;
+  ak by sekalo, prvá ide preč vrstva `a`. Ostrý pás pri pravom okraji snímok z Playwrightu pri dvojnásobnej hustote je chyba prehliadača, nie appky.
+- **Podržanie tlačidla samo nič nespustí** (majiteľ 30. 12., predtým hneď diktovalo): prejsť na bublinu a pustiť = vybrať, pustiť inde = ponuka
+  zmizne. Ťukanie je bez zmeny. Výnimky, aby ponuka nezmizla omylom: pustenie do 480 ms bez pohybu je pomalšie ťuknutie (ostane otvorená);
+  po otvorení druhého výberu pod prstom sa v ňom nič nevyberie, kým sa prst nepohne o 18 px, a pustenie na mieste ho nechá otvorený.
 - *Pohyb:* `.plus-wheel` vyrastie z tlačidla a bubliny aj obe polovice pásu sa roztvoria otáčaním okolo jedného stredu rovnakou krivkou `--plus-open`,
   bubliny pri tom postupne od stredu vyskočia (`--plus-pop`);
   druhý výber sa rozbehne po dráhe z bubliny, na ktorú človek ťukol. Kto mení krivku alebo dĺžku, mení ju len v `--plus-open`, inak sa pás od bublín odpojí.

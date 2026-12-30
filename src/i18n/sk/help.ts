@@ -6,7 +6,7 @@ export const skHelp = {
   "co.next": "Ďalej",
   "co.got": "Rozumiem",
   "co.mic.t": "Všetko pridáš tu",
-  "co.mic.x": "Ťukni a vyber: nákup hlasom, nový zoznam, bloček alebo recept. Keď tlačidlo podržíš a pustíš, hneď diktuješ do najbližšieho nákupu.",
+  "co.mic.x": "Ťukni a vyber: nákup hlasom, nový zoznam, bloček alebo recept. Keď tlačidlo podržíš, prejdi prstom na bublinu a pusti. Ak pustíš inde, ponuka zmizne.",
   "co.tabs.t": "Štyri časti appky",
   "co.tabs.x": "Domov, Nákupy, Recepty a Výdavky. Ťuknutím sa medzi nimi prepínaš.",
   "co.quick.t": "Rýchle akcie",

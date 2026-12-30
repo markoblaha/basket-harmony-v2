@@ -1,5 +1,5 @@
 /**
- * Tlačidlo Pridať (vejár): ťuk → ponuka → druhá úroveň a okná; podržanie a pustenie = diktovanie do najbližšieho nákupu;
+ * Tlačidlo Pridať (vejár): ťuk → ponuka → druhá úroveň a okná; podržanie a pustenie = ponuka zmizne a nič nespustí;
  * jeden súvislý ťah = Zadať sumu; suma → Výdavky → Vrátiť ju zmaže (kontrola v DB); Nahrať bloček → kontrola fotiek
  * s výberom nákupu (nič sa neodošle); recept z odkazu a z textu otvorí správne okno.
  * Dotyk sa posiela cez Chrome DevTools – podržanie a mikrofón na skutočnom iPhone to nenahrádza.
@@ -191,11 +191,36 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await act("sum").waitFor();
   });
   await home();
-  await step("podržanie a pustenie = diktovanie do najbližšieho nákupu", async () => {
+  await step("podržanie a pustenie = ponuka zmizne, nič sa nespustí", async () => {
     const [x, y] = await centre(add);
     await touch("touchStart", x, y);
+    await page.waitForTimeout(900);
+    expect(await page.locator(".bhm-plus.open").count(), "podržanie ponuku neotvorilo");
+    await touch("touchEnd");
+    await page.waitForTimeout(900);
+    expect(!(await page.locator(".bhm-plus.open, .vx, .bhm-ovl .sheet").count()), "niečo ostalo otvorené");
+  });
+  await step("podržať, počkať na „Pridať recept“ a pustiť = druhý výber ostane, foťák sa nespustí", async () => {
+    const [x, y] = await centre(add);
+    await touch("touchStart", x, y);
+    await page.waitForTimeout(420);
+    await touch("touchMove", x + 60, y - 60);
+    await touch("touchMove", x + 138, y - 90);
     await page.waitForTimeout(500);
     await touch("touchEnd");
+    await page.waitForTimeout(500);
+    expect(await page.locator('.plus-lay.on[data-l="recipe"]').count(), "druhý výber neostal otvorený");
+    await add.tap();
+    await add.tap();
+    await page.waitForTimeout(400);
+    expect(!(await page.locator(".bhm-plus.open").count()), "ponuka sa nedá zavrieť");
+  });
+  await step("ťuk → Nadiktovať nákup → najbližší nákup otvorí diktovanie", async () => {
+    await pick("voice");
+    const near = page.locator('.plus-lay.on[data-l="voice"] [data-act]').first();
+    await near.waitFor();
+    await page.waitForTimeout(500);
+    await near.tap();
     await page.locator(".vx .vx-target").waitFor({ timeout: 8000 });
     return (await page.locator(".vx-target").innerText()).replace(/\s+/g, " ");
   });

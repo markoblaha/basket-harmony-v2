@@ -8,7 +8,7 @@ export const enHelp: Record<keyof typeof skHelp, string> = {
   "co.next": "Next",
   "co.got": "Got it",
   "co.mic.t": "Add anything here",
-  "co.mic.x": "Tap and choose: shopping by voice, a new list, a receipt or a recipe. Hold and release the button to start dictating into your nearest list.",
+  "co.mic.x": "Tap and choose: shopping by voice, a new list, a receipt or a recipe. Or hold the button, slide to a bubble and release. Release anywhere else and the menu goes away.",
   "co.tabs.t": "Four parts of the app",
   "co.tabs.x": "Home, Shopping, Recipes and Spending. Tap to switch between them.",
   "co.quick.t": "Quick actions",
