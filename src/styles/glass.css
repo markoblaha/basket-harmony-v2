@@ -715,3 +715,4 @@ html:root.g .bhm .dock.solo .btn.pri { height: 58px; }
 html:root.g[data-pal] .bhm .sb-ring > .ok { width: auto; height: auto; background: var(--g-action); color: var(--g-on); box-shadow: none; }
 html:root.g .bhm .sb-ring > .ok svg { transform: none; width: 100%; height: 100%; }
 html:root.g .bhm .sb-ring > .ok .ico { color: inherit; }
+html:root.g .bhm .sub > span > .an-old { display: inline; }

@@ -214,8 +214,10 @@ export function ProductPage() {
                     <div className="tx">
                       <b>{s.name}</b>
                       <span className="sub">
-                        <When d={s.date} />
-                        {`\u00a0· ${tn("mn.trips", s.buys).replace(" ", "\u00a0")}`}
+                        <span>
+                          <When d={s.date} />
+                          {`\u00a0· ${tn("mn.trips", s.buys).replace(" ", "\u00a0")}`}
+                        </span>
                       </span>
                     </div>
                     <div className="an-r">
