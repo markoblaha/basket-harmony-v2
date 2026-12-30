@@ -8,7 +8,11 @@ Aktualizované 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačid
 - **Všetky bubliny aj karty „Kam to nadiktuješ?“ sú v pokoji rovnaké** (majiteľ 30. 12.: trvalo zafarbená „odporúčaná“ bublina rušila vyskočenie).
   Farba znamená jediné: toto si práve vybral, alebo sa to vykoná pri pustení prsta. Na páse je farba len v pohybe: stopa za letiacimi
   bublinami, záblesk z ťuknutej bubliny, svetlo pod prstom pri ťahu.
-- Závoj je za ponukou úplne krytý (obsah stránky presvital medzi názvami) a pri hornom okraji sa stráca, aby pod stavovou lištou nebola hrana.
+- **Pozadie je matné sklo ako na iPhone** (majiteľ 30. 12.): `.plus-scrim` obrazovku rozmaže (`backdrop-filter`) a farby jemne presvitajú. Sklo sa
+  nehýbe, mení sa len krytie; zatvorené je `visibility: hidden`, aby nespomaľovalo posúvanie. Krytie (`--veil`) neznižovať pod 56 % (svetlý)
+  a 62 % (tmavý), inak názvy nad fotkou stratia kontrast. **Neoverené:** plynulosť rozmazania na skutočnom iPhone (v skúšobnom prehliadači bez
+  grafického čipu je pri otváraní asi o tretinu menej snímok); ak by sekalo, prvé znížiť polomer 24 px. Ostrý pás pri pravom okraji snímok
+  z Playwrightu pri dvojnásobnej hustote je chyba prehliadača, nie appky.
 - *Pohyb:* `.plus-wheel` vyrastie z tlačidla a bubliny aj obe polovice pásu sa roztvoria otáčaním okolo jedného stredu rovnakou krivkou `--plus-open`,
   bubliny pri tom postupne od stredu vyskočia (`--plus-pop`);
   druhý výber sa rozbehne po dráhe z bubliny, na ktorú človek ťukol. Kto mení krivku alebo dĺžku, mení ju len v `--plus-open`, inak sa pás od bublín odpojí.

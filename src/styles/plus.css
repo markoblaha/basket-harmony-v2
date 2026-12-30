@@ -29,13 +29,16 @@ body.kb-typing .bhm-plus { display: none; }
 .plus-btn .w { position: absolute; z-index: 1; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 13px; line-height: 15px; font-weight: 740; letter-spacing: -.2px; opacity: 0; transform: translateY(5px) scale(.9); transition: transform .24s var(--plus-out), opacity .12s; }
 .plus-btn .w.on { opacity: 1; transform: none; }
 
-/* Závoj: za ponukou úplne krytý (obsah stránky by presvital medzi názvami), vyššie redne a pri hornom okraji sa stratí,
- * aby pod stavovou lištou telefónu nevznikla hrana. */
-.plus-scrim { position: fixed; inset: 0; z-index: 50; opacity: 0; pointer-events: none; touch-action: none; transition: opacity .22s;
-  background: linear-gradient(0deg, var(--gl-ground) 0 min(470px, 66%), color-mix(in srgb, var(--gl-ground) 92%, transparent) min(540px, 78%), color-mix(in srgb, var(--gl-ground) 74%, transparent) calc(100% - 64px), color-mix(in srgb, var(--gl-ground) 56%, transparent) calc(100% - 20px), transparent); }
+/* Závoj: matné sklo ako na iPhone (majiteľ 30. 12.) – obrazovka sa rozmaže a farby z nej jemne presvitajú, text pod ponukou sa čítať nedá.
+ * Sklo sa nehýbe a polomer rozmazania sa nemení, animuje sa len krytie; preto ho iPhone skladá na grafickom čipe.
+ * Zatvorené je visibility: hidden, aby rozmazanie nestálo nič pri posúvaní stránky. */
+.plus-scrim { --veil: 56%; position: fixed; inset: 0; z-index: 50; opacity: 0; visibility: hidden; pointer-events: none; touch-action: none; transition: opacity .24s, visibility 0s .24s;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--gl-ground) calc(var(--veil) + 14%), transparent), color-mix(in srgb, var(--gl-ground) var(--veil), transparent) 60%, color-mix(in srgb, var(--gl-ground) 30%, transparent));
+  -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); }
+html.t-d .plus-scrim { --veil: 62%; }
 .plus-scrim::after { content: ""; position: absolute; inset: auto 0 0; height: 60%; background: radial-gradient(60% 74% at 50% 100%, rgb(var(--pal-t) / .17), transparent); }
-.open > .plus-scrim { opacity: 1; pointer-events: auto; }
-.gone > .plus-scrim { transition: opacity .3s ease-out; }
+.open > .plus-scrim { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s ease-out, visibility 0s; }
+.gone > .plus-scrim { transition: opacity .3s ease-out, visibility 0s .3s; }
 /* hláška pod ponukou by zakryla bubliny: kým je otvorená, je hore */
 body.plus-open .toast:not(.high).fixed { bottom: auto; top: calc(env(safe-area-inset-top) + .75rem); }
 
