@@ -602,7 +602,7 @@ export function ListView({
                 {!open.length && estMain && <span>{done.length ? t("li.allInCart") : t("li.nothingYet")}</span>}
                 {mainTot &&
                   (unpriced > 0 ? (
-<span className="est-miss">{tn("li.unpriced", unpriced)}</span>
+                    <span className="est-miss">{tn("li.unpriced", unpriced)}</span>
                   ) : (
                     <span>{t("li.allPriced")}</span>
                   ))}
