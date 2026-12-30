@@ -11,8 +11,8 @@ export const skHelp = {
   "co.tabs.x": "Domov, Nákupy, Recepty a Výdavky. Ťuknutím sa medzi nimi prepínaš.",
   "co.quick.t": "Rýchle akcie",
   "co.quick.x": "Pridať do nákupu, odfotiť bloček alebo nájsť, čo uvariť – jedným ťuknutím.",
-  "co.help.t": "Pomoc je vždy tu",
-  "co.help.x": "Ťukni na otáznik: ukáže tipy k tejto obrazovke alebo časť ukážky appky.",
+  "co.help.t": "Pomoc aj nastavenia sú tu",
+  "co.help.x": "Ťukni na svoj kruh: nájdeš tu nastavenia, domácnosť aj Pomoc a ukážku.",
   "co.lcard.t": "Tvoj nákupný zoznam",
   "co.lcard.x": "Ťuknutím ho otvoríš: uvidíš položky a odhad ceny podľa bločkov.",
   "co.lgo.t": "Rovno do obchodu",
@@ -152,4 +152,7 @@ export const skHelp = {
   "tour.fs.rc": "Odfoť prvý bloček",
   "tour.fs.rcSub": "výdavky sa začnú počítať samé",
   "tour.fs.rcBtn": "Odfotiť",
+  "tour.fs.hero": "Vytvor prvý zoznam",
+  "tour.fs.heroSub": "Napríklad veľký nákup na sobotu.",
+  "tour.fs.heroBtn": "Nový zoznam",
 } as const;

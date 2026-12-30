@@ -293,11 +293,11 @@ export function ShopBar({
       )}
     </span>
   );
-  const info = [rest > 0 && !full ? t("sp.rest", { v: eur(rest) }) : null, noPrice > 0 && !full ? tn("sp.noPriceN", noPrice) : null].filter(Boolean).join(" · ");
+  const info = [rest > 0 && !full ? t("sp.rest", { v: eur(rest) }) : null, noPrice > 0 && !full ? tn("sp.noPriceN", noPrice) : null].filter(Boolean);
 
   return (
     <div
-      className={`sbar card${full ? " full" : ""}${mini ? " mini" : ""}`}
+      className={`sbar card gl-hero${full ? " full" : ""}${mini ? " mini" : ""}`}
       onClick={mini ? onExpand : undefined}
       onKeyDown={mini ? (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onExpand?.()) : undefined}
       role={mini ? "button" : undefined}
@@ -360,7 +360,13 @@ export function ShopBar({
                   {shown?.price != null && <span className="add">+{eur(shown.price)}</span>}
                 </div>
               </div>
-              {info && <span className="sb-info">{info}</span>}
+              {info.length > 0 && (
+                <span className="sb-info">
+                  {info.map((x) => (
+                    <span key={x}>{x}</span>
+                  ))}
+                </span>
+              )}
             </div>
             <div className="sb-sum">
               <b aria-hidden="true">

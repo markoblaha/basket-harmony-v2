@@ -93,4 +93,8 @@ export const skTrips = {
   "lsheet.createPrivate": "Vytvoriť súkromný nákup",
   "lsheet.create": "Vytvoriť nákup",
   "lsheet.archive": "Odstrániť z prehľadu",
+  "hub.openLists.one": "{n} otvorený zoznam",
+  "hub.openLists.few": "{n} otvorené zoznamy",
+  "hub.openLists.other": "{n} otvorených zoznamov",
+  "hub.noOpen": "Žiadny otvorený zoznam",
 } as const;

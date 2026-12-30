@@ -202,11 +202,12 @@ export const homeOf = (rows: IngRow[]) => rows.filter((x) => x.home).map((x) => 
  * Text pri surovine: „mám doma“ (podľa Čo mám doma), „mám doma · len teraz“ (prepnuté v recepte) alebo
  * „nemám, kúpi sa · len teraz“ (je v Čo mám doma, ale tentoraz sa kúpi). Inak nič.
  */
-export function HomeTag({ x }: { x: Pick<IngRow, "home" | "pantry"> }) {
+/** first = pred značkou nič nie je, bodka by visela. */
+export function HomeTag({ x, first }: { x: Pick<IngRow, "home" | "pantry">; first?: boolean }) {
   if (!x.home && !x.pantry) return null;
   return (
     <>
-      {" · "}
+      {first ? null : " · "}
       {t(x.home ? "rk.haveHome" : "rk.noHome")}
       {x.home !== x.pantry && <em className="once">{t("rk.onlyNow")}</em>}
     </>

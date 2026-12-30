@@ -1,6 +1,27 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 30. 12. 2026 (nový vzhľad celej appky „dotiahnuté sklo“); 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+
+**Nový vzhľad celej appky (30. 12., návrh schválený majiteľom, testovacia; do `main` a ostrej DB nič):**
+- *Základ:* stavba a funkcie z V2, na ne vizuálna nadstavba `src/styles/glass.css` (načíta sa posledná v `main.tsx`; triedy `gl-*`,
+  premenné `--gl-*`/`--g-*`, farby cez rolu témy). Ďalšie úpravy vzhľadu patria sem, nie do generovaného `mockup.css`.
+- *Lišta a hlavička:* spodná lišta je plný pás s čiarkou nad aktívnou záložkou, mikrofón ostal v strede (výmena za „Pridať“ nerozhodnutá).
+  Záložky majú veľký názov vľavo, akcie a avatar (otvorí Viac) vpravo (`MkHeader sub`); otáznik je len na vnútorných obrazovkách,
+  nápovedy záložiek zapína `useHelpFor`. Skupiny kariet: `Tray` (`solo` = jedna karta).
+- *Domov:* najbližší nákup, najviac 2 ďalšie + „Všetky (n)“; nákup bez bločku do 3 dní má kartu navrchu (Odfotiť / Zadať sumu / Nemám).
+  „Zadať sumu“ = `add_trip_expense` (migrácia `20261230150000_trip_expense.sql`); odfotený bloček sumu nahradí.
+- *Zoznam, obchod:* pod surovinou cena z regálu len z bločkov (`ShelfLine`, bez známeho balenia nič); „položiek“ za každým „X z/zo Y“
+  (`ofWord`); v lište nákupu je odhad a „bez ceny“ na dvoch riadkoch.
+- *Recepty, varenie:* „mám doma“ stmavne; pri varení sa zvýrazní len to, čo je v texte receptu, „podľa chuti“ sa nedopĺňa; surovina je
+  pri kroku, kde sa pridáva. Nový krok začína vždy hore (predtým sa začiatok textu schoval).
+- *Výdavky:* pod sumou nízky graf (`MonthBars`), karta „Mesiace“ zrušená; potraviny sú jeden rozbaľovací riadok „Jedlo a pitie“
+  (`moneyRows` v `areas.ts`; alkohol a „Jedlo von“ zvlášť) s rozdielom oproti minulému obdobiu; obchody ako riadky s čiarou; plus otvorí
+  Odfotiť bloček / Pridať výdavok ručne. Cena výrobku `.gl-price`: veta o lacnejšom obchode len z cien na bločkoch.
+- *Viac:* Treba vybaviť → Domácnosť → Farba a vzhľad → Pri zozname a nákupe → Nastavenia → Pomoc.
+- *Opravené popri tom:* nečitateľné farby legendy v grafoch, otočená fajka v krúžku dokončeného nákupu, ikonky (soľ, chilli, masť…).
+- *Overené:* typy, 652 testov, build; ťuknutia a kontrast textov v 5 farbách × svetlý/tmavý v prehliadači s testovacími údajmi, šírka 320 px,
+  angličtina. **Neoverené:** iPhone; celý `core_test.sql` (spustený len blok k `add_trip_expense`).
+- **Pred zlúčením do `main` spustiť v ostrej DB** migráciu `20261230150000_trip_expense.sql` (TESTOVACIA ju už má).
 
 **Záložka otvárala nastavenia (17. 12., hlásenie majiteľa, testovacia):** Recepty → ikona profilu (nastavenia, `/more`)
 → iná záložka → Recepty otvorilo znova nastavenia. Príčina: lišta vracia záložku „tam, kde si ju opustil“ a nastavenia

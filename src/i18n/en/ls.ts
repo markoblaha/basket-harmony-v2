@@ -286,7 +286,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "li.nothingYet": "add items below",
   "li.allInCartT": "Everything is in the cart",
   "li.noPriceYet": "Price not known yet",
-  "li.estPartial": "{v} for {priced} of {n}",
+  "li.estPartial": "{v} for {priced} {of} {n} items",
   "li.unpriced.one": "{n} item without a price",
   "li.unpriced.few": "{n} items without a price",
   "li.unpriced.other": "{n} items without a price",
@@ -622,4 +622,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "pk.refine": "Refine pack size",
   "pk.refineD": "The estimate uses a typical pack. Enter how much is in the pack – it applies to all purchases of this product.",
   "pk.refined": "Saved: {size}. The estimate is now more accurate.",
+  "hist.manual": "amount entered by hand",
+  "hist.enterSum": "Enter the amount without a receipt",
+  "li.packOf": "pack {size}",
 };

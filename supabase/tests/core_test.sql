@@ -20,6 +20,7 @@ declare
   nl uuid; nl2 uuid; it2 uuid; pid uuid; rid uuid; rl uuid;
   m1 uuid; m2 uuid; m3 uuid; mres jsonb;
   pk uuid; pa1 uuid; pa2 uuid; pa3 uuid; pa4 uuid; pa5 uuid; pa6 uuid; prc uuid; pp1 uuid; pp2 uuid;
+  te uuid; rt uuid;
   report text := '';
   fails int := 0;
 begin
@@ -731,6 +732,52 @@ begin
   if err = 'NOT_FOUND' and txt = 'NOT_FOUND' and n = 0 then report := report || E'ok: cudzí odhad nezapíše ani nevidí presnosť cudzej domácnosti\n';
   else report := report || 'FAIL: cudzí odhad -> ' || coalesce(err, 'prešlo') || ' / ' || coalesce(txt, 'prešlo') || ' / ' || n || E'\n'; fails := fails + 1; end if;
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+
+  -- ---------------------------------------------------------------- suma nákupu bez bločku (migrácia 20261230150000)
+  err := null; begin perform public.add_trip_expense(ls, 12.5); exception when others then err := sqlerrm; end;
+  if err = 'VALIDATION' then report := report || E'ok: nákup s bločkom neprijme ručnú sumu\n';
+  else report := report || 'FAIL: suma k nákupu s bločkom -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  insert into public.shopping_lists (household_id, name) values (h, 'Suma bez bločku') returning id into te;
+  perform public.add_item(te, 'Rohlíky');
+  err := null; begin perform public.add_trip_expense(te, 12.5); exception when others then err := sqlerrm; end;
+  if err = 'VALIDATION' then report := report || E'ok: sumu nemožno zadať k neukončenému nákupu\n';
+  else report := report || 'FAIL: suma k otvorenému nákupu -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  s1 := public.start_shopping(te);
+  update public.shopping_list_items set status = 'PURCHASED' where list_id = te;
+  perform public.end_shopping(s1.id);
+  rc2 := public.add_trip_expense(te, 12.5, 'Lidl');
+  select count(*) into n from public.receipts r join public.shopping_lists x on x.receipt_id = r.id
+   where x.id = te and x.receipt_state = 'ATTACHED' and r.id = rc2 and r.origin = 'MANUAL' and r.status = 'OK'
+     and r.total = 12.5 and r.store_name = 'Lidl' and r.list_id is null;
+  if n = 1 then report := report || E'ok: suma bez bločku je pri nákupe a počíta sa ako ručný výdavok\n';
+  else report := report || E'FAIL: add_trip_expense\n'; fails := fails + 1; end if;
+  rt := public.add_trip_expense(te, 13, 'Lidl');
+  select total into num from public.receipts where id = rc2;
+  if rt = rc2 and num = 13 then
+    report := report || E'ok: oprava sumy nezaloží druhý výdavok\n';
+  else report := report || E'FAIL: oprava sumy\n'; fails := fails + 1; end if;
+  err := null; begin perform public.add_trip_expense(te, 0); exception when others then err := sqlerrm; end;
+  if err = 'VALIDATION' then report := report || E'ok: nulová suma sa neuloží\n';
+  else report := report || 'FAIL: nulová suma -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  err := null; begin perform public.add_trip_expense(te, 5); exception when others then err := sqlerrm; end;
+  if err = 'NOT_FOUND' then report := report || E'ok: cudzia domácnosť sumu nezadá\n';
+  else report := report || 'FAIL: cudzia suma -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  -- bloček sa našiel: nahradí ručnú sumu, v súčtoch je len raz
+  select receipt_id into rt from public.register_receipt(h, repeat('8', 64));
+  perform public.attach_receipt_to_list(rt, te);
+  select count(*) into n from public.receipts where id = rc2 and status = 'FAILED' and duplicate_of = rt;
+  select count(*) into n2 from public.shopping_lists where id = te and receipt_id = rt and receipt_state = 'ATTACHED';
+  if n = 1 and n2 = 1 then report := report || E'ok: skutočný bloček nahradí ručnú sumu (nič sa nezapočíta dvakrát)\n';
+  else report := report || E'FAIL: nahradenie ručnej sumy\n'; fails := fails + 1; end if;
+  execute 'reset role';
+  update public.shopping_lists set receipt_id = null where id = te;  -- to isté spraví databáza pri zmazaní dokladu
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select receipt_state into txt from public.shopping_lists where id = te;
+  if txt = 'LATER' then report := report || E'ok: po zmazaní dokladu nákup znova čaká na bloček\n';
+  else report := report || 'FAIL: stav po zmazaní dokladu -> ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
 
   perform public.add_item(ls, 'Zabudnuté mlieko');
   select completed_at into t from public.shopping_lists where id = ls;

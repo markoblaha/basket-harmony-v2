@@ -549,6 +549,7 @@ export type Database = {
         Args: { p_amount: number; p_category_id: string; p_date: string; p_household_id: string; p_name: string };
         Returns: string;
       };
+      add_trip_expense: { Args: { p_list_id: string; p_amount: number; p_store?: string }; Returns: string };
       merge_products: { Args: { p_sources: string[]; p_target: string }; Returns: string };
       save_receipt_item: {
         Args: {

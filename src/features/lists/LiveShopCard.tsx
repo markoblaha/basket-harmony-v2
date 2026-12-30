@@ -10,6 +10,7 @@ import { shortDish } from "@/lib/dishName";
 import { useItems, type Session, type ShoppingList } from "./api";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useListTitle } from "./useListTitle";
+import { ofWord } from "./totals";
 
 export function LiveShopCard({ session, list, mine, shopper, pulse, g }: { session: Session; list: ShoppingList; mine: boolean; shopper: string; pulse?: boolean; g?: boolean }) {
   const navigate = useNavigate();
@@ -18,10 +19,11 @@ export function LiveShopCard({ session, list, mine, shopper, pulse, g }: { sessi
   const done = items.filter((i) => i.status !== "OPEN" && new Date(i.purchased_at ?? 0).getTime() >= since).length;
   const n = done + items.filter((i) => i.status === "OPEN").length;
   const pct = n ? Math.round((done / n) * 100) : 0;
+  const inCart = t("home.inCart", { done, n, of: ofWord(n) });
   const go = () => navigate(`/lists/${list.id}`);
   const title = useListTitle(useHousehold().household.id)(list);
   return (
-    <div className={`card hrow tapc has-hit ${pulse ? "hlive" : "lv-card"}${g ? " glass2" : ""}`}>
+    <div className={`card hrow tapc has-hit ${pulse ? "hlive gl-hero" : "lv-card"}${g ? " glass2" : ""}`}>
       <button type="button" className="hit" onClick={go} aria-label={t("live.aria", { name: title })} />
       <span className="lv-lead">
         <StoreTile k={listStoreKey(list)} n={list.name} s={40} />
@@ -29,9 +31,10 @@ export function LiveShopCard({ session, list, mine, shopper, pulse, g }: { sessi
       <div className="grow">
         <b>{mine ? t("home.youShop") : t("home.shopperLive", { name: shopper })}</b>
         <small>
-          {shortDish(title)} · {t("home.inCart", { done, n })}
+          {/* kým sa položky nenačítajú, „0 z 0 položiek“ sa neukáže */}
+          {n ? `${shortDish(title)} · ${inCart}` : shortDish(title)}
         </small>
-        <span className="lv-bar lv-mini" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={t("home.inCart", { done, n })}>
+        <span className="lv-bar lv-mini" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={inCart}>
           <i style={{ width: `${pct}%` }} />
         </span>
       </div>

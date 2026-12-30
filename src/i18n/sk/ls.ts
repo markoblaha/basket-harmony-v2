@@ -284,7 +284,7 @@ export const skLs = {
   "li.nothingYet": "pridaj položky dole",
   "li.allInCartT": "Všetko je v košíku",
   "li.noPriceYet": "Cena zatiaľ neznáma",
-  "li.estPartial": "{v} za {priced} z {n}",
+  "li.estPartial": "{v} za {priced} {of} {n} položiek",
   "li.unpriced.one": "{n} položka bez ceny",
   "li.unpriced.few": "{n} položky bez ceny",
   "li.unpriced.other": "{n} položiek bez ceny",
@@ -620,4 +620,7 @@ export const skLs = {
   "pk.refine": "Spresniť veľkosť balenia",
   "pk.refineD": "Odhad počíta s bežným balením. Zadaj, koľko je v balení – platí pre všetky nákupy tohto výrobku.",
   "pk.refined": "Uložené: {size}. Odhad je teraz presnejší.",
+  "hist.manual": "suma zadaná ručne",
+  "hist.enterSum": "Zadať sumu bez bločku",
+  "li.packOf": "balenie {size}",
 } as const;

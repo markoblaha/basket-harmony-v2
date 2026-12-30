@@ -793,4 +793,5 @@ export const skRecipes = {
   "rf.free.siricitany": "Bez siričitanov",
   "rf.free.vlci_bob": "Bez vlčieho bôbu",
   "rf.free.makkyse": "Bez mäkkýšov",
+  "rk.emptyYet": "Zatiaľ prázdne",
 } as const;

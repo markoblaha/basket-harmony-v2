@@ -8,7 +8,7 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { readErrorMessage } from "@/features/receipts/format";
 import { t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { BackBtn, E, I, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, useScrolled, Tray } from "@/mockup/ui";
 import { eur, emojiFor } from "@/mockup/kit";
 import { useCategoryDetail } from "./api";
 import { perUnit, qtyLabel } from "./bits";
@@ -66,7 +66,7 @@ export function CategoryPage() {
             <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} />
           ) : (
             <>
-              <div className={`card match${g ? " mg" : ""}`}>
+              <div className={`card match gl-hero${g ? " mg" : ""}`}>
                 <div>
                   <div className="k">{title}</div>
                   <div className="price">{eur(d.amount)}</div>
@@ -83,6 +83,7 @@ export function CategoryPage() {
                 </div>
               </div>
               {tl.items.length > 0 && <Timeline title={per === "week" ? t("mn.tlWeeks") : t("mn.tlMonths")} items={tl.items} legendTap={per === "year" ? t("mn.tlTap") : undefined} />}
+              <Tray solo>
               <div className="h2 sm">{t("mn.bought")}</div>
               <div className={`lst${g ? " glass2" : ""}`}>
                 {kinds.map((x) => (
@@ -110,8 +111,9 @@ export function CategoryPage() {
                 ))}
                 {!kinds.length && <p className="meta pad">{t("mn.catNothing")}</p>}
               </div>
+              </Tray>
               {d.stores.length > 0 && (
-                <>
+                <Tray>
                   <div className="h2 sm">{t("mn.whereBuy")}</div>
                   <div className="an-sr">
                     {d.stores.map((st) => (
@@ -126,7 +128,7 @@ export function CategoryPage() {
                       </button>
                     ))}
                   </div>
-                </>
+                </Tray>
               )}
             </>
           )}

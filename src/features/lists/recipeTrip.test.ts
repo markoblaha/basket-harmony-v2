@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { recipeTrip } from "./recipeTrip";
 
 describe("recipeTrip", () => {
-  it("jeden recept s názvom zoznamu: „Nákup na jeden recept“ a recept pod ním", () => {
-    expect(recipeTrip("Guláš", ["Guláš"])).toEqual({ title: "Nákup na jeden recept", recipes: ["Guláš"], generic: true, extra: false });
+  it("jeden recept s názvom zoznamu: nadpis je recept a pod ním sa neopakuje", () => {
+    expect(recipeTrip("Guláš", ["Guláš"])).toEqual({ title: "Guláš", recipes: [], generic: true, extra: false });
+    expect(recipeTrip("Guláš", ["Guláš"], true)).toMatchObject({ title: "Guláš", recipes: [], extra: true });
   });
   it("počet receptov v nadpise (1 · 2–4 · 5+), recepty bez opakovania", () => {
     const r = recipeTrip("Guláš", ["Guláš", "Tiramisu", "Guláš"]);

@@ -18,7 +18,7 @@ import { Btn, StoreTile, emojiFor, eur, relDay, listStoreKey } from "@/mockup/ki
 import { useAddItem, useCreateList, useListStats, useLists, useTripItems, type ShoppingList } from "./api";
 import { isoDay } from "./dates";
 import { qtyLabel } from "./qty";
-import { isMissing, useDropReceipts } from "./missing";
+import { isMissing, useDropReceipts, TripSumSheet } from "./missing";
 import { listTotals, useEstimator } from "./estimate";
 import { shortDish } from "@/lib/dishName";
 
@@ -106,6 +106,7 @@ export function HistoryPage() {
 /** Stav bločku pri nákupe: bloček ✓ · číta sa · chýba bloček · bez bločku. */
 function RcptPill({ list, receipt }: { list: ShoppingList; receipt?: Receipt }) {
   if (list.receipt_state === "ATTACHED" && receipt?.status === "PROCESSING") return <span className="stat">{t("ls.reading")}</span>;
+  if (receipt?.origin === "MANUAL") return <span className="stat">{t("hist.manual")}</span>;
   if (list.receipt_state === "ATTACHED")
     return (
       <span className="stat ok">
@@ -131,6 +132,7 @@ export function HistoryDetailPage() {
   const g = useTheme().style === "glass";
   const [busy, setBusy] = useState(false);
   const { drop, busy: busyDrop } = useDropReceipts(household.id);
+  const [sumOpen, setSumOpen] = useState(false);
   const estimator = useEstimator(household.id);
   const list = (lists.data ?? []).find((l) => l.id === id);
   // Otvorené zo zoznamu chýbajúcich bločkov (Domov / Výdavky) → späť o krok, tam kde zoznam bol.
@@ -202,6 +204,9 @@ export function HistoryDetailPage() {
                 <I n="camera" />
                 {t("hist.photo")}
               </Btn>
+              <Btn cls="soft full" onClick={() => setSumOpen(true)}>
+                {t("hist.enterSum")}
+              </Btn>
               <button type="button" className="lnk hno" onClick={() => void drop([list.id])} disabled={busyDrop}>
                 {t("hist.noReceiptBtn")}
               </button>
@@ -213,13 +218,25 @@ export function HistoryDetailPage() {
               {t("hist.addReceipt")}
             </Btn>
           )}
-          {list.receipt_state === "ATTACHED" && list.receipt_id && (
+          {receipt?.origin === "MANUAL" && (
+            <>
+              <Btn cls="soft full" onClick={() => navigate(`/scan?nakup=${list.id}`)}>
+                <I n="camera" />
+                {t("hist.addReceipt")}
+              </Btn>
+              <button type="button" className="lnk hno" onClick={() => navigate(`/receipts/${receipt.id}`)}>
+                {t("detail.edit")}
+              </button>
+            </>
+          )}
+          {list.receipt_state === "ATTACHED" && list.receipt_id && receipt?.origin !== "MANUAL" && (
             <Btn cls="soft full" onClick={() => navigate(`/receipts/${list.receipt_id}`)}>
               <I n="receipt" />
               {t("hist.showReceipt")}
             </Btn>
           )}
         </div>
+        <TripSumSheet open={sumOpen} onClose={() => setSumOpen(false)} list={list} householdId={household.id} />
         {bought.length > 0 && (
           <>
             <div className="h2 sm">{t("hist.bought")}</div>

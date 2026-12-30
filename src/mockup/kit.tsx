@@ -42,6 +42,34 @@ const INDEX: Entry[] = [
   ...PRODUCTS.map((p) => ({ words: [...new Set(norm(`${p.n} ${p.syn}`).split(" ").filter((w) => w.length >= 3))], e: p.e })),
   ...EXTRA,
 ];
+/**
+ * Potraviny, ktorým by porovnávanie slov dalo cudzí obrázok („chilli mleté“ = mäso, „červená cibuľa“ = paprika,
+ * „vanilkový cukor“ = soľnička). Prvé pravidlo, ktoré sedí, platí; názov je bez diakritiky, malými písmenami.
+ */
+const FIRST: [RegExp, string][] = [
+  [/umyvack|kupel|prackovy|do pracky/, ""],
+  [/\b(vlozky|vlhcene|kozmeticke utierky|odlicovacie)\b/, "package"],
+  [/\b(omack|sirup|topping|majonez|horcic|kecup|ajvar|melas|dzem|lekvar|pretlak|pesto|tatarsk|arasidove maslo|kari past)/, "jar"],
+  [/^(bravcova |kacacia |husacia )?mast\b/, "jar"],
+  [/\b(chilli|cili|paliva|stiplava|stipl\w* paprick)/, "chili"],
+  [/^(\w+ )?sol\b/, "salt"],
+  [/\b(mlete korenie|cierne korenie|nove korenie|korenie na)/, "salt"],
+  [/\b(cokolad)/, "chocolate"],
+  [/\b(susienk|piskot|oblatk)/, "cookie"],
+  [/\b(toastov\w* chlieb|chlieb)/, "bread"],
+  [/\b(majoran|oregan|tymian|bazalk|rozmarin|salvi|rasc|koriander|bylink|pazitk|petrzlenov|kopor|mata|bobkov|libecek|aniz|badian|kardamon|safran|citronova trava)/, "herb"],
+  [/\bmuk(a|y|u|ou)\b/, "flour"],
+  [/\b(cukor|cukru|cukrom|puding|kypriac|prasok do pec|soda bikarb|zelatin|drozdi|krupic|skrob)/, "package"],
+  [/\b(cedar|cheddar|emental|brie|halloumi|pecorino|gouda|eidam)\b/, "cheese"],
+  [/\b(krem fres|creme fraiche)/, "milk"],
+  [/\bcervena cibul/, "onion"],
+  [/\bcervena kapust/, "cabbage"],
+  [/\bcervene vin/, "wine"],
+  [/\b(limetk)/, "lemon"],
+  [/\b(batat)/, "sweetpotato"],
+  [/\b(marhul)/, "peach"],
+  [/\b(tresk|zubac|prazm|stuk[ay]|sumcek|makrel|kapor|pstruh|morsky vlk|sardink|ancovick)/, "fish"],
+];
 const cache = new Map<string, string>();
 
 /**
@@ -52,6 +80,11 @@ export function emojiFor(name: string, categoryId?: string | null): string {
   const key = `${name}|${categoryId ?? ""}`;
   const hit = cache.get(key);
   if (hit) return hit;
+  const first = FIRST.find(([re]) => re.test(norm(name)))?.[1];
+  if (first) {
+    cache.set(key, first);
+    return first;
+  }
   const words = norm(name).split(" ").filter((w) => w.length >= 3);
   let best: { score: number; e: string } | null = null;
   for (const entry of INDEX) {
@@ -106,14 +139,17 @@ export function memberColor(id: string) {
 }
 
 /** Avatary členov (začiatočné písmená). */
+/** Značky ľudí: najviac 4 celé, od piatich 3 a „+n“ – nikto sa nestratí bez stopy. */
 export function Avatars({ people, sm }: { people: { id: string; name: string }[]; sm?: boolean }) {
+  const shown = people.length > 4 ? people.slice(0, 3) : people;
   return (
-    <span className={`avs${sm ? " sm" : ""}`}>
-      {people.map((p) => (
+    <span className={`avs gl-avs${sm ? " sm" : ""}`}>
+      {shown.map((p) => (
         <i key={p.id} style={{ background: memberColor(p.id) }}>
           {p.name.trim().charAt(0).toUpperCase() || "?"}
         </i>
       ))}
+      {people.length > shown.length && <i className="n">+{people.length - shown.length}</i>}
     </span>
   );
 }

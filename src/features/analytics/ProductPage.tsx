@@ -13,12 +13,12 @@ import { formatDateTime, formatEuro, formatNumber, t, tn } from "@/i18n";
 import { unitLabel as pieceUnit } from "@/lib/parseItem";
 import { useMergeProducts, usePriceProduct, useProduct, useProducts, useSetProductKind, useUpdateProduct, type Basis, type ProductDetail } from "./api";
 import { useTheme } from "@/theme/ThemeProvider";
-import { BackBtn, E, I, IB, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, IB, useScrolled, Tray } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, StoreTile, emojiFor, eur, storeKeyOf } from "@/mockup/kit";
 import { cat } from "./money";
 import { PriceChart, type Series } from "./charts";
-import { When } from "./KindPage";
+import { When, whenText } from "./KindPage";
 import { perUnit, sizeLabel, storeLabel } from "./bits";
 
 
@@ -65,18 +65,25 @@ export function ProductPage() {
   const target = (lists.data ?? []).filter((l) => !l.completed_at).sort((a, b) => (a.planned_for ?? "9999").localeCompare(b.planned_for ?? "9999"))[0];
   const short = (x: string) => formatDateTime(new Date(`${x}T12:00:00`), { day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0");
   const now = pr?.now ?? null;
-  const unitLine = !now ? "" : weighed ? t("mn.byWeight") : now.unit != null && basis !== "ks" ? `${size ? `${size} · ` : ""}${perUnit(now.unit, basis)}` : (size ?? "");
   // jedno číslo len raz: kúpené raz → jedna karta; priemer a najnižšia len ak sa líšia od ceny teraz
   const once = (pr?.count ?? 0) <= 1;
   const showAvg = !!now && !once && pr!.avg != null && Math.abs(pr!.avg - now.price) >= 0.005;
   const showMin = !!now && !once && !!pr!.min && pr!.min.price < now.price - 0.005;
   const same = !!now && !once && !showAvg && !showMin;
-  const lone = showAvg !== showMin ? " an-w" : "";
+  // Najlacnejší obchod (bez akcií), ak je lacnejší než posledný nákup.
+  const better = now && !once ? ((pr!.stores ?? []).filter((x) => !x.promo && x.name !== now.store && x.price < now.price - 0.005).sort((a, b) => a.price - b.price)[0] ?? null) : null;
+  const cents = (v: number) => (v < 0.995 ? tn("mn.cents", Math.round(v * 100)) : eur(v));
   const series: Series[] = [];
   for (const s of pr?.stores ?? []) {
     const pts = (pr?.series ?? []).filter((x) => x.store_key === s.key).map((x) => ({ d: x.d, v: x.v, promo: x.promo }));
     if (pts.length) series.push({ store: s.name, pts });
   }
+
+  const compare = (kind: string) => (
+    <button type="button" className="lnk c" onClick={() => navigate(`/analytics/kind/${encodeURIComponent(kind)}`)}>
+      {t("mn.compareWith", { kind })}
+    </button>
+  );
 
   async function addTo() {
     if (!target) return toast.show(t("addtolist.noList"), "error");
@@ -117,7 +124,8 @@ export function ProductPage() {
                 <button type="button" onClick={() => navigate(`/analytics/category/${p.category_id}`)}>
                   {c.name}
                 </button>
-                {p.kind ? (
+                {/* druh s rovnakým názvom ako výrobok („Banány › Banány“) sa neopakuje */}
+                {p.kind && p.kind.toLowerCase() !== p.name.toLowerCase() ? (
                   <>
                     <I n="caret-right" w="bold" />
                     <button type="button" onClick={() => navigate(`/analytics/kind/${encodeURIComponent(p.kind!)}`)}>
@@ -139,49 +147,55 @@ export function ProductPage() {
             </p>
           ) : (
             <>
-              <div className="an-pcs">
-                <div className={`mod an-w${gl}`}>
-                  <span className="kk">
-                    <I n="receipt" />
-                    {t(once ? "mn.boughtOnce" : "mn.priceNow")}
-                  </span>
-                  <div className="an-wr">
-                    <span className="v">{val(now.price)}</span>
-                    {pr!.change ? (
-                      <span className={`an-tag ${pr!.change.pct > 0 ? "up" : "good"}`}>
-                        {pr!.change.pct > 0 ? "▲" : "▼"} {Math.round(Math.abs(pr!.change.pct) * 100)} %{pr!.change.since ? ` ${t("mn.since", { date: short(pr!.change.since) })}` : ""}
-                      </span>
-                    ) : null}
-                  </div>
-                  <span className="d">
-                    {unitLine ? `${unitLine} · ` : ""}
-                    {now.store} · {now.promo ? `${t("mn.promo")} ` : ""}
-                    <When d={now.date} />
-                    {same ? ` · ${t("mn.samePrice", { n: tn("mn.trips", pr!.count) })}` : ""}
-                  </span>
+              <div className="gl-price">
+                <div className="l">{t(once ? "mn.onceAt" : "mn.lastAt", { store: now.store, when: whenText(now.date) })}</div>
+                <div className="p">
+                  {eur(now.price)}
+                  <small>{weighed ? t(basis === "l" ? "mn.perLitre" : "mn.perKilo") : size ? t("mn.forPack", { size }) : ""}</small>
                 </div>
-                {showAvg && (
-                <div className={`mod${lone}${gl}`}>
-                  <span className="kk">
-                    <I n="clock" />
-                    {t("mn.avgPays")}
-                  </span>
-                  <span className="v">{val(pr!.avg!)}</span>
-                  <span className="d">{t(weighed ? "mn.avgWeighedD" : "mn.avgPackD", { n: tn("mn.trips", pr!.avg_count) })}</span>
-                </div>
-                )}
-                {showMin && (
-                  <div className={`mod good${lone}${gl}`}>
-                    <span className="kk">
-                      <I n="trend-down" w="bold" />
-                      {t("mn.lowest")}
-                    </span>
-                    <span className="v">{val(pr!.min!.price)}</span>
-                    <span className="d">
-                      {pr!.min!.store} · {short(pr!.min!.date)}
-                      {pr!.min!.promo ? ` · ${t("mn.promo")}` : ""}
-                    </span>
-                  </div>
+                {(!weighed && now.unit != null && basis !== "ks") || pr!.change || now.promo ? (
+                  <p className="w">
+                    {[
+                      !weighed && now.unit != null && basis !== "ks" ? perUnit(now.unit, basis) : null,
+                      now.promo ? t("mn.promo") : null,
+                      pr!.change ? `${pr!.change.pct > 0 ? "▲" : "▼"} ${Math.round(Math.abs(pr!.change.pct) * 100)} %${pr!.change.since ? ` ${t("mn.since", { date: short(pr!.change.since) })}` : ""}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                ) : null}
+                {/* Porovnanie len z cien na bločkoch: najlacnejší obchod oproti poslednému nákupu. */}
+                {better ? (
+                  <>
+                    <p className="a">
+                      <b>{t("mn.cheaperBy", { store: better.name, diff: cents(now.price - better.price) })}</b> {weighed ? t(basis === "l" ? "mn.cheaperLitre" : "mn.cheaperKilo", { price: eur(better.price) }) : t("mn.cheaperPack", { price: eur(better.price) })}
+                    </p>
+                    {better.buys === 1 && <p className="w">{t("mn.oneBuyNote", { store: better.name })}</p>}
+                  </>
+                ) : same ? (
+                  <p className="a">{t("mn.samePrice", { n: tn("mn.trips", pr!.count) })}</p>
+                ) : null}
+                {(showAvg || showMin) && (
+                  <dl>
+                    {showAvg && (
+                      <div>
+                        <dt>{t("mn.avgPays")}</dt>
+                        <dd>
+                          {eur(pr!.avg!)}
+                          <small>{t("mn.avgIn", { n: tn("mn.trips", pr!.avg_count) })}</small>
+                        </dd>
+                      </div>
+                    )}
+                    {showMin && (
+                      <div>
+                        <dt>{t("mn.lowest")}</dt>
+                        <dd>
+                          {eur(pr!.min!.price)}
+                          <small>{[pr!.min!.store, short(pr!.min!.date), pr!.min!.promo ? t("mn.promo") : null].filter(Boolean).join(", ")}</small>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
                 )}
               </div>
               {once && (
@@ -191,8 +205,9 @@ export function ProductPage() {
                 </p>
               )}
               {series.length > 0 && !same && !once && <PriceChart series={series} avg={pr!.avg} fmt={val} title={weighed ? t("mn.priceDev", { per: t("mn.per1", { u: basis }) }) : t("mn.packDev")} />}
-              {!once && <div className="h2 sm">{t("mn.storesPrices")}</div>}
-              {!once && <div className={`lst${gl}`}>
+              {!once && <Tray>
+              <div className="h2 sm">{t("mn.storesPrices")}</div>
+              <div className={`lst${gl}`}>
                 {pr!.stores.map((s, i) => (
                   <button type="button" className="row tap" key={s.key} onClick={() => navigate(`/analytics/store/${encodeURIComponent(s.key)}?kind=${encodeURIComponent(p.kind ?? "")}`)}>
                     <StoreTile k={storeKeyOf(s.name)} n={s.name} s={40} />
@@ -200,22 +215,20 @@ export function ProductPage() {
                       <b>{s.name}</b>
                       <span className="sub">
                         <When d={s.date} />
-                        {s.min < s.price - 0.005 ? ` · ${t("mn.lowestAt", { price: val(s.min) })}` : ` · ${tn("mn.trips", s.buys)}`}
+                        {`\u00a0· ${tn("mn.trips", s.buys).replace(" ", "\u00a0")}`}
                       </span>
                     </div>
                     <div className="an-r">
                       <b className="amt">{val(s.price)}</b>
-                      {s.promo ? <span className="an-tag mu">{t("mn.onlyPromo")}</span> : pr!.stores.length > 1 ? i ? <span className="an-tag up">+{Math.max(1, Math.round((s.price / pr!.stores[0]!.price - 1) * 100))} %</span> : <span className="an-tag good">{t("mn.cheapestTag")}</span> : null}
+                      {s.promo ? <span className="an-tag mu">{t("mn.onlyPromo")}</span> : pr!.stores.length > 1 ? i ? <span className="an-tag up">+{eur(s.price - pr!.stores[0]!.price)}</span> : <span className="an-tag good">{t("mn.cheapestTag")}</span> : null}
                     </div>
                     <I n="caret-right" w="bold" cls="chev" />
                   </button>
                 ))}
-              </div>}
-              {p.kind && (
-                <button type="button" className="lnk c" onClick={() => navigate(`/analytics/kind/${encodeURIComponent(p.kind!)}`)}>
-                  {t("mn.compareWith", { kind: p.kind })}
-                </button>
-              )}
+              </div>
+              {p.kind && compare(p.kind)}
+              </Tray>}
+              {once && p.kind && compare(p.kind)}
             </>
           )}
           {target && (
@@ -225,7 +238,7 @@ export function ProductPage() {
             </Btn>
           )}
           {pr && pr.purchases.length > 0 && (
-            <>
+            <Tray solo>
               <div className="h2 sm">{t("mn.fromReceipts")}</div>
               <div className={`lst${gl}`}>
                 {pr.purchases.map((x) => (
@@ -245,7 +258,7 @@ export function ProductPage() {
                   </button>
                 ))}
               </div>
-            </>
+            </Tray>
           )}
         </div>
       </div>

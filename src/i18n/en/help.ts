@@ -13,8 +13,8 @@ export const enHelp: Record<keyof typeof skHelp, string> = {
   "co.tabs.x": "Home, Shopping, Recipes and Spending. Tap to switch between them.",
   "co.quick.t": "Quick actions",
   "co.quick.x": "Add to shopping, photograph a receipt or find something to cook – with one tap.",
-  "co.help.t": "Help is always here",
-  "co.help.x": "Tap the question mark: it shows tips for this screen or part of the app demo.",
+  "co.help.t": "Help and settings are here",
+  "co.help.x": "Tap your circle: settings, household, and Help & demo are all here.",
   "co.lcard.t": "Your shopping list",
   "co.lcard.x": "Tap to open it: you'll see the items and a price estimate based on receipts.",
   "co.lgo.t": "Straight to the store",
@@ -154,4 +154,7 @@ export const enHelp: Record<keyof typeof skHelp, string> = {
   "tour.fs.rc": "Photograph your first receipt",
   "tour.fs.rcSub": "spending starts adding up by itself",
   "tour.fs.rcBtn": "Photograph",
+  "tour.fs.hero": "Create your first list",
+  "tour.fs.heroSub": "For example, Saturday’s big shop.",
+  "tour.fs.heroBtn": "New list",
 };

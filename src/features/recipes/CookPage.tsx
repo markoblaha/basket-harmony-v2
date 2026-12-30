@@ -110,6 +110,10 @@ export function CookPage() {
   const moveRef = useRef(move);
   moveRef.current = move;
   // Klávesy (počítač, klávesnica pri tablete): ← → a medzerník.
+  // Nový krok začína vždy hore – posunutie z predošlého dlhšieho kroku by schovalo začiatok textu.
+  useEffect(() => {
+    stepEl.current?.parentElement?.scrollTo(0, 0);
+  }, [i]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight" || e.key === " ") moveRef.current(1, true);
@@ -162,7 +166,9 @@ export function CookPage() {
   const det: Pick<Step, "done" | "tip" | "more" | "warn"> = st;
   const times = stepTimers(st.text, st.timerMin);
   // Suroviny tohto kroku s množstvom (kniha: podľa slov v texte, inak podľa {odkazov}).
-  const stepIngs = r.book ? stepFoods(st, scaled, r.steps, i) : stepIngredients(st.text, scaled);
+  // Surovina, ktorej celé množstvo sa pridalo už skôr, sa pri ďalšej zmienke („mäso osolíme“) znova neukazuje.
+  const used = new Set(segs?.slice(0, i).flatMap((x) => x.flatMap((y) => y.whole ?? [])).map((x) => scaled.findIndex((y) => y.food === x.food && y.group === x.group && y.orig === x.orig)));
+  const stepIngs = r.book ? stepFoods(st, scaled, r.steps, i).filter((x) => !used.has(scaled.indexOf(x))) : stepIngredients(st.text, scaled);
   // Koľko času ešte zostáva: bežiace časovače podľa skutočnosti, ostatné kroky podľa receptu.
   const remain = steps.slice(i).reduce(
     (sum, s2, k) =>

@@ -783,4 +783,5 @@ export const enRecipes: Record<keyof typeof skRecipes, string> = {
   "rf.free.siricitany": "Sulphite-free",
   "rf.free.vlci_bob": "Lupin-free",
   "rf.free.makkyse": "No molluscs",
+  "rk.emptyYet": "Nothing here yet",
 };

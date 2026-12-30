@@ -238,4 +238,6 @@ export const enMore: Record<keyof typeof skMore, string> = {
   "nt.missSub.few": "take photos and prices fill in by themselves",
   "nt.missSub.other": "take photos and prices fill in by themselves",
   "nt.meUnread": "More · you have new notifications",
+  "more.appearance.colour": "Colour and look",
+  "mo.listShop": "In lists and shopping",
 };

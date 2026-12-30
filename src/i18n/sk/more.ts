@@ -237,4 +237,6 @@ export const skMore = {
   "nt.missSub.few": "odfoť ich a ceny sa zapíšu samé",
   "nt.missSub.other": "odfoť ich a ceny sa zapíšu samé",
   "nt.meUnread": "Viac · máš nové upozornenia",
+  "more.appearance.colour": "Farba a vzhľad",
+  "mo.listShop": "Pri zozname a nákupe",
 } as const;

@@ -84,3 +84,22 @@ export function groupByArea(categories: { id: string; amount: number; items: num
     .filter((t) => t.amount !== 0 || t.prev !== 0)
     .sort((a, b) => b.amount - a.amount);
 }
+
+/** Riadok „Kam peniaze odišli“: jedna kategória, alebo „Jedlo a pitie“ spolu z viacerých (parts). */
+export type MoneyRow = { id: string; amount: number; prev: number; parts?: { id: string; amount: number }[] };
+export const FOOD_ROW = "_food";
+
+/** Potraviny z viacerých kategórií spojí do jedného riadku, ostatné nechá samostatne; zoradené od najväčšej sumy. */
+export function moneyRows(cats: { id: string; amount: number; prev_amount: number }[]): MoneyRow[] {
+  const shown = cats.filter((c) => !c.id.startsWith("_") && c.amount > 0.5).sort((a, b) => b.amount - a.amount);
+  // Reštaurácia či bufet („Jedlo von“) nie je nákup potravín – ostáva samostatne, rovnako ako alkohol.
+  const isFood = (id: string) => id !== "dining" && areaOf(id).id === "food";
+  const food = shown.filter((c) => isFood(c.id));
+  const one = (c: (typeof shown)[number]): MoneyRow => ({ id: c.id, amount: c.amount, prev: c.prev_amount });
+  if (food.length < 2) return shown.map(one);
+  const round = (v: number) => Math.round(v * 100) / 100;
+  // Minulé obdobie zo všetkých potravinových kategórií, aj z tých, ktoré teraz nemajú nákup.
+  const prev = cats.filter((c) => !c.id.startsWith("_") && isFood(c.id)).reduce((a, c) => a + c.prev_amount, 0);
+  const sum: MoneyRow = { id: FOOD_ROW, amount: round(food.reduce((a, c) => a + c.amount, 0)), prev: round(prev), parts: food.map((c) => ({ id: c.id, amount: c.amount })) };
+  return [sum, ...shown.filter((c) => !food.includes(c)).map(one)].sort((a, b) => b.amount - a.amount);
+}

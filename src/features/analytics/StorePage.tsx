@@ -69,7 +69,7 @@ export function StorePage() {
             <ErrorState error={readErrorMessage(q.error)} onRetry={() => q.refetch()} />
           ) : (
             <>
-              <div className={`card match${g ? " mg" : ""}`}>
+              <div className={`card match gl-hero${g ? " mg" : ""}`}>
                 <div>
                   <div className="k">{t("mn.total")}</div>
                   <div className="price">{eur(d.amount)}</div>

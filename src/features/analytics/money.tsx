@@ -3,7 +3,7 @@
  * prstenec kategórií, riadky kategórií, chýbajúce bločky, graf ceny v čase a mesačný rozpočet.
  * Všetky čísla počíta databáza (analytics_*), tu sa len zobrazia.
  */
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
@@ -16,6 +16,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { CATS } from "@/mockup/catalog";
 import { Btn, StoreTile, eur, eur0, listStoreKey } from "@/mockup/kit";
 import { useSetBudget } from "./api";
+import { FOOD_ROW, type MoneyRow } from "./areas";
 import { categoryInfo } from "./bits";
 import { computePeriod, customPeriod, monthName, shiftMonth, thisMonth, todayIso, type Period } from "./period";
 
@@ -96,10 +97,13 @@ export function prevTitle(per: Per, off = 0) {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* ------------------------------------------------------------------ kategórie */
+/** Odtiene, ktoré v prstenci a v riadkoch splývali so susedmi (ružová, oranžová, fialová, vínová). */
+const COL: Record<string, string> = { baby: "#e0709f", fuel: "#d08a30", clothing: "#8d7ad0", alcohol: "#b34d6b" };
 export function cat(id: string) {
+  if (id === FOOD_ROW) return { id, name: t("mn.food"), e: "apple", col: "#3d9a5c" };
   const c = CATS[id];
   const info = categoryInfo(id);
-  return { id, name: info.name, e: c?.e ?? "basket", col: c?.col ?? info.color };
+  return { id, name: info.name, e: c?.e ?? "basket", col: COL[id] ?? c?.col ?? info.color };
 }
 
 export function Donut({ cats, center, sub, size = 132 }: { cats: { id: string; amount: number }[]; center: string; sub: string; size?: number }) {
@@ -122,39 +126,54 @@ export function Donut({ cats, center, sub, size = 132 }: { cats: { id: string; a
   );
 }
 
-export function CatRows({ cats, onOpen, limit = 6, g, sel, all: allP, onAll }: { cats: { id: string; amount: number }[]; onOpen: (id: string) => void; limit?: number; g: boolean; /** Kategória zvýraznená v prstenci. */ sel?: string | null; all?: boolean; onAll?: (v: boolean) => void }) {
-  const [allS, setAllS] = useState(false);
-  const all = allP ?? allS;
-  const setAll = onAll ?? setAllS;
-  const top = cats.filter((c) => c.amount > 0.5).sort((a, b) => b.amount - a.amount);
-  const max = top[0]?.amount ?? 1;
+/**
+ * Kategórie v jednej karte s prstencom (head). „Jedlo a pitie“ sa ťuknutím rozbalí na potravinové kategórie,
+ * každá z nich sa dá otvoriť; delta = veta „o 34 € viac ako v septembri“.
+ */
+export function CatRows({ rows, head, onOpen, delta, limit = 7, g, sel, all, onAll, food, onFood }: { rows: MoneyRow[]; head?: ReactNode; onOpen: (id: string) => void; delta: (now: number, prev: number) => string | null; limit?: number; g: boolean; /** Kategória zvýraznená v prstenci. */ sel?: string | null; all: boolean; onAll: (v: boolean) => void; food: boolean; onFood: (v: boolean) => void }) {
+  const max = rows[0]?.amount ?? 1;
   return (
     <>
       <div className={`card cats${g ? " glass2" : ""}`}>
-        {(all ? top : top.slice(0, limit)).map((x) => {
+        {head}
+        {(all ? rows : rows.slice(0, limit)).map((x) => {
           const c = cat(x.id);
+          const d = delta(x.amount, x.prev);
           return (
-            <button type="button" key={x.id} className={`cat${sel === x.id ? " sel" : ""}`} onClick={() => onOpen(x.id)}>
-              <span className="tile" style={{ "--tc": c.col } as React.CSSProperties}>
-                <E k={c.e} />
-              </span>
-              <div className="g1">
-                <div className="cr">
-                  <span>{c.name}</span>
-                  <em>{eur(x.amount)}</em>
+            <Fragment key={x.id}>
+              <button type="button" className={`cat${sel === x.id ? " sel" : ""}${x.parts ? ` gl-food${food ? " open" : ""}` : ""}`} aria-expanded={x.parts ? food : undefined} onClick={() => (x.parts ? onFood(!food) : onOpen(x.id))}>
+                <span className="tile" style={{ "--tc": c.col } as React.CSSProperties}>
+                  <E k={c.e} />
+                </span>
+                <div className="g1">
+                  <div className="cr">
+                    <span>{c.name}</span>
+                    <em>{eur(x.amount)}</em>
+                  </div>
+                  <div className="ln">
+                    <i style={{ width: `${Math.max(3, (x.amount / max) * 100)}%`, background: c.col }} />
+                  </div>
+                  {d && <div className="gl-dl">{d}</div>}
                 </div>
-                <div className="ln">
-                  <i style={{ width: `${Math.max(3, (x.amount / max) * 100)}%`, background: c.col }} />
+                <I n="caret-right" w="bold" cls="chev" />
+              </button>
+              {x.parts && food && (
+                <div className="gl-fs">
+                  {x.parts.map((p) => (
+                    <button type="button" key={p.id} onClick={() => onOpen(p.id)}>
+                      <span>{cat(p.id).name}</span>
+                      <em>{eur(p.amount)}</em>
+                    </button>
+                  ))}
                 </div>
-              </div>
-              <I n="caret-right" w="bold" cls="chev" />
-            </button>
+              )}
+            </Fragment>
           );
         })}
       </div>
-      {top.length > limit && (
-        <button type="button" className="lnk c" onClick={() => setAll(!all)}>
-          {all ? t("mn.lessCats") : t("mn.allCats", { n: top.length })}
+      {rows.length > limit && (
+        <button type="button" className="lnk c" onClick={() => onAll(!all)}>
+          {all ? t("mn.lessCats") : t("mn.allCats", { n: rows.length })}
         </button>
       )}
     </>
@@ -218,7 +237,7 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
               <b>{ms.length}</b>
             </span>
             <div className="grow">
-              <div className="t1">{ms.length === 1 ? t("mn.missingOne") : t("mn.missingN", { n: ms.length })}</div>
+              <div className="t1">{tn("mn.missing", ms.length)}</div>
               <div className="meta sm">{t("mn.missingS")}</div>
             </div>
           </>

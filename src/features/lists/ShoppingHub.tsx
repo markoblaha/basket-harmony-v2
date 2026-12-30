@@ -1,9 +1,9 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { ErrorState, Skeleton } from "@/components/ui";
 import { useLongPress, type Person } from "@/components/kit";
-import { E, I, IB, MkHeader } from "@/mockup/ui";
-import { HelpBtn } from "@/features/help/Help";
+import { E, I, IB, MkHeader, Tray } from "@/mockup/ui";
+import { useHelpFor } from "@/features/help/Help";
 import { Avatars, StoreTile, listStoreKey, recipeArt, storeName } from "@/mockup/kit";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useToast } from "@/components/toast";
@@ -100,6 +100,7 @@ export function ShoppingHub() {
   const lives = (sessions.data ?? []).filter((s) => open.some((l) => l.id === s.list_id));
   const liveIds = new Set(lives.map((s) => s.list_id));
   const missing = history.filter((l) => l.receipt_state === "LATER").length;
+  useHelpFor("lists");
   const nameOf = (id: string) => names?.get(id) ?? t("done.memberFallback");
   const openOf = (l: ShoppingList) => stats.data?.get(l.id)?.open ?? 0;
   // Recepty, na ktoré sa nakupuje (čakajú na uvarenie) – všetky, koľko ich v zozname je.
@@ -112,23 +113,9 @@ export function ShoppingHub() {
   const bucket = (l: ShoppingList) => (sessionByList.get(l.id) ? "today" : isEmpty(l) ? "empty" : tripBucket(l.planned_for));
   const groups: [string, ShoppingList[]][] = ([...TRIP_BUCKETS, "empty"] as const).map((k) => [k, open.filter((l) => !liveIds.has(l.id) && bucket(l) === k)]);
 
-  // Odhady všetkých kariet naraz – karta aj súčet skupiny počítajú z tých istých položiek.
+  // Odhady všetkých kariet naraz – položky sa berú z tej istej pamäte ako detail.
   const priced = open.filter((l) => !liveIds.has(l.id) && openOf(l) > 0);
   const ests = useListEstimates(household.id, priced, showEstimate);
-  // súčet skupiny nesie aj pokrytie (koľko položiek má cenu) – čiastočný súčet sa netvári ako celý
-  const sumOf = (ls: ShoppingList[]) => {
-    const s = { v: 0, priced: 0, n: 0 };
-    for (const l of ls) {
-      const e = ests.get(l.id);
-      if (e) {
-        s.v += e.v;
-        s.priced += e.priced;
-        s.n += e.n;
-      }
-    }
-    return showEstimate && s.priced ? s : null;
-  };
-
   // Viac zoznamov do toho istého obchodu na ten istý deň (rovnaké súkromie, s položkami) → ponuka Spojiť.
   const mergeSets = useMemo(() => {
     const by = new Map<string, ShoppingList[]>();
@@ -189,6 +176,7 @@ export function ShoppingHub() {
       people={participants(l, stats.data?.get(l.id)?.adders ?? [], people)}
       plans={plansOf(l.id)}
       fresh={fresh?.id === l.id && Date.now() - fresh.at < 7000}
+      hero={l === groups.find(([k]) => k === "today")?.[1][0]}
       onActions={() => setActionsFor(l)}
       onToday={toToday}
     />
@@ -199,51 +187,45 @@ export function ShoppingHub() {
 
   return (
     <div className="stack">
-      <MkHeader title={t("nav.shopping")} right={
-          <>
-            <IB n="plus" cls="addb" label={t("ls.newList")} onClick={() => setCreating(true)} />
-            <HelpBtn screen="lists" />
-          </>
-        }
+      <MkHeader
+        title={t("nav.shopping")}
+        sub={open.length ? tn("hub.openLists", open.length) : t("hub.noOpen")}
+        right={<IB n="plus" cls="addb" label={t("ls.newList")} onClick={() => setCreating(true)} />}
       >
         {lives.length > 0 && (
-          <>
+          <Tray label={t("live.section")}>
             <div className="hub-h">
               <b>{t("live.section")}</b>
             </div>
             {lives.map((s) => (
               <LiveShopCard key={s.id} session={s} list={open.find((l) => l.id === s.list_id)!} g={g} mine={s.shopper_id === me} shopper={shortName(nameOf(s.shopper_id))} />
             ))}
-          </>
+          </Tray>
         )}
         {groups.map(([key, items]) => {
           if (!items.length) return null;
           if (key === "empty")
             return (
-              <Fragment key={key}>
+              <Tray key={key}>
                 <button type="button" className="hub-h tap" onClick={() => setShowEmpty((v) => !v)} aria-expanded={showEmpty}>
                   <b>{tn("hub.gEmpty", items.length)}</b>
                   <I n={showEmpty ? "caret-up" : "caret-down"} w="bold" cls="chev" />
                 </button>
                 {showEmpty && items.map(card)}
-              </Fragment>
+              </Tray>
             );
-          const sum = sumOf(items);
           const sets = mergeSets.filter((s) => s.every((l) => items.includes(l)));
           return (
-            <Fragment key={key}>
+            <Tray key={key}>
               <h2 className="hub-h">
                 <b>{t(`hub.g.${key}` as Key)}</b>
-                <span>
-                  {tn("hub.trips", items.length)}
-                  {sum != null ? ` · ${estLabel(sum)}` : ""}
-                </span>
+                <span>{tn("hub.trips", items.length)}</span>
               </h2>
               {items.map(card)}
               {sets.map((s) => (
                 <MergeHint key={setKey(s)} lists={s} g={g} busy={merge.isPending} onMerge={() => doMerge(s)} onSkip={() => skipMerge(s)} />
               ))}
-            </Fragment>
+            </Tray>
           );
         })}
         <button type="button" className={`card addcard tapc${g ? " glass2" : ""}`} onClick={() => setCreating(true)}>
@@ -315,6 +297,7 @@ function ListCard({
   people,
   plans,
   fresh,
+  hero,
   onActions,
   onToday,
 }: {
@@ -326,6 +309,8 @@ function ListCard({
   people: Person[];
   plans: RecipePlan[];
   fresh: boolean;
+  /** Najbližší dnešný zoznam – jediná výrazná karta obrazovky. */
+  hero: boolean;
   onActions: () => void;
   onToday: (l: ShoppingList, title: string) => void;
 }) {
@@ -365,7 +350,7 @@ function ListCard({
 
   return (
     <div
-      className={`card lcard lca tapc has-hit${g ? " glass2" : ""}${fresh ? " lhl" : ""}${session ? " lv-card" : ""}${lateDays ? " late" : ""}`}
+      className={`card lcard lca tapc has-hit${g ? " glass2" : ""}${fresh ? " lhl" : ""}${session ? " lv-card" : ""}${hero ? " gl-hero" : ""}${lateDays ? " late" : ""}`}
       {...lp}
       ref={fresh ? (n) => void (n && setTimeout(() => n.scrollIntoView({ block: "center", behavior: "smooth" }), 450)) : undefined}
     >
@@ -410,13 +395,13 @@ function ListCard({
               </span>
             ) : (
               <span role="img" aria-label={t("hub.people", { names: people.map((p) => p.name).join(", ") })}>
-                <Avatars people={people.slice(0, 3)} sm />
+                <Avatars people={people} sm />
               </span>
             )}
             <span className="lca-c">
               {list.planned_time ? `${list.planned_time.slice(0, 5)} · ` : ""}
-              {tn("shop.itemCount", open)}
-              {est?.priced ? ` · ${estLabel(est)}` : ""}
+              {/* Čiastočný odhad už počet položiek hovorí („~32 € za 7 zo 14 položiek“) – druhýkrát sa neopakuje. */}
+              {est?.priced && est.priced < est.n ? estLabel(est) : `${tn("shop.itemCount", open)}${est?.priced ? ` · ${estLabel(est)}` : ""}`}
             </span>
           </div>
         </div>

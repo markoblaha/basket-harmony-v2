@@ -69,6 +69,18 @@ type Modal = "where" | "store" | "unsure" | "recipes" | null;
  */
 const SKIP_LIMIT = 4;
 
+/** Vlna hlasu cez celú šírku panela: tvar je stály, pohyb robí CSS; ticho = nízka. */
+const WAVE = Array.from({ length: 41 }, (_, i) => Math.pow(Math.sin(((i + 1) / 42) * Math.PI), 1.4) * (0.42 + 0.58 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.61))));
+function Wave({ loud }: { loud: boolean }) {
+  return (
+    <span className="wave" aria-hidden="true">
+      {WAVE.map((k, i) => (
+        <i key={i} style={{ "--k": Math.max(0.08, loud ? k : k * 0.35).toFixed(2), "--n": i } as React.CSSProperties} />
+      ))}
+    </span>
+  );
+}
+
 /**
  * Hlasový nákup. Otvorí sa stredným tlačidlom lišty a hneď počúva:
  *  - položky padajú do zoznamu (každá veta sa hneď rozoberie lokálne a o chvíľu spresní cez AI),
@@ -1038,20 +1050,21 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
             ) : stalled ? (
               <span className="dim">{t("voice.tapToStart")}</span>
             ) : live ? (
-              <span>
-                {live}
-                <i>…</i>
-              </span>
+              <>
+                <span className="gl-said">
+                  {live}
+                  <i>…</i>
+                </span>
+                <Wave loud />
+              </>
             ) : selItem ? (
               <span className="dim">{t("vx.editHint")}</span>
-            ) : hearing || (micOn && !said) ? (
-              <span className="wave">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
+            ) : hearing || (micOn && !(said && skipped === said)) ? (
+              <>
+                {/* posledná veta ostáva napísaná, aby bolo vidieť, čo appka počula */}
+                {said && skipped !== said ? <span className="gl-said">{said}</span> : null}
+                <Wave loud={hearing || !!said} />
+              </>
             ) : autoPaused && !micOn ? (
               <span className="dim">{t("vx.autoPaused")}</span>
             ) : said && skipped === said ? (

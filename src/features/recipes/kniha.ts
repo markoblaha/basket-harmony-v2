@@ -99,7 +99,10 @@ export const said = (food: string) => new RegExp(`(^|[^a-záäčďéíĺľňóô
 
 /** Úsek textu kroku; za úsekom môže nasledovať množstvo suroviny („múku (500 g)“). part = len časť („polovicu (z 8 ks)“). */
 /** Kúsok textu kroku: text končí zmienkou suroviny dlhou `mark` znakov (zvýrazní sa), za ňou množstvo `amt`. */
-export type StepSeg = { text: string; amt?: string; part?: boolean; mark?: number };
+export type StepSeg = { text: string; amt?: string; part?: boolean; mark?: number; /** Suroviny, ktorých celé množstvo sa pridáva práve tu. */ whole?: Ingredient[] };
+
+/** „Zalejeme vývarom alebo vodou“: tekutina, ktorú recept v surovinách neuvádza, sa len vyznačí (bez množstva). */
+const POUR = /(?:zale|podle|prile|dole|zali|podli)\p{L}*\s+(?:\p{L}+\s+)?((?:vývarom|vodou)(?:\s+(?:alebo|či)\s+(?:\p{L}+\s+)?(?:vývarom|vodou))?)(?!\p{L})/giu;
 
 const LETTER = "a-záäčďéíĺľňóôŕšťúýžàâçèêëîïûœ";
 const ADJ = /(ý|á|é|í|ej|ou|ých|ého|ú|ym|ými)$/i;
@@ -253,6 +256,8 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         // číslo + najviac 2 slová (jednotka, prívlastok) tesne pred zmienkou, bez spojky medzi („2 žĺtky a mlieko“ nie)
         const num = before.match(/(?<!\bpo\s)((?:\d+(?:[,.]\d+)?|[½¼¾⅓⅔]|\d\/\d))\s+((?:[^\s,.;:]+\s+){0,2})$/); // „po ¼ pridávame“ nie je množstvo
         if (num && /(^|\s)(a|aj|alebo|s|so|z|zo)\s/i.test(" " + num[2])) num.length = 0;
+        // „na kocky (asi 4x4 cm) nakrájané mäso“: rozmer kúska, nie množstvo mäsa.
+        if (num?.length && (/\)|^\s*(cm|mm|°|min|hod|sek)/i.test(num[2]!) || /\d\s*x\s*$/i.test(before.slice(0, num.index)))) num.length = 0;
         // „okrem masla“, „bez cukru“, „namiesto smotany“: surovina sa práve nepridáva – žiadne množstvo.
         if (/(^|\s)(okrem|bez|namiesto|miesto)\s+([^\s,]+\s+)?$/i.test(before)) continue;
         // „Formu vymažte maslom a vysypte múkou“: na vymastenie formy, nie surovina do cesta.
@@ -304,6 +309,12 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
         continue;
       }
       picked.push(list[0]!);
+    }
+    if (!scaled.some((o) => o.food === "voda" || o.food === "vyvar")) {
+      for (const m of text.matchAll(POUR)) {
+        const start = m.index! + m[0].length - m[1]!.length;
+        if (!picked.some((h) => h.start < start + m[1]!.length && start < h.end)) picked.push({ ing: { food: "voda", qty: 0, unit: "", label: m[1] } as unknown as Ingredient, start, end: start + m[1]!.length, score: -100, part: false, adj: false, quiet: true });
+      }
     }
     picked.sort((a, b) => a.start - b.start);
     // „Všetky suroviny vložte do hrnca“ v kroku skupiny: jej suroviny sú použité (okrem tých za „okrem“).
@@ -359,10 +370,11 @@ export function stepAmounts(steps: Pick<Step, "text" | "group" | "ingGroup">[], 
       const last = segs[segs.length - 1];
       if (last && h.end <= pos) {
         last.amt = `${last.amt}, ${amt}`;
+        if (!h.part) last.whole = [...(last.whole ?? []), h.ing];
         continue;
       }
       if (h.start < pos) continue;
-      segs.push({ text: text.slice(pos, h.end), amt, part: h.part, mark: h.end - markStart(h) });
+      segs.push({ text: text.slice(pos, h.end), amt, part: h.part, mark: h.end - markStart(h), ...(h.part ? {} : { whole: [h.ing] }) });
       pos = h.end;
     }
     segs.push({ text: text.slice(pos) });

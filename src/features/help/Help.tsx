@@ -19,9 +19,14 @@ import { pushScreen, replayHints, setHelp, setUi, startDemo, useHelp, useHelpUi 
 
 const chName = (i: number) => t(`tour.ch${i}` as Key);
 
-/** „?“ v hlavičke: zapíše obrazovku pre nápovedy a otvorí ponuku pomoci. */
-export function HelpBtn({ screen, cls = "" }: { screen: string; cls?: string }) {
+/** Zapíše obrazovku pre nápovedy. Hlavné záložky nemajú „?“ (30. 12.) – pomoc je vo Viac → Pomoc a ukážka. */
+export function useHelpFor(screen: string) {
   useEffect(() => pushScreen(screen), [screen]);
+}
+
+/** „?“ v hlavičke obrazovky v hĺbke: zapíše obrazovku pre nápovedy a otvorí ponuku pomoci. */
+export function HelpBtn({ screen, cls = "" }: { screen: string; cls?: string }) {
+  useHelpFor(screen);
   return (
     <button type="button" className={`ib helpb ${cls}`} onClick={() => setUi({ menu: screen })} aria-label={t("tour.help")}>
       <I n="question" w="bold" />
@@ -295,44 +300,69 @@ export function HelpSection({ g }: { g: boolean }) {
   );
 }
 
-/** Prvé kroky na Domove: prvý zoznam, pozvať domácnosť, prvý bloček. Zmizne, keď je všetko hotové alebo „Skryť“. */
-export function FirstSteps({ g }: { g: boolean }) {
+/** Prvé kroky (prvý zoznam, pozvať domácnosť, prvý bloček); null = nemajú sa ukázať (hotové, skryté, načítava sa). */
+function useFirstSteps() {
   const H = useHelp();
-  const navigate = useNavigate();
   const { household } = useHousehold();
   const lists = useLists(household.id);
   const members = useMembers(household.id);
   const receipts = useReceipts(household.id);
   if (H.firstHidden || !H.started || lists.isPending || members.isPending || receipts.isPending) return null;
-  const st = [
-    { k: "list", ok: (lists.data ?? []).length > 0, fn: () => navigate("/lists?novy=1") },
-    { k: "inv", ok: H.invited || (members.data ?? []).length > 1, fn: () => navigate("/more?pozvat=1") },
-    { k: "rc", ok: (receipts.data ?? []).length > 0, fn: () => navigate("/scan") },
-  ];
-  const n = st.filter((x) => x.ok).length;
-  if (n === st.length) return null;
-  const firstOpen = st.findIndex((x) => !x.ok);
+  const done = { list: (lists.data ?? []).length > 0, inv: H.invited || (members.data ?? []).length > 1, rc: (receipts.data ?? []).length > 0 };
+  return done.list && done.inv && done.rc ? null : done;
+}
+
+/** Domácnosť ešte nemá žiadny zoznam a Prvé kroky to ukazujú – Domov potom neopakuje prázdnu skupinu Nákupy. */
+export function useFirstDay() {
+  const st = useFirstSteps();
+  return !!st && !st.list;
+}
+
+/**
+ * Prvé kroky na Domove. Kým nie je žiadny zoznam, hlavná karta ponúka jeho vytvorenie a zvyšné kroky sú pod ňou;
+ * zmizne, keď je všetko hotové alebo „Skryť“.
+ */
+export function FirstSteps({ g }: { g: boolean }) {
+  const st = useFirstSteps();
+  const navigate = useNavigate();
+  if (!st) return null;
+  const go = { list: () => navigate("/lists?novy=1"), inv: () => navigate("/more?pozvat=1"), rc: () => navigate("/scan") };
+  const steps = (["list", "inv", "rc"] as const).map((k) => ({ k, ok: st[k], fn: go[k] }));
+  const n = steps.filter((x) => x.ok).length;
+  const firstOpen = steps.findIndex((x) => !x.ok);
   return (
     <section className="hsec" aria-label={t("tour.first")}>
-      <div className={`card tx-first${g ? " glass2" : ""}`}>
+      <div className={`card tx-first${g ? " glass2" : ""}${st.list ? " run" : ""}`}>
+        {!st.list && (
+          <div>
+            <i className="gl-basket" aria-hidden="true" />
+            <b className="gl-hi">{t("tour.fs.hero")}</b>
+            <p>{t("tour.fs.heroSub")}</p>
+            <button type="button" className="btn pri gl-go" onClick={go.list}>
+              {t("tour.fs.heroBtn")}
+            </button>
+          </div>
+        )}
         <div className="hd">
           <b>{t("tour.first")}</b>
-          <span>{t("tour.firstN", { n, all: st.length })}</span>
+          <span>{t("tour.firstN", { n, all: steps.length })}</span>
         </div>
-        {st.map((x, i) => (
-          <div key={x.k} className={`tx-fs${x.ok ? " ok" : ""}`}>
-            <span className="c">{x.ok ? <I n="check" w="bold" /> : i + 1}</span>
-            <span className="ot">
-              <b>{t(`tour.fs.${x.k}` as Key)}</b>
-              <small>{t(`tour.fs.${x.k}Sub` as Key)}</small>
-            </span>
-            {!x.ok && (
-              <button type="button" className={`go${i === firstOpen ? "" : " s"}`} onClick={x.fn}>
-                {t(`tour.fs.${x.k}Btn` as Key)}
-              </button>
-            )}
-          </div>
-        ))}
+        {steps.map((x, i) =>
+          x.k === "list" && !x.ok ? null : (
+            <div key={x.k} className={`tx-fs${x.ok ? " ok" : ""}`}>
+              <span className="c">{x.ok ? <I n="check" w="bold" /> : i + 1}</span>
+              <span className="ot">
+                <b>{t(`tour.fs.${x.k}` as Key)}</b>
+                <small>{t(`tour.fs.${x.k}Sub` as Key)}</small>
+              </span>
+              {!x.ok && (
+                <button type="button" className={`go${i === firstOpen ? "" : " s"}`} onClick={x.fn}>
+                  {t(`tour.fs.${x.k}Btn` as Key)}
+                </button>
+              )}
+            </div>
+          ),
+        )}
         <button type="button" className="tx-hide" onClick={() => setHelp(() => ({ firstHidden: true }))}>
           {t("tour.hide")}
         </button>

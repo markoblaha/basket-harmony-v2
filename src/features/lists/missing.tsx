@@ -7,12 +7,15 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { useToast } from "@/components/toast";
 import { errorMessage } from "@/lib/errors";
-import { formatDateTime, t, tn } from "@/i18n";
+import { formatDateTime, formatEuro, t, tn } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { shortDish } from "@/lib/dishName";
-import { Btn, StoreTile, listStoreKey } from "@/mockup/kit";
+import { Btn, StoreTile, eur0, listStoreKey, relDay, storeName } from "@/mockup/kit";
 import { Sheet } from "@/mockup/Sheet";
-import { useListStats, useLists, useSetReceiptLater, type ShoppingList } from "./api";
+import { parseAmount } from "@/features/receipts/format";
+import { useAddTripExpense, useListStats, useLists, useSetReceiptLater, useTripItems, type ShoppingList } from "./api";
+import { useEstimator } from "./estimate";
+import { listTotals } from "./totals";
 
 export const MISSING_MS = 30 * 86_400_000;
 /** Odznak na lište počíta len nové chýbajúce bločky (nákupy za posledných 7 dní) – starší dlh nesvieti stále (UX-008). */
@@ -24,6 +27,10 @@ export const MISSING_NEW_MS = 7 * 86_400_000;
  */
 export const isMissing = (l: Pick<ShoppingList, "completed_at" | "receipt_state">, now: number, within = MISSING_MS) =>
   !!l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= within;
+
+/** Čerstvý nákup bez bločku (najviac 3 dni) má na Domove vlastnú kartu navrchu – bloček je ešte poruke. */
+export const MISSING_FRESH_MS = 3 * 86_400_000;
+export const isFreshMissing = (l: Pick<ShoppingList, "completed_at" | "receipt_state">, now: number) => isMissing(l, now, MISSING_FRESH_MS);
 
 /** Ukončené nákupy za posledných 30 dní, pri ktorých sa čaká na bloček (najnovší prvý). */
 export function useMissingTrips(householdId: string) {
@@ -92,6 +99,107 @@ export function MissingRow({ list, bought, onNav, onDrop }: { list: ShoppingList
         <I n="camera" w="fill" />
       </button>
     </div>
+  );
+}
+
+/** Odhad kúpených položiek ukončeného nákupu (rovnako ako v histórii); null = ceny appka nepozná. */
+function useTripEstimate(householdId: string, list: ShoppingList): number | null {
+  const items = useTripItems(list.id).data;
+  const e = useEstimator(householdId);
+  return useMemo(() => {
+    if (!items || !e.catalog) return null;
+    const tot = listTotals(items.filter((i) => i.status === "PURCHASED"), e.est, listStoreKey(list));
+    return tot.priced ? tot.v : null;
+  }, [items, e, list]);
+}
+
+/** Suma nákupu bez bločku: jedno pole, započíta sa do Výdavkov ako zadaná ručne. */
+export function TripSumSheet({ open, onClose, list, householdId }: { open: boolean; onClose: () => void; list: ShoppingList; householdId: string }) {
+  const add = useAddTripExpense(householdId);
+  const toast = useToast();
+  const [text, setText] = useState("");
+  const value = parseAmount(text);
+  const ok = value !== null && value > 0;
+  const submit = async () => {
+    if (!ok || add.isPending) return;
+    try {
+      await add.mutateAsync({ listId: list.id, amount: value, store: storeName(listStoreKey(list)) });
+      toast.show(t("mn.sumAdded", { sum: formatEuro(value) }), "success");
+      onClose();
+    } catch (e) {
+      toast.show(errorMessage(e), "error");
+    }
+  };
+  return (
+    <Sheet open={open} onClose={onClose} label={t("mn.sumTitle")} cls="gl-sumsh">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void submit();
+        }}
+      >
+        <div className="sh-head">
+          <div className="grow">
+            <h2>{t("mn.sumTitle")}</h2>
+            <p className="meta sm">
+              {shortDish(list.name)} · {relDay(list.completed_at!)}
+            </p>
+          </div>
+        </div>
+        <div className="sh-body">
+          <label className="gl-sumin">
+            <span className="sr-only">{t("mn.sumLabel")}</span>
+            <input inputMode="decimal" autoFocus placeholder="0,00" value={text} onChange={(e) => setText(e.target.value)} maxLength={9} />
+            <i aria-hidden="true">€</i>
+          </label>
+          <p className="meta sm">{t("mn.sumHint")}</p>
+        </div>
+        <div className="sh-foot">
+          <button type="submit" className="btn pri full" disabled={!ok || add.isPending}>
+            {t("mn.sumSave")}
+          </button>
+        </div>
+      </form>
+    </Sheet>
+  );
+}
+
+/** Karta čerstvého nákupu na Domove: Odfotiť · Zadať sumu (bez bločku, suma sa počíta do Výdavkov) · Nemám. */
+export function FreshMissing({ list, householdId, hl }: { list: ShoppingList; householdId: string; hl?: boolean }) {
+  const navigate = useNavigate();
+  const est = useTripEstimate(householdId, list);
+  const { drop, busy } = useDropReceipts(householdId);
+  const [sum, setSum] = useState(false);
+  const day = relDay(list.completed_at!);
+  const title = day === t("date.yesterday") ? t("home.freshNoReceiptYesterday") : day === t("date.today") ? t("home.freshNoReceiptToday") : t("home.freshNoReceipt");
+  const when = formatDateTime(list.completed_at!, { weekday: "long", day: "numeric", month: "numeric" });
+  return (
+    <section className={`gl-fresh${hl ? " hhl" : ""}`} aria-label={title}>
+      <button type="button" className="a" onClick={() => navigate(`/history/${list.id}`, { state: { back: "missing" } })} aria-label={t("mn.openTrip", { name: list.name })}>
+        <i>
+          <I n="receipt" w="regular" />
+        </i>
+        <span>
+          <b>{title}</b>
+          <small>
+            {shortDish(list.name)} · {when}
+            {est != null ? ` · ${t("home.freshEst", { sum: `~${eur0(est)}` })}` : ""}
+          </small>
+        </span>
+      </button>
+      <div className="c">
+        <button type="button" onClick={() => navigate(`/scan?nakup=${list.id}`, { state: { back: "missing" } })}>
+          {t("home.photo")}
+        </button>
+        <button type="button" onClick={() => setSum(true)}>
+          {t("home.enterSum")}
+        </button>
+        <button type="button" disabled={busy} onClick={() => void drop([list.id])}>
+          {t("home.noReceiptBtn")}
+        </button>
+      </div>
+      <TripSumSheet open={sum} onClose={() => setSum(false)} list={list} householdId={householdId} />
+    </section>
   );
 }
 

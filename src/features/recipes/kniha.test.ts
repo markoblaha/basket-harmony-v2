@@ -194,6 +194,14 @@ describe("množstvá priamo v postupe", () => {
     expect(out).toContain("vodou (100 ml)");
     expect(out).toContain("ľad (10 kociek)");
   });
+  it("rozmer kúskov nie je množstvo; vývar bez riadku v surovinách sa len vyznačí", () => {
+    const s = [ing("hovadzie", 800, "g", "hovädzie mäso", "800 g hovädzie mäso")];
+    const out = stepAmounts([{ text: "Pridáme na kocky (asi 4x4 cm) nakrájané mäso." }, { text: "Potom mäso osolíme. Zalejeme vývarom alebo vodou, aby bolo mäso ponorené." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Pridáme na kocky (asi 4x4 cm) nakrájané mäso (800 g).", "Potom mäso osolíme. Zalejeme vývarom alebo vodou, aby bolo mäso ponorené."]);
+    expect(out[0]!.flatMap((x) => x.whole ?? [])).toHaveLength(1);
+    const pour = out[1]!.find((x) => x.mark)!;
+    expect(pour.text.slice(-pour.mark!)).toBe("vývarom alebo vodou");
+  });
   it("prsia nie sú „prstom“, ale „pŕs“ áno", () => {
     const s = [ing("kuracie_prsia", 4, "ks", "kuracie prsia", "4 kuracie prsia")];
     expect(show(stepAmounts([{ text: "Uvoľnite prstom kožu na prsiach." }], s as never, amountOf)[0]!)).not.toContain("prstom (");

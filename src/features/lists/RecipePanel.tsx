@@ -19,7 +19,7 @@ import { recipeAmount, type RecipePart } from "./amounts";
 import { ForMe } from "./ForMe";
 import type { Item } from "./api";
 import type { Estimator } from "./estimate";
-import { EstWhy, fmtQty, sumLabel } from "./ListParts";
+import { EstWhy, fmtQty, sumLabel, ShelfLine } from "./ListParts";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { recipeNeed } from "./recipeNote";
 import type { RecipeSection } from "./recipeSections";
@@ -159,6 +159,7 @@ export function RecipePanel({
                   </span>
                 </span>
               ) : null}
+              {rowPrices ? <ShelfLine e={e} listStore={storeKey} /> : null}
             </div>
             <span className="rp-amt">
               <b>{amount}</b>
@@ -301,8 +302,9 @@ export function RecipePanel({
             <b>{t("li.homeLabel")}</b>{" "}
             {home.map((s, i) => (
               <Fragment key={s.key}>
-                {i > 0 ? " · " : null}
-                <span className="rp-hm">
+                {/* Pri viacerých receptoch má každý vlastný riadok so značkou, bodka na začiatku riadku nie je. */}
+                {i > 0 && !many ? " · " : null}
+                <span className={`rp-hm${many ? " ln1" : ""}`}>
                   {many ? mk(s.name) : null}
                   {s.home.join(", ")}
                 </span>

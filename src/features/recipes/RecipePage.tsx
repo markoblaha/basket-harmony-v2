@@ -258,7 +258,7 @@ export function RecipePage() {
                       <b>{x.name}</b>
                       <span className="sub">
                         {formatAmount(x.qty, x.unit)}
-                        {x.home || x.pantry ? <HomeTag x={x} /> : x.cost ? ` · ~${eur(x.cost)}` : ""}
+                        {x.home || x.pantry ? <HomeTag x={x} first={!formatAmount(x.qty, x.unit)} /> : x.cost ? ` · ~${eur(x.cost)}` : ""}
                       </span>
                     </div>
                     <span className={`cbx${x.home ? " on" : ""}`} aria-hidden="true">

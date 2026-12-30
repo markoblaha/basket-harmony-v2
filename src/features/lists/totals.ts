@@ -27,10 +27,13 @@ export function listTotals(items: { name: string; quantity: number | null; unit:
   return tot;
 }
 
-/** Celé eurá s „~“: „~31 €“; pri čiastočnom súčte „~31 € za 9 z 23“. Bez ceny prázdny text. */
+/** Predložka pred číslom vo vete „9 z 23“, „4 zo 14“ (dvadsaťtri, ale štrnásť – pred „š“, „s“ sa číta „zo“). */
+export const ofWord = (n: number) => t(/^(4|6|7|1[467]|[467]\d|1\d\d|[467]\d\d)$/.test(String(n)) ? "common.ofZo" : "common.of");
+
+/** Celé eurá s „~“: „~31 €“; pri čiastočnom súčte „~31 € za 9 z 23 položiek“. Bez ceny prázdny text. */
 export function estLabel(tot: Pick<Totals, "v" | "priced" | "n"> | null | undefined): string {
   if (!tot || !tot.priced) return "";
   const v = `~${eur0(tot.v)}`;
-  return tot.priced >= tot.n ? v : t("li.estPartial", { v, priced: tot.priced, n: tot.n });
+  return tot.priced >= tot.n ? v : t("li.estPartial", { v, priced: tot.priced, n: tot.n, of: ofWord(tot.n) });
 }
 

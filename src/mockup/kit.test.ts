@@ -12,6 +12,19 @@ describe("emojiFor – ikona podľa názvu", () => {
     expect(emojiFor("Banány")).toBe("banana");
     expect(emojiFor("Pomarančový džús")).toBe("juice");
   });
+  it("koreniny a balené suroviny nemajú obrázok mäsa ani zeleniny", () => {
+    expect(emojiFor("Soľ")).toBe("salt");
+    expect(emojiFor("Majorán sušený")).toBe("herb");
+    expect(emojiFor("Chilli mleté")).toBe("chili");
+    expect(emojiFor("Bravčová masť")).toBe("jar");
+    expect(emojiFor("Vanilkový cukor")).toBe("package");
+    expect(emojiFor("Čedar plátky")).toBe("cheese");
+    expect(emojiFor("Majonéza")).toBe("jar");
+    expect(emojiFor("Čerstvé droždie")).toBe("package");
+    expect(emojiFor("Prsné vložky")).toBe("package");
+    expect(emojiFor("Hladká múka")).toBe("flour");
+    expect(emojiFor("Červená cibuľa")).toBe("onion");
+  });
   it("neznámy názov dostane ikonu kategórie", () => {
     expect(emojiFor("Xyz", "baby")).toBe("babybottle");
   });

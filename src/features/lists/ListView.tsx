@@ -551,7 +551,7 @@ export function ListView({
                 prázdny stĺpec drží ikony vpravo. */}
             <span aria-hidden="true" />
             <div className="nbr">
-              <Avatars people={avatars.slice(0, 3)} sm />
+              <Avatars people={avatars} sm />
               <HelpBtn screen="list" />
               <IB n="dots-three" label={t("li.options")} onClick={() => setMenuOpen(true)} />
             </div>

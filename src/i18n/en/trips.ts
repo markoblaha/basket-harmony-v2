@@ -94,4 +94,8 @@ export const enTrips: Record<keyof typeof skTrips, string> = {
   "lsheet.createPrivate": "Create private trip",
   "lsheet.create": "Create trip",
   "lsheet.archive": "Remove from overview",
+  "hub.openLists.one": "{n} open list",
+  "hub.openLists.few": "{n} open lists",
+  "hub.openLists.other": "{n} open lists",
+  "hub.noOpen": "No open lists",
 };

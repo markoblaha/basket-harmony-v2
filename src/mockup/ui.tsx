@@ -12,7 +12,6 @@ import { useProfiles } from "@/features/household/api";
 import { t } from "@/i18n";
 import { ICONS } from "./icons";
 import { EXTRA_ICONS } from "./icons-extra";
-import { memberColor } from "./kit";
 import { haptic } from "@/components/kit";
 import { useUnread } from "@/features/more/notif";
 
@@ -55,9 +54,8 @@ export function Seg<V extends string>({ items, value, onChange }: { items: [V, s
 }
 
 /**
- * Nastavenia a profil – rovnaké miesto na každej hlavnej záložke: okrúhle tlačidlo s ozubeným kolieskom (je jasné,
- * že tu sú nastavenia) a šikmo hore malý kruh so začiatočným písmenom (vidno, kto je prihlásený). Nové upozornenia
- * = červená bodka na písmene.
+ * Nastavenia a profil – rovnaké miesto na každej hlavnej záložke (vpravo hore): kruh so začiatočným písmenom (vidno,
+ * kto je prihlásený) a na jeho okraji ozubené koliesko (je jasné, že tu sú nastavenia). Nové upozornenia = bodka.
  */
 /** Vstup do Viac z hlavnej záložky; Späť vo Viac ukáže, kam vedie („‹ Nákupy“) – pozri navStack.ts. */
 export function MeBtn() {
@@ -70,7 +68,7 @@ export function MeBtn() {
   return (
     <button type="button" className="mebtn" onClick={() => navigate("/more")} aria-label={unread ? t("nt.meUnread") : t("nav.me")}>
       <I n="gear-six" />
-      <span className="me-av" style={me ? { background: memberColor(me) } : undefined} aria-hidden="true">
+      <span className="me-av" aria-hidden="true">
         {name.trim().charAt(0).toUpperCase()}
         {unread && <i className="mdot" />}
       </span>
@@ -126,10 +124,6 @@ export function useScrolled(at = 8) {
 }
 
 /**
- * Hlavička obrazovky z mockupu: vľavo avatar (koreňová obrazovka) alebo Späť, v strede malý nadpis
- * (ukáže sa pri posúvaní), vpravo tlačidlá; pod tým veľký nadpis. Lepí sa hore pri posúvaní.
- */
-/**
  * Veľký nadpis obrazovky. Dlhý názov receptu (alebo nákupu podľa receptu) sa rozdelí na jedlo a prílohu:
  * jedlo veľkým písmom, príloha menším tenším pod ním; dlhé jedlo sa zmenší (src/lib/dishName.ts).
  */
@@ -143,7 +137,23 @@ export function DishTitle({ name, cls = "" }: { name: string; cls?: string }) {
   );
 }
 
-export function MkHeader({ title, back: own, right, children, style, bodyClass = "" }: { title: string; back?: ReactNode; right?: ReactNode; children?: ReactNode; style?: CSSProperties; bodyClass?: string }) {
+/**
+ * Skupina: nadpis a jeho karty na spoločnom jemnom podklade. solo = pod nadpisom je jediný zoznam – nadpis je potom
+ * priamo v jeho karte (žiadny rám v ráme).
+ */
+export function Tray({ solo, cls = "", label, children }: { solo?: boolean; cls?: string; label?: string; children: ReactNode }) {
+  return (
+    <section className={`gl-tray${solo ? " solo" : ""}${cls ? ` ${cls}` : ""}`} aria-label={label}>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * Hlavička obrazovky. Hlavná záložka má vľavo veľký názov a vpravo akcie s účtom; obrazovka hlbšie má Späť, v strede
+ * malý nadpis (ukáže sa pri posúvaní) a pod hlavičkou veľký nadpis. Lepí sa hore pri posúvaní.
+ */
+export function MkHeader({ title, sub, back: own, right, children, style, bodyClass = "" }: { title: string; /** Malý riadok pod názvom záložky (dátum, počet). */ sub?: string; back?: ReactNode; right?: ReactNode; children?: ReactNode; style?: CSSProperties; bodyClass?: string }) {
   const scrolled = useScrolled();
   // Hlavná záložka otvorená z inej (Domov → „Všetky“ → Nákupy) je v rade Domova: dostane Späť „‹ Domov“.
   const nav = useBack();
@@ -159,13 +169,16 @@ export function MkHeader({ title, back: own, right, children, style, bodyClass =
               {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
             </header>
           ) : (
-            // Hlavná záložka: vľavo nastavenia, vpravo akcie. Názov obrazovky je v spodnej lište – navrchu len pre čítačku.
+            // Hlavná záložka (30. 12.): vľavo veľký názov s malým riadkom pod ním, vpravo akcie a účet (vstup do Viac).
             <header className="nb nb-main">
               <div className="nbm">
-                <MeBtn />
-                <h1 className="sr-only">{title}</h1>
+                <h1 className="gl-h1">{title}</h1>
+                {sub && <span className="gl-h1s">{sub}</span>}
               </div>
-              {right ? <div className="nbr">{right}</div> : <span className="ibs" />}
+              <div className="nbr">
+                {right}
+                <MeBtn />
+              </div>
             </header>
           )}
         </div>

@@ -9,7 +9,7 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { readErrorMessage } from "@/features/receipts/format";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { BackBtn, E, I, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, useScrolled, Tray } from "@/mockup/ui";
 import { StoreTile, emojiFor, eur, storeKeyOf } from "@/mockup/kit";
 import { usePriceKind, type Basis, type PriceKind } from "./api";
 import { perUnit, sizeLabel } from "./bits";
@@ -23,6 +23,8 @@ export function When({ d }: { d: string }) {
   const n = ago(d);
   return n > 45 ? <span className="an-old">{t("mn.monthsAgo", { n: Math.round(n / 30) })}</span> : <>{short(d)}</>;
 }
+/** „pred 3 mesiacmi“, do 45 dní dátum – do vety „Naposledy v obchode Lidl, …“. */
+export const whenText = (d: string) => (ago(d) > 45 ? tn("mn.monthsAgoLong", Math.round(ago(d) / 30)) : short(d));
 const qty = (v: number, b: Basis) =>
   b === "ks" ? `${formatNumber(v, { maximumFractionDigits: 0 })} ks` : v < 1 ? `${formatNumber(v * 1000, { maximumFractionDigits: 0 })} ${b === "kg" ? "g" : "ml"}` : `${formatNumber(v, { maximumFractionDigits: 2 })} ${b}`;
 /** „9,47 €/kg“ s menšou jednotkou */
@@ -195,7 +197,7 @@ function Body({ d, gl }: { d: PriceKind; gl: string }) {
       )}
       {series.length > 0 && !flat && <PriceChart series={series} avg={d.avg_unit} fmt={(v) => perUnit(v, B) ?? eur(v)} title={t("mn.priceDev", { per: unitWord })} note={t("mn.cheapestProduct")} />}
       {d.stores.length > 0 && (
-        <>
+        <Tray solo>
           <div className="h2 sm">{t("mn.storesPrices")}</div>
           <div className={`lst${gl}`}>
             {d.stores.map((s, i) => (
@@ -220,8 +222,9 @@ function Body({ d, gl }: { d: PriceKind; gl: string }) {
               </button>
             ))}
           </div>
-        </>
+        </Tray>
       )}
+      <Tray solo>
       <div className="h2 sm">{t("mn.brandsPacks")}</div>
       <div className={`lst${gl}`}>
         {d.products.map((p) => (
@@ -241,8 +244,9 @@ function Body({ d, gl }: { d: PriceKind; gl: string }) {
           </button>
         ))}
       </div>
+      </Tray>
       {d.purchases.length > 0 && (
-        <>
+        <Tray solo>
           <div className="h2 sm">{t("mn.lastBuys")}</div>
           <div className={`lst${gl}`}>
             {d.purchases.map((x) => {
@@ -267,7 +271,7 @@ function Body({ d, gl }: { d: PriceKind; gl: string }) {
               );
             })}
           </div>
-        </>
+        </Tray>
       )}
       <p className="src-note">{t("mn.pricesNote")}</p>
     </>

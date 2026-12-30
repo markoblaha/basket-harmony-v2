@@ -23,12 +23,16 @@ import type { AddOutcome } from "./useSmartAdd";
 import { recipeAmount } from "./amounts";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { PackRefine, packUnknown } from "./PackQuestion";
-import { estPack, packLabel } from "./packAsk";
+import { estPack, packLabel, type PackUnit } from "./packAsk";
 
-/** Bublina: balenie a jeho cena („1 l · ~0,99 €“), bez balenia len cena. */
-const bubblePrice = (e: Estimate) => {
+/**
+ * Bublina ukazuje cenu ako v obchode: tovar na váhu za kilo („2,68 €/kg“), balený balenie a jeho cena („1 l · 0,99 €“),
+ * bez známeho balenia len odhad. Pri napísanom množstve („3 mlieka“) odhad za toľko, koľko sa pridá.
+ */
+const bubblePrice = (e: Estimate, qty: boolean) => {
+  if (e.perKg && !qty) return `${eur(e.price.up)}/kg`;
   const p = estPack(e);
-  return p ? `${p} · ~${eur(e.v)}` : `~${eur(e.v)}`;
+  return p ? `${p} · ${qty ? "~" : ""}${eur(e.v)}` : `~${eur(e.v)}`;
 };
 
 /* ------------------------------------------------------------------ množstvo (mockup logic.js) */
@@ -72,6 +76,34 @@ export function unitPriceLabel(e: Estimate, qty = 1): string | null {
   // pravidlo cien 16. 12. (bod 12/14): cena za jednotku len pri tovare na váhu alebo objem, nikdy €/ks
   void qty;
   return null;
+}
+
+/**
+ * Cena výrobku ako na regáli: „4,90 €/kg“, „0,99 €/l · balenie 1 l“, „2,39 € · balenie 10 ks“. Len z bločkov domácnosti
+ * a len pri známom balení – inak nič (suma vpravo stačí, nič sa nedopĺňa).
+ */
+export function shelfPrice(e: Estimate): { price: string; pack: string | null } | null {
+  const unit = unitPriceLabel(e);
+  if (e.perKg) return { price: unit!, pack: null };
+  const v = e.price.product.size_value, u = e.price.product.size_unit;
+  const pack = v && v > 0 && u ? t("li.packOf", { size: packLabel(v, u as PackUnit) }) : null;
+  if (unit) return { price: unit, pack };
+  return pack && u === "ks" && v! > 1 ? { price: eur(e.price.up), pack } : null;
+}
+
+/** Riadok s cenou z regálu pod názvom; store = obchod, keď je cena z iného obchodu, než do ktorého sa ide. */
+export function ShelfLine({ e, listStore }: { e: Estimate | null; listStore: string | null }) {
+  const s = e ? shelfPrice(e) : null;
+  if (!s) return null;
+  const k = e!.price.store ? storeKeyOf(e!.price.store) : null;
+  // Pri balení stačí veľkosť, obchod by riadok zalomil; je v detaile položky.
+  const store = !s.pack && e!.price.store && !(e!.price.same && k === listStore) ? (storeName(k) ?? cap(e!.price.store.toLowerCase().split(" ")[0]!)) : null;
+  return (
+    <span className="gl-shelf">
+      <b>{s.price}</b>
+      {[s.pack, store].filter(Boolean).map((x) => ` · ${x}`)}
+    </span>
+  );
 }
 
 /** ~cena, „priemer N druhov“ alebo obchod, poznámka, kto pridal (mockup PriceLine). */
@@ -509,7 +541,7 @@ export function Composer({
       return ctx.measureText(text).width + (parseFloat(cs.letterSpacing) || 0) * text.length;
     };
     const e = estimator.est({ name: p.name, quantity: null, unit: null }, listStore);
-    const sub = e ? bubblePrice(e) : t("li.noPrice");
+    const sub = e ? bubblePrice(e, false) : t("li.noPrice");
     // ikona 30 + medzera 9 + okraje 9 a 14 (.bb-m) + 2 px rezerva na zaokrúhlenie
     return 64 + Math.max(textW(nameEl, p.name), textW(subEl, sub));
   };
@@ -991,7 +1023,7 @@ export function Composer({
       if (it) sub.push(t("li.inList"));
       if (q0) sub.push(`${it ? "+" : ""}${fmtQty(q0, c.u)}`);
       if (c.tag) sub.push(c.tag);
-      sub.push(e ? bubblePrice(e) : t("li.noPrice"));
+      sub.push(e ? bubblePrice(e, !!q0) : t("li.noPrice"));
     }
     const showIcon = c.kind !== "typed" || c.rec;
     const bu = b?.u ? unitOf(b.u) : "ks";

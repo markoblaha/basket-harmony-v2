@@ -15,8 +15,8 @@ import { addDays, isoDay } from "@/features/lists/dates";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, MkHeader, Seg } from "@/mockup/ui";
-import { HelpBtn } from "@/features/help/Help";
+import { E, I, MkHeader, Seg, Tray } from "@/mockup/ui";
+import { useHelpFor } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
 import { Skeleton } from "@/components/ui";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
@@ -82,6 +82,7 @@ function shuffleFrom<T>(items: T[], seed: number): T[] {
 
 export function RecipesPage() {
   const { household } = useHousehold();
+  useHelpFor("recipes");
   const navigate = useNavigate();
   const toast = useToast();
   const g = useTheme().style === "glass";
@@ -216,6 +217,7 @@ export function RecipesPage() {
     .map((p) => recipes.find(p.recipe_key))
     .filter((r): r is Recipe => !!r)
     .slice(0, 6);
+  const lastCooked = cooked[0];
   const sources = [...new Set(recipes.mine.map((r) => r.source || t("rk.srcMine")))];
   // Počty pre dlaždice a skratky – raz za zmenu knihy, nie pri každom písmene v hľadaní. „Lacné“ potrebuje cenu
   // každého receptu: ukáže sa, keď sa ceny dopočítajú vo voľnom čase (dovtedy skratka bez čísla).
@@ -227,6 +229,7 @@ export function RecipesPage() {
       }),
     [recipes.all],
   );
+  const mosaic = useMemo(() => [...new Set(catTiles.filter((x) => x.c.id !== "all" && x.pic).map((x) => x.pic!))].filter((_, i) => [1, 2, 4, 8, 11].includes(i)), [catTiles]);
   const colCounts = useMemo(
     () => RCOLS.map((c) => ({ c, n: c.test ? recipes.catalog.filter(c.test).length : facts.done ? recipes.catalog.filter((r) => isCheap(facts.get(r.id))).length : null })),
     [recipes.catalog, facts],
@@ -234,7 +237,7 @@ export function RecipesPage() {
 
   return (
     <div className="stack">
-      <MkHeader title={t("recipes.title")} right={<HelpBtn screen="recipes" />}>
+      <MkHeader title={t("recipes.title")} sub={sec === "mine" ? t("rk.mine") : sec === "plan" ? t("rk.plan") : recipes.isPending ? "" : tn("rk.recipes", recipes.all.length)}>
         <Seg<Tab>
           items={[
             ["discover", t("rk.book")],
@@ -316,7 +319,7 @@ export function RecipesPage() {
                     )
                   )}
                   {pending.length > 0 && (
-                    <>
+                    <Tray>
                       <div className="h2">
                         {t("rk.plannedSec")}
                         <button type="button" className="a" onClick={() => setSec("plan")}>
@@ -350,7 +353,7 @@ export function RecipesPage() {
                           );
                         })}
                       </div>
-                    </>
+                    </Tray>
                   )}
                   {/* Kým sa kniha načítava (prvé spustenie ~3 s), len „Načítavam…“ – inak prázdne nadpisy a „0 receptov“,
                       potom by sa nad ne vložil Ochutnávač a kategórie a všetko by skočilo (CLS 0,29, audit PERFORMANCE-007). */}
@@ -358,13 +361,23 @@ export function RecipesPage() {
                     <Skeleton kind="cards" />
                   ) : (
                   <>
+                  <Tray>
                   <div className="h2">{t("rk.cats")}</div>
                   <div className="cgrid">
                     {catTiles
                       .filter(({ c, n }) => n >= (c.id === "all" ? 1 : MIN_SHOW))
                       .map(({ c, n, pic }) => (
-                        <button type="button" key={c.id} className={`ctile ${pic ? `pic-${pic}` : `bg-${c.bg}`}`} onClick={() => navigate(`/recipes/c/cat/${c.id}`)}>
-                          {!pic && <E k={c.e} />}
+                        <button type="button" key={c.id} className={`ctile ${c.id === "all" ? "gl-all" : pic ? `pic-${pic}` : `bg-${c.bg}`}`} onClick={() => navigate(`/recipes/c/cat/${c.id}`)}>
+                          {/* „Všetky recepty“ nesmie mať rovnakú fotku ako posledná kategória – pás fotiek z viacerých */}
+                          {c.id === "all" ? (
+                            <em className="gl-mos" aria-hidden="true">
+                              {mosaic.map((x) => (
+                                <i key={x} className={`pic-${x}`} />
+                              ))}
+                            </em>
+                          ) : (
+                            !pic && <E k={c.e} />
+                          )}
                           <span>
                             <b>{t(`rk.cat.${c.id}` as Key)}</b>
                             <small>{tn("rk.recipes", n)}</small>
@@ -372,6 +385,8 @@ export function RecipesPage() {
                         </button>
                       ))}
                   </div>
+                  </Tray>
+                  <Tray>
                   <div className="h2">{t("rk.quick")}</div>
                   <div className="chips">
                     {colCounts
@@ -384,12 +399,14 @@ export function RecipesPage() {
                         </button>
                       ))}
                   </div>
+                  </Tray>
                   {recom.length > 0 && (
-                    <>
+                    <Tray>
                       <div className="h2">{t("rk.recommend")}</div>
                       <div className="rrow">{recom.map((r) => card(r, recom, true))}</div>
-                    </>
+                    </Tray>
                   )}
+                  <Tray solo>
                   <div className="h2">{t("rk.sources")}</div>
                   <div className={`lst${g ? " glass2" : ""}`}>
                     <button type="button" className="row tap" onClick={() => navigate("/recipes/c/cat/all")}>
@@ -415,6 +432,7 @@ export function RecipesPage() {
                       </button>
                     ))}
                   </div>
+                  </Tray>
                   </>
                   )}
                 </>
@@ -444,33 +462,59 @@ export function RecipesPage() {
                   </button>
                 </div>
               </div>
-              <div className="h2">
-                {t("rk.favs")} <span className="cnt">{favList.length}</span>
-              </div>
-              {favList.length ? (
-                <div className="rgrid2">{favList.map((r) => card(r, favList))}</div>
-              ) : (
-                <p className="vnote">
-                  <I n="heart" />
-                  {t("rk.favsEmpty")}
-                </p>
-              )}
-              <div className="h2">
-                {t("rk.own")} <span className="cnt">{recipes.mine.length}</span>
-              </div>
-              {recipes.mine.length ? (
-                <div className="rgrid2">{recipes.mine.map((r) => card(r, recipes.mine))}</div>
-              ) : (
-                <p className="vnote">
-                  <I n="info" />
-                  {t("rk.ownEmpty")}
-                </p>
-              )}
-              {cooked.length > 0 && (
-                <>
+              {lastCooked && (
+                <Tray>
                   <div className="h2">{t("rk.cooked")}</div>
-                  <div className="rgrid2">{cooked.map((r) => card(r, cooked))}</div>
-                </>
+                  <button type="button" className="gl-last" onClick={() => open(lastCooked, cooked)}>
+                    <i className={art(lastCooked).pic ? `pic-${art(lastCooked).big ?? art(lastCooked).pic}` : `bg-${art(lastCooked).bg}`} />
+                    <span>
+                      <b>{lastCooked.name}</b>
+                      <small>{recipeTime(lastCooked)}</small>
+                    </span>
+                  </button>
+                  {cooked.length > 1 && <div className="rgrid2">{cooked.slice(1).map((r) => card(r, cooked))}</div>}
+                </Tray>
+              )}
+              {favList.length > 0 && (
+                <Tray>
+                  <div className="h2">
+                    {t("rk.favs")} <span className="cnt">{favList.length}</span>
+                  </div>
+                  <div className="rgrid2">{favList.map((r) => card(r, favList))}</div>
+                </Tray>
+              )}
+              {recipes.mine.length > 0 && (
+                <Tray>
+                  <div className="h2">
+                    {t("rk.own")} <span className="cnt">{recipes.mine.length}</span>
+                  </div>
+                  <div className="rgrid2">{recipes.mine.map((r) => card(r, recipes.mine))}</div>
+                </Tray>
+              )}
+              {(!favList.length || !recipes.mine.length) && (
+                <Tray solo>
+                  <div className="h2">{t("rk.emptyYet")}</div>
+                  <div className={`lst${g ? " glass2" : ""}`}>
+                    {favList.length === 0 && (
+                      <div className="gl-none">
+                        <I n="heart" />
+                        <div>
+                          <b>{t("rk.favs")}</b>
+                          <small>{t("rk.favsEmpty")}</small>
+                        </div>
+                      </div>
+                    )}
+                    {recipes.mine.length === 0 && (
+                      <div className="gl-none">
+                        <I n="camera" />
+                        <div>
+                          <b>{t("rk.own")}</b>
+                          <small>{t("rk.ownEmpty")}</small>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </Tray>
               )}
             </>
           )}
@@ -487,7 +531,7 @@ export function RecipesPage() {
                     <button
                       type="button"
                       key={x.k}
-                      className="row tap"
+                      className={`row tap${x.i === 0 && x.r ? " gl-hero" : ""}`}
                       onClick={() =>
                         x.p ? setPlanOpen(x.p.id) : setPlanDay(x.k)
                       }
@@ -522,7 +566,7 @@ export function RecipesPage() {
               ]
                 .filter((sct) => sct.rows.length > 0)
                 .map((sct) => (
-                  <div key={sct.title}>
+                  <Tray solo key={sct.title}>
                     <div className="h2 sm">{sct.title}</div>
                     <div className={`lst weekl undated${g ? " glass2" : ""}`}>
                       {sct.rows.map((p) => {
@@ -553,7 +597,7 @@ export function RecipesPage() {
                         );
                       })}
                     </div>
-                  </div>
+                  </Tray>
                 ))}
               {missingRows.length > 0 && target && (
                 <div className={`card dockc${g ? " glass2" : ""}`}>

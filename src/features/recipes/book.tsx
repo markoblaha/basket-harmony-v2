@@ -9,7 +9,7 @@ import { E, I } from "@/mockup/ui";
 import type { Estimator } from "@/features/lists/estimate";
 import { FOOD_EMOJI, FOODS } from "./foods";
 import { bookCheck, recipeAllergens, stepAmounts, type CheckRow, type StepSeg } from "./kniha";
-import { formatAmount, ingName, leadAmount, metric, prepItems, renderStep, roundQty, shopKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
+import { isFreeAmount, formatAmount, ingName, leadAmount, metric, prepItems, renderStep, roundQty, shopKey, scaleIngredients, scaleOrig, stepTimers, toGrams } from "./logic";
 import { HomeTag, type IngRow } from "./mk";
 import type { Ingredient, PrepHow, Recipe, Step } from "./types";
 
@@ -23,6 +23,8 @@ export function duration(min: number) {
 
 /** Množstvo s gramami pri lyžiciach a kusovej zelenine: „1 lyžica (7 g)“, „2 ks (240 g)“. */
 export function bookAmount(ing: Ingredient) {
+  // „podľa chuti“ len keď to recept sám uvádza – pri riadku „soľ“ sa nič nedopisuje.
+  if (isFreeAmount(ing.unit) && ing.orig && !/chuti|potreb/i.test(ing.orig)) return "";
   const base = formatAmount(ing.qty, ing.unit);
   const food = FOODS[ing.food];
   const spoon = ing.unit === "lyzica" || ing.unit === "lyzicka";
@@ -120,9 +122,8 @@ export function BookIngredients({ r, portions, rows, est, onToggle }: { r: Recip
                         {ing.optional && <span className="bopt">{t("kb.optional")}</span>}
                       </b>
                       <span className="sub">
-                        {ing.orig ? spoonGrams(ing) : bookAmount(ing)}
-                        {ing.note ? `${ing.orig && !spoonGrams(ing) ? "" : " · "}${metric(ing.note)}` : ""}
-                        {row && <HomeTag x={row} />}
+                        {[ing.orig ? spoonGrams(ing) : bookAmount(ing), ing.note ? metric(ing.note) : ""].filter(Boolean).join(" · ")}
+                        {row && <HomeTag x={row} first={!(ing.orig ? spoonGrams(ing) : bookAmount(ing)) && !ing.note} />}
                       </span>
                     </div>
                     {row ? (

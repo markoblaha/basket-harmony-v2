@@ -28,7 +28,8 @@ export function useReceipts(householdId: string) {
         .order("purchased_on", { ascending: false, nullsFirst: true })
         .order("created_at", { ascending: false });
       if (error) throw error;
-      return data;
+      // Ručná suma nákupu, ktorú nahradil skutočný bloček (add_trip_expense), sa už neukazuje ani nepočíta.
+      return data.filter((r) => !(r.origin === "MANUAL" && r.status === "FAILED"));
     },
     // Kým sa nejaký bloček číta, zoznam sa sám obnovuje (okrem živej synchronizácie).
     refetchInterval: (q) => (q.state.data?.some((r) => r.status === "PROCESSING") ? 5_000 : false),

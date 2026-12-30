@@ -598,6 +598,22 @@ export function useSetReceiptLater(householdId: string) {
   });
 }
 
+/** „Zadať sumu“ – nákup bez bločku sa započíta do Výdavkov sumou zadanou rukou; bloček ju neskôr nahradí (pravidlá v DB). */
+export function useAddTripExpense(householdId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ listId, amount, store }: { listId: string; amount: number; store: string | null }) => {
+      const { error } = await supabase.rpc("add_trip_expense", { p_list_id: listId, p_amount: amount, p_store: store ?? undefined });
+      if (error) throw error;
+    },
+    onSettled: () => {
+      qc.invalidateQueries({ queryKey: listKeys.lists(householdId) });
+      qc.invalidateQueries({ queryKey: ["receipts"] });
+      qc.invalidateQueries({ queryKey: ["analytics"] });
+    },
+  });
+}
+
 /** Všetky položky jedného (aj ukončeného) nákupu – pre „Pridať nekúpené“ a „Skopírovať minulý nákup“. */
 export function useTripItems(listId: string | undefined) {
   return useQuery({

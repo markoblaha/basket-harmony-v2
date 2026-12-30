@@ -9,15 +9,17 @@ import { ErrorState } from "@/components/ui";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { ManualExpenseSheet } from "@/features/receipts/AddFlow";
 import { errorMessage } from "@/lib/errors";
-import { formatCalendarDate, formatNumber, t, tn } from "@/i18n";
+import { formatCalendarDate, formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, IB, MkHeader, Seg } from "@/mockup/ui";
-import { HelpBtn } from "@/features/help/Help";
+import { E, I, IB, MkHeader, Seg, Tray } from "@/mockup/ui";
+import { Sheet } from "@/mockup/Sheet";
+import { useHelpFor } from "@/features/help/Help";
 import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
 import { useEstimateAccuracy, useMissingSizes, useOverview, usePackReview, type Overview } from "./api";
 import { AccuracyCard } from "./accuracy";
 import { BudgetSheet, CatRows, MissingReceipts, cat, perTitle, usePer, type Per } from "./money";
-import { DaysCard, Donut, PaceCard, Timeline } from "./charts";
+import { FOOD_ROW, moneyRows } from "./areas";
+import { DaysCard, Donut, MonthBars, PaceCard, Timeline } from "./charts";
 import { useTimeline } from "./timeline";
 import { monthName } from "./period";
 
@@ -50,6 +52,7 @@ function insights(o: Overview, missing: number, review: number) {
 }
 
 export function MoneyPage() {
+  useHelpFor("money");
   const { household } = useHousehold();
   const navigate = useNavigate();
   const g = useTheme().style === "glass";
@@ -65,8 +68,11 @@ export function MoneyPage() {
   const [lens, setLens] = useState<"cat" | "store">("cat");
   const [dsel, setDsel] = useState<string | null>(null);
   const [allCats, setAllCats] = useState(false);
+  const [food, setFood] = useState(false);
+  const [allStores, setAllStores] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
   const o = ov.data;
-  const cats = (o?.categories ?? []).filter((c) => !c.id.startsWith("_") && c.amount > 0.5).sort((a, b) => b.amount - a.amount);
+  const cats = moneyRows(o?.categories ?? []);
   const total = o?.total ?? 0;
   // Kým sa súčet nenačíta, „–“ namiesto „0 €“ (nula by tvrdila, že sa nič neminulo).
   const sumText = o ? eur0(total).replace(/\s?€/, "") : "–";
@@ -83,6 +89,14 @@ export function MoneyPage() {
   const prevLabel = o?.prev_to_date != null && o.prev_cut ? t(per === "year" ? "mn.toDayLastYear" : "mn.toDay", { date: formatCalendarDate(o.prev_cut, { day: "numeric", month: "numeric" }) }) : per === "month" ? monthName(Number(period.prevFrom.slice(5, 7))) : per === "year" ? period.prevFrom.slice(0, 4) : t("mn.weekBefore");
   const d = total - prev;
   const cmp = !o ? null : noCompare ? { dir: 0, txt: t("mn.cmpNone", { date: formatCalendarDate(tl.first!, { day: "numeric", month: "numeric", year: "numeric" }) }) } : Math.abs(d) < 1 ? { dir: 0, txt: t("mn.cmpSame", { prev: prevLabel }) } : { dir: d > 0 ? 1 : -1, amt: eur0(Math.abs(d)), txt: t(d > 0 ? "mn.cmpUp" : "mn.cmpDown", { prev: prevLabel }) };
+
+  // „o 34 € viac ako v septembri“; prebiehajúce obdobie sa porovnáva k rovnakému dňu, bez histórie sa nepíše nič.
+  const than = o?.prev_to_date != null && o.prev_cut ? prevLabel : per === "month" ? t(`mn.inMonth.${Number(period.prevFrom.slice(5, 7))}` as Key) : per === "year" ? t("mn.inYear", { y: period.prevFrom.slice(0, 4) }) : t("mn.weekBefore");
+  const delta = (now: number, before: number) => {
+    if (noCompare || !o || prev < 1) return null;
+    const x = now - before;
+    return Math.abs(x) < 1 ? t("mn.dlSame", { prev: than }) : t(x > 0 ? "mn.dlUp" : "mn.dlDown", { amt: eur0(Math.abs(x)), prev: than });
+  };
 
   // Priebeh mesiaca: denné súčty tohto a minulého mesiaca z časovej osi
   const pace = useMemo(() => {
@@ -180,13 +194,14 @@ export function MoneyPage() {
     ) : null;
 
   const hero = g ? (
-    <div className="wx an-hero" {...swipe}>
+    <div className="wx an-hero gl-hero" {...swipe}>
       {perNav}
       <span className="temp">
         {sumText}
         <small>€</small>
       </span>
       {cond}
+      {ready ? tl.items.length > 0 && <MonthBars items={tl.items} label={t(per === "week" ? "mn.barsWeeks" : "mn.barsMonths")} /> : <div className="gl-bars wait" aria-hidden="true" />}
       {budgetLine}
     </div>
   ) : (
@@ -229,12 +244,11 @@ export function MoneyPage() {
     <div className="stack">
       <MkHeader
         title={t("mn.title")}
+        sub={t("more.section.household")}
         right={
           <>
-            <IB n="plus" label={t("mn.addManual")} onClick={() => setManualOpen(true)} />
             <IB n="magnifying-glass" label={t("mn.search")} onClick={() => navigate("/analytics/products")} />
-            <IB n="camera" label={t("sp.photo")} onClick={() => navigate("/scan")} />
-            <HelpBtn screen="money" />
+            <IB n="plus" label={t("mn.add")} onClick={() => setAddOpen(true)} />
           </>
         }
       >
@@ -261,8 +275,64 @@ export function MoneyPage() {
               predchádzajúce údaje (placeholderData), takže sa nič neschová. */}
           {ready ? (
             <>
-            {tl.items.length > 0 && <Timeline title={per === "week" ? t("mn.tlWeeks") : t("mn.tlMonths")} items={tl.items} budget={per === "month" ? budget : null} legendTap={per === "year" ? t("mn.tlTap") : undefined} />}
+            {!g && tl.items.length > 0 && <Timeline title={per === "week" ? t("mn.tlWeeks") : t("mn.tlMonths")} items={tl.items} budget={per === "month" ? budget : null} legendTap={per === "year" ? t("mn.tlTap") : undefined} />}
             <MissingReceipts g={g} />
+            {empty || (
+              <Tray>
+                <div className="h2">{t("mn.whereMoney")}</div>
+                <Seg<"cat" | "store">
+                  items={[
+                    ["cat", t("mn.lensCats")],
+                    ["store", t("mn.stores")],
+                  ]}
+                  value={lens}
+                  onChange={setLens}
+                />
+                {lens === "cat" ? (
+                  <div key="cat" className="an-z an-fade">
+                    <CatRows
+                      rows={cats}
+                      head={cats.length > 1 && <Donut rows={cats} sel={dsel} onSel={setDsel} onOpen={(id) => (id === "_rest" ? (setAllCats(true), setDsel(null)) : id === FOOD_ROW ? setFood(!food) : openCat(id))} />}
+                      onOpen={openCat}
+                      delta={delta}
+                      g={g}
+                      sel={dsel}
+                      all={allCats}
+                      onAll={setAllCats}
+                      food={food}
+                      onFood={setFood}
+                    />
+                  </div>
+                ) : (
+                  <div key="store" className="an-z an-fade">
+                    {/* Riadok s čiarou: obchody sa dajú porovnať pohľadom (dlaždice nie). */}
+                    <div className="gl-stores">
+                      {(allStores ? stores : stores.slice(0, 7)).map((s) => (
+                        <button type="button" key={s.key} className="gl-st" onClick={() => openStore(s.key)}>
+                          <StoreTile k={storeKeyOf(s.name)} n={s.name} s={44} />
+                          <span className="n">
+                            <span>
+                              <b>{s.name}</b>
+                              <em>{eur0(s.amount)}</em>
+                            </span>
+                            <span className="ln">
+                              <i style={{ width: `${Math.max(2, Math.min(100, (s.amount / Math.max(1, stores[0]!.amount)) * 100)).toFixed(1)}%` }} />
+                            </span>
+                            <small>{tn("mn.trips", s.receipts)}</small>
+                          </span>
+                          <I n="caret-right" w="bold" cls="chev" />
+                        </button>
+                      ))}
+                    </div>
+                    {stores.length > 7 && (
+                      <button type="button" className="gl-allst" onClick={() => setAllStores(!allStores)}>
+                        {allStores ? t("mn.lessStores") : t("mn.allStores", { n: stores.length })}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </Tray>
+            )}
             {pace && total > 0 && (
               <PaceCard
                 from={period.from}
@@ -279,44 +349,8 @@ export function MoneyPage() {
               />
             )}
             {weekDays && total > 0 && <DaysCard items={weekDays} />}
-            {empty || (
-              <>
-                <div className="h2">{t("mn.whereMoney")}</div>
-                <Seg<"cat" | "store">
-                  items={[
-                    ["cat", t("mn.lensCats")],
-                    ["store", t("mn.stores")],
-                  ]}
-                  value={lens}
-                  onChange={setLens}
-                />
-                {lens === "cat" ? (
-                  <div key="cat" className="an-z an-fade">
-                    {cats.length > 1 && (
-                      <div className={`card cats${g ? " glass2" : ""}`}>
-                        <Donut rows={cats} sel={dsel} onSel={setDsel} onOpen={(id) => (id === "_rest" ? (setAllCats(true), setDsel(null)) : openCat(id))} />
-                      </div>
-                    )}
-                    <CatRows cats={cats} onOpen={openCat} g={g} sel={dsel} all={allCats} onAll={setAllCats} />
-                  </div>
-                ) : (
-                  <div key="store" className="an-z an-fade">
-                    <div className="storeg">
-                      {stores.map((s) => (
-                        <button type="button" key={s.key} className={`card stc tapc${g ? " glass2" : ""}`} onClick={() => openStore(s.key)}>
-                          <StoreTile k={storeKeyOf(s.name)} n={s.name} s={40} />
-                          <b>{s.name}</b>
-                          <span className="v">{eur0(s.amount)}</span>
-                          <small>{tn("mn.trips", s.receipts)}</small>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
             {ins.length > 0 && (
-              <>
+              <Tray>
                 <div className="h2">{t("mn.worthKnowing")}</div>
                 {ins.map((x) => (
                   <button type="button" key={x.key} className={`card insight tapc${g ? " glass2" : ""}`} onClick={() => navigate(x.to)}>
@@ -330,7 +364,7 @@ export function MoneyPage() {
                     <I n="caret-right" w="bold" cls="chev" />
                   </button>
                 ))}
-              </>
+              </Tray>
             )}
             {off === 0 && <AccuracyCard trips={acc} g={g} />}
             <div className={`lst${g ? " glass2" : ""}`}>
@@ -354,6 +388,29 @@ export function MoneyPage() {
           )}
         </div>
       </div>
+      <Sheet open={addOpen} onClose={() => setAddOpen(false)} label={t("mn.add")}>
+        <div className="sh-head">
+          <h2>{t("mn.add")}</h2>
+        </div>
+        <div className="sh-body">
+          <div className="menu">
+            <button type="button" onClick={() => navigate("/scan")}>
+              <I n="camera" />
+              {t("sp.photo")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAddOpen(false);
+                setManualOpen(true);
+              }}
+            >
+              <I n="pencil-simple" />
+              {t("mn.addManual")}
+            </button>
+          </div>
+        </div>
+      </Sheet>
       <BudgetSheet key={String(budget)} open={budgetOpen} onClose={() => setBudgetOpen(false)} budget={budget} spent={per === "month" ? total : 0} />
       <ManualExpenseSheet open={manualOpen} onClose={() => setManualOpen(false)} householdId={household.id} />
     </div>
