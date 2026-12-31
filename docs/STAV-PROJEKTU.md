@@ -11,15 +11,15 @@ Aktualizované 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačid
 - **Ponuka vyrastie na aktuálnej karte** (majiteľ 30. 12.): dole za oblúkom je husté matné sklo, smerom nahor sa rozmazanie aj farba plynule stratia
   a vrch obrazovky ostane ostrý. Vrstvy `.fog` v `plus.css`: `a` (4 px, vysoká), `b` (20 px, nižšia), `tint` (farba), `high` (len pri troch nákupoch
   v „Kam to nadiktuješ?“). Nehýbu sa, mení sa len krytie, a to každej zvlášť (krytie na spoločnom obale rozmazanie vypne); zatvorené sú skryté.
-  V skúšobnom prehliadači bez grafického čipu je pri otváraní asi 20 snímok, bez skla asi 31 (tretia vrstva: 16). **Neoverené:** skutočný iPhone;
-  ak by sekalo, prvá ide preč vrstva `a`. Ostrý pás pri pravom okraji snímok z Playwrightu pri dvojnásobnej hustote je chyba prehliadača, nie appky.
+  V skúšobnom prehliadači bez grafického čipu je pri otváraní asi 20 snímok, bez skla asi 31 (tretia vrstva: 16). Na iPhone majiteľa je ponuka plynulá (potvrdil 31. 12.);
+  ak by niekde sekala, prvá ide preč vrstva `a`. Ostrý pás pri pravom okraji snímok z Playwrightu pri dvojnásobnej hustote je chyba prehliadača, nie appky.
 - **Podržanie tlačidla samo nič nespustí** (majiteľ 30. 12., predtým hneď diktovalo): prejsť na bublinu a pustiť = vybrať, pustiť inde = ponuka
   zmizne. Ťukanie je bez zmeny. Výnimky, aby ponuka nezmizla omylom: pustenie do 480 ms bez pohybu je pomalšie ťuknutie (ostane otvorená);
   po otvorení druhého výberu pod prstom sa v ňom nič nevyberie, kým sa prst nepohne o 18 px, a pustenie na mieste ho nechá otvorený.
 - *Pohyb:* `.plus-wheel` vyrastie z tlačidla a bubliny aj obe polovice pásu sa roztvoria otáčaním okolo jedného stredu rovnakou krivkou `--plus-open`,
   bubliny pri tom postupne od stredu vyskočia (`--plus-pop`);
   druhý výber sa rozbehne po dráhe z bubliny, na ktorú človek ťukol. Kto mení krivku alebo dĺžku, mení ju len v `--plus-open`, inak sa pás od bublín odpojí.
-- Farby pásu sú kryté (zmiešané s podkladom), aby v strede nebolo vidieť švík. **Neoverené:** skutočný iPhone.
+- Farby pásu sú kryté (zmiešané s podkladom), aby v strede nebolo vidieť švík.
 
 **Plynulosť vejára a všetkých spodných okien (30. 12., hlásenie majiteľa „okno po ťuknutí na bublinu seká“, testovacia; bez zmeny DB):**
 - *Príčiny:* (1) pružinu bublín cez `linear(…)` a rast diktovania cez `clip-path` Safari grafickému čipu neodovzdá (overené v zdrojovom kóde
