@@ -59,6 +59,7 @@ const LABELS: Record<string, Key> = {
   "/analytics": "mn.title",
   "/receipts": "mn.receipts",
   "/more": "more.title",
+  "/health": "hl.title",
 };
 
 /* ---------------------------------------------------------- zápis do histórie */

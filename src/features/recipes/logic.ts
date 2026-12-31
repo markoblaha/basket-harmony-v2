@@ -321,6 +321,23 @@ export function recipeNutrition(r: Recipe): Nutrition {
   return { perPortion: per(r.portions), per100: per(grams / 100), portionGrams: grams / r.portions, known, unknown, skipped };
 }
 
+/**
+ * Jedlá jedného dňa spolu, na osobu (porcia z každého). Len od dvoch jedál a len keď appka pozná hodnoty všetkých surovín
+ * všetkých receptov – inak by číslo bolo menšie, ako je pravda (radšej nič ako zlé číslo).
+ */
+export function dayNutrition(recipes: (Recipe | undefined)[]): { kcal: number; protein: number } | null {
+  if (recipes.length < 2) return null;
+  let kcal = 0;
+  let protein = 0;
+  for (const r of recipes) {
+    const n = r ? recipeNutrition(r) : null;
+    if (!n || !n.known || n.unknown.length) return null;
+    kcal += n.perPortion.kcal;
+    protein += n.perPortion.protein;
+  }
+  return { kcal: Math.round(kcal / 10) * 10, protein: Math.round(protein) };
+}
+
 export function fmtNutrient(v: number, id: NutrientId) {
   if (id === "kcal") return t("rc.n.kcalValue", { n: formatNumber(Math.round(v)) });
   const n = id === "salt" ? v : v < 10 ? Math.round(v * 10) / 10 : Math.round(v);

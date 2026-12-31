@@ -16,6 +16,7 @@ import { E, I, Toggle } from "@/mockup/ui";
 import { Btn, eur } from "@/mockup/kit";
 import { useDeleteItem, useFinishShopping, useSetReceiptLater, type AdditionRequest, type Item, type Session, type ShoppingList } from "./api";
 import type { Estimator } from "./estimate";
+import { TripHealth } from "@/features/health/parts";
 import { RecipeMark, recipesOfItem, type TripRecipe } from "./recipeMarks";
 
 /** Najviac toľko položiek padne do tašky; zvyšok ukáže krúžok „+N“. */
@@ -429,6 +430,9 @@ export function FinishScreen({
             </div>
           )}
         </div>
+
+        {/* Zdravý košík: z čoho je tento nákup, výzva a nový odznak (súkromný zoznam sa nepočíta) */}
+        {!list.is_private && <TripHealth householdId={householdId} bought={bought} delay={3} />}
 
         {missing.length > 0 && (
           <div className="sd-opt rv-t" style={{ ["--d" as string]: 3 }}>

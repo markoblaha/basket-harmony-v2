@@ -149,7 +149,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
                 listId,
                 newList: null,
                 items: [...res.removed.map(restoreEntry), ...recount.undo],
-                recipes: [{ key: p.recipe_key, name: p.recipe_name, portions: p.portions, day: p.planned_on, home: p.home ?? undefined }],
+                recipes: [{ key: p.recipe_key, name: p.recipe_name, portions: p.portions, day: p.planned_on, meal: p.meal, home: p.home ?? undefined }],
               },
               { onError: fail },
             ),

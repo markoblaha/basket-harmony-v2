@@ -149,7 +149,7 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
   await step("Smash burger → Pridať do toho istého zoznamu (DB: 2 plány, viac položiek)", async () => {
     await page.goto(`${BASE}/recipes/r/smash_burger`, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Pridať", exact: true }).click();
-    // výber zoznamu: riadok s receptami, ktoré v ňom už sú (názov „Nákup na jeden recept“, pod ním Palacinky)
+    // výber zoznamu: riadok s receptami, ktoré v ňom už sú (názov jediného receptu, od dvoch „Nákup na 2 recepty“)
     await page.locator("[role=dialog] .lp-o", { hasText: "Palacinky" }).first().click();
     await page.getByRole("button", { name: /^Pridať do „/ }).last().click();
     await until(async () => (await plansOf("smash_burger"))?.list_id === listId, "Smash burger sa nepridal do zoznamu", 15000);
@@ -214,7 +214,7 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
   await step("Nákupy: karta je znova len Palacinky", async () => {
     await tab("Nákupy");
     const card = hubCard("Palacinky");
-    await until(async () => { const x = await card.innerText(); return !/Smash burger|Nákup na 2 recepty/.test(x) && /Nákup na jeden recept/.test(x); }, "karta stále ukazuje Smash burger (alebo nie je „Nákup na jeden recept“)");
+    await until(async () => { const x = await card.innerText(); return !/Smash burger|Nákup na 2 recepty/.test(x) && /Palacinky/.test(x); }, "karta stále ukazuje Smash burger (alebo nadpis nie je názov jediného receptu)");
   });
 
   await step("Domov: Palacinky → Označiť ako uvarené (DB: COOKED, zmizne z Domova)", async () => {

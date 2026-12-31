@@ -25,6 +25,10 @@ export type Settings = {
   nutrition: boolean;
   /** Zloženie nákupu v analytike. */
   basketMix: boolean;
+  /** Zdravý košík: skóre, výzvy a odznaky (riadok na Domove, karta po nákupe). */
+  health: boolean;
+  /** Dni, kedy chodím nakupovať (0 = nedeľa … 6 = sobota) – rozdelenie plánu do nákupov; prázdne = ktorýkoľvek. */
+  shopDays: number[];
   /** Pás „Pre teba“ v Receptoch. */
   recipeSuggestions: boolean;
   /** Krátke vibrácie pri odškrtnutí a pridaní. */
@@ -51,6 +55,8 @@ export const DEFAULT_SETTINGS: Settings = {
   homeSection: true,
   nutrition: true,
   basketMix: true,
+  health: true,
+  shopDays: [],
   recipeSuggestions: true,
   haptics: true,
   micAutostart: true,

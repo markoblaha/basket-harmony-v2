@@ -355,6 +355,8 @@ export type RecipePlan = {
   cook_seconds: number | null;
   /** Deň v pláne týždňa (RRRR-MM-DD). */
   planned_on: string | null;
+  /** Jedlo dňa v pláne (raňajky, obed, večera, niečo malé); null = neurčené. */
+  meal?: string | null;
   /** Suroviny označené pri pridaní do zoznamu „mám doma“ (nekupujú sa). */
   home?: { k: string; n: string }[] | null;
 };
@@ -365,7 +367,7 @@ export function useRecipePlans(householdId: string) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("recipe_plans")
-        .select("id, recipe_key, recipe_name, portions, list_id, status, created_at, cooked_at, cook_seconds, planned_on, home")
+        .select("id, recipe_key, recipe_name, portions, list_id, status, created_at, cooked_at, cook_seconds, planned_on, home, meal")
         .eq("household_id", householdId)
         .neq("status", "DISMISSED")
         .order("created_at", { ascending: false })
@@ -393,6 +395,7 @@ export type PlanInput = {
   items: PlanItem[];
   recipes: {
     key: string; name: string; portions: number; /** deň v pláne týždňa */ day?: string | null;
+    /** jedlo dňa (Meal) */ meal?: string | null;
     /** suroviny „mám doma“ (nekúpia sa) – zoznam ich ukáže pod receptom */ home?: { k: string; n: string }[];
   }[];
 };

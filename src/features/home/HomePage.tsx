@@ -34,6 +34,7 @@ import { FreshMissing, MissingSheet, isFreshMissing } from "@/features/lists/mis
 import { ListMenuSheet } from "@/features/lists/ListMenuSheet";
 import { NewListSheet } from "@/features/lists/NewListSheet";
 import { shortDish } from "@/lib/dishName";
+import { ScoreRing, challengeState, levelName, useHomeHealth } from "@/features/health/parts";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -173,6 +174,7 @@ export function HomePage() {
   // panel akcií naplánovaného receptu (ťuk na riadok)
   const [planOpen, setPlanOpen] = useState<string | null>(null);
   const [menuFor, setMenuFor] = useState<ShoppingList | null>(null);
+  const health = useHomeHealth(household.id);
   // Nový zoznam priamo nad Domovom: po vytvorení sa otvorí a Späť vedie späť na Domov (nie cez Nákupy).
   const [newOpen, setNewOpen] = useState(false);
   // panel „Chýbajúce bločky“ (ťuk na kartu Treba vybaviť)
@@ -415,6 +417,20 @@ export function HomePage() {
               </HList>
             )}
           </HGroup>
+
+          {/* Zdravý košík: skóre a výzva týždňa v jednom riadku; bez údajov (alebo vypnutý v Nastaveniach) tu nie je. */}
+          {health && (
+            <HRow
+              cls="hhealth"
+              g={g}
+              lead={<ScoreRing total={health.total} />}
+              title={t("hl.title")}
+              sub={health.challenge ? t("hl.homeCh", { what: t(`hl.chs.${health.challenge.id}`), state: challengeState(health.challenge) }) : levelName(health.total)}
+              onClick={() => navigate("/health")}
+              label={`${t("hl.title")}: ${t("hl.scaleAria", { n: health.total, level: levelName(health.total) })}`}
+              action={<Chev />}
+            />
+          )}
 
           <HGroup title={t("home.quick")}>
             <div className="hqa">

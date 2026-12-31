@@ -380,6 +380,7 @@ export function useFinishShopping(householdId: string, listId: string) {
       qc.invalidateQueries({ queryKey: listKeys.lists(householdId) });
       qc.invalidateQueries({ queryKey: listKeys.stats(householdId) });
       qc.invalidateQueries({ queryKey: listKeys.hubSessions(householdId) });
+      qc.invalidateQueries({ queryKey: ["health", householdId] });
     },
   });
 }
