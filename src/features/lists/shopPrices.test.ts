@@ -50,6 +50,11 @@ describe("ceny z e-shopu", () => {
     expect(e.est(item("Rajo maslo"), null)).toMatchObject({ v: 2.49 });
     expect(e.est(item("Kyslá smotana 14%"), null)).toMatchObject({ v: 0.98 });
   });
+  it("potravina sa nepomýli s podobnou značkou („šalotka“ nie je Saloos), značka v inom páde áno", () => {
+    const c = buildCatalog([{ ...bought("Detský olej na ďasná", 4.95, 10), brand: "Saloos" }, { ...bought("Mliečna čokoláda", 1.5, 100), brand: "Milka" }]);
+    expect(resolveName(c, "Šalotka")).toBeNull();
+    expect(resolveName(c, "Milku")).toMatchObject({ level: "brand", brand: "Milka" });
+  });
   it("cenová hladina z bločkov: až od 8 spoločných druhov", () => {
     const names = ["Syr", "Med", "Ryža", "Olej", "Hrach", "Mak", "Čaj", "Kakao"];
     const shop = [...kinds, ...names.map((n) => kind(n, null, [p(n, 2, 100)], "pantry"))];

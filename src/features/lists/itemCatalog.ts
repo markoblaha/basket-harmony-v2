@@ -137,10 +137,16 @@ function origWord(labels: string[], text: string, w: string): string {
   return w;
 }
 
+/** Značka v inom páde („Milku“ = Milka). Prísnejšie než pri druhoch: „šalotka“ nie je značka Saloos. */
+const sameStem = (w: string, a: string) => {
+  const n = Math.min(w.length, a.length) - 1;
+  return wordScore(w, a) > 0 && w.slice(0, n) === a.slice(0, n);
+};
+
 function brandMatch(c: ItemCatalog, ws: string[]): Resolved | null {
   let best: { b: BrandGroup; members: CatProduct[]; sc: number; rest: string[] } | null = null;
   for (const b of c.brands) {
-    const bw = ws.filter((w) => b.aliases.some((a) => w === a || (wordScore(w, a) >= 1 && w.length >= 5)));
+    const bw = ws.filter((w) => b.aliases.some((a) => w === a || (w.length >= 5 && sameStem(w, a))));
     if (!bw.length) continue;
     const rest = ws.filter((w) => !bw.includes(w));
     let members = b.members.filter((p) => rest.every((w) => hits(w, words(`${p.name} ${p.kind ?? ""}`))));
