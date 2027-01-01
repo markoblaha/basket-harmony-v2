@@ -1,0 +1,320 @@
+# názov a ďalšie názvy | kľúč potraviny (foods.ts) | kategória Košíka | musí obsahovať | nesmie obsahovať | kategória zoznamu (keď nie je potravina)
+# Vzory sa porovnávajú s názvom bez diakritiky, malými písmenami.
+Mlieko, Polotučné mlieko | mlieko | 3520 | mlieko | bezlakt|koz|susen|kondenz|zahust|kakao|cokol|ochut|napoj|kysle|acidofil
+Maslo | maslo | 3584 | maslo | bezlakt|bylink|cesnak|prepusten|natierk|ghi|koz
+Nátierkové maslo | | 3587 | | bylink|cesnak|pazit | dairy_eggs
+Smotana na varenie, Smotana | smotana | 3653 | | bezlakt|rastl|sojov|ovsen|kokos
+Kyslá smotana | kysla_smotana | 3657 | kysl | bezlakt
+Smotana na šľahanie | smotana_sladka | 3655 | | bezlakt|rastl|sprej
+Vajcia, Vajíčka | vajce | 3644 | vajc|vajic | bielk|melanz
+Droždie | drozdie | 3650 | drozd | sus
+Jogurt | | 3561 | jogurt | dezert|napoj|protein|sojov|kokos|rastl | dairy_eggs
+Biely jogurt | jogurt_biely | 3563 | biel | greck|ovc|koz|bezlakt|skyr
+Grécky jogurt | jogurt_grecky | 3565 | | jahod|cucor|med|vanil|stracciat|malin|ovoc|broskyn|visn
+Skyr | | 3566 | skyr | | dairy_eggs
+Tvaroh | tvaroh | 3636 | tvaroh | tvrd|struhan|bezlakt|dezert
+Mascarpone | mascarpone | 3622 | mascarpone | 
+Ricotta | ricotta | 3622 | ricotta | 
+Eidam | eidam | 3597 | eidam|tehla | uden|struhan
+Strúhaný syr, Strúhaný eidam | | 3609 | | parmez|grana|vegan|rastl|pecorino | dairy_eggs
+Syr | | 3593 | | vegan|rastl|toast|taven | dairy_eggs
+Gouda | | 3599 | gouda | | dairy_eggs
+Ementál | ementaler | 3601 | ement | struhan|taven
+Čedar | cedar | 3598 | cheddar|cedar | taven|toast
+Toastový syr | | 3604 | | | dairy_eggs
+Tavený syr | | 3610 | | | dairy_eggs
+Mozzarella | mozzarella | 3615 | mozzarel | uden|struhan|mini|perl|burrat
+Mini mozzarella, Mini mozzarelky | | 3615 | mini|perl|ceresn|cherry | burrat | dairy_eggs
+Feta | feta | 3617 | | 
+Balkánsky syr | balkansky_syr | 3618 | | 
+Cottage cheese, Cottage | | 3620 | | | dairy_eggs
+Krémový syr, Lučina, Philadelphia | kremovy_syr | 3613 | lucina|philadel|smotanov|krem|termiz | taven|bylin|cesnak|pazit|chren
+Parmezán | parmezan | 3628 | parmi|parmez|grana | pecorino
+Pecorino | pecorino | 3628 | pecorino | 
+Hermelín, Encián, Camembert | camembert | 3624 | hermel|encian|camemb | naklad|gril|korenen
+Brie | brie | 3624 | brie | 
+Plesňový syr, Niva | syr_plesnivy | 3625 | | 
+Kozí syr | kozi_syr | 3631 | | tvrd
+Halloumi | halloumi | 3607 | hallo|grill|gril | ostiep|hermel
+Údený syr, Parenica, Oštiepok | udeny_syr | 3603 | uden|pareni|ostiep|korbac | 
+Bryndza | bryndza | 3632 | bryndz | natierk|halusk
+Olomoucké tvarôžky | tvarozky | 3626 | tvaroz|olomou | 
+Kefír, Zakysanka | kefir | 3535 | kefir|acidof|zakys | jahod|malin|cucor|vanil|banan
+Cmar | cmar | 3535 | cmar | 
+Puding | | 3569 | pudin | protein | dairy_eggs
+Mandľový nápoj | mandlovy_napoj | 3545 | mandl | cokol
+Ovsený nápoj, Ovsené mlieko | | 3542 | | cokol | dairy_eggs
+Kondenzované mlieko | kondenz | 3538 | slad|salko | kakao|karam
+Margarín, Rama | | 3585 | | pecenie | dairy_eggs
+Tuk na pečenie, Hera | tuk | 3588 | | fritov
+Majonéza | majoneza | 3662 | major|majon | vegan|cesnak|chilli|light
+Tatárska omáčka, Tatárka | tatarska | 3661 | | 
+Tofu | tofu | 3697 | tofu | 
+Rožok, Rožky | rozok | 2793 | rozok|rozk | slad|mak|orech|bezlep
+Žemľa, Kaiserka | zemla | 2794 | | bezlep
+Bageta | bageta | 2796 | baget | plnen|bezlep|cesnak
+Ciabatta | ciabatta | 2796 | ciabat | 
+Chlieb, Chleba | chlieb | 2801 | chlieb|bochnik | toast|bezlep|protein|knack|krehk
+Toastový chlieb, Toast | toastovy_chlieb | 2813 | | bezlep
+Hamburgerové žemle, Žemle na hamburger | | 2797 | | bezlep|hot dog | bakery
+Vianočka | vianocka | 2837 | vianoc | 
+Croissant | | 2827 | croiss | | bakery
+Tortilla, Pšeničná tortilla | tortilla | 2863 | tortil|wrap | bezlep|chips
+Strúhanka | struhanka | 2872 | struhank | panko|bezlep
+Panko strúhanka, Panko | | 2872 | panko | | pantry
+Lístkové cesto | listkove_cesto | 3418 | listk | bezlep
+Cesto na pizzu, Pizza cesto | | 3419 | | bezlep | deli_chilled
+Knedľa | knedla | 3415 | knedl | bryndz|ovoc|slad|jahod|slivk
+Banány | banan | 2979 | | susen
+Jablká | jablko | 2965 | jabl | 
+Hrušky | hrusky | 2966 | | 
+Pomaranče | pomaranc | 2969 | | 
+Citróny | citron | 2970 | | 
+Limetky | limetka | 2971 | | 
+Mandarínky | | 2972 | | | produce
+Grapefruit, Grep | | 2973 | | | produce
+Hrozno | | 2985 | | | produce
+Kiwi | kiwi | 2978 | | 
+Mango | mango | 2977 | mango | 
+Avokádo | avokado | 2980 | avok | guaca
+Ananás | | 2981 | anan | | produce
+Jahody | jahody | 2983 | jahod | 
+Čučoriedky | cucoriedky | 2983 | cucor | 
+Maliny | maliny | 2983 | malin | 
+Melón | | 2986 | | | produce
+Slivky | slivky | 2984 | slivk | 
+Zemiaky | zemiaky | 2915 | zemiak | batat|lupan
+Batat | batat | 2920 | batat|sladk | 
+Cibuľa | cibula | 2945 | cibul | cerven|jarn|salot|lahod|biela
+Červená cibuľa | cervena_cibula | 2945 | cerven | 
+Šalotka | salotka | 2944 | salot | 
+Jarná cibuľka | cibulka_jarna | 2944 | jarn|lahod | 
+Cesnak | cesnak | 2946 | cesnak | medved
+Pór | por | 2947 | | 
+Mrkva | mrkva | 2934 | mrkv | 
+Petržlen | petrzlen | 2937 | petrzl | vnat
+Paštrnák | pastrnak | 2937 | pastrn | 
+Zeler | zeler | 2931 | zeler | stopk|rapik|stonk
+Stopkový zeler | zeler_stopkovy | 2931 | stopk|rapik|stonk | 
+Koreňová zelenina, Polievková zelenina | korenova_zelenina | 2930 | | 
+Červená repa, Cvikla | cvikla | 2928 | | 
+Reďkovky | | 2936 | redkov | | produce
+Brokolica | brokolica | 2939 | brokol | 
+Karfiol | karfiol | 2940 | karfi | 
+Kaleráb | kalerab | 2938 | kaler | 
+Kel | kel | 2941 | kel | ruzick|kucer
+Ružičkový kel | ruzickovy_kel | 2941 | ruzick | 
+Kapusta, Biela kapusta | kapusta_biela | 2943 | biel|hlavk|kapust | cerven|cinsk|pak|kysl|spic
+Červená kapusta | kapusta_cervena | 2943 | cerven | 
+Kyslá kapusta | kapusta | 2901 | kapust | cerven
+Paradajky, Rajčiny | paradajky | 2905 | | cherry|kokt|susen|datl|strap
+Cherry paradajky | | 2909 | | | produce
+Paprika | paprika | 2903 | papri | kapi|chilli|snack|mini
+Červená paprika | paprika_cervena | 2903 | cerven | kapi|mini|snack
+Štipľavá paprička, Chilli paprička | chilli_paprika | 2904 | | 
+Uhorka, Uhorka šalátová | uhorka | 2924 | uhork | naklad|snack|mini
+Mini uhorky | | 2924 | snack|mini | | produce
+Cuketa | cuketa | 2925 | | 
+Baklažán | baklazan | 2926 | | 
+Hokkaido, Tekvica | tekvica | 2958 | hokk|tekvic|dyn | 
+Šalát, Ľadový šalát | salat_ladovy | 2951 | lad|hlavk|rimsk | 
+Rukola | rukola | 2952 | rukol | 
+Poľníček | polnicek | 2952 | valerian|polnic | 
+Špenát | spenat | 2953 | spenat | 
+Šampiňóny | sampinony | 3062 | sampi | 
+Hliva | hliva | 3062 | hliv | 
+Zázvor | zazvor | 2960 | zazvor | 
+Kôpor | kopor | 3057 | kopor | 
+Bazalka | bazalka | 3056 | bazal | 
+Petržlenová vňať | petrzlenova_vnat | 3057 | petrz | 
+Pažítka | pazitka | 3057 | pazit | 
+Mäta | mata | 3056 | mata | 
+Koriander | koriander | 3057 | koriand | 
+Rozmarín | rozmarin | 3056 | rozmar | 
+Kuracie prsia, Kuracie rezne | kuracie_prsia | 3115 | prs|rezn | marin|strips|rezanc|stehe
+Kuracie stehná | kuracie_stehna | 3114 | stehn|stvrt|palick | marin
+Kuracie krídla | kuracie_kridla | 3116 | kridl | marin
+Kurča | kurca | 3113 | kur | 
+Morčacie prsia | morcacie_prsia | 3121 | | 
+Morčacie stehno | morcacie_stehno | 3122 | | 
+Kuracia pečeň | kuracia_pecen | 3132 | pecie|pecen | 
+Kačica | kacica | 3128 | | prs|steh|pece|sadl
+Bravčové pliecko | pliecko | 3179 | plec|pliec | 
+Bravčové stehno | bravcove_stehno | 3179 | stehn | 
+Bravčová krkovička, Krkovička | krkovicka | 3180 | | marin
+Bravčové karé | | 3178 | kare | | meat_fish
+Bravčová kotleta | bravcova_kotleta | 3178 | kotlet|kare | 
+Bravčová panenka, Panenka | bravcova_panenka | 3177 | | 
+Bravčový bôčik, Bravčový bok, Bôčik | bocik | 3183 | bok|boc | mast|sadlo
+Bravčové rebrá, Rebierka | bravcove_rebierka | 3185 | | marin
+Bravčové koleno | bravcove_koleno | 3184 | | 
+Mleté mäso | mlete | 3189 | mlet | burger
+Mleté bravčové mäso | | 3189 | mlet | burger | meat_fish
+Mleté hovädzie mäso | mlete_hovadzie | 3172 | mlet | burger
+Hovädzie mäso, Hovädzie zadné | hovadzie | 3162 | | 
+Hovädzie predné | hovadzie_predne | 3163 | | 
+Hovädzia sviečkovica | hovadzie_svieckovica | 3165 | svieck | 
+Hovädzia roštenka | hovadzia_rostenka | 3165 | rosten | 
+Teľacie mäso | telecie | 3170 | | pece
+Králik | kralik | 3136 | | 
+Losos | losos | 3240 | losos | uden
+Údený losos | losos_udeny | 3450 | losos | 
+Treska | treska | 3763 | tresk|filet | obal|losos
+Pstruh | pstruh | 3201 | pstruh | 
+Kapor | kapor | 3215 | kapor | hlav
+Krevety | krevety | 3263 | krevet | 
+Šunka, Bravčová šunka | sunka | 3341 | sunk | 
+Kuracia šunka, Morčacia šunka | | 3346 | | | deli_chilled
+Prosciutto | sunka_serrano | 3348 | | 
+Saláma | | 3359 | | | deli_chilled
+Suchý salám, Suchá saláma | | 3361 | | | deli_chilled
+Chorizo | | 3361 | choriz | | deli_chilled
+Párky | parky | 3350 | park | 
+Klobása | klobasa | 3351 | klob | 
+Špekáčiky | | 3355 | | | deli_chilled
+Slanina | slanina | 3366 | slanin | 
+Pancetta | | 3368 | | | deli_chilled
+Bravčová masť, Masť | mast | 3183 | mast | 
+Paštéta | | 3432 | | | deli_chilled
+Hummus | | 3411 | hum | | deli_chilled
+Treska v majonéze | | 3446 | tresk | | deli_chilled
+Mrazený špenát | | 3747 | | | frozen
+Mrazený hrášok | hrasok_mrazeny | 3748 | hras | kukur
+Mrazené lesné ovocie, Mrazené ovocie | | 3769 | | | frozen
+Hranolky | | 3774 | hranol | batat | frozen
+Mrazená pizza, Pizza | | 3790 | | bezlep | frozen
+Rybie prsty | | 3764 | prst | | frozen
+Zmrzlina | zmrzlina | 3733 | | 
+Hladká múka, Múka | muka | 3869 | hlad | celozr|bezlep|spald
+Polohrubá múka | muka_polohruba | 3870 | poloh | celozr|spald
+Hrubá múka | muka_hruba | 3870 | hrub | poloh|celozr|spald
+Celozrnná múka | muka_celozrnna | 3878 | | spald
+Špaldová múka | muka_spaldova | 3868 | spald | 
+Krupica, Detská krupica | krupica | 3882 | krupic | kukur
+Polenta | polenta | 3874 | | skrob
+Cukor, Kryštálový cukor | cukor | 3884 | krysta|krupic|cukor | trst|mlet|muck|kock|vanil|prask
+Práškový cukor | cukor_mly | 3884 | muck|prask|mlet | 
+Trstinový cukor | | 3885 | trst | | pantry
+Vanilkový cukor | cukor_vanil | 3886 | vanil | 
+Škoricový cukor | skoricovy_cukor | 3886 | skoric | 
+Soľ | sol | 3954 | sol | 
+Kypriaci prášok | prasok | 3892 | | 
+Sóda bikarbóna, Jedlá sóda | soda | 3894 | | 
+Kakao | kakao | 3890 | kakao | karob|granul
+Vanilkový puding, Pudingový prášok | puding | 3906 | vanil | 
+Želatína | zelatina | 3907 | zelat | 
+Kukuričný škrob, Škrob | skrob | 3908 | skrob | 
+Perníkové korenie | pernikove_korenie | 3947 | pernik | 
+Škorica | skorica | 3935 | skoric | cel
+Čierne korenie, Mleté čierne korenie | korenie | 3927 | ciern | 
+Celé čierne korenie | korenie_cele | 3926 | ciern | 
+Nové korenie | nove_korenie | 3934 | | 
+Rasca | rasca | 3937 | rasc | rimsk
+Mletá rasca | | 3939 | | rimsk | pantry
+Sladká paprika, Mletá paprika | paprika_mleta | 3946 | | 
+Údená paprika | paprika_udena | 3944 | uden | 
+Bobkový list | bobkovy_list | 3941 | bobk | 
+Majorán | majoran | 3941 | major | 
+Oregano | oregano | 3941 | oregan | 
+Tymian | tymian | 3941 | tymi | 
+Kurkuma | kurkuma | 3936 | kurkum | 
+Bujón, Vývar | bujon | 3962 | bujon|vyvar | 
+Vegeta | vegeta | 3947 | vegeta|podravka | 
+Sójová omáčka | sojova_omacka | 3912 | sojov | 
+Olej, Slnečnicový olej | olej | 3971 | sln | 
+Repkový olej | | 3970 | repk | | pantry
+Olivový olej | olivovy_olej | 3969 | oliv | sprej
+Kokosový olej | kokosovy_olej | 3972 | | 
+Ocot | ocot | 3976 | ocot | jabl|balsam|vinn|ryz
+Jablčný ocot | | 3976 | jabl | | pantry
+Balzamikový ocot, Balsamico | balsamico | 3977 | | krem
+Ryža | ryza | 3979 | ryz | rizot|sushi|divok|varne
+Basmati ryža, Ryža basmati | | 3981 | | | pantry
+Sushi ryža | | 3985 | | | pantry
+Šošovica | sosovica | 3989 | | 
+Suchá fazuľa | fazula_biela | 3990 | | 
+Cícer | cicer | 3992 | | 
+Kuskus | kuskus | 4031 | | 
+Bulgur | bulgur | 3994 | | 
+Pohánka | pohanka | 3996 | | 
+Quinoa | quinoa | 3997 | | 
+Špagety | spagety | 4022 | spag | 
+Cestoviny | cestoviny | 4005 | | lasag|spag
+Penne | | 4024 | | | pantry
+Lasagne | lasagne | 4029 | lasag | 
+Tarhoňa | tarhona | 4035 | tarho | 
+Slíže, Rezance | rezance | 4035 | | halus
+Gnocchi | gnocchi | 4004 | | 
+Nátierka | | 3428 | | | deli_chilled
+Paradajkový pretlak, Pretlak | pretlak | 4058 | pretlak | 
+Passata, Pasírované paradajky | pasirovane | 4058 | pass|pasir | 
+Krájané paradajky | paradajky_kraj | 4057 | kraj|kusk|lupan | 
+Sušené paradajky | susene_paradajky | 4056 | | 
+Kukurica | kukurica | 4052 | | 
+Kyslé uhorky, Sterilizované uhorky, Zavárané uhorky | uhorky_kysle | 4049 | uhor | 
+Sterilizovaný hrášok, Hrášok | hrasok | 4071 | hras | 
+Červená fazuľa | fazula | 4070 | cerven | 
+Olivy | olivy | 4063 | oliv | 
+Feferóny | | 4053 | fefer | | pantry
+Kapary | kapary | 4059 | kapar | 
+Ajvar | ajvar | 4062 | ajvar | 
+Tuniak, Tuniak v konzerve | tuniak_konzerva | 4078 | tuniak | salat|natier
+Sardinky | sardinky | 4087 | | 
+Kokosové mlieko | kokosove_mlieko | 4098 | mlieko | 
+Vlašské orechy | orechy | 4136 | | 
+Mandle | mandle | 4123 | mandl | slad|solen|cokol
+Kešu | kesu | 4103 | kesu | slad|cokol
+Lieskové orechy | lieskove_oriesky | 4118 | | slad|cokol
+Arašidy | arasidy | 4107 | arasid | slad|cokol
+Hrozienka | hrozienka | 4159 | | cokol
+Mak | mak | 4174 | mak | 
+Chia semienka | chia | 4169 | | 
+Tekvicové semienka | tekvicove_semienka | 4168 | | 
+Slnečnicové semienka | slnecnicove_semienka | 4173 | | 
+Ovsené vločky, Vločky | ovsene_vlocky | 4226 | ovsen | 
+Müsli | | 4184 | musli | | breakfast
+Cornflakes, Kukuričné lupienky | cornflakes | 4221 | | 
+Med | med | 4246 | med | 
+Džem, Lekvár | dzem | 4232 | | 
+Nutella, Nugátová nátierka | | 4229 | nutel|orieskov|nugat|kakaov | | snacks_sweets
+Arašidové maslo | arasidove_maslo | 4231 | arasid | 
+Mliečna čokoláda, Čokoláda | cokolada_mliecna | 4268 | | 
+Horká čokoláda | cokolada_horka | 4275 | | 
+Biela čokoláda | cokolada_biela | 4288 | | 
+Čokoláda na varenie | | 4290 | | | snacks_sweets
+Keksy, Sušienky | | 4317 | | | snacks_sweets
+Piškóty | piskoty | 4325 | | bezlep
+Chipsy, Čipsy | | 4339 | | | snacks_sweets
+Nachos | | 4368 | | | snacks_sweets
+Slané tyčinky, Tyčinky | | 4353 | | | snacks_sweets
+Popcorn | | 4379 | | | snacks_sweets
+Kečup | kecup | 4402 | kecup | bez cukr
+Horčica | horcica | 4409 | | 
+Chren | chren | 4413 | chren | 
+Pesto | pesto | 4419 | | 
+Minerálka, Minerálna voda | | 4504 | | ochut|magn|[0-9] ?x | beverages
+Dojčenská voda | | 4503 | | [0-9] ?x | beverages
+Kofola | | 4527 | kofol | [0-9] ?x | beverages
+Cola, Coca cola | | 4527 | cola | kofol|[0-9] ?x | beverages
+Džús, Pomarančový džús | | 4553 | | | beverages
+Jablkový džús, Jablková šťava | dzus_jablkovy | 4554 | jabl | 
+Sirup, Ovocný sirup | sirup | 4980 | sirup | sodast|cukrov
+Káva, Zrnková káva | | 4926 | | | breakfast
+Instantná káva | instantna_kava | 4934 | | 
+Čaj | | 4962 | | | breakfast
+Pivo | pivo | 4466 | | nealk|sud|[0-9] ?x
+Nealkoholické pivo, Nealko pivo | | 4473 | | [0-9] ?x|radler|pomelo|citr | alcohol
+Biele víno | vino_biele | 4758 | | 
+Červené víno | vino_cervene | 4828 | | 
+Prosecco | | 4909 | | nealk | alcohol
+Rum | rum | 4990 | rum | 
+Toaletný papier | | 5586 | | vlhc | household_cleaning
+Kuchynské utierky | | 5605 | | | household_cleaning
+Vlhčené utierky, Vlhčené obrúsky | | 5607 | | | personal_care
+Vreckovky | | 5593 | | | personal_care
+Odličovacie tampóny, Vatové tampóny | | 5603 | tamp | | personal_care
+Tyčinky do uší, Vatové tyčinky | | 5604 | | | personal_care
+Zubná pasta | | 5680 | | detsk | personal_care
+Prací gél | | 5619 | | | household_cleaning
+Tablety do umývačky | | 5670 | | | household_cleaning
+Prostriedok na riad, Saponát | | 5668 | | | household_cleaning
