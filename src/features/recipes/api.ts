@@ -359,6 +359,8 @@ export type RecipePlan = {
   meal?: string | null;
   /** Suroviny označené pri pridaní do zoznamu „mám doma“ (nekupujú sa). */
   home?: { k: string; n: string }[] | null;
+  /** Navarené dopredu: plán, z ktorého toto jedlo zostane (nič sa naň nekupuje ani nevarí). */
+  leftover_of?: string | null;
 };
 
 export function useRecipePlans(householdId: string) {
@@ -367,7 +369,7 @@ export function useRecipePlans(householdId: string) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("recipe_plans")
-        .select("id, recipe_key, recipe_name, portions, list_id, status, created_at, cooked_at, cook_seconds, planned_on, home, meal")
+        .select("id, recipe_key, recipe_name, portions, list_id, status, created_at, cooked_at, cook_seconds, planned_on, home, meal, leftover_of")
         .eq("household_id", householdId)
         .neq("status", "DISMISSED")
         .order("created_at", { ascending: false })
@@ -397,6 +399,7 @@ export type PlanInput = {
     key: string; name: string; portions: number; /** deň v pláne týždňa */ day?: string | null;
     /** jedlo dňa (Meal) */ meal?: string | null;
     /** suroviny „mám doma“ (nekúpia sa) – zoznam ich ukáže pod receptom */ home?: { k: string; n: string }[];
+    /** deň, na ktorý sa navarí dopredu; null = zrušiť, bez poľa ostáva, ako bolo */ leftover?: string | null;
   }[];
 };
 
@@ -441,6 +444,18 @@ export function useCookRecipe(householdId: string) {
         p_portions: v.portions,
         p_seconds: v.seconds,
       });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: recipeKeys.plans(householdId) }),
+  });
+}
+
+/** Po uvarení: zostalo aj na ďalší deň (null = nezostalo). */
+export function useLeftover(householdId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { planId: string; day: string | null }) => {
+      const { error } = await supabase.rpc("plan_leftover", { p_plan_id: v.planId, p_day: v.day });
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: recipeKeys.plans(householdId) }),

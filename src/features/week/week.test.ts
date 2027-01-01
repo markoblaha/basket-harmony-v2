@@ -19,6 +19,8 @@ describe("týždeň", () => {
     expect(mealState(plan("x", { list_id: "b" }), lists, 3)).toBe("ready");
     expect(mealState(plan("x"), lists, 3)).toBe("todo");
     expect(mealState(plan("x"), lists, 0)).toBe("ready");
+    // navarené dopredu: nekupuje sa ani nevarí, nech je v zásobách čokoľvek
+    expect(mealState(plan("x", { leftover_of: "y" }), lists, 3)).toBe("left");
     // zoznam medzitým zmizol → rozhodujú zásoby
     expect(mealState(plan("x", { list_id: "zmazany" }), lists, 2)).toBe("todo");
   });

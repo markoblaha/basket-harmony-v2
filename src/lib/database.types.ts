@@ -165,11 +165,25 @@ export type Database = {
           list_id: string | null;
           /** jedlo dňa: breakfast | lunch | dinner | snack; null = neurčené */
           meal: string | null;
+          /** navarené dopredu: plán, z ktorého jedlo zostane */
+          leftover_of: string | null;
           portions: number;
           recipe_key: string;
           recipe_name: string;
           status: Database["public"]["Enums"]["recipe_plan_status"];
         };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      recipe_taste: {
+        Row: { again: boolean | null; household_id: string; note: string | null; recipe_key: string; updated_at: string };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      used_up: {
+        Row: { bought_on: string; created_at: string; household_id: string; name_key: string };
         Insert: never;
         Update: never;
         Relationships: [];
@@ -475,6 +489,9 @@ export type Database = {
       accept_request: { Args: { p_request_id: string }; Returns: Json };
       ai_allow: { Args: { p_household_id: string; p_fn: string }; Returns: undefined };
       item_catalog: { Args: { p_household_id: string }; Returns: Json };
+      plan_leftover: { Args: { p_plan_id: string; p_day: string | null }; Returns: undefined };
+      set_taste: { Args: { p_household_id: string; p_recipe_key: string; p_again: boolean | null; p_note: string | null }; Returns: undefined };
+      set_used_up: { Args: { p_household_id: string; p_name_key: string; p_bought_on: string; p_used: boolean }; Returns: undefined };
       health_data: { Args: { p_household_id: string }; Returns: Json };
       save_list_estimate: {
         Args: { p_list_id: string; p_total: number; p_lo: number | null; p_hi: number | null; p_priced: number; p_items: number; p_lines: Json };

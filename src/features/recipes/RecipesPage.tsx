@@ -150,7 +150,7 @@ export function RecipesPage() {
   // Naplánované (deň v pláne alebo suroviny v nákupe) – hore v Knihe, najbližšie prvé
   const listDay = (id: string | null) => (id ? lists.find((l) => l.id === id)?.planned_for : null);
   const pending = plans
-    .filter((p) => p.status === "PENDING")
+    .filter((p) => p.status === "PENDING" && !p.leftover_of)
     .sort((a, b) => planSortKey(a, listDay(a.list_id)).localeCompare(planSortKey(b, listDay(b.list_id))));
 
   // Odporúčania podľa nákupov porovnávajú celú knihu s kúpenými vecami (drahé) – vo voľnom čase po vykreslení.

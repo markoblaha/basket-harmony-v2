@@ -7,6 +7,8 @@ import { ChevronDown } from "../../components/icons";
 import { BottomSheet, ProgressBar, Seg as KitSeg, SheetHeader } from "@/components/kit";
 import { Skeleton, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
+import { useTastes } from "@/features/week/api";
+import { TasteForm } from "@/features/week/TasteAsk";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useEstimator } from "@/features/lists/estimate";
 import { errorMessage } from "@/lib/errors";
@@ -53,6 +55,7 @@ export function RecipePage() {
   const ids = ((location.state as { ids?: string[] } | null)?.ids ?? [id]).filter(Boolean);
   const idx = Math.max(0, ids.indexOf(id));
   const r = recipes.find(id);
+  const taste = useTastes(household.id).get(id);
   const back = useBack(t("recipes.title"));
   useScreenTitle(r ? shortDish(r.name) : undefined);
   const [por, setPor] = useState(r?.portions ?? 4);
@@ -69,7 +72,7 @@ export function RecipePage() {
   const yieldWhole = !!r?.book?.yield && r.book.scale === "whole";
   const porLabel = !r ? "" : yieldWhole ? t("kb.times", { n: por / r.portions }) : r.book?.yield && r.book.scale === "piece" ? tn("kb.pcs", por) : tn("rk.portions", por);
   const [tab, setTab] = useState<"ing" | "steps">("ing");
-  const [sheet, setSheet] = useState<null | "add" | "plan" | "nutri" | "del">(null);
+  const [sheet, setSheet] = useState<null | "add" | "plan" | "nutri" | "del" | "taste">(null);
   useEffect(() => {
     setTab("ing");
     window.scrollTo({ top: 0 });
@@ -209,6 +212,12 @@ export function RecipePage() {
               </span>
             )}
           </div>
+          {(taste?.note || taste?.again === false) && (
+            <button type="button" className="rk-note" aria-haspopup="dialog" onClick={() => setSheet("taste")}>
+              <I n="note-pencil" w="bold" />
+              <span>{[taste.again === false ? t("wk.dn.once") : "", taste.note].filter(Boolean).join(" · ")}</span>
+            </button>
+          )}
           <div className="acts2">
             <button type="button" onClick={() => setSheet("plan")}>
               <I n="calendar-blank" />
@@ -345,6 +354,14 @@ export function RecipePage() {
       <AddRecipeSheet open={sheet === "add"} onClose={() => setSheet(null)} r={r} portions={por} />
       <PlanSheet open={sheet === "plan"} onClose={() => setSheet(null)} rid={r.id} />
       <NutritionSheet open={sheet === "nutri"} onClose={() => setSheet(null)} recipeId={r.id} />
+      <Sheet open={sheet === "taste"} onClose={() => setSheet(null)} label={t("wk.dn.how")}>
+        <div className="sh-head">
+          <h2>{t("wk.dn.how")}</h2>
+        </div>
+        <div className="sh-body">
+          <TasteForm id={r.id} />
+        </div>
+      </Sheet>
       <Sheet open={sheet === "del"} onClose={() => setSheet(null)} label={t("rc.deleteRecipe")}>
         <div className="sh-head">
           <h2>{t("rc.deleteConfirm", { name: r.name })}</h2>

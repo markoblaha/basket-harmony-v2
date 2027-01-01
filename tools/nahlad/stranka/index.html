@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Týždeň: sedem vylepšení</title>
+<meta name="claude:search" content="Interaktívny náhľad appky Basket Harmony so siedmimi navrhovanými vylepšeniami Týždňa a dokumentácia k nim. V telefóne na stránke beží skutočná appka s vymyslenou domácnosťou, dá sa prepínať medzi dnešnou a vylepšenou podobou a každé vylepšenie si pustiť tlačidlom. Nižšie je porovnanie obrazoviek, logika, zmeny v databáze, poradie prác a otvorené rozhodnutia.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face { font-family: "DM Sans"; src: url("./new/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: "DM Sans"; src: url("./new/dm-sans-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+:root { color-scheme: light dark; --bg: light-dark(#fff, #140d0a); --ink: light-dark(#1d1310, #f6ece6); --soft: light-dark(#6b5b53, #bba99f); --line: light-dark(#e4dad4, #3a2a22); --band: light-dark(#ffa566, #3b1d10); --bandink: light-dark(#23110a, #ffe9db); --on: light-dark(#23110a, #ffa566); --onink: light-dark(#ffe9db, #23110a); --field: light-dark(#fff2e9, #21150f); }
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 20px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.55 "DM Sans", system-ui, sans-serif; overflow-x: clip }
+.band { padding-block: clamp(28px, 4vw, 60px); padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)) }
+.in { max-width: 1160px; margin: 0 auto }
+h1, h2, h3, p, ul, ol { margin: 0 }
+h1 { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.05; letter-spacing: -.035em; font-weight: 750; text-wrap: balance }
+h2 { font-size: clamp(25px, 3vw, 34px); line-height: 1.12; letter-spacing: -.03em; font-weight: 720; text-wrap: balance; margin-bottom: 14px }
+h3 { font-size: 19px; line-height: 1.25; letter-spacing: -.015em; font-weight: 700 }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+.lead { max-width: 62ch; margin-top: 12px }
+.soft { color: var(--soft) }
+
+/* náhľad */
+.top { background: var(--band); color: var(--bandink) }
+.try { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 64px); align-items: center }
+.list { display: grid; gap: 2px; margin: 22px 0 0; padding: 0; list-style: none }
+.list button { width: 100%; min-height: 52px; padding: 11px 16px; border-radius: 16px; text-align: left; display: block; transition: background-color .18s }
+.list b { display: block; font-size: 17.5px; font-weight: 680; letter-spacing: -.01em; line-height: 1.3 }
+.list span { display: none; margin-top: 3px; font-size: 15.5px; line-height: 1.45 }
+.list button:hover { background: color-mix(in srgb, var(--bandink) 8%, transparent) }
+.list button[aria-current=true] { background: var(--on); color: var(--onink) } .list button[aria-current=true] span { display: block }
+.ph { width: 394px }
+.sw { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: color-mix(in srgb, var(--bandink) 13%, transparent) }
+.sw button { flex: 1; min-height: 44px; border-radius: 12px; font-weight: 650; font-size: 15.5px } .sw button[aria-pressed=true] { background: var(--on); color: var(--onink) }
+.scrn { margin-top: 12px; padding: 10px; border-radius: 50px; background: #0b0706; box-shadow: 0 0 0 1px #ffffff22 inset }
+.scrn iframe { display: block; width: 100%; height: 760px; border: 0; border-radius: 40px; background: #1a0e09 }
+.under { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 6px; font-size: 14px } .under button { min-height: 44px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; flex: none }
+.bar { display: none }
+.open { display: none }
+@media (max-width: 860px) { .try { gap: 18px } .list span { font-size: 15px } }
+@media (max-width: 760px) {
+  .try { display: block }
+  .open { display: block; width: 100%; min-height: 54px; margin-top: 20px; border-radius: 17px; background: var(--on); color: var(--onink); font-weight: 700; font-size: 17px }
+  .list button, .list button[aria-current=true] { background: none; color: inherit; padding: 12px 0; border-radius: 0; border-top: 1px solid color-mix(in srgb, var(--bandink) 24%, transparent) } .list span { display: block }
+  .ph { display: none; width: auto }
+  .ph.full { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 9; background: #0b0706; color: #ffe9db; padding-top: env(safe-area-inset-top, 0px) }
+  .full .bar { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 8px; align-items: center; padding: 6px 8px }
+  .full .bar > button { height: 46px; border-radius: 13px; display: grid; place-items: center; background: #ffffff1a } .bar svg { width: 20px; height: 20px }
+  .full .sw { background: #ffffff1a } .full .sw button[aria-pressed=true] { background: #ffa566; color: #23110a }
+  .full > .sw { display: none }
+  .full .scrn { flex: 1; margin: 0; padding: 0; border-radius: 0; box-shadow: none } .full iframe { height: 100%; border-radius: 0 }
+  .full .under { display: none }
+}
+@media (min-width: 761px) { .bar { display: none } }
+.note { position: fixed; z-index: 10; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 15px; background: #f6ece6; color: #1d1310; font-size: 15px; font-weight: 600 } .note[hidden] { display: none }
+
+/* dokumentácia */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px) }
+.cmp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px } .cmp figure { margin: 0 } .cmp img { display: block; width: 100%; height: auto; border-radius: 20px } .cmp figcaption { margin-top: 9px; font-size: 15px; line-height: 1.4 } .cmp figcaption b { display: block }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin: 22px 0 0; padding: 0; list-style: none } .steps li { padding: 16px 16px 20px; background: var(--field) } .steps li:first-child { border-radius: 22px 0 0 22px } .steps li:last-child { border-radius: 0 22px 22px 0 } .steps p { margin-top: 5px; font-size: 15px; line-height: 1.45 }
+.it { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr) minmax(0, 1fr); gap: 8px 32px; padding: 20px 0; border-top: 1px solid var(--line) } .it p { font-size: 16px } .it p b { display: block; font-weight: 650 }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 16px } th, td { text-align: left; vertical-align: top; padding: 13px 16px 13px 0; border-top: 1px solid var(--line) } th { font-weight: 650; border: 0; color: var(--soft); font-size: 15px }
+ul.pl { margin-top: 10px; padding-left: 20px; display: grid; gap: 9px }
+.ask { background: var(--band); color: var(--bandink) } .ask ol { padding-left: 22px; display: grid; gap: 15px; max-width: 74ch } .ask li::marker { font-weight: 700 }
+.tint { background: var(--field) } .tint .steps li { background: var(--bg) }
+@media (max-width: 860px) { .it { grid-template-columns: minmax(0, 1fr) } .steps { grid-template-columns: minmax(0, 1fr) } .steps li { padding: 13px 16px } .steps li:first-child { border-radius: 20px 20px 0 0 } .steps li:last-child { border-radius: 0 0 20px 20px } }
+@media (max-width: 700px) { .two { grid-template-columns: minmax(0, 1fr) } .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)) } .stack thead { display: none } .stack tr { display: grid; padding-block: 12px; border-top: 1px solid var(--line) } .stack td { border: 0; padding: 2px 0 } .stack td:first-child { font-weight: 650 } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+</head>
+<body>
+<header class="band top"><div class="in try">
+  <div>
+    <h1>Týždeň: sedem vylepšení, ktoré si môžeš vyskúšať</h1>
+    <p class="lead">V telefóne beží tvoja skutočná appka, nie nakreslený obrázok. Ťukaj v nej, čo chceš. Domácnosť, nákupy aj ceny sú vymyslené a v testovacej appke sa nič nezmenilo.</p>
+    <button class="open" id="open" type="button">Otvoriť náhľad</button>
+    <ul class="list" id="list"></ul>
+  </div>
+  <div class="ph" id="ph">
+    <div class="bar"><div class="sw" data-sw></div><button id="shut" type="button" aria-label="Zavrieť náhľad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div class="sw" data-sw></div>
+    <div class="scrn" id="scrn"></div>
+    <div class="under"><span>V appke je piatok 15. januára 2027</span><button id="again" type="button">Začať odznova</button></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2>Týždeň má dobrý základ, ale zatiaľ len ukazuje. Má aj sám pomáhať.</h2>
+  <p class="lead">Dnešná verzia spája plán, nákup a varenie. Chýba jej však dotiahnutie: Domov ukazuje tie isté jedlá dvakrát, dnešné jedlo je zahrabané medzi hotovými dňami a appka sa nič nenaučí z toho, čo ste uvarili. Sedem vylepšení to rieši bez novej záložky a bez bodov.</p>
+  <div class="cmp">
+    <figure><img src="./img/home-now.webp" width="786" height="1560" loading="lazy" alt="Domov dnes: malé fotky dní a pod nimi tie isté jedlá znova"><figcaption><b>Domov dnes</b>Tie isté jedlá dvakrát pod sebou</figcaption></figure>
+    <figure><img src="./img/home-new.webp" width="786" height="1560" loading="lazy" alt="Domov po úprave: riadok dní a fotky jedál"><figcaption><b>Domov po úprave</b>Ťuk na deň posunie fotky</figcaption></figure>
+    <figure><img src="./img/plan-now.webp" width="786" height="1560" loading="lazy" alt="Týždeň dnes: zoznam od pondelka"><figcaption><b>Týždeň dnes</b>Začína tým, čo je už hotové</figcaption></figure>
+    <figure><img src="./img/plan-new.webp" width="786" height="1560" loading="lazy" alt="Týždeň po úprave: dnešné jedlo veľkou fotkou"><figcaption><b>Týždeň po úprave</b>Začína dneškom a tlačidlom Variť</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <h2>Ako to do seba zapadá</h2>
+  <p class="lead">Každý krok dá niečo ďalšiemu. Človek robí len to, čo by robil aj tak, a appka si z toho vezme, čo potrebuje.</p>
+  <ol class="steps">
+    <li><h3>Návrh</h3><p>Appka vyplní voľné dni a povie, koľko budú stáť suroviny.</p></li>
+    <li><h3>Nákup</h3><p>Suroviny sa rozdelia do nákupov tak, aby vydržali čerstvé.</p></li>
+    <li><h3>Varenie</h3><p>Dnešné jedlo je na jeden ťuk. Dá sa navariť aj na ďalší deň.</p></li>
+    <li><h3>Zvyšky</h3><p>Čo ostalo a kazí sa, dostane recept, kým je čas.</p></li>
+    <li><h3>Chuť</h3><p>Čo chutilo, príde znova. Čo nie, appka už nenavrhne.</p></li>
+  </ol>
+  <p class="lead">Odmenou je zaplnený mesiac s fotkami vlastných jedál. Nič sa nezbiera, nič sa nedá stratiť a appka nikoho nehodnotí.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Sedem vylepšení do detailu</h2>
+  <div id="docs"></div>
+</div></section>
+
+<section class="band tint"><div class="in two">
+  <div>
+    <h2>Slabé miesta, o ktorých viem</h2>
+    <ul class="pl">
+      <li><b>Trvanlivosť je odhad.</b> Appka nepozná dátum na obale, počíta s opatrným počtom dní. Preto píše „najlepšie do“, nie „pokazené“.</li>
+      <li><b>Spozná len potraviny z receptov.</b> Značkový názov z bločku, ktorý nepozná, v „Minúť čím skôr“ jednoducho nebude.</li>
+      <li><b>Cena počíta celé balenia.</b> Fľaša oleja sa započíta celá, aj keď treba tri lyžice. Pri jedle, kde appka nepozná aspoň 90 % cien, cenu neukáže. V ukážke je to pri troch zo siedmich jedál.</li>
+      <li><b>Obrazovka Týždeň je dlhšia.</b> Dnešok a ďalšie dni sú hore, zvyšok je nižšie a ukáže sa, len keď má čo povedať.</li>
+      <li><b>Nevyskúšané na iPhone.</b> Náhľad som overil v prehliadači na šírkach 320, 360 a 393 bodov, v tmavom aj svetlom vzhľade. Plynulosť na tvojom telefóne treba ešte posúdiť.</li>
+      <li><b>Bez servera nejdú</b> fotky bločkov, hlas a upozornenia. Náhľad to oznámi.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Čo neodporúčam</h2>
+    <ul class="pl">
+      <li><b>Body, odznaky, úrovne a skóre.</b> Odmietol si ich a súhlasím: odvádzajú pozornosť od jedla k zbieraniu.</li>
+      <li><b>Porovnanie s inými domácnosťami teraz.</b> Má zmysel asi od 20 domácností a len so súhlasom. Pri menšom počte by číslo nič neznamenalo a dalo by sa uhádnuť, koho je.</li>
+      <li><b>Viac upozornení.</b> Stačí najviac jedno týždenne, napríklad v nedeľu návrh na ďalší týždeň. Až keď si Týždeň zvyknete používať.</li>
+      <li><b>Texty od umelej inteligencie.</b> Všetky vety vychádzajú z vašich údajov a pevných pravidiel, takže si nevymýšľajú.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>V akom poradí by som to robil</h2>
+  <p class="lead">Prvá etapa nemení databázu, takže sa dá kedykoľvek vrátiť. Ďalšie dve áno, najprv vždy v testovacej.</p>
+  <table class="stack"><thead><tr><th>Etapa</th><th>Čo pribudne</th><th>Zmena v databáze</th></tr></thead><tbody>
+    <tr><td>1. Vzhľad a prehľad</td><td>Domov bez opakovania, Týždeň od dneška, Mesiac, cena návrhu</td><td>Žiadna</td></tr>
+    <tr><td>2. Navariť dopredu</td><td>Prepínač pri jedle a otázka po varení</td><td>Jeden nový údaj pri naplánovanom jedle (z ktorého varenia zostane) a úprava funkcií plánovania a varenia</td></tr>
+    <tr><td>3. Zvyšky a chuť</td><td>Minúť čím skôr, Ako chutilo</td><td>Dve malé tabuľky, spoločné pre domácnosť: „už nie je“ a „ako chutilo“</td></tr>
+  </tbody></table>
+  <h3 style="margin-top:34px">Pod kapotou</h3>
+  <ul class="pl">
+    <li><b>Jeden výpočet pre všetky obrazovky.</b> Domov, Týždeň, Mesiac aj koniec varenia berú stav jedla z toho istého miesta. Nemôže sa stať, že jedna obrazovka hovorí „uvarené“ a druhá „v pláne“.</li>
+    <li><b>Nič netreba zapisovať ručne.</b> Mesiac, zvyšky aj cena vychádzajú z plánu, varenia a bločkov, ktoré už appka má.</li>
+    <li><b>Spoločné pre domácnosť.</b> Keď jeden označí „raz stačilo“ alebo „už nie je“, platí to pre všetkých. Kto to smie zmeniť, stráži databáza.</li>
+    <li><b>Súkromné zoznamy ostanú súkromné.</b> Do „Minúť čím skôr“ ani do Mesiaca sa nedostane nákup, ktorý druhý člen nemá vidieť. Toto treba pri nasadení overiť testom v databáze.</li>
+  </ul>
+  <p class="lead soft">Obrazovky a výpočty z náhľadu sú hotový kód appky s testami. Pravidlá v databáze ešte napísané nie sú, v náhľade ich nahrádza zjednodušená napodobenina. Pred nasadením ich treba napísať a otestovať.</p>
+</div></section>
+
+<section class="band ask"><div class="in">
+  <h2>Čo potrebujem od teba</h2>
+  <ol>
+    <li><b>Ktoré vylepšenia chceš?</b> Odporúčam začať celou prvou etapou. Je najviditeľnejšia a najmenej riskantná.</li>
+    <li><b>Ostane dnešný Týždeň v testovacej appke?</b> Je tam od minulého kroku. Odporúčam nechať ho, kým sa nerozhodneš, viem ho však aj vrátiť späť.</li>
+    <li><b>Má sa appka pýtať „Ako chutilo?“</b> Ukáže sa na druhý deň, len pri poslednom jedle a dá sa zavrieť. Ak ti to príde otravné, vynechám ju a nechám len srdiečko.</li>
+  </ol>
+</div></section>
+<div class="note" id="note" role="status" hidden></div>
+
+<script>
+{
+const P = "/recipes?t=plan";
+const I = [
+  { t: "Domov bez opakovania", s: "Dni a fotky sú jedno. Ťukni na deň, fotky sa posunú.", go: "/", do: [">.wkx"],
+    a: "Malé fotky dní a hneď pod nimi tie isté jedlá ešte raz, vo veľkom.", b: "Hore je riadok dní s fajkami a košíkmi, pod ním každé jedlo raz. Posúvaním fotiek sa označuje deň. Voľný deň má vlastnú kartu Vybrať jedlo." },
+  { t: "Týždeň od dneška", s: "Dnešné jedlo je veľké a na jeden ťuk od varenia. Hotové dni sú nižšie.", go: P,
+    a: "Zoznam od pondelka. V piatok treba prejsť štyri hotové riadky, kým prídeš k dnešku.", b: "Poradie podľa toho, čo treba teraz: dnes, ďalšie dni, čo minúť, čo už bolo. Minulosť je galéria fotiek s nákupmi a sumami." },
+  { t: "Navariť aj na ďalší deň", s: "Zapni prepínač pri guláši. Suroviny v nákupe sa zdvojnásobia a nedeľa bude bez varenia.", go: P, do: [".wkl .row .rmain"],
+    a: "Každý deň je samostatné varenie, aj keď z guláša zostane na dva dni.", b: "Jeden prepínač zmení množstvá v nákupe a obsadí najbližší voľný deň, najviac o dva dni. Kým nie je nakúpené, ponúka ho pri jedle. Po varení sa opýta, či zostalo." },
+  { t: "Minúť čím skôr", s: "Šampiňóny vydržia do nedele a v pláne ich nič nepoužije. Tu je recept, ktorý áno.", go: P, do: [">.wkso"],
+    a: "Appka vie, čo ste kúpili, ale keď sa to kazí, mlčí.", b: "Najviac tri potraviny, ktorým zostávajú najviac tri dni a nemajú jedlo. K nim jeden recept, ktorý ich minie najviac. Ťuk na „Už nie je“ potravinu skryje. Mlieko a jogurt neukazuje, tie sa minú samy." },
+  { t: "Ako chutilo", s: "Krátka otázka na druhý deň. Určite znova, raz stačilo, alebo poznámka.", go: P, do: [">.wkta"],
+    a: "Srdiečko hneď po dovarení, keď ešte nikto nejedol.", b: "„Určite znova“ je obľúbené a príde častejšie. „Raz stačilo“ appka už nenavrhne. Poznámka, napríklad menej soli, sa ukáže v recepte, keď ho budete variť znova." },
+  { t: "Mesiac z vlastných jedál", s: "Ťuk na „Tento týždeň“ otvorí mesiac. Ťuk na riadok prejde na ten týždeň.", go: P, do: [".wk-tt"],
+    a: "K staršiemu týždňu sa treba preklikať šípkou po jednom.", b: "Kalendár sa zapĺňa fotkami toho, čo ste naozaj uvarili. Pod ním tri čísla: uvarené jedlá, varené prvýkrát a suma na bločkoch." },
+  { t: "Cena pred potvrdením", s: "Návrh jedál povie, koľko približne budú stáť suroviny. Vymeň jedlo a suma sa prepočíta.", go: "/", do: [".hgrp .btn.soft.full"],
+    a: "Návrh jedál sa potvrdzuje naslepo, cena sa ukáže až v zoznamoch.", b: "Cena pri jedle aj spolu, z rovnakého odhadu, aký už appka používa, bez surovín, ktoré máte doma. Keď niektorú cenu nepozná, napíše to." },
+];
+const $ = (id) => document.getElementById(id);
+let ver = "new", cur = 0;
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const small = () => matchMedia("(max-width: 760px)").matches;
+const load = (i) => {
+  cur = i;
+  const f = document.createElement("iframe"), x = I[i];
+  f.title = ver === "new" ? "Náhľad appky s vylepšeniami" : "Náhľad dnešnej appky";
+  f.name = JSON.stringify({ theme: dark() ? "dark" : "light", go: x.go, do: ver === "new" ? x.do : undefined });
+  f.src = "./" + ver + "/index.html";
+  $("scrn").replaceChildren(f);
+  paint();
+};
+const paint = () => {
+  document.querySelectorAll("#list button").forEach((b, i) => b.setAttribute("aria-current", i === cur));
+  document.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === ver));
+};
+const full = (on) => { $("ph").classList.toggle("full", on); document.body.style.overflow = on ? "hidden" : ""; if (on) $("shut").focus(); else if (small()) $("scrn").replaceChildren(); };
+$("list").innerHTML = I.map((x, i) => `<li><button type="button" id="i${i}"><b>${x.t}</b><span>${x.s}</span></button></li>`).join("");
+$("docs").innerHTML = I.map((x) => `<div class="it"><h3>${x.t}</h3><p><b>Dnes</b>${x.a}</p><p><b>Po úprave</b>${x.b}</p></div>`).join("");
+document.querySelectorAll("[data-sw]").forEach((s) => { s.innerHTML = '<button type="button" data-v="now">Dnes</button><button type="button" data-v="new">S vylepšeniami</button>'; });
+document.addEventListener("click", (e) => {
+  const li = e.target.closest("#list button"), v = e.target.closest("[data-v]");
+  if (li) { ver = "new"; if (small()) full(true); load(Number(li.id.slice(1))); }
+  if (v) { ver = v.dataset.v; load(cur); }
+});
+$("open").onclick = () => { full(true); load(0); };
+$("shut").onclick = () => full(false);
+$("again").onclick = () => load(cur);
+addEventListener("keydown", (e) => e.key === "Escape" && $("ph").classList.contains("full") && full(false));
+let tm;
+addEventListener("message", (e) => {
+  if (!e.data || e.data.bh !== "only") return;
+  $("note").textContent = "Toto potrebuje server, v náhľade to nejde.";
+  $("note").hidden = false; clearTimeout(tm); tm = setTimeout(() => ($("note").hidden = true), 3500);
+});
+paint();
+if (!small()) load(0);
+matchMedia("(max-width: 760px)").addEventListener("change", () => { full(false); if (!small()) load(cur); });
+}
+</script>
+</body>
+</html>

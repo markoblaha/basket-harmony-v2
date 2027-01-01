@@ -1,6 +1,6 @@
 /**
  * Domov (30. 12. 2026, štýly src/styles/home.css a glass.css). Poradie: čerstvý nákup bez bločku (najviac 3 dni) ·
- * prebiehajúce nákupy · najbližší nákup ako hlavná karta · Tento týždeň (pás dní a najbližšie jedlá, features/week) ·
+ * prebiehajúce nákupy · najbližší nákup ako hlavná karta · Tento týždeň (dni a fotky jedál v jednom, features/week/WeekStrip) ·
  * Ďalšie nákupy (2 najbližšie) · ostatné chýbajúce bločky.
  * Dáta: zoznamy, nákupy a bločky z features/lists/api, recepty z features/recipes/api.
  */
@@ -14,8 +14,7 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useProfiles } from "@/features/household/api";
 import { estLabel, useListEstimate } from "@/features/lists/estimate";
 import { useRecipePlans, useRecipes, type RecipePlan } from "@/features/recipes/api";
-import { recipeTime } from "@/features/recipes/logic";
-import { PlanActions, planDayText, planSortKey } from "@/features/recipes/PlanActions";
+import { PlanActions, planSortKey } from "@/features/recipes/PlanActions";
 import { art } from "@/features/recipes/mk";
 import { isoDay } from "@/features/lists/dates";
 import { TripName, tripText, useTrip } from "@/features/lists/TripTitle";
@@ -37,8 +36,8 @@ import { shortDish } from "@/lib/dishName";
 import { PlanSheet } from "@/features/recipes/sheets";
 import { useWeek } from "@/features/week/api";
 import { freeDays, SuggestSheet } from "@/features/week/SuggestSheet";
-import { mealDay, mealState, shift } from "@/features/week/week";
-import { WeekRail } from "@/features/week/WeekRail";
+import { mealDay, shift } from "@/features/week/week";
+import { WeekStrip } from "@/features/week/WeekStrip";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -173,7 +172,6 @@ export function HomePage() {
   const stats = useListStats(household.id);
   const sessions = useHubSessions(household.id);
   const plans = useRecipePlans(household.id);
-  const recipes = useRecipes(household.id, { defer: true });
   const names = useProfiles().data;
   // panel akcií naplánovaného receptu (ťuk na riadok)
   const [planOpen, setPlanOpen] = useState<string | null>(null);
@@ -253,13 +251,12 @@ export function HomePage() {
   const olderMissing = missing.filter((l) => l !== freshTrip);
   const myListSession = (id: string) => (sessions.data ?? []).some((s) => s.shopper_id === me && s.list_id === id);
   const listById = new Map((lists.data ?? []).map((l) => [l.id, l]));
-  // neuvarené recepty (podľa dňa v pláne alebo dňa nákupu, bez dňa na konci) – v páse fotiek najviac 10
+  // neuvarené recepty (podľa dňa v pláne alebo dňa nákupu, bez dňa na konci)
   const pendingPlans = (plans.data ?? [])
-    .filter((p) => p.status === "PENDING")
+    .filter((p) => p.status === "PENDING" && !p.leftover_of)
     .sort((a, b) => planSortKey(a, a.list_id ? listById.get(a.list_id)?.planned_for : null).localeCompare(planSortKey(b, b.list_id ? listById.get(b.list_id)?.planned_for : null)));
-  // práve naplánovaný recept je v páse fotiek prvý
+  // práve naplánovaný recept sa v páse fotiek rozsvieti
   const freshPlan = fresh?.recipe ? pendingPlans.find((p) => p.recipe_key === fresh.recipe) : undefined;
-  const planned = (freshPlan ? [freshPlan, ...pendingPlans.filter((p) => p !== freshPlan)] : pendingPlans).slice(0, 10);
   const today = isoDay(new Date());
   // karta Treba vybaviť sa rozsvieti, až keď v nej práve ukončený nákup naozaj je (zoznamy sa po ukončení načítajú znova)
   const freshMissing = !!fresh?.missing && olderMissing.some((l) => l.id === fresh.missing);
@@ -270,15 +267,6 @@ export function HomePage() {
   const noNext = !week.upcoming.some((p) => (mealDay(p, week.lists) ?? "") >= nextMon);
   const freeNow = freeDays(week.days, today).length;
   const suggestMon = !week.upcoming.length && freeNow >= 2 ? week.monday : freeNow < 2 && noNext && shift(today, 3) >= nextMon ? nextMon : null;
-  const onDay = (k: string) => {
-    const d = week.days.find((x) => x.k === k)!;
-    if (d.meals.length > 1) return navigate("/recipes?t=plan");
-    const m = d.meals[0];
-    if (!m) return k >= today ? setPlanDay(k) : navigate(d.trips[0]!.completed_at ? `/history/${d.trips[0]!.id}` : `/lists/${d.trips[0]!.id}`);
-    if (m.state === "cooked") return navigate(`/recipes/r/${encodeURIComponent(m.p.recipe_key)}`);
-    setPlanOpen(m.p.id);
-  };
-
   return (
     <div className="stack">
       <MkHeader title={t("nav.home")} sub={formatDateTime(new Date(), { weekday: "long", day: "numeric", month: "long" })} bodyClass={`home-a${fromSkel ? " hin" : ""}`}>
@@ -307,59 +295,13 @@ export function HomePage() {
           )}
           {/* Týždeň je hneď za najbližším nákupom: spája, čo sa bude variť, s tým, čo sa kupuje. */}
           <HGroup title={t("wk.title")} sub={weekSub} link={t("wk.open")} onLink={() => navigate("/recipes?t=plan")}>
-            <WeekRail week={week} onDay={onDay} />
-            {planned.length > 0 ? (
-              // Fotky receptov vedľa seba, posúvanie do strany (návrh 3, pokyn majiteľa 8. 12.); na konci karta „Naplánovať jedlo“.
-              <div className="hrc-strip" role="list" aria-label={t("home.plannedAria")}>
-                {planned.map((p) => {
-                  const r = recipes.find(p.recipe_key);
-                  const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
-                  const list = p.list_id ? listById.get(p.list_id) : undefined;
-                  const day = p.planned_on || list?.planned_for || null;
-                  // Variť sa ponúka, až keď je deň variť (dnes alebo už bol); recept na neskôr – ťuk otvorí možnosti.
-                  const due = !!day && day <= today;
-                  // Názov nákupu sa neopakuje (je v skupine Nákupy) – stačí, či sú suroviny v nákupe.
-                  const state = mealState(p, lists.data ?? [], r ? week.meal(p).missing : 1);
-                  const sub = state === "listed" ? t("wk.st.listed") : state === "ready" ? t("wk.st.ready") : r ? recipeTime(r) : "";
-                  const fr = p === freshPlan ? (freshList ? 2 : 1) : undefined;
-                  const pic = a.big ?? a.pic;
-                  // kniha receptov sa načítava neskôr – dovtedy pokojné pozadie, nie náhradná ikona, ktorú by hneď vymenila fotka
-                  const wait = !r && recipes.isPending;
-                  return (
-                    <div
-                      key={fr ? `${p.id}-${fresh!.at}` : p.id}
-                      role="listitem"
-                      className={`hrc-card has-hit${wait ? " hrc-wait" : pic ? "" : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
-                      style={fr ? ({ "--hd": `${(fr - 1) * 420}ms` } as React.CSSProperties) : undefined}
-                      ref={freshRef(fr)}
-                    >
-                      <button type="button" className="hit" aria-label={t("rk.paAria", { name: p.recipe_name })} onClick={() => setPlanOpen(p.id)} />
-                      {!wait && (pic ? <i key={pic} className={`hrc-ph pic-${pic}`} aria-hidden="true" /> : <E k={a.e} cls="hrc-em" />)}
-                      <span className={`hrc-day${due ? " due" : ""}`}>{cap(planDayText(p, list?.planned_for))}</span>
-                      <div className="hrc-tx">
-                        <b>
-                          {fr ? <span className="hnew">{t("home.freshTag")}</span> : null}
-                          {shortDish(p.recipe_name)}
-                        </b>
-                        {sub && <small>{sub}</small>}
-                        {due && (
-                          <Btn cls="hrc-cook" onClick={stopThen(() => navigate(`/recipes/r/${encodeURIComponent(p.recipe_key)}/cook`))} label={t("home.cook", { name: p.recipe_name })}>
-                            <I n="cooking-pot" />
-                            {t("rk.paCook")}
-                          </Btn>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-                <button type="button" role="listitem" className="hrc-card hrc-add" onClick={() => navigate("/recipes")}>
-                  <span className="hrc-plus">
-                    <I n="plus" w="bold" />
-                  </span>
-                  {t("home.planMeal")}
-                </button>
-              </div>
-            ) : null}
+            <WeekStrip
+              key={freshPlan && fresh ? fresh.at : "wk"}
+              week={week}
+              fresh={freshPlan && fresh ? { recipe: freshPlan.recipe_key, at: fresh.at, order: freshList ? 2 : 1 } : null}
+              onPlan={setPlanOpen}
+              onPick={setPlanDay}
+            />
             {suggestMon && (
               <Btn cls="soft full" onClick={() => setSuggest(suggestMon)}>
                 <I n="cooking-pot" />

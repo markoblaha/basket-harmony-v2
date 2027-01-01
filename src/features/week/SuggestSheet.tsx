@@ -8,8 +8,9 @@ import { useToast } from "@/components/toast";
 import { haptic } from "@/components/kit";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { recipeKeys, usePlanRecipes, useRecipes, useSetPlanStatus, type RecipePlan } from "@/features/recipes/api";
-import { recipeTime } from "@/features/recipes/logic";
-import { art } from "@/features/recipes/mk";
+import { useEstimator } from "@/features/lists/estimate";
+import { fullCost, recipeTime } from "@/features/recipes/logic";
+import { art, recipeRows, useHave } from "@/features/recipes/mk";
 import type { Recipe } from "@/features/recipes/types";
 import { isoDay } from "@/features/lists/dates";
 import { errorMessage } from "@/lib/errors";
@@ -17,8 +18,8 @@ import { shortDish } from "@/lib/dishName";
 import { formatDateTime, t, tn } from "@/i18n";
 import { Sheet } from "@/mockup/Sheet";
 import { E, I, Seg } from "@/mockup/ui";
-import { Btn } from "@/mockup/kit";
-import { useLiked, useWeek } from "./api";
+import { Btn, eur } from "@/mockup/kit";
+import { useLiked, useTastes, useWeek } from "./api";
 import { suggestMeals, type Pick } from "./suggest";
 import { mealDay, shift, weekStart } from "./week";
 
@@ -37,6 +38,9 @@ export function SuggestSheet({ open, onClose, monday, onDone }: { open: boolean;
   const qc = useQueryClient();
   const recipes = useRecipes(household.id);
   const liked = useLiked(household.id);
+  const tastes = useTastes(household.id);
+  const est = useEstimator(household.id);
+  const { isHome } = useHave();
   const plan = usePlanRecipes(household.id);
   const setStatus = useSetPlanStatus(household.id);
   const thisMon = weekStart(isoDay(new Date()));
@@ -54,9 +58,10 @@ export function SuggestSheet({ open, onClose, monday, onDone }: { open: boolean;
       recipes: recipes.all,
       history: week.plans.map((p) => ({ key: p.recipe_key, day: mealDay(p, week.lists) ?? week.today })),
       liked,
+      never: new Set([...tastes.values()].filter((x) => x.again === false).map((x) => x.recipe_key)),
       today: week.today,
     }),
-    [recipes.all, week.plans, week.lists, liked, week.today],
+    [recipes.all, week.plans, week.lists, liked, tastes, week.today],
   );
   const inWeek = week.days.flatMap((d) => d.meals.map((m) => m.r)).filter((r): r is Recipe => !!r);
   const key = `${open}|${mon}|${seed}|${recipes.isPending}|${free.join()}`;
@@ -106,6 +111,10 @@ export function SuggestSheet({ open, onClose, monday, onDone }: { open: boolean;
     );
   };
   const why = (x: Pick) => (x.why === "shared" ? t("wk.why.shared", { food: (x.food ?? "").toLocaleLowerCase() }) : t(`wk.why.${x.why}`));
+  // čo suroviny približne stoja (bez toho, čo je doma); keď appka cenu väčšiny surovín nepozná, sumu neukáže
+  const costs = useMemo(() => new Map(picks.map((x) => [x.r.id, fullCost(recipeRows(x.r, x.r.portions, recipes.find, est, isHome).filter((row) => !row.home))])), [picks, recipes.find, est, isHome]);
+  const known = picks.filter((x) => costs.get(x.r.id));
+  const sum = Math.round(known.reduce((n, x) => n + costs.get(x.r.id)!, 0));
   const both = free.length > 0 && otherFree.length > 0;
 
   return (
@@ -145,7 +154,7 @@ export function SuggestSheet({ open, onClose, monday, onDone }: { open: boolean;
                   <span key={x.r.id} className={`th wks-p${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
                   <div className="tx" key={`t${x.r.id}`}>
                     <b>{shortDish(x.r.name)}</b>
-                    <span className="sub">{[recipeTime(x.r), why(x)].filter(Boolean).join(" · ")}</span>
+                    <span className="sub">{[recipeTime(x.r), costs.get(x.r.id) ? `~${Math.round(costs.get(x.r.id)!)} €` : "", why(x)].filter(Boolean).join(" · ")}</span>
                   </div>
                   <button type="button" className="wks-b" aria-label={t("wk.swapAria", { name: x.r.name })} onClick={() => swap(x.day)}>
                     <I n="arrows-clockwise" w="bold" />
@@ -160,6 +169,15 @@ export function SuggestSheet({ open, onClose, monday, onDone }: { open: boolean;
         )}
         {picks.length > 0 && (
           <>
+            {known.length > 0 && (
+              <div className="wks-sum">
+                <span>
+                  {t("wk.cost")}
+                  {known.length < picks.length && <small>{t("wk.costPart", { n: known.length, of: picks.length })}</small>}
+                </span>
+                <b>~{eur(sum).replace(/[,.]00/, "")}</b>
+              </div>
+            )}
             <Btn cls="pri full" disabled={plan.isPending} onClick={save}>
               {tn("wk.confirm", picks.length)}
             </Btn>

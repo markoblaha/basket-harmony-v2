@@ -2,6 +2,11 @@
 
 Aktualizované 1. 1. 2027 („Týždeň“ namiesto Zdravého košíka); 31. 12. 2026 (plán s viacerými jedlami na deň a rozdelenie do nákupov); 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačidlo Pridať namiesto mikrofónu; nový vzhľad celej appky „dotiahnuté sklo“); 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
+**Návrh: sedem vylepšení Týždňa (1. 1. 2027) – LEN NÁVRH, NENASADZOVAŤ.** Kód je iba vo vetve `claude/zealous-ptolemy-cu5133`, na pokyn
+majiteľa nejde do testovacej appky, kým si nevyberie. Domov bez opakovania, Týždeň od dneška, Navariť aj na ďalší deň, Minúť čím skôr,
+Ako chutilo, Mesiac, cena návrhu. Potrebuje migráciu, ktorá ešte neexistuje (zoznam v `tools/nahlad/README.md`); bez nej by sa plán nenačítal.
+Ukazuje sa v náhľade skutočnej appky bez databázy (`tools/nahlad`).
+
 **Týždeň (1. 1. 2027, testovacia; do `main` a ostrej DB nič):**
 - *Prečo:* majiteľ odmietol skóre, body, odznaky, úrovne aj kartu odmien („zbieram body na pumpe“) a chcel jeden prepojený systém, dotiahnutý v appke.
   Odmena je preto sám týždeň, ktorý sa zapĺňa fotkami uvarených jedál, a pravdivé užitočné vety. **Body, odznaky, skóre ani výzvy sa nevracajú.**

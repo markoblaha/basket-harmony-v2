@@ -8,7 +8,7 @@ import { addDays, isoDay } from "@/features/lists/dates";
 import { norm } from "@/mockup/kit";
 import { foodGroup, type FoodGroup } from "./groups";
 
-export type PlanLite = { id: string; recipe_key: string; recipe_name: string; portions: number; list_id: string | null; status: string; created_at: string; cooked_at: string | null; planned_on: string | null; meal?: string | null };
+export type PlanLite = { id: string; recipe_key: string; recipe_name: string; portions: number; list_id: string | null; status: string; created_at: string; cooked_at: string | null; planned_on: string | null; meal?: string | null; /** Jedlo navarené dopredu: plán, z ktorého zostane. */ leftover_of?: string | null };
 export type ListLite = { id: string; planned_for: string | null; completed_at: string | null };
 
 export const shift = (iso: string, n: number) => isoDay(addDays(new Date(`${iso}T12:00:00`), n));
@@ -17,12 +17,13 @@ export const weekStart = (iso: string) => shift(iso, -((new Date(`${iso}T12:00:0
 export const weekDays = (monday: string) => Array.from({ length: 7 }, (_, i) => shift(monday, i));
 
 /* ------------------------------------------------------------------ jedlá */
-/** cooked = uvarené · ready = suroviny sú doma · listed = kúpia sa v nákupe · todo = suroviny ešte nikde nie sú. */
-export type MealState = "cooked" | "ready" | "listed" | "todo";
+/** cooked = uvarené · left = navarené dopredu, netreba variť · ready = suroviny sú doma · listed = kúpia sa v nákupe · todo = suroviny ešte nikde nie sú. */
+export type MealState = "cooked" | "left" | "ready" | "listed" | "todo";
 
 /** missing = koľko surovín receptu nie je doma (len keď recept nemá nákup). */
 export function mealState(p: PlanLite, lists: ListLite[], missing: number): MealState {
   if (p.status === "COOKED") return "cooked";
+  if (p.leftover_of) return "left";
   const list = p.list_id ? lists.find((l) => l.id === p.list_id) : undefined;
   if (list) return list.completed_at ? "ready" : "listed";
   return missing ? "todo" : "ready";

@@ -48,6 +48,8 @@ export type SuggestInput = {
   seed: number;
   /** Recepty, ktoré človek v tomto návrhu odmietol. */
   skip?: Set<string>;
+  /** „Raz stačilo“ – už nenavrhovať. */
+  never?: Set<string>;
 };
 
 const hash = (s: string, seed: number) => {
@@ -59,10 +61,10 @@ const hash = (s: string, seed: number) => {
 const fresh = (r: Recipe) => new Set(r.ingredients.map((i) => i.food).filter((k) => FOODS[k]?.cat === "produce" && !/cibul|cesnak|zemiak|citron|petrzlen|mrkv/.test(k)));
 const weekday = (d: string) => new Date(`${d}T12:00:00`).getDay();
 
-export function suggestMeals({ recipes, days, inWeek, history, liked, today, seed, skip }: SuggestInput): Pick[] {
+export function suggestMeals({ recipes, days, inWeek, history, liked, today, seed, skip, never }: SuggestInput): Pick[] {
   const recent = new Set(history.filter((h) => h.day >= shift(today, -21)).map((h) => h.key));
   const before = new Set(history.map((h) => h.key));
-  const pool = recipes.filter((r) => isMainDish(r) && !recent.has(r.id) && !skip?.has(r.id) && (r.mine || !!r.book?.photos));
+  const pool = recipes.filter((r) => isMainDish(r) && !recent.has(r.id) && !skip?.has(r.id) && !never?.has(r.id) && (r.mine || !!r.book?.photos));
   const out: Pick[] = [];
   const week = [...inWeek];
   for (const day of days) {

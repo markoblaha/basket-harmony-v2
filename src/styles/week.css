@@ -71,8 +71,8 @@
 .bhm .wks-b:active { transform: scale(.9); }
 
 /* ---------------------------------------------------------------- z čoho sú nákupy */
-.bhm .wkm .wkm-t { flex-direction: column; align-items: flex-start; gap: 1px; }
-.bhm .wkm .wkm-t small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--sec); }
+.bhm .gl-tray .wkm-t { flex-direction: column; align-items: flex-start; gap: 1px; }
+.bhm .gl-tray .wkm-t small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--sec); }
 .bhm .wkm-r { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 8px 14px; }
 .bhm .wkm-i { flex: none; width: 24px; height: 24px; border-radius: 99px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--fg) 26%, transparent); }
 .bhm .wkm-i.yes { background: var(--ok); color: var(--bg); box-shadow: none; }
@@ -155,4 +155,112 @@ html:root.g .bhm .weekl:not(.undated) .row:not(.gl-hero) > .rmain .th { width: 6
   html:root.g .bhm .weekl:not(.undated) .row.gl-hero > .rmain .th { width: 56px; height: 56px; border-radius: 15px; }
   html:root.g .bhm .weekl:not(.undated) .row.gl-hero > .rmain .tx > b { font-size: 19px; }
   .bhm .weekl:not(.undated) .rmain .tx > b { overflow-wrap: normal; hyphens: auto; }
+}
+
+/* ---------------------------------------------------------------- Domov: dni a fotky jedál v jednom (WeekStrip) */
+.bhm .wkx { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 0 2px; }
+.bhm .wkx-d { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 7px 0 6px; border-radius: 16px; color: var(--fg); transition: background-color 220ms ease-out, transform 180ms cubic-bezier(.32, .72, 0, 1); }
+.bhm .wkx-d.on { background: color-mix(in srgb, var(--fg) 11%, transparent); }
+.bhm .wkx-d:active { transform: scale(.95); }
+.bhm .wkx-d:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.bhm .wkx-d small { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--sec); text-transform: capitalize; }
+.bhm .wkx-d b { font-size: 18px; font-weight: 650; line-height: 1.25; letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+.bhm .wkx-d:disabled b { color: var(--sec); font-weight: 500; }
+.bhm .wkx-d.now :is(small, b) { color: var(--acc); font-weight: 750; }
+.bhm .wkx-d i { display: grid; place-items: center; width: 16px; height: 16px; color: var(--sec); }
+.bhm .wkx-d i .ico { width: 14px; height: 14px; }
+.bhm .wkx-d i.ok { color: var(--ok); }
+.bhm .wkx-d i.meal::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 62%, transparent); }
+.bhm .wkx-d i.shop { color: var(--fg); }
+.bhm .hrc-card .wkx-ok { position: absolute; z-index: 1; right: 12px; top: 12px; width: 28px; height: 28px; border-radius: 99px; display: grid; place-items: center; background: #3ad583; color: #0c1a12; pointer-events: none; }
+.bhm .hrc-card .wkx-ok .ico { width: 15px; height: 15px; }
+html:root.g[data-pal] .bhm .hrc-card.hrc-add.wkx-add { width: 148px; position: relative; }
+html:root.g[data-pal] .bhm .hrc-card.hrc-add.wkx-add .hrc-day { background: none; box-shadow: none; color: var(--fg); padding-left: 2px; }
+
+/* ---------------------------------------------------------------- Týždeň: dnešok, ďalšie dni, čo už bolo */
+.bhm .wk-nav > .wk-tt { width: auto; height: auto; min-height: 50px; padding: 0 8px; border-radius: 18px; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; justify-self: center; }
+.bhm .wk-nav > .wk-tt:active { transform: scale(.97); }
+.bhm .wk-tt b { display: inline-flex; align-items: center; gap: 7px; }
+.bhm .wk-nav > .wk-tt b .ico { width: 13px; height: 13px; color: var(--sec); }
+.bhm .wkt { position: relative; isolation: isolate; overflow: hidden; height: 330px; border-radius: 28px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background-color: var(--card2); box-shadow: inset 0 0 0 1px #ffffff20; }
+.bhm .wkt::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, #100c0b80 0, #100c0b00 26%, #100c0b00 38%, #100c0bcc 68%, #100c0bf2 100%); }
+.bhm .wkt > .hit:focus-visible { box-shadow: inset 0 0 0 3px var(--acc); }
+html:root.g[data-pal] .bhm .wkt .hrc-day { left: 14px; top: 14px; font-size: 13.5px; }
+.bhm .wkt-b { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; padding: 0 14px 14px; pointer-events: none; }
+.bhm .wkt-b > b { font: 520 28px/1.1 var(--g-food, inherit); letter-spacing: -.8px; text-wrap: balance; }
+.bhm .wkt-b > small { font-size: 15.5px; color: rgb(255 255 255 / .88); }
+.bhm .wkt-b .btn { pointer-events: auto; margin-top: 10px; }
+.bhm .wkt-none { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 14px; border-radius: 24px; text-align: left; color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.bhm .wkt-none .tx { display: flex; flex-direction: column; gap: 1px; }
+.bhm .wkt-none b { font-size: 17px; font-weight: 680; } .bhm .wkt-none small { font-size: 14.5px; color: var(--acc); font-weight: 600; }
+.bhm .wkp-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 9px; padding: 4px 10px 8px; }
+.bhm .wkp-i { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; text-align: left; color: var(--fg); }
+.bhm .wkp-i:active .wkp-p { transform: scale(.97); }
+.bhm .wkp-p { width: 100%; aspect-ratio: 1; margin-bottom: 6px; border-radius: 18px; background-size: cover; background-position: center; display: grid; place-items: center; transition: transform 180ms cubic-bezier(.32, .72, 0, 1); box-shadow: inset 0 0 0 1px #ffffff1a; }
+.bhm .wkp-p .em { width: 54%; height: 54%; }
+.bhm .wkp-i.late .wkp-p { opacity: .42; }
+.bhm .wkp-i small { font-size: 13px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .wkp-i b { font-size: 14.5px; font-weight: 620; line-height: 1.25; letter-spacing: -.15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.bhm .wkp-t { display: flex; flex-direction: column; margin-top: 4px; }
+.bhm .wkp-t button { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 12px; text-align: left; color: var(--fg); border-top: .5px solid var(--line); }
+.bhm .wkp-t button > .ico:first-child { width: 20px; height: 20px; color: var(--sec); }
+.bhm .wkp-t .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bhm .wkp-t b { font-size: 16px; font-weight: 620; } .bhm .wkp-t small { font-size: 14px; color: var(--sec); }
+.bhm .wkp-t .num { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bhm .wkp-t .chev { width: 14px; height: 14px; color: var(--sec); }
+
+/* ---------------------------------------------------------------- minúť čím skôr */
+.bhm .wkso-r { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 8px 6px 14px; }
+.bhm .wkso-r .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bhm .wkso-r b { font-size: 16px; font-weight: 620; } .bhm .wkso-r small { font-size: 14px; color: var(--sec); }
+.bhm .wkso-r button { flex: none; min-height: 44px; padding: 0 10px; border-radius: 14px; font-size: 14.5px; font-weight: 600; color: var(--sec); }
+.bhm .wkso-r button:active { transform: scale(.96); }
+.bhm .wkso .wkm-s { padding-bottom: 12px; }
+
+/* ---------------------------------------------------------------- mesiac */
+.bhm .wkmo-h { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: center; text-align: center; }
+.bhm .wkmo-h button { width: 46px; height: 46px; border-radius: 99px; display: grid; place-items: center; color: var(--fg); }
+.bhm .wkmo-h button .ico { width: 18px; height: 18px; } .bhm .wkmo-h button:disabled { opacity: .3; }
+.bhm .wkmo-h h2::first-letter { text-transform: uppercase; }
+.bhm .wkmo { display: flex; flex-direction: column; gap: 2px; }
+.bhm .wkmo-w { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; padding: 4px; border-radius: 16px; color: var(--fg); }
+.bhm .wkmo-w.head { padding-bottom: 0; } .bhm .wkmo-w.head small { text-align: center; font-size: 13px; font-weight: 600; color: var(--sec); text-transform: capitalize; }
+.bhm .wkmo-w.on { background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.bhm button.wkmo-w:active { transform: scale(.985); }
+.bhm .wkmo-d { position: relative; display: block; aspect-ratio: 1; }
+.bhm .wkmo-d > i { position: absolute; inset: 0; border-radius: 11px; background-size: cover; background-position: center; display: grid; place-items: center; }
+.bhm .wkmo-d > i .em { width: 60%; height: 60%; }
+.bhm .wkmo-d:not(.cooked, .plan) > i { background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.bhm .wkmo-d.plan > i { opacity: .38; }
+.bhm .wkmo-d.out { opacity: .32; }
+.bhm .wkmo-d em { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .wkmo-d:is(.cooked, .plan) em { left: 3px; right: auto; top: auto; bottom: 3px; transform: none; padding: 0 5px; border-radius: 7px; font-size: 11.5px; line-height: 16px; font-weight: 700; color: #fff; background: #100c0bb8; }
+.bhm .wkmo-d.now > i { box-shadow: 0 0 0 2px var(--acc); }
+.bhm .wkmo-f { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px 4px 0; }
+.bhm .wkmo-f span { display: flex; flex-direction: column; gap: 1px; } .bhm .wkmo-f b { font-size: 21px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.bhm .wkmo-f small { font-size: 13.5px; line-height: 1.25; color: var(--sec); } .bhm .wkmo-t { padding: 0 4px; margin: 0; }
+
+/* ---------------------------------------------------------------- cena návrhu, navariť dopredu, ako chutilo */
+.bhm .wks-sum { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 4px 4px; border-top: .5px solid var(--line); font-size: 15.5px; }
+.bhm .wks-sum span { display: flex; flex-direction: column; } .bhm .wks-sum small { font-size: 13.5px; color: var(--sec); } .bhm .wks-sum b { font-size: 21px; font-weight: 700; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.bhm .pa-dbl, .bhm .wkd-q.row2 { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; background: color-mix(in srgb, var(--fg) 6%, transparent); text-align: left; }
+.bhm :is(.pa-dbl, .wkd-q.row2) .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.bhm :is(.pa-dbl, .wkd-q) b { font-size: 16px; font-weight: 650; } .bhm :is(.pa-dbl, .wkd-q) small { font-size: 14px; color: var(--sec); } .bhm :is(.pa-dbl, .wkd-q) small::first-letter { text-transform: uppercase; }
+.bhm .wkd-q { width: 100%; max-width: 520px; margin-top: 12px; }
+.bhm .wkd-q:not(.row2) { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 20px; background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.bhm .wkd-v { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bhm .wkd-v button { min-height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15.5px; font-weight: 620; color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); transition: background-color 180ms ease-out, transform 180ms cubic-bezier(.32, .72, 0, 1); }
+.bhm .wkd-v button .ico { width: 18px; height: 18px; } .bhm .wkd-v button:active { transform: scale(.97); }
+.bhm .wkd-v button.on { background: var(--fg); color: var(--bg); }
+.bhm .wkd-i { width: 100%; min-height: 46px; padding: 0 13px; border: 0; border-radius: 15px; font-size: 16px; color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); } .bhm .wkd-i::placeholder { color: var(--sec); }
+.bhm .rk-note { width: 100%; text-align: left; color: var(--fg); display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 11px 13px; border-radius: 16px; font-size: 15px; line-height: 1.35; background: color-mix(in srgb, var(--fg) 6%, transparent); } .bhm .rk-note .ico { flex: none; width: 18px; height: 18px; color: var(--acc); }
+.bhm .wkd-q.wkta { margin-top: 0; max-width: none; padding: 12px; border-radius: 24px; }
+.bhm .wkta-h { display: flex; align-items: center; gap: 12px; } .bhm .wkta-h .th { flex: none; width: 48px; height: 48px; border-radius: 14px; }
+.bhm .wkta-h .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.bhm .wkta-h > button { flex: none; width: 44px; height: 44px; margin: -4px -6px 0 0; display: grid; place-items: center; color: var(--sec); } .bhm .wkta-h > button .ico { width: 16px; height: 16px; }
+.bhm button.wkmo-w:disabled { opacity: .5; }
+@media (max-width: 350px) {
+  .bhm .wkm-s .row { flex-wrap: wrap; }
+  .bhm .wkm-s .row > .rmain { flex: 1 0 100%; }
+  .bhm .wkm-s .row > .btn { width: 100%; }
 }

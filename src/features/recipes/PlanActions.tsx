@@ -14,16 +14,17 @@ import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useListTitle } from "@/features/lists/useListTitle";
 import { useItems, useLists } from "@/features/lists/api";
 import { fmtQty } from "@/features/lists/ListParts";
-import { dayLabel, isoDay } from "@/features/lists/dates";
+import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, t, tn } from "@/i18n";
 import { Sheet } from "@/mockup/Sheet";
-import { E, I } from "@/mockup/ui";
+import { E, I, Toggle } from "@/mockup/ui";
 import { Btn } from "@/mockup/kit";
 import { useCookRecipe, usePlanRecipes, useRecipePlans, useRecipes, useRemoveListRecipe, useRemovePlan, useSetPlanStatus, type RecipePlan } from "./api";
 import { isForRecipe, recipeRemoval, restoreEntry } from "./logic";
-import { useListPlans } from "./useListEntries";
-import { art } from "./mk";
+import { useEstimator } from "@/features/lists/estimate";
+import { useListEntries, useListPlans } from "./useListEntries";
+import { art, homeOf, recipeRows, useHave } from "./mk";
 import { PlanSheet } from "./sheets";
 
 /** Deň plánu: deň v pláne týždňa, inak deň nákupu, inak „Bez dňa“; minulé dni ako „bolo na pi 21. 11.“. */
@@ -149,7 +150,7 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
                 listId,
                 newList: null,
                 items: [...res.removed.map(restoreEntry), ...recount.undo],
-                recipes: [{ key: p.recipe_key, name: p.recipe_name, portions: p.portions, day: p.planned_on, meal: p.meal, home: p.home ?? undefined }],
+                recipes: [{ key: p.recipe_key, name: p.recipe_name, portions: p.portions, day: p.planned_on, meal: p.meal, home: p.home ?? undefined, ...(rest ? { leftover: rest.planned_on } : {}) }],
               },
               { onError: fail },
             ),
@@ -157,6 +158,41 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
         onError: fail,
       },
     );
+  };
+
+  // Navariť dopredu: dvojité množstvo v jeden deň, na ďalší voľný deň (najviac o dva) netreba kupovať ani variť.
+  // Ponúka sa, len kým suroviny ešte nie sú kúpené – potom by sa dvojité množstvo nemalo z čoho navariť.
+  const est = useEstimator(household.id);
+  const { isHome } = useHave();
+  const entriesFor = useListEntries(household.id, list && !list.completed_at ? list.id : null);
+  const rest = p ? plans.find((x) => x.leftover_of === p.id && x.status === "PENDING") : undefined;
+  const cookDay = p?.planned_on ?? list?.planned_for ?? null;
+  const after = (n: number) => isoDay(addDays(new Date(`${cookDay}T12:00:00`), n));
+  const nextFree = cookDay ? [1, 2].map(after).find((k) => !plans.some((x) => x.status !== "DISMISSED" && x.planned_on === k)) : undefined;
+  const canDouble = !!p && !!r && !!cookDay && cookDay >= isoDay(new Date()) && !list?.completed_at && !!(rest ?? nextFree);
+  const [busy, setBusy] = useState(false);
+  const double = async (on: boolean) => {
+    if (!p || !r || busy) return;
+    const portions = on ? p.portions * 2 : p.portions / 2;
+    setBusy(true);
+    try {
+      const rows = recipeRows(r, portions, recipes.find, est, isHome);
+      const had = new Set((p.home ?? []).map((h) => h.k));
+      const items = list ? await entriesFor(rows.filter((x) => !x.home && !had.has(x.key)), [{ recipeId: r.id, portions }]) : [];
+      await replan.mutateAsync({
+        listId: list?.id ?? null,
+        newList: null,
+        items,
+        recipes: [{ key: p.recipe_key, name: p.recipe_name, portions, day: cookDay, meal: p.meal, home: p.home ?? (list ? homeOf(rows) : undefined), leftover: on ? nextFree! : null }],
+      });
+      haptic(8);
+      onClose();
+      toast.show(on ? t("wk.dbl.on", { day: dayLabel(nextFree!) }) : t("wk.dbl.off"), "success");
+    } catch (e) {
+      fail(e);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const nPick = openIng.filter((x) => pick.has(x.it.id)).length;
@@ -195,6 +231,15 @@ export function PlanActions({ planId, onClose }: { planId: string | null; onClos
                     </Btn>
                   ) : (
                     <p className="meta">{t("rk.paGone")}</p>
+                  )}
+                  {canDouble && (
+                    <div className="pa-dbl">
+                      <span className="tx">
+                        <b>{t("wk.dbl.title")}</b>
+                        <small>{rest?.planned_on ? t("wk.dbl.sub", { day: dayLabel(rest.planned_on) }) : t("wk.dbl.sub", { day: dayLabel(nextFree!) })}</small>
+                      </span>
+                      <Toggle on={!!rest} onChange={(v) => void double(v)} label={t("wk.dbl.title")} />
+                    </div>
                   )}
                   <div className="menu pa-menu">
                     {r && (
