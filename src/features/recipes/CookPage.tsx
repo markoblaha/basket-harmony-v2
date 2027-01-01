@@ -21,6 +21,7 @@ import { bookAmount, duration } from "./book";
 import { stepFoods } from "./kniha";
 import { FOODS } from "./foods";
 import { RecipeNotFound, art } from "./mk";
+import { CookDone } from "@/features/week/CookDone";
 
 const COOK_HINT = "bh.cookHint";
 const reduced = () => {
@@ -83,6 +84,7 @@ export function CookPage() {
     }
   });
   const stepEl = useRef<HTMLDivElement>(null);
+  const [cooked, setCooked] = useState(false);
   const drag = useRef<{ x: number; y: number; t: number; on: boolean } | null>(null);
   const swiped = useRef(false);
   const count = r?.steps.length || 1;
@@ -187,13 +189,14 @@ export function CookPage() {
       { key: r.id, name: r.name, portions, seconds: Math.round((Date.now() - t0) / 1000) },
       {
         onSuccess: () => {
-          toast.show(t("ck.enjoy"), "success");
-          back.go();
+          haptic([8, 40, 14]);
+          setCooked(true);
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
       },
     );
 
+  if (cooked) return <CookDone r={r} onDone={back.go} />;
   return (
     <div className="bhm bhm-full">
       <div className="scr cook">

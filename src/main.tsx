@@ -38,7 +38,7 @@ import "./styles/live.css";
 import "./styles/home.css";
 import "./styles/swipe.css";
 import "./styles/hub.css";
-import "./styles/health.css";
+import "./styles/week.css";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/fraunces";
 import "./styles/glass.css";

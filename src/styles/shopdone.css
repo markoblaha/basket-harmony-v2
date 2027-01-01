@@ -97,7 +97,7 @@
 .bhm .sd-rt small { font-size: 13px; color: var(--sec); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bhm .sd-st { width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; }
 .bhm .sd-st .ico { width: 12px; height: 12px; }
-.bhm .sd-st.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, transparent); }
+.bhm .sd-st.yes { color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, transparent); }
 .bhm .sd-st.wn { color: var(--honey); background: color-mix(in srgb, var(--honey) 20%, transparent); }
 .bhm .sd-opt { flex: none; margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 12px 11px 14px; background: var(--card); box-shadow: var(--sh); border-radius: 18px; }
 .bhm .sd-opt .sd-rt b { -webkit-line-clamp: 1; font-size: 14.5px; }

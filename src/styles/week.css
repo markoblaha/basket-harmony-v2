@@ -1,0 +1,158 @@
+/*
+ * Týždeň (src/features/week): pás dní, plán a denník, návrh jedál, zloženie nákupov, koniec nákupu a varenia
+ * + rozdelenie do nákupov (SplitSheet). Jedna farba = farba témy. Nič tu nekarhá: čo nesedí, má len prázdny krúžok.
+ */
+/* ---------------------------------------------------------------- pás týždňa */
+.bhm .wkr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; padding: 0 4px; }
+.bhm .wkr-d { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 4px 0 0; border-radius: 16px; color: var(--fg); transition: transform 180ms cubic-bezier(.32, .72, 0, 1); }
+.bhm button.wkr-d:active { transform: scale(.94); }
+.bhm button.wkr-d:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.bhm .wkr-d > small { font-size: 13.5px; font-weight: 600; line-height: 1.2; color: var(--sec); text-transform: capitalize; }
+.bhm .wkr-d.now > small { color: var(--fg); font-weight: 750; }
+.bhm .wkr-p { position: relative; width: 100%; max-width: 54px; aspect-ratio: 1; border-radius: 15px; display: grid; place-items: center; background-color: color-mix(in srgb, var(--fg) 7%, transparent); background-size: cover; background-position: center; color: var(--acc); }
+.bhm .wkr-d.past:not(.cooked, .late, .ready, .listed, .todo) .wkr-p { background-color: transparent; }
+.bhm .wkr-d.now .wkr-p { box-shadow: inset 0 0 0 2px var(--fg); }
+.bhm .wkr-p > .ico { width: 17px; height: 17px; }
+.bhm .wkr-p > .em { width: 62%; height: 62%; }
+.bhm .wkr-dot { width: 5px; height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 34%, transparent); }
+/* ešte nie je nakúpené = jedlo je len tušené; nakúpené a uvarené má plnú farbu */
+.bhm .wkr-d:is(.todo, .listed, .late) .wkr-p[class*="pic-"]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--bg); opacity: .56; }
+.bhm .wkr-d.late .wkr-p[class*="pic-"]::after { opacity: .74; }
+.bhm .wkr-ok { position: absolute; z-index: 1; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 99px; display: grid; place-items: center; background: var(--ok); color: var(--bg); box-shadow: 0 0 0 2px var(--bg); }
+.bhm .wkr-ok .ico { width: 11px; height: 11px; }
+.bhm .wkr-p em { position: absolute; z-index: 1; left: -3px; top: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; font-size: 11.5px; font-weight: 700; line-height: 18px; font-style: normal; text-align: center; background: var(--fg); color: var(--bg); }
+.bhm .wkr-t { height: 16px; display: grid; place-items: center; color: var(--fg); }
+.bhm .wkr-t .ico { width: 15px; height: 15px; }
+.bhm .wkr-t.done { color: var(--sec); opacity: .7; }
+@media (prefers-reduced-motion: no-preference) {
+  .bhm .wkr-d.glow .wkr-ok { animation: wk-pop 520ms cubic-bezier(.34, 1.3, .64, 1) 620ms both; }
+  .bhm .wkd-ph { animation: wk-up 520ms cubic-bezier(.32, .72, 0, 1) both; }
+  .bhm .wkd-ok { animation: wk-pop 520ms cubic-bezier(.34, 1.3, .64, 1) 260ms both; }
+  .bhm .wkd :is(h1, .wkd-b > p, .wkd-w, .wkd-n) { animation: wk-up 460ms cubic-bezier(.32, .72, 0, 1) 160ms both; }
+  .bhm .wkd .wkd-w { animation-delay: 240ms; } .bhm .wkd .wkd-n { animation-delay: 320ms; }
+  .bhm .wks-p { animation: wk-in 300ms cubic-bezier(.32, .72, 0, 1) both; }
+  .bhm .sd.txt .sd-meal .sd-rm[class*="pic-"]::after { opacity: 0; transition: opacity 620ms ease-out calc(260ms + var(--i, 0) * 130ms); }
+}
+@keyframes wk-pop { from { transform: scale(.2); opacity: 0; } }
+@keyframes wk-up { from { transform: translateY(14px); opacity: 0; } }
+@keyframes wk-in { from { transform: scale(.86); opacity: 0; } }
+
+/* ---------------------------------------------------------------- Recepty → Týždeň */
+.bhm .wk-nav { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: center; gap: 8px; padding: 2px 0 4px; }
+.bhm .wk-nav > button { width: 46px; height: 46px; border-radius: 99px; display: grid; place-items: center; color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.bhm .wk-nav > button:disabled { opacity: .3; }
+.bhm .wk-nav > button .ico { width: 18px; height: 18px; }
+.bhm .wk-nav > div { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; text-align: center; }
+.bhm .wk-nav b { font-size: 20px; font-weight: 700; letter-spacing: -.5px; line-height: 1.2; }
+.bhm .wk-nav small { font-size: 14.5px; line-height: 1.3; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .wk-nav small::first-letter { text-transform: uppercase; }
+.bhm .wk-none { padding: 26px 16px; text-align: center; }
+.bhm .wk-trip > .rmain { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 4px 14px 4px 6px; text-align: left; color: var(--fg); }
+.bhm .wk-trip .wk-ti { flex: none; width: 34px; height: 34px; border-radius: 99px; display: grid; place-items: center; background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.bhm .wk-trip .wk-ti .ico { width: 17px; height: 17px; }
+.bhm .wk-trip.done .wk-ti { color: var(--ok); }
+.bhm .wk-trip .tx { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; flex-direction: row; }
+.bhm .wk-trip .tx > b { font-size: 16px; font-weight: 650; }
+.bhm .wk-trip .sub { font-size: 14.5px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .wk-trip .chev { flex: none; width: 15px; height: 15px; color: var(--sec); }
+.bhm .weekl .rmain .wk-s { display: block; }
+.bhm .wk-s .ico { display: inline-grid; width: 13px; height: 13px; margin-right: 5px; vertical-align: -1px; color: var(--ok); }
+
+/* ---------------------------------------------------------------- návrh jedál */
+.bhm .wks { display: flex; flex-direction: column; gap: 4px; }
+.bhm .wks-r { display: flex; align-items: center; gap: 9px; min-height: 68px; }
+.bhm .wks-r .dayc { flex: none; width: 34px; }
+.bhm .wks-r .th { flex: none; width: 56px; height: 56px; border-radius: 15px; }
+.bhm .wks-r .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bhm .wks-r .tx > b { font-size: 16px; font-weight: 650; line-height: 1.22; letter-spacing: -.2px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.bhm .wks-r .sub { font-size: 13.5px; line-height: 1.3; color: var(--sec); white-space: normal; }
+.bhm .wks-b { flex: none; width: 40px; height: 44px; margin: 0 -6px; border-radius: 99px; display: grid; place-items: center; color: var(--sec); }
+.bhm .wks-b .ico { width: 18px; height: 18px; }
+.bhm .wks-b:active { transform: scale(.9); }
+
+/* ---------------------------------------------------------------- z čoho sú nákupy */
+.bhm .wkm .wkm-t { flex-direction: column; align-items: flex-start; gap: 1px; }
+.bhm .wkm .wkm-t small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--sec); }
+.bhm .wkm-r { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 8px 14px; }
+.bhm .wkm-i { flex: none; width: 24px; height: 24px; border-radius: 99px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--fg) 26%, transparent); }
+.bhm .wkm-i.yes { background: var(--ok); color: var(--bg); box-shadow: none; }
+.bhm .wkm-i .ico { width: 13px; height: 13px; }
+.bhm .wkm-r .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.bhm .wkm-r b { font-size: 16px; font-weight: 600; line-height: 1.25; white-space: normal; }
+.bhm .wkm-r small { font-size: 13.5px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.bhm .wkm-n { flex: none; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bhm .wkm-s { padding: 12px 14px 6px; border-top: .5px solid var(--line); }
+.bhm .wkm-s > p { margin: 0 0 6px; font-size: 14.5px; color: var(--sec); }
+.bhm .wkm-s .row { padding: 0; }
+.bhm .wkm-s .rmain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; color: var(--fg); }
+.bhm .wkm-s .th { flex: none; width: 56px; height: 56px; border-radius: 15px; }
+.bhm .wkm-h { width: 100%; min-height: 46px; padding: 0 14px; display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--sec); }
+.bhm .wkm-h .ico { width: 13px; height: 13px; }
+.bhm .wkm-x { margin: 0; padding: 0 14px 14px; font-size: 14px; line-height: 1.5; color: var(--sec); }
+
+/* ---------------------------------------------------------------- koniec nákupu: nakúpené na jedlá */
+.bhm .sd-got { margin: 0; padding: 14px 14px 4px; font-size: 16.5px; font-weight: 700; letter-spacing: -.3px; text-align: left; box-shadow: inset 0 1px 0 var(--line); }
+.bhm .sd-row.sd-meal { grid-template-columns: 52px minmax(0, 1fr) 22px; }
+.bhm .sd-got + .sd-row { box-shadow: none; }
+.bhm .sd-meal .sd-rm { position: relative; width: 52px; height: 52px; border-radius: 14px; overflow: hidden; background-size: cover; background-position: center; }
+.bhm .sd-meal .sd-rm[class*="pic-"]::after { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+.bhm .sd-meal.miss .sd-rm[class*="pic-"]::after { opacity: .5; }
+.bhm .sd:not(.txt) .sd-meal .sd-rm[class*="pic-"]::after { opacity: .7; }
+.bhm .sd-rm.lf { color: var(--ok); } .bhm .sd-rm.lf .ico { width: 19px; height: 19px; }
+
+/* ---------------------------------------------------------------- koniec varenia */
+.bhm .scr.wkd { display: flex; flex-direction: column; height: 100%; background: var(--bg); }
+.bhm .wkd-b { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: calc(env(safe-area-inset-top, 0px) + 28px) 16px 20px; }
+.bhm .wkd-ph { position: relative; flex: none; width: min(62vw, 250px); aspect-ratio: 1; margin-bottom: 20px; border-radius: 34px; display: grid; place-items: center; background-size: cover; background-position: center; box-shadow: 0 26px 44px -24px rgb(0 0 0 / .7); }
+.bhm .wkd-ok { position: absolute; right: -8px; bottom: -8px; width: 52px; height: 52px; border-radius: 99px; display: grid; place-items: center; background: var(--ok); color: var(--bg); box-shadow: 0 0 0 5px var(--bg); }
+.bhm .wkd-ok .ico { width: 26px; height: 26px; }
+.bhm .wkd h1 { margin: 0; font-size: 30px; font-weight: 750; letter-spacing: -1px; line-height: 1.15; text-align: center; }
+.bhm .wkd-b > p { margin: 0; font-size: 17px; line-height: 1.35; color: var(--sec); text-align: center; text-wrap: balance; }
+.bhm .wkd-w, .bhm .wkd-n { width: 100%; max-width: 520px; display: flex; flex-direction: column; }
+.bhm .wkd-w { margin-top: 26px; gap: 2px; }
+.bhm .wkd-w > b { padding: 0 4px; font-size: 18px; font-weight: 700; letter-spacing: -.4px; }
+.bhm .wkd-w > small { padding: 0 4px; font-size: 14.5px; color: var(--sec); }
+.bhm .wkd-w .wkr { margin-top: 10px; }
+.bhm .wkd-n { margin-top: 16px; gap: 8px; }
+.bhm .wkd-n > small { padding: 0 4px; font-size: 14.5px; color: var(--sec); }
+.bhm .wkd-n > div { display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.bhm .wkd-n .th { flex: none; width: 56px; height: 56px; border-radius: 15px; }
+.bhm .wkd-n .tx { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bhm .wkd-n .tx > b { font-size: 16px; font-weight: 650; line-height: 1.25; }
+.bhm .wkd-n .sub { font-size: 14px; color: var(--sec); white-space: normal; }
+.bhm .wkd-a { flex: none; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 552px; margin: 0 auto; padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 16px); }
+
+/* ---------------------------------------------------------------- plán týždňa: viac jedál na deň */
+.bhm .weekl:not(.undated) .row > .rmain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.bhm .meal4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.bhm .meal4 .chip { justify-content: center; padding: 0 4px; min-width: 0; font-size: 14px; white-space: nowrap; }
+.bhm .sh-body > .search { flex: none; }
+html:root.g .bhm .weekl:not(.undated) .row:not(.gl-hero) > .rmain .th { width: 64px; height: 64px; border-radius: 16px; }
+.bhm .weekl:not(.undated) .rmain .tx > b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.bhm .wk-add { flex: none; width: 44px; height: 44px; margin-right: -4px; border-radius: 99px; display: grid; place-items: center; color: var(--acc); }
+.bhm .wk-add .ico { width: 18px; height: 18px; }
+.bhm .wk-n { margin: 0; padding: 0 12px 6px 62px; font-size: 13.5px; color: var(--sec); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- rozdelenie do nákupov */
+.bhm .sl-days { display: flex; flex-direction: column; gap: 8px; }
+.bhm .sl-wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.bhm .sl-wk .chip { justify-content: center; padding: 0; min-width: 0; }
+.bhm .tgrow > .sl-step { flex: none; flex-direction: row; align-items: center; gap: 0; }
+.bhm .sl-step button:disabled { opacity: .35; }
+.bhm .sl-trip { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.bhm .sl-h, .bhm .sl-m { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.bhm .sl-h .tx > b { font-size: 17px; }
+.bhm .sl-m .th { width: 44px; height: 44px; border-radius: 13px; flex: none; }
+.bhm .sl-m .tx, .bhm .sl-h .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.bhm .sl-m .tx > b { font-size: 15px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.bhm .sl-trip .sub { font-size: 13.5px; color: var(--sec); }
+.bhm .sl-n { display: flex; gap: 7px; font-size: 13.5px; line-height: 1.35; color: var(--sec); }
+.bhm .sl-n .ico { width: 17px; height: 17px; flex: none; }
+.bhm .sl-n.warn { color: var(--honey); }
+@media (max-width: 350px) {
+  html:root.g .bhm .weekl:not(.undated) .row:not(.gl-hero) > .rmain .th { width: 48px; height: 48px; border-radius: 13px; }
+  .bhm .weekl:not(.undated) .row > .rmain { gap: 9px; }
+  html:root.g .bhm .weekl:not(.undated) .row.gl-hero > .rmain .th { width: 56px; height: 56px; border-radius: 15px; }
+  html:root.g .bhm .weekl:not(.undated) .row.gl-hero > .rmain .tx > b { font-size: 19px; }
+  .bhm .weekl:not(.undated) .rmain .tx > b { overflow-wrap: normal; hyphens: auto; }
+}

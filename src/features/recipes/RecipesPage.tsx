@@ -1,37 +1,30 @@
 /**
  * Recepty – prenesené z mockupu 1:1 (prototyp/src/cookbook.jsx Recipes): Kniha receptov (hľadanie, kategórie,
  * rýchly výber, odporúčané, zdroje), Moje (pridať vlastný, obľúbené, pridané vami, naposledy varené)
- * a Plán týždňa (7 dní; chýbajúce suroviny jedným ťuknutím do nákupu).
+ * a Týždeň (jedlá a nákupy po dňoch, features/week/WeekPlan.tsx).
  */
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
-import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useListTitle } from "@/features/lists/useListTitle";
-import { useListEntries } from "./useListEntries";
 import { useProducts } from "@/features/analytics/api";
 import { useLists } from "@/features/lists/api";
-import { dayLabel, isoDay } from "@/features/lists/dates";
-import { shortDish } from "@/lib/dishName";
-import { errorMessage } from "@/lib/errors";
-import { formatDateTime, formatNumber, t, tn, type Key } from "@/i18n";
+import { isoDay } from "@/features/lists/dates";
+import { formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader, Seg, Tray } from "@/mockup/ui";
 import { useHelpFor } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
 import { Skeleton } from "@/components/ui";
-import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
+import { useFavorites, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
 import { ImportSheet, type RecipeSource } from "./ImportSheet";
-import { dayNutrition, interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, mergeIngredients } from "./logic";
+import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits } from "./logic";
 import { EMPTY, activeCount, passes, sortRecipes, useRecipeFilter, type RFilter } from "./filter";
 import { RecipeSearchBar } from "./RecipeFilter";
 import { MIN_SHOW } from "./catalog";
-import { RCATS, RCOLS, RCard, art, clearOnce, homeOf, isCheap, recipeRows, useRecipeFacts } from "./mk";
-import { PlanSheet } from "./sheets";
-import { SplitSheet, planDays, useSplit, type PlannedMeal } from "./SplitSheet";
-import { mealRank, type Meal } from "./split";
-import { useSettings } from "@/lib/settings";
+import { RCATS, RCOLS, RCard, art, isCheap, useRecipeFacts } from "./mk";
+import { WeekPlan } from "@/features/week/WeekPlan";
 import { PlanActions, planDayText, planSortKey } from "./PlanActions";
 import type { Recipe } from "./types";
 
@@ -88,7 +81,6 @@ export function RecipesPage() {
   const { household } = useHousehold();
   useHelpFor("recipes");
   const navigate = useNavigate();
-  const toast = useToast();
   const g = useTheme().style === "glass";
   const [params, setParams] = useSearchParams();
   const sec = (params.get("t") as Tab | null) ?? "discover";
@@ -108,15 +100,12 @@ export function RecipesPage() {
   const lists = useLists(household.id).data ?? [];
   const listName = useListTitle(household.id);
   const products = useProducts(household.id).data;
-  const planRecipes = usePlanRecipes(household.id);
-  const settings = useSettings();
-  const { facts, est, isHome } = useRecipeFacts(household.id, recipes.all, recipes.find);
+  const { facts } = useRecipeFacts(household.id, recipes.all, recipes.find);
   const [q, setQ] = useState(() => params.get("q") ?? "");
   const [query, setQuery] = useState(() => params.get("q") ?? "");
   const [more, setMore] = useState(0);
   const [voice, setVoice] = useState(false);
   const [importing, setImporting] = useState<RecipeSource | null>(null);
-  const [planDay, setPlanDay] = useState<string | null>(null);
   // panel akcií naplánovaného receptu
   const [planOpen, setPlanOpen] = useState<string | null>(null);
 
@@ -157,64 +146,12 @@ export function RecipesPage() {
     return () => window.clearTimeout(id);
   }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Plán týždňa
-  const today = new Date();
-  // Na deň môže byť viac jedál (raňajky, obed, večera…); recept, ktorý sa v knihe nenašiel, ostáva v pláne pod svojím názvom.
-  const days = planDays(today).map((x) => ({
-    ...x,
-    meals: plans
-      .filter((p) => p.status === "PENDING" && p.planned_on === x.k)
-      .sort((a, b) => mealRank(a.meal) - mealRank(b.meal) || a.created_at.localeCompare(b.created_at))
-      .map((p) => ({ p, r: recipes.find(p.recipe_key) })),
-  }));
-  const target = lists
-    .filter((l) => !l.completed_at)
-    .sort((a, b) => (a.planned_for ?? "9999").localeCompare(b.planned_for ?? "9999"))[0];
-  const planned = days.flatMap((x) => x.meals).filter((x): x is PlannedMeal => !!x.r);
-  // Ešte bez nákupu – tie sa dajú rozdeliť do nákupov; recept, ktorého suroviny už sú v nákupe, sa neponúka druhýkrát.
-  const loose = planned.filter((x) => !x.p.list_id || !lists.some((l) => l.id === x.p.list_id));
-  // Naplánované bez dňa (napr. suroviny pridané do nákupu) a neuvarené z minulých dní – aby nič nečakalo nevidno.
-  const todayK = isoDay(today);
-  const undated = plans.filter((p) => p.status === "PENDING" && !p.planned_on);
-  const overdue = plans.filter((p) => p.status === "PENDING" && !!p.planned_on && p.planned_on < todayK);
-  const [moving, setMoving] = useState<{ id: string; key: string } | null>(null);
+  const todayK = isoDay(new Date());
   // Naplánované (deň v pláne alebo suroviny v nákupe) – hore v Knihe, najbližšie prvé
   const listDay = (id: string | null) => (id ? lists.find((l) => l.id === id)?.planned_for : null);
   const pending = plans
     .filter((p) => p.status === "PENDING")
     .sort((a, b) => planSortKey(a, listDay(a.list_id)).localeCompare(planSortKey(b, listDay(b.list_id))));
-  // Suroviny naplánovaných receptov spolu (rovnaká surovina viacerých receptov = jeden riadok), bez toho, čo mám doma.
-  const plannedCart = loose.map((x) => ({ recipeId: x.r.id, portions: x.p.portions }));
-  const missingRows = mergeIngredients(plannedCart, recipes.find).filter((row) => !row.sources.every((s) => isHome(s.recipeId, row)));
-  const planEntries = useListEntries(household.id, target?.id);
-  const split = useSplit(loose);
-  const [splitOpen, setSplitOpen] = useState(false);
-  const addPlanned = async () => {
-    if (!target) return;
-    let items: Awaited<ReturnType<typeof planEntries>>;
-    try {
-      items = await planEntries(missingRows, plannedCart);
-    } catch (e) {
-      return toast.show(errorMessage(e), "error");
-    }
-    planRecipes.mutate(
-      {
-        listId: target.id,
-        newList: null,
-        items,
-        recipes: loose.map((x) => ({ key: x.r.id, name: x.r.name, portions: x.p.portions, day: x.p.planned_on, meal: x.p.meal, home: homeOf(recipeRows(x.r, x.p.portions, recipes.find, est, isHome)) })),
-      },
-      {
-        onSuccess: () => {
-          setSplitOpen(false);
-          clearOnce(loose.map((x) => x.r.id));
-          toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: listName(target) }), "success");
-          navigate("/", { state: { fresh: { list: target.id, recipe: loose[0]?.r.id ?? null } } });
-        },
-        onError: (e) => toast.show(errorMessage(e), "error"),
-      },
-    );
-  };
 
   // Odporúčania podľa nákupov porovnávajú celú knihu s kúpenými vecami (drahé) – vo voľnom čase po vykreslení.
   const [recom, setRecom] = useState<Recipe[]>([]);
@@ -531,118 +468,7 @@ export function RecipesPage() {
             </>
           )}
 
-          {sec === "plan" && (
-            <>
-              <p className="meta">{t("rk.planIntro")}</p>
-              <div className={`lst weekl${g ? " glass2" : ""}`}>
-                {days.map((x) => {
-                  const dayc = (
-                    <span className="dayc">
-                      <b>{x.i === 0 ? t("rk.today") : formatDateTime(x.d, { weekday: "short" })}</b>
-                      <small>{x.d.getDate()}.</small>
-                    </span>
-                  );
-                  if (!x.meals.length)
-                    return (
-                      <button type="button" key={x.k} className="row tap" onClick={() => setPlanDay(x.k)}>
-                        {dayc}
-                        <div className="tx">
-                          <span className="sub plan-empty">
-                            <I n="plus" w="bold" />
-                            {t("rk.pick")}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  const kcal = settings.nutrition ? dayNutrition(x.meals.map((m) => m.r)) : null;
-                  return (
-                    <Fragment key={x.k}>
-                      {x.meals.map(({ p, r }, mi) => {
-                        const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
-                        const miss = r ? recipeRows(r, p.portions, recipes.find, est, isHome).filter((y) => !y.home).length : 0;
-                        const inList = !!p.list_id && lists.some((l) => l.id === p.list_id);
-                        const state = inList ? t("rk.inTrip") : !r ? "" : miss ? t("rk.missN", { n: miss }) : t("rk.allHome");
-                        return (
-                          <div key={p.id} className={`row${x.i === 0 && mi === 0 ? " gl-hero" : ""}${mi ? " wk-more" : ""}`}>
-                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-haspopup="dialog">
-                              {mi ? <span className="dayc" aria-hidden="true" /> : dayc}
-                              <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
-                              <div className="tx">
-                                <b>{shortDish(p.recipe_name)}</b>
-                                <span className="sub">{[p.meal ? t(`meal.${p.meal as Meal}`) : "", r ? recipeTime(r) : "", state].filter(Boolean).join(" · ")}</span>
-                              </div>
-                            </button>
-                            {mi === x.meals.length - 1 && (
-                              <button type="button" className="wk-add" onClick={() => setPlanDay(x.k)} aria-label={t("rk.addMealAria", { day: x.i === 0 ? t("date.today") : formatDateTime(x.d, { weekday: "long" }) })}>
-                                <I n="plus" w="bold" />
-                              </button>
-                            )}
-                          </div>
-                        );
-                      })}
-                      {kcal && <p className="wk-n">{t("rk.dayNutri", { kcal: formatNumber(kcal.kcal), prot: formatNumber(kcal.protein) })}</p>}
-                    </Fragment>
-                  );
-                })}
-              </div>
-              {[
-                { title: t("rk.noDay"), rows: undated },
-                { title: t("rk.overdue"), rows: overdue },
-              ]
-                .filter((sct) => sct.rows.length > 0)
-                .map((sct) => (
-                  <Tray solo key={sct.title}>
-                    <div className="h2 sm">{sct.title}</div>
-                    <div className={`lst weekl undated${g ? " glass2" : ""}`}>
-                      {sct.rows.map((p) => {
-                        const r = recipes.find(p.recipe_key);
-                        const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
-                        const list = p.list_id ? lists.find((l) => l.id === p.list_id) : undefined;
-                        const miss = r ? recipeRows(r, p.portions, recipes.find, est, isHome).filter((x) => !x.home).length : 0;
-                        const sub = [
-                          p.planned_on ? t("rk.wasOn", { day: formatDateTime(`${p.planned_on}T12:00:00`, { weekday: "short", day: "numeric", month: "numeric" }) }) : null,
-                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: listName(list) })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ");
-                        return (
-                          <div key={p.id} className="row">
-                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-haspopup="dialog">
-                              <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
-                              <div className="tx">
-                                <b>{p.recipe_name}</b>
-                                {sub && <span className="sub">{sub}</span>}
-                              </div>
-                            </button>
-                            <Btn cls="soft sm" label={t("rk.setDay")} onClick={() => setMoving({ id: p.id, key: p.recipe_key })}>
-                              <I n="calendar-blank" />
-                              <span className="bl">{t("rk.setDay")}</span>
-                            </Btn>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </Tray>
-                ))}
-              {missingRows.length > 0 && split.trips.length > 0 && (
-                <div className={`card dockc${g ? " glass2" : ""}`}>
-                  <div className="grow">
-                    <div className="t1">{t("rk.planMissing", { items: tn("rk.ingredients", missingRows.length) })}</div>
-                    <div className="meta">{tn("sl.dock", split.trips.length, { days: split.trips.map((x) => dayLabel(x.day)).join(", ") })}</div>
-                  </div>
-                  <Btn cls="pri sm" onClick={() => setSplitOpen(true)}>
-                    {t("sl.open")}
-                  </Btn>
-                </div>
-              )}
-              {missingRows.length === 0 && planned.length > 0 && (
-                <p className="vnote">
-                  <I n="check-circle" />
-                  {t(planned.length > loose.length ? "rk.planAllSet" : "rk.planAllHome")}
-                </p>
-              )}
-            </>
-          )}
+          {sec === "plan" && <WeekPlan />}
         </div>
       </div>
       {voice && (
@@ -656,9 +482,6 @@ export function RecipesPage() {
         />
       )}
       <ImportSheet open={!!importing} source={importing ?? "photo"} onClose={() => setImporting(null)} />
-      <PlanSheet open={!!planDay} day={planDay} onClose={() => setPlanDay(null)} />
-      <SplitSheet open={splitOpen} onClose={() => setSplitOpen(false)} meals={loose} onAll={target && split.trips.length > 1 ? () => void addPlanned() : undefined} allLabel={target ? t("sl.all", { name: listName(target) }) : undefined} />
-      <PlanSheet open={!!moving} rid={moving?.key} planId={moving?.id} onClose={() => setMoving(null)} />
       <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
     </div>
   );

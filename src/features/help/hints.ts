@@ -9,7 +9,7 @@ export type Hint = { id: string; screen: string; sel: string; global?: boolean; 
 export const HINTS: Hint[] = [
   { id: "mic", screen: "home", sel: ".plus-btn", global: true, hand: true },
   { id: "tabs", screen: "home", sel: ".tabbar", global: true },
-  { id: "quick", screen: "home", sel: ".hqa" },
+  { id: "week", screen: "home", sel: ".wkr" },
   { id: "help", screen: "home", sel: ".nb .mebtn" },
   { id: "lcard", screen: "lists", sel: ".lcard" },
   { id: "lgo", screen: "lists", sel: ".lgo", hand: true },

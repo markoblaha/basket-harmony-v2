@@ -35,7 +35,7 @@ import { setHelp } from "@/features/help/state";
 /** Prepínače zobrazovania (uložené v zariadení, src/lib/settings.ts). Hlavné sú vždy vidno, ostatné pod „Rozšírené“. */
 type Toggle = [keyof Settings & string, Key, Key];
 const MAIN_TOGGLES: Toggle[] = [
-  ["health", "hl.set", "hl.setSub"],
+  ["health", "wk.set", "wk.setSub"],
   ["rowPrices", "more.set.prices", "more.set.pricesSub"],
   ["estimate", "more.set.estimate", "more.set.estimateSub"],
   ["packAsk", "more.set.packAsk", "more.set.packAskSub"],
@@ -300,7 +300,6 @@ export function MorePage() {
                 ))}
               </div>
             )}
-            {row("heart", t("hl.title"), t("hl.moreSub"), () => navigate("/health"))}
             {row("storefront", t("more.stores"), t("more.storesSub"), () => navigate("/more/stores"))}
             {row("bell", t("more.notifications"), t("more.notificationsSub"), () => navigate("/more/notifications"))}
             {row("translate", t("more.language.label"), undefined, undefined, <LanguagePicker />)}

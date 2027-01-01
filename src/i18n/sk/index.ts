@@ -18,9 +18,9 @@ import { skAn } from "./an";
 import { skHelp } from "./help";
 import { skLegal } from "./legal";
 import { skPlus } from "./plus";
-import { skHealth } from "./health";
+import { skWeek } from "./week";
 
-export const skModules = [skCommon, skMore, skVoice, skTrips, skAnalytics, skLists, skAuth, skReceipts, skRecipes, skLs, skAn, skHelp, skLegal, skPlus, skHealth, skErrors, skCategories] as const;
+export const skModules = [skCommon, skMore, skVoice, skTrips, skAnalytics, skLists, skAuth, skReceipts, skRecipes, skLs, skAn, skHelp, skLegal, skPlus, skWeek, skErrors, skCategories] as const;
 
 export const sk = {
   ...skCommon,
@@ -37,7 +37,7 @@ export const sk = {
   ...skHelp,
   ...skLegal,
   ...skPlus,
-  ...skHealth,
+  ...skWeek,
   ...skErrors,
   ...skCategories,
 } as const;

@@ -1,5 +1,5 @@
 /**
- * Panel akcií naplánovaného receptu (Domov, Recepty → Naplánované, Plán týždňa).
+ * Panel akcií naplánovaného receptu (Domov, Recepty → Naplánované, Týždeň).
  *
  * Hlavička: fotka, názov, deň a nákup. Hlavná akcia Variť, potom Otvoriť recept, Otvoriť nákup, Zmeniť deň,
  * Označiť ako uvarené a Odstrániť z plánu. Odstránenie ukáže suroviny receptu v nákupe (nekúpené predvolene

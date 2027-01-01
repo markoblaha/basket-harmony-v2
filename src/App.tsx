@@ -57,7 +57,6 @@ function usePreloadPages() {
 const more = () => import("@/features/more/MorePage");
 const settings = () => import("@/features/more/SettingsPages");
 const MorePage = page(more, "MorePage");
-const HealthPage = page(() => import("@/features/health/HealthPage"), "HealthPage");
 const HouseholdPage = page(() => import("@/features/more/HouseholdPage"), "HouseholdPage");
 const NotificationsPage = page(settings, "NotificationsPage");
 const StoresPage = page(settings, "StoresPage");
@@ -160,7 +159,7 @@ export function App() {
           <Route path="analytics/product/:id" element={<ProductPage />} />
           <Route path="analytics/kind/:key" element={<KindPage />} />
           <Route path="analytics/sizes" element={<SizesPage />} />
-          <Route path="health" element={<HealthPage />} />
+          <Route path="health" element={<Navigate to="/recipes?t=plan" replace />} />
           <Route path="more" element={<MorePage />} />
           <Route path="more/household" element={<HouseholdPage />} />
           <Route path="more/notifications" element={<NotificationsPage />} />
