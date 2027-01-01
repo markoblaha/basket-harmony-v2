@@ -344,6 +344,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "li.notHereYet": "You haven't bought it at {store} yet.",
   "li.refineProduct": "Pick a different product below under Refine.",
   "li.usual": "Usual price",
+  "li.shopPrice": "This product isn't on any of your receipts yet. The estimate uses the Košík.sk online price ({product}, {date}), adjusted to what you usually pay. Your own price replaces it after the first receipt.",
   "li.perPack": "per {size}",
   "li.avgNoteKinds": "Average of {k} purchases of {n} kinds",
   "li.avgNote": "Average of {k} purchases",

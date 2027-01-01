@@ -7,7 +7,10 @@ import { useQueries } from "@tanstack/react-query";
 import { emojiFor, listStoreKey, storeKeyOf } from "@/mockup/kit";
 import { itemsQuery, useItemCatalog, useItems, type Item } from "./api";
 import { priceQty } from "./amounts";
-import { foodHint, foodHintOf } from "./foodHint";
+import { FOODS } from "@/features/recipes/foods";
+import { itemNeeds } from "@/features/recipes/logic";
+import { foodHint, foodHintOf, foodKeyOf, portionG } from "./foodHint";
+import { buildShopBook, type ShopBook, type ShopFood } from "./shopPrices";
 import { estimate, resolveName, type Estimate, type FoodHint, type ItemCatalog, type Resolved } from "./itemCatalog";
 import { listTotals, type Totals } from "./totals";
 
@@ -23,6 +26,24 @@ export type Estimator = {
   est: (item: EstItem, storeKey: string | null) => Estimate | null;
   /** 3D ikona položky; pri značke podľa jej druhu („Pilsner Urquell“ → pivo). */
   emoji: (name: string, categoryId?: string | null) => string;
+};
+
+/** Údaje potraviny pre ceny z e-shopu: predáva sa na váhu, kategória, bežné balenie. */
+function shopFood(key: string): ShopFood | null {
+  const f = FOODS[key];
+  return f ? { loose: f.loose, cat: f.cat, pack: f.pack?.g ?? f.pack?.ml ?? f.pack?.ks ?? null } : null;
+}
+
+/**
+ * Časť inej potraviny: žĺtok sa nekupuje, kupujú sa vajcia. Ráta sa len použitá časť (2 žĺtky = 2 vajcia z balenia),
+ * lebo celé vajcia či citrón bývajú v tom istom recepte aj samostatne a zaplatili by sa dvakrát.
+ */
+const PART_OF: Record<string, { food: string; per: number }> = {
+  zltok: { food: "vajce", per: 1 }, bielok: { food: "vajce", per: 1 },
+  citron_kora: { food: "citron", per: 1 }, pomarancova_kora: { food: "pomaranc", per: 1 },
+  ryza_varena: { food: "ryza", per: 0.4 },
+  // vývar z kocky: 10 g bujónu na 500 ml
+  vyvar: { food: "bujon", per: 0.02 },
 };
 
 /** Potravina položky pre odhad: zo suroviny receptu (needs.f), inak podľa názvu položky alebo rozpoznaného názvu. */
@@ -50,11 +71,34 @@ export function estimatorFor(catalog: ItemCatalog | undefined): Estimator {
     if (!cache.has(name)) cache.set(name, resolveName(catalog, name));
     return cache.get(name)!;
   };
+  let shop: ShopBook | null = null;
+  const shopBook = () => (catalog?.shop?.length ? (shop ??= buildShopBook(catalog.shop, shopFood, resolve)) : null);
   const est = (item: EstItem, storeKey: string | null) => {
     const r = resolve(item.name);
-    if (!r) return null;
     const q = priceQty({ ...item, category_id: item.category_id ?? null });
-    return estimate(r, q.quantity, q.unit, storeKey, storeKeyOf, Date.now(), itemHint(item, r.label));
+    const needs = itemNeeds(item);
+    // iný výrobok než potravina (čerstvý tymian, cherry paradajky – kľúč „x:“) sa hľadá podľa názvu
+    const key = needs?.some((n) => n.k.startsWith("x:")) ? null : (q.food ?? foodKeyOf(item.name));
+    const base = itemHint(item, r?.label);
+    const hint = base && q.food ? { ...base, recipe: true, pieceG: portionG(q.food) } : base;
+    const book = shopBook();
+    // bežné balenie z obchodu je presnejšie než to z databázy potravín (veľkosť z bločku má vždy prednosť)
+    const size = key ? book?.size(key) : null;
+    const own = r ? estimate(r, q.quantity, q.unit, storeKey, storeKeyOf, Date.now(), hint && size ? { ...hint, pack: size } : hint) : null;
+    // cena z bločku má prednosť, e-shop dopĺňa len to, čo domácnosť ešte nekúpila
+    return own ?? (key && PART_OF[key] ? partOf(key, q.quantity, q.unit, storeKey) : (book?.estimate(item.name, key, q.quantity, q.unit, hint) ?? null));
+  };
+  const partOf = (key: string, quantity: number | null, unit: string | null, storeKey: string | null): Estimate | null => {
+    const { food, per } = PART_OF[key]!;
+    const name = FOODS[food]!.name;
+    const g = quantity && unit && unit !== "ks" ? (foodHintOf(key)?.grams(quantity, unit) ?? null) : null;
+    const pieceG = FOODS[key]!.g;
+    if (!pieceG) return est({ name, quantity: g ? g * per : null, unit: g ? "g" : null }, storeKey);
+    const n = Math.max(1, Math.ceil((g != null ? g / pieceG : (quantity ?? 1)) * per - 1e-9));
+    const e = est({ name, quantity: n, unit: "ks" }, storeKey);
+    if (!e || e.perKg || !e.size?.ks) return e;
+    const share = n / ((e.packs ?? 1) * e.size.ks);
+    return share < 1 ? { ...e, v: e.v * share, lo: e.lo * share, hi: e.hi * share, approx: true } : e;
   };
   const emoji = (name: string, categoryId?: string | null) => {
     const r = resolve(name);

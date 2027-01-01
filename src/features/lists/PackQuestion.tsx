@@ -301,7 +301,7 @@ export function usePackPlan(sessionId: string, enabled: boolean, compute: () => 
 
 /** Výrobok odhadu bez známej veľkosti balenia (balený, nie vážený) – dá sa spresniť. */
 export const packUnknown = (e: Estimate | null): e is Estimate =>
-  !!e && !e.perKg && !e.price.weighed && !(e.price.product.size_value && e.price.product.size_value > 0);
+  !!e && !e.price.shop && !e.perKg && !e.price.weighed && !(e.price.product.size_value && e.price.product.size_value > 0);
 
 /**
  * Detail položky: „Spresniť veľkosť balenia“ – zapíše veľkosť priamo k výrobku, s ktorým odhad počíta

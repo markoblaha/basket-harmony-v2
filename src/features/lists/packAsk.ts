@@ -109,7 +109,7 @@ export function packCandidates<T extends EstItem & { id: string }>(
     const es = grp.items.map((it) => ({ it, e: est(it) }));
     const hit = es.find((x) => x.e?.how === "need") ?? es.find((x) => x.e);
     const e = hit?.e;
-    if (!hit || !e || e.price.weighed || e.perKg) continue;
+    if (!hit || !e || e.price.shop || e.price.weighed || e.perKg) continue;
     const p = e.price.product;
     if (p.size_value != null && p.size_value > 0) continue;
     // bežne na kusy alebo na váhu (šalát, paradajky, rožky): balenie v g/ml nemá zmysel

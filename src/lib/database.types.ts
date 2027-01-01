@@ -474,6 +474,7 @@ export type Database = {
       accept_invitation: { Args: { p_token: string }; Returns: string };
       accept_request: { Args: { p_request_id: string }; Returns: Json };
       ai_allow: { Args: { p_household_id: string; p_fn: string }; Returns: undefined };
+      shop_catalog: { Args: Record<PropertyKey, never>; Returns: Json };
       item_catalog: { Args: { p_household_id: string }; Returns: Json };
       health_data: { Args: { p_household_id: string }; Returns: Json };
       save_list_estimate: {

@@ -771,12 +771,12 @@ export function stepTimers(text: string, fallback?: number | null): StepTimer[] 
 /** Podiel surovín, ktorých cenu musí appka poznať, aby cenu vôbec ukázala (pokyn majiteľa 25. 11.). */
 export const PRICE_COVERAGE = 0.9;
 /**
- * Cena surovín len pri dostatočných údajoch: aspoň 90 % riadkov má známu cenu. Riadok bez množstva
- * („smotana na podávanie“) ceniť nevieme, preto sa ráta ako neznámy. Inak 0 – radšej nič ako zavádzajúce číslo.
+ * Cena surovín len pri dostatočných údajoch: aspoň 90 % riadkov má známu cenu, inak 0 – radšej nič ako zavádzajúce
+ * číslo. Riadok bez množstva („olivový olej podľa potreby“) sa ráta ako jeden bežný nákup, rovnako ako v zozname.
  */
-export function fullCost(rows: { cost: number; qty: number }[]) {
+export function fullCost(rows: { cost: number }[]) {
   if (!rows.length) return 0;
-  const priced = rows.filter((x) => x.qty > 0 && x.cost > 0);
+  const priced = rows.filter((x) => x.cost > 0);
   return priced.length / rows.length >= PRICE_COVERAGE ? priced.reduce((s, x) => s + x.cost, 0) : 0;
 }
 

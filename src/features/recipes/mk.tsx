@@ -12,7 +12,7 @@ import { useBack } from "@/components/navStack";
 import { Back, E, I } from "@/mockup/ui";
 import { Btn, eur, recipeArt } from "@/mockup/kit";
 import { useEstimator, type Estimator } from "@/features/lists/estimate";
-import { buyPlan, fullCost, mergeIngredients, recipeTime, type Row } from "./logic";
+import { buyPlan, fullCost, mergeIngredients, needsOf, recipeTime, type Row } from "./logic";
 import { STAPLE_KEYS } from "./foods";
 import { TAXONOMY } from "./catalog";
 import type { Recipe } from "./types";
@@ -243,7 +243,8 @@ export { fullCost, PRICE_COVERAGE } from "./logic";
 export function recipeRows(r: Recipe, portions: number, find: (id: string) => Recipe | undefined, est: Estimator, isHome: HomeFn): IngRow[] {
   return mergeIngredients([{ recipeId: r.id, portions }], find).map((row) => {
     const plan = buyPlan(row);
-    const e = est.est({ name: plan.name, quantity: plan.qty, unit: plan.unit }, null);
+    // cena z presnej potreby receptu – to isté číslo, aké ukáže nákupný zoznam po pridaní receptu
+    const e = est.est({ name: plan.name, quantity: plan.qty, unit: plan.unit, category_id: plan.cat, needs: needsOf(row) }, null);
     return { ...row, home: isHome(r.id, row), pantry: inPantry(isHome.pantry, row), cost: e?.v ?? 0, plan };
   });
 }

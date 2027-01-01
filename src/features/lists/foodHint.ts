@@ -45,6 +45,22 @@ export function foodHint(name: string): FoodHint | null {
   hintCache.set(name, hint);
   return hint;
 }
+/**
+ * Bežná hmotnosť kusa, keď recept píše kusy („4 kuracie prsia“, „28 krídeliek“, „32 olív“) a databáza potravín ju
+ * nemá. Len na odhad ceny položiek z receptov – bez toho by sa 28 krídeliek rátalo ako 28 kg a 32 olív ako 32 balení. Nie je to údaj
+ * z receptu a výživa sa z neho nepočíta.
+ */
+const PORTION: Record<string, number> = {
+  kuracie_kridla: 90, morcacie_kridla: 300, morcacie_stehno: 400, kralik: 1800, bravcova_panenka: 500, pstruh: 300,
+  prazma: 400, morsky_vlk: 400, makrela: 300, stuka: 1000, treska: 150, tuniak: 150, bravcove_stehno: 150, salvia: 1, kari_listy: 1,
+  sunka: 20, sunka_serrano: 15, slanina: 15, salama: 8, losos: 150, losos_udeny: 25, susene_paradajky: 8, sampinony: 20, olivy: 4,
+  lad: 20, sparga: 25, lasagne: 18, susene_slivky: 8, brie: 120, halloumi: 30, ancovicky: 5,
+};
+/** Hmotnosť kusa pre potrebu receptu: z databázy potravín, inak bežná porcia (mäso a ryby 200 g). */
+export const portionG = (key: string): number | null => {
+  const f = FOODS[key];
+  return f ? (f.g ?? PORTION[key] ?? (f.loose && f.cat === "meat_fish" ? 200 : null)) : null;
+};
 const keyCache = new Map<string, FoodHint | null>();
 /** Potravina podľa kľúča (surovina z receptu ho pozná presne – needs.f), bez hádania podľa názvu. */
 export function foodHintOf(key: string): FoodHint | null {

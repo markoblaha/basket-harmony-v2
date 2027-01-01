@@ -1529,6 +1529,20 @@ begin
   -- ---------------------------------------------------------------- anonym
   execute 'reset role';
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  -- cenník e-shopu: prihlásený ho číta len cez funkciu, tabuľky ani sťahovanie mu nepatria
+  execute 'set local role authenticated';
+  err := null;
+  begin
+    if jsonb_typeof(public.shop_catalog()) = 'array' then report := report || E'ok: cenník e-shopu pre prihláseného\n';
+    else report := report || E'FAIL: shop_catalog\n'; fails := fails + 1; end if;
+  exception when others then report := report || 'FAIL: shop_catalog -> ' || sqlerrm || E'\n'; fails := fails + 1; end;
+  begin select count(*) into n from public.shop_products; exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: tabuľka výrobkov e-shopu je zamknutá\n';
+  else report := report || 'FAIL: shop_products -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null;
+  begin perform public.dispatch_shop_prices(1); exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: používateľ nespustí sťahovanie cien\n';
+  else report := report || 'FAIL: dispatch_shop_prices -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   execute 'set local role anon';
   err := null;
   begin select count(*) into n from public.households; exception when others then err := sqlerrm; end;
@@ -1550,6 +1564,10 @@ begin
   begin perform public.item_catalog(h); exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: neprihlásený nevidí katalóg položiek\n';
   else report := report || 'FAIL: anonym item_catalog -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
+  err := null;
+  begin perform public.shop_catalog(); exception when others then err := sqlerrm; end;
+  if err like 'permission denied%' then report := report || E'ok: neprihlásený nevidí cenník e-shopu\n';
+  else report := report || 'FAIL: anonym shop_catalog -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   err := null;
   begin perform public.prepare_account_deletion(); exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: neprihlásený nespustí zmazanie účtu\n';

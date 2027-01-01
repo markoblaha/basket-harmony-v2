@@ -5,10 +5,12 @@
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
+import { reportError } from "@/lib/errorReport";
 import type { Json, Row } from "@/lib/database.types";
 import { guessCategory } from "@/lib/categories";
 import { uploadReceipt } from "@/features/receipts/api";
 import { buildCatalog, type CatProduct, type ItemCatalog } from "./itemCatalog";
+import type { ShopKind } from "./shopPrices";
 
 export type ShoppingList = Row<"shopping_lists">;
 export type Item = Row<"shopping_list_items">;
@@ -663,10 +665,13 @@ export function catalogQuery(householdId: string) {
     staleTime: 10 * 60_000,
     retry: false,
     queryFn: async (): Promise<ItemCatalog> => {
-      const { data, error } = await supabase.rpc("item_catalog", { p_household_id: householdId });
+      const [{ data, error }, shop] = await Promise.all([supabase.rpc("item_catalog", { p_household_id: householdId }), supabase.rpc("shop_catalog")]);
       if (error) throw error;
+      // ceny e-shopu len dopĺňajú bločky – výpadok odhad nezastaví, zapíše sa do hlásení chýb
+      if (shop.error) reportError("promise", shop.error);
       const rows = (data ?? []) as unknown as CatProduct[];
-      return buildCatalog(rows.map((p) => ({ ...p, buys: p.buys.map((b) => ({ ...b, t: Number(b.t), q: b.q == null ? null : Number(b.q), z: b.z == null ? null : Number(b.z) })) })));
+      const cat = buildCatalog(rows.map((p) => ({ ...p, buys: p.buys.map((b) => ({ ...b, t: Number(b.t), q: b.q == null ? null : Number(b.q), z: b.z == null ? null : Number(b.z) })) })));
+      return { ...cat, shop: (shop.data ?? []) as unknown as ShopKind[] };
     },
   };
 }

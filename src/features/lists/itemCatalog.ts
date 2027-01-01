@@ -10,6 +10,7 @@
  *  inak sa položka pridá presne tak, ako je napísaná, bez ceny.
  */
 import { formatNumber } from "@/i18n";
+import type { ShopKind } from "./shopPrices";
 
 /**
  * Nákup z bločku (item_catalog): d deň, s obchod, k kľúč obchodu, t zaplatené za riadok, q množstvo
@@ -78,7 +79,7 @@ const qual = (toks: string[]) => toks.filter((t) => t.length > 2 && !FILL.has(t)
  * Zhoda slov: rovnaké slovo = 2, iný pád toho istého slova („mlieka“/„mlieko“, „banán“/„banány“) = 1.
  * Prídavné meno nie je to isté („smotanová nátierka“ nie je smotana).
  */
-function wordScore(w: string, t: string): number {
+export function wordScore(w: string, t: string): number {
   if (w === t) return 2;
   if (w.length < 4 || t.length < 4 || Math.abs(w.length - t.length) > 1) return 0;
   const n = Math.max(4, Math.min(w.length, t.length) - 2);
@@ -95,6 +96,8 @@ export type ItemCatalog = {
   kinds: Group[];
   names: Group[];
   brands: BrandGroup[];
+  /** Ceny e-shopu pre položky bez bločku (shop_catalog); bez nich odhad funguje len z bločkov. */
+  shop?: ShopKind[];
 };
 
 function groupBy(products: CatProduct[], keyOf: (p: CatProduct) => string | null, labelOf: (p: CatProduct) => string): Group[] {
@@ -379,6 +382,8 @@ export type Price = {
   /** Nákupy vybraného výrobku (zoradené od najstaršieho), z ktorých sa ráta bežný nákup a záloha. */
   buys: Buy[];
   history: { d: string; s: string; p: number }[];
+  /** Cena nie je z bločku, ale z e-shopu (shopPrices.ts), upravená na cenovú hladinu domácnosti. */
+  shop?: boolean;
 };
 
 /** Krátky popis výrobku pri položke: „Pilos 250 g“, „Radegast 0,5 l“. */
@@ -478,6 +483,8 @@ export type FoodHint = {
   dens: number;
   /** Množstvo receptu v gramoch („3 lyžice“ → 45 g); null, keď sa jednotka nedá prepočítať (vetvička, list). */
   grams: (qty: number, unit: string) => number | null;
+  /** Množstvo je potreba receptu: „4 šalotky“ sú štyri kusy zo 400 g siete, nie štyri balenia. */
+  recipe?: boolean;
 };
 
 /**
@@ -611,6 +618,11 @@ export function estimate(
       const deposit0 = Math.round(depositPer(buys) * packs * 100) / 100;
       const s0 = scale(packs);
       return { v: s0.v + deposit0, lo: s0.lo + deposit0, hi: s0.hi + deposit0, price, perKg: false, packs, size: { ks: per }, how, approx, deposit: deposit0 };
+    } else if (food?.recipe && size && (food.pieceG ? food.pieceG <= (size.g ?? size.ml!) * 0.6 : pieces >= 50)) {
+      // „300 kokosového mlieka“ (recept bez jednotky) sú gramy, nie 300 plechoviek
+      packs = ceilPacks(pieces * (food.pieceG ?? 1), size.g ?? size.ml!);
+      how = "need";
+      approx = true;
     } else {
       packs = Math.max(1, Math.round(pieces));
       how = "count";

@@ -156,7 +156,7 @@ export function RowInfo({ e, note, by, tail }: { e: Estimate | null; note?: stri
     <>
       {p ? (
         <span className="rcpt">
-          <I n="receipt" />
+          <I n={e!.price.shop ? "storefront" : "receipt"} />
           <span>{productTag(p)}</span>
         </span>
       ) : null}
@@ -219,7 +219,7 @@ export function EstHow({ e }: { e: Estimate }) {
   const sz = e.size ? (e.size.g ? fmtQty(e.size.g / 1000, "kg") : e.size.ml ? fmtQty(e.size.ml / 1000, "l") : e.size.ks ? fmtQty(e.size.ks, "ks") : null) : null;
   const parts: string[] = [];
   if (!e.perKg && e.packs && (e.how === "need" || e.how === "pieces")) parts.push(sz ? t("li.howPacks", { n: e.packs, size: sz }) : tn("li.howPacksN", e.packs));
-  if (e.approx) parts.push(e.perKg ? t("li.approxWeigh") : sz ? t("li.approxPack", { size: sz }) : t("li.approxNoSize"));
+  if (e.approx && !e.price.shop) parts.push(e.perKg ? t("li.approxWeigh") : sz ? t("li.approxPack", { size: sz }) : t("li.approxNoSize"));
   if (e.deposit > 0) parts.push(t("li.depositIncl", { v: eur(e.deposit) }));
   if (e.price.stale) parts.push(t("li.stalePrice"));
   return parts.length ? <p className="meta">{parts.join(" ")}</p> : null;
@@ -1325,7 +1325,8 @@ export function ItemSheet({
             )}
           </div>
           {e && <EstWhy e={e} />}
-          {up && (
+          {up?.shop && <p className="meta">{t("li.shopPrice", { product: productTag(up.product), date: shortDate(up.date) }).replace(/\.\.(\s|$)/, ".$1")}</p>}
+          {up && !up.shop && (
             <p className="meta">
               {t("li.withProduct", { product: productTag(up.product) })}{" "}
               {/* „2. 11.“ už končí bodkou – veta za dátumom by mala dve („2. 11..“) */}

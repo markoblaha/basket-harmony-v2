@@ -342,6 +342,7 @@ export const skLs = {
   "li.notHereYet": "V obchode {store} si to ešte nekupoval.",
   "li.refineProduct": "Iný výrobok vyberieš nižšie v Spresniť.",
   "li.usual": "Bežná cena",
+  "li.shopPrice": "Tento výrobok ešte nemáš na bločku. Odhad je podľa ceny v e-shope Košík.sk ({product}, {date}), upravenej na ceny, za aké bežne nakupuješ. Po prvom nákupe s bločkom ju nahradí tvoja cena.",
   "li.perPack": "za {size}",
   "li.avgNoteKinds": "Priemer z {k} nákupov {n} druhov",
   "li.avgNote": "Priemer z {k} nákupov",

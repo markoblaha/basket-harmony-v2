@@ -41,7 +41,8 @@ export function buildSnapshot(items: Item[], e: Pick<Estimator, "est" | "resolve
   const tot = listTotals(items, e.est, storeKey);
   const lines = items.slice(0, 300).map((it) => {
     const x = e.est(it, storeKey);
-    const ids = x ? [x.price.product.id, ...(e.resolve(it.name)?.members.map((m) => m.id) ?? [])] : [];
+    // výrobok z e-shopu domácnosť nemá – bloček sa nájde podľa slov názvu
+    const ids = x && !x.price.shop ? [x.price.product.id, ...(e.resolve(it.name)?.members.map((m) => m.id) ?? [])] : [];
     return { n: it.name, q: it.quantity, u: it.unit, v: x ? r2(x.v) : null, p: [...new Set(ids)].slice(0, MAX_PIDS) };
   });
   return { total: r2(tot.v), lo: r2(tot.lo), hi: r2(tot.hi), priced: Math.min(tot.priced, 500), items: Math.min(tot.n, 500), lines };
