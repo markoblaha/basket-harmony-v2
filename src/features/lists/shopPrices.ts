@@ -133,7 +133,7 @@ export function buildShopBook(kinds: ShopKind[], foodOf: (key: string) => ShopFo
       if (!e) return null;
       const body = e.v - e.deposit;
       const min = Math.min(up, pick.min * level), max = Math.max(up, pick.max * level);
-      return { ...e, lo: body * (min / up) + e.deposit, hi: body * (max / up) + e.deposit, approx: true, price: { ...e.price, min, max, shop: true, history: [] } };
+      return { ...e, lo: body * (min / up) + e.deposit, hi: body * (max / up) + e.deposit, approx: true, price: { ...e.price, min, max, shop: true, shopAdjusted: level !== 1, history: [] } };
     },
   };
 }

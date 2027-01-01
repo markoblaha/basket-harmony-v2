@@ -382,8 +382,10 @@ export type Price = {
   /** Nákupy vybraného výrobku (zoradené od najstaršieho), z ktorých sa ráta bežný nákup a záloha. */
   buys: Buy[];
   history: { d: string; s: string; p: number }[];
-  /** Cena nie je z bločku, ale z e-shopu (shopPrices.ts), upravená na cenovú hladinu domácnosti. */
+  /** Cena nie je z bločku, ale z e-shopu (shopPrices.ts). */
   shop?: boolean;
+  /** Cena e-shopu bola naozaj upravená (od 8 porovnateľných druhov z bločkov). */
+  shopAdjusted?: boolean;
 };
 
 /** Krátky popis výrobku pri položke: „Pilos 250 g“, „Radegast 0,5 l“. */

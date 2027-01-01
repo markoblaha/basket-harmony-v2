@@ -20,7 +20,7 @@ Prvé tri kapitoly sú bez programovania.
 - **Vo Výdavkoch** (nové) karta „Presnosť odhadu“. Po nákupe s bločkom ukáže, o koľko sa odhad líšil od toho, čo si
   za tie isté položky naozaj zaplatil. Veci kúpené navyše ukáže zvlášť.
 
-Všetky ceny sú **z bločkov tejto domácnosti**. Appka nepozná cenníky obchodov a nepoužíva ceny iných domácností.
+Ceny sú **z bločkov tejto domácnosti**. Čo domácnosť ešte nekúpila, má štartovaciu cenu z e-shopu (kapitola 11). Ceny iných domácností sa nepoužívajú.
 Keď si niečo nikdy nekúpil s bločkom, cenu nevie a povie to.
 
 ## 2. Ako sa počíta cena položky (pravidlá)
@@ -252,3 +252,32 @@ majiteľa, a **pred** nasadením appky. Inak nová appka volá funkcie, ktoré v
   pre každý bloček postaviť katalóg len z nákupov pred jeho dňom a porovnať `estimate` s riadkami bločku. Metódu
   opisuje kapitola 6.3. Dáta sa do repozitára neukladajú (osobné údaje, repozitár je verejný).
 - V appke: začni nákup → nahraj bloček k nákupu → Výdavky → „Presnosť odhadu“.
+
+## 11. Štartovacie ceny z e-shopu (1. 1. 2027)
+
+**Zadanie majiteľa:** nová domácnosť má hneď vidieť, koľko ju nákup približne vyjde. Ceny z e-shopu sú len na začiatok;
+skutočné ceny z bločkov ich postupne nahrádzajú každej domácnosti zvlášť. Rovnako sa má dať odhadnúť cena receptu.
+
+- *Zdroj:* Košík.sk, lebo jeho dáta nesú cenu, bežnú cenu, veľkosť, zálohu, výživu aj alergény. Tesco a Kaufland automat odmietajú – neobchádzame.
+- *Tok:* `tools/ceny/druhy.txt` (mapa 425 druhov) → `do-sql.py` → migrácia → `shop_kinds`. Cron `shop-prices` každých 20 minút overí jeden druh
+  (funkcia `shop-prices`, celé kolo asi 6 dní) a zapíše `shop_products`. Appka číta `shop_catalog()` spolu s `item_catalog`; keď cenník zlyhá, odhad beží ďalej z bločkov.
+- *Spoločný cenník sa neprepisuje.* Cena z bločku má prednosť v `estimate.ts` (`own ?? shop`), takže nákup jednej domácnosti nezmení cenu inej.
+- *Výber výrobku* (`shopPrices.ts`): lacnejšia značka (10. percentil) v bežnom balení, bežná cena bez akcie, bez BIO a veľkobalení.
+- *Cenová hladina:* od 8 druhov, ktoré má domácnosť na bločku aj e-shop v ponuke, sa ceny e-shopu násobia mediánom pomeru (0,6–1,1).
+- *Názov s ďalším slovom* („Jahody sušené mrazom“, „Telové mlieko“) cenu nedostane, kým to slovo nie je v názve výrobku.
+
+**Recepty.** `recipeRows` cení z presnej potreby (`needs`) – to isté číslo ako v zozname po pridaní. Kusy bez hmotnosti majú bežnú porciu
+(`PORTION` vo `foodHint.ts`, len na cenu, nie na výživu); žĺtok, bielok, kôra, varená ryža a vývar sa rátajú z vajca, citróna, ryže a bujónu (`PART_OF`).
+Surovina bez množstva sa ráta ako jeden nákup. Cena je za **celé balenia**, ktoré treba kúpiť, nie za spotrebovanú časť.
+
+**Meranie (1. 1. 2027):**
+
+| Čo | Výsledok |
+|---|---|
+| Recepty s cenou, len bločky skúšobnej domácnosti | 3 z 1 423 |
+| Recepty s cenou, nová domácnosť so štartovacími cenami | 1 347 z 1 423 (95 %) |
+| Cena druhu oproti ostrým bločkom (67 druhov) | do ±25 %: 42 %; s cenovou hladinou 51 % (merané na tej istej vzorke) |
+| Súčet tých istých druhov s cenovou hladinou | 1,06× skutočnosti |
+
+**Slabé miesta:** olivy, maliny, mandarínky a cottage sa líšia viac; sezónne druhy (slivky, čerešne, višne, kaleráb, rebarbora) nemajú v zime cenu a doplnia sa samy;
+asi 50 zriedkavých surovín Košík nemá. E-shop vracia najviac 30 výrobkov na kategóriu. Výživa a alergény výrobkov sú uložené, appka ich zatiaľ neukazuje.

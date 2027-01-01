@@ -1325,7 +1325,7 @@ export function ItemSheet({
             )}
           </div>
           {e && <EstWhy e={e} />}
-          {up?.shop && <p className="meta">{t("li.shopPrice", { product: productTag(up.product), date: shortDate(up.date) }).replace(/\.\.(\s|$)/, ".$1")}</p>}
+          {up?.shop && <p className="meta">{t("li.shopPrice", { product: productTag(up.product), date: shortDate(up.date) }).replace(/\.\.(\s|$)/, ".$1")}{up.shopAdjusted ? ` ${t("li.shopAdjusted")}` : ""}</p>}
           {up && !up.shop && (
             <p className="meta">
               {t("li.withProduct", { product: productTag(up.product) })}{" "}

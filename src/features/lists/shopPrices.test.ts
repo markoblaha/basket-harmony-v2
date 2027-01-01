@@ -58,6 +58,7 @@ describe("ceny z e-shopu", () => {
     expect(book(7).level).toBe(1);
     expect(book(8).level).toBeCloseTo(0.75);
     expect(book(8).estimate("Popcorn", null, null, null, null)!.v).toBeCloseTo(0.9);
+    expect(book(7).estimate("Popcorn", null, null, null, null)!.price.shopAdjusted).toBe(false);
   });
   it("uložený odhad neposiela id výrobku z e-shopu", () => {
     const it = { ...item("Popcorn"), id: "1" } as unknown as Parameters<typeof buildSnapshot>[0][number];
