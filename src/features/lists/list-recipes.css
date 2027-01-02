@@ -301,5 +301,6 @@
 .bhm .gk-x small { font-size: 12.5px; line-height: 1.2; color: var(--sec); font-variant-numeric: tabular-nums; }
 .bhm .gk-x em { font-style: normal; font-size: 12px; font-weight: 650; line-height: 1.2; color: var(--acc); }
 .bhm .gk-o > i { flex: none; font-size: 20px; color: var(--acc); }
+.bhm .gk-more { flex: 1 0 100%; margin: 6px 0 0 4px; font-size: 13px; font-weight: 650; color: var(--sec); }
 .bhm .gk-keep { flex: none; min-height: 48px; width: 100%; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .bhm .gk, .bhm .gk-scrim, .bhm .gk-o { animation: none; transition: none; } }

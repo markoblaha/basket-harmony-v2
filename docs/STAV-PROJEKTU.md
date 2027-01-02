@@ -6,9 +6,9 @@ Aktualizované 2. 1. 2027 (ceny takmer všetkých bežných potravín, okno pri 
 - Čo domácnosť ešte nemá na bločku, má cenu z Košík.sk; po prvom bločku ju nahradí skutočná. Vďaka tomu má cenu 95 % receptov (predtým takmer žiadny).
   Pravidlá, meranie a slabiny: `docs/ODHAD-CIEN.md`, kapitola 11. Mapa druhov: `tools/ceny/druhy.txt`.
 - **Pred zlúčením do `main`:** v ostrej DB spustiť `20270101180000_shop_prices.sql`, `20270101181000_shop_kinds_data.sql`, `20270101190000_shop_kinds_recipes.sql`,
-  `20270102120000_shop_kinds_all.sql` (druhy, oprava surovín 15 receptov),
+  `20270102120000_shop_kinds_all.sql` (druhy, oprava surovín 15 receptov), `20270102130000_shop_kinds_names_beers.sql` (názvy, značky pív),
   nasadiť funkciu `shop-prices` (bez overenia JWT, kontroluje tajný kľúč) a na prvé naplnenie dočasne pustiť `dispatch_shop_prices(4)` každú minútu (asi 4 hodiny).
-- **2. 1. 2027:** mapa má asi 960 druhov; pri všeobecnom názve („korenie“) okno s bublinami druhov a voľbou nechať názov; kačacie a husacie prsia a stehná
+- **2. 1. 2027:** mapa má asi 960 druhov; pri všeobecnom názve („korenie“) okno s bublinami druhov a voľbou nechať názov (asi 100 názvov, učí sa z bločkov a zoznamov vrátane značiek); kačacie a husacie prsia a stehná
   sú vlastné potraviny (predtým celá kačica či hus). Neoverené: okno s klávesnicou na skutočnom iPhone.
 - *Neoverené:* celý `core_test.sql` (spustené len nové kontroly cenníka); skutočný iPhone.
 

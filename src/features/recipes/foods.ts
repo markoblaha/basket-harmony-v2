@@ -433,7 +433,7 @@ Object.assign(FOODS, {
   ajvar: f("Ajvar", "pantry", [70, 1.5, 7, 6, 4, 0.5, 2.5, 1.3], { lyz: 20, pack: { g: 350 }, al: [] }), // priemer
   chilli_omacka: f("Pikantná chilli omáčka", "pantry", [110, 1, 25, 20, 0.5, 0.1, 1, 3], { lyz: 15, pack: { ml: 200 }, al: [] }), // priemer sweet chilli / hot sauce
   ustricova_omacka: f("Ustricová omáčka", "pantry", [51, 1.4, 11, 0, 0.3, 0.1, 0.3, 6.9], { lyz: 18, pack: { ml: 250 }, al: ["makkyse", "lepok", "soja"] }), // fdc 174531
-  salvia: f("Šalvia", "produce", [44, 1, 6, 0, 1.3, 0.7, 4, 0.03], { loose: true, al: [] }), // čerstvá
+  salvia: f("Šalvia", "produce", [44, 1, 6, 0, 1.3, 0.7, 4, 0.03], { g: 20, al: [] }), // čerstvá
   safran: f("Šafran", "pantry", [310, 11.4, 65, 0, 5.9, 1.6, 3.9, 0.4], { pack: { g: 1 }, al: [] }), // fdc 170934
   kari_listy: f("Kari listy", "produce", [108, 6, 18.7, 0, 1, 0.1, 6.4, 0.01], { loose: true, al: [] }), // čerstvé listy kari (curry leaves)
   piniove_oriesky: f("Píniové oriešky", "pantry", [673, 13.7, 13.1, 3.6, 68.4, 4.9, 3.7, 0.01], { lyz: 9, pack: { g: 50 }, al: ["orechy"] }), // fdc 170591

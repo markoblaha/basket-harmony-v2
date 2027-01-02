@@ -7,7 +7,7 @@ Smotana na varenie, Smotana | smotana | 3653 | | bezlakt|rastl|sojov|ovsen|kokos
 Kyslá smotana | kysla_smotana | 3657 | kysl | bezlakt
 Smotana na šľahanie | smotana_sladka | 3655 | | bezlakt|rastl|sprej
 Vajcia, Vajíčka | vajce | 3644 | vajc|vajic | bielk|melanz
-Droždie | drozdie | 3650 | drozd | sus
+Droždie, Čerstvé droždie | drozdie | 3650 | drozd | sus
 Jogurt | | 3561 | jogurt | dezert|napoj|protein|sojov|kokos|rastl | dairy_eggs
 Biely jogurt | jogurt_biely | 3563 | biel | greck|ovc|koz|bezlakt|skyr
 Grécky jogurt | jogurt_grecky | 3565 | | jahod|cucor|med|vanil|stracciat|malin|ovoc|broskyn|visn
@@ -49,12 +49,12 @@ Margarín, Rama | | 3585 | | pecenie | dairy_eggs
 Tuk na pečenie, Hera | tuk | 3588 | | fritov
 Majonéza | majoneza | 3662 | major|majon | vegan|cesnak|chilli|light
 Tatárska omáčka, Tatárka | tatarska | 3661 | | 
-Tofu | tofu | 3697 | tofu | 
+Tofu, Tofu natural | tofu | 3697 | tofu | 
 Rožok, Rožky | rozok | 2793 | rozok|rozk | slad|mak|orech|bezlep
 Žemľa, Kaiserka | zemla | 2794 | | bezlep
 Bageta | bageta | 2796 | baget | plnen|bezlep|cesnak
 Ciabatta | ciabatta | 2796 | ciabat | 
-Chlieb, Chleba | chlieb | 2801 | chlieb|bochnik | toast|bezlep|protein|knack|krehk
+Chlieb, Chleba, Pšenično-ražný chlieb | chlieb | 2801 | chlieb|bochnik | toast|bezlep|protein|knack|krehk
 Toastový chlieb, Toast | toastovy_chlieb | 2813 | | bezlep
 Hamburgerové žemle, Žemle na hamburger | | 2797 | | bezlep|hot dog | bakery
 Vianočka | vianocka | 2837 | vianoc | 
@@ -64,7 +64,7 @@ Strúhanka | struhanka | 2872 | struhank | panko|bezlep
 Panko strúhanka, Panko | | 2872 | panko | | pantry
 Lístkové cesto | listkove_cesto | 3418 | listk | bezlep
 Cesto na pizzu, Pizza cesto | | 3419 | | bezlep | deli_chilled
-Knedľa | knedla | 3415 | knedl | bryndz|ovoc|slad|jahod|slivk
+Knedľa, Kysnutá knedľa | knedla | 3415 | knedl | bryndz|ovoc|slad|jahod|slivk
 Banány | banan | 2979 | | susen
 Jablká | jablko | 2965 | jabl | 
 Hrušky | hrusky | 2966 | | 
@@ -80,12 +80,12 @@ Avokádo | avokado | 2980 | avok | guaca
 Ananás | | 2981 | anan | | produce
 Jahody | jahody | 3768 | jahod | 
 Čučoriedky | cucoriedky | 2983 | cucor | 
-Maliny | maliny | 2983 | malin | 
+Maliny, Čerstvé maliny | maliny | 2983 | malin | 
 Melón | | 2986 | | | produce
 Slivky | slivky | 2984 | slivk | 
-Zemiaky | zemiaky | 2915 | zemiak | batat|lupan
+Zemiaky, Konzumné zemiaky | zemiaky | 2915 | zemiak | batat|lupan
 Batat | batat | 2920 | batat|sladk | 
-Cibuľa | cibula | 2945 | cibul | cerven|jarn|salot|lahod|biela
+Cibuľa, Žltá cibuľa | cibula | 2945 | cibul | cerven|jarn|salot|lahod|biela
 Červená cibuľa | cervena_cibula | 2945 | cerven | 
 Šalotka | salotka | 2944 | salot | 
 Jarná cibuľka | cibulka_jarna | 2944 | jarn|lahod | 
@@ -107,12 +107,12 @@ Ružičkový kel | ruzickovy_kel | 2941 | ruzick |
 Kapusta, Biela kapusta | kapusta_biela | 2943 | biel|hlavk|kapust | cerven|cinsk|pak|kysl|spic
 Červená kapusta | kapusta_cervena | 2943 | cerven | 
 Kyslá kapusta | kapusta | 2901 | kapust | cerven
-Paradajky, Rajčiny | paradajky | 2905 | | cherry|kokt|susen|datl|strap
+Paradajky, Rajčiny, Čerstvé paradajky | paradajky | 2905 | | cherry|kokt|susen|datl|strap
 Cherry paradajky | | 2909 | | | produce
 Paprika | paprika | 2903 | papri | kapi|chilli|snack|mini
 Červená paprika | paprika_cervena | 2903 | cerven | kapi|mini|snack
 Štipľavá paprička, Chilli paprička | chilli_paprika | 2904 | | 
-Uhorka, Uhorka šalátová | uhorka | 2924 | uhork | naklad|snack|mini
+Uhorka, Uhorka šalátová, Šalátová uhorka | uhorka | 2924 | uhork | naklad|snack|mini
 Mini uhorky | | 2924 | snack|mini | | produce
 Cuketa | cuketa | 2925 | | 
 Baklažán | baklazan | 2926 | | 
@@ -120,7 +120,7 @@ Hokkaido, Tekvica | tekvica | 2958 | hokk|tekvic|dyn |
 Šalát, Ľadový šalát | salat_ladovy | 2951 | lad|hlavk|rimsk | 
 Rukola | rukola | 2952 | rukol | 
 Poľníček | polnicek | 2952 | valerian|polnic | 
-Špenát | spenat | 2953 | spenat | 
+Špenát, Listový špenát | spenat | 2953 | spenat | 
 Šampiňóny | sampinony | 3062 | sampi | 
 Hliva | hliva | 3062 | hliv | 
 Zázvor | zazvor | 2960 | zazvor | 
@@ -138,7 +138,7 @@ Kurča | kurca | 3113 | kur |
 Morčacie prsia | morcacie_prsia | 3121 | | 
 Morčacie stehno | morcacie_stehno | 3122 | | 
 Kuracia pečeň | kuracia_pecen | 3132 | pecie|pecen | 
-Kačica | kacica | 3128 | | prs|steh|pece|sadl
+Kačica, Celá kačica | kacica | 3128 | | prs|steh|pece|sadl
 Bravčové pliecko | pliecko | 3179 | plec|pliec | 
 Bravčové stehno | bravcove_stehno | 3179 | stehn | 
 Bravčová krkovička, Krkovička | krkovicka | 3180 | | marin
@@ -157,7 +157,7 @@ Hovädzia sviečkovica | hovadzie_svieckovica | 3165 | svieck |
 Hovädzia roštenka | hovadzia_rostenka | 3165 | rosten | 
 Teľacie mäso | telecie | 3170 | | pece|mlet
 Králik | kralik | 3136 | | 
-Losos | losos | 3240 | losos | uden
+Losos, Čerstvý losos | losos | 3240 | losos | uden
 Údený losos | losos_udeny | 3450 | losos | 
 Treska | treska | 3763 | tresk | obal|losos
 Pstruh | pstruh | 3201 | pstruh | 
@@ -184,7 +184,7 @@ Mrazené lesné ovocie, Mrazené ovocie | | 3769 | | | frozen
 Hranolky | | 3774 | hranol | batat | frozen
 Mrazená pizza, Pizza | | 3790 | | bezlep | frozen
 Rybie prsty | | 3764 | prst | | frozen
-Zmrzlina | zmrzlina | 3733 | | 
+Zmrzlina, Zmrzlina vo vaničke | zmrzlina | 3733 | | 
 Hladká múka, Múka | muka | 3869 | hlad | celozr|bezlep|spald
 Polohrubá múka | muka_polohruba | 3870 | poloh | celozr|spald
 Hrubá múka | muka_hruba | 3870 | hrub | poloh|celozr|spald
@@ -197,7 +197,7 @@ Práškový cukor | cukor_mly | 3884 | muck|prask|mlet |
 Trstinový cukor | | 3885 | trst | | pantry
 Vanilkový cukor | cukor_vanil | 3886 | vanil | 
 Škoricový cukor | skoricovy_cukor | 3886 | skoric | 
-Soľ | sol | 3954 | sol | 
+Soľ, Kuchynská soľ | sol | 3954 | sol | 
 Kypriaci prášok | prasok | 3892 | | 
 Sóda bikarbóna, Jedlá sóda | soda | 3894 | | 
 Kakao | kakao | 3890 | kakao | karob|granul
@@ -233,7 +233,7 @@ Basmati ryža, Ryža basmati | | 3981 | | | pantry
 Sushi ryža | | 3985 | | | pantry
 Šošovica | sosovica | 3989 | | 
 Suchá fazuľa | fazula_biela | 3990 | | 
-Cícer | cicer | 3992 | | 
+Cícer, Suchý cícer | cicer | 3992 | | 
 Kuskus | kuskus | 4031 | | 
 Bulgur | bulgur | 3994 | | 
 Pohánka | pohanka | 3996 | | 
@@ -461,10 +461,10 @@ Sušený kôpor | | 3941 | kopr|kopor | steril | pantry
 Sušená pažítka | | 3941 | pazit | | pantry
 Talianske bylinky, Talianske korenie | talianske_bylinky | 3960 | talian | | 
 Polievkové korenie | | 3941 | polievk | | pantry
-Medvedí cesnak | medvedi_cesnak | 3941 | medved | 
+Medvedí cesnak | | 3941 | medved | | pantry
 Morská soľ | | 3950 | morsk | | pantry
 Himalájska soľ | | 3951 | himal | | pantry
-Hrubozrnná soľ | | 3889 | hrubo | | pantry
+Hrubozrnná soľ | | 3889 | hrubo | ibiza | pantry
 Mlynček na korenie, Korenie v mlynčeku | | 3960 | ciern|farebn | | pantry
 Tekuté korenie, Maggi | tekute_korenie | 3965 | koren.*tekut|maggi kor | 
 # Omáčky, pasty, konzervy
@@ -976,3 +976,18 @@ Holandská omáčka | holandska_omacka | 4417 | holand |
 Mango čatní, Mango chutney | catni | 4417 | chutney | 
 Šunková saláma | salama | 3359 | sunkova |
 Kivi, Kiwi | | 2978 | kiwi|kivi | | produce
+# Značky pív pre okno „pivo“ (značky z bločkov domácnosti majú prednosť)
+Pilsner Urquell | | 4466 | pilsner | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Zlatý Bažant | | 4465 | bazant | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Radegast | | 4466 | radegast | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Šariš | | 4465 | saris | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Corgoň | | 4465 | corgon | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Velkopopovický Kozel, Kozel | | 4465 | kozel | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Staropramen | | 4466 | staropramen | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Krušovice | | 4466 | krusovic | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Heineken | | 4466 | heineken | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Budweiser Budvar, Budvar | | 4466 | budvar | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Gambrinus | | 4466 | gambrinus | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Urpiner | | 4466 | urpiner | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Smädný mních | | 4465 | smadny | [0-9] ?x|darcek|nealk|0,0 | alcohol
+Tmavé pivo | | 4470 | tmav | [0-9] ?x | alcohol

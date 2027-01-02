@@ -282,6 +282,9 @@ husacie prsia a stehná sa rátajú váhou z celej husi (`BY_WEIGHT`). Surovina 
 
 **Všeobecný názov pri pridávaní** („korenie“, „syr“, „mäso“): okno `GeneralPick.tsx` ponúkne druhy z `generalKinds.ts` – prvý je ten, čo domácnosť
 kupuje najčastejšie, inak bežne najčastejší; dole „Nechať len …“. Ťuk mimo, Esc aj Enter nechá názov, ako bol napísaný. Nový všeobecný názov = riadok v `GENERAL`.
+Učenie (`optionsFor`): body za nákup na bločku (po 90 dňoch polovičné) a polovičné za zápis do zoznamu (180 dní). Kúpené ide prvé, pri značkovom tovare
+značky („pivo“ → Radegast, Kozel). Značka sa ponúkne sama, len keď domácnosť pod ňou kupuje iba túto vec. Názov mimo `GENERAL` („maslo“) sa začne
+pýtať, keď domácnosť kupuje aspoň dve jeho značky či druhy.
 
 **Slabé miesta:** husacie prsia a stehná majú cenu za kilo celej husi, naozaj sú drahšie; olivy, maliny, mandarínky a cottage sa líšia viac; sezónne druhy (slivky, čerešne, višne, kaleráb, rebarbora) nemajú v zime cenu a doplnia sa samy;
 asi 50 zriedkavých surovín Košík nemá. E-shop vracia najviac 30 výrobkov na kategóriu. Výživa a alergény výrobkov sú uložené, appka ich zatiaľ neukazuje.

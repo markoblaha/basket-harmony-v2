@@ -313,6 +313,7 @@ export const skLs = {
   "gk.common": "najčastejšie",
   "gk.yours": "kupuješ najčastejšie",
   "gk.keep": "Nechať len „{name}“",
+  "gk.more": "Ďalšie možnosti",
   "li.asTyped": "pridať ako píšeš",
   "li.backToList": "Späť do zoznamu",
   "li.thisList": "Bez názvu",

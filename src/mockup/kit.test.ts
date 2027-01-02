@@ -25,6 +25,10 @@ describe("emojiFor – ikona podľa názvu", () => {
     expect(emojiFor("Hladká múka")).toBe("flour");
     expect(emojiFor("Červená cibuľa")).toBe("onion");
   });
+  it("druhy v okne nemajú cudzí obrázok", () => {
+    const want: Record<string, string> = { Radegast: "beer", Šampón: "lotion", "Čierny čaj": "tea", "Mletá káva": "coffee", "Smotana do kávy": "jar", "Mletý zázvor": "salt", Mandle: "chestnut", "Červená šošovica": "beans", "Kyslé uhorky": "jar", "Mini uhorky": "cucumber", "Arašidové maslo": "jar", Cestoviny: "spaghetti" };
+    for (const [n, e] of Object.entries(want)) expect(emojiFor(n), n).toBe(e);
+  });
   it("neznámy názov dostane ikonu kategórie", () => {
     expect(emojiFor("Xyz", "baby")).toBe("babybottle");
   });

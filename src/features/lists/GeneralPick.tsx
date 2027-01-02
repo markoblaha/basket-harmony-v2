@@ -3,7 +3,7 @@
  * Nič sa nestratí – ťuk mimo okna alebo Esc pridá názov tak, ako bol napísaný. Okno je vo viditeľnej časti obrazovky
  * nad klávesnicou a neberie poľu fokus (inak iPhone zavrie klávesnicu a okno pridávania).
  */
-import { useEffect, useRef, useState, type CSSProperties, type SyntheticEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type SyntheticEvent } from "react";
 import { createPortal } from "react-dom";
 import { t } from "@/i18n";
 import { E, I } from "@/mockup/ui";
@@ -61,15 +61,18 @@ export function GeneralPick({ name, emoji, options, onPick, onKeep }: { name: st
         </div>
         <div className="gk-b">
           {options.map((o, i) => (
-            <button type="button" key={o.name} className={`gk-o${i === 0 ? " top" : ""}`} style={{ "--i": Math.min(i, 9) } as CSSProperties} onClick={() => onPick(o)}>
-              <E k={o.emoji} s={i === 0 ? 38 : 28} />
-              <span className="gk-x">
-                {i === 0 && <em>{t(o.bought ? "gk.yours" : "gk.common")}</em>}
-                <b>{o.name}</b>
-                {o.price && <small>{o.price}</small>}
-              </span>
-              {i === 0 && <I n="plus" w="bold" />}
-            </button>
+            <Fragment key={o.name}>
+              {i > 0 && options[i - 1]!.bought && !o.bought && <h3 className="gk-more">{t("gk.more")}</h3>}
+              <button type="button" className={`gk-o${i === 0 ? " top" : ""}`} style={{ "--i": Math.min(i, 9) } as CSSProperties} onClick={() => onPick(o)}>
+                <E k={o.emoji} s={i === 0 ? 38 : 28} />
+                <span className="gk-x">
+                  {i === 0 && <em>{t(o.bought ? "gk.yours" : "gk.common")}</em>}
+                  <b>{o.name}</b>
+                  {o.price && <small>{o.price}</small>}
+                </span>
+                {i === 0 && <I n="plus" w="bold" />}
+              </button>
+            </Fragment>
           ))}
         </div>
         <button type="button" className="btn gk-keep" onClick={onKeep}>

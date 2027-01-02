@@ -25,8 +25,10 @@ import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { PackRefine, packUnknown } from "./PackQuestion";
 import { estPack, packLabel, type PackUnit } from "./packAsk";
 import { GeneralPick } from "./GeneralPick";
-import { generalOf, rankKinds } from "./generalKinds";
+import { optionsFor } from "./generalKinds";
 
+/** Pri viac všeobecných názvoch napísaných naraz sa okno s druhmi neotvára. */
+const MAX_ASKS = 3;
 /**
  * Bublina ukazuje cenu ako v obchode: tovar na váhu za kilo („2,68 €/kg“), balený balenie a jeho cena („1 l · 0,99 €“),
  * bez známeho balenia len odhad. Pri napísanom množstve („3 mlieka“) odhad za toľko, koľko sa pridá.
@@ -760,6 +762,7 @@ export function Composer({
   // Všeobecné názvy („korenie“) čakajú na výber druhu v okne; pri viacerých veciach naraz idú okná po jednom.
   type Ask = { name: string; quantity: number | null; unit: string | null; categoryId: string | null };
   const [asks, setAsks] = useState<Ask[]>([]);
+  const kindsOf = (name: string) => optionsFor(name, estimator.catalog, frequentQ.data);
   const answer = (a: Ask, pick: { name: string; categoryId: string | null } | null) => {
     haptic(8);
     setAsks((q) => q.slice(1));
@@ -776,7 +779,7 @@ export function Composer({
     if (b && b.st !== "on") return; // už pridané, bublina odchádza
     haptic(8);
     // napísané „korenie“: najprv otázka na druh (časté veci domácnosti sa nepýtajú, tie pozná)
-    if (modeRef.current === "type" && !b && generalOf(c.name)) {
+    if (modeRef.current === "type" && !b && kindsOf(c.name).length) {
       setAsks([{ name: c.name, quantity: c.q0, unit: c.q0 ? c.u : null, categoryId: c.cat }]);
       setTxt("");
       stopBursts();
@@ -966,9 +969,11 @@ export function Composer({
     }
     const before = now;
     const general: Ask[] = [];
+    // dlhý zápis naraz by otváral okno za oknom – vtedy sa pridá, čo je napísané (spresniť sa dá v detaile)
+    const ask = parts.filter((x) => kindsOf(x.name).length).length <= MAX_ASKS;
     for (const x of parts) {
       const l = label(x.name);
-      if (generalOf(x.name)) {
+      if (ask && kindsOf(x.name).length) {
         general.push({ name: cap(x.name.trim()), quantity: x.quantity, unit: x.unit, categoryId: l.categoryId });
         continue;
       }
@@ -1116,7 +1121,7 @@ export function Composer({
     ) : null;
 
   const asked = asks[0];
-  const askedKinds = asked ? generalOf(asked.name) : null;
+  const askedKinds = asked ? kindsOf(asked.name) : [];
 
   return (
     <div
@@ -1124,12 +1129,12 @@ export function Composer({
       ref={root}
       style={typing ? ({ top: vv ? vv.top : 0, height: vv ? vv.h : "100dvh" } as CSSProperties) : undefined}
     >
-      {asked && askedKinds && (
+      {asked && (
         <GeneralPick
           key={asks.length}
           name={asked.name}
           emoji={estimator.emoji(asked.name, asked.categoryId)}
-          options={rankKinds(askedKinds, cat).map((o) => {
+          options={askedKinds.map((o) => {
             const e = estimator.est({ name: o.name, quantity: null, unit: null }, listStore);
             return { ...o, emoji: estimator.emoji(o.name, o.categoryId), price: e ? bubblePrice(e, false) : null };
           })}
@@ -1251,6 +1256,7 @@ export function ItemSheet({
   const listName = useListTitle(householdId);
   const restore = useRestoreItem();
   const toast = useToast();
+  const frequent = useFrequentItems(householdId);
   const fail = (err: unknown) => toast.show(errorMessage(err), "error");
 
   if (!item) return null;
@@ -1262,9 +1268,9 @@ export function ItemSheet({
   const up = e?.price ?? null;
   const weighable = !r || u === "kg" || u === "l" || r.members.some((p) => p.buys.some((b) => /^(kg|g)$/i.test(b.u)));
   // všeobecný názov („korenie“) ponúkne rovnaké druhy ako okno pri pridávaní, ostatné to, čo domácnosť kupuje
-  const gen = generalOf(it.name);
-  const refs: { level: string; label: string; category: string | null }[] = gen
-    ? rankKinds(gen, estimator.catalog).map((o) => ({ level: "kind", label: o.name, category: o.categoryId }))
+  const kinds = optionsFor(it.name, estimator.catalog, frequent.data);
+  const refs: { level: string; label: string; category: string | null }[] = kinds.length
+    ? kinds.slice(0, 16).map((o) => ({ level: "kind", label: o.name, category: o.categoryId }))
     : estimator.catalog ? refinements(estimator.catalog, r, 8) : [];
   const setQty = (quantity: number) => update.mutate({ id: it.id, patch: { quantity } }, { onError: fail });
   const save = () => {

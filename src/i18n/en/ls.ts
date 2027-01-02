@@ -315,6 +315,7 @@ export const enLs: Record<keyof typeof skLs, string> = {
   "gk.common": "most common",
   "gk.yours": "you buy this most",
   "gk.keep": "Keep just “{name}”",
+  "gk.more": "More options",
   "li.asTyped": "add as typed",
   "li.backToList": "Back to list",
   "li.thisList": "Untitled",
