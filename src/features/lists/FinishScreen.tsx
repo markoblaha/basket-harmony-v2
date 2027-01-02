@@ -16,8 +16,7 @@ import { E, I, Toggle } from "@/mockup/ui";
 import { Btn, eur } from "@/mockup/kit";
 import { useDeleteItem, useFinishShopping, useSetReceiptLater, type AdditionRequest, type Item, type Session, type ShoppingList } from "./api";
 import type { Estimator } from "./estimate";
-import { TripMeals, TripNote } from "@/features/week/TripEnd";
-import { recipesOfItem, type TripRecipe } from "./recipeMarks";
+import { RecipeMark, recipesOfItem, type TripRecipe } from "./recipeMarks";
 
 /** Najviac toľko položiek padne do tašky; zvyšok ukáže krúžok „+N“. */
 const MAX_TOKENS = 7;
@@ -260,7 +259,7 @@ export function FinishScreen({
   const meta = [storeLabel, formatDateTime(now, { weekday: "long", day: "numeric", month: "numeric" }), formatDateTime(now, { hour: "2-digit", minute: "2-digit" })].join(" · ");
   const mins = Math.max(1, Math.round((now.getTime() - new Date(session.started_at).getTime()) / 60000));
   const missing = [...left, ...na];
-  const recipes = trip.map((r) => ({ r, miss: missing.filter((i) => recipesOfItem(i).includes(r.name)).map((i) => i.name.toLowerCase()) }));
+  const recipes = trip.slice(0, 3).map((r) => ({ r, miss: missing.filter((i) => recipesOfItem(i).includes(r.name)).map((i) => i.name.toLowerCase()) }));
   const cls = ["sd", celebrate ? "sd-cel" : "sd-man", st >= 1 && "s-toks", st >= 2 && "s-bag", st >= 4 && "s-done", st >= 5 && "txt", st >= 6 && "act", instant && "s-inst", fast && "fast", leaving && "out"]
     .filter(Boolean)
     .join(" ");
@@ -404,9 +403,20 @@ export function FinishScreen({
               )}
             </div>
           </div>
-          <TripMeals householdId={householdId} listId={list.id} meals={recipes} />
-          {/* jedna pravdivá veta o košíku (súkromný zoznam sa nepočíta) */}
-          {!list.is_private && <TripNote householdId={householdId} bought={bought} />}
+          {recipes.map(({ r, miss }) => (
+            <div className="sd-row" key={r.name}>
+              <span className="sd-rm">
+                <RecipeMark r={r} />
+              </span>
+              <span className="sd-rt">
+                <b>{r.name}</b>
+                <small>{miss.length ? t("sp.recipeMiss", { items: miss.join(", ") }) : t("sp.recipeAll")}</small>
+              </span>
+              <span className={`sd-st ${miss.length ? "wn" : "ok"}`} aria-hidden="true">
+                <I n={miss.length ? "warning" : "check"} w={miss.length ? "fill" : "bold"} />
+              </span>
+            </div>
+          ))}
           {pending.length > 0 && (
             <div className="sd-row">
               <span className="sd-rm wn">

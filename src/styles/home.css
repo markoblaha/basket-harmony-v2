@@ -208,6 +208,8 @@
 .bhm .hrow.hmiss .chev { color: var(--honey); }
 
 /* ---------------------------------------------------------------- rýchle akcie v paneli */
+.bhm .hgrp .hqa { gap: 8px; }
+.bhm .hgrp .hqab { border-radius: 22px; }
 
 /* ---------------------------------------------------------------- načítanie */
 /* Kostra Domova (Skeleton kind="home", len pri prvom otvorení bez údajov v telefóne) – rovnaké rozmery ako hotové

@@ -104,8 +104,8 @@ if (!EMAIL || !PASSWORD) {
     await expectPath(/^\/$/);
   });
 
-  await step("Domov → Celý týždeň → Recepty (Týždeň) → Späť → Domov", async () => {
-    await page.locator(".hgrp button", { hasText: "Celý týždeň" }).click();
+  await step("Domov → Plán týždňa → Recepty (plán) → Späť → Domov", async () => {
+    await page.locator(".hgrp button", { hasText: "Plán týždňa" }).click();
     await expectPath(/^\/recipes\?t=plan$/);
     await settle();
     await expectTab("Domov");

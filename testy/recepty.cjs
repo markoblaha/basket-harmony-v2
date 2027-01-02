@@ -130,7 +130,8 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
     const hero = page.locator(".hhero");
     await until(async () => /Palacinky/.test(await hero.innerText().catch(() => "")), "hlavná karta nie je Palacinky");
     const t = await hero.innerText();
-    expect(new RegExp(`${n1} polož`).test(t), `počet na Domove nesedí s DB (${n1}): ${t.replace(/\n/g, " | ")}`);
+    // hlavná karta má jedno číslo: cenu, a keď cena celého nákupu chýba, počet položiek (počet stráži krok v Nákupoch)
+    expect(new RegExp(`${n1} polož|~\\d+\\s€`).test(t), `na Domove nie je cena ani počet (${n1}): ${t.replace(/\n/g, " | ")}`);
     const rc = await planCard("Palacinky").innerText();
     expect(/Dnes/.test(rc), `recept na Domove nemá „Dnes“: ${rc.replace(/\n/g, " | ")}`);
   });
@@ -172,7 +173,7 @@ const TOMORROW = iso(new Date(Date.now() + 86_400_000));
     await until(async () => new RegExp(`${n2} polož`).test(await card.innerText()), `počet v Nákupoch nie je ${n2}`);
     await tab("Domov");
     const hero = page.locator(".hhero");
-    await until(async () => { const h = await hero.innerText(); return /Smash burger/.test(h) && /Palacinky/.test(h) && new RegExp(`${n2} polož`).test(h); }, "hlavná karta na Domove nemá oba recepty alebo počet");
+    await until(async () => { const h = await hero.innerText(); return /Smash burger/.test(h) && /Palacinky/.test(h) && new RegExp(`${n2} polož|~\\d+\\s€`).test(h); }, "hlavná karta na Domove nemá oba recepty alebo počet");
   });
 
   await step("Smash burger znova do toho istého zoznamu: suroviny sa nezdvoja; detail zoznamu „Nákup na 2 recepty“", async () => {

@@ -1,30 +1,33 @@
 /**
  * Recepty – prenesené z mockupu 1:1 (prototyp/src/cookbook.jsx Recipes): Kniha receptov (hľadanie, kategórie,
  * rýchly výber, odporúčané, zdroje), Moje (pridať vlastný, obľúbené, pridané vami, naposledy varené)
- * a Týždeň (jedlá a nákupy po dňoch, features/week/WeekPlan.tsx).
+ * a Plán týždňa (7 dní; chýbajúce suroviny jedným ťuknutím do nákupu).
  */
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
+import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useListTitle } from "@/features/lists/useListTitle";
+import { useListEntries } from "./useListEntries";
 import { useProducts } from "@/features/analytics/api";
 import { useLists } from "@/features/lists/api";
-import { isoDay } from "@/features/lists/dates";
-import { formatNumber, t, tn, type Key } from "@/i18n";
+import { addDays, isoDay } from "@/features/lists/dates";
+import { errorMessage } from "@/lib/errors";
+import { formatDateTime, formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, MkHeader, Seg, Tray } from "@/mockup/ui";
 import { useHelpFor } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
 import { Skeleton } from "@/components/ui";
-import { useFavorites, useRecipePlans, useRecipes } from "./api";
+import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
 import { ImportSheet, type RecipeSource } from "./ImportSheet";
-import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits } from "./logic";
+import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, mergeIngredients } from "./logic";
 import { EMPTY, activeCount, passes, sortRecipes, useRecipeFilter, type RFilter } from "./filter";
 import { RecipeSearchBar } from "./RecipeFilter";
 import { MIN_SHOW } from "./catalog";
-import { RCATS, RCOLS, RCard, art, isCheap, useRecipeFacts } from "./mk";
-import { WeekPlan } from "@/features/week/WeekPlan";
+import { RCATS, RCOLS, RCard, art, clearOnce, homeOf, isCheap, recipeRows, useRecipeFacts } from "./mk";
+import { PlanSheet } from "./sheets";
 import { PlanActions, planDayText, planSortKey } from "./PlanActions";
 import type { Recipe } from "./types";
 
@@ -81,6 +84,7 @@ export function RecipesPage() {
   const { household } = useHousehold();
   useHelpFor("recipes");
   const navigate = useNavigate();
+  const toast = useToast();
   const g = useTheme().style === "glass";
   const [params, setParams] = useSearchParams();
   const sec = (params.get("t") as Tab | null) ?? "discover";
@@ -100,12 +104,14 @@ export function RecipesPage() {
   const lists = useLists(household.id).data ?? [];
   const listName = useListTitle(household.id);
   const products = useProducts(household.id).data;
-  const { facts } = useRecipeFacts(household.id, recipes.all, recipes.find);
+  const planRecipes = usePlanRecipes(household.id);
+  const { facts, est, isHome } = useRecipeFacts(household.id, recipes.all, recipes.find);
   const [q, setQ] = useState(() => params.get("q") ?? "");
   const [query, setQuery] = useState(() => params.get("q") ?? "");
   const [more, setMore] = useState(0);
   const [voice, setVoice] = useState(false);
   const [importing, setImporting] = useState<RecipeSource | null>(null);
+  const [planDay, setPlanDay] = useState<string | null>(null);
   // panel akcií naplánovaného receptu
   const [planOpen, setPlanOpen] = useState<string | null>(null);
 
@@ -146,12 +152,57 @@ export function RecipesPage() {
     return () => window.clearTimeout(id);
   }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const todayK = isoDay(new Date());
+  // Plán týždňa
+  const today = new Date();
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(today, i);
+    const k = isoDay(d);
+    const p = plans.find((x) => x.status === "PENDING" && x.planned_on === k);
+    return { d, k, i, p, r: p ? recipes.find(p.recipe_key) : undefined };
+  });
+  const target = lists
+    .filter((l) => !l.completed_at)
+    .sort((a, b) => (a.planned_for ?? "9999").localeCompare(b.planned_for ?? "9999"))[0];
+  const planned = days.filter((x) => x.r);
+  // Naplánované bez dňa (napr. suroviny pridané do nákupu) a neuvarené z minulých dní – aby nič nečakalo nevidno.
+  const todayK = isoDay(today);
+  const undated = plans.filter((p) => p.status === "PENDING" && !p.planned_on);
+  const overdue = plans.filter((p) => p.status === "PENDING" && !!p.planned_on && p.planned_on < todayK);
+  const [moving, setMoving] = useState<{ id: string; key: string } | null>(null);
   // Naplánované (deň v pláne alebo suroviny v nákupe) – hore v Knihe, najbližšie prvé
   const listDay = (id: string | null) => (id ? lists.find((l) => l.id === id)?.planned_for : null);
   const pending = plans
     .filter((p) => p.status === "PENDING")
     .sort((a, b) => planSortKey(a, listDay(a.list_id)).localeCompare(planSortKey(b, listDay(b.list_id))));
+  // Suroviny naplánovaných receptov spolu (rovnaká surovina viacerých receptov = jeden riadok), bez toho, čo mám doma.
+  const plannedCart = planned.map((x) => ({ recipeId: x.r!.id, portions: x.p!.portions }));
+  const missingRows = mergeIngredients(plannedCart, recipes.find).filter((row) => !row.sources.every((s) => isHome(s.recipeId, row)));
+  const planEntries = useListEntries(household.id, target?.id);
+  const addPlanned = async () => {
+    if (!target) return;
+    let items: Awaited<ReturnType<typeof planEntries>>;
+    try {
+      items = await planEntries(missingRows, plannedCart);
+    } catch (e) {
+      return toast.show(errorMessage(e), "error");
+    }
+    planRecipes.mutate(
+      {
+        listId: target.id,
+        newList: null,
+        items,
+        recipes: planned.map((x) => ({ key: x.r!.id, name: x.r!.name, portions: x.p!.portions, day: x.k, home: homeOf(recipeRows(x.r!, x.p!.portions, recipes.find, est, isHome)) })),
+      },
+      {
+        onSuccess: () => {
+          clearOnce(planned.map((x) => x.r!.id));
+          toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: listName(target) }), "success");
+          navigate("/", { state: { fresh: { list: target.id, recipe: planned[0]?.r?.id ?? null } } });
+        },
+        onError: (e) => toast.show(errorMessage(e), "error"),
+      },
+    );
+  };
 
   // Odporúčania podľa nákupov porovnávajú celú knihu s kúpenými vecami (drahé) – vo voľnom čase po vykreslení.
   const [recom, setRecom] = useState<Recipe[]>([]);
@@ -468,7 +519,105 @@ export function RecipesPage() {
             </>
           )}
 
-          {sec === "plan" && <WeekPlan />}
+          {sec === "plan" && (
+            <>
+              <p className="meta">{t("rk.planIntro")}</p>
+              <div className={`lst weekl${g ? " glass2" : ""}`}>
+                {days.map((x) => {
+                  const a = x.r ? art(x.r) : null;
+                  const rows = x.r ? recipeRows(x.r, x.p!.portions, recipes.find, est, isHome) : [];
+                  const miss = rows.filter((r) => !r.home).length;
+                  return (
+                    <button
+                      type="button"
+                      key={x.k}
+                      className={`row tap${x.i === 0 && x.r ? " gl-hero" : ""}`}
+                      onClick={() =>
+                        x.p ? setPlanOpen(x.p.id) : setPlanDay(x.k)
+                      }
+                    >
+                      <span className="dayc">
+                        <b>{x.i === 0 ? t("rk.today") : formatDateTime(x.d, { weekday: "short" })}</b>
+                        <small>{x.d.getDate()}.</small>
+                      </span>
+                      {x.r && a ? (
+                        <>
+                          <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
+                          <div className="tx">
+                            <b>{x.r.name}</b>
+                            <span className="sub">{[recipeTime(x.r), miss ? t("rk.missN", { n: miss }) : t("rk.allHome")].filter(Boolean).join(" · ")}</span>
+                          </div>
+                        </>
+                      ) : (
+                        <div className="tx">
+                          <span className="sub plan-empty">
+                            <I n="plus" w="bold" />
+                            {t("rk.pick")}
+                          </span>
+                        </div>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              {[
+                { title: t("rk.noDay"), rows: undated },
+                { title: t("rk.overdue"), rows: overdue },
+              ]
+                .filter((sct) => sct.rows.length > 0)
+                .map((sct) => (
+                  <Tray solo key={sct.title}>
+                    <div className="h2 sm">{sct.title}</div>
+                    <div className={`lst weekl undated${g ? " glass2" : ""}`}>
+                      {sct.rows.map((p) => {
+                        const r = recipes.find(p.recipe_key);
+                        const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
+                        const list = p.list_id ? lists.find((l) => l.id === p.list_id) : undefined;
+                        const miss = r ? recipeRows(r, p.portions, recipes.find, est, isHome).filter((x) => !x.home).length : 0;
+                        const sub = [
+                          p.planned_on ? t("rk.wasOn", { day: formatDateTime(`${p.planned_on}T12:00:00`, { weekday: "short", day: "numeric", month: "numeric" }) }) : null,
+                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: listName(list) })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ");
+                        return (
+                          <div key={p.id} className="row">
+                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-haspopup="dialog">
+                              <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
+                              <div className="tx">
+                                <b>{p.recipe_name}</b>
+                                {sub && <span className="sub">{sub}</span>}
+                              </div>
+                            </button>
+                            <Btn cls="soft sm" label={t("rk.setDay")} onClick={() => setMoving({ id: p.id, key: p.recipe_key })}>
+                              <I n="calendar-blank" />
+                              <span className="bl">{t("rk.setDay")}</span>
+                            </Btn>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </Tray>
+                ))}
+              {missingRows.length > 0 && target && (
+                <div className={`card dockc${g ? " glass2" : ""}`}>
+                  <div className="grow">
+                    <div className="t1">{t("rk.planMissing", { items: tn("rk.ingredients", missingRows.length) })}</div>
+                    <div className="meta">{t("rk.planTo", { name: listName(target) })}</div>
+                  </div>
+                  <Btn cls="pri sm" onClick={addPlanned} disabled={planRecipes.isPending}>
+                    {t("rk.add")}
+                  </Btn>
+                </div>
+              )}
+              {missingRows.length === 0 && planned.length > 0 && (
+                <p className="vnote">
+                  <I n="check-circle" />
+                  {t("rk.planAllHome")}
+                </p>
+              )}
+            </>
+          )}
         </div>
       </div>
       {voice && (
@@ -482,6 +631,8 @@ export function RecipesPage() {
         />
       )}
       <ImportSheet open={!!importing} source={importing ?? "photo"} onClose={() => setImporting(null)} />
+      <PlanSheet open={!!planDay} day={planDay} onClose={() => setPlanDay(null)} />
+      <PlanSheet open={!!moving} rid={moving?.key} planId={moving?.id} onClose={() => setMoving(null)} />
       <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
     </div>
   );

@@ -17,13 +17,12 @@ import { errorMessage } from "@/lib/errors";
 import { formatDateTime, t, tn } from "@/i18n";
 import { E, I, Toggle } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
-import { Btn, eur, norm, relDay } from "@/mockup/kit";
+import { Btn, eur, relDay } from "@/mockup/kit";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes, useSetPlanStatus } from "./api";
 import { recipeTime } from "./logic";
 import { art, clearOnce, fullCost, homeOf, recipeRows, useHave } from "./mk";
 import { useEstimator, useListEstimates } from "@/features/lists/estimate";
 import { RecipeMark, tripRecipes } from "@/features/lists/recipeMarks";
-import { MEALS, type Meal } from "./split";
 import type { Recipe } from "./types";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -55,32 +54,23 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
   const allLists = useLists(household.id).data ?? [];
   const existing = planId ? plans.find((p) => p.id === planId) : undefined;
   const [d, setD] = useState<string | null>(day ?? null);
-  // Z plánu týždňa sa suroviny nepridávajú hneď: plán ich potom naraz rozdelí do nákupov (SplitSheet). Z receptu áno.
-  const [addIng, setAddIng] = useState(!day);
-  const [meal, setMeal] = useState<Meal>("lunch");
-  const [q, setQ] = useState("");
+  const [addIng, setAddIng] = useState(true);
+  useEffect(() => {
+    if (open) setD(day ?? null);
+  }, [open, day]);
   const today = new Date();
   const days = Array.from({ length: 7 }, (_, i) => ({ k: isoDay(addDays(today, i)), i }));
-  const onDay = (k: string) => plans.filter((p) => p.status === "PENDING" && p.planned_on === k && p.id !== existing?.id);
-  const taken = d ? onDay(d) : [];
+  const onDay = (k: string) => plans.find((p) => p.status === "PENDING" && p.planned_on === k);
+  const cur = d ? onDay(d) : undefined;
   const r0 = rid ? recipes.find(rid) : undefined;
   const fail = (e: unknown) => toast.show(errorMessage(e), "error");
-  useEffect(() => {
-    if (!open) return;
-    setD(day ?? null);
-    setAddIng(!day);
-    setQ("");
-    // prvé voľné hlavné jedlo dňa
-    const has = (m: Meal) => !!day && onDay(day).some((p) => p.meal === m);
-    setMeal((existing?.meal as Meal | null | undefined) ?? (["lunch", "dinner", "breakfast"] as Meal[]).find((m) => !has(m)) ?? "snack");
-  }, [open, day, existing?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- len pri otvorení
 
   const reschedule = () => {
     if (!d || !existing) return;
     // ten istý recept na nový deň: plan_recipes nahradí čakajúci plán; bez surovín, s pôvodným zoznamom (ak ešte existuje)
     const keep = existing.list_id && allLists.some((l) => l.id === existing.list_id) ? existing.list_id : null;
     plan.mutate(
-      { listId: keep, newList: null, items: [], recipes: [{ key: existing.recipe_key, name: existing.recipe_name, portions: existing.portions, day: d, meal, home: existing.home ?? undefined }] },
+      { listId: keep, newList: null, items: [], recipes: [{ key: existing.recipe_key, name: existing.recipe_name, portions: existing.portions, day: d }] },
       {
         onSuccess: () => {
           toast.show(t("rk.planned", { name: existing.recipe_name, day: dayLabel(d) }), "success");
@@ -116,7 +106,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
       return fail(e);
     }
     plan.mutate(
-      { listId: rows.length && target ? target.id : null, newList: null, items, recipes: [{ key: r.id, name: r.name, portions: r.portions, day: d, meal, ...(rows.length ? { home } : {}) }] },
+      { listId: rows.length && target ? target.id : null, newList: null, items, recipes: [{ key: r.id, name: r.name, portions: r.portions, day: d, ...(rows.length ? { home } : {}) }] },
       {
         onSuccess: () => {
           if (rows.length) clearOnce([r.id]);
@@ -134,11 +124,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
     if (open && !r0 && !existing) lastList.current = [...recipes.all].sort((a, b) => Number(favs.has(b.id)) - Number(favs.has(a.id)));
     return lastList.current;
   }, [open, r0, existing, recipes.all, favs]);
-  const found = useMemo(() => {
-    const words = norm(q).split(" ").filter(Boolean);
-    return words.length ? list.filter((r) => words.every((w) => norm(r.name).includes(w))) : list;
-  }, [list, q]);
-  const more = useIncremental(found, `plan/${day ?? ""}/${q}`, 40);
+  const more = useIncremental(list, `plan/${day ?? ""}`, 40);
 
   return (
     <Sheet open={open} onClose={onClose} label={t("rk.planTitle")}>
@@ -151,30 +137,45 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
             {days.map((x) => (
               <button type="button" key={x.k} className={`chip plain${d === x.k ? " on" : ""}`} onClick={() => setD(x.k)}>
                 {x.i === 0 ? t("rk.today") : x.i === 1 ? cap(t("date.tomorrow")) : dayName(x.k)}
-                {onDay(x.k).length > 0 && <span aria-hidden="true">•</span>}
+                {onDay(x.k) ? " •" : ""}
               </button>
             ))}
           </div>
         )}
-        <div className="meal4" role="group" aria-label={t("meal.aria")}>
-          {MEALS.map((m) => (
-            <button type="button" key={m} className={`chip plain${meal === m ? " on" : ""}`} aria-pressed={meal === m} onClick={() => setMeal(m)}>
-              {t(`meal.${m}`)}
-            </button>
-          ))}
-        </div>
-        {taken.length > 0 && <p className="meta sm">{t("rk.alsoPlanned", { names: taken.map((p) => p.recipe_name).join(", ") })}</p>}
         {target && !existing && (
           <div className="tgrow">
-            <span>
-              {t("rk.addIngTo", { name: listName(target) })}
-              {!addIng && <small>{t("rk.addIngLater")}</small>}
-            </span>
+            <span>{t("rk.addIngTo", { name: listName(target) })}</span>
             <Toggle on={addIng} onChange={setAddIng} label={t("rk.addIngAria")} />
+          </div>
+        )}
+        {cur && !rid && (
+          <div className="curp">
+            <span>
+              {t("rk.plannedNow")} <b>{cur.recipe_name}</b>
+            </span>
+            <button
+              type="button"
+              className="lnk dng"
+              onClick={() =>
+                setStatus.mutate(
+                  { id: cur.id, status: "DISMISSED" },
+                  {
+                    onSuccess: () => {
+                      toast.show(t("rk.unplanned"), "info", { undo: () => setStatus.mutate({ id: cur.id, status: "PENDING" }, { onError: fail }) });
+                      onClose();
+                    },
+                    onError: fail,
+                  },
+                )
+              }
+            >
+              {t("rk.remove")}
+            </button>
           </div>
         )}
         {existing ? (
           <>
+            {d && onDay(d) && onDay(d)!.id !== existing.id && <p className="meta sm">{t("rk.dayTaken", { name: onDay(d)!.recipe_name })}</p>}
             <Btn cls="pri full" disabled={!d || plan.isPending} onClick={reschedule}>
               {d ? t("rk.planOn", { day: dayLabel(d) }) : t("rk.pickDay")}
             </Btn>
@@ -187,13 +188,7 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
             {d ? t("rk.planOn", { day: dayLabel(d) }) : t("rk.planBtn")}
           </Btn>
         ) : (
-          <>
-          <label className="search">
-            <I n="magnifying-glass" />
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("rk.findMeal")} aria-label={t("rk.findMeal")} enterKeyHint="search" />
-          </label>
-          {found.length === 0 && <p className="meta">{t("rk.findNone")}</p>}
-          <div className="plist" hidden={found.length === 0}>
+          <div className="plist">
             {more.shown.map((r) => {
               const a = art(r);
               return (
@@ -211,12 +206,12 @@ export function PlanSheet({ open, onClose, day, rid, planId }: { open: boolean; 
             })}
             {more.sentinel}
           </div>
-          </>
         )}
       </div>
     </Sheet>
   );
 }
+
 
 /** Názov jedla bez zátvorky („Palacinky (základný recept)“ → „Palacinky“) – do úzkeho riadku výberu zoznamu. */
 const plainDish = (n: string) => n.replace(/\s*\([^)]*\)/g, "").trim() || n;

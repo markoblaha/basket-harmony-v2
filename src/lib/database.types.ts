@@ -163,8 +163,6 @@ export type Database = {
           household_id: string;
           id: string;
           list_id: string | null;
-          /** jedlo dňa: breakfast | lunch | dinner | snack; null = neurčené */
-          meal: string | null;
           portions: number;
           recipe_key: string;
           recipe_name: string;
@@ -476,7 +474,6 @@ export type Database = {
       ai_allow: { Args: { p_household_id: string; p_fn: string }; Returns: undefined };
       shop_catalog: { Args: Record<PropertyKey, never>; Returns: Json };
       item_catalog: { Args: { p_household_id: string }; Returns: Json };
-      health_data: { Args: { p_household_id: string }; Returns: Json };
       save_list_estimate: {
         Args: { p_list_id: string; p_total: number; p_lo: number | null; p_hi: number | null; p_priced: number; p_items: number; p_lines: Json };
         Returns: undefined;

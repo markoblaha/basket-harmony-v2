@@ -83,6 +83,8 @@ html:root.g .bhm .hrc-tx .btn.hrc-cook { height: 38px; }
 html:root.g .bhm .hrow.hmiss.card { background: var(--card); box-shadow: var(--sh); padding: 14px 16px; }
 html:root.g .bhm .hrow.hmiss .th.mtodo-i { background: color-mix(in srgb, var(--honey) 18%, transparent) !important; color: var(--honey) !important; }
 html:root.g .bhm .hrow.hmiss .chev { color: var(--sec); }
+html:root.g .bhm .hgrp .hqab { box-shadow: var(--sh); font-weight: 600; }
+html:root.g .bhm .hqab .qi { background: none; box-shadow: none; color: var(--acc); }
 
 /* ---------- 4. spoločné prvky ---------- */
 html:root.g .bhm .btn.pri { box-shadow: var(--prish); }
@@ -468,6 +470,7 @@ html:root.g .bhm .roll .rd:has(> span[style*="(-10%)"]) > span { width: .6em; ma
 html:root.g[data-pal] .bhm .dock.solo::before { top: -34px; height: 124px; background: linear-gradient(transparent, var(--gl-ground) 42px); }
 html:root.g[data-pal] .bhm .seg::before { inset-block: 4px; height: 44px; border-radius: 13px; }
 html:root.g[data-pal] .bhm .seg > button.on { background: none; box-shadow: none; }
+html:root.g[data-pal] .bhm .hqab { justify-content: flex-start; padding-top: 13px; }
 html:root.g[data-pal] .bhm .vx-opts { margin-left: -52px; }
 html:root.g[data-pal] .bhm .shop .lst .row + .row::before, html:root.g[data-pal] .bhm .shop .lst .row + .row::after, html:root.g[data-pal] .bhm .rgrp .row + .row::before, html:root.g[data-pal] .bhm .rgrp .row + .row::after { right: 16px; }
 html:root.g[data-pal] .bhm .shopnb { background: none !important; }

@@ -612,17 +612,13 @@ begin
   err := null; begin insert into public.recipe_likes (household_id, user_id, recipe_key) values (h, a, 'x'); exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: „Chcem“ sa nedá dať za iného člena\n';
   else report := report || 'FAIL: recipe_likes za iného -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
-  -- plán týždňa: naplánovanie bez zoznamu, viac jedál na jeden deň (31. 12. 2026), ten istý recept čaká len raz
-  res := public.plan_recipes(h, null, null, '[]', jsonb_build_array(jsonb_build_object('key', 'kari', 'name', 'Kuracie na kari', 'portions', 4, 'day', (current_date + 3)::text, 'meal', 'lunch')));
-  res := public.plan_recipes(h, null, null, '[]', jsonb_build_array(jsonb_build_object('key', 'rizoto', 'name', 'Kuracie rizoto', 'portions', 4, 'day', (current_date + 3)::text, 'meal', 'nezmysel')));
-  select count(*), string_agg(recipe_key || ':' || coalesce(meal, '-'), ',' order by recipe_key) into n, txt
-    from public.recipe_plans where household_id = h and status = 'PENDING' and planned_on = current_date + 3;
-  if res->>'list_id' is null and n = 2 and txt = 'kari:lunch,rizoto:-' then report := report || E'ok: plán týždňa – viac jedál na deň, bez zoznamu, neznáme jedlo dňa sa neuloží\n';
+  -- plán týždňa (migrácia 33): naplánovanie bez zoznamu, na jeden deň jedno jedlo, položky bez zoznamu nie
+  res := public.plan_recipes(h, null, null, '[]', jsonb_build_array(jsonb_build_object('key', 'kari', 'name', 'Kuracie na kari', 'portions', 4, 'day', (current_date + 3)::text)));
+  res := public.plan_recipes(h, null, null, '[]', jsonb_build_array(jsonb_build_object('key', 'rizoto', 'name', 'Kuracie rizoto', 'portions', 4, 'day', (current_date + 3)::text)));
+  select count(*) into n from public.recipe_plans where household_id = h and status = 'PENDING' and planned_on = current_date + 3;
+  select recipe_key into txt from public.recipe_plans where household_id = h and status = 'PENDING' and planned_on = current_date + 3;
+  if res->>'list_id' is null and n = 1 and txt = 'rizoto' then report := report || E'ok: plán týždňa – na deň jedno jedlo, bez zoznamu\n';
   else report := report || 'FAIL: plán dňa ' || res::text || ' ' || n || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
-  res := public.plan_recipes(h, null, null, '[]', jsonb_build_array(jsonb_build_object('key', 'kari', 'name', 'Kuracie na kari', 'portions', 4, 'day', (current_date + 4)::text, 'meal', 'dinner')));
-  select count(*), string_agg(planned_on::text || meal, ',') into n, txt from public.recipe_plans where household_id = h and status = 'PENDING' and recipe_key = 'kari';
-  if n = 1 and txt = (current_date + 4)::text || 'dinner' then report := report || E'ok: presunutý recept čaká v pláne len raz\n';
-  else report := report || 'FAIL: presun receptu ' || n || ' ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
   err := null; begin perform public.plan_recipes(h, null, null, '[{"name":"Mlieko"}]', '[]'); exception when others then err := sqlerrm; end;
   if err = 'INVALID_INPUT' then report := report || E'ok: suroviny bez zoznamu sa odmietnu\n';
   else report := report || 'FAIL: položky bez zoznamu -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
@@ -1495,37 +1491,6 @@ begin
   if err like 'permission denied%' then report := report || E'ok: vnútorný súčet nákladov AI nie je verejný\n';
   else report := report || 'FAIL: _ai_global_day_exceeded -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
 
-  -- ------------------------------------------------- zdravé nákupy (health_data, 31. 12. 2026)
-  insert into public.shopping_lists (household_id, name) values (h, 'Zdravie') returning id into nl;
-  perform public.add_item(nl, 'Zdravé jablká', 1, 'kg', null, null, 'produce');
-  perform public.add_item(nl, 'Nekúpený chlieb', 1, 'ks', null, null, 'bakery');
-  insert into public.shopping_lists (household_id, name, is_private) values (h, 'Zdravie tajné', true) returning id into nl2;
-  perform public.add_item(nl2, 'Tajná čokoláda', 1, 'ks', null, null, 'snacks_sweets');
-  perform public.cook_recipe(h, 'zdravie-rizoto', 'Rizoto', 4, 60);
-  execute 'reset role';
-  update public.shopping_list_items set status = 'PURCHASED' where (list_id = nl and name = 'Zdravé jablká') or list_id = nl2;
-  update public.shopping_lists set completed_at = now() where id in (nl, nl2);
-  execute 'set local role authenticated';
-  txt := public.health_data(h)::text;
-  if txt like '%["Zdravé jablká", "produce"]%' and txt not like '%Nekúpený chlieb%' and txt like '%zdravie-rizoto%' then report := report || E'ok: zdravé nákupy – kúpené a uvarené áno, nekúpené nie\n';
-  else report := report || 'FAIL: health_data -> ' || left(coalesce(txt, 'null'), 400) || E'\n'; fails := fails + 1; end if;
-  if txt not like '%Tajná čokoláda%' then report := report || E'ok: zdravé nákupy neukážu súkromný zoznam\n';
-  else report := report || E'FAIL: health_data prezradí súkromný zoznam\n'; fails := fails + 1; end if;
-  -- s prečítaným bločkom sa nákup berie z bločku, nie z oboch; zľavy nie sú potraviny
-  execute 'reset role';
-  insert into public.receipts (household_id, uploaded_by, status, store_name, store_key, purchased_on, total, items_sum, image_path, image_checksum, source, origin, list_id)
-    values (h, a, 'OK', 'Lidl', 'lidl', current_date, 5, 5, 'x', encode(sha256('zdravie'), 'hex'), 'APP', 'RECEIPT', nl) returning id into rid;
-  insert into public.receipt_items (receipt_id, household_id, position, raw_name, name_key, quantity, line_total, category_id) values
-    (rid, h, 1, 'Jablká gala z bločku', 'jablka gala z blocku', 1, 2, 'produce'), (rid, h, 2, 'Zľava z bločku', 'zlava z blocku', 1, -0.5, 'produce');
-  execute 'set local role authenticated';
-  txt := public.health_data(h)::text;
-  if txt like '%Jablká gala z bločku%' and txt not like '%Zdravé jablká%' and txt not like '%Zľava z bločku%' then report := report || E'ok: zdravé nákupy – nákup s bločkom sa počíta raz a bez zliav\n';
-  else report := report || 'FAIL: health_data s bločkom -> ' || left(coalesce(txt, 'null'), 400) || E'\n'; fails := fails + 1; end if;
-  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
-  err := null; begin perform public.health_data(h); exception when others then err := sqlerrm; end;
-  if err = 'NOT_FOUND' then report := report || E'ok: zdravé nákupy cudzej domácnosti sa nedajú čítať\n';
-  else report := report || 'FAIL: health_data cudzej -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
-
   -- ---------------------------------------------------------------- anonym
   execute 'reset role';
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
@@ -1556,10 +1521,6 @@ begin
   begin perform public.ai_allow(h, 'parse-voice'); exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: neprihlásený nepoužije AI\n';
   else report := report || 'FAIL: anonym ai_allow -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
-  err := null;
-  begin perform public.health_data(h); exception when others then err := sqlerrm; end;
-  if err like 'permission denied%' then report := report || E'ok: neprihlásený nevidí zdravé nákupy\n';
-  else report := report || 'FAIL: anonym health_data -> ' || coalesce(err, 'prešlo') || E'\n'; fails := fails + 1; end if;
   err := null;
   begin perform public.item_catalog(h); exception when others then err := sqlerrm; end;
   if err like 'permission denied%' then report := report || E'ok: neprihlásený nevidí katalóg položiek\n';

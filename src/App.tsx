@@ -159,7 +159,6 @@ export function App() {
           <Route path="analytics/product/:id" element={<ProductPage />} />
           <Route path="analytics/kind/:key" element={<KindPage />} />
           <Route path="analytics/sizes" element={<SizesPage />} />
-          <Route path="health" element={<Navigate to="/recipes?t=plan" replace />} />
           <Route path="more" element={<MorePage />} />
           <Route path="more/household" element={<HouseholdPage />} />
           <Route path="more/notifications" element={<NotificationsPage />} />

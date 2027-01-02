@@ -79,7 +79,7 @@ export function RecipeInListSheet({
                   listId,
                   newList: null,
                   items: [...res.removed.map(restoreEntry), ...rem.undo],
-                  recipes: plan ? [{ key: s.key, name: s.name, portions: plan.portions, day: plan.planned_on, meal: plan.meal, home: plan.home ?? undefined }] : [],
+                  recipes: plan ? [{ key: s.key, name: s.name, portions: plan.portions, day: plan.planned_on, home: plan.home ?? undefined }] : [],
                 },
                 { onError: fail },
               ),

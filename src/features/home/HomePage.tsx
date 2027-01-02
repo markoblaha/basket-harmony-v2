@@ -1,7 +1,7 @@
 /**
  * Domov (30. 12. 2026, štýly src/styles/home.css a glass.css). Poradie: čerstvý nákup bez bločku (najviac 3 dni) ·
- * prebiehajúce nákupy · najbližší nákup ako hlavná karta · Tento týždeň (pás dní a najbližšie jedlá, features/week) ·
- * Ďalšie nákupy (2 najbližšie) · ostatné chýbajúce bločky.
+ * prebiehajúce nákupy · najbližší nákup ako hlavná karta · Ďalšie nákupy (2 najbližšie) · ostatné chýbajúce bločky ·
+ * naplánované recepty · Rýchlo.
  * Dáta: zoznamy, nákupy a bločky z features/lists/api, recepty z features/recipes/api.
  */
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -34,11 +34,6 @@ import { FreshMissing, MissingSheet, isFreshMissing } from "@/features/lists/mis
 import { ListMenuSheet } from "@/features/lists/ListMenuSheet";
 import { NewListSheet } from "@/features/lists/NewListSheet";
 import { shortDish } from "@/lib/dishName";
-import { PlanSheet } from "@/features/recipes/sheets";
-import { useWeek } from "@/features/week/api";
-import { freeDays, SuggestSheet } from "@/features/week/SuggestSheet";
-import { mealDay, mealState, shift } from "@/features/week/week";
-import { WeekRail } from "@/features/week/WeekRail";
 
 const MONTH_MS = 30 * 86_400_000;
 
@@ -178,14 +173,6 @@ export function HomePage() {
   // panel akcií naplánovaného receptu (ťuk na riadok)
   const [planOpen, setPlanOpen] = useState<string | null>(null);
   const [menuFor, setMenuFor] = useState<ShoppingList | null>(null);
-  const week = useWeek(household.id);
-  const [planDay, setPlanDay] = useState<string | null>(null);
-  // okno návrhu sa pripojí až pri prvom otvorení (potrebuje celú knihu receptov)
-  const [suggest, setSuggest] = useState<string | null>(null);
-  const [sugMon, setSugMon] = useState<string | null>(null);
-  useEffect(() => {
-    if (suggest) setSugMon(suggest);
-  }, [suggest]);
   // Nový zoznam priamo nad Domovom: po vytvorení sa otvorí a Späť vedie späť na Domov (nie cez Nákupy).
   const [newOpen, setNewOpen] = useState(false);
   // panel „Chýbajúce bločky“ (ťuk na kartu Treba vybaviť)
@@ -264,20 +251,11 @@ export function HomePage() {
   // karta Treba vybaviť sa rozsvieti, až keď v nej práve ukončený nákup naozaj je (zoznamy sa po ukončení načítajú znova)
   const freshMissing = !!fresh?.missing && olderMissing.some((l) => l.id === fresh.missing);
 
-  // Týždeň: pás dní, súčet a ponuka návrhu jedál, keď nie je čo variť (ku koncu týždňa na budúci)
-  const weekSub = [week.cooked ? t("wk.cookedN", { n: week.cooked }) : "", week.left ? t("wk.leftN", { n: week.left }) : ""].filter(Boolean).join(" · ") || undefined;
-  const nextMon = shift(week.monday, 7);
-  const noNext = !week.upcoming.some((p) => (mealDay(p, week.lists) ?? "") >= nextMon);
-  const freeNow = freeDays(week.days, today).length;
-  const suggestMon = !week.upcoming.length && freeNow >= 2 ? week.monday : freeNow < 2 && noNext && shift(today, 3) >= nextMon ? nextMon : null;
-  const onDay = (k: string) => {
-    const d = week.days.find((x) => x.k === k)!;
-    if (d.meals.length > 1) return navigate("/recipes?t=plan");
-    const m = d.meals[0];
-    if (!m) return k >= today ? setPlanDay(k) : navigate(d.trips[0]!.completed_at ? `/history/${d.trips[0]!.id}` : `/lists/${d.trips[0]!.id}`);
-    if (m.state === "cooked") return navigate(`/recipes/r/${encodeURIComponent(m.p.recipe_key)}`);
-    setPlanOpen(m.p.id);
-  };
+  const quick: [string, string, () => void][] = [
+    ["plus", t("home.qaAdd"), () => (nextLists[0] ? navigate(`/lists/${nextLists[0].id}`) : setNewOpen(true))],
+    ["camera", t("home.qaScan"), () => navigate("/scan")],
+    ["cooking-pot", t("home.qaCook"), () => navigate("/recipes")],
+  ];
 
   return (
     <div className="stack">
@@ -305,69 +283,6 @@ export function HomePage() {
               key={freshList === heroList && fresh ? `${heroList.id}-${fresh.at}` : heroList.id}
             />
           )}
-          {/* Týždeň je hneď za najbližším nákupom: spája, čo sa bude variť, s tým, čo sa kupuje. */}
-          <HGroup title={t("wk.title")} sub={weekSub} link={t("wk.open")} onLink={() => navigate("/recipes?t=plan")}>
-            <WeekRail week={week} onDay={onDay} />
-            {planned.length > 0 ? (
-              // Fotky receptov vedľa seba, posúvanie do strany (návrh 3, pokyn majiteľa 8. 12.); na konci karta „Naplánovať jedlo“.
-              <div className="hrc-strip" role="list" aria-label={t("home.plannedAria")}>
-                {planned.map((p) => {
-                  const r = recipes.find(p.recipe_key);
-                  const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
-                  const list = p.list_id ? listById.get(p.list_id) : undefined;
-                  const day = p.planned_on || list?.planned_for || null;
-                  // Variť sa ponúka, až keď je deň variť (dnes alebo už bol); recept na neskôr – ťuk otvorí možnosti.
-                  const due = !!day && day <= today;
-                  // Názov nákupu sa neopakuje (je v skupine Nákupy) – stačí, či sú suroviny v nákupe.
-                  const state = mealState(p, lists.data ?? [], r ? week.meal(p).missing : 1);
-                  const sub = state === "listed" ? t("wk.st.listed") : state === "ready" ? t("wk.st.ready") : r ? recipeTime(r) : "";
-                  const fr = p === freshPlan ? (freshList ? 2 : 1) : undefined;
-                  const pic = a.big ?? a.pic;
-                  // kniha receptov sa načítava neskôr – dovtedy pokojné pozadie, nie náhradná ikona, ktorú by hneď vymenila fotka
-                  const wait = !r && recipes.isPending;
-                  return (
-                    <div
-                      key={fr ? `${p.id}-${fresh!.at}` : p.id}
-                      role="listitem"
-                      className={`hrc-card has-hit${wait ? " hrc-wait" : pic ? "" : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
-                      style={fr ? ({ "--hd": `${(fr - 1) * 420}ms` } as React.CSSProperties) : undefined}
-                      ref={freshRef(fr)}
-                    >
-                      <button type="button" className="hit" aria-label={t("rk.paAria", { name: p.recipe_name })} onClick={() => setPlanOpen(p.id)} />
-                      {!wait && (pic ? <i key={pic} className={`hrc-ph pic-${pic}`} aria-hidden="true" /> : <E k={a.e} cls="hrc-em" />)}
-                      <span className={`hrc-day${due ? " due" : ""}`}>{cap(planDayText(p, list?.planned_for))}</span>
-                      <div className="hrc-tx">
-                        <b>
-                          {fr ? <span className="hnew">{t("home.freshTag")}</span> : null}
-                          {shortDish(p.recipe_name)}
-                        </b>
-                        {sub && <small>{sub}</small>}
-                        {due && (
-                          <Btn cls="hrc-cook" onClick={stopThen(() => navigate(`/recipes/r/${encodeURIComponent(p.recipe_key)}/cook`))} label={t("home.cook", { name: p.recipe_name })}>
-                            <I n="cooking-pot" />
-                            {t("rk.paCook")}
-                          </Btn>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-                <button type="button" role="listitem" className="hrc-card hrc-add" onClick={() => navigate("/recipes")}>
-                  <span className="hrc-plus">
-                    <I n="plus" w="bold" />
-                  </span>
-                  {t("home.planMeal")}
-                </button>
-              </div>
-            ) : null}
-            {suggestMon && (
-              <Btn cls="soft full" onClick={() => setSuggest(suggestMon)}>
-                <I n="cooking-pot" />
-                {t(suggestMon === week.monday ? "wk.suggestThis" : "wk.suggestNext")}
-              </Btn>
-            )}
-          </HGroup>
-
           {/* Zoznam, v ktorom sa práve nakupuje, je len navrchu – tu sa nepočíta ani neopakuje (pokyn majiteľa 14. 12.). */}
           {restLists.length > 0 ? (
             <HGroup
@@ -435,13 +350,87 @@ export function HomePage() {
               action={<Chev />}
             />
           )}
+
+          <HGroup title={t("nav.recipes")} sub={pendingPlans.length ? tn("home.plannedCount", pendingPlans.length) : undefined} link={t("home.weekPlan")} onLink={() => navigate("/recipes?t=plan")}>
+            {planned.length ? (
+              // Fotky receptov vedľa seba, posúvanie do strany (návrh 3, pokyn majiteľa 8. 12.); na konci karta „Naplánovať jedlo“.
+              <div className="hrc-strip" role="list" aria-label={t("home.plannedAria")}>
+                {planned.map((p) => {
+                  const r = recipes.find(p.recipe_key);
+                  const a = art(r ?? { id: p.recipe_key, name: p.recipe_name, mine: false });
+                  const list = p.list_id ? listById.get(p.list_id) : undefined;
+                  const day = p.planned_on || list?.planned_for || null;
+                  // Variť sa ponúka, až keď je deň variť (dnes alebo už bol); recept na neskôr – ťuk otvorí možnosti.
+                  const due = !!day && day <= today;
+                  // Názov nákupu sa neopakuje (je v skupine Nákupy) – stačí, či sú suroviny v nákupe.
+                  const sub = list ? t("rk.ingInSame") : r ? recipeTime(r) : "";
+                  const fr = p === freshPlan ? (freshList ? 2 : 1) : undefined;
+                  const pic = a.big ?? a.pic;
+                  // kniha receptov sa načítava neskôr – dovtedy pokojné pozadie, nie náhradná ikona, ktorú by hneď vymenila fotka
+                  const wait = !r && recipes.isPending;
+                  return (
+                    <div
+                      key={fr ? `${p.id}-${fresh!.at}` : p.id}
+                      role="listitem"
+                      className={`hrc-card has-hit${wait ? " hrc-wait" : pic ? "" : ` bg-${a.bg}`}${fr ? " hhl" : ""}`}
+                      style={fr ? ({ "--hd": `${(fr - 1) * 420}ms` } as React.CSSProperties) : undefined}
+                      ref={freshRef(fr)}
+                    >
+                      <button type="button" className="hit" aria-label={t("rk.paAria", { name: p.recipe_name })} onClick={() => setPlanOpen(p.id)} />
+                      {!wait && (pic ? <i key={pic} className={`hrc-ph pic-${pic}`} aria-hidden="true" /> : <E k={a.e} cls="hrc-em" />)}
+                      <span className={`hrc-day${due ? " due" : ""}`}>{cap(planDayText(p, list?.planned_for))}</span>
+                      <div className="hrc-tx">
+                        <b>
+                          {fr ? <span className="hnew">{t("home.freshTag")}</span> : null}
+                          {shortDish(p.recipe_name)}
+                        </b>
+                        {sub && <small>{sub}</small>}
+                        {due && (
+                          <Btn cls="hrc-cook" onClick={stopThen(() => navigate(`/recipes/r/${encodeURIComponent(p.recipe_key)}/cook`))} label={t("home.cook", { name: p.recipe_name })}>
+                            <I n="cooking-pot" />
+                            {t("rk.paCook")}
+                          </Btn>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+                <button type="button" role="listitem" className="hrc-card hrc-add" onClick={() => navigate("/recipes")}>
+                  <span className="hrc-plus">
+                    <I n="plus" w="bold" />
+                  </span>
+                  {t("home.planMeal")}
+                </button>
+              </div>
+            ) : (
+              <HList>
+                <HRow
+                  g={g}
+                  lead={<span className="th ic"><I n="cooking-pot" /></span>}
+                  title={t("home.nothingPlanned")}
+                  sub={t("home.nothingPlannedSub")}
+                  onClick={() => navigate("/recipes")}
+                  action={<Chev />}
+                />
+              </HList>
+            )}
+          </HGroup>
+
+          <HGroup title={t("home.quick")}>
+            <div className="hqa">
+              {quick.map(([ic, label, fn]) => (
+                <button type="button" key={label} className={`hqab${g ? " glass2" : ""}`} onClick={fn}>
+                  <span className="qi">
+                    <I n={ic} w={ic === "plus" ? "bold" : "fill"} />
+                  </span>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </HGroup>
       </MkHeader>
       <div className="tab-space" />
       <PlanActions planId={planOpen} onClose={() => setPlanOpen(null)} />
-      <PlanSheet open={!!planDay} day={planDay} onClose={() => setPlanDay(null)} />
-      {sugMon && (
-        <SuggestSheet open={!!suggest} onClose={() => setSuggest(null)} monday={sugMon} onDone={(mon) => navigate(`/recipes?t=plan${mon === week.monday ? "" : "&w=1"}`, { state: { split: true } })} />
-      )}
       {/* Podržanie prsta na nákupe = rovnaké možnosti ako na karte Nákupy (premenovať, obchod, zmazať s Vrátiť). */}
       <ListMenuSheet list={menuFor} onClose={() => setMenuFor(null)} />
       <NewListSheet

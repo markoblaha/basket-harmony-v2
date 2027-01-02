@@ -1,6 +1,6 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 1. 1. 2027 (štartovacie ceny z e-shopu v zoznamoch a receptoch); 1. 1. 2027 („Týždeň“ namiesto Zdravého košíka); 31. 12. 2026 (plán s viacerými jedlami na deň a rozdelenie do nákupov); 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačidlo Pridať namiesto mikrofónu; nový vzhľad celej appky „dotiahnuté sklo“); 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 2. 1. 2027 („Týždeň“ vrátený späť, Recepty a Domov sú ako 31. 12.); 1. 1. 2027 (štartovacie ceny z e-shopu v zoznamoch a receptoch); 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačidlo Pridať namiesto mikrofónu; nový vzhľad celej appky „dotiahnuté sklo“); 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
 **Štartovacie ceny z e-shopu (1. 1. 2027, testovacia; do `main` a ostrej DB nič):**
 - Čo domácnosť ešte nemá na bločku, má cenu z Košík.sk; po prvom bločku ju nahradí skutočná. Vďaka tomu má cenu 95 % receptov (predtým takmer žiadny).
@@ -9,26 +9,14 @@ Aktualizované 1. 1. 2027 (štartovacie ceny z e-shopu v zoznamoch a receptoch);
   nasadiť funkciu `shop-prices` (bez overenia JWT, kontroluje tajný kľúč) a na prvé naplnenie dočasne pustiť `dispatch_shop_prices(4)` každú minútu (asi 2 hodiny).
 - *Neoverené:* celý `core_test.sql` (spustené len nové kontroly cenníka); skutočný iPhone.
 
-**Týždeň (1. 1. 2027, testovacia; do `main` a ostrej DB nič):**
-- *Prečo:* majiteľ odmietol skóre, body, odznaky, úrovne aj kartu odmien („zbieram body na pumpe“) a chcel jeden prepojený systém, dotiahnutý v appke.
-  Odmena je preto sám týždeň, ktorý sa zapĺňa fotkami uvarených jedál, a pravdivé užitočné vety. **Body, odznaky, skóre ani výzvy sa nevracajú.**
-- *Kruh:* návrh jedál → rozdelenie do nákupov → nákup → varenie → pohľad späť. Stav jedla (uvarené · všetko máš · v nákupe · treba nakúpiť) sa neukladá,
-  počíta ho `src/features/week/week.ts` z plánov a zoznamov; všetky obrazovky berú údaje z `useWeek` (`week/api.ts`).
-- *Domov:* skupina „Tento týždeň“ hneď za najbližším nákupom (pás dní `WeekRail` + pás fotiek najbližších jedál). Nahradila Recepty, riadok Zdravý košík
-  a Rýchlo (to isté je v „Pridať“). Keď nie je čo variť, ponúkne návrh jedál; od piatka na budúci týždeň.
-- *Recepty → Týždeň* (`WeekPlan.tsx`, `?t=plan&w=-26…1`): jedlá a nákupy po dňoch, dozadu denník so sumami z bločkov, dopredu budúci týždeň.
-- *Navrhnúť jedlá* (`suggest.ts`, `SuggestSheet.tsx`): voľné dni z knihy a vlastných receptov; rozhodujú obľúbené a už varené, ryba a strukoviny, spoločné čerstvé
-  suroviny, čas cez pracovný týždeň; neopakuje 3 týždne. Zápis naraz cez `plan_recipes`, Vrátiť, potom sa samo otvorí Rozdeliť do nákupov.
-- *Z čoho sú nákupy* (`WeekMix.tsx`): štyri riadky oproti zvyčajnému týždňu domácnosti (8 týždňov) a jeden recept na to, čo chýba. Od 8 potravín za týždeň.
-  Vypínač je v Nastaveniach (`health`). Hranice sú zjednodušenie appky podľa smeru odporúčaní WHO, nie zdravotnícky nástroj. Skupiny potravín: `groups.ts`.
-- *Koniec nákupu:* „Máš nakúpené na N jedál“ s fotkami a dňom varenia a najviac jedna veta o košíku, len keď platí (`TripEnd.tsx`). *Koniec varenia:* `CookDone.tsx`.
-- *Porovnanie s ostatnými* nie je: pri pár domácnostiach by anonymné nebolo. Až od asi 20 domácností, so súhlasom a výpočtom v DB.
-- `/health` presmeruje do Týždňa. Triedu `ok` na prvky v `.bhm` nedávať (všeobecný štýl z nej urobí zelený kruh), preto `done` a `yes`.
-- *DB:* nová migrácia nie je. Platí `20261231160000_health_and_meals.sql` (`meal`, `plan_recipes`, `health_data`): **pred zlúčením do `main` spustiť v ostrej DB**, a to skôr ako appku.
-- *Plán a rozdelenie:* viac jedál na deň (`recipe_plans.meal`); rozdelenie (`recipes/split.ts`, `SplitSheet.tsx`) = najmenej nákupov, aby bolo všetko čerstvé; recept sa nikdy
-  nerozdelí na dva nákupy, raňajky sa kupujú najneskôr deň vopred. Dni so zatvorenými obchodmi: `shopsClosed`. Trvanlivosť `keepDays` je opatrný odhad.
-- *Testy:* `week.test.ts`, `suggest.test.ts`, `groups.test.ts`, `split.test.ts`, `testy/tyzden.cjs` (celý kruh aj s DB; nespúšťať naraz s `nakup.cjs` a `recepty*.cjs` – rovnaký účet).
-- **Neoverené:** skutočný iPhone; či návrhy jedál sedia chuti domácnosti; zaradenie potravín na väčšej vzorke názvov (pravidlo doplniť v `groups.ts`).
+**„Týždeň“ je vrátený späť (2. 1. 2027, pokyn majiteľa „ja som chcel len návrhy… Vráť to naspäť“):**
+- Z testovacej appky sú preč commity `f1748dd` (Zdravý košík, viac jedál na deň, rozdelenie do nákupov) a `c54b98f` (Týždeň): návrh jedál, pás týždňa
+  na Domove, Recepty → Týždeň, nová obrazovka po nákupe a po varení. Karta Recepty, Plán týždňa aj Domov sú ako 31. 12. (`2ef1c22`), Domov má znova Recepty a Rýchlo.
+- **Zmeny Receptov, plánu a Domova sú od teraz len návrhy** (klikateľná ukážka mimo appky). Do testovacej appky až po jeho výslovnom výbere.
+  Na výber čakajú dva návrhy karty Recepty a vylepšenia Týždňa (kód je vo vetve `claude/zealous-ptolemy-cu5133`).
+- *DB (testovacia):* `20270102010000_plan_one_meal_per_day.sql` vracia `plan_recipes` na jedno jedlo na deň. Stĺpec `recipe_plans.meal` a funkcia
+  `health_data` ostali nepoužité. Pri zlúčení do `main` spustiť v ostrej DB `20261231160000_health_and_meals.sql` a hneď po nej túto.
+- Štartovacie ceny z e-shopu (vyššie) ostali, s Týždňom nesúvisia.
 - *Staršie nálezy (neopravené):* `core_test.sql` má 3 zastarané kontroly (`dismiss_receipt_match`, `plan_recipes znova`, `plan_recipes zlúčenie`) a lokálne ho treba púšťať
   so `SKIP="ziadna"`; `testy/nakup.cjs` (krok 7), `testy/recepty-zoznam.cjs` (krok 6) a `testy/nadpis-odhad.cjs` sú spred nového vzhľadu z 30. 12.
 
