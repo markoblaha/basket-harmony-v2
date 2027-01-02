@@ -14,7 +14,7 @@ import { Sheet } from "@/mockup/Sheet";
 import { Btn, STORES, StoreTile, eur, listStoreKey, memberColor, storeKeyOf, storeName } from "@/mockup/kit";
 import { haptic } from "@/components/kit";
 import { splitDish } from "@/lib/dishName";
-import { useAddItem, useDeleteItem, useFrequentItems, useMoveItem, useStapleItems, useUpdateItem, type Item, type ShoppingList } from "./api";
+import { useAddItem, useBoughtNames, useDeleteItem, useFrequentItems, useMoveItem, useStapleItems, useUpdateItem, type Item, type ShoppingList } from "./api";
 import { useListTitle } from "./useListTitle";
 import type { Estimator } from "./estimate";
 import { productTag, refinements, resolveName, searchNames, spellFix, type Estimate, type Resolved } from "./itemCatalog";
@@ -504,6 +504,7 @@ export function Composer({
   // časté veci (istý nákup + často kupované)
   const staplesQ = useStapleItems(householdId);
   const frequentQ = useFrequentItems(householdId);
+  const boughtQ = useBoughtNames(householdId);
   const poolReady = !staplesQ.isPending && !frequentQ.isPending;
   const pool = useMemo(() => {
     const seen = new Set<string>();
@@ -762,7 +763,7 @@ export function Composer({
   // Všeobecné názvy („korenie“) čakajú na výber druhu v okne; pri viacerých veciach naraz idú okná po jednom.
   type Ask = { name: string; quantity: number | null; unit: string | null; categoryId: string | null };
   const [asks, setAsks] = useState<Ask[]>([]);
-  const kindsOf = (name: string) => optionsFor(name, estimator.catalog, frequentQ.data);
+  const kindsOf = (name: string) => optionsFor(name, estimator.catalog, boughtQ.data);
   const answer = (a: Ask, pick: { name: string; categoryId: string | null } | null) => {
     haptic(8);
     setAsks((q) => q.slice(1));
@@ -1256,7 +1257,7 @@ export function ItemSheet({
   const listName = useListTitle(householdId);
   const restore = useRestoreItem();
   const toast = useToast();
-  const frequent = useFrequentItems(householdId);
+  const bought = useBoughtNames(householdId);
   const fail = (err: unknown) => toast.show(errorMessage(err), "error");
 
   if (!item) return null;
@@ -1268,7 +1269,7 @@ export function ItemSheet({
   const up = e?.price ?? null;
   const weighable = !r || u === "kg" || u === "l" || r.members.some((p) => p.buys.some((b) => /^(kg|g)$/i.test(b.u)));
   // všeobecný názov („korenie“) ponúkne rovnaké druhy ako okno pri pridávaní, ostatné to, čo domácnosť kupuje
-  const kinds = optionsFor(it.name, estimator.catalog, frequent.data);
+  const kinds = optionsFor(it.name, estimator.catalog, bought.data);
   const refs: { level: string; label: string; category: string | null }[] = kinds.length
     ? kinds.slice(0, 16).map((o) => ({ level: "kind", label: o.name, category: o.categoryId }))
     : estimator.catalog ? refinements(estimator.catalog, r, 8) : [];

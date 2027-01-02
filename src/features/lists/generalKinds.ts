@@ -14,7 +14,26 @@ type General = { names: string[]; kinds: string[] };
 const g = (names: string, kinds: string): General => ({ names: names.split(", "), kinds: kinds.split(", ") });
 
 export const GENERAL: General[] = [
-  g("korenie, koreniny, koreninu", "Čierne korenie, Sladká paprika, Biele korenie, Grilovacie korenie, Korenie na kurča, Rasca, Mletá rasca, Majorán, Oregano, Bobkový list, Nové korenie, Údená paprika, Mletá štipľavá paprika, Chilli, Kari korenie, Kurkuma, Celé čierne korenie, Farebné korenie, Zelené korenie, Kajenské korenie, Škorica, Muškátový orech, Sušený cesnak, Mletý zázvor, Klinčeky, Provensálske bylinky, Korenie na guláš, Korenie na mleté mäso, Korenie na zemiaky, Korenie na ryby, Korenie na pizzu, Korenie na gyros, Korenie na steaky"),
+  g("korenie, koreniny, koreninu", "Mleté čierne korenie, Celé čierne korenie, Sladká paprika, Biele korenie, Grilovacie korenie, Korenie na kurča, Celá rasca, Mletá rasca, Sušený majorán, Sušené oregano, Bobkový list, Celé nové korenie, Údená paprika, Mletá štipľavá paprika, Chilli, Mletá škorica, Sušený cesnak, Kari korenie, Farebné korenie, Zelené korenie, Kajenské korenie, Muškátový orech, Mletý zázvor, Klinčeky, Kurkuma, Provensálske bylinky, Korenie na guláš, Korenie na mleté mäso, Korenie na zemiaky, Korenie na ryby, Korenie na pizzu, Korenie na gyros, Korenie na steaky"),
+  // ten istý názov v inom tvare je iný výrobok: celé ≠ mleté, čerstvé ≠ sušené, solené ≠ nesolené
+  g("čierne korenie", "Mleté čierne korenie, Celé čierne korenie, Mlynček na korenie"),
+  g("nové korenie", "Celé nové korenie, Mleté nové korenie"),
+  g("rasca", "Celá rasca, Mletá rasca, Drvená rasca"),
+  g("škorica", "Mletá škorica, Celá škorica"),
+  g("mak", "Mletý mak, Celý mak"),
+  g("zázvor", "Čerstvý zázvor, Mletý zázvor, Nakladaný zázvor"),
+  g("petržlen", "Petržlenová vňať, Petržlen koreň, Sušená petržlenová vňať"),
+  g("bazalka", "Čerstvá bazalka, Sušená bazalka"),
+  g("tymian, tymián", "Sušený tymian, Čerstvý tymian"),
+  g("oregano", "Sušené oregano, Čerstvé oregano"),
+  g("majorán, majoránka", "Sušený majorán, Čerstvý majorán"),
+  g("rozmarín", "Čerstvý rozmarín, Sušený rozmarín"),
+  g("koriander", "Čerstvý koriander, Sušený koriander"),
+  g("kôpor", "Čerstvý kôpor, Sušený kôpor"),
+  g("pažítka", "Čerstvá pažítka, Sušená pažítka"),
+  g("kešu", "Kešu natural, Solené kešu"),
+  g("arašidy", "Solené arašidy, Nesolené arašidy"),
+  g("pistácie", "Solené pistácie, Nesolené pistácie"),
   g("bylinky, bylinka, sušené bylinky", "Bazalka, Petržlenová vňať, Pažítka, Kôpor, Mäta, Rozmarín, Tymian, Oregano, Majorán, Koriander, Šalvia, Medvedí cesnak, Ligurček, Talianske bylinky, Provensálske bylinky"),
   g("syr, syry", "Eidam, Gouda, Strúhaný syr, Mozzarella, Parmezán, Plátkový syr, Tavený syr, Krémový syr, Encián, Balkánsky syr, Feta, Údený syr, Parenica, Ementál, Čedar, Plesňový syr, Brie, Bryndza, Cottage cheese, Ricotta, Kozí syr, Halloumi, Toastový syr, Vegánsky syr"),
   g("mäso, mäsko", "Kuracie prsia, Mleté mäso, Bravčová krkovička, Bravčové karé, Bravčové pliecko, Kuracie stehná, Hovädzie mäso, Bravčová panenka, Morčacie prsia, Bravčový bôčik, Kuracie krídla, Bravčové stehno, Hovädzie na guláš, Bravčové rebrá, Teľacie mäso, Kačica, Králik, Jahňacie mäso"),
@@ -129,13 +148,16 @@ export function generalOf(name: string): General | null {
 
 /** Kúpené pred 90 dňami váži polovicu: appka sa preučí na to, čo domácnosť kupuje teraz. */
 const HALF_LIFE = 90;
-/** Zápis do zoznamu je slabší dôkaz než bloček, ale učí aj domácnosť bez bločkov. */
+/** Odškrtnutý nákup v zozname je slabší dôkaz než bloček, ale učí aj domácnosť bez bločkov. */
 const LIST_WEIGHT = 0.5;
 const MAX_BOUGHT = 10;
+/** Zvyk = kúpené aspoň v toľkých rôznych dňoch. Jeden nákup kurkumy ju nesmie dať pred čierne korenie. */
+const HABIT_DAYS = 2;
 
-/** bought = domácnosť to kupuje (bločky) alebo opakovane píše do zoznamov; také možnosti idú prvé. */
+/** bought = domácnosť to naozaj opakovane kupuje; také možnosti idú prvé, ostatné ostávajú podľa bežnosti. */
 export type KindOption = { name: string; categoryId: string | null; bought: boolean };
-type Listed = { name: string; times: number; category_id: string };
+/** Vlastné položky zoznamov (nie z receptov) kúpené v aspoň dvoch rôznych dňoch (bought_names v DB). */
+type Listed = { name: string; days: number; category_id: string };
 
 /** Slová druhu sú všetky v názve a názov sa ním začína („Káva zrnková“ je zrnková káva, „Nátierka s pažítkou“ nie je pažítka). */
 function isKind(kind: string[], text: string): boolean {
@@ -144,7 +166,7 @@ function isKind(kind: string[], text: string): boolean {
 }
 
 /**
- * Možnosti k napísanému názvu. Najprv to, čo domácnosť naozaj kupuje (podľa bločkov a zoznamov, novšie váži viac) –
+ * Možnosti k napísanému názvu. Najprv to, čo domácnosť opakovane kupuje (bločky a odškrtnuté položky, novšie váži viac) –
  * pri značkovom tovare značky („pivo“ → Radegast, Kozel…), potom bežné druhy. Názov, ktorý v GENERAL nie je, sa
  * pýta až vtedy, keď domácnosť kupuje aspoň dva jeho druhy alebo značky. Prázdne pole = netreba sa pýtať.
  */
@@ -159,6 +181,8 @@ export function optionsFor(name: string, catalog: ItemCatalog | undefined, liste
   const cats = new Set(gen ? fixed.map((f) => f.categoryId) : [known!.category]);
   const says = (text: string) => ws.length > 0 && ws.every((w) => typedWords(text).some((x) => wordScore(w, x) > 0));
   const score = new Map<string, number>();
+  const habit = new Set<string>();
+  const days = new Map<string, Set<string>>();
   const own = new Map<string, { name: string; categoryId: string | null }>();
   const add = (label: string, categoryId: string | null, n: number) => {
     const key = itemKey(label);
@@ -167,6 +191,15 @@ export function optionsFor(name: string, catalog: ItemCatalog | undefined, liste
     score.set(key, (score.get(key) ?? 0) + n);
   };
 
+  // značky sa ponúkajú tam, kde rozhodujú (pivo, maslo); pri korení je dôležitý druh, nie výrobca
+  const branded = !gen || gen.names.includes("pivo");
+  const seen = (label: string, p: { buys: { d: string }[] }) => {
+    const key = itemKey(label);
+    const set = days.get(key) ?? new Set<string>();
+    for (const b of p.buys) set.add(b.d.slice(0, 10));
+    days.set(key, set);
+    if (set.size >= HABIT_DAYS) habit.add(key);
+  };
   const products = catalog?.products ?? [];
   // značka, ktorá sama povie, čo to je: všetky jej výrobky domácnosti sú táto vec (Radegast = pivo, K-Classic nie)
   const brandOk = new Map<string, boolean>();
@@ -174,29 +207,41 @@ export function optionsFor(name: string, catalog: ItemCatalog | undefined, liste
   for (const p of products) {
     const n = p.buys.reduce((a, b) => a + 0.5 ** (Math.max(0, now - Date.parse(b.d)) / 86_400_000 / HALF_LIFE), 0);
     if (!n || !cats.has(p.category_id)) continue;
-    if (p.brand && brandOk.get(norm(p.brand))) add(p.brand, p.category_id, n);
     const hit = fixed.filter((f) => isKind(f.ws, p.name) || (p.kind && isKind(f.ws, p.kind))).sort((a, b) => b.ws.length - a.ws.length)[0];
-    if (hit) add(hit.name, hit.categoryId, n);
-    else if (says(p.kind || p.name) && !(p.brand && brandOk.get(norm(p.brand)))) {
+    const brand = p.brand && brandOk.get(norm(p.brand)) && (branded || !hit) ? p.brand : null;
+    if (brand) {
+      add(brand, p.category_id, n);
+      habit.add(itemKey(brand));
+    }
+    if (hit) {
+      add(hit.name, hit.categoryId, n);
+      seen(hit.name, p);
+    } else if (!brand && says(p.kind || p.name)) {
       const plain = typedWords(p.name).length <= ws.length;
-      add(plain && p.brand ? `${p.brand} ${name.trim().toLowerCase()}` : p.name, p.category_id, n);
+      const label = plain && p.brand ? `${p.brand} ${name.trim().toLowerCase()}` : p.name;
+      add(label, p.category_id, n);
+      seen(label, p);
+      if (!gen) habit.add(itemKey(label));
     }
   }
   for (const x of listed) {
-    if (x.times < 2) continue; // raz napísané ešte nie je zvyk
+    if (x.days < HABIT_DAYS) continue;
     // „čierne korenie celé“ = „celé čierne korenie“: tie isté slová v inom poradí
     const same = fixed.find((f) => f.ws.length === typedWords(x.name).length && isKind(f.ws, x.name));
-    if (same || own.has(itemKey(x.name)) || (cats.has(x.category_id) && says(x.name))) add(same?.name ?? x.name, x.category_id, x.times * LIST_WEIGHT);
+    if (same || own.has(itemKey(x.name)) || (cats.has(x.category_id) && says(x.name))) {
+      add(same?.name ?? x.name, x.category_id, x.days * LIST_WEIGHT);
+      habit.add(itemKey(same?.name ?? x.name));
+    }
   }
 
-  const bought = [...own.entries()].map(([key, o]) => ({ ...o, key, i: -1 }));
+  const bought = [...own.entries()].map(([key, o]) => ({ ...o, key, i: fixed.length }));
   const rows = [...bought, ...fixed.map((f, i) => ({ name: f.name, categoryId: f.categoryId, key: f.key, i }))]
-    .map((x) => ({ ...x, n: score.get(x.key) ?? 0 }))
+    .map((x) => ({ ...x, n: habit.has(x.key) ? (score.get(x.key) ?? 0) : 0 }))
     .sort((a, b) => b.n - a.n || a.i - b.i);
   const mine = rows.filter((x) => x.n > 0);
   if (!gen && mine.length < 2) return [];
   const top = new Set(mine.slice(0, MAX_BOUGHT));
-  return rows.filter((x) => x.i >= 0 || top.has(x)).map((x) => ({ name: x.name, categoryId: x.categoryId, bought: x.n > 0 }));
+  return rows.filter((x) => x.i < fixed.length || top.has(x) || x.n === 0).map((x) => ({ name: x.name, categoryId: x.categoryId, bought: x.n > 0 }));
 }
 
 /** Kategória druhu z mapy cien (ponúkaný druh domácnosť ešte nemusela kupovať). */

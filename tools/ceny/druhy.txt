@@ -49,7 +49,7 @@ Margarín, Rama | | 3585 | | pecenie | dairy_eggs
 Tuk na pečenie, Hera | tuk | 3588 | | fritov
 Majonéza | majoneza | 3662 | major|majon | vegan|cesnak|chilli|light
 Tatárska omáčka, Tatárka | tatarska | 3661 | | 
-Tofu, Tofu natural | tofu | 3697 | tofu | 
+Tofu, Tofu natural | tofu | 3697 | tofu | uden
 Rožok, Rožky | rozok | 2793 | rozok|rozk | slad|mak|orech|bezlep
 Žemľa, Kaiserka | zemla | 2794 | | bezlep
 Bageta | bageta | 2796 | baget | plnen|bezlep|cesnak
@@ -92,7 +92,7 @@ Jarná cibuľka | cibulka_jarna | 2944 | jarn|lahod |
 Cesnak | cesnak | 2946 | cesnak | medved
 Pór | por | 2947 | | 
 Mrkva | mrkva | 2934 | mrkv | 
-Petržlen | petrzlen | 2937 | petrzl | vnat
+Petržlen, Petržlen koreň | petrzlen | 2937 | petrzl | vnat
 Paštrnák | pastrnak | 2937 | pastrn | 
 Zeler | zeler | 2931 | zeler | stopk|rapik|stonk
 Stopkový zeler | zeler_stopkovy | 2931 | stopk|rapik|stonk | 
@@ -123,14 +123,14 @@ Poľníček | polnicek | 2952 | valerian|polnic |
 Špenát, Listový špenát | spenat | 2953 | spenat | 
 Šampiňóny | sampinony | 3062 | sampi | 
 Hliva | hliva | 3062 | hliv | 
-Zázvor | zazvor | 2960 | zazvor | 
-Kôpor | kopor | 3057 | kopor | 
-Bazalka | bazalka | 3056 | bazal | 
-Petržlenová vňať | petrzlenova_vnat | 3057 | petrz | 
-Pažítka | pazitka | 3057 | pazit | 
+Zázvor, Čerstvý zázvor | zazvor | 2960 | zazvor | 
+Kôpor, Čerstvý kôpor | kopor | 3057 | kopor | 
+Bazalka, Čerstvá bazalka | bazalka | 3056 | bazal | 
+Petržlenová vňať, Čerstvá petržlenová vňať | petrzlenova_vnat | 3057 | petrz | 
+Pažítka, Čerstvá pažítka | pazitka | 3057 | pazit | 
 Mäta | mata | 3056 | mata | 
-Koriander | koriander | 3057 | koriand | 
-Rozmarín | rozmarin | 3056 | rozmar | 
+Koriander, Čerstvý koriander | koriander | 3057 | koriand | 
+Rozmarín, Čerstvý rozmarín | rozmarin | 3056 | rozmar | 
 Kuracie prsia, Kuracie rezne | kuracie_prsia | 3115 | prs|rezn | marin|strips|rezanc|stehe
 Kuracie stehná | kuracie_stehna | 3114 | stehn|stvrt|palick | marin
 Kuracie krídla | kuracie_kridla | 3116 | kridl | marin
@@ -146,8 +146,8 @@ Bravčové karé | | 3178 | kare | | meat_fish
 Bravčová kotleta | bravcova_kotleta | 3178 | kotlet|kare | 
 Bravčová panenka, Panenka | bravcova_panenka | 3177 | | 
 Bravčový bôčik, Bravčový bok, Bôčik | bocik | 3183 | bok|boc | mast|sadlo
-Bravčové rebrá, Rebierka | bravcove_rebierka | 3185 | | marin
-Bravčové koleno | bravcove_koleno | 3184 | | 
+Bravčové rebrá, Rebierka | bravcove_rebierka | 3185 | | marin|uden
+Bravčové koleno | bravcove_koleno | 3184 | | uden
 Mleté mäso | mlete | 3189 | mlet | burger
 Mleté bravčové mäso | | 3189 | mlet | burger | meat_fish
 Mleté hovädzie mäso | mlete_hovadzie | 3172 | mlet | burger
@@ -205,18 +205,19 @@ Vanilkový puding, Pudingový prášok | puding | 3906 | vanil |
 Želatína | zelatina | 3907 | zelat | 
 Kukuričný škrob, Škrob | skrob | 3908 | skrob | 
 Perníkové korenie | pernikove_korenie | 3947 | pernik | 
-Škorica | skorica | 3935 | skoric | cel
-Čierne korenie, Mleté čierne korenie, Korenie | korenie | 3927 | ciern | 
-Celé čierne korenie | korenie_cele | 3926 | ciern | 
-Nové korenie | nove_korenie | 3934 | | 
-Rasca | rasca | 3937 | rasc | rimsk
+Škorica, Mletá škorica | skorica | 3935 | skoric | cel
+Čierne korenie, Mleté čierne korenie, Korenie | korenie | 3927 | ciern | cel
+Celé čierne korenie, Čierne korenie celé | korenie_cele | 3926 | ciern | mlet
+Nové korenie, Celé nové korenie | nove_korenie | 3934 | | mlet
+Mleté nové korenie | | 3934 | mlet | | pantry
+Rasca, Celá rasca | rasca | 3937 | rasc | rimsk|mlet|drven
 Mletá rasca | | 3939 | | rimsk | pantry
 Sladká paprika, Mletá paprika | paprika_mleta | 3946 | | 
 Údená paprika | paprika_udena | 3944 | uden | 
 Bobkový list | bobkovy_list | 3941 | bobk | 
-Majorán | majoran | 3941 | major | 
-Oregano | oregano | 3941 | oregan | 
-Tymian | tymian | 3941 | tymi | 
+Majorán, Sušený majorán | majoran | 3941 | major | 
+Oregano, Sušené oregano | oregano | 3941 | oregan | 
+Tymian, Sušený tymian | tymian | 3941 | tymi | 
 Kurkuma | kurkuma | 3936 | kurkum | 
 Bujón, Vývar | bujon | 3962 | bujon|vyvar | 
 Vegeta | vegeta | 3947 | vegeta|podravka | 
@@ -263,11 +264,13 @@ Sardinky | sardinky | 4087 | |
 Kokosové mlieko | kokosove_mlieko | 4098 | mlieko | 
 Vlašské orechy | orechy | 4136 | | 
 Mandle | mandle | 4123 | mandl | slad|solen|cokol|mixit
-Kešu | kesu | 4103 | kesu | slad|cokol
+Kešu, Kešu natural | kesu | 4103 | kesu | slad|cokol|vanil|(^| )solen
+Solené kešu | | 4103 | kesu.* solen | | snacks_sweets
 Lieskové orechy | lieskove_oriesky | 4118 | | slad|cokol
-Arašidy | arasidy | 4107 | arasid | slad|cokol
+Arašidy, Nesolené arašidy | arasidy | 4107 | arasid | slad|cokol|mix|(^| )solen
 Hrozienka | hrozienka | 4159 | | cokol
-Mak | mak | 4174 | mak | 
+Mak, Mletý mak | mak | 4174 | mak.*mlet | ochut
+Celý mak, Modrý mak | | 4174 | mak modr | | pantry
 Chia semienka | chia | 4169 | | 
 Tekvicové semienka | tekvicove_semienka | 4168 | | 
 Slnečnicové semienka | slnecnicove_semienka | 4173 | | 
@@ -324,7 +327,7 @@ Vanilkový extrakt, Vanilka | vanilka | 3909 | vanil | cuk|farb
 Chilli mleté, Mleté chilli, Chilli | chilli | 3945 | | cel|vloc|drv|mlync
 Mletá štipľavá paprika, Štipľavá paprika, Pálivá paprika | paprika_stiplava | 3943 | paprik | udena
 Strúhaný kokos, Kokos strúhaný | kokos | 4099 | kokos | chips|cukor|mliek
-Muškátový orech, Muškátový kvet | muskat | 3936 | musk |
+Muškátový orech | muskat | 3936 | musk |
 Karí korenie, Kari korenie, Kari | kari_korenie | 3936 | kari | 
 Javorový sirup | javorovy_sirup | 3888 | javor |
 Brandy, Koňak | brandy | 5000 | |
@@ -357,7 +360,7 @@ Potravinárske farbivo | farbivo | 3909 | farb |
 Marcipán | marcipan | 3909 | marcip |
 Aróma, Rumová aróma | aroma | 3909 | arom |
 Polievkové kosti, Hovädzia polievková zmes | hovadzie_kosti | 3171 | |
-Pistácie | pistacie | 4131 | pistac | sekan
+Pistácie, Nesolené pistácie | pistacie | 4131 | pistac | sekan
 Píniové oriešky | piniove_oriesky | 4133 | pini |
 Šalvia | salvia | 3056 | salv |
 Údené mäso, Údené bravčové mäso | udene | 3184 | uden | 
@@ -455,7 +458,7 @@ Sušená cibuľa, Granulovaná cibuľa | | 3936 | cibula gran|cibula sus | | pan
 Šafran | safran | 3941 | safr | 
 Ligurček, Sušený ligurček | libecek | 3941 | ligurc|libec | 
 Sušený rozmarín | | 3941 | rozmar | | pantry
-Sušený koriander, Mletý koriander | | 3941 | koriand | | pantry
+Sušený koriander | | 3941 | koriand | | pantry
 Sušená petržlenová vňať | | 3941 | petrzl | | pantry
 Sušený kôpor | | 3941 | kopr|kopor | steril | pantry
 Sušená pažítka | | 3941 | pazit | | pantry
@@ -991,3 +994,5 @@ Gambrinus | | 4466 | gambrinus | [0-9] ?x|darcek|nealk|0,0 | alcohol
 Urpiner | | 4466 | urpiner | [0-9] ?x|darcek|nealk|0,0 | alcohol
 Smädný mních | | 4465 | smadny | [0-9] ?x|darcek|nealk|0,0 | alcohol
 Tmavé pivo | | 4470 | tmav | [0-9] ?x | alcohol
+Čerstvé oregano | | 3058 | oregan | | produce
+Čerstvý majorán | | 3058 | major | | produce

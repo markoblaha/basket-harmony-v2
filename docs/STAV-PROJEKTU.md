@@ -7,6 +7,7 @@ Aktualizované 2. 1. 2027 (ceny takmer všetkých bežných potravín, okno pri 
   Pravidlá, meranie a slabiny: `docs/ODHAD-CIEN.md`, kapitola 11. Mapa druhov: `tools/ceny/druhy.txt`.
 - **Pred zlúčením do `main`:** v ostrej DB spustiť `20270101180000_shop_prices.sql`, `20270101181000_shop_kinds_data.sql`, `20270101190000_shop_kinds_recipes.sql`,
   `20270102120000_shop_kinds_all.sql` (druhy, oprava surovín 15 receptov), `20270102130000_shop_kinds_names_beers.sql` (názvy, značky pív),
+  `20270102140000_shop_kind_forms.sql` (celé/mleté/čerstvé/sušené ako samostatné druhy, `bought_names`, oprava surovín receptov),
   nasadiť funkciu `shop-prices` (bez overenia JWT, kontroluje tajný kľúč) a na prvé naplnenie dočasne pustiť `dispatch_shop_prices(4)` každú minútu (asi 4 hodiny).
 - **2. 1. 2027:** mapa má asi 960 druhov; pri všeobecnom názve („korenie“) okno s bublinami druhov a voľbou nechať názov (asi 100 názvov, učí sa z bločkov a zoznamov vrátane značiek); kačacie a husacie prsia a stehná
   sú vlastné potraviny (predtým celá kačica či hus). Neoverené: okno s klávesnicou na skutočnom iPhone.

@@ -412,6 +412,18 @@ describe("shopVariant – iný výrobok na nákup ako potravina z databázy", ()
     expect(buyPlan(fresh)).toMatchObject({ qty: 1, unit: "ks", detail: "potrebné 4 vetvičky" });
     expect(rowsOf({ food: "tymian", qty: 1, unit: "lyzicka", orig: "1 lyžička sušeného tymianu" })[0]!.name).toBe("Tymian sušený");
   });
+  it("celé, mleté, drvené, čerstvé a sušené sú rôzne výrobky", () => {
+    const name = (food: string, orig: string, unit = "lyzicka") => rowsOf({ food, qty: 1, unit, orig })[0]!.name;
+    expect(name("rasca", "1 lyžička mletej rasce")).toBe("Mletá rasca");
+    expect(name("rasca", "1 lyžička celej rasce")).toBe("Rasca");
+    expect(name("skorica", "2 tyčinky škorice", "ks")).toBe("Celá škorica");
+    expect(name("koriander", "1 lyžička mletého koriandra")).toBe("Mletý koriander");
+    expect(name("oregano", "1 lyžica čerstvého oregana")).toBe("Čerstvé oregano");
+    expect(name("oregano", "1 lyžička sušeného oregana")).toBe("Oregano sušené");
+    expect(name("majoran", "1 čajová lyžička čerstvého drveného majoránu")).toBe("Majorán sušený");
+    expect(rowsOf({ food: "rasca", qty: 1, unit: "lyzicka", orig: "1 lyžička mletej rasce" })[0]!.staple).toBe(true);
+    expect(rowsOf({ food: "rasca", qty: 1, unit: "lyzicka", orig: "celá rasca" }, { food: "rasca", qty: 1, unit: "lyzicka", orig: "mletá rasca" })).toHaveLength(2);
+  });
 });
 
 describe("isForRecipe – položka zoznamu a recept", () => {

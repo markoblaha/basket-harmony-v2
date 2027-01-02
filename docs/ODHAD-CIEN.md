@@ -282,7 +282,13 @@ husacie prsia a stehná sa rátajú váhou z celej husi (`BY_WEIGHT`). Surovina 
 
 **Všeobecný názov pri pridávaní** („korenie“, „syr“, „mäso“): okno `GeneralPick.tsx` ponúkne druhy z `generalKinds.ts` – prvý je ten, čo domácnosť
 kupuje najčastejšie, inak bežne najčastejší; dole „Nechať len …“. Ťuk mimo, Esc aj Enter nechá názov, ako bol napísaný. Nový všeobecný názov = riadok v `GENERAL`.
-Učenie (`optionsFor`): body za nákup na bločku (po 90 dňoch polovičné) a polovičné za zápis do zoznamu (180 dní). Kúpené ide prvé, pri značkovom tovare
+Tvar je iný výrobok (pokyn majiteľa 2. 1. 2027): celé ≠ mleté ≠ drvené, čerstvé ≠ sušené, solené ≠ nesolené. Každý má vlastný druh, cenu aj možnosť v okne
+a recept s mletou rascou kupuje mletú (`VARIANTS` v `logic.ts`). Poradie slov („čierne korenie celé“) tvar nemení.
+
+Poradie učí len skutočný nákup v aspoň dvoch rôznych dňoch (bloček alebo odškrtnutá vlastná položka, `bought_names`). Zápis bez nákupu, jeden nákup
+ani surovina z receptu poradie nemenia; značka piva stačí kúpená raz.
+
+Učenie (`optionsFor`): body za nákup na bločku (po 90 dňoch polovičné) a polovičné za deň odškrtnutého nákupu (180 dní). Kúpené ide prvé, pri značkovom tovare
 značky („pivo“ → Radegast, Kozel). Značka sa ponúkne sama, len keď domácnosť pod ňou kupuje iba túto vec. Názov mimo `GENERAL` („maslo“) sa začne
 pýtať, keď domácnosť kupuje aspoň dve jeho značky či druhy.
 

@@ -450,6 +450,19 @@ export function useFrequentItems(householdId: string) {
   });
 }
 
+/** Čo domácnosť opakovane kupuje podľa zoznamov (odškrtnuté vlastné položky, nie suroviny z receptov) – učí okno so zámenami. */
+export function useBoughtNames(householdId: string) {
+  return useQuery({
+    queryKey: [...listKeys.frequent(householdId), "bought"],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("bought_names", { p_household_id: householdId });
+      if (error) throw error;
+      return data ?? [];
+    },
+    staleTime: 5 * 60_000,
+  });
+}
+
 /**
  * „Istý nákup“ – produkty, ktoré domácnosť kupuje pravidelne a sú práve na rade
  * (výpočet je v databáze, staple_items). Pri krátkej histórii je prázdne – vtedy sa použijú najčastejšie.

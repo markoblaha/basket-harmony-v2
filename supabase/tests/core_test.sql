@@ -580,6 +580,14 @@ begin
   select times into n from public.frequent_items(h) where public.name_key(name) = 'banany';
   if n >= 2 then report := report || E'ok: najčastejšie položky zrátajú rovnaký produkt spolu\n';
   else report := report || 'FAIL: frequent_items banány = ' || coalesce(n::text, 'null') || E'\n'; fails := fails + 1; end if;
+  execute 'reset role';
+  insert into public.shopping_list_items (list_id, household_id, name, category_id, status, added_by, purchased_by, purchased_at, recipe_keys)
+  select lb, h, v.nm, 'pantry', 'PURCHASED', a, a, now() - v.d * interval '1 day', v.rk
+    from (values ('Mletá rasca', 3, null::text[]), ('mletá rasca', 9, null), ('Kurkuma', 3, null), ('Klinčeky', 3, array['x']), ('Klinčeky', 9, array['x'])) v(nm, d, rk);
+  execute 'set local role authenticated';
+  select string_agg(name || days, ',') into txt from public.bought_names(h) where name ~* 'rasca|kurkuma|klinčeky';
+  if txt = 'Mletá rasca2' then report := report || E'ok: zvyk = kúpené v dvoch dňoch, recepty a jeden nákup sa nerátajú\n';
+  else report := report || 'FAIL: bought_names -> ' || coalesce(txt, 'null') || E'\n'; fails := fails + 1; end if;
   insert into public.favorite_tiles (household_id, label, item_name) values (h, 'Banány pre malého', 'Banány');
   s1 := public.start_shopping(lb);
 

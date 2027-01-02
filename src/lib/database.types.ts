@@ -605,6 +605,10 @@ export type Database = {
       resolve_pack_answer: { Args: { p_answer_id: string; p_action: string; p_line_id?: string }; Returns: string };
       unset_item_home: { Args: { p_list_id: string; p_item: Json }; Returns: Json };
       reply_request: { Args: { p_message: string; p_request_id: string }; Returns: undefined };
+      bought_names: {
+        Args: { p_household_id: string };
+        Returns: { category_id: string; days: number; name: string }[];
+      };
       frequent_items: {
         Args: { p_household_id: string; p_limit?: number };
         Returns: { category_id: string; name: string; times: number }[];

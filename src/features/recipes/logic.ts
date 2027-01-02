@@ -376,9 +376,23 @@ export function shopUnit(ing: Pick<Ingredient, "food" | "unit" | "orig">): strin
  * riadkov 110 (cherry) a 29 (čerstvý tymian). Množstvo ostáva podľa potraviny (cherry → gramy), mení sa názov,
  * oddelenie a riadok nákupu (cherry a obyčajné paradajky sa nespoja).
  */
-const VARIANTS: { food: string; test: (orig: string, unit: string) => boolean; key: string; name: string; cat: string }[] = [
+const fresh = (o: string, u: string) => (u === "vetvicka" || /čerstv(?!o)/.test(o)) && !/suš|drven/.test(o);
+/** staple: iný tvar tej istej koreniny (mletá rasca) – ráta sa medzi zásoby rovnako ako ona. */
+const VARIANTS: { food: string; test: (orig: string, unit: string) => boolean; key: string; name: string; cat: string; staple?: boolean }[] = [
   { food: "paradajky", test: (o) => /cherry|koktejl/.test(o), key: "x:cherry paradajky", name: "Cherry paradajky", cat: "produce" },
   { food: "tymian", test: (o, u) => u === "vetvicka" || /čerstv|cerstv/.test(o), key: "x:tymian cerstvy", name: "Tymian čerstvý", cat: "produce" },
+  // celé ≠ mleté ≠ drvené, čerstvé ≠ sušené: v obchode sú to dva rôzne výrobky
+  { food: "rasca", test: (o) => /mlet/.test(o), key: "x:rasca mleta", name: "Mletá rasca", cat: "pantry", staple: true },
+  { food: "rasca", test: (o) => /drven/.test(o), key: "x:rasca drvena", name: "Drvená rasca", cat: "pantry", staple: true },
+  { food: "nove_korenie", test: (o) => /mlet/.test(o), key: "x:nove korenie mlete", name: "Mleté nové korenie", cat: "pantry", staple: true },
+  { food: "skorica", test: (o) => /cel[áéeýú]|tyčink/.test(o), key: "x:skorica cela", name: "Celá škorica", cat: "pantry", staple: true },
+  { food: "korenie", test: (o) => /biel/.test(o), key: "x:korenie biele", name: "Biele korenie", cat: "pantry", staple: true },
+  { food: "korenie", test: (o) => /farebn|4 druh/.test(o) && !/čiern/.test(o), key: "x:korenie farebne", name: "Farebné korenie", cat: "pantry", staple: true },
+  { food: "mak", test: (o) => /cel[áéeýú]/.test(o), key: "x:mak cely", name: "Celý mak", cat: "pantry", staple: true },
+  { food: "koriander", test: (o) => /mlet|semen/.test(o), key: "x:koriander mlety", name: "Mletý koriander", cat: "pantry" },
+  { food: "rozmarin", test: (o) => /suš/.test(o), key: "x:rozmarin suseny", name: "Sušený rozmarín", cat: "pantry" },
+  { food: "oregano", test: fresh, key: "x:oregano cerstve", name: "Čerstvé oregano", cat: "produce" },
+  { food: "majoran", test: fresh, key: "x:majoran cerstvy", name: "Čerstvý majorán", cat: "produce" },
 ];
 export function shopVariant(ing: Pick<Ingredient, "food" | "unit" | "orig">) {
   const orig = (ing.orig ?? "").toLowerCase();
@@ -453,7 +467,7 @@ export function mergeIngredients(cart: CartEntry[], find: (id: string) => Recipe
       const v = shopVariant(ing);
       const gk = shopKey(ing);
       if (!groups.has(gk))
-        groups.set(gk, v ? { food: ing.food, name: v.name, cat: v.cat, sources: [], variant: true } : { food: food ? ing.food : null, name: ingName(ing), cat: food?.cat || "other", sources: [] });
+        groups.set(gk, v ? { food: ing.food, name: v.name, cat: v.cat, sources: [], variant: !v.staple } : { food: food ? ing.food : null, name: ingName(ing), cat: food?.cat || "other", sources: [] });
       groups.get(gk)!.sources.push({ recipeId: r.id, recipeName: r.name, qty: ing.qty, unit: shopUnit(ing), note: ing.note || "" });
     }
   }
