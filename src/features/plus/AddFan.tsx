@@ -15,7 +15,7 @@ import { haptic } from "@/components/kit";
 import { t } from "@/i18n";
 import { I } from "@/mockup/ui";
 import { DayTile } from "@/features/lists/DayTile";
-import { FanArc } from "./FanArc";
+import { FanArc, FanRings } from "./FanArc";
 import { ARC_Y, LEVELS, MAX_CARDS, aimByAngle, cardWidth, distTo, fanRadius, levelGeo, nearest, subLevel, voiceGeo, type Act, type Bubble, type FanLevel, type Level } from "./menu";
 
 /** Otvorený zoznam v ponuke „Kam to nadiktuješ?“. */
@@ -366,7 +366,7 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
   const onArc = (l: Exclude<Level, "voice">, b: Bubble) => {
     const s = geo[l].spots.find((x) => x.id === b.id)!;
     const rad = (b.a * Math.PI) / 180;
-    return { "--a": `${b.a}deg`, "--wait": `${Math.round(70 + Math.abs(b.a) * 0.6)}ms`, "--dx": `${(s.x - r * Math.sin(rad)).toFixed(3)}px`, "--dy": `${(s.y - ARC_Y + r * Math.cos(rad)).toFixed(3)}px` } as CSSProperties;
+    return { "--a": `${b.a}deg`, "--x": `${s.x}px`, "--y": `${s.y}px`, "--wait": `${Math.round(30 + Math.abs(b.a) * 0.5)}ms`, "--dx": `${(s.x - r * Math.sin(rad)).toFixed(3)}px`, "--dy": `${(s.y - ARC_Y + r * Math.cos(rad)).toFixed(3)}px` } as CSSProperties;
   };
   const at = (l: Level, id: Act, i: number) => {
     const s = geo[l].spots.find((x) => x.id === id)!;
@@ -383,9 +383,9 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
         <i className="fog b" />
         <i className="fog tint" />
         {rows.length > 2 && <i className="fog high" />}
+        <FanRings />
       </div>
       <div className="plus-fan" style={{ "--r": `${r}px` } as CSSProperties}>
-        <div className="plus-wheel">
         <FanArc r={r} light={beam.current} mode={mode} />
         {LAYERS.map((l) => (
           <div key={l} className={layerCls(l)} data-l={l} role="group" aria-labelledby={`plus-h-${l}`} tabIndex={-1} inert={level !== l} style={l === "main" ? undefined : from(l)} onKeyDown={onKey}>
@@ -408,7 +408,6 @@ export function AddFan({ lists, loading, onRun }: { lists: FanList[]; /** zoznam
             ))}
           </div>
         ))}
-        </div>
         <div className={layerCls("voice")} data-l="voice" role="group" aria-labelledby="plus-h-voice" tabIndex={-1} inert={level !== "voice"} style={{ ...from("voice"), "--cw": `${cardWidth(width)}px` } as CSSProperties} onKeyDown={onKey}>
           <h2 id="plus-h-voice" style={{ "--y": `${geo.voice.top}px` } as CSSProperties}>
             {t("plus.voiceWhere")}

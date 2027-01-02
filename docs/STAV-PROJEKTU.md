@@ -1,6 +1,6 @@
 # Stav projektu (odovzdanie pre ďalšiu reláciu)
 
-Aktualizované 2. 1. 2027 (ceny takmer všetkých bežných potravín, okno pri všeobecnom názve; „Týždeň“ vrátený späť, Recepty a Domov sú ako 31. 12.); 1. 1. 2027 (štartovacie ceny z e-shopu v zoznamoch a receptoch); 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačidlo Pridať namiesto mikrofónu; nový vzhľad celej appky „dotiahnuté sklo“); 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
+Aktualizované 2. 1. 2027 (otváranie ponuky Pridať: tenké oblúky a jedna spojovacia čiara; ceny takmer všetkých bežných potravín, okno pri všeobecnom názve; „Týždeň“ vrátený späť, Recepty a Domov sú ako 31. 12.); 1. 1. 2027 (štartovacie ceny z e-shopu v zoznamoch a receptoch); 30. 12. 2026 (oblúk vejára, plynulosť vejára a okien; tlačidlo Pridať namiesto mikrofónu; nový vzhľad celej appky „dotiahnuté sklo“); 17. 12. 2026 (plynulé zmiznutie odškrtnutej položky v nákupe; bod 11 – posun na „Položky navyše“; body 3, 5, 6, 12/14, 15 – karta nákupu, okno balenia, pridanie receptu, riadky s cenou, bubliny); 16. 12. 2026 (hľadanie a filter receptov – bod 13); 15. 12. 2026 (nadpis „Nákup na 2 recepty + položky navyše“, nová karta odhadu bez „Iný nákup“, výber zoznamu s receptami; vlastné položky sa zlučujú v DB, súčet v riadku nákupu, nová lišta nákupu; zoznam „Na recepty“ + „Moje položky“ s presným súčtom z receptov – návrh 2; spresňovanie balení v obchode a Spresniť výrobky – fáza 2); 14. 12. 2026 (zoznam s receptami – panely A+; úprava zoznamu počas nákupu, Domov bez zdvojeného nákupu; recepty v zozname po receptoch, aktívny nákup spolu; jedna surovina = jeden riadok nákupu); 13. 12. 2026 (odhad ceny nákupu – etapy 1–4, pozri nižšie a `docs/ODHAD-CIEN.md`); predtým 10. 12. 2026 (zoznam z receptov – množstvá, duplicity, názov; Nákupy – karty variant A, obchod v zozname, spájanie zoznamov; navigácia medzi záložkami; nový Domov – skupiny v paneloch, testovacia; audit dizajnu – etapa 1 a schválené návrhy v testovacej; nasadenie do ostrej 1. 12.). Pred prácou si prečítaj celé – je to krátke.
 
 **Štartovacie ceny z e-shopu (1. 1. 2027, testovacia; do `main` a ostrej DB nič):**
 - Čo domácnosť ešte nemá na bločku, má cenu z Košík.sk; po prvom bločku ju nahradí skutočná. Vďaka tomu má cenu 95 % receptov (predtým takmer žiadny).
@@ -24,12 +24,13 @@ Aktualizované 2. 1. 2027 (ceny takmer všetkých bežných potravín, okno pri 
 - *Staršie nálezy (neopravené):* `core_test.sql` má 3 zastarané kontroly (`dismiss_receipt_match`, `plan_recipes znova`, `plan_recipes zlúčenie`) a lokálne ho treba púšťať
   so `SKIP="ziadna"`; `testy/nakup.cjs` (krok 7), `testy/recepty-zoznam.cjs` (krok 6) a `testy/nadpis-odhad.cjs` sú spred nového vzhľadu z 30. 12.
 
-**Oblúk vejára (30. 12., pokyn majiteľa „viditeľná grafika oblúka, ktorý prepojí bubliny“, testovacia; bez zmeny DB):**
+**Oblúk vejára (30. 12., otváranie prerobené 2. 1. 2027 na pokyn majiteľa, testovacia; bez zmeny DB):**
 - Bubliny všetkých úrovní ležia na jednej polkružnici, v `menu.ts` majú len uhol `a` (krajné vždy −90 a 90 – stoja na koncoch oblúka, stráži to test).
-  Graficky je to jeden čistý pás s tenkým okrajom (`FanArc.tsx`), bez bodiek a žiary.
+- **Otvorenie (majiteľ 2. 1.: „oblúky, ktoré vyjdú jemne od tlačidla a rozplynú sa, a ostane len jeden jemný oblúčik“):** z tlačidla vyjdú tri tenké
+  oblúky a rozplynú sa (`FanRings`, sú v závoji, ten ich oreže na displej), bubliny vyletia za nimi rovno na svoje miesta a potom ich zľava doprava
+  spojí jedna tenká čiara (`FanArc`). V pokoji po nej každých pár sekúnd prebehne mäkké svetlo. Široký pás z 30. 12. je preč. Ostatné v ponuke sa nemenilo.
 - **Všetky bubliny aj karty „Kam to nadiktuješ?“ sú v pokoji rovnaké** (majiteľ 30. 12.: trvalo zafarbená „odporúčaná“ bublina rušila vyskočenie).
-  Farba znamená jediné: toto si práve vybral, alebo sa to vykoná pri pustení prsta. Na páse je farba len v pohybe: stopa za letiacimi
-  bublinami, záblesk z ťuknutej bubliny, svetlo pod prstom pri ťahu.
+  Farba znamená jediné: toto si práve vybral, alebo sa to vykoná pri pustení prsta. Čiara sa rozsvieti z ťuknutej bubliny a pod prstom pri ťahu.
 - **Ponuka vyrastie na aktuálnej karte** (majiteľ 30. 12.): dole za oblúkom je husté matné sklo, smerom nahor sa rozmazanie aj farba plynule stratia
   a vrch obrazovky ostane ostrý. Vrstvy `.fog` v `plus.css`: `a` (4 px, vysoká), `b` (20 px, nižšia), `tint` (farba), `high` (len pri troch nákupoch
   v „Kam to nadiktuješ?“). Nehýbu sa, mení sa len krytie, a to každej zvlášť (krytie na spoločnom obale rozmazanie vypne); zatvorené sú skryté.
@@ -38,10 +39,9 @@ Aktualizované 2. 1. 2027 (ceny takmer všetkých bežných potravín, okno pri 
 - **Podržanie tlačidla samo nič nespustí** (majiteľ 30. 12., predtým hneď diktovalo): prejsť na bublinu a pustiť = vybrať, pustiť inde = ponuka
   zmizne. Ťukanie je bez zmeny. Výnimky, aby ponuka nezmizla omylom: pustenie do 480 ms bez pohybu je pomalšie ťuknutie (ostane otvorená);
   po otvorení druhého výberu pod prstom sa v ňom nič nevyberie, kým sa prst nepohne o 18 px, a pustenie na mieste ho nechá otvorený.
-- *Pohyb:* `.plus-wheel` vyrastie z tlačidla a bubliny aj obe polovice pásu sa roztvoria otáčaním okolo jedného stredu rovnakou krivkou `--plus-open`,
-  bubliny pri tom postupne od stredu vyskočia (`--plus-pop`);
-  druhý výber sa rozbehne po dráhe z bubliny, na ktorú človek ťukol. Kto mení krivku alebo dĺžku, mení ju len v `--plus-open`, inak sa pás od bublín odpojí.
-- Farby pásu sú kryté (zmiešané s podkladom), aby v strede nebolo vidieť švík.
+- *Pohyb:* zatvorené bubliny sú v tlačidle (`translate`), `--plus-open` ich vynesie von; druhý výber sa rozbehne po dráhe z bubliny, na ktorú človek
+  ťukol. Čiara sa nekreslí, ale vytočí spod výrezu (`.plus-thread`), lebo kreslenie čiary by na iPhone nebežalo na grafickom čipe.
+- *Overené 2. 1.:* testy pridat (12/12) a hlas, snímky po krokoch (390 aj 320 px, svetlý aj tmavý). **Neoverené:** plynulosť nového otvorenia na iPhone.
 
 **Plynulosť vejára a všetkých spodných okien (30. 12., hlásenie majiteľa „okno po ťuknutí na bublinu seká“, testovacia; bez zmeny DB):**
 - *Príčiny:* (1) pružinu bublín cez `linear(…)` a rast diktovania cez `clip-path` Safari grafickému čipu neodovzdá (overené v zdrojovom kóde

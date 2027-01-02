@@ -118,7 +118,7 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     expect(await sheet.locator("button[type=submit]").isDisabled(), "bez sumy sa dá uložiť");
     await sheet.locator(".gl-sumin input").fill("3,17");
     await sheet.locator(".fl input").fill("Skúška sumy");
-    await sheet.getByRole("button", { name: "Včera" }).first().tap();
+    await sheet.locator(".days").getByRole("button", { name: "Včera" }).tap(); // nie nákup s popisom „včera“
     await page.screenshot({ path: path.join(OUT, "suma.png") });
     await sheet.locator("button[type=submit]").tap();
     await page.getByText("Uložené vo Výdavkoch", { exact: false }).waitFor({ timeout: 8000 });
