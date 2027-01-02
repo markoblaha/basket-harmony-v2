@@ -8,7 +8,7 @@ jazyk: sk
 male_fotky: ano
 [suroviny]
 ## Korpus
-180 g Neo sušienok | kakaové sušienky Neo | susienky | 180 | g | Korpus
+180 g Oreo sušienok | kakaové sušienky Oreo | susienky | 180 | g | Korpus
 100 g hladkej múky | hladká múka | muka | 100 | g | Korpus
 70 g roztopeného masla | maslo | maslo | 70 | g | Korpus
 ## Náplň
@@ -17,12 +17,12 @@ male_fotky: ano
 300 g kyslej smotany (18 %) | kyslá smotana | kysla_smotana | 300 | g | Náplň
 200 g bielej čokolády | biela čokoláda | cokolada_biela | 200 | g | Náplň
 4 vajíčka | vajcia | vajce | 4 | ks | Náplň
-180 g Neo sušienok | kakaové sušienky Neo | susienky | 180 | g | Náplň
+180 g Oreo sušienok | kakaové sušienky Oreo | susienky | 180 | g | Náplň
 ## Poleva
 250 g kyslej smotany (18 %) | kyslá smotana | kysla_smotana | 250 | g | Poleva
 40 g práškového cukru | práškový cukor | cukor_mly | 40 | g | Poleva
 ## Ozdoba
-90 g Neo sušienok | kakaové sušienky Neo | susienky | 90 | g | Ozdoba
+90 g Oreo sušienok | kakaové sušienky Oreo | susienky | 90 | g | Ozdoba
 [postup]
 ### Korpus
 [Korpus] V mixéri rozomelieme sušienky, zmiešame s hladkou múkou a roztopeným maslom. Vzniknutou zmesou vystelieme dno formy a vyrobíme aj 1 cm vysoké okraje po celom obvode formy. Pomocou lyžičky zmes rovnomerne utlačíme. Sušienkový korpus dáme zapiecť na 10 minút do rúry vyhriatej na 180 °C. Predpečený korpus necháme vychladnúť.
