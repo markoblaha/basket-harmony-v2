@@ -7,10 +7,10 @@
 export type Hint = { id: string; screen: string; sel: string; global?: boolean; modal?: boolean; hand?: boolean };
 
 export const HINTS: Hint[] = [
-  { id: "mic", screen: "home", sel: ".tabbar .tmic", global: true, hand: true },
+  { id: "mic", screen: "home", sel: ".plus-btn", global: true, hand: true },
   { id: "tabs", screen: "home", sel: ".tabbar", global: true },
   { id: "quick", screen: "home", sel: ".hqa" },
-  { id: "help", screen: "home", sel: ".nb .helpb" },
+  { id: "help", screen: "home", sel: ".nb .mebtn" },
   { id: "lcard", screen: "lists", sel: ".lcard" },
   { id: "lgo", screen: "lists", sel: ".lgo", hand: true },
   { id: "newlist", screen: "lists", sel: ".nb .addb", hand: true },

@@ -1,20 +1,25 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { haptic } from "@/components/kit";
 import { useToast } from "@/components/toast";
 import { useFlip } from "@/components/motion";
 import { useHousehold } from "@/features/household/HouseholdProvider";
-import { useFrequentItems, useLists, useListStats, type ShoppingList } from "@/features/lists/api";
+import { useListTitle } from "@/features/lists/useListTitle";
+import { useFrequentItems, useLists } from "@/features/lists/api";
+import { NewListSheet, type NewListValues } from "@/features/lists/NewListSheet";
+import { useOpenLists } from "@/features/lists/openLists";
 import { useEstimator } from "@/features/lists/estimate";
 import { fmtQty } from "@/features/lists/ListParts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { E, I, IB } from "@/mockup/ui";
 import { HelpBtn } from "@/features/help/Help";
 import { useKeyboardHeight } from "@/mockup/Sheet";
-import { Btn, StoreTile, eur, storeKeyOf } from "@/mockup/kit";
-import { addDays, dayLabel, isoDay } from "@/features/lists/dates";
-import { usePlanRecipes, useRecipePlans, useSaveRecipe } from "@/features/recipes/api";
+import { PickSheet } from "@/mockup/PickSheet";
+import { Btn, STORES, eur, listStoreKey, storeKeyOf } from "@/mockup/kit";
+import { dayLabel, isoDay, listDay } from "@/features/lists/dates";
+import { usePlanRecipes, useSaveRecipe } from "@/features/recipes/api";
+import { usePantry } from "@/features/recipes/mk";
 import { guessCategory, normalizeName } from "@/lib/categories";
-import { t, tn } from "@/i18n";
+import { formatDateTime, t, tn } from "@/i18n";
 import { errorMessage } from "@/lib/errors";
 import { getSetting } from "@/lib/settings";
 import {
@@ -26,23 +31,24 @@ import {
   saveDraft,
   useKnownStores,
   useSaveVoiceList,
+  type Draft,
   type DraftItem,
   type Interpretation,
   type SaveResult,
   type VoicePlan,
 } from "./api";
-import { cleanStore, isChatter, isVocabEcho, keepSaidWords, matchStore, parseLocal, splitStore, tooLong, type VoiceOp } from "./parse";
+import { cleanStore, isChatter, isVocabEcho, keepSaidWords, parseLocal, splitDay, splitStore, tooLong, type VoiceOp } from "./parse";
 
 /** Názvy od AI zúžené na to, čo zaznelo (pravidlo „appka nič nedomýšľa“). */
-const asSaid = (ops: VoiceOp[], text: string): VoiceOp[] => (text ? ops.map((o) => (o.op === "add" ? { ...o, name: keepSaidWords(o.name, text) } : o)) : ops);
+const asSaid = (ops: VoiceOp[], text: string): VoiceOp[] =>
+  // „v sobotu“ je deň nákupu, nie tovar
+  (text ? ops.map((o) => (o.op === "add" ? { ...o, name: keepSaidWords(o.name, text) } : o)) : ops).filter((o) => o.op !== "add" || !!splitDay(o.name).rest);
 import { applyOps, catalogOnly, diff, findItem, reconcile, undo, type Effect } from "./engine";
 import { isRealDish, recipeCommand, splitCook } from "./recipeVoice";
 import { useSpeech } from "./useSpeech";
-import { recorderSupported, useRecorder, type StreamSink } from "./useRecorder";
+import { primeAudio, recorderSupported, useRecorder, type StreamSink } from "./useRecorder";
 import { LiveTranscriber } from "./live";
 import { PlanRow, RecipeCardView, cardItems, cardPlan, cardRows, toggled, useRecipeCards, type Card } from "./VoiceRecipe";
-
-
 
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const hasSpeech = () => {
@@ -59,7 +65,10 @@ type Engine = "speech" | "rec" | "none";
 // Prednostne nahrávanie – rozpoznávanie reči v prehliadači pri každom spustení a zastavení pípne.
 const firstEngine = (): Engine => (recorderSupported() ? "rec" : hasSpeech() ? "speech" : "none");
 
-type Modal = "where" | "store" | "unsure" | "recipes" | null;
+/** info = údaje nového zoznamu počas diktovania; finish = to isté po „Ďalej“; pick = výber zoznamu (pickEnd po „Ďalej“). */
+type Modal = "info" | "finish" | "pick" | "pickEnd" | "unsure" | "recipes" | null;
+/** „Hotovo“ počká na poslednú vetu, ktorá sa ešte spracúva – najviac toľkoto. */
+const LAST_WORD_MS = 9000;
 
 /**
  * Po toľkých vetách za sebou, ktoré nie sú nákup (rozhovor okolo), sa počúvanie samo pozastaví:
@@ -67,26 +76,61 @@ type Modal = "where" | "store" | "unsure" | "recipes" | null;
  */
 const SKIP_LIMIT = 4;
 
+/** Vlna hlasu cez celú šírku panela: tvar je stály, pohyb robí CSS; ticho = nízka. */
+const WAVE = Array.from({ length: 41 }, (_, i) => Math.pow(Math.sin(((i + 1) / 42) * Math.PI), 1.4) * (0.42 + 0.58 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.61))));
+function Wave({ loud }: { loud: boolean }) {
+  return (
+    <span className="wave" aria-hidden="true">
+      {WAVE.map((k, i) => (
+        <i key={i} style={{ "--k": Math.max(0.08, loud ? k : k * 0.35).toFixed(2), "--n": i } as React.CSSProperties} />
+      ))}
+    </span>
+  );
+}
+
 /**
- * Hlasový nákup. Otvorí sa stredným tlačidlom lišty a hneď počúva:
+ * Hlasový nákup. Otvorí sa z tlačidla Pridať (kam pôjde, je vybrané vopred) alebo zo zoznamu a hneď počúva:
  *  - položky padajú do zoznamu (každá veta sa hneď rozoberie lokálne a o chvíľu spresní cez AI),
  *    upravujú sa hlasom („nie, tri“, „zmaž maslo“) aj ťukom/potiahnutím,
  *  - „chcem uvariť hovädzí guláš“ ukáže až 4 recepty; vybraný recept ponúkne suroviny,
  *    ktoré sa jedným ťuknutím (alebo „pridaj“) pridajú medzi položky,
- *  - Hotovo → „Kam to dať?“ (obchod, deň alebo existujúci zoznam). Ak obchod zaznel, nepýta sa.
+ *  - do existujúceho zoznamu: Hotovo hneď uloží,
+ *  - do nového zoznamu: deň a obchod sa zapíšu do hlavičky, keď zaznejú („v sobotu do Lidla“); čo nezaznelo,
+ *    doplní sa v okne Nový zoznam po „Ďalej“. Kým je okno otvorené, mikrofón nepočúva.
  * Rozdiktovaný zoznam sa priebežne ukladá v zariadení a po otvorení pokračuje.
  */
-export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void; onSaved: (store: string, r: SaveResult) => void; /** Otvorené zo zoznamu – položky pôjdu doň. */ listId?: string }) {
+export type VoiceSaved = { name: string; date: string; r: SaveResult; recipeKeys: string[]; /** na Vrátiť: rozdiktované ostane */ draft: Draft };
+
+export function VoiceSession({
+  onClose,
+  onSaved,
+  listId,
+  resume = false,
+  from,
+}: {
+  onClose: (left: number) => void;
+  onSaved: (s: VoiceSaved) => void;
+  /** Položky pôjdu do tohto zoznamu (bez neho nový zoznam). */
+  listId?: string;
+  /** Pokračovať v rozdiktovanom; mikrofón čaká na ťuknutie. */
+  resume?: boolean;
+  /** Miesto, z ktorého obrazovka vyrastie (bublina tlačidla Pridať). */
+  from?: { x: number; y: number };
+}) {
   const { household } = useHousehold();
   const stores = useKnownStores(household.id).data ?? [];
+  const shownName = useListTitle(household.id);
   // Čo domácnosť často kupuje – AI podľa toho rozhodne nejasne vyslovené slovo.
   const frequent = useFrequentItems(household.id).data;
   const vocabRef = useRef<string[]>([]);
   vocabRef.current = (frequent ?? []).map((f) => f.name);
-  const lists = useLists(household.id).data ?? [];
+  const listsQ = useLists(household.id);
+  const lists = listsQ.data ?? [];
+  const openLists = useOpenLists(household.id);
   const save = useSaveVoiceList(household.id);
   const saveRecipe = useSaveRecipe(household.id);
   const planRecipes = usePlanRecipes(household.id);
+  const { keys: pantry } = usePantry();
   const cards = useRecipeCards(household.id);
   const toast = useToast();
   const today = isoDay(new Date());
@@ -95,16 +139,15 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   estRef.current = estimator;
   const g = useTheme().style === "glass";
 
-  // Hlas začína vždy prázdnym novým zoznamom. Neuložený zoznam z minula sa obnoví len ťuknutím na „Obnoviť“.
+  // Hlas začína vždy prázdny. Neuložený zoznam z minula sa obnoví len ťuknutím na „Obnoviť“ (alebo `resume`).
   const [prev, setPrev] = useState(() => loadDraft(household.id));
   /** Obchod nového zoznamu ("" = zatiaľ neviem). */
   const [store, setStore] = useState("");
   /** Vlastný názov nového zoznamu ("" = podľa obchodu, inak „Nákup“). */
   const [listName, setListName] = useState("");
-  const [date, setDate] = useState(today);
+  /** Deň nového zoznamu ("" = ešte nezaznel; okno Nový zoznam ponúkne Zajtra). */
+  const [date, setDate] = useState("");
   const [targetListId, setTargetListId] = useState<string | null>(listId ?? null);
-  /** Kam uložiť je už rozhodnuté (otvorené zo zoznamu alebo vybrané cez „Do:“) – Hotovo sa potom nepýta. */
-  const [decided, setDecided] = useState(!!listId);
   const [items, setItems] = useState<DraftItem[]>([]);
   const [plans, setPlans] = useState<VoicePlan[]>([]);
   const [flash, setFlash] = useState<Record<string, number>>({});
@@ -112,9 +155,10 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   const [fixes, setFixes] = useState<Record<string, { from: string; to: string; at: number }>>({});
   const [selected, setSelected] = useState<string | null>(null);
   const [modal, setModal] = useState<Modal>(null);
+  const [sheet, setSheet] = useState(0);
   const [typing, setTyping] = useState(false);
   // Mikrofón sa po otvorení zapne sám, ak to nastavenie (Viac → Nastavenia) nevypne.
-  const [listening, setListening] = useState(() => getSetting("micAutostart"));
+  const [listening, setListening] = useState(() => !resume && getSetting("micAutostart"));
   const [said, setSaid] = useState("");
   /** Posledná veta, ktorú appka nepridala (rozhovor, šum) – ukáže sa s „Pridať aj tak“. */
   const [skipped, setSkipped] = useState("");
@@ -124,6 +168,13 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   const [limited, setLimited] = useState<AiLimit | null>(null);
   const skipRun = useRef(0);
   const [refining, setRefining] = useState(0);
+  /** To isté ako `refining`, ale platí hneď (Hotovo podľa neho čaká na poslednú vetu). */
+  const inflight = useRef(0);
+  const track = useCallback((d: 1 | -1) => {
+    inflight.current += d;
+    setRefining((r) => r + d);
+  }, []);
+  const [ending, setEnding] = useState(false);
   /** Nahrávky na serveri, ktoré ešte nemajú výsledok – v zozname ich ukazuje karta „Spracúvam…“. */
   const [pendingAudio, setPendingAudio] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -137,15 +188,6 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   plansRef.current = plans;
   const selRef = useRef(selected);
   selRef.current = selected;
-  const modalRef = useRef(modal);
-  modalRef.current = modal;
-  // Pre vety vybavené mimo prekreslenia (povedaný obchod v okne „Kam uložiť“).
-  const listNameRef = useRef(listName);
-  listNameRef.current = listName;
-  const dateRef = useRef(date);
-  dateRef.current = date;
-  const privRef = useRef(priv);
-  privRef.current = priv;
   const seq = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   // Nové karty „dopadnú“ samé (anim-drop); ostatné sa k novému miestu plynulo dokĺžu.
@@ -153,22 +195,10 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   useFlip(cardsBox, { enter: false });
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // Otvorené zoznamy pre „Kam uložiť“: dnešné a budúce navrchu (od najbližšieho), staršie pod nimi (od najnovšieho).
-  const openLists = useMemo(() => {
-    const day = (l: ShoppingList) => (l.planned_for ?? "").slice(0, 10);
-    const open = lists.filter((l) => !l.completed_at);
-    const next = open.filter((l) => !day(l) || day(l) >= today).sort((a, b) => (day(a) || "9999").localeCompare(day(b) || "9999"));
-    const past = open.filter((l) => day(l) && day(l) < today).sort((a, b) => day(b).localeCompare(day(a)));
-    return [...next, ...past];
-  }, [lists, today]);
   const target = targetListId ? (lists.find((l) => l.id === targetListId) ?? null) : null;
-  /** Recepty čakajúce na uvarenie podľa zoznamu – v okne „Kam uložiť“ sú pri zozname na recept. */
-  const recipePlans = useRecipePlans(household.id).data;
-  const recipesByList = useMemo(() => {
-    const m = new Map<string, string[]>();
-    for (const p of recipePlans ?? []) if (p.list_id && p.status === "PENDING") m.set(p.list_id, [...(m.get(p.list_id) ?? []), p.recipe_name]);
-    return m;
-  }, [recipePlans]);
+  /** Netreba sa pýtať: zoznam existuje, alebo je známy deň aj obchod (či názov). */
+  const ready = target ? true : !!(listName.trim() || store) && !!date;
+  const draftNow = (items: DraftItem[], recipes: VoicePlan[]): Draft => ({ store, name: listName, date, targetListId, isPrivate: priv, items, recipes, savedAt: Date.now() });
 
   // Rozdiktovaný zoznam priebežne ukladáme, aby ho nič nezmazalo (ani obnovenie stránky).
   // Kým je prázdny, neuložený zoznam z minula ostáva (dá sa obnoviť); prvá nová položka ho nahradí.
@@ -177,10 +207,10 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       if (!prev) saveDraft(household.id, null);
       return;
     }
-    saveDraft(household.id, { store, name: listName, date, targetListId, decided, items, recipes: plans, savedAt: Date.now() });
+    saveDraft(household.id, draftNow(items, plans));
     if (prev) setPrev(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [store, listName, date, targetListId, decided, items, plans, household.id]);
+  }, [store, listName, date, targetListId, priv, items, plans, household.id]);
 
   // ---------------------------------------------------------------- zmeny zoznamu
 
@@ -261,7 +291,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   /** Suroviny vybraného receptu → položky (hore), recept čaká na uloženie. */
   const addRecipe = useCallback(
     (card: Card) => {
-      const add = cardItems(card);
+      const add = cardItems(card, pantry);
       const plan = cardPlan(card);
       if (!add.length || !plan) return;
       present([...add, ...itemsRef.current.filter((i) => i.recipeCard !== card.id)]);
@@ -276,7 +306,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
         },
       });
     },
-    [present, cards, toast],
+    [present, cards, toast, pantry],
   );
 
   /** Zmeniť výber: suroviny z receptu sa vrátia späť a karta sa znova otvorí. */
@@ -317,7 +347,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       else if (cmd.kind === "portions") cards.update(card.id, (c) => ({ ...c, portions: cmd.n }));
       else if (cmd.kind === "without" || cmd.kind === "with") {
         const key = rows[cmd.index]!.key;
-        cards.update(card.id, (c) => ({ ...c, off: toggled(c, key, cmd.kind === "without") }));
+        cards.update(card.id, (c) => ({ ...c, off: toggled(c, pantry, key, cmd.kind === "without") }));
       } else if (cmd.kind === "add") {
         if (card.sel == null) toast.show(t("voice.rc.pickFirst"));
         else addRecipe(card);
@@ -325,20 +355,20 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       return true;
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cards, addRecipe, dropRecipe, toast],
+    [cards, addRecipe, dropRecipe, toast, pantry],
   );
 
   // ---------------------------------------------------------------- uloženie
 
-  /** Aktuálna voľba „Kam uložiť“ (existujúci zoznam alebo nový s názvom, obchodom, dňom a viditeľnosťou). */
-  const choice = (): Choice => (target ? { listId: target.id } : { listId: null, name: listName, store, date, isPrivate: priv });
-
-  async function finish(o?: Choice) {
+  /** `o` = hodnoty z okna, ktoré sa práve potvrdilo (stav sa prekreslí až potom). */
+  async function finish(o?: { listId: string } | (NewListValues & { store: string })) {
     const all = itemsRef.current;
     if (!all.length || busy) return;
-    const c = o ?? choice();
-    const listId = c.listId;
-    const name = c.listId !== null ? (lists.find((l) => l.id === c.listId)?.name ?? "") : listTitle(c);
+    const toList = o ? ("listId" in o ? o.listId : null) : (target?.id ?? null);
+    const n = o && !("listId" in o) ? o : { name: listName, store, storeKey: storeKeyOf(store), date, isPrivate: priv };
+    const existing = toList ? lists.find((l) => l.id === toList) : undefined;
+    const name = existing ? shownName(existing) : n.name.trim() || n.store || t("voice.defaultListName");
+    const day = existing ? (existing.planned_for ?? "") : n.date;
     setModal(null);
     setBusy(true);
     try {
@@ -358,10 +388,11 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       });
       const r = await save.mutateAsync({
         name,
-        listId,
-        date: c.listId !== null ? date : c.date,
+        listId: toList,
+        date: day,
         items: named,
-        isPrivate: c.listId !== null ? false : c.isPrivate,
+        isPrivate: n.isPrivate,
+        storeKey: n.storeKey ?? storeKeyOf(n.store),
       });
       const recipes = ps.filter((p) => p.key).map((p) => ({ key: p.key!, name: p.name, portions: p.portions }));
       if (recipes.length) {
@@ -370,26 +401,36 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       }
       saveDraft(household.id, null);
       haptic(22);
-      onSaved(name, r);
+      onSaved({
+        name,
+        date: day,
+        r,
+        recipeKeys: recipes.map((x) => x.key),
+        // Nové ID: databáza podľa nich spozná opakované uloženie a po Vrátiť by tie isté položky nepridala.
+        draft: { ...draftNow(all.map((i) => ({ ...i, id: crypto.randomUUID() })), ps), store: n.store, name: n.name, date: existing ? "" : day, targetListId: null },
+      });
     } catch (err) {
       setBusy(false);
       toast.show(errorMessage(err), "error");
     }
   }
-  const finishRef = useRef(finish);
-  finishRef.current = finish;
-
   function create(force: "" | "recipes" | "unsure" = "") {
     if (!items.length || busy) return;
     const pendingRecipe = cards.cards.some((c) => c.status !== "added" && c.sel != null);
     if (pendingRecipe && !force) return setModal("recipes");
     if (items.some((c) => c.status === "unclear") && force !== "unsure") return setModal("unsure");
-    // Hotovo sa opýta, kam zoznam uložiť – okrem prípadu, keď je to už rozhodnuté.
-    if (!decided || (targetListId && !target)) return setModal("where");
+    // Čo o novom zozname nezaznelo (deň, obchod), doplní sa v okne Nový zoznam.
+    if (!ready) return openModal("finish");
     void finish();
   }
   const createRef = useRef(create);
   createRef.current = create;
+  /** Hotovo / Ďalej: posledná veta sa ešte len spracúva alebo práve znie – najprv sa dokončí, aby nič nechýbalo. */
+  function done() {
+    if (!items.length || busy || ending) return;
+    if (inflight.current || waiting.current.length || hearing) return setEnding(true);
+    create();
+  }
 
   // ---------------------------------------------------------------- vety
 
@@ -419,24 +460,25 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
    */
   const apply = useCallback(
     (text: string, typed = false) => {
-      const sp = splitStore(text, stores);
+      const day = splitDay(text);
+      const sp = splitStore(day.rest, stores);
       sp.store = cleanStore(sp.store);
-      if (modalRef.current === "where") {
-        const s = sp.store ?? cleanStore(matchStore(text, stores));
-        if (s) void finishRef.current({ listId: null, name: listNameRef.current, store: s, date: dateRef.current, isPrivate: privRef.current });
-        else toast.show(t("voice.storeNotUnderstood"));
-        return;
-      }
+      /** Deň a obchod z vety do hlavičky nového zoznamu. */
+      const place = () => {
+        if (targetListId) return;
+        if (sp.store) setStore(sp.store);
+        if (day.day) setDate(day.day);
+      };
       // Šum a samé výplňové slová („hm“, „dobre“, „ďakujem“) – netreba ani AI.
       if (!typed && isChatter(text)) {
         skip(text);
         return;
       }
-      // Obchod z hovorenej vety (len predvyplní okno „Kam uložiť“) platí hneď len pri samotnom „idem do Lidla“;
-      // inak až keď AI potvrdí nákup („bol som včera v Bille“ nie je cieľ zoznamu).
-      if (sp.store && !targetListId && (typed || !sp.rest)) setStore(sp.store);
+      // Obchod a deň z hovorenej vety platia hneď len pri samotnom „v sobotu do Lidla“; inak až keď AI potvrdí nákup
+      // („bol som včera v Bille“ ani „zajtra prídu rodičia“ nie je cieľ zoznamu).
+      if (typed || !sp.rest) place();
       if (!sp.rest) {
-        if (sp.store) haptic(10);
+        if (sp.store || day.day) haptic(10);
         return;
       }
       if (runCommand(sp.rest)) return;
@@ -482,7 +524,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       }
       if (!typed && !target && !correction && !cook.cook.length && catalogOnly(rest, ops, (nm) => !!estRef.current.resolve(nm))) {
         skipRun.current = 0;
-        if (sp.store && !targetListId) setStore(sp.store);
+        place();
         present(local.items);
         haptic(10);
         return;
@@ -506,14 +548,14 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       // Len jedlo bez položiek z napísanej vety – AI netreba, recepty sa už načítavajú.
       if (typed && !rest && cook.cook.length) return;
 
-      setRefining((r) => r + 1);
+      track(1);
       // Zoznam „často kupujete“ (pokyn „podobne znejúce slovo = ten produkt“) patrí len k nahrávke, kde sa
       // slovo môže zle počuť. Pri texte sa nič zle počuť nedá – inak AI zmenila „chlieb“ na „Rožky“.
       void interpretAI(sp.rest, before, target, [], typed).then((res) => {
         // Limit AI: veta sa spracuje ako bez AI (napísaný text celý, z reči len to, čo vyzerá ako tovar).
         if (isAiLimit(res)) hitLimit(res);
         const ai = isAiLimit(res) ? null : res;
-        setRefining((r) => r - 1);
+        track(-1);
         if (held && typed) setPendingAudio((p) => p - 1);
         if (!ai) {
           // AI neodpovedala (bez internetu, chyba): z hovorenej vety sa pridá len to, čo vyzerá ako tovar.
@@ -522,6 +564,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
             const eff = applyOps(itemsRef.current, safe);
             if (eff.understood) {
               skipRun.current = 0;
+              place();
               present(eff.items);
               showRemoved(eff);
             } else if (!typed) skip(text);
@@ -537,7 +580,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
           return;
         }
         const aiStore = cleanStore(ai.store);
-        if (!typed && sp.store && !targetListId) setStore(sp.store);
+        if (!typed) place();
         if (aiStore && !targetListId) setStore((s) => s || aiStore);
         cards.confirmCook(mine, ai.cook.filter(isRealDish));
         if (held) {
@@ -560,7 +603,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
         present(r.items);
       });
     },
-    [stores, targetListId, present, toast, runCommand, cards, showRemoved, productLike, skip, hitLimit],
+    [stores, targetListId, present, toast, runCommand, cards, showRemoved, productLike, skip, hitLimit, track],
   );
 
   /** Nahrávka (iPhone): prepis aj rozbor prišiel naraz z AI. */
@@ -568,23 +611,19 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
     (res: Interpretation, target: string | null) => {
       if (res.transcript) setSaid(res.transcript);
       const resStore = cleanStore(res.store);
-      if (modalRef.current === "where") {
-        const s = resStore ?? cleanStore(matchStore(res.transcript, stores));
-        if (s) void finishRef.current({ listId: null, name: listNameRef.current, store: s, date: dateRef.current, isPrivate: privRef.current });
-        else toast.show(t("voice.storeNotUnderstood"));
-        return;
-      }
-      if (res.transcript && runCommand(splitStore(res.transcript, stores).rest || res.transcript)) return;
+      const day = splitDay(res.transcript);
+      if (res.transcript && runCommand(splitStore(day.rest, stores).rest || res.transcript)) return;
       // Rozhovor, televízor, šum (aj ozvena slovníka) – nič sa nepridá, veta sa len ukáže ako nepridaná.
       if (res.intent === "other" || isChatter(res.transcript)) {
         if (res.transcript) skip(res.transcript);
         return;
       }
       if (resStore && !targetListId) setStore(resStore);
+      if (day.day && !targetListId) setDate(day.day);
       const mine = ++seq.current;
       for (const dish of res.cook.filter(isRealDish)) cards.addQuery(dish, mine);
       if (!res.ops.length) {
-        if (!res.cook.length && !res.store && res.transcript) skip(res.transcript);
+        if (!res.cook.length && !res.store && !day.day && res.transcript) skip(res.transcript);
         return;
       }
       const eff = applyOps(itemsRef.current, asSaid(res.ops, res.transcript).filter((o) => o.op !== "add" || !tooLong(o.name)));
@@ -596,7 +635,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       showRemoved(eff);
       if (target && eff.understood) setSelected(null);
     },
-    [stores, targetListId, runCommand, cards, present, showRemoved, toast, skip],
+    [stores, targetListId, runCommand, cards, present, showRemoved, skip],
   );
 
   // Úseky nahrávky idú na server hneď (súbežne), výsledky sa však použijú v poradí, ako zazneli.
@@ -606,14 +645,14 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   audioRef.current = applyAudio;
   const onSegment = useCallback(
     (wav: string) => {
-      setRefining((r) => r + 1);
+      track(1);
       setPendingAudio((p) => p + 1);
       const before = itemsRef.current;
       const sel = selRef.current ? (before.find((c) => c.id === selRef.current)?.name ?? null) : null;
       const answer = interpretAudio({ mime: "audio/wav", data: wav }, before, sel, vocabRef.current);
       chain.current = chain.current.then(async () => {
         const res = await answer;
-        setRefining((r) => r - 1);
+        track(-1);
         setPendingAudio((p) => p - 1);
         if (isAiLimit(res)) return hitLimit(res);
         if (!res) return toast.show(t("voice.audioFailed"));
@@ -621,7 +660,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
         audioRef.current(res, sel);
       });
     },
-    [toast, hitLimit],
+    [toast, hitLimit, track],
   );
 
   const onFinal = useCallback(
@@ -658,14 +697,18 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
       },
       onDown: () => {
         setLiveText("");
-        const lost = waiting.current.filter((w) => Date.now() - w.at < 8000);
-        waiting.current = [];
-        for (const w of lost) {
-          const wav = w.wav();
-          if (wav) segRef.current(wav);
-        }
+        resend();
       },
     });
+  /** Vety, na ktorých živý prepis sa už nedočkáme (výpadok, pauza, Hotovo), idú na server ako nahrávka. */
+  function resend() {
+    const lost = waiting.current.filter((w) => Date.now() - w.at < 8000);
+    waiting.current = [];
+    for (const w of lost) {
+      const wav = w.wav();
+      if (wav) segRef.current(wav);
+    }
+  }
   const sink = useRef<StreamSink | null>(null);
   sink.current = liveOk
     ? {
@@ -688,9 +731,10 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
 
   const blocked = engine === "none" || (engine === "rec" && !!rec.error) || (engine === "speech" && speech.error === "denied");
 
-  // Mikrofón počúva, kým nie je pozastavený (a kým sa neukladá).
+  // Mikrofón počúva, kým nie je pozastavený, neukladá sa a nie je otvorené okno (vtedy sa rozhoduje, nie diktuje).
+  const hush = busy || ending || !!modal;
   useEffect(() => {
-    const on = listening && !busy && !blocked;
+    const on = listening && !hush && !blocked;
     if (engine === "speech") {
       rec.stop();
       if (on) speech.start();
@@ -710,10 +754,23 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
         rec.stop();
         lt.current?.close();
         setLiveText("");
+        resend();
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [engine, listening, busy, blocked]);
+  }, [engine, listening, hush, blocked]);
+
+  // Hotovo čakalo na poslednú vetu: je spracovaná (alebo trvá pridlho) → pokračuje sa.
+  useEffect(() => {
+    if (!ending) return;
+    const go = () => {
+      setEnding(false);
+      createRef.current();
+    };
+    if (!inflight.current) return go();
+    const tm = setTimeout(go, LAST_WORD_MS);
+    return () => clearTimeout(tm);
+  }, [ending, refining]);
 
   useEffect(() => {
     if (blocked) setTyping(true);
@@ -727,12 +784,12 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
 
   // Medzi vetami: spojenie sa obnoví (token platí 6 minút, po výpadku signálu sa pripojí znova).
   useEffect(() => {
-    if (engine !== "rec" || !liveOk || !listening || busy || rec.hearing) return;
+    if (engine !== "rec" || !liveOk || !listening || hush || rec.hearing) return;
     lt.current?.connect().catch((e: unknown) => {
       const code = e instanceof Error ? e.message : "";
       if (isAiLimit(code)) hitLimit(code);
     });
-  }, [engine, liveOk, listening, busy, rec.hearing, hitLimit]);
+  }, [engine, liveOk, listening, hush, rec.hearing, hitLimit]);
   useEffect(() => () => lt.current?.close(), []);
 
   // ---------------------------------------------------------------- zatvorenie, zahodenie
@@ -741,36 +798,46 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
     speech.stop();
     rec.stop();
     lt.current?.close();
-    if (itemsRef.current.length) toast.show(t("voice.draftSaved"));
-    onClose();
+    onClose(itemsRef.current.length);
   }
+  /** Okno Nový zoznam sa pri každom otvorení naplní tým, čo už zaznelo (nový kľúč = nové hodnoty). */
+  function openModal(m: "info" | "finish" | "pick") {
+    if (m !== "pick") setSheet((x) => x + 1);
+    setModal(m);
+  }
+  /** Zatvorenie okna. iPhone pustí mikrofón znova len z ťuknutia, preto sa zvuk pripraví hneď tu. */
+  const closeModal = () => {
+    if (listening) primeAudio();
+    setModal(null);
+  };
 
-  /** „Obnoviť“: vráti neuložený zoznam z minula (položky, recepty aj kam ho uložiť). */
+  /** „Obnoviť“: vráti neuložený zoznam z minula (položky, recepty aj údaje nového zoznamu). */
   function restore() {
     const d = prev;
     if (!d) return;
     setPrev(null);
     setStore(cleanStore(d.store) ?? "");
     setListName(d.name ?? "");
-    setDate(d.date && d.date >= today ? d.date : today);
-    if (!listId && d.targetListId && lists.some((l) => l.id === d.targetListId && !l.completed_at)) {
-      setTargetListId(d.targetListId);
-      setDecided(true);
-    }
+    setDate(d.date && d.date >= today ? d.date : "");
+    setPriv(!!d.isPrivate);
+    if (!listId && d.targetListId && lists.some((l) => l.id === d.targetListId && !l.completed_at)) setTargetListId(d.targetListId);
     setPlans(d.recipes ?? []);
     present(d.items);
     haptic(10);
   }
-
-
+  useEffect(() => {
+    if (resume) restore();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (modal) setModal(null);
-      else close();
+      // Escape v okne zatvorí okno (rieši si to samo), nie celé diktovanie.
+      if (modal === "recipes" || modal === "unsure") closeModal();
+      else if (!modal) close();
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -795,8 +862,15 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   const stalled = engine === "rec" && listening && rec.stalled;
   const kb = useKeyboardHeight(true);
   const shown = (c: DraftItem) => estimator.resolve(c.name)?.label ?? c.name;
-  const tStore = storeKeyOf(target ? target.name : store);
-  const tLabel = target ? target.name : decided || listName.trim() || store ? `${listTitle(choice())} · ${dayLabel(date)}` : null;
+  const tStore = target ? listStoreKey(target) : storeKeyOf(store);
+  // Nový zoznam má v hlavičke jeden riadok s tým, čo už zaznelo („Lidl · sobota 2. 1.“). Vlastný názov len keď ho človek zadal.
+  const own = listName.trim();
+  const dayText = !date ? "" : own && store && own !== store ? dayLabel(date) : longDay(date);
+  const bits = [own, store !== own ? store : "", dayText].filter(Boolean);
+  const missing = !own && !store ? t("vx.askStore") : !date ? t("vx.askDay") : "";
+  const headline = bits.join(" · ");
+  /** V cieľovom zozname práve nakupuje niekto iný – položky mu prídu ako žiadosť. */
+  const others = !!target && !!openLists.find((l) => l.id === target.id)?.others;
   const selItem = selected ? items.find((c) => c.id === selected) : undefined;
   const now = Date.now();
   const [txt, setTxt] = useState("");
@@ -849,7 +923,8 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
         role="dialog"
         aria-modal="true"
         aria-label={t("voice.open")}
-        className={`vx${g ? " g2" : ""}`}
+        className={`vx${g ? " g2" : ""}${from ? " from" : ""}`}
+        style={from ? ({ "--ox": `${from.x}px`, "--oy": `${from.y}px` } as CSSProperties) : undefined}
         onClickCapture={() => {
           if (stalled) rec.wake();
         }}
@@ -863,9 +938,29 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
         )}
         <div className="vx-top">
           <IB n="x" cls="vx-ib" label={t("voice.closeKeep")} onClick={close} />
-          <button type="button" className="vx-target" onClick={() => setModal("store")} aria-label={t("vx.whereAria")}>
-            {t("vx.to")} {tLabel ? <b>{tLabel}</b> : <em>{t("vx.newList")}</em>}
-            <I n="caret-down" w="bold" />
+          <button
+            type="button"
+            className="vx-target"
+            onClick={() => openModal(target ? "pick" : "info")}
+            aria-label={target ? t("vx.toAria", { name: shownName(target) }) : t("vx.newAria", { what: headline || t("vx.dayStore") })}
+          >
+            <span key={target?.id ?? headline}>
+              <small>{target ? t("vx.addingTo") : t("ls.newList")}</small>
+              <b>
+                {target ? (
+                  shownName(target)
+                ) : headline ? (
+                  <>
+                    {headline.charAt(0).toUpperCase() + headline.slice(1)}
+                    {missing && <i> · {missing}</i>}
+                  </>
+                ) : (
+                  <i>{t("vx.dayStore")}</i>
+                )}
+              </b>
+            </span>
+            {target?.planned_for && <em>{listDay(target)}</em>}
+            <I n={target ? "caret-down" : "pencil-simple"} w="bold" />
           </button>
           <HelpBtn screen="m-voice" cls="vx-ib" />
         </div>
@@ -889,7 +984,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
           {empty ? (
             <div className="vx-empty">
               <b>{t("vx.emptyT")}</b>
-              <span>{t("vx.emptyS")}</span>
+              <span>{t(target ? "vx.emptyS" : "vx.emptyNew")}</span>
               {/* Príklady sú len text – ťuk na ne nič nepridá (predtým sa omylom pridávali do zoznamu). */}
               <div className="vx-exl">
                 <small>{t("vx.tryLabel")}</small>
@@ -923,7 +1018,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
                   active={c.id === active?.id}
                   onPick={(i) => cards.pick(c.id, i)}
                   onPortions={(p) => cards.update(c.id, (x) => ({ ...x, portions: p }))}
-                  onToggle={(key) => cards.update(c.id, (x) => ({ ...x, off: toggled(x, key) }))}
+                  onToggle={(key) => cards.update(c.id, (x) => ({ ...x, off: toggled(x, pantry, key) }))}
                   onAdd={() => addRecipe(c)}
                   onClose={() => dropRecipe(c.id)}
                   onRetry={() => cards.retry(c.id)}
@@ -1034,20 +1129,21 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
             ) : stalled ? (
               <span className="dim">{t("voice.tapToStart")}</span>
             ) : live ? (
-              <span>
-                {live}
-                <i>…</i>
-              </span>
+              <>
+                <span className="gl-said">
+                  {live}
+                  <i>…</i>
+                </span>
+                <Wave loud />
+              </>
             ) : selItem ? (
               <span className="dim">{t("vx.editHint")}</span>
-            ) : hearing || (micOn && !said) ? (
-              <span className="wave">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
+            ) : hearing || (micOn && !(said && skipped === said)) ? (
+              <>
+                {/* posledná veta ostáva napísaná, aby bolo vidieť, čo appka počula */}
+                {said && skipped !== said ? <span className="gl-said">{said}</span> : null}
+                <Wave loud={hearing || !!said} />
+              </>
             ) : autoPaused && !micOn ? (
               <span className="dim">{t("vx.autoPaused")}</span>
             ) : said && skipped === said ? (
@@ -1105,6 +1201,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
                 haptic(8);
                 // Krátkodobý limit: ďalší pokus po chvíli (server znova rozhodne).
                 if (limited) setLimited(null);
+                if (!listening) primeAudio();
                 setListening((l) => !l);
               }}
               aria-label={listening ? t("vx.pause") : t("vx.listen")}
@@ -1119,54 +1216,59 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
                 {t("vx.del")}
               </button>
             ) : (
-              <button type="button" className="vx-done" onClick={() => create()} disabled={!n || busy}>
-                {busy ? t("voice.saving") : n ? t("vx.doneN", { n }) : t("vx.done")}
+              <button type="button" className="vx-done" onClick={done} disabled={!n || busy || ending}>
+                {busy || ending ? t("voice.saving") : t(ready ? (n ? "vx.doneN" : "vx.done") : n ? "vx.nextN" : "vx.next", { n })}
               </button>
             )}
           </div>
-          {!blocked && limited !== "AI_MONTH_LIMIT" && <p className="vx-cap">{selItem ? t("vx.capEdit") : micOn ? (n ? t("vx.capOnItems") : t("vx.capOn")) : t("vx.capOff")}</p>}
+          {!blocked && limited !== "AI_MONTH_LIMIT" && <p className="vx-cap">{selItem ? t("vx.capEdit") : others ? t("vx.capRequest") : n && !ready ? t("vx.capNext") : micOn ? (n ? t("vx.capOnItems") : t("vx.capOn")) : t("vx.capOff")}</p>}
         </div>
 
-        {(modal === "where" || modal === "store") && (
-          <WherePanel
-            done={modal === "where"}
-            n={n}
-            lists={openLists}
-            recipesByList={recipesByList}
-            stores={stores}
-            initial={choice()}
+        {sheet > 0 && (
+          <NewListSheet
+            key={sheet}
+            open={modal === "info" || modal === "finish"}
+            onClose={closeModal}
+            householdId={household.id}
             householdName={household.name}
-            busy={busy}
-            onClose={() => setModal(null)}
-            onPick={(c) => {
+            lists={lists}
+            initial={{ name: own || (tStore ? "" : store), storeKey: storeKeyOf(store), date: date || null, isPrivate: priv }}
+            doneLabel={modal === "finish" ? (title) => tn("vx.createWith", n, { name: title || t("voice.defaultListName") }) : () => t("vx.goOn")}
+            onExisting={openLists.length ? () => setModal(modal === "finish" ? "pickEnd" : "pick") : undefined}
+            onDone={(v) => {
+              const shop = v.storeKey ? STORES[v.storeKey]!.n : "";
+              setListName(v.name);
+              setStore(shop);
+              setDate(v.date);
+              setPriv(v.isPrivate);
+              if (modal !== "finish") return closeModal();
               setModal(null);
-              setDecided(true);
-              if (c.listId !== null) setTargetListId(c.listId);
-              else {
-                setTargetListId(null);
-                setListName(c.name);
-                setStore(c.store);
-                setDate(c.date);
-                setPriv(c.isPrivate);
-              }
-            }}
-            onCommit={(c) => {
-              if (c.listId === null) {
-                setTargetListId(null);
-                setListName(c.name);
-                setStore(c.store);
-                setDate(c.date);
-                setPriv(c.isPrivate);
-              } else setTargetListId(c.listId);
-              void finish(c);
+              void finish({ ...v, store: shop });
             }}
           />
         )}
+        <PickSheet
+          open={modal === "pick" || modal === "pickEnd"}
+          onClose={closeModal}
+          title={t("vx.wherePick")}
+          current={target?.id ?? "new"}
+          rows={openLists.map((l) => ({ ...l, extra: l.recipes.length && l.recipes[0] !== l.name ? t("vx.forRecipe", { names: l.recipes.join(", ") }) : undefined }))}
+          other={{ id: "new", name: t("ls.newList"), sub: n ? t("vx.keepItems") : t("plus.newSub"), icon: "plus" }}
+          onPick={(id) => {
+            const end = modal === "pickEnd";
+            setTargetListId(id === "new" ? null : id);
+            if (!end) return closeModal();
+            if (id === "new") return openModal("finish");
+            // „Ďalej“ → existujúci zoznam: kam je jasné, uloží sa hneď (hláška má Vrátiť).
+            setModal(null);
+            void finish({ listId: id });
+          }}
+        />
         {(modal === "recipes" || modal === "unsure") && (
           <div className="vx-panel" role="dialog" aria-modal="true">
-            <div className="vx-scrim" onClick={() => setModal(null)} />
+            <div className="vx-scrim" onClick={closeModal} />
             <div className="vx-sheet">
-              <span className="grab" onClick={() => setModal(null)} />
+              <span className="grab" onClick={closeModal} />
               {modal === "recipes" ? (
                 <>
                   <h2>{t("voice.rc.pendingTitle")}</h2>
@@ -1192,7 +1294,7 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
                   <Btn
                     cls="soft full"
                     onClick={() => {
-                      setModal(null);
+                      closeModal();
                       setSelected(items.find((c) => c.status === "unclear")?.id ?? null);
                     }}
                   >
@@ -1208,165 +1310,10 @@ export function VoiceSession({ onClose, onSaved, listId }: { onClose: () => void
   );
 }
 
-type Choice = { listId: string } | { listId: null; name: string; store: string; date: string; isPrivate: boolean };
-
-/** Názov nového zoznamu: vlastný, inak obchod, inak „Nákup“. */
-function listTitle(c: Choice): string {
-  return c.listId !== null ? "" : c.name.trim() || c.store || t("voice.defaultListName");
-}
-
-/**
- * „Kam uložiť?“ – nový zoznam (vlastný názov, obchod alebo „Zatiaľ neviem“, deň, kto ho uvidí)
- * alebo existujúci zoznam (pri zozname na recept aj jeho recepty).
- */
-function WherePanel({
-  done,
-  n,
-  lists,
-  recipesByList,
-  stores,
-  initial,
-  householdName,
-  busy,
-  onClose,
-  onPick,
-  onCommit,
-}: {
-  done: boolean;
-  n: number;
-  lists: ShoppingList[];
-  recipesByList: Map<string, string[]>;
-  stores: string[];
-  initial: Choice;
-  householdName: string;
-  busy: boolean;
-  onClose: () => void;
-  onPick: (c: Choice) => void;
-  onCommit: (c: Choice) => void;
-}) {
-  const stats = useListStats(lists[0]?.household_id ?? "").data;
-  const days = [0, 1, 2].map((d) => isoDay(addDays(new Date(), d)));
-  const init = initial.listId === null ? initial : null;
-  const [tab, setTab] = useState<"new" | "list">(initial.listId ? "list" : "new");
-  const [listId, setListId] = useState<string | null>(initial.listId);
-  const [name, setName] = useState(init?.name ?? "");
-  const [store, setStore] = useState(init?.store ?? "");
-  const [date, setDate] = useState(init && days.includes(init.date) ? init.date : days[0]!);
-  const [isPrivate, setPrivate] = useState(init?.isPrivate ?? false);
-  const isNew = tab === "new" || !lists.length;
-  const L = listId ? lists.find((l) => l.id === listId) : undefined;
-  const c: Choice = isNew ? { listId: null, name, store, date, isPrivate } : { listId: L?.id ?? "" };
-  const tiles = (store && !stores.includes(store) ? [store, ...stores] : stores).slice(0, 5);
-  const label = !done
-    ? t("vx.sheetDone")
-    : isNew
-      ? t("vx.createAdd", { name: listTitle(c) })
-      : L
-        ? t("vx.addTo", { name: L.name })
-        : t("vx.pickList");
-  const dayNames = [t("date.today"), t("date.tomorrow"), t("nl.dayAfter")].map((x) => x.charAt(0).toUpperCase() + x.slice(1));
-  return (
-    <div className="vx-panel" role="dialog" aria-label={t("vx.wherePick")}>
-      <div className="vx-scrim" onClick={onClose} />
-      <div className="vx-sheet where">
-        <span className="grab" onClick={onClose} />
-        <h2>{done ? tn("vx.whereN", n) : t("vx.wherePick")}</h2>
-        {lists.length > 0 && (
-          <div className="seg vx-seg" role="tablist">
-            <button type="button" role="tab" aria-selected={isNew} className={isNew ? "on" : ""} onClick={() => setTab("new")}>
-              {t("vx.tabNew")}
-            </button>
-            <button type="button" role="tab" aria-selected={!isNew} className={!isNew ? "on" : ""} onClick={() => setTab("list")}>
-              {t("vx.tabExisting")}
-            </button>
-          </div>
-        )}
-        {isNew ? (
-          <div className="vx-newl">
-            <label className="fl">
-              <span>{t("vx.listName")}</span>
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-                placeholder={t("vx.listNamePh")}
-                maxLength={60}
-                autoComplete="off"
-                enterKeyHint="done"
-              />
-            </label>
-            <span className="k">{t("nl.store")}</span>
-            <div className="vx-stores">
-              <button type="button" className={`vx-later${!store ? " on" : ""}`} aria-pressed={!store} onClick={() => setStore("")}>
-                <span className="vx-any">
-                  <I n="question" w="bold" />
-                </span>
-                {t("vx.storeLater")}
-              </button>
-              {tiles.map((s) => (
-                <button type="button" key={s} className={store === s ? "on" : ""} aria-pressed={store === s} onClick={() => setStore(store === s ? "" : s)}>
-                  <StoreTile k={storeKeyOf(s)} n={s} s={22} />
-                  {s}
-                </button>
-              ))}
-            </div>
-            <span className="k">{t("nl.when")}</span>
-            <div className="vx-days">
-              {days.map((d, i) => (
-                <button type="button" key={d} className={date === d ? "on" : ""} aria-pressed={date === d} onClick={() => setDate(d)}>
-                  {dayNames[i]}
-                </button>
-              ))}
-            </div>
-            <div className="vx-days">
-              <span className="vx-who">{t("vx.who")}</span>
-              <button type="button" className={!isPrivate ? "on" : ""} aria-pressed={!isPrivate} onClick={() => setPrivate(false)}>
-                {householdName}
-              </button>
-              <button type="button" className={isPrivate ? "on" : ""} aria-pressed={isPrivate} onClick={() => setPrivate(true)}>
-                {t("nl.onlyMe")}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div
-            className="vx-lists"
-            ref={(el) => {
-              // vybraný zoznam je hneď vidieť (aj keď je nižšie v zozname)
-              if (el && !el.dataset.shown) {
-                el.dataset.shown = "1";
-                el.querySelector(".vx-opt.on")?.scrollIntoView({ block: "nearest" });
-              }
-            }}
-          >
-            {lists.map((l) => {
-              const rec = recipesByList.get(l.id) ?? [];
-              return (
-                <button type="button" key={l.id} className={`vx-opt${listId === l.id ? " on" : ""}`} aria-pressed={listId === l.id} onClick={() => setListId(l.id)}>
-                  {rec.length > 0 && (
-                    <span className="vx-optic">
-                      <I n="cooking-pot" />
-                    </span>
-                  )}
-                  <span className="grow">
-                    <b>{l.name}</b>
-                    <small>
-                      {l.planned_for ? dayLabel(l.planned_for) : t("trip.noDay")} · {tn("li.items", stats?.get(l.id)?.open ?? 0)}
-                    </small>
-                    {rec.length > 0 && <small className="vx-rec">{t("vx.forRecipe", { names: rec.join(", ") })}</small>}
-                  </span>
-                  {listId === l.id && <I n="check-circle" />}
-                </button>
-              );
-            })}
-          </div>
-        )}
-        <Btn cls="pri full big" disabled={busy || (!isNew && !L)} onClick={() => (done ? onCommit(c) : onPick(c))}>
-          {label}
-        </Btn>
-      </div>
-    </div>
-  );
+/** Deň do hlavičky nového zoznamu: „zajtra“, „sobota 2. 1.“ */
+function longDay(day: string): string {
+  const near = dayLabel(day);
+  return /\d/.test(near) ? formatDateTime(new Date(`${day}T00:00`), { weekday: "long", day: "numeric", month: "numeric" }) : near;
 }
 
 /** Len v testovacej appke: čo mikrofón naozaj dáva (hlasitosť vs. prah reči) – na odhalenie tichého mikrofónu. */

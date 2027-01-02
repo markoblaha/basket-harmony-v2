@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, type ComponentType, type ReactNode } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { MotionRouter } from "@/components/navMotion";
+import { lazyPart as page, loaders } from "@/lib/lazyPage";
 import { AppShell } from "@/components/AppShell";
 import { Spinner } from "@/components/ui";
 import { AuthPage } from "@/features/auth/AuthPage";
@@ -20,17 +21,6 @@ import { HomePage } from "@/features/home/HomePage";
  * aby sa appka spustila rýchlejšie – a keď sa načítajú prvé údaje, potichu sa stiahnu
  * všetky, takže prepnutie záložky už na nič nečaká.
  */
-const loaders: (() => Promise<unknown>)[] = [];
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function page<M extends Record<string, any>>(load: () => Promise<M>, name: keyof M) {
-  let mod: M | undefined;
-  const keep = () => load().then((m) => (mod = m));
-  loaders.push(keep);
-  // Už stiahnutá obrazovka sa vykreslí hneď (bez čakania na ďalší krok) – inak by pri prechode
-  // na chvíľu prebehla prázdna stránka.
-  type Lazy = Promise<{ default: ComponentType }>;
-  return lazy(() => (mod ? ({ then: (ok: (v: { default: ComponentType }) => void) => ok({ default: mod![name] as ComponentType }) } as unknown as Lazy) : keep().then((m) => ({ default: m[name] as ComponentType }))));
-}
 /**
  * Ostatné obrazovky sa stiahnu až po prvých údajoch (domácnosť, zoznamy) a po troch naraz –
  * na pomalej sieti by inak ~40 súborov naraz brzdilo načítanie toho, čo človek práve čaká.

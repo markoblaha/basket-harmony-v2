@@ -7,22 +7,26 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
+import { useListTitle } from "@/features/lists/useListTitle";
+import { useListEntries } from "./useListEntries";
 import { useProducts } from "@/features/analytics/api";
 import { useLists } from "@/features/lists/api";
 import { addDays, isoDay } from "@/features/lists/dates";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, formatNumber, t, tn, type Key } from "@/i18n";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, MkHeader, Seg } from "@/mockup/ui";
-import { HelpBtn } from "@/features/help/Help";
+import { E, I, MkHeader, Seg, Tray } from "@/mockup/ui";
+import { useHelpFor } from "@/features/help/Help";
 import { Btn } from "@/mockup/kit";
-import { Spinner } from "@/components/ui";
+import { Skeleton } from "@/components/ui";
 import { useFavorites, usePlanRecipes, useRecipePlans, useRecipes } from "./api";
 import { VoiceSearch } from "./common";
-import { ImportSheet } from "./ImportSheet";
-import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, toListEntry } from "./logic";
+import { ImportSheet, type RecipeSource } from "./ImportSheet";
+import { interpretQuery, matchesFilters, matchesTerms, recipeTime, recommendations, titleHits, mergeIngredients } from "./logic";
+import { EMPTY, activeCount, passes, sortRecipes, useRecipeFilter, type RFilter } from "./filter";
+import { RecipeSearchBar } from "./RecipeFilter";
 import { MIN_SHOW } from "./catalog";
-import { RCATS, RCOLS, RCard, art, isCheap, recipeRows, useRecipeFacts } from "./mk";
+import { RCATS, RCOLS, RCard, art, clearOnce, homeOf, isCheap, recipeRows, useRecipeFacts } from "./mk";
 import { PlanSheet } from "./sheets";
 import { PlanActions, planDayText, planSortKey } from "./PlanActions";
 import type { Recipe } from "./types";
@@ -78,6 +82,7 @@ function shuffleFrom<T>(items: T[], seed: number): T[] {
 
 export function RecipesPage() {
   const { household } = useHousehold();
+  useHelpFor("recipes");
   const navigate = useNavigate();
   const toast = useToast();
   const g = useTheme().style === "glass";
@@ -97,6 +102,7 @@ export function RecipesPage() {
   const favs = useFavorites(household.id).data ?? new Set<string>();
   const plans = useRecipePlans(household.id).data ?? [];
   const lists = useLists(household.id).data ?? [];
+  const listName = useListTitle(household.id);
   const products = useProducts(household.id).data;
   const planRecipes = usePlanRecipes(household.id);
   const { facts, est, isHome } = useRecipeFacts(household.id, recipes.all, recipes.find);
@@ -104,7 +110,7 @@ export function RecipesPage() {
   const [query, setQuery] = useState(() => params.get("q") ?? "");
   const [more, setMore] = useState(0);
   const [voice, setVoice] = useState(false);
-  const [importing, setImporting] = useState<"photo" | "link" | null>(null);
+  const [importing, setImporting] = useState<RecipeSource | null>(null);
   const [planDay, setPlanDay] = useState<string | null>(null);
   // panel akcií naplánovaného receptu
   const [planOpen, setPlanOpen] = useState<string | null>(null);
@@ -113,15 +119,28 @@ export function RecipesPage() {
   const card = (r: Recipe, list: Recipe[], wide?: boolean) => <RCard key={r.id} r={r} wide={wide} fav={favs.has(r.id)} fact={facts.get(r.id)} onOpen={() => open(r, list)} />;
 
   // Hľadanie v knihe: „niečo rýchle s kuracím“ → filtre + slová. Appka si recepty nevymýšľa.
-  const results = useMemo(() => {
-    if (!query.trim()) return null;
+  // Filter receptov (bod 13) platí aj tu: so zapnutým filtrom sa namiesto knihy ukážu recepty, ktoré mu vyhovujú.
+  const [rf, setRf] = useRecipeFilter();
+  const filtering = activeCount(rf) > 0;
+  const q0 = useMemo(() => {
     const { terms, filters } = interpretQuery(query);
-    const strong = recipes.all.filter((r) => matchesFilters(r, filters) && matchesTerms(r, terms));
-    strong.sort((a, b) => titleHits(b, terms) - titleHits(a, terms));
-    if (strong.length) return { miss: false, list: strong.slice(0, PAGE + more * PAGE), total: strong.length };
+    const pool = query.trim() ? recipes.all.filter((r) => matchesFilters(r, filters) && matchesTerms(r, terms)) : recipes.all;
+    return { terms, filters, pool };
+  }, [query, recipes.all]);
+  const results = useMemo(() => {
+    if (!query.trim() && !filtering) return null;
+    const { terms, filters, pool } = q0;
+    const strong = sortRecipes(pool.filter((r) => passes(r, rf)), rf.sort, (r) => facts.peek(r.id), query.trim() ? (r) => titleHits(r, terms) : undefined);
+    if (strong.length || !query.trim()) return { miss: false, list: strong.slice(0, PAGE + more * PAGE), total: strong.length };
     const loose = recipes.all.filter((r) => matchesFilters(r, filters) || terms.some((w) => matchesTerms(r, [w])));
     return { miss: true, list: loose.slice(0, 4), total: loose.length };
-  }, [query, more, recipes.all]);
+  }, [q0, query, filtering, rf, more, recipes.all, facts]);
+  const filterCount = (f: RFilter) => q0.pool.filter((r) => passes(r, f)).length;
+  const backToBook = () => {
+    setQ("");
+    run("");
+    setRf(EMPTY);
+  };
   const run = (v: string) => {
     setQuery(v.trim());
     setMore(0);
@@ -155,19 +174,29 @@ export function RecipesPage() {
   const pending = plans
     .filter((p) => p.status === "PENDING")
     .sort((a, b) => planSortKey(a, listDay(a.list_id)).localeCompare(planSortKey(b, listDay(b.list_id))));
-  const missingRows = planned.flatMap((x) => recipeRows(x.r!, x.p!.portions, recipes.find, est, isHome).filter((row) => !row.home));
-  const addPlanned = () => {
+  // Suroviny naplánovaných receptov spolu (rovnaká surovina viacerých receptov = jeden riadok), bez toho, čo mám doma.
+  const plannedCart = planned.map((x) => ({ recipeId: x.r!.id, portions: x.p!.portions }));
+  const missingRows = mergeIngredients(plannedCart, recipes.find).filter((row) => !row.sources.every((s) => isHome(s.recipeId, row)));
+  const planEntries = useListEntries(household.id, target?.id);
+  const addPlanned = async () => {
     if (!target) return;
+    let items: Awaited<ReturnType<typeof planEntries>>;
+    try {
+      items = await planEntries(missingRows, plannedCart);
+    } catch (e) {
+      return toast.show(errorMessage(e), "error");
+    }
     planRecipes.mutate(
       {
         listId: target.id,
         newList: null,
-        items: missingRows.map(toListEntry),
-        recipes: planned.map((x) => ({ key: x.r!.id, name: x.r!.name, portions: x.p!.portions, day: x.k })),
+        items,
+        recipes: planned.map((x) => ({ key: x.r!.id, name: x.r!.name, portions: x.p!.portions, day: x.k, home: homeOf(recipeRows(x.r!, x.p!.portions, recipes.find, est, isHome)) })),
       },
       {
         onSuccess: () => {
-          toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: target.name }), "success");
+          clearOnce(planned.map((x) => x.r!.id));
+          toast.show(t("rk.planAdded", { items: tn("rk.ingredients", missingRows.length), name: listName(target) }), "success");
           navigate("/", { state: { fresh: { list: target.id, recipe: planned[0]?.r?.id ?? null } } });
         },
         onError: (e) => toast.show(errorMessage(e), "error"),
@@ -188,6 +217,7 @@ export function RecipesPage() {
     .map((p) => recipes.find(p.recipe_key))
     .filter((r): r is Recipe => !!r)
     .slice(0, 6);
+  const lastCooked = cooked[0];
   const sources = [...new Set(recipes.mine.map((r) => r.source || t("rk.srcMine")))];
   // Počty pre dlaždice a skratky – raz za zmenu knihy, nie pri každom písmene v hľadaní. „Lacné“ potrebuje cenu
   // každého receptu: ukáže sa, keď sa ceny dopočítajú vo voľnom čase (dovtedy skratka bez čísla).
@@ -199,6 +229,7 @@ export function RecipesPage() {
       }),
     [recipes.all],
   );
+  const mosaic = useMemo(() => [...new Set(catTiles.filter((x) => x.c.id !== "all" && x.pic).map((x) => x.pic!))].filter((_, i) => [1, 2, 4, 8, 11].includes(i)), [catTiles]);
   const colCounts = useMemo(
     () => RCOLS.map((c) => ({ c, n: c.test ? recipes.catalog.filter(c.test).length : facts.done ? recipes.catalog.filter((r) => isCheap(facts.get(r.id))).length : null })),
     [recipes.catalog, facts],
@@ -206,7 +237,7 @@ export function RecipesPage() {
 
   return (
     <div className="stack">
-      <MkHeader title={t("recipes.title")} right={<HelpBtn screen="recipes" />}>
+      <MkHeader title={t("recipes.title")} sub={sec === "mine" ? t("rk.mine") : sec === "plan" ? t("rk.plan") : recipes.isPending ? "" : tn("rk.recipes", recipes.all.length)}>
         <Seg<Tab>
           items={[
             ["discover", t("rk.book")],
@@ -217,50 +248,19 @@ export function RecipesPage() {
           onChange={setSec}
         />
       </MkHeader>
+      {sec === "discover" && <RecipeSearchBar q={q} onQ={(v) => {
+            setQ(v);
+            if (!v) run("");
+          }} onSubmit={() => run(q)} onVoice={() => setVoice(true)} placeholder={t("rf.searchPh")} count={filterCount} />}
       <div className="bhm bhm-list">
         <div className="body">
           {sec === "discover" && (
             <>
-              <form
-                className={`search${g ? " glass2" : ""}`}
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  run(q);
-                  e.currentTarget.querySelector("input")?.blur();
-                }}
-              >
-                <I n="magnifying-glass" w="bold" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("rk.searchPh")} enterKeyHint="search" autoComplete="off" aria-label={t("rk.searchAria")} />
-                {q ? (
-                  <button
-                    type="button"
-                    className="m soft"
-                    onClick={() => {
-                      setQ("");
-                      run("");
-                    }}
-                    aria-label={t("rk.clear")}
-                  >
-                    <I n="x" w="bold" />
-                  </button>
-                ) : (
-                  <button type="button" className="m" onClick={() => setVoice(true)} aria-label={t("rc.voiceSearch")}>
-                    <I n="microphone" />
-                  </button>
-                )}
-              </form>
               {results ? (
                 <>
                   <div className="h2">
                     {results.miss ? t("rk.similar") : t("rk.resultsN", { n: formatNumber(results.total) })}
-                    <button
-                      type="button"
-                      className="a"
-                      onClick={() => {
-                        setQ("");
-                        run("");
-                      }}
-                    >
+                    <button type="button" className="a" onClick={backToBook}>
                       {t("rk.backToBook")}
                     </button>
                   </div>
@@ -319,7 +319,7 @@ export function RecipesPage() {
                     )
                   )}
                   {pending.length > 0 && (
-                    <>
+                    <Tray>
                       <div className="h2">
                         {t("rk.plannedSec")}
                         <button type="button" className="a" onClick={() => setSec("plan")}>
@@ -345,7 +345,7 @@ export function RecipesPage() {
                                 {list && (
                                   <small>
                                     <I n="basket" />
-                                    {list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : list.name}
+                                    {list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : listName(list)}
                                   </small>
                                 )}
                               </span>
@@ -353,21 +353,31 @@ export function RecipesPage() {
                           );
                         })}
                       </div>
-                    </>
+                    </Tray>
                   )}
                   {/* Kým sa kniha načítava (prvé spustenie ~3 s), len „Načítavam…“ – inak prázdne nadpisy a „0 receptov“,
                       potom by sa nad ne vložil Ochutnávač a kategórie a všetko by skočilo (CLS 0,29, audit PERFORMANCE-007). */}
                   {recipes.isPending ? (
-                    <Spinner />
+                    <Skeleton kind="cards" />
                   ) : (
                   <>
+                  <Tray>
                   <div className="h2">{t("rk.cats")}</div>
                   <div className="cgrid">
                     {catTiles
                       .filter(({ c, n }) => n >= (c.id === "all" ? 1 : MIN_SHOW))
                       .map(({ c, n, pic }) => (
-                        <button type="button" key={c.id} className={`ctile ${pic ? `pic-${pic}` : `bg-${c.bg}`}`} onClick={() => navigate(`/recipes/c/cat/${c.id}`)}>
-                          {!pic && <E k={c.e} />}
+                        <button type="button" key={c.id} className={`ctile ${c.id === "all" ? "gl-all" : pic ? `pic-${pic}` : `bg-${c.bg}`}`} onClick={() => navigate(`/recipes/c/cat/${c.id}`)}>
+                          {/* „Všetky recepty“ nesmie mať rovnakú fotku ako posledná kategória – pás fotiek z viacerých */}
+                          {c.id === "all" ? (
+                            <em className="gl-mos" aria-hidden="true">
+                              {mosaic.map((x) => (
+                                <i key={x} className={`pic-${x}`} />
+                              ))}
+                            </em>
+                          ) : (
+                            !pic && <E k={c.e} />
+                          )}
                           <span>
                             <b>{t(`rk.cat.${c.id}` as Key)}</b>
                             <small>{tn("rk.recipes", n)}</small>
@@ -375,6 +385,8 @@ export function RecipesPage() {
                         </button>
                       ))}
                   </div>
+                  </Tray>
+                  <Tray>
                   <div className="h2">{t("rk.quick")}</div>
                   <div className="chips">
                     {colCounts
@@ -387,12 +399,14 @@ export function RecipesPage() {
                         </button>
                       ))}
                   </div>
+                  </Tray>
                   {recom.length > 0 && (
-                    <>
+                    <Tray>
                       <div className="h2">{t("rk.recommend")}</div>
                       <div className="rrow">{recom.map((r) => card(r, recom, true))}</div>
-                    </>
+                    </Tray>
                   )}
+                  <Tray solo>
                   <div className="h2">{t("rk.sources")}</div>
                   <div className={`lst${g ? " glass2" : ""}`}>
                     <button type="button" className="row tap" onClick={() => navigate("/recipes/c/cat/all")}>
@@ -418,6 +432,7 @@ export function RecipesPage() {
                       </button>
                     ))}
                   </div>
+                  </Tray>
                   </>
                   )}
                 </>
@@ -440,40 +455,66 @@ export function RecipesPage() {
                     {t("rk.addLink")}
                     <small>{t("rk.addLinkS")}</small>
                   </button>
-                  <button type="button" onClick={() => setImporting("link")}>
-                    <I n="microphone" />
-                    {t("rk.addVoice")}
-                    <small>{t("rk.addVoiceS")}</small>
+                  <button type="button" onClick={() => setImporting("text")}>
+                    <I n="file-text" />
+                    {t("rk.addText")}
+                    <small>{t("rk.addTextS")}</small>
                   </button>
                 </div>
               </div>
-              <div className="h2">
-                {t("rk.favs")} <span className="cnt">{favList.length}</span>
-              </div>
-              {favList.length ? (
-                <div className="rgrid2">{favList.map((r) => card(r, favList))}</div>
-              ) : (
-                <p className="vnote">
-                  <I n="heart" />
-                  {t("rk.favsEmpty")}
-                </p>
-              )}
-              <div className="h2">
-                {t("rk.own")} <span className="cnt">{recipes.mine.length}</span>
-              </div>
-              {recipes.mine.length ? (
-                <div className="rgrid2">{recipes.mine.map((r) => card(r, recipes.mine))}</div>
-              ) : (
-                <p className="vnote">
-                  <I n="info" />
-                  {t("rk.ownEmpty")}
-                </p>
-              )}
-              {cooked.length > 0 && (
-                <>
+              {lastCooked && (
+                <Tray>
                   <div className="h2">{t("rk.cooked")}</div>
-                  <div className="rgrid2">{cooked.map((r) => card(r, cooked))}</div>
-                </>
+                  <button type="button" className="gl-last" onClick={() => open(lastCooked, cooked)}>
+                    <i className={art(lastCooked).pic ? `pic-${art(lastCooked).big ?? art(lastCooked).pic}` : `bg-${art(lastCooked).bg}`} />
+                    <span>
+                      <b>{lastCooked.name}</b>
+                      <small>{recipeTime(lastCooked)}</small>
+                    </span>
+                  </button>
+                  {cooked.length > 1 && <div className="rgrid2">{cooked.slice(1).map((r) => card(r, cooked))}</div>}
+                </Tray>
+              )}
+              {favList.length > 0 && (
+                <Tray>
+                  <div className="h2">
+                    {t("rk.favs")} <span className="cnt">{favList.length}</span>
+                  </div>
+                  <div className="rgrid2">{favList.map((r) => card(r, favList))}</div>
+                </Tray>
+              )}
+              {recipes.mine.length > 0 && (
+                <Tray>
+                  <div className="h2">
+                    {t("rk.own")} <span className="cnt">{recipes.mine.length}</span>
+                  </div>
+                  <div className="rgrid2">{recipes.mine.map((r) => card(r, recipes.mine))}</div>
+                </Tray>
+              )}
+              {(!favList.length || !recipes.mine.length) && (
+                <Tray solo>
+                  <div className="h2">{t("rk.emptyYet")}</div>
+                  <div className={`lst${g ? " glass2" : ""}`}>
+                    {favList.length === 0 && (
+                      <div className="gl-none">
+                        <I n="heart" />
+                        <div>
+                          <b>{t("rk.favs")}</b>
+                          <small>{t("rk.favsEmpty")}</small>
+                        </div>
+                      </div>
+                    )}
+                    {recipes.mine.length === 0 && (
+                      <div className="gl-none">
+                        <I n="camera" />
+                        <div>
+                          <b>{t("rk.own")}</b>
+                          <small>{t("rk.ownEmpty")}</small>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </Tray>
               )}
             </>
           )}
@@ -490,7 +531,7 @@ export function RecipesPage() {
                     <button
                       type="button"
                       key={x.k}
-                      className="row tap"
+                      className={`row tap${x.i === 0 && x.r ? " gl-hero" : ""}`}
                       onClick={() =>
                         x.p ? setPlanOpen(x.p.id) : setPlanDay(x.k)
                       }
@@ -525,7 +566,7 @@ export function RecipesPage() {
               ]
                 .filter((sct) => sct.rows.length > 0)
                 .map((sct) => (
-                  <div key={sct.title}>
+                  <Tray solo key={sct.title}>
                     <div className="h2 sm">{sct.title}</div>
                     <div className={`lst weekl undated${g ? " glass2" : ""}`}>
                       {sct.rows.map((p) => {
@@ -535,13 +576,13 @@ export function RecipesPage() {
                         const miss = r ? recipeRows(r, p.portions, recipes.find, est, isHome).filter((x) => !x.home).length : 0;
                         const sub = [
                           p.planned_on ? t("rk.wasOn", { day: formatDateTime(`${p.planned_on}T12:00:00`, { weekday: "short", day: "numeric", month: "numeric" }) }) : null,
-                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: list.name })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
+                          list ? (list.name.trim() === p.recipe_name.trim() ? t("rk.ingInSame") : t("rk.ingIn", { name: listName(list) })) : r ? (miss ? t("rk.missN", { n: miss }) : t("rk.allHome")) : null,
                         ]
                           .filter(Boolean)
                           .join(" · ");
                         return (
                           <div key={p.id} className="row">
-                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-label={t("rk.paAria", { name: p.recipe_name })}>
+                            <button type="button" className="rmain" onClick={() => setPlanOpen(p.id)} aria-haspopup="dialog">
                               <span className={`th${a.pic ? ` pic-${a.pic}` : ` bg-${a.bg}`}`}>{!a.pic && <E k={a.e} />}</span>
                               <div className="tx">
                                 <b>{p.recipe_name}</b>
@@ -556,13 +597,13 @@ export function RecipesPage() {
                         );
                       })}
                     </div>
-                  </div>
+                  </Tray>
                 ))}
               {missingRows.length > 0 && target && (
                 <div className={`card dockc${g ? " glass2" : ""}`}>
                   <div className="grow">
                     <div className="t1">{t("rk.planMissing", { items: tn("rk.ingredients", missingRows.length) })}</div>
-                    <div className="meta">{t("rk.planTo", { name: target.name })}</div>
+                    <div className="meta">{t("rk.planTo", { name: listName(target) })}</div>
                   </div>
                   <Btn cls="pri sm" onClick={addPlanned} disabled={planRecipes.isPending}>
                     {t("rk.add")}

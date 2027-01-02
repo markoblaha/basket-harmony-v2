@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router";
+import { useBack } from "@/components/navStack";
 import {
-  Download, type LucideIcon,
-} from "lucide-react";
+  Download, type IconType,
+} from "../../components/icons";
 import { supabase } from "@/lib/supabase";
 import { errorMessage } from "@/lib/errors";
 import { useSettings, setSetting, type Settings } from "@/lib/settings";
@@ -20,7 +21,7 @@ import { computePeriod, thisMonth } from "@/features/analytics/period";
 import { useReceipts, type Receipt } from "@/features/receipts/api";
 import { formatDateTime, formatNumber, t, tn, type Key } from "@/i18n";
 import { LanguagePicker, ThemePicker } from "./AppearancePicker";
-import { Back, E, I, MkHeader, Toggle } from "@/mockup/ui";
+import { Back, E, I, MkHeader, Toggle, Tray } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Av, Btn, emojiFor, eur0 } from "@/mockup/kit";
 import { PHOTO_CREDITS } from "@/mockup/credits";
@@ -34,8 +35,9 @@ import { setHelp } from "@/features/help/state";
 /** Prepínače zobrazovania (uložené v zariadení, src/lib/settings.ts). Hlavné sú vždy vidno, ostatné pod „Rozšírené“. */
 type Toggle = [keyof Settings & string, Key, Key];
 const MAIN_TOGGLES: Toggle[] = [
-  ["prices", "more.set.prices", "more.set.pricesSub"],
+  ["rowPrices", "more.set.prices", "more.set.pricesSub"],
   ["estimate", "more.set.estimate", "more.set.estimateSub"],
+  ["packAsk", "more.set.packAsk", "more.set.packAskSub"],
   ["micAutostart", "more.set.micAutostart", "more.set.micAutostartSub"],
   // Vibrácie len tam, kde ich telefón vie (inak by prepínač nič nerobil).
   ...(hapticsSupported() ? ([["haptics", "more.set.haptics", "more.set.hapticsSub"]] as Toggle[]) : []),
@@ -57,7 +59,7 @@ export function Section({ title, children }: { title: string; children: ReactNod
 }
 
 /** Ikona riadku nastavení (sivý štvorček, pri nebezpečnej akcii červený). */
-export function Ic({ I, tone }: { I: LucideIcon; tone?: "red" }) {
+export function Ic({ I, tone }: { I: IconType; tone?: "red" }) {
   return (
     <span className="cat-ic" style={tone ? { background: `var(--${tone}-soft)`, color: `var(--${tone})` } : undefined}>
       <I size={18} strokeWidth={1.9} />
@@ -80,6 +82,7 @@ export function MorePage() {
   const { user } = useAuth();
   const me = useUserId();
   const navigate = useNavigate();
+  const back = useBack(t("nav.home"));
   const { household, households, select } = useHousehold();
   const toast = useToast();
   const g = useTheme().style === "glass";
@@ -174,9 +177,9 @@ export function MorePage() {
 
   return (
     <div className="stack">
-      <MkHeader title={t("more.title")} back={<Back label={t("common.back")} onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate("/"))} />} right={<HelpBtn screen="more" />} style={{ display: "none" }} />
+      <MkHeader title={t("more.title")} back={<Back label={back.label} onClick={back.go} />} right={<HelpBtn screen="more" />} style={{ display: "none" }} />
       <div className="bhm bhm-list">
-        <div className="body">
+        <div className="body gl-more">
           <button type="button" className="lhead" onClick={() => setSheet("profile")} style={{ textAlign: "left" }}>
             <Av id={me} name={shownName} s={60} />
             <div className="grow">
@@ -187,6 +190,7 @@ export function MorePage() {
             <I n="caret-right" w="bold" cls="chev" />
           </button>
 
+          <Tray solo>
           <div className="h2 sm">{t("mo.notifs")}</div>
           <div className={`lst notifsec${gl}`}>
             {notifs.length ? (
@@ -210,10 +214,9 @@ export function MorePage() {
               row("check-circle", t("mo.nothing"), t("mo.nothingSub"))
             )}
           </div>
+          </Tray>
 
-          <div className="h2 sm">{t("more.appearance.theme")}</div>
-          <ThemePicker />
-
+          <Tray solo>
           <div className="h2 sm">{t("more.section.household")}</div>
           <div className={`lst${gl}`}>
             {(members.data ?? []).map((m) => (
@@ -251,9 +254,36 @@ export function MorePage() {
             )}
             {row("plus", t("more.newHousehold"), undefined, () => setSheet("new"))}
           </div>
+          </Tray>
 
-          <HelpSection g={g} />
+          <Tray solo>
+          <div className="h2 sm">{t("more.appearance.colour")}</div>
+          <ThemePicker />
+          </Tray>
 
+          <Tray solo>
+          <div className="h2 sm">{t("mo.listShop")}</div>
+          <div className={`lst${gl}`}>
+            {[...MAIN_TOGGLES, ...(advanced ? MORE_TOGGLES : [])].map(([k, title, sub]) => (
+              <div className="row" key={k}>
+                <div className="tx">
+                  <b>{t(title)}</b>
+                  <span className="sub">{t(sub)}</span>
+                </div>
+                <Toggle on={!!settings[k]} label={t(title)} onChange={(v) => setSetting(k, v as never)} />
+              </div>
+            ))}
+            <button type="button" className="row tap" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
+              <div className="tx">
+                <b>{advanced ? t("more.set.less") : t("more.set.advanced")}</b>
+                {!advanced && <span className="sub">{t("more.set.advancedSub")}</span>}
+              </div>
+              <I n={advanced ? "caret-up" : "caret-down"} w="bold" cls="chev" />
+            </button>
+          </div>
+          </Tray>
+
+          <Tray solo>
           <div className="h2 sm">{t("mo.settings")}</div>
           <div className={`lst menu-l${gl}`}>
             {row("target", t("mn.budgetTitle"), budget.data ? eur0(budget.data) : t("more.budgetNone"), () => setSheet("budget"))}
@@ -271,27 +301,16 @@ export function MorePage() {
             )}
             {row("storefront", t("more.stores"), t("more.storesSub"), () => navigate("/more/stores"))}
             {row("bell", t("more.notifications"), t("more.notificationsSub"), () => navigate("/more/notifications"))}
-            {[...MAIN_TOGGLES, ...(advanced ? MORE_TOGGLES : [])].map(([k, title, sub]) => (
-              <div className="row" key={k}>
-                <div className="tx">
-                  <b>{t(title)}</b>
-                  <span className="sub">{t(sub)}</span>
-                </div>
-                <Toggle on={!!settings[k]} label={t(title)} onChange={(v) => setSetting(k, v as never)} />
-              </div>
-            ))}
-            <button type="button" className="row tap" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
-              <div className="tx">
-                <b>{advanced ? t("more.set.less") : t("more.set.advanced")}</b>
-                {!advanced && <span className="sub">{t("more.set.advancedSub")}</span>}
-              </div>
-              <I n={advanced ? "caret-up" : "caret-down"} w="bold" cls="chev" />
-            </button>
             {row("translate", t("more.language.label"), undefined, undefined, <LanguagePicker />)}
             {row("download-simple", t("more.export"), t("more.exportSub"), () => setSheet("export"))}
             {row("question", t("more.help"), t("more.helpSub", { date: build }), () => setSheet("help"))}
             {row("lock-simple", t("legal.moreRow"), t("legal.moreRowSub"), () => navigate("/privacy"))}
           </div>
+          </Tray>
+
+          <Tray solo>
+          <HelpSection g={g} />
+          </Tray>
 
           <div className={`lst${gl}`}>
             <button type="button" className="row tap" onClick={() => supabase.auth.signOut()}>
@@ -356,7 +375,6 @@ export function MorePage() {
       </Sheet>
       <BottomSheet open={sheet === "new"} onClose={close} label={t("more.newHousehold")}>
         <NewHouseholdSheet
-          onClose={close}
           onCreated={(id, name) => {
             select(id);
             close();
@@ -449,7 +467,7 @@ function ProfileSheet({ current, email, hasPassword, onClose }: { current: strin
 
   return (
     <>
-      <SheetHeader title={t("more.profile.title")} onClose={onClose} />
+      <SheetHeader title={t("more.profile.title")} />
       <form
         className="sheet-body stack"
         style={{ gap: 14 }}
@@ -489,13 +507,13 @@ function ProfileSheet({ current, email, hasPassword, onClose }: { current: strin
   );
 }
 
-function NewHouseholdSheet({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string, name: string) => void }) {
+function NewHouseholdSheet({ onCreated }: { onCreated: (id: string, name: string) => void }) {
   const create = useCreateHousehold();
   const toast = useToast();
   const [name, setName] = useState("");
   return (
     <>
-      <SheetHeader title={t("more.newHousehold")} onClose={onClose} />
+      <SheetHeader title={t("more.newHousehold")} />
       <form
         className="sheet-body stack"
         style={{ gap: 14 }}
@@ -567,7 +585,7 @@ function ExportSheet({ householdId, householdName, onClose }: { householdId: str
 
   return (
     <>
-      <SheetHeader title={t("more.export")} sub={t("more.exportSub")} onClose={onClose} />
+      <SheetHeader title={t("more.export")} sub={t("more.exportSub")} />
       <div className="sheet-body stack g-16">
         <span className="t-sm t-2">{t("more.export.help")}</span>
         <Seg<Period>

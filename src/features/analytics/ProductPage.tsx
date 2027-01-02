@@ -1,10 +1,10 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Search, X } from "lucide-react";
-import { BottomSheet, CatIcon, SheetHeader } from "@/components/kit";
+import { Search, X } from "../../components/icons";
+import { BottomSheet, CatIcon, ConfirmDialog, SheetHeader } from "@/components/kit";
 import { useAddItem, useLists } from "@/features/lists/api";
 import { errorMessage } from "@/lib/errors";
-import { ErrorState, Spinner } from "@/components/ui";
+import { ErrorState, Skeleton, Spinner } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { CATEGORIES, normalizeName } from "@/lib/categories";
@@ -13,12 +13,12 @@ import { formatDateTime, formatEuro, formatNumber, t, tn } from "@/i18n";
 import { unitLabel as pieceUnit } from "@/lib/parseItem";
 import { useMergeProducts, usePriceProduct, useProduct, useProducts, useSetProductKind, useUpdateProduct, type Basis, type ProductDetail } from "./api";
 import { useTheme } from "@/theme/ThemeProvider";
-import { E, I, IB, Back, useScrolled } from "@/mockup/ui";
+import { BackBtn, E, I, IB, useScrolled, Tray } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { Btn, StoreTile, emojiFor, eur, storeKeyOf } from "@/mockup/kit";
 import { cat } from "./money";
 import { PriceChart, type Series } from "./charts";
-import { When } from "./KindPage";
+import { When, whenText } from "./KindPage";
 import { perUnit, sizeLabel, storeLabel } from "./bits";
 
 
@@ -48,10 +48,10 @@ export function ProductPage() {
       <div className="bhm bhm-list">
         <div className="sc">
           <header className="nb">
-            <Back label={t("mn.title")} onClick={() => navigate(-1)} />
+            <BackBtn fallback={t("mn.title")} />
           </header>
         </div>
-        <div className="body">{query.isPending ? <Spinner /> : <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />}</div>
+        <div className="body">{query.isPending ? <Skeleton kind="detail" rows={3} /> : <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />}</div>
       </div>
     );
   const d = query.data;
@@ -65,18 +65,25 @@ export function ProductPage() {
   const target = (lists.data ?? []).filter((l) => !l.completed_at).sort((a, b) => (a.planned_for ?? "9999").localeCompare(b.planned_for ?? "9999"))[0];
   const short = (x: string) => formatDateTime(new Date(`${x}T12:00:00`), { day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0");
   const now = pr?.now ?? null;
-  const unitLine = !now ? "" : weighed ? t("mn.byWeight") : now.unit != null && basis !== "ks" ? `${size ? `${size} · ` : ""}${perUnit(now.unit, basis)}` : (size ?? "");
   // jedno číslo len raz: kúpené raz → jedna karta; priemer a najnižšia len ak sa líšia od ceny teraz
   const once = (pr?.count ?? 0) <= 1;
   const showAvg = !!now && !once && pr!.avg != null && Math.abs(pr!.avg - now.price) >= 0.005;
   const showMin = !!now && !once && !!pr!.min && pr!.min.price < now.price - 0.005;
   const same = !!now && !once && !showAvg && !showMin;
-  const lone = showAvg !== showMin ? " an-w" : "";
+  // Najlacnejší obchod (bez akcií), ak je lacnejší než posledný nákup.
+  const better = now && !once ? ((pr!.stores ?? []).filter((x) => !x.promo && x.name !== now.store && x.price < now.price - 0.005).sort((a, b) => a.price - b.price)[0] ?? null) : null;
+  const cents = (v: number) => (v < 0.995 ? tn("mn.cents", Math.round(v * 100)) : eur(v));
   const series: Series[] = [];
   for (const s of pr?.stores ?? []) {
     const pts = (pr?.series ?? []).filter((x) => x.store_key === s.key).map((x) => ({ d: x.d, v: x.v, promo: x.promo }));
     if (pts.length) series.push({ store: s.name, pts });
   }
+
+  const compare = (kind: string) => (
+    <button type="button" className="lnk c" onClick={() => navigate(`/analytics/kind/${encodeURIComponent(kind)}`)}>
+      {t("mn.compareWith", { kind })}
+    </button>
+  );
 
   async function addTo() {
     if (!target) return toast.show(t("addtolist.noList"), "error");
@@ -93,7 +100,7 @@ export function ProductPage() {
       <div className="bhm bhm-top">
         <div className={`sc${scrolled ? " scrolled" : ""}`}>
           <header className="nb">
-            <Back label={p.kind || c.name} onClick={() => navigate(-1)} />
+            <BackBtn fallback={p.kind || c.name} />
             <span className={`nbt${scrolled ? " sh" : ""}`}>{p.brand || p.name}</span>
             <div className="nbr">
               <IB n="dots-three" label={t("pp.edit")} onClick={() => setMenu(true)} />
@@ -117,7 +124,8 @@ export function ProductPage() {
                 <button type="button" onClick={() => navigate(`/analytics/category/${p.category_id}`)}>
                   {c.name}
                 </button>
-                {p.kind ? (
+                {/* druh s rovnakým názvom ako výrobok („Banány › Banány“) sa neopakuje */}
+                {p.kind && p.kind.toLowerCase() !== p.name.toLowerCase() ? (
                   <>
                     <I n="caret-right" w="bold" />
                     <button type="button" onClick={() => navigate(`/analytics/kind/${encodeURIComponent(p.kind!)}`)}>
@@ -139,49 +147,55 @@ export function ProductPage() {
             </p>
           ) : (
             <>
-              <div className="an-pcs">
-                <div className={`mod an-w${gl}`}>
-                  <span className="kk">
-                    <I n="receipt" />
-                    {t(once ? "mn.boughtOnce" : "mn.priceNow")}
-                  </span>
-                  <div className="an-wr">
-                    <span className="v">{val(now.price)}</span>
-                    {pr!.change ? (
-                      <span className={`an-tag ${pr!.change.pct > 0 ? "up" : "good"}`}>
-                        {pr!.change.pct > 0 ? "▲" : "▼"} {Math.round(Math.abs(pr!.change.pct) * 100)} %{pr!.change.since ? ` ${t("mn.since", { date: short(pr!.change.since) })}` : ""}
-                      </span>
-                    ) : null}
-                  </div>
-                  <span className="d">
-                    {unitLine ? `${unitLine} · ` : ""}
-                    {now.store} · {now.promo ? `${t("mn.promo")} ` : ""}
-                    <When d={now.date} />
-                    {same ? ` · ${t("mn.samePrice", { n: tn("mn.trips", pr!.count) })}` : ""}
-                  </span>
+              <div className="gl-price">
+                <div className="l">{t(once ? "mn.onceAt" : "mn.lastAt", { store: now.store, when: whenText(now.date) })}</div>
+                <div className="p">
+                  {eur(now.price)}
+                  <small>{weighed ? t(basis === "l" ? "mn.perLitre" : "mn.perKilo") : size ? t("mn.forPack", { size }) : ""}</small>
                 </div>
-                {showAvg && (
-                <div className={`mod${lone}${gl}`}>
-                  <span className="kk">
-                    <I n="clock" />
-                    {t("mn.avgPays")}
-                  </span>
-                  <span className="v">{val(pr!.avg!)}</span>
-                  <span className="d">{t(weighed ? "mn.avgWeighedD" : "mn.avgPackD", { n: tn("mn.trips", pr!.avg_count) })}</span>
-                </div>
-                )}
-                {showMin && (
-                  <div className={`mod good${lone}${gl}`}>
-                    <span className="kk">
-                      <I n="trend-down" w="bold" />
-                      {t("mn.lowest")}
-                    </span>
-                    <span className="v">{val(pr!.min!.price)}</span>
-                    <span className="d">
-                      {pr!.min!.store} · {short(pr!.min!.date)}
-                      {pr!.min!.promo ? ` · ${t("mn.promo")}` : ""}
-                    </span>
-                  </div>
+                {(!weighed && now.unit != null && basis !== "ks") || pr!.change || now.promo ? (
+                  <p className="w">
+                    {[
+                      !weighed && now.unit != null && basis !== "ks" ? perUnit(now.unit, basis) : null,
+                      now.promo ? t("mn.promo") : null,
+                      pr!.change ? `${pr!.change.pct > 0 ? "▲" : "▼"} ${Math.round(Math.abs(pr!.change.pct) * 100)} %${pr!.change.since ? ` ${t("mn.since", { date: short(pr!.change.since) })}` : ""}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                ) : null}
+                {/* Porovnanie len z cien na bločkoch: najlacnejší obchod oproti poslednému nákupu. */}
+                {better ? (
+                  <>
+                    <p className="a">
+                      <b>{t("mn.cheaperBy", { store: better.name, diff: cents(now.price - better.price) })}</b> {weighed ? t(basis === "l" ? "mn.cheaperLitre" : "mn.cheaperKilo", { price: eur(better.price) }) : t("mn.cheaperPack", { price: eur(better.price) })}
+                    </p>
+                    {better.buys === 1 && <p className="w">{t("mn.oneBuyNote", { store: better.name })}</p>}
+                  </>
+                ) : same ? (
+                  <p className="a">{t("mn.samePrice", { n: tn("mn.trips", pr!.count) })}</p>
+                ) : null}
+                {(showAvg || showMin) && (
+                  <dl>
+                    {showAvg && (
+                      <div>
+                        <dt>{t("mn.avgPays")}</dt>
+                        <dd>
+                          {eur(pr!.avg!)}
+                          <small>{t("mn.avgIn", { n: tn("mn.trips", pr!.avg_count) })}</small>
+                        </dd>
+                      </div>
+                    )}
+                    {showMin && (
+                      <div>
+                        <dt>{t("mn.lowest")}</dt>
+                        <dd>
+                          {eur(pr!.min!.price)}
+                          <small>{[pr!.min!.store, short(pr!.min!.date), pr!.min!.promo ? t("mn.promo") : null].filter(Boolean).join(", ")}</small>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
                 )}
               </div>
               {once && (
@@ -191,31 +205,32 @@ export function ProductPage() {
                 </p>
               )}
               {series.length > 0 && !same && !once && <PriceChart series={series} avg={pr!.avg} fmt={val} title={weighed ? t("mn.priceDev", { per: t("mn.per1", { u: basis }) }) : t("mn.packDev")} />}
-              {!once && <div className="h2 sm">{t("mn.storesPrices")}</div>}
-              {!once && <div className={`lst${gl}`}>
+              {!once && <Tray>
+              <div className="h2 sm">{t("mn.storesPrices")}</div>
+              <div className={`lst${gl}`}>
                 {pr!.stores.map((s, i) => (
                   <button type="button" className="row tap" key={s.key} onClick={() => navigate(`/analytics/store/${encodeURIComponent(s.key)}?kind=${encodeURIComponent(p.kind ?? "")}`)}>
                     <StoreTile k={storeKeyOf(s.name)} n={s.name} s={40} />
                     <div className="tx">
                       <b>{s.name}</b>
                       <span className="sub">
-                        <When d={s.date} />
-                        {s.min < s.price - 0.005 ? ` · ${t("mn.lowestAt", { price: val(s.min) })}` : ` · ${tn("mn.trips", s.buys)}`}
+                        <span>
+                          <When d={s.date} />
+                          {`\u00a0· ${tn("mn.trips", s.buys).replace(" ", "\u00a0")}`}
+                        </span>
                       </span>
                     </div>
                     <div className="an-r">
                       <b className="amt">{val(s.price)}</b>
-                      {s.promo ? <span className="an-tag mu">{t("mn.onlyPromo")}</span> : pr!.stores.length > 1 ? i ? <span className="an-tag up">+{Math.max(1, Math.round((s.price / pr!.stores[0]!.price - 1) * 100))} %</span> : <span className="an-tag good">{t("mn.cheapestTag")}</span> : null}
+                      {s.promo ? <span className="an-tag mu">{t("mn.onlyPromo")}</span> : pr!.stores.length > 1 ? i ? <span className="an-tag up">+{eur(s.price - pr!.stores[0]!.price)}</span> : <span className="an-tag good">{t("mn.cheapestTag")}</span> : null}
                     </div>
                     <I n="caret-right" w="bold" cls="chev" />
                   </button>
                 ))}
-              </div>}
-              {p.kind && (
-                <button type="button" className="lnk c" onClick={() => navigate(`/analytics/kind/${encodeURIComponent(p.kind!)}`)}>
-                  {t("mn.compareWith", { kind: p.kind })}
-                </button>
-              )}
+              </div>
+              {p.kind && compare(p.kind)}
+              </Tray>}
+              {once && p.kind && compare(p.kind)}
             </>
           )}
           {target && (
@@ -225,7 +240,7 @@ export function ProductPage() {
             </Btn>
           )}
           {pr && pr.purchases.length > 0 && (
-            <>
+            <Tray solo>
               <div className="h2 sm">{t("mn.fromReceipts")}</div>
               <div className={`lst${gl}`}>
                 {pr.purchases.map((x) => (
@@ -245,7 +260,7 @@ export function ProductPage() {
                   </button>
                 ))}
               </div>
-            </>
+            </Tray>
           )}
         </div>
       </div>
@@ -326,7 +341,7 @@ function EditProductSheet({ d, onClose }: { d: ProductDetail; onClose: () => voi
 
   return (
     <BottomSheet open onClose={onClose} label={t("pp.editTitle")}>
-      <SheetHeader title={t("pp.editTitle")} onClose={onClose} />
+      <SheetHeader title={t("pp.editTitle")} />
       <form onSubmit={submit} className="sheet-body stack g-12">
         <label className="stack g-4">
           <span className="field-label">{t("edit.name")}</span>
@@ -404,10 +419,13 @@ function MergeProductSheet({ d, onClose }: { d: ProductDetail; onClose: () => vo
       .map((r) => r.x);
   }, [products.data, query, d.product.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  async function pick(id: string, name: string) {
-    if (!window.confirm(t("pp.mergeConfirm", { other: name, name: d.product.name }))) return;
+  // Potvrdenie v dialógu appky (nie systémové okno prehliadača s adresou stránky).
+  const [ask, setAsk] = useState<{ id: string; name: string } | null>(null);
+  async function confirmMerge() {
+    if (!ask) return;
     try {
-      await merge.mutateAsync({ target: d.product.id, sources: [id] });
+      await merge.mutateAsync({ target: d.product.id, sources: [ask.id] });
+      setAsk(null);
       toast.show(t("pt.merged"), "success");
       onClose();
       navigate(`/analytics/product/${d.product.id}`, { replace: true });
@@ -417,49 +435,60 @@ function MergeProductSheet({ d, onClose }: { d: ProductDetail; onClose: () => vo
   }
 
   return (
-    <BottomSheet open onClose={onClose} label={t("pp.mergeTitle")}>
-      <SheetHeader title={t("pp.mergeTitle")} sub={t("pp.mergeText", { name: d.product.name })} onClose={onClose} />
-      <div className="sheet-body stack g-12">
-        <div className="row g-8 input" style={{ paddingRight: 6 }}>
-          <Search size={18} color="var(--text-3)" />
-          <input
-            autoFocus
-            className="grow"
-            style={{ minHeight: 46, fontSize: 16 }}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("pt.searchAria")}
-            aria-label={t("pt.searchAria")}
-          />
-          {query && (
-            <button type="button" className="ibtn sm" onClick={() => setQuery("")} aria-label={t("an.clear")}>
-              <X size={16} />
-            </button>
+    <>
+      <BottomSheet open onClose={onClose} label={t("pp.mergeTitle")}>
+        <SheetHeader title={t("pp.mergeTitle")} sub={t("pp.mergeText", { name: d.product.name })} />
+        <div className="sheet-body stack g-12">
+          <div className="row g-8 input" style={{ paddingRight: 6 }}>
+            <Search size={18} color="var(--text-3)" />
+            <input
+              autoFocus
+              className="grow"
+              style={{ minHeight: 46, fontSize: 16 }}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t("pt.searchAria")}
+              aria-label={t("pt.searchAria")}
+            />
+            {query && (
+              <button type="button" className="ibtn sm" onClick={() => setQuery("")} aria-label={t("an.clear")}>
+                <X size={16} />
+              </button>
+            )}
+          </div>
+          {products.isPending ? (
+            <Spinner />
+          ) : candidates.length === 0 ? (
+            <p className="t-sm t-2" style={{ textAlign: "center", padding: "24px 0", margin: 0 }}>
+              {query ? t("pt.nothingFound") : t("pp.typePart")}
+            </p>
+          ) : (
+            <div className="cells">
+              {candidates.map((x) => (
+                <button key={x.id} type="button" className="cell" disabled={merge.isPending} onClick={() => setAsk({ id: x.id, name: x.name })}>
+                  <CatIcon id={x.category_id} size="sm" />
+                  <span className="grow stack" style={{ minWidth: 0 }}>
+                    <span className="t-body fw-5 wrap-text">{x.name}</span>
+                    <span className="t-xs t-2 num wrap-text">
+                      {[x.brand, sizeLabel(x.size_value, x.size_unit), `${x.purchases}×`, storeLabel(x.last_store)].filter(Boolean).join(" · ")}
+                    </span>
+                  </span>
+                  <span className="t-body fw-6 num">{formatEuro(x.last_price)}</span>
+                </button>
+              ))}
+            </div>
           )}
         </div>
-        {products.isPending ? (
-          <Spinner />
-        ) : candidates.length === 0 ? (
-          <p className="t-sm t-2" style={{ textAlign: "center", padding: "24px 0", margin: 0 }}>
-            {query ? t("pt.nothingFound") : t("pp.typePart")}
-          </p>
-        ) : (
-          <div className="cells">
-            {candidates.map((x) => (
-              <button key={x.id} type="button" className="cell" disabled={merge.isPending} onClick={() => void pick(x.id, x.name)}>
-                <CatIcon id={x.category_id} size="sm" />
-                <span className="grow stack" style={{ minWidth: 0 }}>
-                  <span className="t-body fw-5 wrap-text">{x.name}</span>
-                  <span className="t-xs t-2 num wrap-text">
-                    {[x.brand, sizeLabel(x.size_value, x.size_unit), `${x.purchases}×`, storeLabel(x.last_store)].filter(Boolean).join(" · ")}
-                  </span>
-                </span>
-                <span className="t-body fw-6 num">{formatEuro(x.last_price)}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    </BottomSheet>
+      </BottomSheet>
+      <ConfirmDialog
+        open={!!ask}
+        title={t("pp.mergeAsk")}
+        body={ask ? t("pp.mergeConfirm", { other: ask.name, name: d.product.name }) : undefined}
+        confirmLabel={t("pp.merge")}
+        busy={merge.isPending}
+        onConfirm={() => void confirmMerge()}
+        onCancel={() => setAsk(null)}
+      />
+    </>
   );
 }

@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from "react";
+import { Suspense, useEffect, useRef, useState, type RefObject } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { I } from "@/mockup/ui";
-import { animateChange, setNextTransition } from "./navMotion";
-import { useToast } from "./toast";
+import { restoreScroll, setNextTransition } from "./navMotion";
+import { goTab, setNoTabbar, stackOf, type TabKey } from "./navStack";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useHouseholdRealtime } from "@/features/realtime/useHouseholdRealtime";
 import { useFrequentItems, useHubSessions, useLists, useRequests, useStapleItems } from "@/features/lists/api";
@@ -13,39 +13,35 @@ import { useInAppNotices } from "./useInAppNotices";
 import { needsAttention, useReceipts } from "@/features/receipts/api";
 import { t, tn, type Key } from "@/i18n";
 import { OfflineBanner } from "./ui";
-import { primeAudio } from "@/features/voice/useRecorder";
-import { VOICE_EVENT } from "@/features/voice/open";
+import { AddHub } from "@/features/plus/AddHub";
+import { VoiceHost } from "@/features/voice/VoiceHost";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Coach } from "@/features/help/Coach";
+import { MISSING_NEW_MS, isMissing } from "@/features/lists/missing";
 import { Demo, HelpMenu, Welcome } from "@/features/help/Help";
 import { useHelp, useHelpUi } from "@/features/help/state";
 
-const VoiceSession = lazy(() => import("@/features/voice/VoiceSession").then((m) => ({ default: m.VoiceSession })));
-
 type Badge = "analytics" | "lists";
-/** Spodná lišta ako v mockupe: Domov · Nákupy · (mikrofón) · Recepty · Výdavky. Viac je pod avatarom vľavo hore. */
-const TABS: { to: string; label: Key; icon: string; match: (p: string) => boolean; badge?: Badge }[] = [
-  { to: "/", label: "nav.home", icon: "house", match: (p) => p === "/" },
-  { to: "/lists", label: "nav.lists", icon: "basket", match: (p) => p.startsWith("/lists") || p.startsWith("/history"), badge: "lists" },
-  { to: "/recipes", label: "nav.recipes", icon: "cooking-pot", match: (p) => p.startsWith("/recipes") },
-  // Doklady sú časťou Výdavkov (záložka Doklady).
-  { to: "/analytics", label: "nav.analytics", icon: "wallet", match: (p) => p.startsWith("/analytics") || p.startsWith("/receipts"), badge: "analytics" },
+/** Spodná lišta ako v mockupe: Domov · Nákupy · (Pridať) · Recepty · Výdavky. Viac je pod avatarom vľavo hore. */
+// Svieti záložka, v ktorej rade obrazovka je (zoznam otvorený z Domova = Domov), pozri navStack.ts.
+// Doklady sú časťou Výdavkov (záložka Doklady).
+const TABS: { key: TabKey; label: Key; icon: string; badge?: Badge }[] = [
+  { key: "home", label: "nav.home", icon: "house" },
+  { key: "lists", label: "nav.lists", icon: "basket", badge: "lists" },
+  { key: "recipes", label: "nav.recipes", icon: "cooking-pot" },
+  { key: "money", label: "nav.analytics", icon: "wallet", badge: "analytics" },
 ];
-
-/** Koreňové obrazovky záložiek: z nich sa potiahnutím z okraja nevracia. */
-const ROOTS = ["/", "/lists", "/recipes", "/analytics", "/analytics/categories", "/analytics/stores", "/receipts"];
 
 /**
  * Obrazovky bez spodnej lišty (v prototype tabBar: false / celá plocha): kontrola surovín,
  * košík receptov, varenie. Hlášky (toast) sa na nich ukazujú hore (pozri toast.tsx).
  */
 const NO_TABBAR = [/^\/recipes\/check\/?$/, /^\/recipes\/cart\/?$/, /^\/recipes\/r\/[^/]+\/cook\/?$/, /^\/lists\/[^/]+\/?$/, /^\/scan\/?$/, /^\/recipes\/r\/[^/]+\/?$/, /^\/recipes\/taste\/?$/];
-
-const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
+setNoTabbar(NO_TABBAR);
 
 /**
  * Počet vecí, ktoré čakajú na používateľa – číslo na ikone lišty.
- * Analytika: nákupy bez dokladu za posledných 30 dní + bločky na kontrolu.
+ * Analytika: nové nákupy bez dokladu (7 dní, UX-008) + bločky na kontrolu.
  * Recepty číslo nemajú (ako v mockupe) – naplánované recepty sú v Pláne týždňa a na Domove.
  */
 function useBadges(householdId: string): Record<Badge, number> {
@@ -57,9 +53,8 @@ function useBadges(householdId: string): Record<Badge, number> {
   const lists = useLists(householdId);
   const receipts = useReceipts(householdId);
   const now = Date.now();
-  const missing = (lists.data ?? []).filter(
-    (l) => l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= MONTH_MS,
-  ).length;
+  // Len nové chýbajúce bločky (7 dní); celý zoznam za 30 dní je na Domove a vo Výdavkoch.
+  const missing = (lists.data ?? []).filter((l) => isMissing(l, now, MISSING_NEW_MS)).length;
   const review = (receipts.data ?? []).filter(needsAttention).length;
   return { analytics: missing + review, lists: pendingReq };
 }
@@ -84,16 +79,9 @@ export function AppShell() {
   const { household } = useHousehold();
   const realtime = useHouseholdRealtime(household.id);
   const online = useOnline();
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const toast = useToast();
-  const [voice, setVoice] = useState<false | { listId?: string }>(false);
-  // Mikrofón v poli zoznamu otvorí ten istý hlasový režim, rovno pre daný zoznam.
-  useEffect(() => {
-    const f = (e: Event) => setVoice({ listId: (e as CustomEvent<{ listId?: string }>).detail?.listId });
-    window.addEventListener(VOICE_EVENT, f);
-    return () => window.removeEventListener(VOICE_EVENT, f);
-  }, []);
+  const location = useLocation();
+  const { pathname } = location;
+  const stack = stackOf(location.state, pathname);
   const badges = useBadges(household.id);
   // Návrhy v poli zoznamu sa načítajú vopred, aby po otvorení zoznamu nepribudli neskôr (skok poľa).
   useFrequentItems(household.id);
@@ -128,7 +116,8 @@ export function AppShell() {
         </Suspense>
       </main>
       {/* Varenie a Ochutnávač majú vlastné ťahy do strán (krok / fotka) – tam okraj nezatvára obrazovku. */}
-      <EdgeBack screen={screen} enabled={!ROOTS.includes(pathname.replace(/\/$/, "") || "/") && !OWN_SWIPE.test(pathname)} />
+      {/* Späť ťahom z okraja len tam, kde je kam sa vrátiť v rade záložky (nie na jej začiatku). */}
+      <EdgeBack screen={screen} enabled={stack.depth > 0 && !OWN_SWIPE.test(pathname)} />
       {style === "glass" && (
         // Pozadie Fotiek a skla ako v mockupe: rozmazaná fotka trhu so závojom.
         <div className="bhm bhm-bg" aria-hidden>
@@ -141,36 +130,12 @@ export function AppShell() {
       {showTabs && (
         <div className="bhm bhm-tabs">
           <div className="tabfade" aria-hidden="true" />
-          <TabBar pathname={pathname} badges={badges} voiceOn={!!voice} onVoice={() => setVoice({})} />
+          <TabBar location={location} badges={badges} />
         </div>
       )}
-      {voice && (
-        <Suspense fallback={null}>
-          {/* Hlasový režim prekrýva lištu – hlášky idú hore. */}
-          <div data-notab style={{ display: "contents" }} />
-          <VoiceSession
-            listId={voice.listId}
-            onClose={() => animateChange("down", () => setVoice(false))}
-            onSaved={(store, r) => {
-              const fromList = !!voice.listId;
-              setVoice(false);
-              // Otvorené zo zoznamu → späť doň. Z lišty → Nákupy, kde sa zoznam na pár sekúnd rozsvieti.
-              if (fromList) navigate(`/lists/${r.listId}`);
-              else navigate("/lists", { state: { highlight: r.listId } });
-              const n = r.added + r.merged + r.requests;
-              // Až po zatvorení hlasového režimu, aby sa hláška ukázala nad lištou (nie hore).
-              setTimeout(() =>
-                toast.show(
-                  r.requests
-                    ? tn("voice.savedRequests", r.requests, { store })
-                    : t("voice.savedItems", { store, count: tn("shop.itemCount", n) }),
-                  "success",
-                ),
-              );
-            }}
-          />
-        </Suspense>
-      )}
+      {/* Stredné tlačidlo Pridať (vejár a jeho okná) a hlasový režim. Tlačidlo je mimo lišty, aby bubliny mohli byť nad ňou. */}
+      <AddHub button={showTabs} />
+      <VoiceHost />
       {/* Pomoc: nápovedy („?“), ponuka pomoci, ukážka a uvítanie pri prvom spustení. */}
       <Coach blocked={!!helpUi.demo || !help.started} />
       <HelpMenu />
@@ -305,22 +270,20 @@ function screenKey(pathname: string) {
 }
 
 /** Spodná lišta presne ako v mockupe (prototyp/src/main.jsx TabBar). */
-function TabBar({ pathname, badges, voiceOn, onVoice }: { pathname: string; badges: Record<Badge, number>; voiceOn: boolean; onVoice: () => void }) {
+function TabBar({ location, badges }: { location: { pathname: string; state: unknown }; badges: Record<Badge, number> }) {
   const navigate = useNavigate();
+  const current = stackOf(location.state, location.pathname).tab;
   const btn = (tab: Tab) => {
-    const on = tab.match(pathname) && !voiceOn;
+    const on = current === tab.key;
     const n = tab.badge ? badges[tab.badge] : 0;
     return (
       <button
         type="button"
-        key={tab.to}
+        key={tab.key}
         className={on ? "on" : ""}
         aria-current={on ? "page" : undefined}
-        onClick={() => {
-          // Ťuk na aktívnu kartu = späť na jej začiatok a navrch.
-          if (on && pathname === tab.to) window.scrollTo({ top: 0, behavior: "smooth" });
-          else navigate(tab.to);
-        }}
+        // Iná záložka = tam, kde si ju opustil; aktívna = na jej začiatok, na začiatku navrch.
+        onClick={() => goTab(tab.key, navigate, location, restoreScroll)}
       >
         <span className="tic">
           <I n={tab.icon} />
@@ -339,21 +302,8 @@ function TabBar({ pathname, badges, voiceOn, onVoice }: { pathname: string; badg
   return (
     <nav className="tabbar" aria-label={t("nav.label")}>
       {TABS.slice(0, 2).map(btn)}
-      <button
-        type="button"
-        className={`tmic${voiceOn ? " on" : ""}`}
-        onClick={() => {
-          haptic(12);
-          // iPhone pustí mikrofón do nahrávania len z ťuknutia – pripravíme ho hneď.
-          primeAudio();
-          onVoice();
-        }}
-        aria-label={t("voice.open")}
-      >
-        <span className="tmb">
-          <I n="microphone" w="fill" />
-        </span>
-      </button>
+      {/* miesto pre tlačidlo Pridať (AddHub) */}
+      <span className="tplus" aria-hidden="true" />
       {TABS.slice(2).map(btn)}
     </nav>
   );

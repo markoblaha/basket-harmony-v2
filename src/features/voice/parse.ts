@@ -302,6 +302,79 @@ export function splitStore(text: string, stores: string[]): { store: string | nu
   return { store: null, rest: text.trim() };
 }
 
+// ------------------------------------------------------------------ deň nákupu z reči
+
+const DAY_WORDS: Record<string, number> = { dnes: 0, dneska: 0, today: 0, zajtra: 1, tomorrow: 1, pozajtra: 2 };
+/** Dni v týždni v tvaroch, v akých v reči zaznejú (0 = nedeľa, ako Date.getDay). */
+const WEEK_WORDS: Record<string, number> = {
+  nedela: 0, nedelu: 0, nedele: 0, sunday: 0,
+  pondelok: 1, pondelka: 1, pondelku: 1, monday: 1,
+  utorok: 2, utorka: 2, utorku: 2, tuesday: 2,
+  streda: 3, stredu: 3, stredy: 3, wednesday: 3,
+  stvrtok: 4, stvrtka: 4, stvrtku: 4, thursday: 4,
+  piatok: 5, piatka: 5, piatku: 5, friday: 5,
+  sobota: 6, sobotu: 6, soboty: 6, saturday: 6,
+};
+const MONTHS = ["januara", "februara", "marca", "aprila", "maja", "juna", "jula", "augusta", "septembra", "oktobra", "novembra", "decembra"];
+const DAY_PREP = new Set(["v", "vo", "na", "do", "dna", "tuto", "najblizsiu", "najblizsi", "on", "for", "this"]);
+const NEXT_WEEK = new Set(["buducu", "buduci", "buduceho", "next"]);
+const DAY_PART = new Set(["rano", "doobeda", "dopoludnia", "poobede", "popoludni", "vecer", "morning", "afternoon", "evening"]);
+
+/**
+ * Oddelí z vety deň nákupu („v sobotu do Lidla mlieko“ → 2027-01-02 + „do Lidla mlieko“): dnes, zajtra, pozajtra, deň
+ * v týždni a dátum („5. januára“, „na 5. 1.“). Deň v týždni je vždy najbližší budúci; v daný deň sa povie „dnes“.
+ * Dátum číslami platí len za predložkou, aby sa množstvo („1.5 kg“) nepomýlilo s dňom.
+ */
+export function splitDay(text: string, now = new Date()): { day: string | null; rest: string } {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const keys = words.map((w) => normalizeName(w).replace(/[^a-z0-9]/g, ""));
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const plus = (n: number) => iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + n));
+  /** Dátum začínajúci slovom i → [deň, koniec]. Dátum, ktorý už tento rok bol, je budúci rok. */
+  const dateAt = (i: number, prep: boolean): [string, number] | null => {
+    const d = Number(/^(\d{1,2})\.?$/.exec(words[i] ?? "")?.[1] ?? 0);
+    let m = d ? MONTHS.indexOf(keys[i + 1] ?? "") + 1 : 0;
+    let day = d;
+    let end = i + 2;
+    if (!m && prep) {
+      const one = /^(\d{1,2})\.(\d{1,2})\.?[,;]?$/.exec(words[i] ?? "");
+      const two = /^\d{1,2}\.$/.test(words[i] ?? "") ? /^(\d{1,2})\.[,;]?$/.exec(words[i + 1] ?? "") : null;
+      if (one) [day, m, end] = [Number(one[1]), Number(one[2]), i + 1];
+      else if (two) m = Number(two[1]);
+    }
+    if (day < 1 || m < 1 || m > 12) return null;
+    let at = new Date(now.getFullYear(), m - 1, day);
+    if (iso(at) < iso(now)) at = new Date(now.getFullYear() + 1, m - 1, day);
+    return at.getDate() === day ? [iso(at), end] : null;
+  };
+  for (let i = 0; i < words.length; i++) {
+    const prep = DAY_PREP.has(keys[i - 1] ?? "");
+    let day: string | null = null;
+    let to = i + 1;
+    const near = DAY_WORDS[keys[i]!];
+    const week = WEEK_WORDS[keys[i]!];
+    if (near !== undefined) day = plus(near);
+    else if (week !== undefined) {
+      const ahead = (week - now.getDay() + 7) % 7 || 7;
+      // „budúcu sobotu“ = v ďalšom týždni (týždeň začína pondelkom)
+      const thisWeek = ((week + 6) % 7) - ((now.getDay() + 6) % 7);
+      day = plus(NEXT_WEEK.has(keys[i - 1] ?? "") ? thisWeek + 7 : ahead);
+      const exact = dateAt(to, true);
+      if (exact) [day, to] = exact;
+    } else {
+      const d = dateAt(i, prep);
+      if (d) [day, to] = d;
+    }
+    if (!day) continue;
+    while (DAY_PART.has(keys[to] ?? "")) to++;
+    let from = i;
+    while (from > 0 && (DAY_PREP.has(keys[from - 1]!) || NEXT_WEEK.has(keys[from - 1]!))) from--;
+    const rest = [...words.slice(0, from), ...words.slice(to)].join(" ").replace(/^[\s,.;:–-]+|[\s,;:–-]+$/g, "");
+    return { day, rest };
+  }
+  return { day: null, rest: text.trim() };
+}
+
 /**
  * Pravidlo „appka nič nedomýšľa“ pre výsledok AI: z navrhnutého názvu ostanú len slová, ktoré naozaj zazneli
  * („dve mlieka“ → nie „Mlieko plnotučné“, ale „Mlieko“). Keď nezaznelo žiadne slovo názvu (napr. „plzeň“ →

@@ -6,6 +6,7 @@
  * aj keď sa zoznam premenuje alebo plán receptu patrí inému zoznamu. Štýly: src/styles/shopbar.css (.rmk).
  */
 import { t } from "@/i18n";
+import { itemNeeds } from "@/features/recipes/logic";
 
 export type TripRecipe = { name: string; mark: string; hue: number };
 
@@ -45,6 +46,24 @@ export function tripRecipes(notes: (string | null)[], extra: string[] = []): Tri
     used.add(mark);
     return { name, mark, hue: i % HUES };
   });
+}
+
+/** Recepty položky: z potrieb (needs), staršia položka z poznámky („na Guláš“). */
+export function recipesOfItem(i: { note: string | null; needs?: unknown }): string[] {
+  const nd = itemNeeds(i);
+  return nd ? [...new Set(nd.map((x) => x.n))] : recipesOfNote(i.note);
+}
+
+/**
+ * Značky receptov zoznamu – rovnaké v zozname aj v nákupe: recepty z potrieb položiek (needs), zo staršej poznámky
+ * („na Guláš“) a z plánov receptov zoznamu. Počíta sa zo všetkých položiek (aj z košíka), aby sa značka počas nákupu
+ * nezmenila.
+ */
+export function listRecipeMarks(items: { note: string | null; needs?: unknown }[], planNames: string[]): TripRecipe[] {
+  return tripRecipes(
+    items.map((i) => i.note),
+    [...planNames, ...items.flatMap((i) => (itemNeeds(i) ?? []).map((x) => x.n))],
+  );
 }
 
 /** Krúžok receptu (len vzhľad – názov receptu je vždy aj v texte okolo alebo v lište). */

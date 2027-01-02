@@ -1,8 +1,9 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router";
-import { FileText, Landmark, PenLine, Trash2 } from "lucide-react";
+import { useBack } from "@/components/navStack";
+import { FileText, Landmark, PenLine, Trash2 } from "../../components/icons";
 import { CatIcon, ConfirmDialog, Empty, ScreenHeader } from "@/components/kit";
-import { Button, ErrorState, Sheet, Spinner, TextField, cx } from "@/components/ui";
+import { Button, ErrorState, Sheet, Skeleton, TextField, cx } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
 import { useLists } from "@/features/lists/api";
@@ -45,6 +46,7 @@ export function ReceiptDetailPage() {
   const { household } = useHousehold();
   const lists = useLists(household.id);
   const navigate = useNavigate();
+  const back = useBack();
   const toast = useToast();
   const reread = useRereadReceipt();
   const confirm = useConfirmReceipt();
@@ -62,8 +64,8 @@ export function ReceiptDetailPage() {
   const scrolled = useScrolled();
 
 
-  const goBack = () => navigate(-1);
-  if (query.isPending) return <Spinner />;
+  const goBack = back.go;
+  if (query.isPending) return <Skeleton kind="page" />;
   if (query.isError) return <ErrorState error={readErrorMessage(query.error)} onRetry={() => query.refetch()} />;
   if (!query.data)
     return (

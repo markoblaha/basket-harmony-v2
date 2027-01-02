@@ -4,7 +4,8 @@ import { useToast } from "@/components/toast";
 import { errorMessage } from "@/lib/errors";
 import { t } from "@/i18n";
 import { listKeys, useAddItem, useDeleteItem, useUpdateItem, type Item } from "./api";
-import { countOf, isCountable, qtyLabel, sameProduct } from "./qty";
+import { addedIn, countOf, qtyLabel, sameProduct } from "./qty";
+import { recipeAmount } from "./amounts";
 
 /** Potvrdenie pridania pre bublinu hore: „Banány +3 ks · na zozname“. */
 export type FeedEntry = { id: number; name: string; qty?: string; tail: string; out?: boolean; undo?: () => void };
@@ -26,8 +27,11 @@ export type FailedAdd = {
 /**
  * Pridanie položky z akéhokoľvek miesta (pole, dlaždica, schválená žiadosť).
  *
- * Ak rovnaký produkt (v kusoch) už na zozname je, pripočíta sa k nemu – nevznikne
- * druhý riadok „Banány“. Výnimka: keď nakupuje niekto iný, ide všetko cez add_item,
+ * Ak rovnaká vlastná položka už na zozname je, pripočíta sa k nemu – nevznikne druhý riadok „Banány“.
+ * Pravidlo je to isté ako v databáze (add_item): rovnaký výrobok aj v inom tvare (itemKey), jednotky jedného
+ * druhu (kusy, balenia, g/kg, ml/l – addedIn), nové pridanie bez poznámky. „Pre mňa“ je jedno množstvo v jednej
+ * jednotke (pokyn majiteľa 15. 12.): iný druh jednotky (bolo 1 ks, teraz 200 g) množstvo nahradí – rozhodne
+ * databáza a hláška povie „namiesto 1 ks“ s Vrátiť. Výnimka: keď nakupuje niekto iný, ide všetko cez add_item,
  * lebo databáza z toho musí urobiť žiadosť pre nakupujúceho.
  *
  * Rýchle ťukanie (bublina 3×): nová položka sa ukáže hneď ako dočasný riadok. Ťuky, kým server
@@ -83,13 +87,17 @@ export function useSmartAdd({
       // vždy najnovší stav (aj s dočasnými riadkami) – pri rýchlych ťukoch props ešte nemusia byť prekreslené
       const fresh = qc.getQueryData<Item[]>(key) ?? items;
 
-      const existing = someoneElseShopping
-        ? undefined
-        : fresh.find((i) => i.status === "OPEN" && sameProduct(i.name, name) && isCountable(i.unit) && isCountable(unit));
+      // Rovnaká vlastná položka sa len navýši. Surovina z receptov nie: vlastná je samostatná položka (pri odobratí
+      // receptu nezmizne; v nákupe sú spolu v jednom riadku so súčtom).
+      const ownSame = (i: Item) => i.status === "OPEN" && !i.needs && !i.recipe_keys?.length && !i.note && sameProduct(i.name, name);
+      const skip = someoneElseShopping || !!input.note;
+      const existing = skip ? undefined : fresh.find((i) => ownSame(i) && addedIn(i.unit, input.quantity, unit) != null);
+      // vlastná položka v inom druhu jednotky – databáza ju nahradí (nie nový riadok, preto ani dočasný riadok)
+      const other = skip || existing ? undefined : fresh.find(ownSame);
       if (existing?.id.startsWith("tmp-") && existing.client_op_id) {
         // pridanie ešte beží: pripočítať k dočasnému riadku, zapíše sa po odpovedi servera
         const op = existing.client_op_id;
-        const extra = countOf(input.quantity);
+        const extra = addedIn(existing.unit, input.quantity, unit)!;
         const total = countOf(existing.quantity) + extra;
         qc.setQueryData<Item[]>(key, (xs) => xs?.map((i) => (i.id === existing.id ? { ...i, quantity: total } : i)));
         const real = realOf.current.get(op);
@@ -98,13 +106,10 @@ export function useSmartAdd({
         return "MERGED";
       }
       if (existing) {
-        const quantity = countOf(existing.quantity) + countOf(input.quantity);
+        const quantity = countOf(existing.quantity) + addedIn(existing.unit, input.quantity, unit)!;
         try {
-          await update.mutateAsync({
-            id: existing.id,
-            patch: { quantity, ...(input.note ? { note: input.note } : {}) },
-          });
-          const before = { quantity: existing.quantity, note: existing.note };
+          await update.mutateAsync({ id: existing.id, patch: { quantity } });
+          const before = { quantity: existing.quantity };
           onLanded?.(existing.id);
           if (!input.quiet)
             onFeed({
@@ -121,6 +126,9 @@ export function useSmartAdd({
         }
       }
 
+      // Surovina, ktorú už potrebujú recepty: vlastná položka sa pridá navyše a hláška to povie („na recepty už 200 g“),
+      // aby sa nekúpila dvakrát omylom. Späť ju odoberie.
+      const forRecipes = someoneElseShopping ? undefined : fresh.find((i) => i.status === "OPEN" && sameProduct(i.name, name) && recipeAmount(i));
       const opId = crypto.randomUUID();
       try {
         const result = await add.mutateAsync({
@@ -131,7 +139,7 @@ export function useSmartAdd({
           note: input.note ?? null,
           categoryId: input.categoryId ?? null,
           opId,
-          optimistic: !!input.instant && !someoneElseShopping,
+          optimistic: !!input.instant && !someoneElseShopping && !other,
         });
         const extra = queued.current.get(opId);
         queued.current.delete(opId);
@@ -140,17 +148,42 @@ export function useSmartAdd({
           setTimeout(() => realOf.current.delete(opId), 30_000);
           if (extra) {
             const tmp = qc.getQueryData<Item[]>(key)?.find((i) => i.client_op_id === opId && i.id.startsWith("tmp-"));
-            update.mutate({ id: result.id, patch: { quantity: tmp ? countOf(tmp.quantity) : countOf(input.quantity) + extra } }, { onError: fail });
+            // Databáza pripočítala k existujúcemu riadku (appka o ňom nevedela): k jej súčtu pridať len ťuky navyše.
+            const qty = result.merged ? Number(result.quantity ?? 0) + extra : tmp ? countOf(tmp.quantity) : countOf(input.quantity) + extra;
+            update.mutate({ id: result.id, patch: { quantity: qty } }, { onError: fail });
           }
         }
         if (result.kind === "ITEM") onLanded?.(result.id);
+        if (result.kind === "ITEM" && result.replaced) {
+          const prev = { quantity: result.prev_quantity ?? null, unit: result.prev_unit ?? null };
+          // aj pri tichom pridaní (písanie v okne): mení sa to, čo človek zadal predtým – musí to vidieť a vedieť vrátiť
+          onFeed({
+            name,
+            tail: t("feed.replaced", { qty: qtyLabel(Number(result.quantity), result.unit ?? null), prev: qtyLabel(prev.quantity, prev.unit) }),
+            undo: () => update.mutate({ id: result.id, patch: prev }, { onError: fail }),
+          });
+          return "MERGED";
+        }
         if (!input.quiet)
           onFeed({
             name,
             qty: label,
-            tail: result.kind === "REQUEST" ? t("feed.sentForApproval") : t("ls.added"),
+            tail:
+              result.kind === "REQUEST"
+                ? t("feed.sentForApproval")
+                : result.merged
+                  ? t("feed.total", { qty: qtyLabel(Number(result.quantity), result.unit ?? unit) })
+                  : forRecipes
+                  ? t("feed.alsoRecipes", { amount: recipeAmount(forRecipes)!.total })
+                  : t("ls.added"),
             // Žiadosť už odišla nakupujúcemu – tú vrátiť nejde; novú položku áno.
-            undo: result.kind === "ITEM" ? () => remove.mutate(result.id, { onError: fail }) : undefined,
+            // Pripočítané k existujúcemu riadku: vrátiť len pridané množstvo, riadok ostane.
+            undo:
+              result.kind !== "ITEM"
+                ? undefined
+                : result.merged
+                  ? () => update.mutate({ id: result.id, patch: { quantity: Number(result.quantity) - Number(result.added ?? countOf(input.quantity)) } }, { onError: fail })
+                  : () => remove.mutate(result.id, { onError: fail }),
           });
         return result.kind;
       } catch (err) {

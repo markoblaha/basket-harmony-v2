@@ -36,10 +36,81 @@ const EXTRA: Entry[] = [
   { words: ["ceresne", "ceresna", "visne", "visna"], e: "cherries" },
   { words: ["mandarinky", "mandarinka", "pomarance", "pomaranc", "klementinky"], e: "tangerine" },
   { words: ["cucoriedky", "cucoriedka", "brusnice"], e: "blueberries" },
+  { words: ["jahody", "jahoda", "jahod", "jahodove"], e: "strawberry" },
 ];
 const INDEX: Entry[] = [
   ...PRODUCTS.map((p) => ({ words: [...new Set(norm(`${p.n} ${p.syn}`).split(" ").filter((w) => w.length >= 3))], e: p.e })),
   ...EXTRA,
+];
+/**
+ * Potraviny, ktorým by porovnávanie slov dalo cudzí obrázok („chilli mleté“ = mäso, „červená cibuľa“ = paprika,
+ * „vanilkový cukor“ = soľnička). Prvé pravidlo, ktoré sedí, platí; názov je bez diakritiky, malými písmenami.
+ */
+const FIRST: [RegExp, string][] = [
+  [/umyvack|kupel|prackovy|do pracky/, ""],
+  [/\b(vlozky|vlhcene|kozmeticke utierky|odlicovacie)\b/, "package"],
+  [/\b(omack|sirup|topping|majonez|horcic|kecup|ajvar|melas|dzem|lekvar|pretlak|pesto|tatarsk|arasidove maslo|kari past)/, "jar"],
+  [/^(bravcova |kacacia |husacia )?mast\b/, "jar"],
+  [/\b(chilli|cili|paliva|stiplava|stipl\w* paprick)/, "chili"],
+  [/^(\w+ )?sol\b/, "salt"],
+  [/\b(sladka|mleta|udena|stiplava) paprika\b|\bpaprika (mleta|sladka|udena)/, "salt"],
+  [/\b(mlete korenie|cierne korenie|nove korenie|korenie na)/, "salt"],
+  [/\b(cokolad)/, "chocolate"],
+  [/\b(susienk|piskot|oblatk)/, "cookie"],
+  [/\b(toastov\w* chlieb|chlieb)/, "bread"],
+  [/\b(majoran|oregan|tymian|bazalk|rozmarin|salvi|rasc|koriander|bylink|pazitk|petrzlenov|kopor|mata|bobkov|libecek|aniz|badian|kardamon|safran|citronova trava)/, "herb"],
+  [/\bmuk(a|y|u|ou)\b/, "flour"],
+  [/\b(cukor|cukru|cukrom|puding|kypriac|prasok do pec|soda bikarb|zelatin|drozdi|krupic|skrob)/, "package"],
+  [/\b(cedar|cheddar|emental|brie|halloumi|pecorino|gouda|eidam)\b/, "cheese"],
+  [/\b(encian|camembert|hermelin|parenic|korbacik|ostiep|feta|mozzarel|burrat)/, "cheese"],
+  [/\b(krem fres|creme fraiche)/, "milk"],
+  [/\bcervena cibul/, "onion"],
+  [/\bcervena kapust/, "cabbage"],
+  [/\bcervene vin/, "wine"],
+  [/\b(limetk)/, "lemon"],
+  [/\b(batat)/, "sweetpotato"],
+  [/\b(marhul)/, "peach"],
+  [/\b(tresk|zubac|prazm|stuk[ay]|sumcek|makrel|kapor|pstruh|morsky vlk|sardink|ancovick)/, "fish"],
+  // doplnené 2. 1. 2027 pre okno s druhmi: bez nich mal šampón ikonu huby, značka piva víno a čierny čaj soľničku
+  [/\b(pilsner|bazant|radegast|saris|corgon|kozel|staropramen|krusovic\w*|heineken|budvar|gambrinus|urpiner|smadny mnich|steiger|birell|radler|cider|pivo)\b/, "beer"],
+  [/\b(rum|brandy|whisky|vodka|gin|tequila|slivovica|borovicka|vino)\b/, "wine"],
+  [/\b(sampon|kondicioner|sprchovy gel|telove mlieko)\b/, "lotion"],
+  [/\bcaj\b/, "tea"],
+  [/^(\w+ )?(kava|kavove|cappuccino)\b/, "coffee"],
+  [/\b(kakao|kakaa)\b/, "chocolate"],
+  [/\b(muskatov|skoric|klinceky|kurkum|mlety zazvor|kajensk|\w+ korenie$)/, "salt"],
+  [/\b(orech|oriesk|mandle|mandli|kesu|arasid|pistaci|datle)/, "chestnut"],
+  [/\b(sosovic|cicer|fazul|hrach\b|hrasok|hrasku)/, "beans"],
+  [/^(?!olivovy).*\bolej\b|\b(ocot|passata)\b/, "jar"],
+  [/\b(udon|ramen)\b/, "ramen"],
+  [/\b(spiraly|kolienka|farfalle|tagliatelle|fliacky|nitovky|slize|lasagne|tarhona|gnocchi|rezance|ravioli)\b/, "spaghetti"],
+  [/\b(slanina|pancetta|spek)\b/, "bacon"],
+  [/\b(salama|salam|nitran|uherak|mortadella|klobasa|kabanos|chorizo|parky)\b/, "sausage"],
+  [/\b(parizsky|vlassky|zemiakovy|tuniakovy|ovocny) salat\b/, "salad"],
+  [/\bsunka\b/, "meat"],
+  [/\bkysle uhorky\b/, "jar"],
+  [/\buhork/, "cucumber"],
+  [/\b(pangasius|sled|tuniak|tilapia|platesa)\b/, "fish"],
+  [/\b(cvikla|cervena repa)\b/, "leafy"],
+  [/\b(hrozno|hrozienka)\b/, "grapes"],
+  [/\bkivi\b/, "kiwi"],
+  [/\b(broskyn|nektarink)/, "peach"],
+  [/\b(grapefruit|grep)\b/, "tangerine"],
+  [/\b(salotka|cibulka)\b/, "onion"],
+  [/\bzemiaky\b/, "potato"],
+  [/\bparadajky\b/, "tomato"],
+  [/\bpolievka\b/, "soup"],
+  [/\b(ovsene mlieko|(mandlovy|sojovy|ryzovy|kokosovy|ovseny) napoj)\b/, "milk"],
+  [/\b(torta|kolac|muffin|zavin|makovnik)\b/, "cake"],
+  [/\btortill/, "taco"],
+  [/\b(knedla|knedle|pirohy|halusky)\b/, "dumpling"],
+  [/\bcesto\b/, "flour"],
+  [/\bdetska kasa\b/, "babybottle"],
+  [/\b(musli|cerealie|granola|kasa)$/, "bowl"],
+  [/\b(krekry|keksy|oplatky|horalky)\b/, "cookie"],
+  [/\b(cukriky|lizanka)\b/, "chocolate"],
+  [/\bpopcorn\b/, "popcorn"],
+  [/\bvrecia\b|\bvrecka\b/, "bags"],
 ];
 const cache = new Map<string, string>();
 
@@ -51,6 +122,11 @@ export function emojiFor(name: string, categoryId?: string | null): string {
   const key = `${name}|${categoryId ?? ""}`;
   const hit = cache.get(key);
   if (hit) return hit;
+  const first = FIRST.find(([re]) => re.test(norm(name)))?.[1];
+  if (first) {
+    cache.set(key, first);
+    return first;
+  }
   const words = norm(name).split(" ").filter((w) => w.length >= 3);
   let best: { score: number; e: string } | null = null;
   for (const entry of INDEX) {
@@ -72,6 +148,14 @@ export function storeKeyOf(name: string | null | undefined): string | null {
   const n = norm(name ?? "");
   if (!n) return null;
   return Object.keys(STORES).find((k) => n.split(" ").includes(norm(STORES[k]!.n)) || n.startsWith(norm(STORES[k]!.n))) ?? null;
+}
+/**
+ * Obchod zoznamu: uložený údaj (store_key, od 10. 12. 2026), pri starších zoznamoch rozpoznaný z názvu („Lidl · sobota“).
+ * Všade, kde appka potrebuje obchod nákupu (odhad cien, dlaždica, karta), ide cez túto funkciu.
+ */
+export function listStoreKey(l: { name: string; store_key?: string | null } | null | undefined): string | null {
+  if (!l) return null;
+  return l.store_key || storeKeyOf(l.name);
 }
 export const storeName = (k: string | null) => (k && STORES[k] ? STORES[k].n : null);
 
@@ -97,14 +181,17 @@ export function memberColor(id: string) {
 }
 
 /** Avatary členov (začiatočné písmená). */
+/** Značky ľudí: najviac 4 celé, od piatich 3 a „+n“ – nikto sa nestratí bez stopy. */
 export function Avatars({ people, sm }: { people: { id: string; name: string }[]; sm?: boolean }) {
+  const shown = people.length > 4 ? people.slice(0, 3) : people;
   return (
-    <span className={`avs${sm ? " sm" : ""}`}>
-      {people.map((p) => (
+    <span className={`avs gl-avs${sm ? " sm" : ""}`}>
+      {shown.map((p) => (
         <i key={p.id} style={{ background: memberColor(p.id) }}>
           {p.name.trim().charAt(0).toUpperCase() || "?"}
         </i>
       ))}
+      {people.length > shown.length && <i className="n">+{people.length - shown.length}</i>}
     </span>
   );
 }

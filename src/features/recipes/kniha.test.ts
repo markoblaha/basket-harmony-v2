@@ -160,6 +160,19 @@ describe("kniha: celá", () => {
     ] as Recipe["ingredients"];
     expect(stepFoods({ text: "Cibuľu ({cibula}) opeč, zapráš múkou a osoľ." }, ing).map((x) => x.food)).toEqual(["cibula", "muka"]);
   });
+  it("suroviny pri kroku: skupina kroku má prednosť, skupina, ktorá príde neskôr, sa nepočíta", () => {
+    const ing = [
+      { food: "sol", qty: 1, unit: "lyzicka", group: "Na cesto" },
+      { food: "voda", qty: 140, unit: "ml", group: "Na cesto" },
+      { food: "zemiaky", qty: 250, unit: "g", group: "Na plnku" },
+      { food: "sol", qty: 0, group: "Na plnku" },
+    ] as Recipe["ingredients"];
+    const steps = [{ ingGroup: "Na plnku" }, { ingGroup: "Na cesto" }];
+    const plnka = stepFoods({ text: "Uvarte zemiaky v osolenej vode, osoľte.", ingGroup: "Na plnku" }, ing, steps, 0);
+    expect(plnka.map((x) => `${x.food}:${x.group}`)).toEqual(["zemiaky:Na plnku", "sol:Na plnku"]);
+    const cesto = stepFoods({ text: "Pridajte soľ a vlejte vodu.", ingGroup: "Na cesto" }, ing, steps, 1);
+    expect(cesto.map((x) => `${x.food}:${x.group}`)).toEqual(["sol:Na cesto", "voda:Na cesto"]);
+  });
   it("kľúče receptov sú jedinečné", () => {
     expect(new Set(BOOK.map((r) => r.id)).size).toBe(BOOK.length);
   });
@@ -180,6 +193,14 @@ describe("množstvá priamo v postupe", () => {
     expect(out).toContain("wok omáčku (2 lyžice)");
     expect(out).toContain("vodou (100 ml)");
     expect(out).toContain("ľad (10 kociek)");
+  });
+  it("rozmer kúskov nie je množstvo; vývar bez riadku v surovinách sa len vyznačí", () => {
+    const s = [ing("hovadzie", 800, "g", "hovädzie mäso", "800 g hovädzie mäso")];
+    const out = stepAmounts([{ text: "Pridáme na kocky (asi 4x4 cm) nakrájané mäso." }, { text: "Potom mäso osolíme. Zalejeme vývarom alebo vodou, aby bolo mäso ponorené." }], s as never, amountOf);
+    expect(out.map(show)).toEqual(["Pridáme na kocky (asi 4x4 cm) nakrájané mäso (800 g).", "Potom mäso osolíme. Zalejeme vývarom alebo vodou, aby bolo mäso ponorené."]);
+    expect(out[0]!.flatMap((x) => x.whole ?? [])).toHaveLength(1);
+    const pour = out[1]!.find((x) => x.mark)!;
+    expect(pour.text.slice(-pour.mark!)).toBe("vývarom alebo vodou");
   });
   it("prsia nie sú „prstom“, ale „pŕs“ áno", () => {
     const s = [ing("kuracie_prsia", 4, "ks", "kuracie prsia", "4 kuracie prsia")];

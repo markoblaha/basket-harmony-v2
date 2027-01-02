@@ -24,8 +24,7 @@ export function ThemePicker() {
   const toast = useToast();
   const mode = resolved === "dark" ? "dark" : "light";
   return (
-    <div className="bhm bhm-inline">
-      <div className="body" style={{ padding: 0, gap: 12 }}>
+    <div className="gl-theme">
         <div className="tpick pal">
           {PALETTES.map((id) => {
             const label = `more.appearance.${id}` as Key;
@@ -57,7 +56,6 @@ export function ThemePicker() {
             );
           })}
         </div>
-        <div className="h2 sm">{t("more.appearance.title")}</div>
         <Seg
           items={[
             ["light", t("more.appearance.light")],
@@ -68,7 +66,6 @@ export function ThemePicker() {
           onChange={(v: ThemePreference) => setPreference(v)}
         />
         {preference === "system" && <p className="meta sm">{resolved === "dark" ? t("more.appearance.nowDark") : t("more.appearance.nowLight")}</p>}
-      </div>
     </div>
   );
 }

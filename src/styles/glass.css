@@ -1,0 +1,728 @@
+/*
+ * Sklenený vzhľad appky (schválený 30. 12. 2026). Načítava sa posledný a stojí na farbách tém (palettes.css):
+ *  - plochy:   --g-panel (karta), --g-feature (hlavná karta), --g-tray (spoločný podklad skupiny), --g-glint (hrana skla)
+ *  - písma:    DM Sans na rozhranie, Fraunces na názvy jedál
+ *  - skupina:  .gl-tray = nadpis a jeho karty na jednom jemnom podklade; .solo = nadpis priamo v jedinej karte
+ *  - hlavná karta obrazovky: .gl-hero (na obrazovke najviac jedna)
+ * Farby len z rolí témy, takže platí v 5 témach aj v oboch režimoch.
+ */
+
+/* ---------- 1. svetlo a materiál ---------- */
+html:root.g.t-d {
+  --gl-ground: color-mix(in srgb, var(--pal-a2) 8%, #09080a);
+  --glass2: color-mix(in srgb, var(--pal-a2) 9%, rgb(30 28 32 / .92)); --card: var(--glass2);
+  --gl-edge: rgb(255 255 255 / .15); --gl-line: rgb(255 255 255 / .08);
+  --sh: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 .5px rgb(255 255 255 / .04), 0 18px 30px -22px rgb(0 0 0 / .9);
+  --sbar-t: var(--gl-ground); --pal-line: var(--gl-line);
+  --gl-panel: linear-gradient(180deg, rgb(255 255 255 / .06), rgb(255 255 255 / .02) 140px);
+  --gl-veil: linear-gradient(180deg, var(--gl-ground) 0, color-mix(in srgb, var(--gl-ground) 78%, transparent) 24%, color-mix(in srgb, var(--gl-ground) 84%, transparent) 66%, color-mix(in srgb, var(--gl-ground) 70%, transparent) 100%);
+}
+html:root.g.t-l {
+  --gl-ground: color-mix(in srgb, var(--pal-a2) 6%, #f7f4f2);
+  --glass2: rgb(255 255 255 / .94); --card: var(--glass2);
+  --gl-edge: #fff; --gl-line: rgb(17 17 19 / .08);
+  --sh: inset 0 1px 0 #fff, 0 0 0 .5px rgb(17 17 19 / .06), 0 16px 28px -22px rgb(var(--pal-g) / .55);
+  --sbar-t: var(--gl-ground); --pal-line: var(--gl-line);
+  --gl-panel: linear-gradient(180deg, rgb(255 255 255 / .6), rgb(255 255 255 / .3) 140px);
+  --gl-veil: linear-gradient(180deg, var(--gl-ground) 0, color-mix(in srgb, var(--gl-ground) 58%, transparent) 40%, color-mix(in srgb, var(--gl-ground) 46%, transparent) 100%);
+}
+/* vlna ostáva, na ploche však stíchne – naplno svieti len v hlavnej karte */
+html:root.g .bgl:has(.pic-trh_p, .pic-kari_p) .veil { background: var(--gl-veil); }
+html:root.g .bgl:has(.pic-trh_p, .pic-kari_p) .veil + .veil { display: none; }
+
+/* hlavná karta = okno do vlny; na obrazovke je vždy len jedna */
+html:root.g .bhm :is(.hhero, .gl-hero) {
+  background: var(--gl-ink), var(--pal-bg) 58% 47% / 260% auto;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .26), inset 0 0 0 .5px rgb(255 255 255 / .14), 0 26px 40px -28px rgb(0 0 0 / .9);
+}
+html:root.g .bhm .hhero::before { display: none; }
+html:root.g.t-l .bhm :is(.hhero, .gl-hero) { box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgb(var(--pal-g) / .22), 0 24px 36px -28px rgb(var(--pal-g) / .75); }
+
+/* ---------- 2. hlavička a spodná lišta ---------- */
+html:root.g .bhm .nb :is(.ib:not(.wg), .back:not(.wg)), html:root.g .bhm .mebtn { background: var(--card); box-shadow: inset 0 1px 0 var(--gl-edge); }
+html:root.g .bhm .nb .back { color: var(--fg); }
+html:root.g .tabbar { background: color-mix(in srgb, var(--gl-ground) 80%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--gl-edge), 0 0 0 .5px rgb(255 255 255 / .08), 0 20px 34px -14px rgb(0 0 0 / .85) !important; }
+html:root.g.t-l .tabbar { box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgb(17 17 19 / .08), 0 18px 30px -16px rgb(var(--pal-g) / .6) !important; }
+html:root.g .tabbar > button { font-weight: 600; color: var(--sec); }
+html:root.g .bhm .tabbar > button.on { color: var(--fg); background: none; box-shadow: none; font-weight: 700; }
+html:root.g .bhm .tabbar > button.on .tic { color: var(--acc); }
+html:root.g .bhm .tbadge { top: -6px; right: -14px; background: var(--acc); color: var(--onacc); font-size: 11.5px; box-shadow: 0 0 0 2.5px var(--gl-ground); }
+html:root.g .bhm .tmb { background: radial-gradient(90% 70% at 38% 14%, rgb(255 255 255 / .36), transparent 60%), var(--pri);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -8px 14px rgb(0 0 0 / .16), 0 0 0 4px var(--gl-ground), 0 0 0 4.6px rgb(255 255 255 / .14), 0 10px 26px -4px rgb(var(--pal-g) / .8); }
+html:root.g .tabfade { background: linear-gradient(180deg, transparent, var(--gl-ground) 80%) !important; -webkit-mask: none; mask: none; }
+
+/* ---------- 3. Domov ---------- */
+html:root.g .bhm .home-a { gap: 16px; }
+html:root.g .bhm .hgrp { background: var(--gl-panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .09); padding: 10px; }
+html:root.g.t-l .bhm .hgrp { box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgb(17 17 19 / .05); }
+html:root.g .bhm .hgrp-i { background: none; color: var(--acc); box-shadow: none; width: 28px; }
+html:root.g .bhm .hgrp-i .ico { width: 24px; height: 24px; }
+html:root.g .bhm .hgrp-t h2 { font-size: 20px; }
+html:root.g .bhm .hgrp-h > button { background: none; padding: 0 6px; }
+/* najbližší nákup */
+html:root.g .bhm .hhero { padding: 20px 18px 18px; border-radius: 24px; }
+html:root.g .bhm .hhero-k { font-size: 14px; font-weight: 650; letter-spacing: 0; text-transform: none; color: var(--fg); opacity: .82; }
+html:root.g .bhm .hhero-t { font-weight: 750; line-height: 1.08; }
+html:root.g .bhm .hhero .hday { background: rgb(0 0 0 / .26); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .2); }
+html:root.g.t-l .bhm .hhero .hday { background: rgb(255 255 255 / .7); }
+html:root.g .bhm .hhero .hday small { color: var(--fg); }
+html:root.g .bhm .hhero-m { flex-direction: column; flex-wrap: nowrap; gap: 10px; margin-top: 18px; }
+html:root.g .bhm .hhero-m > .gl-rl { background: none; padding: 0; gap: 12px; font-size: 16px; font-weight: 600; }
+html:root.g .bhm .gl-rl b { font-weight: 600; }
+html:root.g .bhm .gl-ph { display: block; flex: none; width: 46px; height: 46px; border-radius: 14px; background-size: cover; background-position: center; box-shadow: 0 0 0 .5px rgb(255 255 255 / .3), 0 8px 14px -8px #000; }
+html:root.g .bhm .gl-sum { display: flex; gap: 20px; margin-top: 18px; padding-top: 14px; border-top: .5px solid rgb(255 255 255 / .2); font-size: 15px; font-weight: 500; color: var(--fg); pointer-events: none; }
+html:root.g.t-l .bhm .gl-sum { border-color: rgb(17 17 19 / .16); }
+html:root.g .bhm .gl-sum b { font-size: 19px; font-weight: 750; letter-spacing: -.3px; margin-right: 2px; }
+html:root.g .bhm .hhero .btn.hcta { min-height: 54px; font-size: 17px; background: var(--pri); box-shadow: var(--prish); }
+/* recepty */
+html:root.g .bhm .hrc-card { width: 168px; height: 216px; }
+html:root.g .bhm .hrc-day.due { background: #fff; color: #17110f; box-shadow: none; }
+html:root.g .bhm .hrc-tx .btn.hrc-cook { height: 38px; }
+/* resty: pokojný riadok, nie najžiarivejšia vec na obrazovke */
+html:root.g .bhm .hrow.hmiss.card { background: var(--card); box-shadow: var(--sh); padding: 14px 16px; }
+html:root.g .bhm .hrow.hmiss .th.mtodo-i { background: color-mix(in srgb, var(--honey) 18%, transparent) !important; color: var(--honey) !important; }
+html:root.g .bhm .hrow.hmiss .chev { color: var(--sec); }
+html:root.g .bhm .hgrp .hqab { box-shadow: var(--sh); font-weight: 600; }
+html:root.g .bhm .hqab .qi { background: none; box-shadow: none; color: var(--acc); }
+
+/* ---------- 4. spoločné prvky ---------- */
+html:root.g .bhm .btn.pri { box-shadow: var(--prish); }
+html:root.g .bhm .btn.soft { background: color-mix(in srgb, var(--fg) 9%, transparent); box-shadow: inset 0 1px 0 var(--gl-edge); }
+html:root.g .bhm .seg { background: color-mix(in srgb, var(--fg) 6%, transparent); box-shadow: none; }
+html:root.g .bhm .seg > button { color: var(--sec); font-weight: 600; }
+html:root.g .bhm .seg > button.on { color: var(--fg); font-weight: 700; }
+html:root.g.t-d .bhm .seg > button.on { background: rgb(255 255 255 / .13); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 6px 14px -8px #000; }
+html:root.g .bhm .th { background-color: color-mix(in srgb, var(--fg) 6%, transparent); box-shadow: none; }
+html:root.g .bhm .row { min-height: 68px; }
+html:root.g .bhm .row .tx > b, html:root.g .bhm .ing .tx > b { font-size: 17px; font-weight: 600; letter-spacing: -.25px; }
+html:root.g .bhm .rp-amt > b { font-size: 17px; font-weight: 700; letter-spacing: -.2px; }
+html:root.g .bhm .rp-amt small, html:root.g .bhm .psum { font-size: 14px; font-weight: 500; color: var(--sec); background: none; box-shadow: none; border: 0; padding: 0; }
+html:root.g .bhm :is(.dock, .vx-bot)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask: none; mask: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: linear-gradient(180deg, transparent, var(--gl-ground) 34px); }
+
+/* ---------- 5. Nákupy ---------- */
+html:root.g .bhm .hub-h { margin-top: 6px; }
+html:root.g .bhm .hub-h b { font-size: 20px; font-weight: 750; letter-spacing: -.4px; text-transform: none; }
+html:root.g .bhm .hub-h span { font-size: 14px; font-weight: 500; color: var(--sec); }
+html:root.g .bhm .card.histrow { opacity: 1; background: none; box-shadow: inset 0 .5px 0 var(--gl-line); border-radius: 0; }
+
+/* zoznam */
+html:root.g .bhm .lhead .lt { font-size: 32px; font-weight: 750; letter-spacing: -1.1px; line-height: 1.06; }
+html:root.g .bhm .lhead .lt-x { font-weight: 600; opacity: .72; }
+html:root.g .bhm .est.card { padding: 18px; border-radius: 26px; }
+html:root.g .bhm .est .price { font-size: 46px; font-weight: 700; letter-spacing: -2px; line-height: 1; }
+html:root.g .bhm .est :is(.k, .est-n, .est-r) { font-size: 15px; font-weight: 500; color: var(--fg); opacity: .84; }
+html:root.g .bhm .est-miss { background: none; box-shadow: none; padding: 0; font-size: 15px; font-weight: 500; color: var(--fg); opacity: .84; }
+html:root.g .bhm .rgrp.rp { background: var(--gl-panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .09); }
+html:root.g.t-l .bhm .rgrp.rp { box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgb(17 17 19 / .05); }
+html:root.g .bhm .rp-head small { font-size: 14px; font-weight: 500; }
+html:root.g .bhm .rp-card { background: color-mix(in srgb, var(--fg) 5%, transparent); box-shadow: none; }
+html:root.g .bhm .rp-lst { background: none; box-shadow: none; }
+html:root.g .bhm .rp-lst .swfg { background: none; }
+html:root.g .bhm .rp-lst .swbg { display: none; }
+html:root.g .bhm .rp-cat { font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--sec); }
+/* pridávanie: bubliny a pole sú jedna vrstva, nič pod nimi nepresvitá */
+html:root.g .bhm .bb-dock { gap: 4px; padding: 8px; border-radius: 34px; background: var(--card); box-shadow: inset 0 1px 0 var(--gl-edge), 0 -14px 40px 6px var(--gl-ground); }
+html:root.g .bhm .bb-row { margin: 0; padding: 0 4px; border-radius: 24px; }
+html:root.g .bhm .bb-dock .bb { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:root.g .bhm .bb-dock .field { background: color-mix(in srgb, var(--fg) 7%, transparent); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------- 6. nakupovanie ---------- */
+html:root.g .bhm .sbar.card { border-radius: 28px; }
+html:root.g .bhm .shopnb { background: linear-gradient(180deg, var(--gl-ground) 86%, transparent) !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:root.g .bhm .shopnb::after { display: none; }
+html:root.g .bhm .sb-act .ib { background: rgb(0 0 0 / .24); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .16); }
+html:root.g.t-l .bhm .sb-act .ib { background: rgb(255 255 255 / .7); }
+html:root.g .bhm .sb-sum > b { font-size: 25px; font-weight: 700; letter-spacing: -.8px; }
+html:root.g .bhm .sb-sum > small { font-size: 14px; font-weight: 500; color: var(--fg); opacity: .84; }
+html:root.g .bhm .shop .cart-lst { background: none; box-shadow: none; }
+html:root.g .bhm .dock.solo .btn:not(.pri) { height: 58px; border-radius: 99px; background: var(--card); box-shadow: inset 0 1px 0 var(--gl-edge), 0 18px 30px -16px #000; }
+html:root.g.t-l .bhm .dock.solo .btn { box-shadow: 0 0 0 .5px rgb(17 17 19 / .08), 0 18px 30px -18px rgb(var(--pal-g) / .6); }
+/* koniec nákupu */
+html:root.g .bhm .sd-sum { background: var(--gl-ink), var(--pal-bg) 58% 47% / 260% auto; box-shadow: inset 0 1px 0 rgb(255 255 255 / .26), inset 0 0 0 .5px rgb(255 255 255 / .14), 0 26px 40px -28px #000; }
+html:root.g .bhm .sd-kpi b { font-size: 26px; font-weight: 700; letter-spacing: -.8px; }
+html:root.g .bhm .sd-kpi small { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--fg); }
+html:root.g .bhm .sd-ttl { font-size: 30px; font-weight: 750; letter-spacing: -.9px; }
+html:root.g .bhm .sd-back { color: var(--fg); }
+
+/* ---------- 7. hlas ---------- */
+html:root.g .bhm .vx-ib, html:root.g .bhm .vx-target { background: var(--card) !important; box-shadow: inset 0 1px 0 var(--gl-edge) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:root.g .bhm .vx-list > * { flex-shrink: 0; }
+html:root.g .bhm .vx-list { gap: 2px; padding-bottom: 28px; }
+html:root.g .bhm .vx-cnt { padding: 2px 4px 8px; font-size: 14px; }
+html:root.g .bhm .vxi { border-radius: 9px; box-shadow: none; background: var(--card); min-height: 64px; }
+html:root.g .bhm .vx-list > :not(.vxi) + .vxi { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+html:root.g .bhm .vxi:last-child { border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+html:root.g .bhm .vxi b { font-size: 17px; font-weight: 600; }
+html:root.g .bhm .vxi small { font-size: 14px; }
+html:root.g .bhm .vxi .q { background: none; box-shadow: none; font-size: 17px; font-weight: 700; padding: 0 2px; }
+html:root.g .bhm .vx-cnt + .vxi:not(.unsure) { background: color-mix(in srgb, var(--fg) 5%, var(--card)); min-height: 78px; }
+html:root.g .bhm .vx-cnt + .vxi:not(.unsure) b { font-size: 21px; font-weight: 700; letter-spacing: -.4px; }
+html:root.g .bhm .vxi.unsure { border-radius: 24px !important; margin-bottom: 8px; background: color-mix(in srgb, var(--honey) 13%, var(--card)); box-shadow: inset 0 1px 0 var(--gl-edge); align-items: flex-start; padding: 14px 14px 16px; }
+html:root.g .bhm .vxi.unsure b { font-size: 21px; font-weight: 700; letter-spacing: -.4px; }
+html:root.g .bhm .vx-opts { flex-wrap: wrap; gap: 8px; margin: 12px -52px 0 -58px; }
+html:root.g .bhm .vx-opts button { min-height: 44px; padding: 0 16px; font-size: 15px; background: color-mix(in srgb, var(--fg) 11%, transparent); box-shadow: inset 0 1px 0 var(--gl-edge); }
+html:root.g .bhm .vxi.unsure + .vxi { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+html:root.g .bhm .v-rc.active { margin-bottom: 8px; border-radius: 26px; background: var(--card); box-shadow: inset 0 1px 0 var(--gl-edge), 0 20px 34px -24px #000; }
+html:root.g .bhm .v-rc .t-h { font-size: 21px; font-weight: 700; letter-spacing: -.4px; }
+/* spodok: slová, vlna hlasu a mikrofón sú jedna plocha – tu vlna svieti */
+html:root.g .bhm .vx-bot { position: relative; margin: 0 10px 10px; padding: 18px 16px 16px; gap: 12px; border-radius: 38px;
+  background: var(--gl-ink), var(--pal-bg) 60% 45% / 250% auto; box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 0 0 .5px rgb(255 255 255 / .14), 0 -30px 50px 10px var(--gl-ground); }
+html:root.g .bhm .vx-bot::before { display: none; }
+html:root.g .bhm .vx-heard { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; min-height: 0; align-items: center; text-align: center; gap: 6px; }
+html:root.g .bhm .vx-heard small { font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--fg); }
+html:root.g .bhm .gl-said { font-size: 22px; font-weight: 650; letter-spacing: -.5px; line-height: 1.2; text-wrap: balance; }
+html:root.g .bhm .vx-heard .wave { width: 100%; height: 44px; justify-content: space-between; gap: 0; }
+html:root.g .bhm .vx-heard .wave i { width: 3px; background: var(--fg); height: calc(var(--k, .3) * 44px) !important; opacity: calc(.35 + var(--k, .3) * .65); animation-delay: calc(var(--n, 0) * -90ms) !important; }
+html:root.g .bhm .vx-orb { background: radial-gradient(90% 70% at 38% 14%, rgb(255 255 255 / .4), transparent 60%), var(--pri) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -10px 18px rgb(0 0 0 / .16), 0 0 0 8px rgb(var(--pal-t) / .22), 0 16px 36px -8px rgb(var(--pal-g) / .95) !important; }
+html:root.g .bhm .vx-side { color: var(--fg); font-weight: 600; font-size: 14px; }
+html:root.g .bhm .vx-cap { color: var(--fg); opacity: .8; font-size: 14px; }
+html:root.g .bhm .vx-empty b { font-size: 34px; font-weight: 750; letter-spacing: -1.2px; }
+html:root.g .bhm .vx-empty > span { font-size: 16px; line-height: 1.45; }
+
+/* ---------- 8. Recepty ---------- */
+html:root.g .bhm .ctile { height: 118px; border-radius: 24px; padding: 14px; box-shadow: 0 0 0 .5px rgb(255 255 255 / .1), 0 18px 26px -20px #000; }
+html:root.g .bhm .ctile::before { box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); background: none; }
+html:root.g .bhm .ctile[class*="pic-"]::after { background: linear-gradient(180deg, transparent 12%, rgb(10 6 5 / .58) 46%, rgb(10 6 5 / .88) 100%); }
+html:root.g .bhm .ctile b { font-size: 17px; font-weight: 700; }
+html:root.g .bhm .ctile small { font-size: 14px; font-weight: 500; opacity: .9; text-shadow: none; }
+html:root.g .bhm .ctile.gl-all { grid-column: 1 / -1; background: none; }
+html:root.g .bhm .gl-mos { position: absolute; inset: 0; display: flex; }
+html:root.g .bhm .gl-mos i { flex: 1; background-size: cover; background-position: center; }
+html:root.g .bhm .rpl-c { box-shadow: var(--sh); }
+html:root.g .bhm .search, html:root.g .bhm .rfb-btn { background: var(--card); box-shadow: inset 0 1px 0 var(--gl-edge); }
+html:root.g .bhm .search .m { background: color-mix(in srgb, var(--fg) 9%, transparent); }
+
+/* recept */
+html:root.g .bhm .bhm-recipe .date, html:root.g .bhm .rbody .date { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--sec); }
+html:root.g .bhm .rbody .rt { font-size: 34px; font-weight: 750; letter-spacing: -1.2px; line-height: 1.05; }
+html:root.g .bhm .facts > span { background: none; box-shadow: none; padding: 0 14px 0 0; font-size: 15px; font-weight: 500; }
+html:root.g .bhm .acts2 button { background: var(--card); box-shadow: inset 0 1px 0 var(--gl-edge); height: 52px; }
+html:root.g .bhm .ing .sub { font-size: 14px; font-weight: 500; }
+html:root.g .bhm .dock .dockc { background: var(--card); box-shadow: inset 0 1px 0 var(--gl-edge), 0 18px 30px -16px #000; border-radius: 99px; padding: 8px 8px 8px 22px; }
+
+/* plán týždňa */
+html:root.g .bhm .weekl:not(.undated) { background: none; box-shadow: none; display: flex; flex-direction: column; gap: 6px; overflow: visible; }
+html:root.g .bhm .weekl:not(.undated) .row::before { display: none; }
+html:root.g .bhm .weekl:not(.undated) .row { border-radius: 24px; background: var(--card); box-shadow: var(--sh); padding: 10px 14px 10px 6px; }
+html:root.g .bhm .weekl:not(.undated) .row:has(.plan-empty) { background: none; box-shadow: none; min-height: 50px; padding-top: 2px; padding-bottom: 2px; }
+html:root.g .bhm .weekl:not(.undated) .row:has(.plan-empty) .tx { flex-direction: row; }
+html:root.g .bhm .plan-empty { color: var(--sec); font-weight: 500; font-size: 16px; }
+html:root.g .bhm .plan-empty .ico { color: var(--acc); }
+html:root.g .bhm .weekl:not(.undated) .th { width: 76px; height: 76px; border-radius: 18px; }
+html:root.g .bhm .weekl:not(.undated) .row.gl-hero { background: var(--gl-ink), var(--pal-bg) 58% 47% / 260% auto; padding: 12px 16px 12px 6px; }
+html:root.g .bhm .weekl .row.gl-hero .th { width: 96px; height: 96px; }
+html:root.g .bhm .weekl .row.gl-hero .tx > b { font-size: 20px; font-weight: 700; letter-spacing: -.4px; line-height: 1.15; }
+html:root.g .bhm .weekl .row.gl-hero .sub { color: var(--fg); opacity: .86; }
+html:root.g .bhm .dayc { width: 52px; }
+html:root.g .bhm .dayc b { font-size: 15px; font-weight: 600; text-transform: capitalize; }
+html:root.g .bhm .dayc small { font-size: 14px; font-weight: 500; }
+html:root.g .bhm .undated .btn .bl { display: none; }
+html:root.g .bhm .undated .btn { width: 46px; height: 46px; padding: 0; border-radius: 99px; color: var(--acc); }
+html:root.g .bhm .undated .tx > b { font-size: 16px; }
+
+/* ---------- 9. Výdavky ---------- */
+html:root.g .bhm .an-hero { padding: 14px 16px 22px; border-radius: 28px; gap: 4px; }
+html:root.g .bhm .wx .place { font-size: 20px; font-weight: 600; letter-spacing: -.3px; }
+html:root.g .bhm .wx .temp { font-size: 92px; font-weight: 250; letter-spacing: -5.5px; }
+html:root.g .bhm .wx .cond { color: var(--fg); font-weight: 500; }
+html:root.g .bhm .wx .cond.up b { color: var(--fg); font-weight: 700; }
+html:root.g .bhm .an-hero .bud { color: var(--fg); opacity: .84; margin-top: 2px; }
+html:root.g .bhm .mrc { background: none; box-shadow: none; border-radius: 0; }
+html:root.g .bhm .mrc.card { background: color-mix(in srgb, var(--fg) 4%, transparent); border-radius: 24px; }
+html:root.g .bhm .an-ch .k { font-size: 17px; font-weight: 700; letter-spacing: -.3px; text-transform: none; color: var(--fg); }
+html:root.g[data-pal] .bhm .an-lg i.d { background: none; border-top: 2px dashed var(--sec); height: 0; border-radius: 0; }
+html:root.g .bhm .an-svg .prev { stroke: var(--fg); stroke-opacity: .5; stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+html:root.g .bhm .cats .cat { padding: 13px 0; }
+html:root.g .bhm .cat + .cat { border-top: .5px solid var(--gl-line); }
+html:root.g .bhm .cat .cr { font-size: 17px; font-weight: 600; }
+html:root.g .bhm .cat .cr em { font-weight: 700; }
+html:root.g .bhm .cat .ln { height: 6px; }
+html:root.g .bhm .gl-dl { font-size: 14px; font-weight: 500; color: var(--sec); line-height: 1.2; }
+html:root.g .bhm .an-b .an-bw i { border-radius: 9px; }
+
+/* kategória */
+html:root.g .bhm .match.mg { align-items: flex-end; padding: 18px; border-radius: 26px; }
+html:root.g .bhm .match .k { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--fg); opacity: .84; }
+html:root.g .bhm .match .k::first-letter { text-transform: uppercase; }
+html:root.g .bhm .match .price { font-size: 38px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.05; }
+html:root.g .bhm .match .price.mut { font-size: 20px; font-weight: 600; letter-spacing: -.4px; color: var(--fg); opacity: .84; }
+
+/* ---------- 10. spodná lišta na celú šírku ---------- */
+html:root.g .bhm .tabbar { left: 0 !important; right: 0 !important; bottom: 0 !important; height: 88px !important; border-radius: 0 !important; padding: 6px 10px 22px !important; background: var(--gl-ground) !important; box-shadow: 0 -.5px 0 var(--gl-line) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* ---------- 11. doladenie ---------- */
+html:root.g .bhm .th[class*="pic-"] { background-color: transparent; }
+html:root.g .bhm .hrow.warn, html:root.g .bhm .mrc.card { box-shadow: var(--sh) !important; }
+html:root.g .bhm .mrc.card { box-shadow: none !important; }
+html:root.g .bhm .histrow.card { box-shadow: none !important; }
+html:root.g .bhm .histrow .t1 { color: var(--fg); }
+html:root.g .bhm .histrow :is(.meta, .chev) { color: var(--sec) !important; }
+html:root.g .bhm .hhero-t { font-size: 25px; letter-spacing: -.8px; }
+html:root.g .bhm .hhero-t .tt-x { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; letter-spacing: -.1px; opacity: 1; }
+html:root.g .bhm .lcard .lca-m { flex-wrap: nowrap; margin-top: 8px; }
+html:root.g .bhm .hrc-tx { padding-top: 34px; margin-top: -24px; }
+html:root.g .bhm .hrc-card:not(.hrc-add)::before { background: linear-gradient(180deg, rgb(8 5 5 / .3) 0, transparent 26%, rgb(8 5 5 / .12) 36%, rgb(8 5 5 / .68) 58%, rgb(8 5 5 / .92) 100%); }
+html:root.g .bhm .rrow { scroll-padding-inline: 16px; }
+html:root.g .bhm .v-rc-opts { scroll-padding-inline: 14px; }
+/* druhá skupina zoznamu – rovnaká plocha ako prvá */
+html:root.g .bhm .rgrp.own { background: var(--gl-panel); box-shadow: inset 0 1px 0 rgb(255 255 255 / .09); }
+html:root.g.t-l .bhm .rgrp.own { box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgb(17 17 19 / .05); }
+html:root.g .bhm .rgrp.own > .lst { background: none; box-shadow: none; }
+html:root.g .bhm .rgrp.own .own-t { padding-left: 6px; }
+html:root.g .bhm .qty { background: color-mix(in srgb, var(--fg) 7%, transparent); box-shadow: none; }
+/* recept */
+html:root.g .bhm .bgh { font-size: 17px; font-weight: 700; letter-spacing: -.3px; text-transform: none; color: var(--fg); border: 0; padding-left: 4px; }
+html:root.g .bhm .bgh.part { font-size: 20px; }
+html:root.g .bhm .bgh::before { display: none; }
+html:root.g .bhm .step { border-radius: 99px; background: var(--card); box-shadow: inset 0 1px 0 var(--gl-edge); }
+html:root.g .bhm .step > button { border-radius: 99px; background: color-mix(in srgb, var(--fg) 9%, transparent); box-shadow: none; }
+html:root.g .bhm .bprep, html:root.g .bhm .bprep summary { background: none; box-shadow: none; }
+/* hlas */
+html:root.g .bhm .vx-opts { margin-top: 26px; }
+html:root.g .bhm .vx-orb { width: 78px; height: 78px; }
+html:root.g .bhm .vx-done { padding-left: 15px; padding-right: 15px; }
+html:root.g .bhm .v-rc-opt { background: color-mix(in srgb, var(--fg) 7%, transparent); border-radius: 18px; padding: 12px; width: 156px; }
+html:root.g .bhm .v-rc-num { width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: color-mix(in srgb, var(--fg) 14%, transparent); color: var(--fg); }
+html:root.g .bhm .vx-ex small, html:root.g .bhm .vx-empty small { text-transform: none; letter-spacing: 0; font-size: 15px; }
+/* domov počas nákupu */
+html:root.g .bhm .hlive.gl-hero { padding: 18px 16px; border-radius: 24px; }
+html:root.g .bhm .hlive.gl-hero .grow > b { font-size: 21px; font-weight: 700; letter-spacing: -.5px; }
+html:root.g .bhm .hlive.gl-hero .grow > small { color: var(--fg); opacity: .86; font-size: 15px; }
+html:root.g .bhm .hlive.gl-hero .btn { background: #fff; color: #17110f; }
+
+/* ---------- 12. pohyb ---------- */
+/* Spodné okná: nepriehľadný podklad. Rozmazanie (backdrop-filter) hýbuceho sa okna by iPhone počítal v každom snímku nanovo
+ * a okno by sekalo; cez 80 % krytie ho aj tak nebolo takmer vidno. Krivka je rovnaká ako pri prechodoch obrazoviek. */
+html:root.g { --sheet-ease: cubic-bezier(.32, .72, 0, 1); --sheet-in: 420ms; --sheet-out: 280ms; --gl-sheet: color-mix(in srgb, var(--gl-ground) 94.5%, var(--fg)); }
+html:root.g.t-l { --gl-sheet: color-mix(in srgb, var(--gl-ground) 92%, #1a120c); }
+html:root.g :is(.bhm, .app-ovl) .sheetw > .sheet { background: var(--mat-spec), var(--gl-sheet); -webkit-backdrop-filter: none; backdrop-filter: none; will-change: transform; }
+html:root.g :is(.bhm, .app-ovl) .sheetw:not(.out) > .sheet { animation-duration: var(--sheet-in); animation-timing-function: var(--sheet-ease); }
+html:root.g :is(.bhm, .app-ovl) .sheetw:not(.out) > .scrim { animation-duration: 300ms; animation-timing-function: ease-out; }
+html:root.g :is(.bhm, .app-ovl) .sheetw.out > :is(.sheet, .scrim) { animation-duration: var(--sheet-out); animation-timing-function: cubic-bezier(.4, 0, .8, .4); }
+/* podklad pod oknom, kým sa po skrytí klávesnice dokĺzne na miesto */
+html:root.g :is(.bhm, .app-ovl) .sheetw > .sheet::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 60vh; background: var(--gl-sheet); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root.g .bhm .vx-heard .wave i { animation: gl-wave 1.1s ease-in-out calc(var(--n, 0) * -90ms) infinite alternate !important; }
+  html:root.g .bhm .vx-orb.on { animation: gl-breath 2.4s ease-in-out infinite; }
+  html:root.g .bhm .shop .row.tap { transition: opacity 260ms, transform 320ms cubic-bezier(.4, 0, 1, 1); }
+  html:root.g .bhm .ckth.on { animation: gl-pop 420ms cubic-bezier(.34, 1.3, .64, 1); }
+  html:root.g .tabbar > button:not(.tmic) .tic { transition: transform 320ms cubic-bezier(.34, 1.3, .64, 1); }
+  html:root.g .tabbar > button.on:not(.tmic) .tic { transform: translateY(-1px) scale(1.08); }
+}
+@keyframes gl-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes gl-wave { from { transform: scaleY(.45); } to { transform: scaleY(1.12); } }
+@keyframes gl-breath { 50% { transform: scale(1.035); } }
+@keyframes gl-pop { 0% { transform: scale(.7); } }
+html:root.g .bhm .hlive.gl-hero { flex-wrap: wrap; gap: 14px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .26), inset 0 0 0 .5px rgb(255 255 255 / .14), 0 26px 40px -28px rgb(0 0 0 / .9) !important; }
+html:root.g .bhm .hlive.gl-hero .btn { width: 100%; height: 52px; font-size: 17px; font-weight: 700; }
+html:root.g .bhm .hlive.gl-hero .lv-bar { height: 6px; margin-top: 10px; background: color-mix(in srgb, var(--fg) 22%, transparent); }
+html:root.g .bhm .hlive.gl-hero .lv-bar i { background: var(--fg); }
+html:root.g .bhm .search .m { color: var(--acc) !important; }
+/* čitateľnosť – namerané hodnoty, cieľ 4,5 : 1 */
+html:root.g.t-l:not([data-pal="grafit"]) .bhm :is(.btn.pri, .hhero .btn.hcta, .lgo) { background: linear-gradient(rgb(0 0 0 / .09), rgb(0 0 0 / .09)), var(--pri); }
+html:root.g .bhm .shop .cart-lst .row :is(.sub, b) { opacity: 1; color: var(--sec); }
+html:root.g .bhm .shop .cart-lst .row { opacity: 1; }
+html:root.g .bhm .lt .lt-x { color: var(--sec); opacity: 1; }
+html:root.g .bhm .an-chart text, html:root.g .bhm svg text { fill: var(--sec); }
+/* svetlý režim: tiene v tóne témy, nie čierne; hlavná karta má o niečo viac farby */
+html:root.g.t-l { --gl-ink: linear-gradient(176deg, rgb(255 255 255 / .12) 0%, rgb(255 255 255 / .5) 70%, rgb(255 255 255 / .62) 100%); }
+html:root.g.t-l .bhm .shop .group.cur + .lst { background: #fff; box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgb(17 17 19 / .08), 0 22px 32px -22px rgb(var(--pal-g) / .7); }
+html:root.g.t-l .bhm :is(.v-rc, .est.card, .sbar.card, .end-card, .card.gl-hero) { box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgb(var(--pal-g) / .22), 0 24px 36px -28px rgb(var(--pal-g) / .75); }
+html:root.g.t-l .bhm .nb .wg { background: rgb(255 255 255 / .92); color: #1b1512; text-shadow: none; box-shadow: 0 6px 16px -8px rgb(0 0 0 / .5); }
+html:root.g.t-d .bhm .nb .wg { background: rgb(20 12 9 / .62); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .22); }
+html:root.g .bhm .hhero-t b, html:root.g .bhm .ctile b { text-shadow: 0 1px 6px rgb(0 0 0 / .55); }
+html:root.g.t-l .bhm .hhero-t b { text-shadow: none; }
+html:root.g.t-d .bhm :is(.hhero, .gl-hero) :is(.sub, .meta, small, u, .est-n, .tt-x, .tl, .place, .d small) { color: color-mix(in srgb, var(--fg) 92%, transparent); opacity: 1; }
+html:root.g.t-d .bhm :is(.hhero, .gl-hero) .rmk { color: #fff; }
+html:root.g.t-d { --gl-ink: linear-gradient(176deg, rgb(8 5 5 / .12) 0%, rgb(8 5 5 / .34) 42%, rgb(8 5 5 / .74) 100%); }
+html:root.g .bhm .ctile::after { opacity: 1; }
+html:root.g.t-d .bhm .gl-hero u, html:root.g.t-d .bhm .gl-hero .tl, html:root.g.t-d .bhm .gl-hero .rmk { color: #fff !important; opacity: 1 !important; }
+html:root.g .bhm .sd-kpi small { opacity: 1; }
+html:root.g .bhm .sd-kpi :is(.u, .tl) { color: var(--fg); opacity: 1; font-weight: 600; }
+html:root.g.t-d .bhm .sd-sum .rmk { color: #fff; }
+html:root.g.t-l .bhm .sd-sum { box-shadow: inset 0 1px 0 #fff, 0 0 0 .5px rgb(var(--pal-g) / .22), 0 24px 36px -28px rgb(var(--pal-g) / .75); }
+html:root.g .bhm .sbar.gl-hero .sb-t, html:root.g .bhm .sbar.gl-hero .sb-time { color: var(--fg); }
+
+/* Jedlo a pitie: súčet desiatich kategórií, ťuknutím sa rozbalí */
+html:root.g .bhm .gl-food .chev { transform: rotate(90deg); transition: transform 260ms var(--ease-out); }
+html:root.g .bhm .gl-food.open .chev { transform: rotate(-90deg); }
+html:root.g .bhm .gl-fs { display: grid; padding: 0 40px 10px 60px; }
+html:root.g .bhm .gl-fs > button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 15px; color: var(--sec); text-align: left; }
+html:root.g .bhm .gl-fs em { font-style: normal; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+html:root.g .bhm .gl-fs + .cat { border-top: .5px solid var(--gl-line); }
+
+/* ---------- 13. sklo: farby plôch, písma, hrany ---------- */
+html:root.g[data-pal] {
+  --g-face: "DM Sans Variable", "Inter Variable", sans-serif; --g-food: "Fraunces Variable", Georgia, serif;
+  --g-panel: linear-gradient(155deg, #ffffff16, transparent 70%), var(--glass2);
+  --g-feature: linear-gradient(133deg, transparent 42%, #fff5d30b 45%, transparent 49%, #fff3d70f 56%, transparent 65%), radial-gradient(ellipse at 98% 0%, rgb(var(--pal-t) / .32), transparent 70%), var(--g-panel);
+  --g-line: color-mix(in srgb, var(--fg) 13%, transparent);
+  --g-glint: inset 0 1px 1px #ffffff, inset 0 0 0 1px var(--g-line), 0 9px 24px -16px rgb(var(--pal-g) / .45);
+  --gl-ground: #f9f8f6; --gl-line: var(--g-line); --sh: var(--g-glint); --g-action: var(--pri); --g-on: #fff;
+}
+html:root.g.t-d[data-pal] {
+  --gl-ground: #101013; --glass2: rgb(29 28 31 / .86); --card: var(--glass2); --fg: #fefbf7; --sec: #d5d1ce; --gl-edge: #ffffff42;
+  --g-glint: inset 0 1px 1px #ffffff42, inset 0 0 0 1px #ffffff20, 0 8px 20px -14px #08070888;
+  --g-action: var(--acc); --g-on: #141216;
+  --pri: linear-gradient(var(--acc), var(--acc)); --onpri: var(--g-on); --onacc: var(--g-on); --prish: inset 0 1px 1px #ffffff75, 0 6px 12px -8px #0005;
+}
+html:root.g.t-d[data-pal="jantar"] { --acc: #ffa467; --g-on: #221105; }
+html:root.g.t-d[data-pal="indigo"] { --acc: #b9afff; --g-on: #15112d; --glass2: rgb(27 27 38 / .86); --sec: #d4d3e2; --gl-ground: #0e0e17; }
+html:root.g[data-pal] .bhm { font-family: var(--g-face); }
+/* vlna je vidieť medzi kartami ako v predlohe, dole prejde do čiernej */
+html:root.g.t-d[data-pal] .bgl:has(.pic-trh_p, .pic-kari_p) .veil { background: radial-gradient(ellipse 75% 48% at 98% 16%, rgb(var(--pal-t) / .24), transparent 92%), linear-gradient(180deg, #100e114d, #110f1533 32%, #10101385 68%, var(--gl-ground)); }
+
+/* karty */
+html:root.g[data-pal] .bhm :is(.card, .lst, .hqab, .rpl-c, .cats, .hrow, .lcard, .rp-card, .acts2 button, .search, .rfb-btn, .step, .v-rc.active, .vxi, .dock .dockc, .bb-dock):not(.gl-hero, .histrow, .addcard, .cart-lst, .rp-lst, .hhero, .sbar, .weekl) { background: var(--g-panel); box-shadow: var(--g-glint) !important; }
+html:root.g[data-pal] .bhm :is(.hhero, .gl-hero, .sd-sum, .vx-bot, .weekl .row.gl-hero) { background: var(--g-feature); box-shadow: var(--g-glint) !important; }
+html:root.g[data-pal] .bhm .hhero { border-radius: 27px; }
+html:root.g[data-pal] .bhm .vx-bot { background: var(--g-feature), var(--gl-ground); }
+html:root.g[data-pal] .bhm .bb-dock, html:root.g[data-pal] .bhm .dock .dockc, html:root.g[data-pal] .bhm .sbar.gl-hero { background: var(--g-panel), var(--gl-ground); }
+html:root.g[data-pal] .bhm .sbar.gl-hero { background: var(--g-feature), var(--gl-ground); }
+html:root.g[data-pal] .bhm :is(.rgrp.rp, .rgrp.own) { background: var(--g-panel); box-shadow: var(--g-glint); }
+html:root.g[data-pal] .bhm :is(.rgrp .lst, .rgrp .row) { background: none; box-shadow: none !important; }
+html:root.g[data-pal] .bhm .rp-card { background: color-mix(in srgb, var(--fg) 5%, transparent); box-shadow: inset 0 0 0 1px var(--g-line) !important; }
+html:root.g[data-pal] .bhm .histrow.card { background: none; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--g-line) !important; }
+html:root.g[data-pal] .bhm .vxi { border-radius: 18px; }
+html:root.g[data-pal] .bhm .vx-list { gap: 8px; }
+html:root.g[data-pal] .bhm .vxi.unsure { background: linear-gradient(color-mix(in srgb, var(--acc) 12%, transparent), color-mix(in srgb, var(--acc) 12%, transparent)), var(--glass2); }
+
+/* tlačidlá: plochá broskyňová, tmavý text */
+html:root.g[data-pal] .bhm :is(.btn.pri, .hhero .btn.hcta) { border-radius: 18px; background: var(--g-action); color: var(--g-on); box-shadow: var(--prish); font-weight: 730; letter-spacing: -.35px; }
+html:root.g[data-pal] .bhm :is(.btn.soft, .dock.solo .btn):not(.lgo) { border-radius: 18px; }
+html:root.g[data-pal] .bhm .dock.solo .btn:not(.pri) { background: var(--g-panel), var(--gl-ground); box-shadow: var(--g-glint); }
+html:root.g[data-pal] .bhm .hlive.gl-hero .btn { background: var(--g-action); color: var(--g-on); }
+html:root.g[data-pal] .bhm .seg { border-radius: 17px; padding: 4px; box-shadow: inset 0 0 0 1px var(--g-line); }
+html:root.g[data-pal] .bhm .seg > button { border-radius: 13px; font-size: 14px; }
+html:root.g[data-pal] .bhm .seg :is(.thumb, .ind) { border-radius: 13px; }
+html:root.g.t-d[data-pal] .bhm .search .m { background: var(--acc); color: var(--g-on) !important; }
+
+/* hlavička */
+html:root.g[data-pal] .bhm .nb :is(.ib:not(.wg), .back:not(.wg)), html:root.g[data-pal] .bhm .mebtn { background: var(--g-panel); box-shadow: var(--g-glint); }
+html:root.g[data-pal] .bhm .mebtn { width: 46px; height: 46px; }
+html:root.g[data-pal] .bhm .mebtn .me-av { inset: 0; width: 100%; height: 100%; font-size: 20px; font-weight: 720; color: #30251d; background: linear-gradient(145deg, #fff1dd, #d5ae8c) !important; box-shadow: inset 0 1px 1px #fff9, 0 0 0 3px #201c1a70, 0 0 0 4px #fff2; }
+html:root.g[data-pal] .bhm .mebtn > .ico { position: absolute; right: -3px; bottom: -3px; z-index: 1; background: #312d2c; padding: 3px; width: 21px; height: 21px; border-radius: 50%; color: #fff; box-shadow: 0 0 0 1px #fff4; }
+
+/* spodná lišta: sklo, značka nad aktívnou záložkou, bronzový mikrofón */
+html:root.g[data-pal] .bhm .tabbar > button { position: relative; font-size: 12px; font-weight: 570; letter-spacing: -.2px; }
+html:root.g[data-pal] .bhm .tabbar > button.on:not(.tmic) { color: var(--acc); font-weight: 740; }
+html:root.g[data-pal] .bhm .tabbar > button.on:not(.tmic)::before { content: ""; height: 3px; width: 25px; border-radius: 5px; background: var(--acc); position: absolute; left: calc(50% - 12.5px); }
+html:root.g[data-pal] .bhm .tabbar > button.on:not(.tmic)::before { top: -6px; }
+html:root.g[data-pal] .bhm .tmb { color: var(--fg); background: linear-gradient(165deg, rgb(var(--pal-t) / .44), transparent), var(--gl-ground); box-shadow: inset 0 1px 1px #fff8, inset 0 0 0 1px rgb(var(--pal-t) / .7), 0 4px 8px #0003; }
+html:root.g[data-pal] .bhm .vx-orb { color: #fff; background: radial-gradient(80% 60% at 40% 10%, rgb(var(--pal-t) / .95), transparent 75%), linear-gradient(165deg, rgb(var(--pal-t) / .7), rgb(var(--pal-g) / .5)), #1a1412 !important; box-shadow: inset 0 1px 1px #fff8, inset 0 0 0 1.5px rgb(var(--pal-t)), 0 0 0 7px rgb(var(--pal-t) / .16), 0 12px 26px -10px #000 !important; }
+
+/* Domov: skupiny bez obalu, voľný nadpis nad kartou */
+html:root.g[data-pal] .bhm .hgrp { background: none; box-shadow: none; padding: 0; gap: 10px; }
+html:root.g[data-pal] .bhm .hgrp-i { display: none; }
+html:root.g[data-pal] .bhm .hgrp-h > button { font-size: 14px; font-weight: 650; }
+html:root.g[data-pal] .bhm .hhero { padding: 19px; position: relative; }
+html:root.g[data-pal] .bhm .hhero .hday { display: none; }
+html:root.g[data-pal] .bhm .hhero-k { display: flex; align-items: center; gap: 7px; color: var(--acc); opacity: 1; font-size: 15px; font-weight: 670; letter-spacing: -.2px; }
+html:root.g[data-pal] .bhm .hhero-k svg { width: 17px; height: 17px; flex: none; }
+html:root.g[data-pal] .bhm .hhero-t { font-weight: 700; letter-spacing: -.045em; line-height: 1.04; margin-top: 7px; }
+html:root.g[data-pal] .bhm .hhero-t .tt-x { font-size: 16px; font-weight: 500; letter-spacing: -.2px; line-height: 1.25; margin-top: 7px; color: var(--sec); }
+html:root.g .bhm .gl-basket { position: absolute; background: url("../assets/glass-basket.webp") center / contain no-repeat; filter: drop-shadow(0 11px 6px #11080568); pointer-events: none; }
+html:root.g[data-pal] .bhm .hhero-m { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--g-line); }
+html:root.g[data-pal] .bhm .gl-sum { margin-top: 14px; padding-top: 0; border: 0; }
+
+/* jedlo: pätkové písmo a široká karta s podkladom zľava */
+html:root.g[data-pal] .bhm .hrc-strip { scroll-snap-type: x mandatory; }
+html:root.g[data-pal] .bhm .tentry.thero .te-tx b { font: 520 28px/1.1 var(--g-food); letter-spacing: -.9px; }
+html:root.g[data-pal] .bhm .rbody .rt { font: 520 35px/1.06 var(--g-food); letter-spacing: -1.1px; }
+html:root.g[data-pal] .bhm .weekl .row.gl-hero .tx > b { font: 510 22px/1.12 var(--g-food); letter-spacing: -.6px; }
+html:root.g[data-pal] .bhm .ctile b { font: 520 18px/1.12 var(--g-food); letter-spacing: -.4px; }
+html:root.g[data-pal] .bhm .rcard b { font-family: var(--g-food); font-weight: 520; }
+
+/* Nákupy */
+html:root.g[data-pal] .bhm .hday, html:root.g[data-pal] .bhm .lcard.gl-hero .hday { background: color-mix(in srgb, var(--fg) 7%, transparent); box-shadow: inset 0 0 0 1px var(--g-line); }
+html:root.g[data-pal] .bhm .hday small, html:root.g[data-pal] .bhm .lcard.gl-hero .hday small { color: var(--acc); }
+
+/* Výdavky: hrubé číslo vľavo ako v predlohe */
+html:root.g[data-pal] .bhm .an-hero { align-items: stretch; text-align: left; padding: 6px 19px 20px; border-radius: 27px; }
+html:root.g[data-pal] .bhm .an-hero .an-per { justify-content: space-between; width: 100%; }
+html:root.g[data-pal] .bhm .wx .place { font-size: 17px; font-weight: 670; }
+html:root.g[data-pal] .bhm .wx .temp { font: 650 58px/1.07 var(--g-face); letter-spacing: -.055em; margin: 0; text-align: left; justify-content: flex-start; }
+html:root.g[data-pal] .bhm .wx .temp small { font-size: .64em; margin-inline-start: 6px; font-weight: 400; }
+html:root.g[data-pal] .bhm .wx .cond { text-align: left; justify-content: flex-start; }
+html:root.g[data-pal] .bhm .an-hero .bud { text-align: left; align-self: flex-start; color: var(--acc); opacity: 1; margin-top: 10px; }
+/* doladenie */
+html:root.g[data-pal] .bhm .weekl:not(.undated) { background: none; box-shadow: none !important; }
+html:root.g[data-pal] .bhm .weekl:not(.undated) .row:not(.gl-hero, :has(.plan-empty)) { background: var(--g-panel); box-shadow: var(--g-glint) !important; }
+html:root.g[data-pal] .bhm .an-b.on .an-bw i { background: var(--acc); box-shadow: none; }
+html:root.g[data-pal] .bhm .hhero-t { font-size: 30px; max-width: 160px; }
+html:root.g .bhm .gl-basket { width: 166px; height: 137px; right: 4px; top: 20px; }
+html:root.g.t-d[data-pal] .bhm .bb-dock .field .m, html:root.g.t-d[data-pal] .bhm .bb-dock .field button:last-child { background: var(--acc); color: var(--g-on); }
+html:root.g[data-pal] .bhm .an-hero .an-per .place { flex: 1; text-align: center; }
+html:root.g[data-pal] .bhm .hrc-strip { align-items: flex-start; }
+html:root.g[data-pal] .bhm .weekl.undated { background: var(--g-panel); box-shadow: var(--g-glint) !important; }
+html:root.g[data-pal] .bhm .shop .cart-lst .row :is(.sub, b), html:root.g[data-pal] .bhm .cart-hint, html:root.g[data-pal] .bhm .sd-meta, html:root.g[data-pal] .bhm .dayc small, html:root.g[data-pal] .bhm .vx-empty small, html:root.g[data-pal] .bhm .v-rc .t-3 { color: color-mix(in srgb, var(--fg) 82%, transparent); opacity: 1; }
+html:root.g.t-l[data-pal] .bhm .hlive.gl-hero .btn { background: linear-gradient(rgb(0 0 0 / .12), rgb(0 0 0 / .12)), var(--pri); }
+html:root.g.t-d[data-pal] { --pal-a1: var(--acc); --pal-a2x: var(--acc); }
+html:root.g[data-pal] .bhm .an-svg stop { stop-color: var(--acc) !important; }
+html:root.g.t-d[data-pal] .bhm :is(.vx-empty p, .vx-empty span, .sd-meta, .shop .cart-lst .row b, .shop .cart-lst .row .sub, .shop .group .gl, .shop .group .cnt, .cart-hint) { color: #fff; }
+html:root.g.t-d[data-pal=ocean] .bgl .bgb { filter: brightness(.78); }
+html:root.g.t-l[data-pal] .bhm :is(:is(.hmiss, .an-miss, .card) .ic b, .mrc-i b) { background: #8f1f2b; color: #fff; opacity: 1; }
+/* ---------- doladenie 2 (30. 12.) ---------- */
+html:root.g .bhm .roll .rd:has(> span[style*="(-10%)"]) { width: .4em; }
+html:root.g .bhm .roll .rd:has(> span[style*="(-10%)"]) > span { width: .6em; margin-left: -.1em; }
+html:root.g[data-pal] .bhm .dock.solo::before { top: -34px; height: 124px; background: linear-gradient(transparent, var(--gl-ground) 42px); }
+html:root.g[data-pal] .bhm .seg::before { inset-block: 4px; height: 44px; border-radius: 13px; }
+html:root.g[data-pal] .bhm .seg > button.on { background: none; box-shadow: none; }
+html:root.g[data-pal] .bhm .hqab { justify-content: flex-start; padding-top: 13px; }
+html:root.g[data-pal] .bhm .vx-opts { margin-left: -52px; }
+html:root.g[data-pal] .bhm .shop .lst .row + .row::before, html:root.g[data-pal] .bhm .shop .lst .row + .row::after, html:root.g[data-pal] .bhm .rgrp .row + .row::before, html:root.g[data-pal] .bhm .rgrp .row + .row::after { right: 16px; }
+html:root.g[data-pal] .bhm .shopnb { background: none !important; }
+html:root.g[data-pal] .bhm .cats > .row:first-child, html:root.g[data-pal] .bhm .an-its > .row:first-child { padding-top: 16px; }
+html:root.g[data-pal] .bhm .weekl.undated { margin-top: 8px; }
+/* ---------- nové obrazovky (30. 12.) ---------- */
+/* Varenie */
+html:root.g[data-pal] .bhm .cook .bgl .bgb { filter: blur(18px) saturate(1.1); transform: scale(1.15); }
+html:root.g.t-d[data-pal] .bhm .cook .bgl .veil { background: linear-gradient(180deg, #100e11b8, #100e11d9 45%, var(--gl-ground)); }
+html:root.g.t-l[data-pal] .bhm .cook .bgl .veil { background: linear-gradient(180deg, #fbf9f7d9, #fbf9f7f2 45%, var(--gl-ground)); }
+html:root.g[data-pal] .bhm .cook .nb .ib { background: var(--g-panel); box-shadow: var(--g-glint); }
+html:root.g[data-pal] .bhm .cook .dots { padding: 6px 18px 4px; gap: 6px; }
+html:root.g[data-pal] .bhm .cook .dots i { flex: 1; width: auto; height: 5px; background: color-mix(in srgb, var(--fg) 20%, transparent); opacity: 1; }
+html:root.g[data-pal] .bhm .cook .dots i.d { background: var(--fg); }
+html:root.g[data-pal] .bhm .cook .dots i.c { background: var(--acc); }
+html:root.g[data-pal] .bhm .cook .stn { display: none; }
+html:root.g[data-pal] .bhm .cook .stx.lg { font: 560 25px/1.34 var(--g-face); letter-spacing: -.5px; color: var(--fg); }
+html:root.g[data-pal] .bhm .cook .bprep { border-radius: 20px; background: var(--g-panel); box-shadow: var(--g-glint); }
+html:root.g[data-pal] .bhm .cook .bprep summary { color: var(--fg); min-height: 52px; }
+html:root.g[data-pal] .bhm .cook .bprep summary .ico:first-child { color: var(--acc); }
+html:root.g[data-pal] .bhm .cook .ck-ing { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; padding: 6px 14px; border-radius: 22px; background: var(--g-panel); box-shadow: var(--g-glint); }
+html:root.g[data-pal] .bhm .cook .ck-ing > span { display: grid; grid-template-columns: 30px 1fr; align-content: center; column-gap: 9px; min-height: 58px; padding: 6px 0; border-radius: 0; background: none; }
+html:root.g[data-pal] .bhm .cook .ck-ing .em { width: 30px; height: 30px; grid-row: 1 / 3; align-self: center; }
+html:root.g[data-pal] .bhm .cook .ck-ing b { font-size: 15px; font-weight: 650; }
+html:root.g[data-pal] .bhm .cook .ck-ing small { font-size: 14px; font-weight: 560; }
+html:root.g[data-pal] .bhm .cook .ck-ing > span:nth-child(n+3) { border-top: 1px solid var(--g-line); }
+html:root.g[data-pal] .bhm .cook .sbx.pz { padding: 14px; gap: 11px; border-radius: 20px; background: var(--g-panel); box-shadow: var(--g-glint); color: var(--sec); }
+html:root.g[data-pal] .bhm .cook .sbx.pz b { color: var(--fg); }
+html:root.g.t-d[data-pal] .bhm .cook .sbx.pz .ico { color: #ffc65c; } html:root.g.t-l[data-pal] .bhm .cook .sbx.pz .ico { color: #8a5a00; }
+html:root.g[data-pal] .bhm .cook .ck-peek { box-shadow: none; border-top: 1px solid var(--g-line); border-radius: 0; padding: 14px 2px; }
+html:root.g[data-pal] .bhm .cook .ck-peek small { text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--fg); }
+html:root.g[data-pal] .bhm .cook .ck-hint { background: none; }
+html:root.g[data-pal] .bhm .cook .cbody { padding-bottom: 26px; }
+html:root.g[data-pal] .bhm .cook .cfoot::before { content: ""; position: absolute; inset: -30px 0 0; z-index: -1; background: linear-gradient(transparent, var(--gl-ground) 34px); }
+html:root.g[data-pal] .bhm .cook .cfoot .btn { min-height: 58px; font-size: 18px; }
+html:root.g[data-pal] .bhm .cook .cfoot .btn.soft { background: var(--g-panel); box-shadow: var(--g-glint); }
+
+/* Výdavky: obchody ako porovnateľné riadky */
+html:root.g[data-pal] .bhm .gl-stores { border-radius: 24px; padding: 4px 0; background: var(--g-panel); box-shadow: var(--g-glint); }
+html:root.g .bhm .gl-st { position: relative; display: grid; grid-template-columns: 44px 1fr auto 14px; column-gap: 13px; align-items: center; width: 100%; padding: 13px 14px 13px 16px; text-align: left; }
+html:root.g .bhm .gl-st + .gl-st::before { content: ""; position: absolute; top: 0; left: 73px; right: 16px; height: 1px; background: var(--g-line); }
+html:root.g .bhm .gl-st .stile { width: 44px !important; height: 44px !important; border-radius: 14px !important; }
+html:root.g .bhm .gl-st .n { display: grid; gap: 7px; min-width: 0; }
+html:root.g .bhm .gl-st .n > span { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+html:root.g .bhm .gl-st .n { grid-column: 2 / 4; }
+html:root.g .bhm .gl-st b { font-size: 17px; font-weight: 650; } html:root.g .bhm .gl-st em { font-style: normal; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+html:root.g .bhm .gl-st small { font-size: 14px; color: var(--sec); }
+html:root.g .bhm .gl-st .ln { display: block; height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 12%, transparent); overflow: hidden; }
+html:root.g .bhm .gl-st .ln i { display: block; height: 100%; border-radius: 9px; background: color-mix(in srgb, var(--fg) 62%, transparent); }
+html:root.g .bhm .gl-st:first-child .ln i { background: var(--acc); }
+html:root.g .bhm .gl-st .chev { width: 14px; height: 14px; color: var(--ter); }
+html:root.g .bhm .gl-st.more { display: none; } html:root.g .bhm .gl-stores.open .gl-st.more { display: grid; } html:root.g .bhm .gl-stores.open + .gl-allst { display: none; }
+html:root.g .bhm .gl-allst { display: block; margin: 0 auto; min-height: 46px; padding: 0 16px; color: var(--acc); font-weight: 680; font-size: 16px; }
+
+/* Výrobok: cena, porovnanie, graf */
+html:root.g[data-pal] .bhm .gl-price { border-radius: 27px; padding: 18px 19px 6px; background: var(--g-feature); box-shadow: var(--g-glint); }
+html:root.g .bhm .gl-price .l { font-size: 15px; font-weight: 600; color: var(--sec); }
+html:root.g .bhm .gl-price .p { display: flex; align-items: baseline; gap: 6px; font: 680 50px/1.12 var(--g-face); letter-spacing: -.05em; } html:root.g .bhm .gl-price .p small { font-size: 21px; font-weight: 560; letter-spacing: -.3px; color: var(--sec); }
+html:root.g .bhm .gl-price .a { margin: 12px 0 0; padding-top: 14px; border-top: 1px solid var(--g-line); font-size: 17px; line-height: 1.42; }
+html:root.g .bhm .gl-price .w { font-size: 14px; color: var(--sec); margin: 5px 0 0; line-height: 1.4; }
+html:root.g .bhm .gl-price dl { display: grid; grid-template-columns: 1fr 1fr; margin: 15px 0 0; border-top: 1px solid var(--g-line); }
+html:root.g .bhm .gl-price dl > div { padding: 13px 0 12px; } html:root.g .bhm .gl-price dl > div + div { padding-left: 16px; border-left: 1px solid var(--g-line); }
+html:root.g .bhm .gl-price dt { font-size: 14px; color: var(--sec); } html:root.g .bhm .gl-price dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -.5px; } html:root.g .bhm .gl-price dd small { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--sec); }
+html:root.g[data-pal] .bhm .an-lg i.o { background: var(--c); }
+html:root.g[data-pal] .bhm .an-tag { background: none !important; padding: 0; font-size: 14px; }
+html:root.g.t-d[data-pal] .bhm .an-tag.good { color: #6fe0a0; } html:root.g.t-l[data-pal] .bhm .an-tag.good { color: #14713f; }
+html:root.g[data-pal] .bhm .an-tag.up { color: var(--sec); }
+html:root.g[data-pal] .bhm .an-old { color: var(--sec); }
+
+/* Moje recepty */
+html:root.g[data-pal] .bhm .addrec { background: var(--g-feature); border-radius: 27px; padding: 18px; }
+html:root.g[data-pal] .bhm .addrec .t1 { font-size: 21px; font-weight: 720; letter-spacing: -.6px; }
+html:root.g[data-pal] .bhm .ar3 > button { min-height: 112px; justify-content: flex-start; border-radius: 18px; background: color-mix(in srgb, var(--fg) 7%, transparent); box-shadow: inset 0 0 0 1px var(--g-line); }
+html:root.g .bhm .gl-none { display: grid; grid-template-columns: 24px 1fr; gap: 13px; align-items: center; padding: 14px 16px; }
+html:root.g .bhm .gl-none + .gl-none { border-top: 1px solid var(--g-line); }
+html:root.g .bhm .gl-none .ico { width: 24px; height: 24px; color: var(--acc); } html:root.g .bhm .gl-none b { display: block; font-size: 17px; font-weight: 650; } html:root.g .bhm .gl-none small { font-size: 14.5px; line-height: 1.4; color: var(--sec); }
+html:root.g .bhm .gl-last { position: relative; display: flex; align-items: flex-end; width: 100%; height: 176px; border-radius: 23px; overflow: hidden; text-align: left; box-shadow: inset 0 0 0 1px #ffffff20; }
+html:root.g .bhm .gl-last i { position: absolute; inset: 0; background-size: cover; background-position: center; } html:root.g .bhm .gl-last::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #100c0bf0, #100c0bb8 34%, #100c0b3d 62%, transparent 82%); }
+html:root.g .bhm .gl-last span { position: relative; z-index: 1; padding: 16px; width: 66%; color: #fff; } html:root.g .bhm .gl-last b { display: block; font: 510 24px/1.1 var(--g-food); letter-spacing: -.8px; } html:root.g .bhm .gl-last small { display: block; margin-top: 6px; font-size: 14px; }
+
+/* Viac: farby v jednom riadku */
+html:root.g[data-pal] .bhm .gl-theme { border-radius: 24px; padding: 16px; background: var(--g-panel); box-shadow: var(--g-glint); display: grid; gap: 16px; }
+html:root.g[data-pal] .bhm .gl-theme .tpick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+html:root.g[data-pal] .bhm .gl-theme .tp { display: grid; justify-items: center; gap: 7px; padding: 0; background: none; box-shadow: none; min-height: 0; }
+html:root.g[data-pal] .bhm .gl-theme .tprev { width: 50px; height: 50px; border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff40; } html:root.g .bhm .gl-theme .pp-c { display: none; }
+html:root.g[data-pal] .bhm .gl-theme .tp.on .tprev { box-shadow: 0 0 0 3px var(--gl-ground), 0 0 0 5px var(--acc); border: 0; outline: 0; }
+html:root.g .bhm .gl-theme .tpt { text-align: center; } html:root.g .bhm .gl-theme .tpt b { font-size: 14px; font-weight: 600; } html:root.g .bhm .gl-theme .tp.on b { font-weight: 740; } html:root.g .bhm .gl-theme .tpt :is(small, .ico) { display: none; }
+html:root.g .bhm .gl-more .tx-chl { display: none; }
+html:root.g[data-pal] .bhm .gl-more .row .th.ic { background: none; box-shadow: none; color: var(--acc); }
+html:root.g[data-pal] .bhm .gl-more .lhead { padding: 16px; border-radius: 27px; background: var(--g-feature); box-shadow: var(--g-glint); align-items: center; }
+html:root.g[data-pal] .bhm .gl-more .tgl.on, html:root.g[data-pal] .bhm .gl-more .tx-sw.on { background: var(--acc); }
+
+/* Prvý deň */
+html:root.g[data-pal] .bhm .tx-first { position: relative; border-radius: 27px; padding: 19px; background: var(--g-feature); }
+html:root.g .bhm .tx-first .gl-basket { top: 14px; }
+html:root.g .bhm .gl-hi { display: block; font: 700 30px/1.05 var(--g-face); letter-spacing: -.045em; width: 172px; margin: 8px 0 0; } html:root.g .bhm .gl-hi + p { width: 160px; margin: 9px 0 20px; font-size: 16px; line-height: 1.35; color: var(--sec); }
+html:root.g[data-pal] .bhm .tx-first .gl-go { width: 100%; min-height: 54px; }
+html:root.g .bhm .tx-first .hd, html:root.g .bhm .tx-first .tx-fs:nth-of-type(2) { display: none; }
+html:root.g[data-pal] .bhm .tx-first .tx-fs { padding: 13px 0; border-top: 1px solid var(--g-line); background: none; } html:root.g .bhm .tx-first .gl-go { margin-bottom: 14px; }
+html:root.g[data-pal] .bhm .tx-first .tx-fs .c { display: none; }
+html:root.g[data-pal] .bhm .tx-first .go.s { min-height: 44px; padding: 0 15px; border-radius: 15px; background: color-mix(in srgb, var(--fg) 9%, transparent); color: var(--fg); box-shadow: inset 0 0 0 1px var(--g-line); }
+html:root.g.t-l[data-pal] .bhm .cook:has(.bgl) :is(.nbt, .ck-ing b, .ck-ing > span, .ck-peek small) { color: var(--fg); }
+html:root.g.t-l[data-pal] .bhm .cook:has(.bgl) :is(.ck-left, .ck-hint, .ck-ing small, .ck-peek) { color: var(--sec); }
+html:root.g.t-l[data-pal] .bhm .cook .bgl::after { display: none; }
+html:root.g[data-pal] .bhm .cook:has(.bgl) .dots i { background: color-mix(in srgb, var(--fg) 20%, transparent); } html:root.g[data-pal] .bhm .cook:has(.bgl) .dots i.d { background: var(--fg); } html:root.g[data-pal] .bhm .cook:has(.bgl) .dots i.c { background: var(--acc); }
+html:root.g[data-pal] .bhm .cook:has(.bgl) .ck-ing > span { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html:root.g[data-pal] .bhm .gl-more .row:not(:has(.th, .av1))::before { left: 16px; }
+html:root.g[data-pal] .bhm .av1 { color: #221105; }
+html:root.g[data-pal] .bhm .gl-price .l { color: color-mix(in srgb, var(--fg) 84%, transparent); }
+html:root.g[data-pal] .bhm i[style*="217, 138, 110"] { color: #221105; }
+html:root.g.t-l[data-pal] .bhm .mrc-i b { background: #a81e1a; color: #fff; }
+/* ---------- pripomienky z 30. 12.: skupiny, hlavička, zoznamy, varenie ---------- */
+html:root.g[data-pal] { --g-tray: linear-gradient(180deg, #ffffff66, #ffffff2e); --g-trayl: inset 0 0 0 1px #ffffff8c; --g-mark: color-mix(in srgb, var(--acc) 13%, transparent); }
+html:root.g.t-d[data-pal] { --g-tray: linear-gradient(180deg, #ffffff10, #ffffff08); --g-trayl: inset 0 1px 0 #ffffff14, inset 0 0 0 1px #ffffff0d; --g-mark: color-mix(in srgb, var(--acc) 17%, transparent); }
+/* 1. skupina: jemný podklad, nadpis v ňom, karty na ňom. Zaoblenie podkladu = zaoblenie karty + odsadenie. */
+html:root.g[data-pal] .bhm :is(.hgrp, .gl-tray, .rgrp.rp, .rgrp.own) { display: flex; flex-direction: column; gap: 10px; padding: 14px 10px 10px; margin: 0; border-radius: 32px; background: var(--g-tray); box-shadow: var(--g-trayl); min-width: 0; }
+html:root.g[data-pal] .bhm :is(.hgrp, .gl-tray) > :is(.card, .lst, .hqa > *, .cats, .hlist > *) { border-radius: 22px; margin: 0; }
+/* 2. jeden zoznam s nadpisom: nadpis je priamo v karte, druhý okraj netreba */
+html:root.g[data-pal] .bhm .gl-tray.solo { background: var(--g-panel); box-shadow: var(--g-glint); border-radius: 26px; padding: 16px 0 4px; gap: 4px; }
+html:root.g[data-pal] .bhm .gl-tray.solo > :is(.lst, .weekl, .cats, .gl-theme) { background: none; box-shadow: none !important; border-radius: 0; }
+html:root.g[data-pal] .bhm .gl-tray.solo > .gl-theme { padding: 10px 16px 14px; }
+html:root.g[data-pal] .bhm .gl-tray > :is(.h2, .hub-h, .sech) { margin: 0; padding: 0 8px; }
+html:root.g[data-pal] .bhm .gl-tray.solo > :is(.h2, .hub-h) { padding: 0 16px; }
+html:root.g[data-pal] .bhm .gl-tray > .h2, html:root.g[data-pal] .bhm .gl-tray > * > .h2, html:root.g[data-pal] .bhm .gl-tray .hub-h b, html:root.g[data-pal] .bhm .hgrp-t h2 { font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
+html:root.g[data-pal] .bhm .hgrp-h { padding: 0 8px; min-height: 40px; }
+html:root.g[data-pal] .bhm .hgrp-h > button { min-height: 44px; padding: 0 2px; }
+html:root.g[data-pal] .bhm .gl-tray { overflow: clip; }
+html:root.g[data-pal] .bhm .home-a { gap: 14px; padding-top: 6px; }
+html:root.g[data-pal] .bhm .hgrp.gl-bare { background: none; box-shadow: none; padding: 0; }
+html:root.g[data-pal] .bhm .hgrp.gl-bare > .hgrp-h { display: none; }
+html:root.g[data-pal] .bhm .rgrp :is(.lst, .row) { background: none; box-shadow: none !important; }
+html:root.g[data-pal] .bhm .rgrp > .lst { background: var(--g-panel); box-shadow: var(--g-glint) !important; border-radius: 22px; margin: 0; }
+html:root.g[data-pal] .bhm .rgrp .rp-card { background: var(--g-panel); }
+html:root.g[data-pal] .bhm .rgrp .rsec-head { padding: 0 8px; margin: 0; }
+html:root.g[data-pal] .bhm .rgrp .rsec-head b, html:root.g[data-pal] .bhm .rgrp .rp-head b { font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
+html:root.g[data-pal] .bhm .rgrp .rp-head { padding: 0 8px; margin: 0; }
+html:root.g[data-pal] .bhm .rgrp .rp-cards { margin: 0; padding: 0; }
+html:root.g .bhm .rgrp.own .own-th { display: none; } html:root.g .bhm .rgrp.own .swbg { display: none; } html:root.g .bhm .rgrp.own .swfg { background: none; }
+/* Domov: ďalšie nákupy sú riadky v jednej karte */
+html:root.g[data-pal] .bhm .gl-next { border-radius: 22px; background: var(--g-panel); box-shadow: var(--g-glint); padding: 2px 0; margin: 0; gap: 0; display: block; }
+html:root.g[data-pal] .bhm .gl-next > .hrow { background: none; box-shadow: none !important; border-radius: 0; position: relative; padding: 11px 14px; }
+html:root.g .bhm .gl-next > .hrow + .hrow::after { content: ""; position: absolute; top: 0; left: 72px; right: 16px; height: 1px; background: var(--g-line); }
+html:root.g[data-pal] .bhm .hhero .gl-sum { display: block; font-size: 16px; }
+/* čerstvý nákup bez bločku */
+html:root.g[data-pal] .bhm .gl-fresh { border-radius: 27px; padding: 16px; background: var(--g-panel); box-shadow: var(--g-glint); display: grid; gap: 14px; }
+html:root.g .bhm .gl-fresh .a { display: grid; grid-template-columns: 44px 1fr; gap: 13px; align-items: center; }
+html:root.g .bhm .gl-fresh .a > i { width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center; background: var(--g-mark); color: var(--acc); }
+html:root.g .bhm .gl-fresh svg { width: 23px; height: 23px; } html:root.g .bhm .gl-fresh b { display: block; font-size: 17px; font-weight: 680; letter-spacing: -.3px; } html:root.g .bhm .gl-fresh small { display: block; font-size: 14.5px; color: var(--sec); margin-top: 1px; }
+html:root.g .bhm .gl-fresh .c { display: grid; grid-template-columns: 1.15fr 1.1fr .85fr; gap: 8px; }
+html:root.g[data-pal] .bhm .gl-fresh .c button { min-height: 48px; border-radius: 16px; font-size: 15px; font-weight: 650; color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); box-shadow: inset 0 0 0 1px var(--g-line); }
+html:root.g[data-pal] .bhm .gl-fresh .c button:first-child { color: var(--acc); }
+/* naplánované recepty: užšie karty, ďalšia je vždy vidieť */
+html:root.g[data-pal] .bhm .hrc-strip { gap: 10px; margin: 0 -10px; padding: 0 10px; scroll-padding: 0 10px; min-height: 0; height: auto; }
+html:root.g[data-pal] .bhm .hrc-card { width: 218px; height: 196px; flex: none; border-radius: 22px; scroll-snap-align: start; box-shadow: inset 0 0 0 1px #ffffff20; }
+html:root.g[data-pal] .bhm .hrc-card.hrc-add { width: 132px; }
+html:root.g[data-pal] .bhm .hrc-card:not(.hrc-add)::before { background: linear-gradient(180deg, #100c0b99 0, #100c0b1f 34%, #100c0b2e 44%, #100c0bd1 70%, #100c0bf2 100%); }
+html:root.g[data-pal] .bhm .hrc-day, html:root.g[data-pal] .bhm .hrc-day.due { left: 12px; top: 12px; min-height: 28px; border-radius: 10px; background: #130e0bcc; color: #fff; box-shadow: inset 0 0 0 1px #ffffff26; }
+html:root.g[data-pal] .bhm .hrc-card .hrc-tx { padding: 0 14px 14px; margin: 0; width: 100%; }
+html:root.g[data-pal] .bhm .hrc-card .hrc-tx b { font: 520 21px/1.12 var(--g-food); letter-spacing: -.6px; text-wrap: pretty; text-shadow: none; }
+html:root.g[data-pal] .bhm .hrc-card .hrc-tx small { font-size: 14px; }
+html:root.g[data-pal] .bhm .hrc-card .hrc-tx .hrc-cook { position: absolute; top: 8px; right: 8px; left: auto; bottom: auto; margin: 0; min-height: 44px; height: 44px; padding: 0 15px; border-radius: 99px; background: #080708cc; color: #fff; white-space: nowrap; box-shadow: inset 0 0 0 1px #ffffff2e; }
+html:root.g[data-pal] .bhm .hrc-ph { opacity: 1; filter: none; }
+/* hlavička: veľký názov vľavo, akcie a účet vpravo */
+html:root.g[data-pal] .bhm .nb-main { align-items: center; }
+html:root.g[data-pal] .bhm .nb-main .nbm { display: grid; gap: 1px; min-width: 0; }
+html:root.g[data-pal] .bhm .nb-main .gl-h1 { font: 700 36px/1.04 var(--g-face); letter-spacing: -.045em; color: var(--fg); margin: 0; white-space: nowrap; }
+html:root.g[data-pal] .bhm .nb-main .gl-h1s { font-size: 16px; line-height: 1.25; color: var(--sec); white-space: nowrap; }
+html:root.g[data-pal] .bhm .nb-main .nbr { gap: 12px; }
+html:root.g[data-pal] .bhm .nb-main .nbr .ib { width: 48px; height: 48px; }
+html:root.g[data-pal] .bhm .nb-main .mebtn { width: 50px; height: 50px; flex: none; }
+/* Nákupy: karta zoznamu je z V2, len na skle */
+html:root.g[data-pal] .bhm .lcard .lgo { border-radius: 18px; }
+html:root.g[data-pal] .bhm .lcard .hday { background: color-mix(in srgb, var(--fg) 7%, transparent); box-shadow: inset 0 0 0 1px var(--g-line); }
+html:root.g .bhm .gl-avs { display: inline-flex; align-items: center; } html:root.g .bhm .gl-avs i { border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12.5px; font-weight: 750; color: #221105; box-shadow: 0 0 0 2px color-mix(in srgb, var(--gl-ground) 88%, var(--fg)); }
+html:root.g[data-pal] .bhm .addcard { border-radius: 24px; }
+/* zoznam: cena z regálu */
+html:root.g .bhm .gl-shelf { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; color: var(--sec); font-variant-numeric: tabular-nums; }
+html:root.g .bhm .gl-shelf b { font-weight: 680; color: var(--fg); font-size: 14px; letter-spacing: 0; }
+html:root.g[data-pal] .bhm .rgrp .upr { color: var(--fg); font-weight: 620; }
+/* v obchode: vety pod sebou */
+html:root.g .bhm .sb-info { display: block; line-height: 1.35; font-size: 14px; color: var(--fg); opacity: .86; white-space: nowrap; }
+html:root.g .bhm .sb-info > span { display: block; }
+/* recept: zoznam ako vo V2, čo je doma, ustúpi */
+html:root.g[data-pal] .bhm .ing { cursor: pointer; transition: background-color .22s; }
+html:root.g[data-pal] .bhm .ing .tx > b { font-weight: 680; }
+html:root.g[data-pal] .bhm .ing.home { background: rgb(0 0 0 / .2); }
+html:root.g.t-l[data-pal] .bhm .ing.home { background: rgb(60 40 25 / .05); }
+html:root.g[data-pal] .bhm .ing.home .tx > b, html:root.g[data-pal] .bhm .ing.home .sub { font-weight: 450; color: color-mix(in srgb, var(--fg) 62%, transparent); }
+html:root.g.t-l[data-pal] .bhm .ing.home .tx > b, html:root.g.t-l[data-pal] .bhm .ing.home .sub { color: color-mix(in srgb, var(--fg) 68%, transparent); }
+html:root.g[data-pal] .bhm .ing.home .th { background: none; } html:root.g[data-pal] .bhm .ing.home .th .em { opacity: .42; filter: grayscale(.7); }
+html:root.g[data-pal] .bhm .ing.home .cbx.on { background: none; border-color: color-mix(in srgb, var(--fg) 26%, transparent); } html:root.g[data-pal] .bhm .ing.home .cbx.on .ico { color: color-mix(in srgb, var(--fg) 62%, transparent); }
+/* varenie: surovina aj množstvo sú jedna jemná značka */
+html:root.g[data-pal] .bhm .cook .ingm, html:root.g[data-pal] .bhm .cook:has(.bgl) .stx .ingm { padding: .06em .26em .1em; margin: 0 -.06em; border-radius: .34em; background: var(--g-mark); color: var(--fg); font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html:root.g[data-pal] .bhm .cook .ingm .amt, html:root.g[data-pal] .bhm .cook:has(.bgl) .stx .ingm .amt { color: var(--acc); font-weight: 700; }
+html:root.g[data-pal] .bhm .cook .ck-peek .ingm { background: none; padding: 0; margin: 0; font-weight: 650; color: inherit; } html:root.g[data-pal] .bhm .cook .ck-peek .ingm .amt { color: inherit; }
+html:root.g[data-pal] .bhm .cook .stx.lg { line-height: 1.42; }
+html:root.g[data-pal] .bhm .gl-next > .hrow.card { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+html:root.g[data-pal] .bhm .hrc-card .hrc-tx { position: static; } html:root.g[data-pal] .bhm .hrc-card .hrc-tx > :is(b, small) { position: relative; z-index: 1; } html:root.g[data-pal] .bhm .hrc-card .hrc-tx .hrc-cook { z-index: 3; }
+html:root.g[data-pal] .bhm .nb-main { padding-top: 12px; min-height: 76px; }
+html:root.g[data-pal] .bhm .sb-pg.seg { box-shadow: none; padding: 0; border-radius: 0; background: none; } html:root.g[data-pal] .bhm .sb-pg.seg::before { display: none; }
+html:root.g[data-pal] .bhm .lcard .lca-m { flex-wrap: nowrap; gap: 8px; } html:root.g[data-pal] .bhm .lcard .lca-c { white-space: nowrap; font-size: 14px; letter-spacing: -.2px; }
+html:root.g .bhm .gl-avs i { width: 22px; height: 22px; } html:root.g .bhm .gl-avs i + i { margin-left: -5px; }
+html:root.g .bhm .lcard.gl-one .lca-t { display: block; -webkit-line-clamp: none; overflow: visible; } html:root.g .bhm .lcard.gl-one .tt-x { display: block; }
+html:root.g[data-pal] .bhm .cook .stx .ingm { margin-right: -.14em; }
+html:root.g.t-l[data-pal] .bhm .lcard .lgo { background: color-mix(in srgb, var(--acc) 11%, #fff) !important; color: var(--acc); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 22%, transparent); }
+html:root.g[data-pal] .bhm .hgrp-h > button, html:root.g[data-pal] .bhm .gl-tray .seg > button:not(.on) { color: color-mix(in srgb, var(--fg) 90%, transparent); }
+html:root.g.t-d[data-pal] .bhm .gl-tray .lnk { color: color-mix(in srgb, var(--acc) 72%, #fff); }
+
+html:root.g .bhm .cook .ck-ing > span > b:last-child { grid-row: 1 / 3; align-self: center; }
+
+/* mesiace: nízke zvislé paličky v hlavnej karte Výdavkov */
+html:root.g[data-pal] .bhm .gl-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 16px -6px 0; align-self: stretch; }
+html:root.g[data-pal] .bhm .gl-bars button { display: block; min-width: 0; padding: 0; border: 0; background: none; color: var(--fg); text-align: center; }
+html:root.g[data-pal] .bhm .gl-bars .c { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 112px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); }
+html:root.g[data-pal] .bhm .gl-bars b { font: 600 13px/1 var(--g-face); letter-spacing: -.02em; margin-bottom: 7px; white-space: nowrap; color: var(--sec); font-variant-numeric: tabular-nums; }
+html:root.g[data-pal] .bhm .gl-bars i { display: block; width: 18px; height: max(4px, calc(88px * var(--h))); border-radius: 6px 6px 0 0; background: linear-gradient(color-mix(in srgb, var(--fg) 46%, transparent), color-mix(in srgb, var(--fg) 30%, transparent)); }
+html:root.g[data-pal] .bhm .gl-bars .no i { height: 0; }
+html:root.g[data-pal] .bhm .gl-bars .on i { width: 22px; background: linear-gradient(var(--acc), color-mix(in srgb, var(--acc) 72%, transparent)); box-shadow: 0 0 22px -4px color-mix(in srgb, var(--acc) 55%, transparent); }
+html:root.g[data-pal] .bhm .gl-bars .on b { color: var(--fg); font-weight: 700; }
+html:root.g[data-pal] .bhm .gl-bars small { display: block; padding: 9px 0 6px; font: 560 14px/1.2 var(--g-face); color: var(--sec); }
+html:root.g[data-pal] .bhm .gl-bars .on small { color: var(--acc); font-weight: 700; }
+
+/* ---------- suma nákupu bez bločku ---------- */
+.bhm .gl-sumsh form { display: contents; }
+.bhm .gl-sumin { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 18px 16px; margin-bottom: 12px; border-radius: 22px; background: var(--card2); }
+.bhm .gl-sumin:focus-within { box-shadow: inset 0 0 0 2px var(--acc); }
+.bhm .gl-sumin input { width: 6.2ch; min-width: 0; font: inherit; font-size: 40px; font-weight: 750; letter-spacing: -1px; text-align: right; color: var(--fg); background: none; border: 0; outline: 0; font-variant-numeric: tabular-nums; }
+.bhm .gl-sumin input::placeholder { color: var(--ter, var(--sec)); opacity: .7; }
+.bhm .gl-sumin i { font-style: normal; font-size: 28px; font-weight: 650; color: var(--sec); }
+html:root.g[data-pal] .bhm .gl-bars.wait { height: 143px; }
+html:root.g[data-pal] .bhm .gl-bars.all b { font-size: 11px; letter-spacing: -.04em; }
+html:root.g[data-pal] .bhm .gl-bars.all i { width: 14px; }
+html:root.g[data-pal] .bhm .gl-bars.all .on i { width: 16px; }
+html:root.g[data-pal] .bhm .gl-bars.all small { font-size: 12px; }
+html:root.g .bhm .rp-hm.ln1 { display: block; margin-top: 3px; }
+html:root.g .bhm .ctile.gl-all::after { background: linear-gradient(90deg, rgb(10 6 5 / .82), rgb(10 6 5 / .5) 55%, rgb(10 6 5 / .12)); }
+html:root.g .bhm .ctile.gl-all::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+html:root.g .bhm .ctile.gl-all > span { position: relative; z-index: 1; }
+html:root.g .bhm .rp-hm.ln1 > :first-child { margin-right: 6px; }
+/* Najužšie displeje (320 px): názov nesmie zájsť pod tlačidlá a výber farby sa musí zmestiť. */
+@media (max-width: 350px) {
+  html:root.g .bhm .gl-theme .seg button { padding-inline: 2px; font-size: 12.5px; letter-spacing: -.03em; }
+  html:root.g[data-pal] .bhm .nb-main .gl-h1 { font-size: 28px; }
+  html:root.g[data-pal] .bhm .gl-theme .tpick { gap: 4px; }
+  html:root.g[data-pal] .bhm .gl-theme .tprev { width: 44px; height: 44px; }
+  html:root.g .bhm .gl-theme .tpt b { font-size: 13px; }
+  html:root.g .bhm .an-r { flex: none; }
+}
+/* Dokončovacie tlačidlo má výšku ako predtým, len farbu si berie z hlavného tlačidla (tmavé na oranžovej). */
+html:root.g .bhm .dock.solo .btn.pri { height: 58px; }
+/* Fajka v krúžku nákupu: všeobecné .ok (koliesko 28 px) ju zmenšilo a posunulo do rohu, otočenie krúžku otočilo aj ju. */
+html:root.g[data-pal] .bhm .sb-ring > .ok { width: auto; height: auto; background: var(--g-action); color: var(--g-on); box-shadow: none; }
+html:root.g .bhm .sb-ring > .ok svg { transform: none; width: 100%; height: 100%; }
+html:root.g .bhm .sb-ring > .ok .ico { color: inherit; }
+html:root.g .bhm .sub > span > .an-old { display: inline; }

@@ -1,0 +1,42 @@
+=== biskupsky_chlebik
+nazov: Biskupský chlebík
+pod: kolace_rezy
+vytazok: 16 porcií | porcie: 16 | scale: piece
+stranka: cas=2 h 0 min
+zdroj: https://kuchynalidla.sk/recepty/biskupsky-chlebik | Kuchyňa Lidla | Veronika Bušová |  | 
+jazyk: sk
+[suroviny]
+260 g sušených hrozienok | hrozienka | hrozienka | 260 | g
+260 g sušených brusníc | sušené brusnice | brusnice | 260 | g
+130 ml pomarančovej šťavy | pomarančová šťava | pomaranc | 130 | ml
+80 ml brandy | brandy | brandy | 80 | ml
+30 g medu | med | med | 30 | g
+kôra z 1 pomaranča | pomarančová kôra | pomarancova_kora | 1 | ks
+kôra z 1 citróna | citrónová kôra | citron_kora | 1 | ks
+## Cesto
+130 g trstinového cukru | trstinový cukor | cukor | 130 | g | Cesto
+160 g masla | maslo | maslo | 160 | g | Cesto
+3 vajcia | vajcia | vajce | 3 | ks | Cesto
+30 ml brandy | brandy | brandy | 30 | ml | Cesto
+½ lyžičky perníkového korenia | perníkové korenie | pernikove_korenie | 0.5 | lyzicka | Cesto
+150 g hladkej múky | hladká múka | muka | 150 | g | Cesto
+1 lyžička kypriaceho prášku do pečiva | kypriaci prášok | prasok | 1 | lyzicka | Cesto
+70 g mandľových blanšírovaných plátkov | mandle | mandle | 70 | g | Cesto
+## Zdobenie
+400 g práškového cukru | práškový cukor | cukor_mly | 400 | g | Zdobenie
+20 ml brandy | brandy | brandy | 20 | ml | Zdobenie
+šťava z cca 1 citróna | citrónová šťava | citron | 1 | ks | Zdobenie
+100 g pomarančového džemu | pomarančový džem | dzem | 100 | g | Zdobenie
+sušené kolieska z 1 pomaranča | pomaranč | pomaranc | 1 | ks | Zdobenie
+4 celé škorice | celá škorica | skorica | 4 | ks | Zdobenie
+[postup]
+Ideálne deň vopred vo väčšej miske zmiešame sušené ovocie (hrozienka, brusnice) s pomarančovou šťavou, brandy, medom, nastrúhanou pomarančovou a citrónovou kôrou a necháme cez noc napučať.
+TIP: Čas odležania ovocia: 12 hodín
+### Cesto
+[Cesto] Na druhý deň v kuchynskom robote s lopatkovým nadstavcom vyšľaháme cukor spolu s maslom do peny. Postupne po jednom zašľaháme vajcia. Prilejeme brandy, prisypeme perníkové korenie, múku zmiešanú s práškom do pečiva a šľaháme do spojenia. Nakoniec do cesta ručne zapracujeme mandľové plátky a precedené napučané ovocie (šťavu odložíme na neskôr). Cesto nalejeme do formy vystlanej papierom na pečenie, povrch zarovnáme a zakryjeme alobalom. Pečieme v rúre vyhriatej na 160 °C približne 1 hodinu, potom odokryjeme a dopekáme 20 – 30 minút.
+[Cesto] Ešte horúci chlebík vo forme polejeme odloženou šťavou a necháme úplne vychladnúť.
+### Zdobenie
+[Zdobenie] Práškový cukor vymiešame s brandy. Postupne pridávame citrónovú šťavu tak, aby poleva zostala hustá.
+TIP: Ak chlebík pripravujeme pre deti, alkohol nahradíme pomarančovou šťavou.
+[Zdobenie] Vychladnutý chlebík vyberieme z formy a stiahneme papier na pečenie. Povrch potrieme najprv džemom a potom polevou. Dozdobíme škoricou a sušenými kolieskami pomaranča.
+TIP: Pomaranč nakrájaný na plátky sušíme v rúre vyhriatej na 40 °C približne hodinu.

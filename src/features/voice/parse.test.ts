@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanStore, isChatter, isVocabEcho, keepSaidWords, matchStore, parseLocal, splitStore, tooLong } from "./parse";
+import { cleanStore, isChatter, isVocabEcho, keepSaidWords, matchStore, parseLocal, splitDay, splitStore, tooLong } from "./parse";
 import { catalogOnly } from "./engine";
 
 const add = (text: string) => parseLocal(text).filter((o) => o.op === "add");
@@ -80,6 +80,36 @@ describe("splitStore", () => {
   it("neznámu predajňu len za „idem do“", () => {
     expect(splitStore("idem do Fresh", stores)).toEqual({ store: "Fresh", rest: "" });
     expect(splitStore("mlieko a maslo", stores)).toEqual({ store: null, rest: "mlieko a maslo" });
+  });
+});
+
+describe("splitDay – deň nákupu z reči", () => {
+  // streda 30. 12. 2026
+  const now = new Date(2026, 11, 30, 15, 0);
+  const day = (x: string) => splitDay(x, now);
+  it("dnes, zajtra, pozajtra", () => {
+    expect(day("dnes mlieko")).toEqual({ day: "2026-12-30", rest: "mlieko" });
+    expect(day("Chlieb a maslo na zajtra.")).toEqual({ day: "2026-12-31", rest: "Chlieb a maslo" });
+    expect(day("pozajtra večer do Lidla, rožky")).toEqual({ day: "2027-01-01", rest: "do Lidla, rožky" });
+  });
+  it("deň v týždni je najbližší budúci", () => {
+    expect(day("v sobotu do Lidla mlieko a maslo")).toEqual({ day: "2027-01-02", rest: "do Lidla mlieko a maslo" });
+    expect(day("ideme v piatok do Tesca")).toEqual({ day: "2027-01-01", rest: "ideme do Tesca" });
+    expect(day("v stredu")).toEqual({ day: "2027-01-06", rest: "" });
+    expect(day("budúcu sobotu maslo")).toEqual({ day: "2027-01-09", rest: "maslo" });
+  });
+  it("dátum slovom aj číslom, minulý je budúci rok", () => {
+    expect(day("5. januára do Billy")).toEqual({ day: "2027-01-05", rest: "do Billy" });
+    expect(day("na 5. 1. mlieko")).toEqual({ day: "2027-01-05", rest: "mlieko" });
+    expect(day("v sobotu 2. januára mlieko")).toEqual({ day: "2027-01-02", rest: "mlieko" });
+    expect(day("31. decembra šampanské")).toEqual({ day: "2026-12-31", rest: "šampanské" });
+  });
+  it("množstvo a tovar nie sú deň", () => {
+    for (const x of ["1.5 kg múky", "2. 5 rožkov", "mlieko 1.5", "nedeľná polievka", "mlieko, chlieb"]) expect(day(x), x).toEqual({ day: null, rest: x });
+  });
+  it("deň aj obchod v jednej vete", () => {
+    const d = day("v sobotu do Lidla mlieko");
+    expect(splitStore(d.rest, ["Lidl"])).toEqual({ store: "Lidl", rest: "mlieko" });
   });
 });
 

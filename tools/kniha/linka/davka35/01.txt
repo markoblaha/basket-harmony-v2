@@ -1,0 +1,36 @@
+=== zemiakovy_salat
+nazov: Zemiakový šalát
+pod: zeleninove_salaty
+vytazok: 5 porcií | porcie: 5 | scale: free
+stranka: cas=< 90 min; narocnost=1
+zdroj: https://www.apetitonline.cz/recept/bramborovy-salat | Apetit | Redakcia Apetit (Apetit 2014/12) | 3.9 | 27
+jazyk: cs
+[suroviny]
+1 kg zemiakov – typ A, šalátové | zemiaky | zemiaky | 1000 | g
+soľ | soľ | sol | 0 | 
+čerstvo mleté korenie | mleté čierne korenie | korenie | 0 | 
+1 štipka celej rasce | rasca | rasca | 1 | stipka
+150 g mrkvy – ošúpanej | mrkva | mrkva | 150 | g
+½ zeleru (alebo podľa chuti), ošúpaného | zeler | zeler | 0.5 | ks
+2 lyžičky kryštálového cukru | cukor | cukor | 2 | lyzicka
+1 lyžička citrónovej šťavy (alebo ocot) | citrón | citron | 1 | lyzicka
+250 g sterilizovaných uhoriek – sladkokyslých, najemno nakrájaných + trocha nálevu na dochutenie | sterilizované uhorky | uhorky_kysle | 250 | g
+2 cibule – nakrájané najemno | cibuľa | cibula | 2 | ks
+citrónová šťava – z polovice citróna | citrón | citron | 0.5 | ks
+1 lyžička plnotučnej horčice | horčica | horcica | 1 | lyzicka
+1 žĺtok | vaječný žĺtok | zltok | 1 | ks | Na majonézu
+1 lyžička horčice | horčica | horcica | 1 | lyzicka | Na majonézu
+¼ lyžičky soli | soľ | sol | 0.25 | lyzicka | Na majonézu
+1 lyžica bieleho vínneho octu (alebo 1 lyžica citrónovej šťavy) | vínny ocot | ocot | 1 | lyzica | Na majonézu
+150 ml rastlinného oleja (až 200 ml) | olej | olej | 150 | ml | Na majonézu
+[postup]
+Zemiaky dôkladne umyte, vložte do hrnca a zalejte teplou vodou. Pridajte soľ a štipku celej rasce. Varte približne 20 – 30 minút domäkka podľa veľkosti zemiakov. Dávajte pozor, aby sa nerozvarili – počas chladnutia ešte mierne dojdú.
+Uvarené zemiaky zlejte a nechajte úplne vychladnúť. Potom ich ošúpte a nakrájajte na približne rovnako veľké kocky alebo pretlačte cez krájač na zemiakový šalát.
+Mrkvu pozdĺžne rozkrojte a spolu so zelerom ju vložte do hrnca s vodou. Pridajte štipku soli a časť cukru. Varte približne 10 – 15 minút, kým zelenina nezmäkne, ale zostane mierne pevná.
+Ku koncu varenia pridajte citrónovú šťavu alebo ocot. Zeleninu zlejte, nechajte vychladnúť a nakrájajte na drobné kocky.
+[Na majonézu] Pripravte domácu majonézu. Do úzkej vysokej nádoby vložte žĺtok, horčicu, soľ, vínny ocot a rastlinný olej. Všetky suroviny by mali mať približne rovnakú teplotu.
+[Na majonézu] Ponorný mixér ponorte až na dno nádoby a zapnite ho. Približne 5 sekúnd mixujte pri dne, potom mixér pomaly vyťahujte smerom hore. Pokračujte ďalších 10 – 20 sekúnd, kým nevznikne hustá, hladká majonéza.
+Do veľkej misy vložte nakrájané zemiaky, mrkvu, zeler, sterilizované uhorky a cibuľu.
+Pridajte pripravenú domácu majonézu a všetky suroviny opatrne premiešajte, aby sa rovnomerne spojili a zemiaky sa príliš nerozpadli.
+Šalát dochuťte plnotučnou horčicou, zvyšným cukrom, soľou, čerstvo mletým korením, citrónovou šťavou a podľa potreby trochou nálevu zo sterilizovaných uhoriek.
+Hotový zemiakový šalát prikryte a uložte do chladničky. Nechajte ho ideálne cez noc odležať, aby sa chute dobre prepojili.

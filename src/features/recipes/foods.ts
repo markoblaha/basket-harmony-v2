@@ -27,19 +27,22 @@ export type Food = {
   edible?: number;
   /** Nekupuje sa (voda). */
   free?: boolean;
+  /** Pripravuje sa doma podľa návodu pri surovine (zápražka) – do nákupu sa neprenáša. */
+  made?: boolean;
 };
 
 /** 14 alergénov EÚ (nariadenie 1169/2011, príloha II). */
 export const ALLERGENS = ["lepok", "korysovce", "vajcia", "ryby", "arasidy", "soja", "mlieko", "orechy", "zeler", "horcica", "sezam", "siricitany", "vlci_bob", "makkyse"] as const;
 export type Allergen = (typeof ALLERGENS)[number];
 
-type Opts = Partial<Pick<Food, "g" | "lyz" | "lyzk" | "dens" | "loose" | "pack" | "al" | "check" | "edible" | "free">>;
+type Opts = Partial<Pick<Food, "g" | "lyz" | "lyzk" | "dens" | "loose" | "pack" | "al" | "check" | "edible" | "free" | "made">>;
 function f(name: string, cat: string, n: number[] | null, o: Opts = {}): Food {
   const food: Food = { name, cat, n, g: o.g ?? null, lyz: o.lyz ?? 15, lyzk: o.lyzk ?? 5, dens: o.dens ?? 1, loose: !!o.loose, pack: o.pack ?? null };
   if (o.al) food.al = o.al;
   if (o.check) food.check = true;
   if (o.edible) food.edible = o.edible;
   if (o.free) food.free = true;
+  if (o.made) food.made = true;
   return food;
 }
 
@@ -47,7 +50,7 @@ export const FOODS: Record<string, Food> = {
   // ---------------------------------------------------- vždy doma (state.staples)
   sol: f("Soľ", "pantry", [0, 0, 0, 0, 0, 0, 0, 100], { lyz: 18, lyzk: 6, pack: { g: 1000 }, al: [] }),
   olej: f("Olej", "pantry", [884, 0, 0, 0, 100, 10, 0, 0], { lyz: 13, lyzk: 4.5, dens: 0.92, pack: { ml: 1000 }, al: [] }),
-  korenie: f("Čierne korenie", "pantry", [251, 10.4, 64, 0.6, 3.3, 1.4, 25, 0.05], { lyz: 7, lyzk: 2.5, pack: { g: 50 }, al: [] }),
+  korenie: f("Čierne korenie mleté", "pantry", [251, 10.4, 64, 0.6, 3.3, 1.4, 25, 0.05], { lyz: 7, lyzk: 2.5, pack: { g: 50 }, al: [] }),
   cukor: f("Cukor", "pantry", [387, 0, 100, 99.8, 0, 0, 0, 0], { lyz: 12, lyzk: 4, dens: 0.85, pack: { g: 1000 }, al: [] }), // fdc 169655
   rasca: f("Rasca", "pantry", [333, 19.8, 50, 0.6, 14.6, 0.6, 38, 0.04], { lyz: 6, lyzk: 2, pack: { g: 30 }, al: [] }),
   paprika_mleta: f("Mletá sladká paprika", "pantry", [282, 14.1, 54, 10.3, 12.9, 2.1, 34.9, 0.17], { lyz: 7, lyzk: 2.5, pack: { g: 50 }, al: [] }), // fdc 171329
@@ -162,6 +165,7 @@ Object.assign(FOODS, {
   salama: f("Šunková saláma", "meat_fish", [164, 16.6, 3.6, 1, 8.8, 0.5, 1.3, 2.04], { pack: { g: 100 }, al: [], check: true }), // fdc 173864 (šunka)
   veka: f("Veka", "bakery", [266, 8.9, 49, 5.7, 3.3, 0.7, 2.7, 1.2], { g: 400, pack: { ks: 1 }, al: ["lepok"], check: true }), // fdc 172686 (biely chlieb)
   pernik: f("Perník (na strúhanie)", "bakery", [356, 5.5, 72, 38, 5.5, 1.5, 2, 0.6], { lyz: 7, pack: { g: 200 }, al: ["lepok", "vajcia", "mlieko"], check: true }), // fdc 174971 (gingerbread)
+  praclik: f("Praclík", "bakery", [380, 10.3, 79.8, 2.8, 2.6, 0.4, 3, 3.4], { g: 30, pack: { ks: 1 }, al: ["lepok"], check: true }), // približné hodnoty tvrdých praclíkov (check)
   rozok: f("Rožok", "bakery", [310, 10.9, 52, 5.5, 6.5, 1.4, 2, 1.17], { g: 40, pack: { ks: 1 }, al: ["lepok"], check: true }), // fdc 172793
   korenie_mlete_maso: f("Korenie na mleté mäso", "pantry", [282, 14.1, 54, 10.3, 12.9, 2.1, 34.9, 0.17], { lyz: 7, lyzk: 2.5, pack: { g: 30 }, al: [], check: true }), // zmes, hodnoty ako paprika (fdc 171329)
   listkove_cesto: f("Lístkové cesto", "dairy_eggs", [551, 7.3, 45.1, 0.7, 38.1, 9.6, 1.5, 0.62], { g: 275, pack: { g: 500 }, al: ["lepok"], check: true }), // fdc 172790
@@ -294,7 +298,9 @@ Object.assign(FOODS, {
   bazalka_susena: f("Bazalka sušená", "pantry", [233, 23, 47.8, 1.7, 4, 2.2, 37.7, 0.19], { lyzk: 1, al: [] }),
   kecup: f("Kečup", "pantry", [101, 1, 27, 22, 0.1, 0, 0.3, 2.3], { lyz: 17, pack: { g: 500 }, al: [], check: true }),
   kacica: f("Kačica celá", "meat_fish", [337, 19, 0, 0, 28.4, 9.7, 0, 0.15], { g: 2500, edible: 0.6, al: [] }),
-  zaprazka: f("Tmavá zápražka", "pantry", [480, 6, 50, 1, 28, 18, 2, 0.1], { al: ["lepok"], check: true }),
+  kacacie_prsia: f("Kačacie prsia", "meat_fish", [337, 19, 0, 0, 28.4, 9.7, 0, 0.15], { g: 350, edible: 0.95, loose: true, al: [] }), // hodnoty celej kačice s kožou
+  kacacie_stehno: f("Kačacie stehno", "meat_fish", [337, 19, 0, 0, 28.4, 9.7, 0, 0.15], { g: 300, edible: 0.7, loose: true, al: [] }), // hodnoty celej kačice s kožou
+  zaprazka: f("Tmavá zápražka", "pantry", [480, 6, 50, 1, 28, 18, 2, 0.1], { al: ["lepok"], made: true }), // pokyn majiteľa 17. 12.: robí sa doma, do nákupu nejde (ani múka namiesto nej)
   sojove_tycinky: f("Sójové tyčinky", "pantry", [400, 10, 60, 20, 12, 6, 3, 1], { g: 10, al: ["soja", "lepok"], check: true }),
   /* Polievky – dávka 1 (USDA FoodData Central, SR Legacy; kód fdc v poznámke). */
   hovadzie_kosti: f("Hovädzia polievková zmes s kosťou", "meat_fish", [180, 19, 0, 0, 11.4, 4.5, 0, 0.17], { loose: true, edible: 0.5, al: [] }), // fdc 169597 (predné), jedlý podiel odhad
@@ -347,6 +353,7 @@ Object.assign(FOODS, {
   fazula_biela_konz: f("Biela fazuľa (konzerva)", "pantry", [114, 7.3, 21, 0.3, 0.3, 0.1, 4.8, 0.01], { pack: { g: 400 }, al: [] }), // fdc 175202
   bulgur: f("Bulgur", "pantry", [342, 12.3, 75.9, 0.4, 1.3, 0.2, 12.5, 0.04], { pack: { g: 500 }, al: ["lepok"] }), // fdc 170285
   zavarka: f("Smažená závarka do polievky", "pantry", [480, 9, 60, 1, 23, 3, 3, 1.5], { pack: { g: 200 }, al: ["lepok", "vajcia"], check: true }), // podľa obalu
+  vegeta: f("Vegeta (zeleninové korenie)", "pantry", [150, 10, 21, 13, 0.6, 0.2, 1, 56], { lyz: 15, lyzk: 5, pack: { g: 250 }, al: ["zeler"], check: true }), // približne podľa obalu (soľ, zelenina, glutaman; check)
   bujon: f("Bujón (kocka)", "pantry", [250, 10, 20, 5, 15, 7, 0, 55], { g: 10, pack: { ks: 6 }, al: ["zeler"], check: true }), // podľa obalu
   sojova_omacka: f("Sójová omáčka", "pantry", [53, 8.1, 4.9, 0.4, 0.6, 0.1, 0.8, 14.5], { lyz: 16, lyzk: 5, dens: 1.1, pack: { ml: 150 }, al: ["soja", "lepok"], check: true }), // fdc 174277
   kari_pasta: f("Kari pasta červená", "pantry", [130, 3, 15, 5, 7, 1, 4, 6], { lyz: 15, lyzk: 5, pack: { g: 100 }, al: ["korysovce"], check: true }), // podľa obalu (krevetová pasta)
@@ -426,7 +433,7 @@ Object.assign(FOODS, {
   ajvar: f("Ajvar", "pantry", [70, 1.5, 7, 6, 4, 0.5, 2.5, 1.3], { lyz: 20, pack: { g: 350 }, al: [] }), // priemer
   chilli_omacka: f("Pikantná chilli omáčka", "pantry", [110, 1, 25, 20, 0.5, 0.1, 1, 3], { lyz: 15, pack: { ml: 200 }, al: [] }), // priemer sweet chilli / hot sauce
   ustricova_omacka: f("Ustricová omáčka", "pantry", [51, 1.4, 11, 0, 0.3, 0.1, 0.3, 6.9], { lyz: 18, pack: { ml: 250 }, al: ["makkyse", "lepok", "soja"] }), // fdc 174531
-  salvia: f("Šalvia", "produce", [44, 1, 6, 0, 1.3, 0.7, 4, 0.03], { loose: true, al: [] }), // čerstvá
+  salvia: f("Šalvia", "produce", [44, 1, 6, 0, 1.3, 0.7, 4, 0.03], { g: 20, al: [] }), // čerstvá
   safran: f("Šafran", "pantry", [310, 11.4, 65, 0, 5.9, 1.6, 3.9, 0.4], { pack: { g: 1 }, al: [] }), // fdc 170934
   kari_listy: f("Kari listy", "produce", [108, 6, 18.7, 0, 1, 0.1, 6.4, 0.01], { loose: true, al: [] }), // čerstvé listy kari (curry leaves)
   piniove_oriesky: f("Píniové oriešky", "pantry", [673, 13.7, 13.1, 3.6, 68.4, 4.9, 3.7, 0.01], { lyz: 9, pack: { g: 50 }, al: ["orechy"] }), // fdc 170591
@@ -473,6 +480,8 @@ Object.assign(FOODS, {
   kuracie_kridla: f("Kuracie krídla", "meat_fish", [191, 17.5, 0, 0, 12.9, 3.7, 0, 0.2], { loose: true, edible: 0.7, al: [] }), // fdc 171458
   morcacie_kridla: f("Morčacie krídla", "meat_fish", [197, 20.2, 0, 0, 12.3, 3.3, 0, 0.17], { loose: true, edible: 0.6, al: [] }), // USDA SR Legacy, turkey wing, meat and skin, raw
   hus: f("Husacie mäso", "meat_fish", [371, 15.9, 0, 0, 33.6, 9.8, 0, 0.18], { loose: true, al: [] }), // fdc 172411
+  husacie_prsia: f("Husacie prsia", "meat_fish", [371, 15.9, 0, 0, 33.6, 9.8, 0, 0.18], { g: 400, edible: 0.95, loose: true, al: [] }), // hodnoty husi s kožou
+  husacie_stehno: f("Husacie stehno", "meat_fish", [371, 15.9, 0, 0, 33.6, 9.8, 0, 0.18], { g: 400, edible: 0.7, loose: true, al: [] }), // hodnoty husi s kožou
   borievky: f("Borievky", "pantry", [44, 0.5, 9, 0, 0.5, 0, 6, 0.01], { pack: { g: 20 }, al: [] }), // sušené borievky (koreniny, pri štipke zanedbateľné)
   tortilla: f("Pšeničná tortilla", "pantry", [306, 8.2, 50, 2.6, 7.8, 2.9, 3.5, 1.2], { g: 60, pack: { ks: 6 }, al: ["lepok"] }), // fdc 175037
   telacia_pecen: f("Teľacia pečeň", "meat_fish", [140, 20, 2.9, 0, 4.9, 1.6, 0, 0.2], { loose: true, al: [] }), // fdc 168626

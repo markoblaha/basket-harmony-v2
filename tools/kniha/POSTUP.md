@@ -23,6 +23,10 @@ história a rozhodnutia majiteľa v `docs/STAV-PROJEKTU.md`.
   Iné profesionálne stránky povolené (26. 11.), ak majú redakciu/šéfkuchára, vlastné fotky a úplný postup na stránke.
   Posúdené: BBC Good Food – áno, ale až s anglickým slovníkom v kontrolách; Rohlík Chef, Dobrú chuť – nie.
   Apetit: fotka s kreditom fotobanky (Pixabay, Image Professionals, Shutterstock) = recept nebrať.
+- **Zápražka ako samostatná surovina** (`food: "zaprazka"`, pokyn majiteľa 17. 12.): do nákupu nejde; pripojiť k nej
+  rovnaký `how` ako pri `hovadzi_gulas` (zápražka na jedno jedlo z Držkovej polievky, Kuchyňa Lidla – Roman Paulus:
+  2 lyžice masti + 2 lyžice hladkej múky, aj s `how.items`) – recept ich ukáže ako skupinu „Zápražka“ na „mám doma“. Ak zdroj uvádza vlastný postup zápražky, má prednosť. Keď je zápražka len
+  v postupe a múka s tukom sú v surovinách, nič sa nepridáva.
 - Každá potravina použitá v recepte musí byť v `src/features/recipes/foods.ts` aj s alergénmi (`al`).
 
 ## 2. Postup jednej dávky (20–50 receptov)

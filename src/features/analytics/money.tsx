@@ -3,18 +3,20 @@
  * prstenec kategórií, riadky kategórií, chýbajúce bločky, graf ceny v čase a mesačný rozpočet.
  * Všetky čísla počíta databáza (analytics_*), tu sa len zobrazia.
  */
-import { useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { useToast } from "@/components/toast";
 import { useHousehold } from "@/features/household/HouseholdProvider";
-import { useListStats, useLists, useSetReceiptLater } from "@/features/lists/api";
+import { useListStats, useLists } from "@/features/lists/api";
+import { MissingRow, useDropReceipts } from "@/features/lists/missing";
 import { errorMessage } from "@/lib/errors";
 import { formatDateTime, formatNumber, t, tn } from "@/i18n";
-import { E, I, IB } from "@/mockup/ui";
+import { E, I } from "@/mockup/ui";
 import { Sheet } from "@/mockup/Sheet";
 import { CATS } from "@/mockup/catalog";
-import { Btn, StoreTile, eur, eur0, storeKeyOf } from "@/mockup/kit";
+import { Btn, StoreTile, eur, eur0, listStoreKey } from "@/mockup/kit";
 import { useSetBudget } from "./api";
+import { FOOD_ROW, type MoneyRow } from "./areas";
 import { categoryInfo } from "./bits";
 import { computePeriod, customPeriod, monthName, shiftMonth, thisMonth, todayIso, type Period } from "./period";
 
@@ -95,10 +97,13 @@ export function prevTitle(per: Per, off = 0) {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* ------------------------------------------------------------------ kategórie */
+/** Odtiene, ktoré v prstenci a v riadkoch splývali so susedmi (ružová, oranžová, fialová, vínová). */
+const COL: Record<string, string> = { baby: "#e0709f", fuel: "#d08a30", clothing: "#8d7ad0", alcohol: "#b34d6b" };
 export function cat(id: string) {
+  if (id === FOOD_ROW) return { id, name: t("mn.food"), e: "apple", col: "#3d9a5c" };
   const c = CATS[id];
   const info = categoryInfo(id);
-  return { id, name: info.name, e: c?.e ?? "basket", col: c?.col ?? info.color };
+  return { id, name: info.name, e: c?.e ?? "basket", col: COL[id] ?? c?.col ?? info.color };
 }
 
 export function Donut({ cats, center, sub, size = 132 }: { cats: { id: string; amount: number }[]; center: string; sub: string; size?: number }) {
@@ -121,39 +126,54 @@ export function Donut({ cats, center, sub, size = 132 }: { cats: { id: string; a
   );
 }
 
-export function CatRows({ cats, onOpen, limit = 6, g, sel, all: allP, onAll }: { cats: { id: string; amount: number }[]; onOpen: (id: string) => void; limit?: number; g: boolean; /** Kategória zvýraznená v prstenci. */ sel?: string | null; all?: boolean; onAll?: (v: boolean) => void }) {
-  const [allS, setAllS] = useState(false);
-  const all = allP ?? allS;
-  const setAll = onAll ?? setAllS;
-  const top = cats.filter((c) => c.amount > 0.5).sort((a, b) => b.amount - a.amount);
-  const max = top[0]?.amount ?? 1;
+/**
+ * Kategórie v jednej karte s prstencom (head). „Jedlo a pitie“ sa ťuknutím rozbalí na potravinové kategórie,
+ * každá z nich sa dá otvoriť; delta = veta „o 34 € viac ako v septembri“.
+ */
+export function CatRows({ rows, head, onOpen, delta, limit = 7, g, sel, all, onAll, food, onFood }: { rows: MoneyRow[]; head?: ReactNode; onOpen: (id: string) => void; delta: (now: number, prev: number) => string | null; limit?: number; g: boolean; /** Kategória zvýraznená v prstenci. */ sel?: string | null; all: boolean; onAll: (v: boolean) => void; food: boolean; onFood: (v: boolean) => void }) {
+  const max = rows[0]?.amount ?? 1;
   return (
     <>
       <div className={`card cats${g ? " glass2" : ""}`}>
-        {(all ? top : top.slice(0, limit)).map((x) => {
+        {head}
+        {(all ? rows : rows.slice(0, limit)).map((x) => {
           const c = cat(x.id);
+          const d = delta(x.amount, x.prev);
           return (
-            <button type="button" key={x.id} className={`cat${sel === x.id ? " sel" : ""}`} onClick={() => onOpen(x.id)}>
-              <span className="tile" style={{ "--tc": c.col } as React.CSSProperties}>
-                <E k={c.e} />
-              </span>
-              <div className="g1">
-                <div className="cr">
-                  <span>{c.name}</span>
-                  <em>{eur(x.amount)}</em>
+            <Fragment key={x.id}>
+              <button type="button" className={`cat${sel === x.id ? " sel" : ""}${x.parts ? ` gl-food${food ? " open" : ""}` : ""}`} aria-expanded={x.parts ? food : undefined} onClick={() => (x.parts ? onFood(!food) : onOpen(x.id))}>
+                <span className="tile" style={{ "--tc": c.col } as React.CSSProperties}>
+                  <E k={c.e} />
+                </span>
+                <div className="g1">
+                  <div className="cr">
+                    <span>{c.name}</span>
+                    <em>{eur(x.amount)}</em>
+                  </div>
+                  <div className="ln">
+                    <i style={{ width: `${Math.max(3, (x.amount / max) * 100)}%`, background: c.col }} />
+                  </div>
+                  {d && <div className="gl-dl">{d}</div>}
                 </div>
-                <div className="ln">
-                  <i style={{ width: `${Math.max(3, (x.amount / max) * 100)}%`, background: c.col }} />
+                <I n="caret-right" w="bold" cls="chev" />
+              </button>
+              {x.parts && food && (
+                <div className="gl-fs">
+                  {x.parts.map((p) => (
+                    <button type="button" key={p.id} onClick={() => onOpen(p.id)}>
+                      <span>{cat(p.id).name}</span>
+                      <em>{eur(p.amount)}</em>
+                    </button>
+                  ))}
                 </div>
-              </div>
-              <I n="caret-right" w="bold" cls="chev" />
-            </button>
+              )}
+            </Fragment>
           );
         })}
       </div>
-      {top.length > limit && (
-        <button type="button" className="lnk c" onClick={() => setAll(!all)}>
-          {all ? t("mn.lessCats") : t("mn.allCats", { n: top.length })}
+      {rows.length > limit && (
+        <button type="button" className="lnk c" onClick={() => onAll(!all)}>
+          {all ? t("mn.lessCats") : t("mn.allCats", { n: rows.length })}
         </button>
       )}
     </>
@@ -165,28 +185,50 @@ const MONTH_MS = 30 * 86_400_000;
 export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean }) {
   const { household } = useHousehold();
   const navigate = useNavigate();
-  const toast = useToast();
   const lists = useLists(household.id).data ?? [];
   const stats = useListStats(household.id).data;
-  const later = useSetReceiptLater(household.id);
   // Vo Výdavkoch je pásik zbalený do jedného riadku, aby neodtlačil prehľad; nákupy sa ukážu po ťuknutí.
-  const [open, setOpen] = useState(false);
+  // Z Domova („Treba vybaviť“, ?chyba=1) sa rozbalí sám a posunie na obrazovku.
+  const [params] = useSearchParams();
+  const auto = !compact && params.get("chyba") === "1";
+  const [open, setOpen] = useState(auto);
+  const box = useRef<HTMLDivElement>(null);
   const now = Date.now();
   const ms = lists
     .filter((l) => l.completed_at && l.receipt_state === "LATER" && now - new Date(l.completed_at).getTime() <= MONTH_MS)
     .sort((a, b) => b.completed_at!.localeCompare(a.completed_at!));
-  if (!ms.length) return null;
+  const has = ms.length > 0;
+  useEffect(() => {
+    if (!auto || !has) return;
+    // Po prechode z Domova (animácia stránky ~0,4 s) posunúť kartu tesne pod hornú lištu s tlačidlami (~76 px + výrez).
+    // Grafy nad kartou sa ešte dočítavajú a posúvajú ju nižšie → zarovnať znova, kým sa používateľ sám nedotkne obrazovky.
+    let touched = false;
+    const stop = () => (touched = true);
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("wheel", stop, { passive: true });
+    const align = () => {
+      const el = box.current;
+      if (!el || touched) return;
+      const probe = document.createElement("div");
+      probe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";
+      document.body.appendChild(probe);
+      const sat = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+      probe.remove();
+      const off = el.getBoundingClientRect().top - sat - 76;
+      if (Math.abs(off) > 8) window.scrollTo({ top: Math.max(0, window.scrollY + off), behavior: "smooth" });
+    };
+    const ids = [450, 1300, 2200].map((ms) => window.setTimeout(align, ms));
+    return () => {
+      ids.forEach((i) => window.clearTimeout(i));
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("wheel", stop);
+    };
+  }, [auto, has]);
+  if (!has) return null;
   const list = compact ? ms.slice(0, 1) : open ? ms : [];
-  const drop = (id: string) =>
-    later.mutate(
-      { listId: id, later: false },
-      {
-        onSuccess: () => toast.show(t("mn.noReceipt"), "info", { undo: () => later.mutate({ listId: id, later: true }, { onError: (e) => toast.show(errorMessage(e), "error") }) }),
-        onError: (e) => toast.show(errorMessage(e), "error"),
-      },
-    );
+  const { drop: dropMany } = useDropReceipts(household.id);
   return (
-    <div className={`card mrc${g ? " glass2" : ""}`} role="region" aria-label={t("mn.missingAria")}>
+    <div ref={box} className={`card mrc${g ? " glass2" : ""}`} role="region" aria-label={t("mn.missingAria")}>
       {(() => {
         const head = (
           <>
@@ -195,7 +237,7 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
               <b>{ms.length}</b>
             </span>
             <div className="grow">
-              <div className="t1">{ms.length === 1 ? t("mn.missingOne") : t("mn.missingN", { n: ms.length })}</div>
+              <div className="t1">{tn("mn.missing", ms.length)}</div>
               <div className="meta sm">{t("mn.missingS")}</div>
             </div>
           </>
@@ -209,39 +251,40 @@ export function MissingReceipts({ compact, g }: { compact?: boolean; g: boolean 
           </button>
         );
       })()}
-      {list.map((l) => {
-        const k = storeKeyOf(l.name);
-        const n = stats?.get(l.id)?.bought ?? 0;
-        return (
-          <div key={l.id} className="mrc-r">
-            {k ? (
-              <StoreTile k={k} s={36} />
-            ) : (
-              <span className="th ic">
-                <I n="basket" />
-              </span>
-            )}
-            <div className="grow">
-              <b>{l.name}</b>
-              <span className="sub">
-                {/* nezalomiteľné medzery: „7 položiek“ ani dátum sa nerozdelia na dva riadky */}
-                {formatDateTime(l.completed_at!, { weekday: "short", day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0")}
-                {n ? ` · ${tn("li.items", n).replace(/ /g, "\u00a0")}` : ""}
-              </span>
-            </div>
-            {/* Vo Výdavkoch sú pri každom nákupe dve akcie – ako ikony, aby mal názov nákupu miesto (nepretečie). */}
-            {!compact && <IB n="x" cls="flat sm" label={t("mn.noReceiptAria", { name: l.name })} onClick={() => drop(l.id)} />}
-            {compact ? (
+      {!compact && list.length > 0 && (
+        <div className="lst mlst">
+          {list.map((l) => (
+            <MissingRow key={l.id} list={l} bought={stats?.get(l.id)?.bought ?? 0} onDrop={() => void dropMany([l.id])} />
+          ))}
+        </div>
+      )}
+      {compact &&
+        list.map((l) => {
+          const k = listStoreKey(l);
+          const n = stats?.get(l.id)?.bought ?? 0;
+          return (
+            <div key={l.id} className="mrc-r">
+              {k ? (
+                <StoreTile k={k} s={36} />
+              ) : (
+                <span className="th ic">
+                  <I n="basket" />
+                </span>
+              )}
+              <button type="button" className="grow mrc-open" aria-label={t("mn.openTrip", { name: l.name })} onClick={() => navigate(`/history/${l.id}`)}>
+                <b>{l.name}</b>
+                <span className="sub">
+                  {formatDateTime(l.completed_at!, { weekday: "short", day: "numeric", month: "numeric" }).replace(/ /g, "\u00a0")}
+                  {n ? ` · ${tn("li.items", n).replace(/ /g, "\u00a0")}` : ""}
+                </span>
+              </button>
               <Btn cls="soft sm" onClick={() => navigate(`/scan?nakup=${l.id}`)}>
                 <I n="camera" />
                 {t("mn.photo")}
               </Btn>
-            ) : (
-              <IB n="camera" w="fill" cls="flat mrc-cam" label={t("mn.photoAria", { name: l.name })} onClick={() => navigate(`/scan?nakup=${l.id}`)} />
-            )}
-          </div>
-        );
-      })}
+            </div>
+          );
+        })}
       {compact && ms.length > 1 && <div className="meta sm">{t("mn.moreInMoney")}</div>}
     </div>
   );

@@ -145,19 +145,24 @@ export function Timeline({ title, items, budget, legendTap }: { title: string; i
           {budget ? <div className="an-bud" style={{ ["--y" as string]: ((budget / max) * 100).toFixed(1) }} /> : null}
           {items.map((x, i) => {
             const style = { ["--h" as string]: `${((x.v / max) * 100).toFixed(1)}%`, ["--g" as string]: `${(((x.ghost ?? 0) / max) * 100).toFixed(1)}%`, ["--i" as string]: i };
+            // Popis stĺpca je v kóde prvý (hlasový názov „sep 681 €“ začína tým, čo vidno – WCAG 2.5.3), na obrazovke je pod stĺpcom (order v CSS).
             const body = (
               <>
+                <span className="an-bl">{x.label}</span>{" "}
                 <span className="an-bw">
                   {x.ghost ? (
                     <>
                       <u />
-                      {((x.ghost - x.v) / max) * 93 > 24 ? <b className="an-gl">~{n0(x.ghost)}</b> : null}
+                      {((x.ghost - x.v) / max) * 93 > 24 ? (
+                        <b className="an-gl" aria-hidden="true">
+                          ~{n0(x.ghost)}
+                        </b>
+                      ) : null}
                     </>
                   ) : null}
                   <em>{x.v ? n0(x.v) : ""}</em>
                   <i />
                 </span>
-                <span className="an-bl">{x.label}</span>
               </>
             );
             return x.onTap ? (
@@ -172,6 +177,36 @@ export function Timeline({ title, items, budget, legendTap }: { title: string; i
           })}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Ktoré obdobia graf ukáže: posledných 7, alebo okolie vybraného; bez výberu a pri 12 mesiacoch (Rok) všetky. */
+export function barsWindow<T extends { on?: boolean }>(items: T[]): { list: T[]; dense: boolean } {
+  const sel = items.findIndex((x) => x.on);
+  if (items.length === 12 && sel < 0) return { list: items, dense: true };
+  const end = sel < 0 || sel >= items.length - 7 ? items.length : Math.max(7, sel + 4);
+  return { list: items.slice(Math.max(0, end - 7), end), dense: false };
+}
+
+/**
+ * Nízky graf období priamo pod sumou: výška paličky = suma, vybrané obdobie svieti. Ukáže 7 období (vybrané je vždy
+ * medzi nimi), v Roku všetkých 12 mesiacov.
+ */
+export function MonthBars({ items, label }: { items: TlItem[]; label: string }) {
+  const { list, dense } = barsWindow(items);
+  const max = Math.max(1, ...list.map((x) => x.v));
+  return (
+    <div className={`gl-bars${dense ? " all" : ""}`} role="group" aria-label={label}>
+      {list.map((x) => (
+        <button type="button" key={x.key} className={x.on || (dense && x.cur) ? "on" : x.v ? "" : "no"} disabled={!x.onTap} onClick={x.onTap} aria-label={x.aria} aria-pressed={!!x.on}>
+          <span className="c">
+            <b>{x.v ? (dense ? n0(x.v) : eur0(x.v)) : ""}</b>
+            <i style={{ ["--h" as string]: (x.v / max).toFixed(3) }} />
+          </span>
+          <small>{x.label}</small>
+        </button>
+      ))}
     </div>
   );
 }

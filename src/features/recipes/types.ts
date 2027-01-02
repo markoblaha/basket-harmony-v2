@@ -29,7 +29,20 @@ export type Ingredient = {
 };
 
 /** Malý postup prípravy suroviny (podrecept). */
-export type PrepHow = { title: string; ingredients?: string[]; steps: string[]; url?: string; /** pôvodný text zdroja */ orig?: string };
+export type PrepHow = {
+  title: string;
+  ingredients?: string[];
+  /**
+   * Suroviny polotovaru ako riadky receptu (zápražka: masť, múka) – pri surovine, ktorá sa robí doma (`made` vo foods.ts),
+   * ich recept ukáže ako vlastnú skupinu na „mám doma“ a čo doma nie je, ide do nákupu. Množstvo zo zdroja, neprepočítava sa.
+   */
+  items?: Ingredient[];
+  steps: string[];
+  url?: string;
+  /** Zdroj postupu, keď nemá adresu (recept z knihy: „Kuchyňa Lidla – Roman Paulus (Držková polievka)“). */
+  src?: string;
+  /** pôvodný text zdroja */ orig?: string;
+};
 
 export type Step = {
   text: string;
@@ -96,6 +109,9 @@ export type BookInfo = {
   active?: number;
   /** Čas tak, ako ho ukazuje stránka zdroja („< 90 min“, „60 min“). */
   pageTime?: string;
+  /** Hranice času zo stránky v minútach (filter a „Najrýchlejšie“): max = najviac, min = aspoň; chýba = nevieme. */
+  pageMax?: number;
+  pageMin?: number;
   /** Náročnosť zo stránky zdroja (1–3), ak ju uvádza. */
   pageDiff?: 1 | 2 | 3;
   /** Čakanie navyše (odležanie). */

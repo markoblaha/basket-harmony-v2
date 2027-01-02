@@ -1,7 +1,7 @@
 /** Spoločné kúsky Prehľadov: farby kategórií a obchodov, zmena oproti minulosti, karty. */
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ChevronRight, TrendingDown, TrendingUp } from "lucide-react";
+import { ChevronRight, TrendingDown, TrendingUp } from "../../components/icons";
 import { cx } from "@/components/ui";
 import { CategoryGlyph } from "@/components/CategoryIcon";
 import { category } from "@/lib/categories";

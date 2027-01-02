@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fullCost } from "./logic";
 
-const row = (cost: number, qty = 1) => ({ cost, qty });
+const row = (cost: number) => ({ cost });
 
 describe("fullCost – cena len pri známych cenách aspoň 90 % surovín", () => {
   it("všetky suroviny s cenou → súčet", () => {
@@ -14,8 +14,9 @@ describe("fullCost – cena len pri známych cenách aspoň 90 % surovín", () =
     expect(fullCost([...Array.from({ length: 9 }, () => row(1)), row(0)])).toBe(9);
     expect(fullCost([...Array.from({ length: 8 }, () => row(1)), row(0), row(0)])).toBe(0);
   });
-  it("surovina bez množstva („smotana na podávanie“) sa ráta ako bez ceny", () => {
-    expect(fullCost([row(5), row(4), row(0, 0)])).toBe(0);
+  it("surovina bez množstva so známou cenou sa ráta ako jeden nákup, bez ceny chýba", () => {
+    expect(fullCost([row(5), row(4)])).toBe(9);
+    expect(fullCost([row(5), row(4), row(0)])).toBe(0);
   });
   it("prázdny zoznam → nič", () => expect(fullCost([])).toBe(0));
 });
