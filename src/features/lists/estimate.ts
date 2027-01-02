@@ -46,6 +46,15 @@ const PART_OF: Record<string, { food: string; per: number }> = {
   vyvar: { food: "bujon", per: 0.02 },
 };
 
+/** Husacie prsia a stehná obchod samostatne nemá – rátajú sa váhou z celej husi. */
+const BY_WEIGHT: Record<string, string> = { husacie_prsia: "hus", husacie_stehno: "hus" };
+
+/**
+ * Zberné potraviny databázy receptov: ananás aj hrozno sú tam „Ovocie“. Keď názov suroviny povie presný druh,
+ * ktorý mapa cien pozná, cena sa berie z neho.
+ */
+const UMBRELLA = new Set(["ovocie", "zelenina_sezonna", "klobasa", "brandy", "jelenie", "cestoviny", "ryza", "eidam", "sunka", "ocot", "huby", "cukor", "liker", "orechy", "dzem", "mozzarella", "kremovy_syr", "brie", "sampinony"]);
+
 /** Potravina položky pre odhad: zo suroviny receptu (needs.f), inak podľa názvu položky alebo rozpoznaného názvu. */
 export function itemHint(item: EstItem, label?: string | null): FoodHint | null {
   const q = priceQty({ ...item, category_id: item.category_id ?? null });
@@ -78,15 +87,25 @@ export function estimatorFor(catalog: ItemCatalog | undefined): Estimator {
     const q = priceQty({ ...item, category_id: item.category_id ?? null });
     const needs = itemNeeds(item);
     // iný výrobok než potravina (čerstvý tymian, cherry paradajky – kľúč „x:“) sa hľadá podľa názvu
-    const key = needs?.some((n) => n.k.startsWith("x:")) ? null : (q.food ?? foodKeyOf(item.name));
-    const base = itemHint(item, r?.label);
-    const hint = base && q.food ? { ...base, recipe: true, pieceG: portionG(q.food) } : base;
+    let key = needs?.some((n) => n.k.startsWith("x:")) ? null : (q.food ?? foodKeyOf(item.name));
+    let base = itemHint(item, r?.label);
+    const exact = key && key === q.food && UMBRELLA.has(key) ? shopBook()?.kindOf(item.name) : null;
+    let name = item.name;
+    if (exact && exact.kind.food !== key) {
+      key = exact.kind.food;
+      name = exact.name;
+      base = key ? foodHintOf(key) : base && { ...base, pieceG: null, pack: null };
+    }
+    const hint = base && q.food ? { ...base, recipe: true, pieceG: key ? portionG(key) : base.pieceG } : base;
     const book = shopBook();
     // bežné balenie z obchodu je presnejšie než to z databázy potravín (veľkosť z bločku má vždy prednosť)
     const size = key ? book?.size(key) : null;
     const own = r ? estimate(r, q.quantity, q.unit, storeKey, storeKeyOf, Date.now(), hint && size ? { ...hint, pack: size } : hint) : null;
     // cena z bločku má prednosť, e-shop dopĺňa len to, čo domácnosť ešte nekúpila
-    return own ?? (key && PART_OF[key] ? partOf(key, q.quantity, q.unit, storeKey) : (book?.estimate(item.name, key, q.quantity, q.unit, hint) ?? null));
+    const whole = key && !own ? BY_WEIGHT[key] : undefined;
+    const g = whole && base && q.quantity ? base.grams(q.quantity, q.unit ?? "ks") : null;
+    if (whole && g) return book?.estimate(FOODS[whole]!.name, whole, g, "g", foodHintOf(whole)) ?? null;
+    return own ?? (key && PART_OF[key] ? partOf(key, q.quantity, q.unit, storeKey) : (book?.estimate(name, key, q.quantity, q.unit, hint) ?? null));
   };
   const partOf = (key: string, quantity: number | null, unit: string | null, storeKey: string | null): Estimate | null => {
     const { food, per } = PART_OF[key]!;

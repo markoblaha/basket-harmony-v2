@@ -24,6 +24,8 @@ import { recipeAmount } from "./amounts";
 import { RecipeMark, type TripRecipe } from "./recipeMarks";
 import { PackRefine, packUnknown } from "./PackQuestion";
 import { estPack, packLabel, type PackUnit } from "./packAsk";
+import { GeneralPick } from "./GeneralPick";
+import { generalOf, rankKinds } from "./generalKinds";
 
 /**
  * Bublina ukazuje cenu ako v obchode: tovar na váhu za kilo („2,68 €/kg“), balený balenie a jeho cena („1 l · 0,99 €“),
@@ -485,7 +487,8 @@ export function Composer({
   useEffect(() => {
     if (!typing) return;
     const away = (e: PointerEvent) => {
-      if (root.current && !root.current.contains(e.target as Node)) inp.current?.blur();
+      const el = e.target as Element;
+      if (root.current && !root.current.contains(el) && !el.closest?.(".gk-ovl")) inp.current?.blur();
     };
     document.addEventListener("pointerdown", away, true);
     return () => document.removeEventListener("pointerdown", away, true);
@@ -754,6 +757,15 @@ export function Composer({
     }, 70);
   };
 
+  // Všeobecné názvy („korenie“) čakajú na výber druhu v okne; pri viacerých veciach naraz idú okná po jednom.
+  type Ask = { name: string; quantity: number | null; unit: string | null; categoryId: string | null };
+  const [asks, setAsks] = useState<Ask[]>([]);
+  const answer = (a: Ask, pick: { name: string; categoryId: string | null } | null) => {
+    haptic(8);
+    setAsks((q) => q.slice(1));
+    void onAdd({ name: pick?.name ?? a.name, quantity: a.quantity, unit: a.unit, categoryId: pick ? pick.categoryId : a.categoryId, quiet: !requestMode, instant: !requestMode });
+  };
+
   // Ťuk na bublinu: hneď do zoznamu. Prvý ťuk = počet z textu (alebo 1 ks), každý ďalší +1.
   const tap = (c: Chip, el: HTMLElement) => {
     if (c.kind === "multi") {
@@ -763,6 +775,14 @@ export function Composer({
     const b = bRef.current[c.k];
     if (b && b.st !== "on") return; // už pridané, bublina odchádza
     haptic(8);
+    // napísané „korenie“: najprv otázka na druh (časté veci domácnosti sa nepýtajú, tie pozná)
+    if (modeRef.current === "type" && !b && generalOf(c.name)) {
+      setAsks([{ name: c.name, quantity: c.q0, unit: c.q0 ? c.u : null, categoryId: c.cat }]);
+      setTxt("");
+      stopBursts();
+      refill("");
+      return;
+    }
     const preset = !!c.q0 && (!b || !isCountable(c.u));
     const q = preset ? c.q0! : 1;
     const u = preset ? c.u : null;
@@ -866,7 +886,8 @@ export function Composer({
     type G = { x: number; y: number; top: number; ly: number; lt: number; v: number; mode: "x" | "y" | null; inBody: boolean };
     let g: G | null = null;
     let raf = 0;
-    const body = () => root.current?.querySelector<HTMLElement>(".aw-body") ?? null;
+    // otvorené okno druhov („korenie“) leží nad zoznamom – posúva sa jeho obsah
+    const body = () => document.querySelector<HTMLElement>(".gk-b") ?? root.current?.querySelector<HTMLElement>(".aw-body") ?? null;
     const inside = (el: Element, x: number, y: number) => {
       const r = el.getBoundingClientRect();
       return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
@@ -944,13 +965,19 @@ export function Composer({
       return;
     }
     const before = now;
+    const general: Ask[] = [];
     for (const x of parts) {
       const l = label(x.name);
+      if (generalOf(x.name)) {
+        general.push({ name: cap(x.name.trim()), quantity: x.quantity, unit: x.unit, categoryId: l.categoryId });
+        continue;
+      }
       // neúspech: mimo žiadostí ostane v zozname riadok so „Skúsiť znova“, pri žiadosti sa text vráti do poľa
       void onAdd({ name: l.name, quantity: x.quantity, unit: x.unit, categoryId: l.categoryId, quiet: !requestMode, instant: !requestMode }).then(
         (o) => o === "FAILED" && requestMode && setTxt(before),
       );
     }
+    if (general.length) setAsks(general);
     haptic([8, 40, 14]);
     // pridané – text aj návrhy preč, späť časté veci (dá sa písať ďalší produkt)
     setTxt("");
@@ -1088,12 +1115,28 @@ export function Composer({
       </div>
     ) : null;
 
+  const asked = asks[0];
+  const askedKinds = asked ? generalOf(asked.name) : null;
+
   return (
     <div
       className={`dock${typing ? " addwin" : ""}${glass ? " g-win" : ""}`}
       ref={root}
       style={typing ? ({ top: vv ? vv.top : 0, height: vv ? vv.h : "100dvh" } as CSSProperties) : undefined}
     >
+      {asked && askedKinds && (
+        <GeneralPick
+          key={asks.length}
+          name={asked.name}
+          emoji={estimator.emoji(asked.name, asked.categoryId)}
+          options={rankKinds(askedKinds, cat).map((o) => {
+            const e = estimator.est({ name: o.name, quantity: null, unit: null }, listStore);
+            return { ...o, emoji: estimator.emoji(o.name, o.categoryId), price: e ? bubblePrice(e, false) : null };
+          })}
+          onPick={(o) => answer(asked, o)}
+          onKeep={() => answer(asked, null)}
+        />
+      )}
       {typing && <div className="aw-bg" aria-hidden="true" />}
       {typing && (
         <div className="aw-head">
@@ -1218,7 +1261,11 @@ export function ItemSheet({
   const e = estimator.est(it, listStore);
   const up = e?.price ?? null;
   const weighable = !r || u === "kg" || u === "l" || r.members.some((p) => p.buys.some((b) => /^(kg|g)$/i.test(b.u)));
-  const refs = estimator.catalog ? refinements(estimator.catalog, r, 8) : [];
+  // všeobecný názov („korenie“) ponúkne rovnaké druhy ako okno pri pridávaní, ostatné to, čo domácnosť kupuje
+  const gen = generalOf(it.name);
+  const refs: { level: string; label: string; category: string | null }[] = gen
+    ? rankKinds(gen, estimator.catalog).map((o) => ({ level: "kind", label: o.name, category: o.categoryId }))
+    : estimator.catalog ? refinements(estimator.catalog, r, 8) : [];
   const setQty = (quantity: number) => update.mutate({ id: it.id, patch: { quantity } }, { onError: fail });
   const save = () => {
     const n = note.trim();
@@ -1370,7 +1417,7 @@ export function ItemSheet({
                   className="chip plain"
                   onClick={() => {
                     const prev = { name: it.name, category_id: it.category_id };
-                    update.mutate({ id: it.id, patch: { name: x.label, category_id: x.category } }, { onError: fail });
+                    update.mutate({ id: it.id, patch: { name: x.label, category_id: x.category ?? it.category_id } }, { onError: fail });
                     toast.show(t("li.refined", { name: x.label }), "success", { undo: () => update.mutate({ id: it.id, patch: prev }, { onError: fail }) });
                   }}
                 >

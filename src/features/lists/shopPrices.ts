@@ -58,11 +58,15 @@ export type ShopBook = {
   /** Násobok cien e-shopu, aby sedeli s tým, koľko domácnosť platí (1 = zatiaľ málo bločkov na porovnanie). */
   level: number;
   estimate: (name: string, foodKey: string | null, quantity: number | null, unit: string | null, hint: FoodHint | null) => Estimate | null;
+  /** Druh z mapy, ktorého názov je presne v názve položky („čerstvý ananás“ → Ananás). */
+  kindOf: (name: string) => { kind: ShopKind; name: string } | null;
   /** Bežná veľkosť balenia potraviny v obchodoch. */
   size: (foodKey: string) => { g?: number; ml?: number; ks?: number } | null;
 };
 
 const MIN_PAIRS = 8;
+/** Slová z receptu, ktoré výrobok nemenia („čerstvý ananás“, „kúsky ananásu“). */
+const PLAIN = /(^|\s)(čerstv\S*|zrel\S*|kúsk\S*|ružov\S*|konzerva)(?=\s|$)/giu;
 
 export function buildShopBook(kinds: ShopKind[], foodOf: (key: string) => ShopFood | null, resolve: (name: string) => Resolved | null, now = Date.now()): ShopBook {
   const byFood = new Map(kinds.filter((k) => k.food).map((k) => [k.food!, k]));
@@ -106,6 +110,12 @@ export function buildShopBook(kinds: ShopKind[], foodOf: (key: string) => ShopFo
 
   return {
     level,
+    kindOf: (raw) => {
+      // „červeného hrozna“, „ananásovej šťavy“ → základný tvar prídavného mena
+      const name = raw.replace(PLAIN, " ").replace(/(\p{L}{3,})[ée]ho(?=\s)/gu, "$1é").replace(/(\p{L}{3,})ej(?=\s)/gu, "$1á").trim();
+      const hit = find(name);
+      return hit ? { kind: hit.k, name } : null;
+    },
     size: (key) => {
       const k = byFood.get(key);
       const p = k ? pickProduct(k.products, foodOf(key)) : null;

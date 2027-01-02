@@ -54,7 +54,7 @@ const PORTION: Record<string, number> = {
   kuracie_kridla: 90, morcacie_kridla: 300, morcacie_stehno: 400, kralik: 1800, bravcova_panenka: 500, pstruh: 300,
   prazma: 400, morsky_vlk: 400, makrela: 300, stuka: 1000, treska: 150, tuniak: 150, bravcove_stehno: 150, salvia: 1, kari_listy: 1,
   sunka: 20, sunka_serrano: 15, slanina: 15, salama: 8, losos: 150, losos_udeny: 25, susene_paradajky: 8, sampinony: 20, olivy: 4,
-  lad: 20, sparga: 25, lasagne: 18, susene_slivky: 8, brie: 120, halloumi: 30, ancovicky: 5,
+  lad: 20, sparga: 25, lasagne: 18, susene_slivky: 8, brie: 120, halloumi: 30, ancovicky: 5, hus: 4000,
 };
 /** Hmotnosť kusa pre potrebu receptu: z databázy potravín, inak bežná porcia (mäso a ryby 200 g). */
 export const portionG = (key: string): number | null => {

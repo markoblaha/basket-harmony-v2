@@ -298,6 +298,8 @@ Object.assign(FOODS, {
   bazalka_susena: f("Bazalka sušená", "pantry", [233, 23, 47.8, 1.7, 4, 2.2, 37.7, 0.19], { lyzk: 1, al: [] }),
   kecup: f("Kečup", "pantry", [101, 1, 27, 22, 0.1, 0, 0.3, 2.3], { lyz: 17, pack: { g: 500 }, al: [], check: true }),
   kacica: f("Kačica celá", "meat_fish", [337, 19, 0, 0, 28.4, 9.7, 0, 0.15], { g: 2500, edible: 0.6, al: [] }),
+  kacacie_prsia: f("Kačacie prsia", "meat_fish", [337, 19, 0, 0, 28.4, 9.7, 0, 0.15], { g: 350, edible: 0.95, loose: true, al: [] }), // hodnoty celej kačice s kožou
+  kacacie_stehno: f("Kačacie stehno", "meat_fish", [337, 19, 0, 0, 28.4, 9.7, 0, 0.15], { g: 300, edible: 0.7, loose: true, al: [] }), // hodnoty celej kačice s kožou
   zaprazka: f("Tmavá zápražka", "pantry", [480, 6, 50, 1, 28, 18, 2, 0.1], { al: ["lepok"], made: true }), // pokyn majiteľa 17. 12.: robí sa doma, do nákupu nejde (ani múka namiesto nej)
   sojove_tycinky: f("Sójové tyčinky", "pantry", [400, 10, 60, 20, 12, 6, 3, 1], { g: 10, al: ["soja", "lepok"], check: true }),
   /* Polievky – dávka 1 (USDA FoodData Central, SR Legacy; kód fdc v poznámke). */
@@ -478,6 +480,8 @@ Object.assign(FOODS, {
   kuracie_kridla: f("Kuracie krídla", "meat_fish", [191, 17.5, 0, 0, 12.9, 3.7, 0, 0.2], { loose: true, edible: 0.7, al: [] }), // fdc 171458
   morcacie_kridla: f("Morčacie krídla", "meat_fish", [197, 20.2, 0, 0, 12.3, 3.3, 0, 0.17], { loose: true, edible: 0.6, al: [] }), // USDA SR Legacy, turkey wing, meat and skin, raw
   hus: f("Husacie mäso", "meat_fish", [371, 15.9, 0, 0, 33.6, 9.8, 0, 0.18], { loose: true, al: [] }), // fdc 172411
+  husacie_prsia: f("Husacie prsia", "meat_fish", [371, 15.9, 0, 0, 33.6, 9.8, 0, 0.18], { g: 400, edible: 0.95, loose: true, al: [] }), // hodnoty husi s kožou
+  husacie_stehno: f("Husacie stehno", "meat_fish", [371, 15.9, 0, 0, 33.6, 9.8, 0, 0.18], { g: 400, edible: 0.7, loose: true, al: [] }), // hodnoty husi s kožou
   borievky: f("Borievky", "pantry", [44, 0.5, 9, 0, 0.5, 0, 6, 0.01], { pack: { g: 20 }, al: [] }), // sušené borievky (koreniny, pri štipke zanedbateľné)
   tortilla: f("Pšeničná tortilla", "pantry", [306, 8.2, 50, 2.6, 7.8, 2.9, 3.5, 1.2], { g: 60, pack: { ks: 6 }, al: ["lepok"] }), // fdc 175037
   telacia_pecen: f("Teľacia pečeň", "meat_fish", [140, 20, 2.9, 0, 4.9, 1.6, 0, 0.2], { loose: true, al: [] }), // fdc 168626

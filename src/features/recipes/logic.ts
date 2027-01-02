@@ -353,7 +353,7 @@ export function rowKey(ing: Pick<Ingredient, "food" | "label">) {
  */
 const SUBUNIT: [RegExp, string][] = [
   [/^vetvi[cč]/, "vetvicka"],
-  [/^st[oô]n(ky|ka|iek|ku)\b/, "stonka"],
+  [/^st[oô](nk|pk)(y|a|u)\b|^sto[np]iek\b/, "stonka"],
   [/^(l[ií]st(o?k|ky|kov|ky)|list(y|ov|u)?)$/, "list"],
   [/^gu[lľ][oô][cč]/, "gulocka"],
   [/^cm$/, "cm"],

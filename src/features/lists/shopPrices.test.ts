@@ -65,6 +65,19 @@ describe("ceny z e-shopu", () => {
     expect(book(8).estimate("Popcorn", null, null, null, null)!.v).toBeCloseTo(0.9);
     expect(book(7).estimate("Popcorn", null, null, null, null)!.price.shopAdjusted).toBe(false);
   });
+  it("zberná potravina receptu dostane cenu presného druhu, husacie prsia váhou z celej husi", () => {
+    const shop = [
+      kind("Lesné ovocie", "ovocie", [p("Lesná zmes", 2, 300)]),
+      kind("Ananás", null, [p("Ananás extra", 4, 1000)], "produce"),
+      kind("Hus", "hus", [p("Hus celá", 20, 4000)]),
+    ];
+    const e = estOf([], shop);
+    const rec = (name: string, f: string, q: number, u: string) => ({ ...item(name, 1), category_id: "produce", needs: [{ r: "a", n: "Recept", k: f, f, q, u }] });
+    expect(e.est(rec("Čerstvého ananásu", "ovocie", 0.5, "ks"), null)).toMatchObject({ v: 4, price: { product: { name: "Ananás extra" } } });
+    expect(e.est(rec("Ovocie", "ovocie", 300, "g"), null)).toMatchObject({ price: { product: { name: "Lesná zmes" } } });
+    // 4 × 400 g z husi za 5 €/kg
+    expect(e.est(rec("Husacie prsia", "husacie_prsia", 4, "ks"), null)!.v).toBeCloseTo(8);
+  });
   it("uložený odhad neposiela id výrobku z e-shopu", () => {
     const it = { ...item("Popcorn"), id: "1" } as unknown as Parameters<typeof buildSnapshot>[0][number];
     expect(buildSnapshot([it], estOf([]), null)).toMatchObject({ total: 1.2, lines: [{ v: 1.2, p: [] }] });
